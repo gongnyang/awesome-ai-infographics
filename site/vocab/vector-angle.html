@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<script>(function(){var l='ko';try{var q=new URLSearchParams(location.search).get('lang');if(q==='ko'||q==='en'){l=q;localStorage.setItem('av-lang',q)}else if(localStorage.getItem('av-lang')==='en')l='en'}catch(e){}document.documentElement.dataset.lang=l;document.documentElement.lang=l})()</script>
+<title>벡터 사잇각 도해 · Awesome AI Infographics</title><meta name="description" content="같은 눈금의 평면에 원점에서 뻗은 벡터 화살 몇 개를 그리고 고른 두 벡터 사이를 부채꼴로 칠해 코사인 값을 곁에 적은 도식">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/site.css">
+</head><body>
+<a class="skip" href="#main"><span lang="ko">본문으로</span><span lang="en">Skip to content</span></a>
+<header class="top"><div class="wrap topin">
+<a class="brand" href="../index.html"><span class="gn" aria-label="GNWORKS"><i aria-hidden="true"></i>GNWORKS</span><span class="bname">AWESOME AI INFOGRAPHICS</span></a>
+<nav aria-label="사이트"><a href="../pieces.html"><span lang="ko">조각</span><span lang="en">Pieces</span></a><a href="../recipes.html"><span lang="ko">조합</span><span lang="en">Recipes</span></a><a href="../layouts.html"><span lang="ko">배치</span><span lang="en">Layouts</span></a><a href="../examples.html"><span lang="ko">예시</span><span lang="en">Examples</span></a><a href="../vocab.html" class="on" aria-current="page"><span lang="ko">사전</span><span lang="en">Dictionary</span></a><a href="../index.html#routes"><span lang="ko">장표 루트</span><span lang="en">Routes</span></a><a href="../for-agents.html"><span lang="ko">에이전트용 안내</span><span lang="en">For agents</span></a></nav><button class="lang" type="button" aria-label="언어 전환 / language"></button>
+</div></header>
+<main id="main">
+<div class="wrap">
+<p class="crumb"><a href="../vocab.html"><span lang="ko">사전</span><span lang="en">Dictionary</span></a> / <a href="../vocab.html#g-18">모델 구조·ML 진단</a></p>
+<header class="dhead"><h1>벡터 사잇각 도해</h1><p class="sub"><span>Vector angle diagram</span><code>vector-angle</code></p><p class="one-big">같은 눈금의 평면에 원점에서 뻗은 벡터 화살 몇 개를 그리고 고른 두 벡터 사이를 부채꼴로 칠해 코사인 값을 곁에 적은 도식</p></header>
+<section class="rows vrows">
+<div class="r"><div class="k"><span lang="ko">다른 이름</span><span lang="en">Other names</span></div><div><p>코사인 유사도 그림 · 벡터 사잇각 · Cosine similarity diagram</p></div></div>
+
+<div class="r"><div class="k"><span lang="ko">전하는 말</span><span lang="en">What it says</span></div><div><p>두 벡터가 길이와 상관없이 방향이 얼마나 같은지, 임베딩 유사도가 무엇을 재는지</p></div></div>
+<div class="r"><div class="k"><span lang="ko">시각 부호화</span><span lang="en">Encoding</span></div><div><div class="tbl vtbl"><table><thead><tr><th><span lang="ko">시각 채널</span><span lang="en">Channel</span></th><th><span lang="ko">나타내는 것</span><span lang="en">Means</span></th></tr></thead><tbody><tr><td>화살 방향</td><td>벡터의 방향</td></tr><tr><td>화살 길이</td><td>벡터의 크기</td></tr><tr><td>부채꼴 각도</td><td>두 벡터의 사잇각</td></tr><tr><td>-1에서 1 눈금 위 점</td><td>기준 벡터와 각 벡터의 코사인 유사도</td></tr></tbody></table></div></div></div>
+<div class="r"><div class="k"><span lang="ko">데이터</span><span lang="en">Data</span></div><div><p>숫자 2개짜리 벡터 2-4개, 고른 쌍의 내적, 길이, 코사인 값</p></div></div>
+<div class="r"><div class="k"><span lang="ko">쓸 때</span><span lang="en">Use when</span></div><div><ul class="vl"><li>RAG 강의에서 임베딩 검색이 방향이 가까운 문서를 찾는다는 것을 보일 때</li><li>길이가 달라도 방향이 같으면 유사도가 1이고 직각이면 0인 이유를 보일 때</li></ul></div></div>
+<div class="r"><div class="k"><span lang="ko">피할 때와 대안</span><span lang="en">Avoid when</span></div><div><ul class="vl"><li>문서 수십 개의 유사도를 한 번에 볼 때<span class="alt"><span lang="ko">대안</span><span lang="en">Instead</span> <a href="../vocab/heatmap.html">히트맵</a></span></li><li>임베딩을 차원 축소해 군집을 볼 때<span class="alt"><span lang="ko">대안</span><span lang="en">Instead</span> <a href="../vocab/scatter.html">산점도</a></span></li></ul></div></div>
+<div class="r"><div class="k"><span lang="ko">유리한 점</span><span lang="en">Strengths</span></div><div><ul class="vl"><li>공식의 내적과 길이가 그림의 각도와 화살 길이로 짝지어짐</li></ul></div></div>
+<div class="r"><div class="k"><span lang="ko">흔한 잘못</span><span lang="en">Pitfalls</span></div><div><ul class="vl"><li>가로 세로 눈금을 다르게 해 각도가 틀어져 보임</li><li>실제 임베딩 차원이 수백이라는 말을 빼 2차원 그림을 그대로 믿게 함</li></ul></div></div>
+<div class="r"><div class="k"><span lang="ko">표현법</span><span lang="en">Expression</span></div><div><ul class="vl"><li>가로와 세로 눈금 간격을 같게</li><li>벡터 끝에 좌표 꼬리표</li><li>같은 방향, 직각, 반대 방향 예를 하나씩 눈금 위에 둠</li></ul></div></div>
+<div class="r"><div class="k"><span lang="ko">부위</span><span lang="en">Parts</span></div><div><div class="tags vtags"><span>원점</span><span>벡터 화살</span><span>좌표 꼬리표</span><span>사잇각 부채꼴</span><span>코사인 값</span><span>유사도 눈금</span></div></div></div>
+</section>
+<section class="vpieces" aria-labelledby="h-vp"><h2 class="sh" id="h-vp"><span lang="ko">이 종류의 조각</span><span lang="en">Pieces of this type</span></h2><div class="vp"><p class="k"><span lang="ko">대표 종류</span><span lang="en">Main type</span> 1</p><div class="plist"><a class="pt" href="../piece/vector-angle-cosine.html"><div class="frame sm"><img src="../../pieces/vector-angle-cosine/thumb.png" alt="" loading="lazy" decoding="async"></div><span class="cap">원점에서 뻗은 벡터의 사잇각과 코사인 유사도</span><code>vector-angle-cosine</code></a></div></div></section>
+<div class="vend"></div>
+</div>
+</main>
+<footer class="foot"><div class="wrap footin"><span>awesome-ai-infographics</span><span class="fl"><a href="../../index/lite.json">index/lite.json</a><a href="../../index/routes.json">index/routes.json</a><a href="../../index.json">index.json</a></span></div></footer>
+<script src="../assets/app.js"></script>
+</body></html>

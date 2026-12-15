@@ -1,0 +1,37 @@
+{
+  "slug": "base-pyramid",
+  "type": "pyramid",
+  "family": "infographic",
+  "kind": "피라미드 다이어그램",
+  "ko": "피라미드 다이어그램",
+  "en": "Pyramid diagram",
+  "aliases": [
+    "피라미드",
+    "피라미드 차트",
+    "삼각형 도해",
+    "Pyramid chart",
+    "Pyramid diagram"
+  ],
+  "oneLiner": "삼각형을 가로로 여러 층으로 나누고 층마다 이름을 적어 아래가 넓고 위가 좁은 위계를 보이는 도해",
+  "answers": [
+    "위계"
+  ],
+  "expression": [
+    "층 안 이름과 오른쪽 수치",
+    "강조 층 1개"
+  ],
+  "dataShape": "tiers: [층 이름, 회원 수][] (위층부터 4개에서 6개), focus: 강조 층의 0 기준 번호",
+  "useWhen": "넓은 기반 위에 단계가 쌓여 위로 갈수록 좁아지는 등급이나 위계를 설명할 때",
+  "avoid": "층별 실제 수량을 비교할 때는 가로 막대를 사용",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": "피라미드 다이어그램 기본형"
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "engine": "svg",
+  "themes": []
+}

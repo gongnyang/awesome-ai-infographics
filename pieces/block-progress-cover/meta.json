@@ -1,23 +1,26 @@
 {
   "slug": "block-progress-cover",
   "id": "P133",
-  "ko": "기간 경과 띠 위 진척 띠",
-  "en": "Progress band over elapsed-time band",
+  "ko": "진척률 숫자와 계획선이 있는 부문별 진행 막대",
+  "en": "Progress figure with plan-marked progress bars",
   "kind": "불릿",
   "answers": [
     "일정",
     "편차"
   ],
   "expression": [
-    "큰 숫자"
+    "큰 숫자",
+    "한 곳 강조",
+    "기준선",
+    "채움과 윤곽"
   ],
   "shape": "single",
   "domain": "project",
-  "focus_device": "경과 띠보다 짧은 노랑 진척 띠",
-  "dataShape": "{title,kicker,note,elapsed:{label,value},progress:{label,value},remainLabel,gapLabel} · value는 0~100 백분율",
-  "oneLiner": "판 높이를 사업 기간으로 두고 지난 기간 파랑 위에 더 낮은 노랑 진척 띠를 세워 일정 대비 뒤처진 폭을 보인다.",
-  "useWhen": "경과율과 진척률 두 값으로 일정 대비 지연이나 앞섬을 한 장에 보일 때",
-  "avoid": "금액 목표 하나의 달성률이면 block-target-fill, 항목이 여럿이면 막대 비교 조각",
+  "focus_device": "왼쪽 단의 진척률 숫자와 전체 막대의 채운 구간, 기간 경과 목표선까지 비운 차이 칸",
+  "dataShape": "{title,kicker,note,label?,period?,chartTitle?,elapsed:{label,value},progress:{label,value},parts?:[{label,value,plan?}] 2~6개} · value와 plan은 0~100 백분율",
+  "oneLiner": "전체 진척률을 숫자로 세우고 옆에 기간 경과 목표선이 있는 전체 막대와 부문별 진척·계획 막대를 0~100 축 위에 붙인다.",
+  "useWhen": "경과율과 진척률 두 값으로 일정 대비 지연이나 앞섬을 말하고 어느 부문이 늦은지까지 한 면에 보일 때",
+  "avoid": "금액 목표 하나의 달성률이면 block-target-fill, 부문 없이 한 값만 크게 세우려면 block-kpi-fill",
   "track": "block",
   "family": "chart",
   "motion": "none",

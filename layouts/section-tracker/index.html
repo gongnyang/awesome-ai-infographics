@@ -4,26 +4,32 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>section-tracker</title>
+<script>(function(){var q=new URLSearchParams(location.search),h=document.documentElement;['embed','bare','static'].forEach(function(k){if(q.get(k)==='1')h.setAttribute('data-'+k,'');});var t=q.get('theme');if(t)h.setAttribute('data-theme',t);})();</script>
 <style>
   :root {
-    --bg: #0A2540;
-    --ink: #FFFFFF;
-    --muted: #9DB0C9;
-    --label: #C9D4E3;
-    --dim: #6A7E9B;
-    --track: #2A4466;
+    --bg: #F4F4F2;
+    --ink: #111111;
+    --muted: #6B6B6B;
+    --label: #3A3A3A;
+    --dim: var(--muted);
+    --track: #D9D9D9;
     --accent: #111111;
-    --accent-2: #333333;
+    --accent-2: #3A3A3A;
     --panel: #FFFFFF;
-    --panel-ink: #0A2540;
-    --panel-muted: #5E6E84;
+    --panel-ink: var(--ink);
+    --panel-muted: var(--muted);
     --line: 1px;
     --font: "Pretendard Variable", "Pretendard", "Noto Sans CJK KR", system-ui, sans-serif;
     --pad: 56px;
     --gap: 24px;
+    --hair: #D9D9D9;
+  }
+  html[data-theme="blue"] {
+    --bg: #F6F9FC; --ink: #0A2540; --muted: #5E6E84;
+    --accent: #1F4FE0; --hair: #D3DCE8;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { height: 100%; overflow: hidden; background: #DFE6EF; }
+  html, body { height: 100%; overflow: hidden; background: var(--bg); }
   body { font-family: var(--font); color: var(--ink); -webkit-font-smoothing: antialiased; font-feature-settings: "tnum"; }
 
   /* stage: 1280x720 무대, 창에 비율 유지로 맞춤 */
@@ -63,13 +69,13 @@
   .stops li::before { content: ""; height: 6px; border-radius: 3px; margin-bottom: 10px; background: var(--track); }
   .stops b { font-size: 17px; font-weight: 600; color: var(--label); }
   .stops span { font-size: 14px; line-height: 1.4; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .stops li.done::before { background: #5E7391; }
+  .stops li.done::before { background: #6B6B6B; }
   .stops li.done b { font-weight: 500; color: var(--muted); }
   .stops li.now::before { height: 10px; margin: -2px 0 8px; border-radius: 5px;
-    background: linear-gradient(90deg, var(--accent), #222222 55%, var(--accent-2)); box-shadow: 0 0 18px rgba(179, 92, 242, .45); }
+    background: #3A3A3A; box-shadow: 0 0 18px rgba(17, 17, 17, .45); }
   .stops li.now b { color: var(--ink); display: flex; align-items: center; gap: 8px; }
   .stops li.now b small { font-size: 13px; font-weight: 600; padding: 2px 8px; border-radius: 999px; color: #FFFFFF;
-    background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+    background: var(--accent); }
   .stops li.now span { color: var(--label); }
 
   [data-slot="section"] { align-self: end; }
@@ -78,7 +84,7 @@
   [data-slot="question"] h2 { font-size: 40px; line-height: 1.25; font-weight: 300; letter-spacing: -0.025em; color: var(--label); word-break: keep-all; }
   [data-slot="question"] h2 em { display: block; font-style: normal; font-weight: 600; color: var(--ink); }
   [data-slot="preview"] { background: var(--panel); border-radius: 12px; display: flex; flex-direction: column; overflow: hidden;
-    box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .55), 0 0 0 1px rgba(255, 255, 255, .06); }
+    box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .22), 0 0 0 1px var(--hair); }
   .vhead { padding: 20px 26px 0; font-size: 16px; font-weight: 600; color: var(--panel-ink); }
   .vhead span { font-weight: 400; color: var(--panel-muted); }
   [data-slot="preview"] iframe { flex: 1; width: 100%; min-height: 0; border: 0; display: block; }
@@ -87,8 +93,8 @@
   /* placeholder: ?slots=1 일 때 칸 이름·비율·들어갈 것을 보임. 조합은 이 절을 가져가지 않음 */
   .ph { display: none; }
   html.slots [data-slot] > :not(.ph) { visibility: hidden; }
-  html.slots [data-slot] { outline: var(--line) dashed color-mix(in srgb, var(--muted) 70%, var(--bg)); outline-offset: -1px; background: transparent; box-shadow: none; }
-  html.slots [data-slot][data-role="주인공"] { outline: 2px solid var(--accent); background: color-mix(in srgb, var(--accent) 18%, var(--bg)); }
+  html.slots [data-slot] { outline: var(--line) dashed var(--hair); outline-offset: -1px; background: transparent; box-shadow: none; }
+  html.slots [data-slot][data-role="주인공"] { outline: 2px solid var(--accent); --ink: #FFFFFF; --muted: #FFFFFF; background: var(--accent); }
   html.slots .ph { position: absolute; left: 12px; top: 10px; display: flex; gap: 10px; font-size: 12px; color: var(--muted); }
   .ph b, .ph span { font-size: 12px !important; font-weight: 400 !important; color: var(--muted) !important; }
   .ph b { font-weight: 700 !important; color: var(--ink) !important; }

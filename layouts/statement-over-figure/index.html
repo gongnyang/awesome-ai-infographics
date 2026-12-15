@@ -4,17 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>statement-over-figure</title>
+<script>(function(){var q=new URLSearchParams(location.search),h=document.documentElement;['embed','bare','static'].forEach(function(k){if(q.get(k)==='1')h.setAttribute('data-'+k,'');});var t=q.get('theme');if(t)h.setAttribute('data-theme',t);})();</script>
 <style>
   :root {
-    --bg: #F4F5F7;
-    --ink: #111318;
-    --muted: #8A9099;
-    --accent: #2448F5;
-    --accent-2: #2448F5;
+    --bg: #F4F4F2;
+    --ink: #111111;
+    --muted: #6B6B6B;
+    --accent: #111111;
+    --accent-2: #3A3A3A;
     --line: 1px;
     --font: "Pretendard", "Pretendard Variable", system-ui, sans-serif;
     --pad: 48px;
     --gap: 24px;
+    --hair: #D9D9D9;
+  }
+  html[data-theme="blue"] {
+    --bg: #F6F9FC; --ink: #0A2540; --muted: #5E6E84;
+    --accent: #1F4FE0; --hair: #D3DCE8;
   }
   * { box-sizing: border-box; margin: 0; }
   html, body { height: 100%; overflow: hidden; background: var(--bg); }
@@ -49,7 +55,7 @@
   [data-slot] {
     display: flex; flex-direction: column; justify-content: flex-start; gap: 4px;
     padding: 12px 14px; overflow: hidden; border-radius: 6px;
-    border: var(--line) dashed color-mix(in srgb, var(--muted) 70%, var(--bg));
+    border: var(--line) dashed var(--hair);
     background: color-mix(in srgb, var(--ink) 3%, var(--bg));
     color: color-mix(in srgb, var(--ink) 60%, var(--bg));
     font-size: 12px; line-height: 1.35;
@@ -57,14 +63,15 @@
   [data-slot][data-role="글"] { background: transparent; border-style: dotted; }
   [data-slot][data-role="주인공"] {
     border: calc(var(--line) * 2) solid var(--accent);
-    background: color-mix(in srgb, var(--accent) 8%, var(--bg));
-    color: var(--accent);
+    background: var(--accent);
+    color: #FFFFFF;
   }
   [data-slot].inline { flex-direction: row; align-items: center; gap: 10px; padding: 0 12px; }
   .ph-name { font-weight: 700; font-size: 13px; color: var(--ink); white-space: nowrap; }
-  [data-role="주인공"] .ph-name { color: var(--accent); font-size: 16px; }
+  [data-role="주인공"] .ph-name { color: #FFFFFF; font-size: 16px; }
   .ph-meta, .ph-hint { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .ph-hint { color: color-mix(in srgb, var(--ink) 45%, var(--bg)); }
+  .ph-hint { color: var(--muted); }
+  [data-role="주인공"] .ph-hint { color: #FFFFFF; }
   [data-slot].inline .ph-name { font-size: 12px; }
   [data-slot].inline .ph-meta, [data-slot].inline .ph-hint { font-size: 11px; }
 </style>

@@ -9,19 +9,21 @@
   (function () {
     var q = new URLSearchParams(location.search), h = document.documentElement;
     ['embed', 'bare', 'static'].forEach(function (k) { if (q.get(k) === '1') h.setAttribute('data-' + k, ''); });
+    var t = q.get('theme'); if (t) h.setAttribute('data-theme', t);
   })();
 </script>
 <style>
   :root {
-    --bg: #E9EAE4;
-    --ink: #1B1D22;
-    --muted: #7D8079;
-    --accent: #5B3FD9;
-    --accent-2: #5B3FD9;
+    --bg: #F4F4F2;
+    --ink: #111111;
+    --muted: #6B6B6B;
+    --accent: #111111;
+    --accent-2: #111111;
     --surface: color-mix(in srgb, var(--ink) 6%, var(--bg));
     --line: 1px;
     --font: "Pretendard", "Pretendard Variable", system-ui, sans-serif;
   }
+  html[data-theme="blue"] { --bg: #F6F9FC; --ink: #0A2540; --muted: #5E6E84; --accent: #1F4FE0; --accent-2: #1F4FE0; }
   * { box-sizing: border-box; margin: 0; }
   html, body { height: 100%; overflow: hidden; background: var(--bg); }
   body { font-family: var(--font); color: var(--ink); -webkit-font-smoothing: antialiased; }
@@ -74,14 +76,14 @@
     fill: color-mix(in srgb, var(--ink) 48%, var(--bg)); font-weight: 600; letter-spacing: 0.01em;
     paint-order: stroke; stroke: var(--bg); stroke-width: 5px; stroke-linejoin: round;
   }
-  .quad-t.is-focus { fill: var(--accent); stroke: color-mix(in srgb, var(--accent) 9%, var(--bg)); }
+  .quad-t.is-focus { fill: var(--ink); stroke: color-mix(in srgb, var(--accent) 9%, var(--bg)); }
   .dot { fill: color-mix(in srgb, var(--ink) 30%, var(--bg)); }
   .dot.is-focus { fill: var(--accent); stroke: var(--bg); stroke-width: 2; }
   .tag {
     fill: var(--ink); font-weight: 700;
     paint-order: stroke; stroke: color-mix(in srgb, var(--accent) 9%, var(--bg)); stroke-width: 5px; stroke-linejoin: round;
   }
-  .tag-v { fill: var(--accent); font-weight: 600; }
+  .tag-v { fill: var(--ink); font-weight: 600; }
 </style>
 <script data-tokens-override>
 /* #data= 안의 tokens 객체({"--accent":"#..."})를 :root에 덮어씀. 조합·예시가 조각 색을 한 체계로 맞출 때 씀 */

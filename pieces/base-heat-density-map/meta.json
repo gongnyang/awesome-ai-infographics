@@ -1,0 +1,35 @@
+{
+  "slug": "base-heat-density-map",
+  "type": "heat-density-map",
+  "aliases": [
+    "히트 지도",
+    "Density map"
+  ],
+  "family": "chart",
+  "kind": "밀도 지도",
+  "ko": "밀도 지도",
+  "en": "Density map",
+  "oneLiner": "요청 위치마다 매끄러운 밀도 함수를 더해 가상 구역 안에서 요청이 모이는 곳을 표시함",
+  "answers": [
+    "공간"
+  ],
+  "expression": [
+    "가상 구역 경계",
+    "가우스 커널 밀도",
+    "연속 명도"
+  ],
+  "dataShape": "{kicker, title, note, points: [[구역 내 x, y]], bandwidth: 평활 반경 척도}",
+  "useWhen": "점이 많이 겹치는 공간 자료에서 관측이 집중되는 곳을 볼 때",
+  "avoid": "개별 위치가 중요하면 점 지도, 인구당 비율을 비교하면 단계구분도를 사용",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": "SVG 기본형 직접 작도"
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "engine": "svg",
+  "themes": []
+}

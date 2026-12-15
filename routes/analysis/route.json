@@ -62,7 +62,7 @@
         "histogram-threshold-tail",
         "unit-dot-histogram",
         "violin-groups",
-        "oss-echarts-boxplot"
+        "base-frequency-polygon"
       ],
       "examples": []
     },
@@ -80,7 +80,7 @@
         "connected-scatter-path",
         "embedding-space-map",
         "hexbin-density",
-        "oss-chartjs-bubble"
+        "base-quadrant-scatter"
       ],
       "examples": []
     },
@@ -96,9 +96,9 @@
       "pieces": [
         "block-bridge-steps",
         "block-funnel-slabs",
-        "funnel-stage-bars",
         "unit-people-funnel",
         "waterfall-bridge",
+        "fishbone-causes",
         "oss-echarts-funnel"
       ],
       "examples": []

@@ -3,20 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>기간 경과를 따라가지 못하는 구축 진척</title>
+<title>구축 진척이 사업 기간 경과보다 18%p 뒤처짐</title>
+<script>(function(){var q=new URLSearchParams(location.search),h=document.documentElement;['embed','bare','static'].forEach(function(k){if(q.get(k)==='1')h.setAttribute('data-'+k,'');});var t=q.get('theme');if(t)h.setAttribute('data-theme',t);})();</script>
 <style>
 :root {
-  --bg:#FFFFFF; --ink:#0D0D0F; --accent:#FFD60A; --accent-2:#1F4FD8;
-  --muted:#59595d; --surface:color-mix(in srgb,var(--ink) 7%,var(--bg)); --line:1px;
+  --bg:#FAFAFA; --ink:#111111; --accent:#111111; --muted:#6B6B6B; --hair:#D9D9D9; --on-accent:#FFFFFF;
   --font:Pretendard,"Pretendard Variable","Noto Sans CJK KR",system-ui,sans-serif;
 }
+html[data-theme="blue"]{--bg:#F6F9FC;--ink:#0A2540;--muted:#5E6E84;--accent:#1F4FE0;--hair:#D3DCE8}
 * { box-sizing:border-box }
 html, body { margin:0; height:100%; background:var(--bg); color:var(--ink); overflow:hidden }
 body { display:grid; place-items:center; font-family:var(--font) }
 .stage { width:min(100vw,177.77778vh); aspect-ratio:16/9 }
 [data-embed] .stage { width:100vw; height:100vh; aspect-ratio:auto }
 svg { display:block; width:100%; height:100%; overflow:hidden }
-text { font-family:var(--font); letter-spacing:-.035em; font-variant-numeric:lining-nums }
+text { font-family:var(--font); letter-spacing:-.02em; font-variant-numeric:tabular-nums lining-nums }
 </style>
 <script data-tokens-override>
 /* #data= 안의 tokens 객체({"--accent":"#..."})를 :root에 덮어씀. 조합·예시가 조각 색을 한 체계로 맞출 때 씀 */
@@ -27,13 +28,20 @@ text { font-family:var(--font); letter-spacing:-.035em; font-variant-numeric:lin
 <main class="stage"><svg role="img" aria-labelledby="heading summary"><title id="heading"></title><desc id="summary"></desc><g id="art"></g></svg></main>
 <script type="application/json" id="data">
 {
-  "kicker": "시스템 구축 사업  /  기간 경과율과 진척률",
-  "title": "기간 경과를 따라가지 못하는 구축 진척",
-  "note": "가상 구축 사업 예시 · 판 높이 전체가 사업 기간 · 파랑은 지난 기간, 노랑은 진척, 검정은 남은 기간",
-  "elapsed": { "label": "사업 기간 경과", "value": 70 },
-  "progress": { "label": "구축 진척", "value": 52 },
-  "remainLabel": "남은 사업 기간",
-  "gapLabel": "진척이 기간보다 뒤처진 폭"
+  "kicker": "시스템 구축 사업 / 기간 경과율과 진척률",
+  "title": "구축 진척이 사업 기간 경과보다 18%p 뒤처짐",
+  "note": "부문 가중치는 같음. 부문 계획은 이번 달까지의 누적 목표. 가상 구축 사업 예시",
+  "label": "구축 진척률",
+  "period": "이번 달 기준",
+  "elapsed": {"label": "사업 기간 경과", "value": 70},
+  "progress": {"label": "전체", "value": 52},
+  "chartTitle": "부문별 진척과 계획",
+  "parts": [
+    {"label": "설계", "value": 100, "plan": 100},
+    {"label": "개발", "value": 55, "plan": 85},
+    {"label": "데이터 이관", "value": 35, "plan": 60},
+    {"label": "시험", "value": 18, "plan": 35}
+  ]
 }
 </script>
 <script>
@@ -44,39 +52,55 @@ text { font-family:var(--font); letter-spacing:-.035em; font-variant-numeric:lin
   const svg = document.querySelector('svg');
   const art = document.querySelector('#art');
   const defaults = JSON.parse(document.querySelector('#data').textContent);
+  const fmt = (v, d = 0) => (+v).toLocaleString('ko-KR', {minimumFractionDigits:d, maximumFractionDigits:d});
+  const pctText = v => (Math.abs(v - Math.round(v)) < .05 ? fmt(Math.round(v)) : fmt(v, 1));
+
   function element(tag, attrs, container = art) {
     const node = document.createElementNS(svg.namespaceURI, tag);
     for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
     container.append(node);
     return node;
   }
-  function box(x, y, width, height, fill) {
-    return element('rect', {x, y, width, height, fill});
+  function line(x1, y1, x2, y2, color, width = 1, dash) {
+    const a = {x1, y1, x2, y2, stroke:'var(--' + color + ')', 'stroke-width':width, 'shape-rendering':'crispEdges'};
+    if (dash) a['stroke-dasharray'] = dash;
+    return element('line', a);
   }
-  function lettering(x, y, content, size, weight, fill, maxWidth, anchor) {
-    const node = element('text', {x, y, 'font-size':size, 'font-weight':weight, fill});
-    if (anchor) node.setAttribute('text-anchor', anchor);
+  function text(x, y, content, size, weight, color, opt = {}) {
+    const node = element('text', {x, y, 'font-size':size, 'font-weight':weight, fill:'var(--' + color + ')'});
+    if (opt.anchor) node.setAttribute('text-anchor', opt.anchor);
+    if (opt.spacing) node.style.letterSpacing = opt.spacing;
     node.textContent = content;
-    const measured = node.getComputedTextLength();
-    if (maxWidth && measured > maxWidth) node.setAttribute('font-size', size * maxWidth / measured);
+    if (opt.max) {
+      const measured = node.getComputedTextLength();
+      if (measured > opt.max) node.setAttribute('font-size', size * opt.max / measured);
+    }
     return node;
   }
-  // 숫자 + 작은 % 를 한 덩어리로. 오른쪽 끝(xr)에 맞추고 윗변(yTop)에 매달림
-  function percent(xr, yTop, value, size, fill, maxWidth) {
-    const node = element('text', {x:xr, y:0, 'font-weight':900, fill, 'text-anchor':'end', 'letter-spacing':'-.05em'});
-    const digits = element('tspan', {'font-size':size}, node);
-    digits.textContent = String(value);
-    const sign = element('tspan', {'font-size':size*.42, dx:size*.03}, node);
-    sign.textContent = '%';
-    let scale = 1;
-    const measured = node.getComputedTextLength();
-    if (maxWidth && measured > maxWidth) scale = maxWidth / measured;
-    digits.setAttribute('font-size', size*scale);
-    sign.setAttribute('font-size', size*.42*scale);
-    sign.setAttribute('dx', size*.03*scale);
-    node.setAttribute('y', yTop + size*scale*.73);
-    return {node, size:size*scale};
+  function measure(content, size, weight) {
+    const node = text(0, -999, content, size, weight, 'ink');
+    const width = node.getComputedTextLength();
+    node.remove();
+    return width;
   }
+  // 어절 단위 줄바꿈, 마지막 줄 고아 어절 방지
+  function wrap(content, size, weight, max) {
+    const words = String(content).split(/\s+/).filter(Boolean);
+    const lines = [];
+    let current = '';
+    for (const word of words) {
+      const next = current ? current + ' ' + word : word;
+      if (current && measure(next, size, weight) > max) { lines.push(current); current = word; }
+      else current = next;
+    }
+    if (current) lines.push(current);
+    if (lines.length > 1 && lines[lines.length - 1].split(' ').length === 1) {
+      const prev = lines[lines.length - 2].split(' ');
+      if (prev.length > 1) { lines[lines.length - 1] = prev.pop() + ' ' + lines[lines.length - 1]; lines[lines.length - 2] = prev.join(' '); }
+    }
+    return lines;
+  }
+
   function draw() {
     const data = {...defaults};
     try {
@@ -88,74 +112,130 @@ text { font-family:var(--font); letter-spacing:-.035em; font-variant-numeric:lin
     const w = embed ? Math.min(1280, Math.max(640, innerWidth)) : 1280;
     const h = embed ? innerHeight * w / innerWidth : 720;
     const small = w < 900;
-    const inset = small ? 24 : 44;
-    const y0 = bare ? 0 : small ? 100 : 139;
-    const end = bare ? h : h - (small ? 38 : 45);
-    const plate = end - y0;
     svg.setAttribute('viewBox', [0, 0, w, h].join(' '));
     art.replaceChildren();
     document.title = document.querySelector('#heading').textContent = data.title;
+
+    // 12단 격자
+    const M = small ? 32 : 64, G = small ? 16 : 24;
+    const colW = (w - 2 * M - 11 * G) / 12;
+    const colX = i => M + i * (colW + G);
+    const span = (a, b) => colX(b) + colW - colX(a);
+    // 글자 크기 3단: 숫자, 제목, 본문
+    const T = small ? 19 : 15;
+    const H2 = small ? 32 : 40;
+
+    let by0, by1;
     if (!bare) {
-      lettering(inset, small ? 31 : 43, data.kicker, small ? 18 : 19, 650, 'var(--muted)', w-2*inset);
-      lettering(inset, small ? 79 : 105, data.title, small ? 35 : 53, 850, 'var(--ink)', w-2*inset);
+      line(M, small ? 22 : 36, w - M, small ? 22 : 36, 'ink', 2);
+      const kickerY = (small ? 22 : 36) + (small ? 32 : 30);
+      text(M, kickerY, String(data.kicker || '').replace(/\s+/g, ' '), T, 400, 'muted');
+      const lines = wrap(data.title, H2, 800, span(0, small ? 11 : 8));
+      let y = kickerY + (small ? 12 : 14) + H2 * .9;
+      lines.forEach((ln, i) => { text(M, y + i * H2 * 1.28, ln, H2, 800, 'ink', {spacing:'-.03em', max:w - 2 * M}); });
+      y += (lines.length - 1) * H2 * 1.28;
+      by0 = y + (small ? 40 : 58);
+      const footY = h - (small ? 46 : 58);
+      line(M, footY, w - M, footY, 'hair', 1);
+      text(M, footY + (small ? 28 : 30), data.note, T, 400, 'muted', {max:w - 2 * M});
+      by1 = footY - (small ? 24 : 34);
+    } else {
+      by0 = small ? 24 : 40;
+      by1 = h - (small ? 20 : 32);
     }
 
-    const pad = small ? 18 : 34;
-    const lift = v => end - plate * v / 100;
-    const elapsedTop = lift(data.elapsed.value);
-    const progressTop = lift(data.progress.value);
-    const laneW = Math.round(w * .62);
 
-    // 판 전체 = 사업 기간. 아래에서 위로 시간이 흐름
-    box(0, y0, w, elapsedTop - y0, 'var(--ink)');
-    box(0, elapsedTop, w, end - elapsedTop, 'var(--accent-2)');
-    box(0, progressTop, laneW, end - progressTop, 'var(--accent)');
+    const E = data.elapsed || {}, P = data.progress || {};
+    const ev = +E.value || 0, pv = +P.value || 0;
+    const parts = (data.parts || []).filter(p => p && p.value != null);
+    const baseY = by1 - (small ? 26 : 30);
 
-    // 남은 기간(검정)
-    const remainH = elapsedTop - y0;
-    const remainSize = Math.min(small ? 24 : 32, remainH * .34);
-    if (remainH > 30) {
-      const midY = y0 + remainH/2 + remainSize*.36;
-      lettering(pad, midY, data.remainLabel, Math.max(18, remainSize), 750, 'var(--bg)', laneW - 2*pad);
-      lettering(w - pad, midY, (100 - data.elapsed.value) + '%', Math.max(18, remainSize*1.25), 850, 'var(--bg)', w - laneW - 2*pad, 'end');
+    // 왼쪽 단: 숫자
+    const leftEnd = small ? 4 : 3;
+    const leftW = span(0, leftEnd);
+    const labelY = by0 + T * .8;
+    text(M, labelY, [data.label, data.period].filter(Boolean).join(', '), T, 400, 'muted');
+    let D = Math.min(h * (small ? .2 : .26), 200);
+    const valueText = pctText(pv);
+    const unitW = measure('%', H2, 400) + H2 * .2;
+    const valW = measure(valueText, D, 800) * .97;
+    if (valW + unitW > leftW) D = D * (leftW - unitW) / valW;
+    const numY = labelY + (small ? 14 : 18) + D * .74;
+    const num = text(M - D * .04, numY, valueText, D, 800, 'ink', {spacing:'-.04em'});
+    text(M - D * .04 + num.getComputedTextLength() + H2 * .2, numY, '%', H2, 400, 'ink');
+    // 숫자 아래 근거 두 줄: 그림 축 기준선에 맞춤
+    const behind = parts.filter(p => p.plan != null && +p.value < +p.plan).length;
+    const subs = [[(E.label || '기간 경과') + ' ' + pctText(ev) + '%', 'ink']];
+    if (parts.length) subs.push(['계획에 못 미친 부문 ' + fmt(parts.length) + '개 중 ' + fmt(behind) + '개', 'muted']);
+    subs.forEach(([s, c], i) => text(M, baseY - (subs.length - 1 - i) * T * 1.6, s, T, 400, c, {max:leftW}));
+
+    // 오른쪽 단: 목표선이 있는 진행 막대
+    const cx0 = colX(5), cx1 = w - M;
+    const head = text(cx0, labelY, data.chartTitle || '', T, 800, 'ink');
+    text(cx0 + head.getComputedTextLength() + T * .5, labelY, '단위 %', T, 400, 'muted');
+    const names = [P.label || '전체', ...parts.map(p => p.label)];
+    const labW = Math.max(...names.map((s, i) => measure(s, T, i ? 400 : 800))) + T * 1.2;
+    const colV = small ? 0 : T * 3.6;
+    const bx0 = cx0 + labW, bx1 = cx1 - colV * 2 - (small ? 0 : T);
+    const sx = v => bx0 + Math.max(0, Math.min(100, v)) / 100 * (bx1 - bx0);
+
+    // 전체 줄
+    const totTop = labelY + (small ? 50 : 64), totH = small ? 26 : 28, totBot = totTop + totH;
+    const totMid = totTop + totH / 2;
+    text(cx0, totMid + T * .35, names[0], T, 800, 'ink');
+    element('rect', {x:bx0, y:totTop, width:sx(pv) - bx0, height:totH, fill:'var(--accent)'});
+    if (ev > pv) element('rect', {x:sx(pv) + .5, y:totTop + .5, width:sx(ev) - sx(pv) - 1, height:totH - 1, fill:'none', stroke:'var(--ink)', 'stroke-width':1, 'shape-rendering':'crispEdges'});
+    const gapW = sx(ev) - sx(pv);
+    const gapText = pctText(Math.abs(ev - pv)) + '%p';
+    if (gapW > measure(gapText, T, 800) + 12) text((sx(pv) + sx(ev)) / 2, totMid + T * .35, gapText, T, 800, 'ink', {anchor:'middle'});
+    line(sx(ev), totTop - (small ? 20 : 22), sx(ev), totBot + 6, 'ink', 2);
+    const evText = (E.label || '기간 경과') + ' ' + pctText(ev);
+    const evRight = cx1 - sx(ev) - 6 >= measure(evText, T, 800);
+    text(sx(ev) + (evRight ? 6 : -6), totTop - (small ? 8 : 10), evText, T, 800, 'ink', {anchor:evRight ? 'start' : 'end', max:evRight ? cx1 - sx(ev) - 6 : sx(ev) - 6 - cx0});
+    if (colV) {
+      text(cx1 - colV, totMid + T * .35, pctText(pv), T, 800, 'ink', {anchor:'end'});
+      text(cx1, totMid + T * .35, pctText(ev), T, 400, 'muted', {anchor:'end'});
     }
 
-    // 뒤처진 폭(파랑 띠 중 노랑 위 구간)
-    const gapH = progressTop - elapsedTop;
-    if (gapH > 26) {
-      const gapSize = Math.min(small ? 22 : 28, gapH * .38);
-      const gy = elapsedTop + gapH/2 + gapSize*.36;
-      const label = lettering(pad, gy, data.gapLabel, Math.max(18, gapSize), 650, 'var(--bg)', laneW*.62);
-      const lx = pad + label.getComputedTextLength() + gapSize*.6;
-      lettering(lx, gy, (data.elapsed.value - data.progress.value) + '%p', Math.max(18, gapSize*1.35), 850, 'var(--bg)', laneW - lx - pad);
+    // 부문 줄
+    const sepY = totBot + (small ? 18 : 26);
+    line(cx0, sepY, cx1, sepY, 'hair', 1);
+    const rowsTop = sepY + (small ? 4 : 30);
+    const rowH = Math.min(small ? 36 : 64, (baseY - 8 - rowsTop) / Math.max(1, parts.length));
+    const barH = small ? 10 : 12;
+    if (colV) {
+      text(cx1 - colV, rowsTop - 8, '진척', T, 400, 'muted', {anchor:'end'});
+      text(cx1, rowsTop - 8, '계획', T, 400, 'muted', {anchor:'end'});
     }
+    parts.forEach((p, i) => {
+      const cy = rowsTop + rowH * (i + .5);
+      const v = +p.value, pl = p.plan != null ? +p.plan : null;
+      text(cx0, cy + T * .35, p.label, T, 400, 'ink');
+      line(bx0, cy, bx1, cy, 'hair', 1);
+      element('rect', {x:bx0, y:cy - barH / 2, width:sx(v) - bx0, height:barH, fill:'var(--muted)'});
+      if (pl != null) {
+        if (pl > v) element('rect', {x:sx(v) + .5, y:cy - barH / 2 + .5, width:sx(pl) - sx(v) - 1, height:barH - 1, fill:'none', stroke:'var(--ink)', 'stroke-width':1, 'shape-rendering':'crispEdges'});
+        line(sx(pl), cy - barH / 2 - 6, sx(pl), cy + barH / 2 + 6, 'ink', 2);
+      }
+      if (colV) {
+        text(cx1 - colV, cy + T * .35, pctText(v), T, 400, 'ink', {anchor:'end'});
+        text(cx1, cy + T * .35, pl != null ? pctText(pl) : '', T, 400, 'muted', {anchor:'end'});
+      }
+    });
 
-    // 경과율: 파랑 오른쪽 기둥 윗변에 매달림
-    const colW = w - laneW;
-    const yellowH = end - progressTop;
-    const bigCap = Math.min((yellowH - (small ? 54 : 84)) / .76, small ? 260 : 330);
-    const eSize = Math.min(bigCap * .5, (end - elapsedTop) * .5);
-    const elapsedNum = percent(w - pad, elapsedTop + pad*.8, data.elapsed.value, eSize, 'var(--bg)', colW - 2*pad);
-    lettering(w - pad, elapsedTop + pad*.8 + elapsedNum.size*.73 + (small ? 30 : 44), data.elapsed.label, small ? 20 : 28, 750, 'var(--bg)', colW - 2*pad, 'end');
+    // 축
+    line(bx0, baseY, bx1, baseY, 'ink', 1);
+    [0, 25, 50, 75, 100].forEach(t => {
+      line(sx(t), baseY, sx(t), baseY + 5, 'ink', 1);
+      if (small && (t === 25 || t === 75)) return;
+      text(sx(t), baseY + (small ? 26 : 24), fmt(t), T, 400, 'muted', {anchor:t === 0 ? 'start' : t === 100 ? 'end' : 'middle'});
+    });
 
-    // 진척률: 노랑 띠 윗변 끝에 매달린 가장 큰 숫자
-    const progressNum = percent(laneW - pad, progressTop + pad*.7, data.progress.value, bigCap, 'var(--ink)', laneW*.72);
-    const labelSize = small ? 24 : 40;
-    const numBottom = progressTop + pad*.7 + progressNum.size*.74;
-    const below = end - pad*.9 - labelSize*.75 > numBottom + 8;
-    const labelRoom = below ? laneW - 2*pad : laneW - progressNum.node.getComputedTextLength() - 3*pad;
-    lettering(pad, end - pad*.9, data.progress.label, labelSize, 850, 'var(--ink)', labelRoom);
-
-    if (!bare) {
-      box(0, end, w, h-end, 'var(--bg)');
-      lettering(inset, h-14, data.note, small ? 18 : 15, 500, 'var(--muted)', w-2*inset);
-    }
     document.querySelector('#summary').textContent = [...art.querySelectorAll('text')].map(el => el.textContent).join(' · ');
   }
   addEventListener('resize', draw);
   addEventListener('hashchange', draw);
   draw();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
 })();
 </script>
-</body>
-</html>

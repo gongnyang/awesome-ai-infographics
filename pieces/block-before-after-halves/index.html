@@ -4,19 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>콜센터 평균 대기 시간이 4분의 1로 줄어듦</title>
+<script>(function(){var q=new URLSearchParams(location.search),h=document.documentElement;['embed','bare','static'].forEach(function(k){if(q.get(k)==='1')h.setAttribute('data-'+k,'');});var t=q.get('theme');if(t)h.setAttribute('data-theme',t);})();</script>
 <style>
 :root {
-  --bg:#FFFFFF; --ink:#0D0D0F; --accent:#FFD60A; --accent-2:#1F4FD8;
-  --muted:#59595d; --surface:color-mix(in srgb,var(--ink) 7%,var(--bg)); --line:1px;
+  --bg:#FAFAFA; --ink:#111111; --accent:#111111; --muted:#6B6B6B; --hair:#D9D9D9; --on-accent:#FFFFFF;
   --font:Pretendard,"Pretendard Variable","Noto Sans CJK KR",system-ui,sans-serif;
 }
+html[data-theme="blue"]{--bg:#F6F9FC;--ink:#0A2540;--muted:#5E6E84;--accent:#1F4FE0;--hair:#D3DCE8}
 * { box-sizing:border-box }
 html, body { margin:0; height:100%; background:var(--bg); color:var(--ink); overflow:hidden }
 body { display:grid; place-items:center; font-family:var(--font) }
 .stage { width:min(100vw,177.77778vh); aspect-ratio:16/9 }
 [data-embed] .stage { width:100vw; height:100vh; aspect-ratio:auto }
 svg { display:block; width:100%; height:100%; overflow:hidden }
-text { font-family:var(--font); letter-spacing:-.035em; font-variant-numeric:lining-nums }
+text { font-family:var(--font); letter-spacing:-.02em; font-variant-numeric:tabular-nums lining-nums }
 </style>
 <script data-tokens-override>
 /* #data= 안의 tokens 객체({"--accent":"#..."})를 :root에 덮어씀. 조합·예시가 조각 색을 한 체계로 맞출 때 씀 */
@@ -27,12 +28,13 @@ text { font-family:var(--font); letter-spacing:-.035em; font-variant-numeric:lin
 <main class="stage"><svg role="img" aria-labelledby="heading summary"><title id="heading"></title><desc id="summary"></desc><g id="art"></g></svg></main>
 <script type="application/json" id="data">
 {
-  "kicker": "고객센터  /  상담 연결 대기 시간",
+  "kicker": "고객센터 / 상담 연결 대기 시간",
   "title": "콜센터 평균 대기 시간이 4분의 1로 줄어듦",
-  "note": "전화 한 통이 상담원에 연결되기까지 걸린 평균 시간 · 가상 콜센터 예시 데이터",
+  "note": "전화 한 통이 상담원에 연결되기까지 걸린 평균 시간. 가상 콜센터 예시 데이터",
+  "chartTitle": "전후 평균 대기 시간",
   "unit": "분",
-  "before": { "label": "이전", "caption": "평균 대기", "value": 12 },
-  "after": { "label": "지금", "caption": "평균 대기", "value": 3 }
+  "before": {"label": "이전", "caption": "평균 대기", "value": 12},
+  "after": {"label": "지금", "caption": "평균 대기", "value": 3}
 }
 </script>
 <script>
@@ -43,39 +45,78 @@ text { font-family:var(--font); letter-spacing:-.035em; font-variant-numeric:lin
   const svg = document.querySelector('svg');
   const art = document.querySelector('#art');
   const defaults = JSON.parse(document.querySelector('#data').textContent);
+  const fmt = (v, d = 0) => (+v).toLocaleString('ko-KR', {minimumFractionDigits:d, maximumFractionDigits:d});
+  const num = v => fmt(v, Number.isInteger(+v) ? 0 : 1);
+  const pctText = v => (Math.abs(v - Math.round(v)) < .05 ? fmt(Math.round(v)) : fmt(v, 1));
+
   function element(tag, attrs, container = art) {
     const node = document.createElementNS(svg.namespaceURI, tag);
     for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
     container.append(node);
     return node;
   }
-  function polygon(points, color) {
-    return element('polygon', {points: points.map(p => p.join(',')).join(' '), fill:'var(--' + color + ')'});
+  function line(x1, y1, x2, y2, color, width = 1, dash) {
+    const a = {x1, y1, x2, y2, stroke:'var(--' + color + ')', 'stroke-width':width, 'shape-rendering':'crispEdges'};
+    if (dash) a['stroke-dasharray'] = dash;
+    return element('line', a);
   }
-  function lettering(x, y, content, size, weight, color, maxWidth) {
+  // 채움 막대(fill 색) 또는 윤곽 막대(fill 없음, ink 1px)
+  function bar(x, y, wd, ht, fill) {
+    if (wd <= 0) return null;
+    if (fill) return element('rect', {x, y, width:wd, height:ht, fill:'var(--' + fill + ')', 'shape-rendering':'crispEdges'});
+    return element('rect', {x:x + .5, y:y + .5, width:Math.max(0, wd - 1), height:ht - 1, fill:'none', stroke:'var(--ink)', 'stroke-width':1, 'shape-rendering':'crispEdges'});
+  }
+  function text(x, y, content, size, weight, color, opt = {}) {
     const node = element('text', {x, y, 'font-size':size, 'font-weight':weight, fill:'var(--' + color + ')'});
+    if (opt.anchor) node.setAttribute('text-anchor', opt.anchor);
+    if (opt.spacing) node.style.letterSpacing = opt.spacing;
     node.textContent = content;
-    const measured = node.getComputedTextLength();
-    if (maxWidth && measured > maxWidth) node.setAttribute('font-size', size * maxWidth / measured);
+    if (opt.max) {
+      const measured = node.getComputedTextLength();
+      if (measured > opt.max) node.setAttribute('font-size', size * opt.max / measured);
+    }
     return node;
   }
-  function format(value) { return Number(value).toLocaleString('ko-KR'); }
-
-  // 큰 숫자 + 단위 한 덩어리. 주어진 폭·높이 안에 들어가게 크기를 정함(숫자 글자 높이 약 0.73em)
-  function figure(x, baseline, value, unit, room, maxSize, color, weight) {
-    let size = maxSize;
-    const digits = lettering(x, baseline, value, size, weight, color);
-    const suffix = lettering(0, baseline, unit, size * .21, 800, color);
-    const total = () => digits.getComputedTextLength() + size * .05 + suffix.getComputedTextLength();
-    const widthNow = total();
-    if (widthNow > room) {
-      size = size * room / widthNow;
-      digits.setAttribute('font-size', size);
-      suffix.setAttribute('font-size', size * .21);
-    }
-    suffix.setAttribute('x', x + digits.getComputedTextLength() + size * .05);
-    return size;
+  function measure(content, size, weight) {
+    const node = text(0, -999, content, size, weight, 'ink');
+    const width = node.getComputedTextLength();
+    node.remove();
+    return width;
   }
+  // 어절 단위 줄바꿈, 마지막 줄 고아 어절 방지
+  function wrap(content, size, weight, max) {
+    const words = String(content).split(/\s+/).filter(Boolean);
+    const lines = [];
+    let current = '';
+    for (const word of words) {
+      const next = current ? current + ' ' + word : word;
+      if (current && measure(next, size, weight) > max) { lines.push(current); current = word; }
+      else current = next;
+    }
+    if (current) lines.push(current);
+    if (lines.length > 1 && lines[lines.length - 1].split(' ').length === 1) {
+      const prev = lines[lines.length - 2].split(' ');
+      if (prev.length > 1) { lines[lines.length - 1] = prev.pop() + ' ' + lines[lines.length - 1]; lines[lines.length - 2] = prev.join(' '); }
+    }
+    return lines;
+  }
+  // 축 눈금 간격: max를 count칸 안쪽으로 나누는 1·1.5·2·2.5·3·4·5 × 10^n 중 가장 작은 값
+  function niceStep(max, count = 5) {
+    const raw = max / count, p = Math.pow(10, Math.floor(Math.log10(raw)));
+    for (const m of [1, 1.5, 2, 2.5, 3, 4, 5, 10]) if (raw <= m * p + 1e-9) return m * p;
+    return 10 * p;
+  }
+  // 큰 숫자: 판 높이의 비율 D로 그리고 폭이 넘치면 줄임. 숫자 끝 x를 돌려줌
+  function bigNumber(x, y, valueText, unit, D, maxW, color = 'ink') {
+    const unitW = unit ? measure(unit, H2now, 400) + H2now * .2 : 0;
+    const valW = measure(valueText, D, 800) * .97;
+    if (valW + unitW > maxW) D = D * (maxW - unitW) / valW;
+    const node = text(x - D * .04, y, valueText, D, 800, color, {spacing:'-.04em'});
+    const end = x - D * .04 + node.getComputedTextLength();
+    if (unit) text(end + H2now * .2, y, unit, H2now, 400, color);
+    return {D, end};
+  }
+  let H2now = 40;
 
   function draw() {
     const data = {...defaults};
@@ -88,59 +129,111 @@ text { font-family:var(--font); letter-spacing:-.035em; font-variant-numeric:lin
     const w = embed ? Math.min(1280, Math.max(640, innerWidth)) : 1280;
     const h = embed ? innerHeight * w / innerWidth : 720;
     const small = w < 900;
-    const inset = small ? 24 : 44;
-    const y0 = bare ? 0 : small ? 100 : 139;
-    const end = bare ? h : h - (small ? 38 : 45);
-    const height = end - y0;
     svg.setAttribute('viewBox', [0, 0, w, h].join(' '));
     art.replaceChildren();
     document.title = document.querySelector('#heading').textContent = data.title;
+
+    // 12단 격자
+    const M = small ? 32 : 64, G = small ? 16 : 24;
+    const colW = (w - 2 * M - 11 * G) / 12;
+    const colX = i => M + i * (colW + G);
+    const span = (a, b) => colX(b) + colW - colX(a);
+    // 글자 크기 3단: 숫자, 제목, 본문
+    const T = small ? 19 : 15;
+    const H2 = small ? 32 : 40;
+    H2now = H2;
+
+    let by0, by1;
     if (!bare) {
-      lettering(inset, small ? 31 : 43, data.kicker, small ? 18 : 19, 650, 'muted', w-2*inset);
-      lettering(inset, small ? 79 : 105, data.title, small ? 35 : 53, 850, 'ink', w-2*inset);
+      line(M, small ? 22 : 36, w - M, small ? 22 : 36, 'ink', 2);
+      const kickerY = (small ? 22 : 36) + (small ? 32 : 30);
+      text(M, kickerY, String(data.kicker || '').replace(/\s+/g, ' '), T, 400, 'muted');
+      const lines = wrap(data.title, H2, 800, span(0, small ? 11 : 8));
+      let y = kickerY + (small ? 12 : 14) + H2 * .9;
+      lines.forEach((ln, i) => { text(M, y + i * H2 * 1.28, ln, H2, 800, 'ink', {spacing:'-.03em', max:w - 2 * M}); });
+      y += (lines.length - 1) * H2 * 1.28;
+      by0 = y + (small ? 40 : 58);
+      const footY = h - (small ? 46 : 58);
+      line(M, footY, w - M, footY, 'hair', 1);
+      text(M, footY + (small ? 28 : 30), data.note, T, 400, 'muted', {max:w - 2 * M});
+      by1 = footY - (small ? 24 : 34);
+    } else {
+      by0 = small ? 24 : 40;
+      by1 = h - (small ? 20 : 32);
     }
 
-    // 비스듬한 이음매: 위는 오른쪽, 아래는 왼쪽. 아래가 넓은 '후' 판에 거대한 숫자가 앉음
-    const seamTop = w * .47, seamBottom = w * .39;
-    const seamAt = y => seamTop + (seamBottom - seamTop) * (y - y0) / height;
-    polygon([[0,y0],[seamTop,y0],[seamBottom,end],[0,end]], 'ink');
-    polygon([[seamTop,y0],[w,y0],[w,end],[seamBottom,end]], 'accent');
-
-    const pad = small ? 22 : 34;
-    const labelSize = small ? 26 : 35;
-    const captionSize = small ? 18 : 22;
-    const labelY = y0 + pad + labelSize * .78;
-    const captionY = labelY + captionSize + (small ? 6 : 10);
+    // 배치: 숫자 2개를 1~6단과 7~12단에 대칭으로, 아래 전체 폭에 같은 축 위 두 막대와 차이 치수선
     const unit = data.unit || '';
+    const sides = [data.before, data.after].map(s => s || {label:'', value:0});
+    const [bv, av] = sides.map(s => +s.value || 0);
+    const labelY = by0 + T * .8;
+    const D0 = h * (small ? .22 : .26);
+    const numY = labelY + (small ? 14 : 18) + D0 * .74;
+    [0, 6].forEach((c, i) => {
+      const s = sides[i], x0 = colX(c), maxW = span(c, c + 5) - T;
+      text(x0, labelY, [s.label, s.caption].filter(Boolean).join(', '), T, 400, 'muted', {max:maxW});
+      bigNumber(x0, numY, num(s.value), unit, D0, maxW, i ? 'ink' : 'muted');
+    });
 
-    // 전 반 판
-    lettering(pad, labelY, data.before.label, labelSize, 800, 'bg', seamTop - 2*pad);
-    lettering(pad, captionY, data.before.caption, captionSize, 550, 'bg', seamTop - 2*pad);
-    const beforeRoom = seamBottom - 2*pad;
-    const beforeMax = Math.min(height * .42, (end - captionY - pad) / .78);
-    figure(pad, end - pad, format(data.before.value), unit, beforeRoom, beforeMax, 'bg', 850);
+    // 차이 문구
+    const diff = av - bv;
+    const parts = [fmt(Math.abs(diff), Number.isInteger(diff) ? 0 : 1) + unit + (diff <= 0 ? ' 단축' : ' 증가')];
+    if (av > 0 && bv > av) {
+      const r = bv / av;
+      parts.push(Math.abs(r - Math.round(r)) < .05 ? sides[0].label + '의 ' + Math.round(r) + '분의 1' : sides[0].label + ' 대비 ' + pctText(100 * (bv - av) / bv) + '% 감소');
+    } else if (bv > 0) parts.push(sides[0].label + ' 대비 ' + pctText(100 * Math.abs(diff) / bv) + '% ' + (diff <= 0 ? '감소' : '증가'));
 
-    // 후 반 판: 숫자가 판 높이를 거의 다 씀
-    const afterLeft = seamTop + pad * .6;
-    lettering(afterLeft, labelY, data.after.label, labelSize, 800, 'ink', w - afterLeft - pad);
-    lettering(afterLeft, captionY, data.after.caption, captionSize, 550, 'ink', w - afterLeft - pad);
-    const numberTopRoom = captionY + (small ? 14 : 22);
-    const afterBase = end - pad * .9;
-    const afterMax = (afterBase - numberTopRoom) / .76;
-    const glyphTop = afterBase - afterMax * .76;
-    const afterX = seamAt(glyphTop) + pad;
-    const size = figure(afterX, afterBase, format(data.after.value), unit, w - afterX - pad, afterMax, 'ink', 900);
-    // 폭에 걸려 작아졌으면 이음매 쪽으로 다시 붙임
-    const realTop = afterBase - size * .76;
-    const shift = (seamAt(realTop) + pad) - afterX;
-    if (shift < -1) for (const node of [...art.querySelectorAll('text')].slice(-2)) node.setAttribute('x', +node.getAttribute('x') + shift);
+    // 아래 그림: 같은 축 위 두 막대
+    const baseY = by1 - 30;
+    const figTop = numY + (small ? 26 : 56);
+    if (!small) {
+      const head = text(M, figTop + T * .8, data.chartTitle || '', T, 800, 'ink');
+      text(M + head.getComputedTextLength() + T * .5, figTop + T * .8, '단위 ' + unit, T, 400, 'muted');
+    }
+    const rowsTop = small ? figTop : figTop + T * .8 + 18;
+    const rowH = Math.min(small ? 48 : 84, (baseY - rowsTop) / 2);
+    const barH = Math.min(small ? 22 : 32, rowH * .5);
+    const bx0 = colX(small ? 2 : 1), bx1 = w - M;
+    const vMax = Math.max(bv, av, 1e-9);
+    const step = niceStep(vMax, small ? 3 : 4);
+    const axMax = Math.ceil(vMax / step) * step;
+    const gx = v => bx0 + v / axMax * (bx1 - bx0);
+    const y0 = baseY - 2 * rowH;
+    for (let v = 0; v <= axMax + 1e-9; v += step) {
+      if (v > 0) line(gx(v), y0, gx(v), baseY, 'hair', 1);
+      line(gx(v), baseY, gx(v), baseY + 5, 'ink', 1);
+      const last = v + step > axMax + 1e-9;
+      text(gx(v), baseY + (small ? 26 : 22), fmt(v) + (last ? unit : ''), T, 400, 'muted', {anchor:v === 0 ? 'start' : last ? 'end' : 'middle'});
+    }
+    line(bx0, baseY, bx1, baseY, 'ink', 1);
+    line(bx0, y0, bx0, baseY, 'ink', 1);
+    const pad = small ? 8 : 12;
+    const cys = [0, 1].map(i => y0 + i * rowH + rowH / 2);
+    sides.forEach((s, i) => {
+      const cy = cys[i], v = +s.value || 0, bw = gx(v) - bx0;
+      text(M, cy + T * .35, s.label, T, i ? 800 : 400, 'ink');
+      bar(bx0, cy - barH / 2, bw, barH, i ? 'accent' : null);
+      const vt = num(v) + unit, vw = measure(vt, T, 800);
+      if (vw + 2 * pad <= bw) text(bx0 + bw - pad, cy + T * .35, vt, T, i ? 800 : 400, i ? 'on-accent' : 'ink', {anchor:'end'});
+      else text(bx0 + bw + pad, cy + T * .35, vt, T, 400, 'ink');
+    });
+    // 차이 치수선: 지금 막대 끝에서 이전 값까지
+    if (Math.abs(diff) > 0) {
+      const cy = cys[1], a = gx(Math.min(av, bv)), b = gx(Math.max(av, bv));
+      line(a, cy, b, cy, 'ink', 1, '4 3');
+      line(b, cy - barH / 2, b, cy + barH / 2, 'ink', 1);
+      const lab = parts.join(', '), lw = measure(lab, T, 800);
+      const lx = (a + b) / 2;
+      if (lw + 2 * pad <= b - a) text(lx, cy - (small ? 8 : 10), lab, T, 800, 'ink', {anchor:'middle'});
+      else text(b - pad, cy - barH / 2 - 6, lab, T, 800, 'ink', {anchor:'end'});
+    }
 
-    if (!bare) lettering(inset, h-14, data.note, small ? 18 : 15, 500, 'muted', w-2*inset);
     document.querySelector('#summary').textContent = [...art.querySelectorAll('text')].map(el => el.textContent).join(' · ');
   }
   addEventListener('resize', draw);
   addEventListener('hashchange', draw);
   draw();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
 })();
 </script>
 </body>

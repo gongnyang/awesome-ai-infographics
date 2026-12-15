@@ -1,0 +1,36 @@
+{
+  "slug": "base-surface-3d",
+  "type": "surface-3d",
+  "aliases": [
+    "표면형(엑셀)",
+    "3차원 표면(엑셀)",
+    "3-D surface"
+  ],
+  "family": "chart",
+  "kind": "3차원 표면",
+  "ko": "3차원 표면",
+  "en": "3-D surface",
+  "oneLiner": "온도와 시간을 바닥의 두 축에 놓고 각 조건에서 얻는 수율을 연속 표면의 높이로 표시함",
+  "answers": [
+    "관계"
+  ],
+  "expression": [
+    "등각 투영",
+    "격자 교점의 높이",
+    "인접 교점 사이의 면"
+  ],
+  "dataShape": "{kicker, title, note, grid: [시간별 [온도별 수율(%)]] 9×9, axes: [온도 축, 시간 축], unit}",
+  "useWhen": "두 연속 조건에 따른 반응 표면의 봉우리와 기울기를 살필 때",
+  "avoid": "표면 뒤쪽까지 정밀하게 비교할 때는 등고선도나 열지도를 사용",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": "SVG 기본형 직접 작도"
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "engine": "svg",
+  "themes": []
+}

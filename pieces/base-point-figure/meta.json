@@ -1,0 +1,36 @@
+{
+  "slug": "base-point-figure",
+  "type": "point-figure",
+  "kind": "P&F 차트",
+  "family": "chart",
+  "ko": "가격 지수의 상승과 하락 반전",
+  "en": "Point & figure chart",
+  "aliases": [
+    "삼선전환도 계열",
+    "P&F",
+    "Point & figure chart"
+  ],
+  "oneLiner": "한 방향의 가격 움직임을 같은 열에 쌓고 반전 때 열을 바꾸는 가격 도표",
+  "answers": [
+    "추이"
+  ],
+  "expression": [
+    "상승 교차표",
+    "하락 원",
+    "세 칸 반전"
+  ],
+  "dataShape": "columns: 한 칸이 1점인 연속 지수 배열의 목록. 상승열과 하락열이 번갈아 등장",
+  "useWhen": "시간 간격을 걷어내고 일정 폭 이상의 가격 반전을 볼 때",
+  "avoid": "변화 시점과 경과 시간이 중요하면 시계열 선 차트 사용",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": "SVG 기본형 직접 구현"
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "engine": "svg",
+  "themes": []
+}

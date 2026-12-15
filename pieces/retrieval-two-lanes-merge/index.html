@@ -4,12 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>두 길 합류</title>
+<script>(function(){var q=new URLSearchParams(location.search),h=document.documentElement;['embed','bare','static'].forEach(function(k){if(q.get(k)==='1')h.setAttribute('data-'+k,'');});var t=q.get('theme');if(t)h.setAttribute('data-theme',t);})();</script>
 <style>
 :root {
-  --bg:#faf9f6; --ink:#172a44; --muted:#586c81; --accent:#623fc6; --accent-2:#f29951;
-  --surface:color-mix(in srgb,var(--bg) 92%,var(--ink)); --line:2;
+  --bg:#F4F4F2; --ink:#111111; --muted:#6B6B6B; --accent:#111111; --accent-2:#6B6B6B;
+  --surface:#D9D9D9; --line:2;
   --font:"Pretendard","Pretendard Variable",system-ui,sans-serif;
 }
+html[data-theme="blue"]{--bg:#F6F9FC;--ink:#0A2540;--muted:#5E6E84;--accent:#1F4FE0;--surface:#D3DCE8}
 *{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg)}
 body{display:grid;place-items:center;font-family:var(--font)}svg{width:100%;height:100%;display:block}
 text{fill:var(--ink);letter-spacing:-.04em}
@@ -67,9 +69,6 @@ text{fill:var(--ink);letter-spacing:-.04em}
     const H=embed?innerHeight/scale:720, small=W<900, margin=small?20:56;
     stage.style.width=W*scale+'px';stage.style.height=H*scale+'px';
     svg.replaceChildren();svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('aria-label',data.title);
-    const gradient=shape('linearGradient',{id:'merge',x1:'16%',y1:'84%',x2:'90%',y2:'9%'},shape('defs',{}));
-    for(const [offset,color] of [['0%','var(--accent)'],['51%','var(--accent)'],['100%','var(--accent-2)']])
-      shape('stop',{offset,'stop-color':color},gradient);
     if(!bare){
       label(margin,small?25:56,data.kicker,small?18:20,660,muted,'start');
       const heading=label(margin,small?64:128,'',small?32:52,780,ink,'start');
@@ -98,7 +97,7 @@ text{fill:var(--ink);letter-spacing:-.04em}
     const pin=Math.min(W*.043,r*.62);
     route(`M ${hub} ${cy} H ${destination}`,ink,track);
     shape('circle',{cx:hub,cy,r:r+6,fill:bg});
-    shape('circle',{cx:hub,cy,r,fill:'url(#merge)','data-f1':''});
+    shape('circle',{cx:hub,cy,r,fill:'var(--accent)','data-f1':''});
     // Two incoming traces meet in a single outgoing trace.
     const glyph=shape('g',{transform:`translate(${hub} ${cy-r*.33}) scale(${r/100})`});
     shape('path',{d:'M-23 -12 C-3 -12 -7 0 6 0 H23 M-23 12 C-3 12 -7 0 6 0',fill:'none',stroke:bg,'stroke-width':4,'stroke-linecap':'round'},glyph);

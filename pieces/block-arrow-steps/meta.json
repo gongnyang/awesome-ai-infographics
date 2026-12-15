@@ -1,23 +1,26 @@
 {
   "slug": "block-arrow-steps",
   "id": "P121",
-  "ko": "화살 꼴 단계 블록",
-  "en": "Interlocking process arrows",
+  "ko": "단계 열과 시간축 막대를 잇는 처리 단계",
+  "en": "Editorial process steps on a time-axis bar",
   "kind": "과정 흐름도",
   "answers": [
-    "과정·구조"
+    "과정·구조",
+    "단일 수치"
   ],
   "expression": [
     "한 곳 강조",
-    "큰 숫자"
+    "직접 라벨",
+    "큰 숫자",
+    "채움과 윤곽"
   ],
   "shape": "steps",
   "domain": "operations",
-  "focus_device": "노랑 화살 블록 단계",
-  "dataShape": "{title,kicker,note,focus:강조할 단계의 0 기준 순번,steps:[{label,who,value,unit}] 3~5개}",
-  "oneLiner": "맞물린 화살촉으로 진행 순서를 잇고 강조 단계 안에 소요 시간을 크게 담는다.",
-  "useWhen": "단계별 담당과 한 단계의 처리 시간이 중요할 때",
-  "avoid": "단계별 시간을 길이로 비교해야 할 때",
+  "focus_device": "시간축 막대에서 채운 한 구간과 그 단계에서 끌어내린 선, 아래 숫자",
+  "dataShape": "{title,kicker,note,chartTitle?,focus:강조할 단계의 0 기준 순번,steps:[{label,who?,value,unit:초|분|시간}] 3~6개} · 단계 순서대로. 강조 단계 시간을 숫자로, 전체 대비 비중과 나머지 합계를 근거 줄로",
+  "oneLiner": "단계 열을 판 전체 폭에 늘어놓고 각 단계를 시간축 막대의 해당 구간으로 끌어내린 뒤 아래에 한 단계의 처리 시간을 숫자로 세운다.",
+  "useWhen": "3~6단계 과정에서 한 단계가 전체 시간 대부분을 차지한다는 것이 결론일 때",
+  "avoid": "단계별 시간이 비슷하면 flow-steps-loop 사용, 단계가 7개 이상일 때",
   "track": "block",
   "family": "infographic",
   "motion": "none",

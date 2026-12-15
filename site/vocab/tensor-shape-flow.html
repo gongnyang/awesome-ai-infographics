@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<script>(function(){var l='ko';try{var q=new URLSearchParams(location.search).get('lang');if(q==='ko'||q==='en'){l=q;localStorage.setItem('av-lang',q)}else if(localStorage.getItem('av-lang')==='en')l='en'}catch(e){}document.documentElement.dataset.lang=l;document.documentElement.lang=l})()</script>
+<title>텐서 모양 흐름도 · Awesome AI Infographics</title><meta name="description" content="모델 입력에서 출력까지 단계를 가로로 늘어놓고 토큰마다 한 줄의 선이 단계를 지나며 아래 줄에 단계별 텐서 모양을 적은 도식">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/site.css">
+</head><body>
+<a class="skip" href="#main"><span lang="ko">본문으로</span><span lang="en">Skip to content</span></a>
+<header class="top"><div class="wrap topin">
+<a class="brand" href="../index.html"><span class="gn" aria-label="GNWORKS"><i aria-hidden="true"></i>GNWORKS</span><span class="bname">AWESOME AI INFOGRAPHICS</span></a>
+<nav aria-label="사이트"><a href="../pieces.html"><span lang="ko">조각</span><span lang="en">Pieces</span></a><a href="../recipes.html"><span lang="ko">조합</span><span lang="en">Recipes</span></a><a href="../layouts.html"><span lang="ko">배치</span><span lang="en">Layouts</span></a><a href="../examples.html"><span lang="ko">예시</span><span lang="en">Examples</span></a><a href="../vocab.html" class="on" aria-current="page"><span lang="ko">사전</span><span lang="en">Dictionary</span></a><a href="../index.html#routes"><span lang="ko">장표 루트</span><span lang="en">Routes</span></a><a href="../for-agents.html"><span lang="ko">에이전트용 안내</span><span lang="en">For agents</span></a></nav><button class="lang" type="button" aria-label="언어 전환 / language"></button>
+</div></header>
+<main id="main">
+<div class="wrap">
+<p class="crumb"><a href="../vocab.html"><span lang="ko">사전</span><span lang="en">Dictionary</span></a> / <a href="../vocab.html#g-18">모델 구조·ML 진단</a></p>
+<header class="dhead"><h1>텐서 모양 흐름도</h1><p class="sub"><span>Tensor shape flow diagram</span><code>tensor-shape-flow</code></p><p class="one-big">모델 입력에서 출력까지 단계를 가로로 늘어놓고 토큰마다 한 줄의 선이 단계를 지나며 아래 줄에 단계별 텐서 모양을 적은 도식</p></header>
+<section class="rows vrows">
+<div class="r"><div class="k"><span lang="ko">다른 이름</span><span lang="en">Other names</span></div><div><p>텐서 모양 흐름 · Tensor shape diagram</p></div></div>
+
+<div class="r"><div class="k"><span lang="ko">전하는 말</span><span lang="en">What it says</span></div><div><p>입력이 모델 안을 지나며 텐서 모양이 어떻게 바뀌고 마지막에 왜 그 크기의 출력이 나오는지</p></div></div>
+<div class="r"><div class="k"><span lang="ko">시각 부호화</span><span lang="en">Encoding</span></div><div><div class="tbl vtbl"><table><thead><tr><th><span lang="ko">시각 채널</span><span lang="en">Channel</span></th><th><span lang="ko">나타내는 것</span><span lang="en">Means</span></th></tr></thead><tbody><tr><td>가로 단</td><td>모델 처리 단계(입력, 임베딩, 블록, 출력)</td></tr><tr><td>가로 줄</td><td>토큰 하나</td></tr><tr><td>캡슐 길이</td><td>벡터의 칸 수(로그 눈금)</td></tr><tr><td>모양 칩</td><td>단계별 텐서 모양, 예 [1, 6, 768]</td></tr></tbody></table></div></div></div>
+<div class="r"><div class="k"><span lang="ko">데이터</span><span lang="en">Data</span></div><div><p>처리 단계 3-6개, 토큰 3-8개, 단계별 텐서 모양 실측 값</p></div></div>
+<div class="r"><div class="k"><span lang="ko">쓸 때</span><span lang="en">Use when</span></div><div><ul class="vl"><li>LLM 원리 강의에서 마지막 출력이 어휘 수만큼의 점수인 이유를 보일 때</li><li>모델 코드를 처음 읽는 사람에게 단계마다 차원이 어떻게 바뀌는지 짚어 줄 때</li></ul></div></div>
+<div class="r"><div class="k"><span lang="ko">피할 때와 대안</span><span lang="en">Avoid when</span></div><div><ul class="vl"><li>층 사이 연결과 가중치를 보일 때<span class="alt"><span lang="ko">대안</span><span lang="en">Instead</span> <a href="../vocab/neural-net-diagram.html">신경망 구조도</a></span></li><li>모델과 외부 시스템의 구성 요소를 보일 때<span class="alt"><span lang="ko">대안</span><span lang="en">Instead</span> <a href="../vocab/architecture.html">아키텍처 다이어그램</a></span></li></ul></div></div>
+<div class="r"><div class="k"><span lang="ko">유리한 점</span><span lang="en">Strengths</span></div><div><ul class="vl"><li>차원 숫자와 단계가 같은 칸에 맞춰져 모양 변화를 따라 읽게 됨</li></ul></div></div>
+<div class="r"><div class="k"><span lang="ko">흔한 잘못</span><span lang="en">Pitfalls</span></div><div><ul class="vl"><li>칸 수를 길이 그대로 그려 768과 5만이 한 장에 안 들어감</li><li>배치 차원을 빼고 적어 코드의 모양과 어긋남</li></ul></div></div>
+<div class="r"><div class="k"><span lang="ko">표현법</span><span lang="en">Expression</span></div><div><ul class="vl"><li>모양은 코드에서 찍은 값 그대로 대괄호 칩</li><li>캡슐 길이가 로그 눈금이라고 각주에 밝힘</li><li>바뀐 차원 하나만 강조 칩에 크게</li></ul></div></div>
+<div class="r"><div class="k"><span lang="ko">부위</span><span lang="en">Parts</span></div><div><div class="tags vtags"><span>단계 머리</span><span>토큰 칩</span><span>벡터 캡슐</span><span>블록 층</span><span>모양 칩</span><span>출력 점수</span></div></div></div>
+</section>
+<section class="vpieces" aria-labelledby="h-vp"><h2 class="sh" id="h-vp"><span lang="ko">이 종류의 조각</span><span lang="en">Pieces of this type</span></h2><div class="vp"><p class="k"><span lang="ko">대표 종류</span><span lang="en">Main type</span> 1</p><div class="plist"><a class="pt" href="../piece/tensor-shape-pipeline.html"><div class="frame sm"><img src="../../pieces/tensor-shape-pipeline/thumb.png" alt="" loading="lazy" decoding="async"></div><span class="cap">입력부터 출력까지 단계별 텐서 모양 흐름</span><code>tensor-shape-pipeline</code></a></div></div></section>
+<div class="vend"></div>
+</div>
+</main>
+<footer class="foot"><div class="wrap footin"><span>awesome-ai-infographics</span><span class="fl"><a href="../../index/lite.json">index/lite.json</a><a href="../../index/routes.json">index/routes.json</a><a href="../../index.json">index.json</a></span></div></footer>
+<script src="../assets/app.js"></script>
+</body></html>

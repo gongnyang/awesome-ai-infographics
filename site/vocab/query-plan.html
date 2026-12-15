@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<script>(function(){var l='ko';try{var q=new URLSearchParams(location.search).get('lang');if(q==='ko'||q==='en'){l=q;localStorage.setItem('av-lang',q)}else if(localStorage.getItem('av-lang')==='en')l='en'}catch(e){}document.documentElement.dataset.lang=l;document.documentElement.lang=l})()</script>
+<title>쿼리 실행 계획도 · Awesome AI Infographics</title><meta name="description" content="쿼리나 데이터 처리 코드의 단계를 위에서 아래로 마디로 잇고 단계 사이 관의 굵기로 넘기는 줄 수를 보이며 적은 순서와 실제 실행 순서를 나란히 놓은 도해">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/site.css">
+</head><body>
+<a class="skip" href="#main"><span lang="ko">본문으로</span><span lang="en">Skip to content</span></a>
+<header class="top"><div class="wrap topin">
+<a class="brand" href="../index.html"><span class="gn" aria-label="GNWORKS"><i aria-hidden="true"></i>GNWORKS</span><span class="bname">AWESOME AI INFOGRAPHICS</span></a>
+<nav aria-label="사이트"><a href="../pieces.html"><span lang="ko">조각</span><span lang="en">Pieces</span></a><a href="../recipes.html"><span lang="ko">조합</span><span lang="en">Recipes</span></a><a href="../layouts.html"><span lang="ko">배치</span><span lang="en">Layouts</span></a><a href="../examples.html"><span lang="ko">예시</span><span lang="en">Examples</span></a><a href="../vocab.html" class="on" aria-current="page"><span lang="ko">사전</span><span lang="en">Dictionary</span></a><a href="../index.html#routes"><span lang="ko">장표 루트</span><span lang="en">Routes</span></a><a href="../for-agents.html"><span lang="ko">에이전트용 안내</span><span lang="en">For agents</span></a></nav><button class="lang" type="button" aria-label="언어 전환 / language"></button>
+</div></header>
+<main id="main">
+<div class="wrap">
+<p class="crumb"><a href="../vocab.html"><span lang="ko">사전</span><span lang="en">Dictionary</span></a> / <a href="../vocab.html#g-17">데이터 처리 동작</a></p>
+<header class="dhead"><h1>쿼리 실행 계획도</h1><p class="sub"><span>Query plan diagram</span><code>query-plan</code></p><p class="one-big">쿼리나 데이터 처리 코드의 단계를 위에서 아래로 마디로 잇고 단계 사이 관의 굵기로 넘기는 줄 수를 보이며 적은 순서와 실제 실행 순서를 나란히 놓은 도해</p></header>
+<section class="rows vrows">
+<div class="r"><div class="k"><span lang="ko">다른 이름</span><span lang="en">Other names</span></div><div><p>실행 계획 · 실행 계획 그림 · 지연 실행 계획 · Query execution plan · Explain plan · Visual explain · Lazy query plan</p></div></div>
+
+<div class="r"><div class="k"><span lang="ko">전하는 말</span><span lang="en">What it says</span></div><div><p>엔진이 코드를 적은 순서대로 돌지 않고 걸러 내기나 열 고르기를 앞으로 당겨 다룰 데이터를 얼마나 줄이는지</p></div></div>
+<div class="r"><div class="k"><span lang="ko">시각 부호화</span><span lang="en">Encoding</span></div><div><div class="tbl vtbl"><table><thead><tr><th><span lang="ko">시각 채널</span><span lang="en">Channel</span></th><th><span lang="ko">나타내는 것</span><span lang="en">Means</span></th></tr></thead><tbody><tr><td>마디의 세로 순서</td><td>실행 단계 순서</td></tr><tr><td>관 굵기</td><td>다음 단계로 넘기는 줄 수</td></tr><tr><td>휘어 옮겨 가는 화살</td><td>최적화로 자리를 옮긴 단계</td></tr><tr><td>좌우 두 기둥</td><td>적은 순서와 실제 계획</td></tr></tbody></table></div></div></div>
+<div class="r"><div class="k"><span lang="ko">데이터</span><span lang="en">Data</span></div><div><p>처리 단계 3-8개, 단계마다 연산 이름과 넘기는 줄 수</p></div></div>
+<div class="r"><div class="k"><span lang="ko">쓸 때</span><span lang="en">Use when</span></div><div><ul class="vl"><li>Polars나 Spark 강의에서 지연 실행이 걸러 내기를 읽기 단계로 당긴다는 것을 보일 때</li><li>느린 쿼리를 고치기 전후로 단계별 처리 줄 수가 어떻게 줄었는지 보고할 때</li><li>SQL 실행 계획 화면을 읽는 법을 처음 설명할 때</li></ul></div></div>
+<div class="r"><div class="k"><span lang="ko">피할 때와 대안</span><span lang="en">Avoid when</span></div><div><ul class="vl"><li>단계 사이 양의 흐름만 보일 때<span class="alt"><span lang="ko">대안</span><span lang="en">Instead</span> <a href="../vocab/sankey.html">생키 다이어그램</a></span></li><li>시스템 구성 요소 사이 데이터 이동을 보일 때<span class="alt"><span lang="ko">대안</span><span lang="en">Instead</span> <a href="../vocab/dfd.html">데이터 흐름도</a></span></li></ul></div></div>
+<div class="r"><div class="k"><span lang="ko">유리한 점</span><span lang="en">Strengths</span></div><div><ul class="vl"><li>최적화가 줄인 데이터 양이 관 굵기 차이로 드러남</li></ul></div></div>
+<div class="r"><div class="k"><span lang="ko">흔한 잘못</span><span lang="en">Pitfalls</span></div><div><ul class="vl"><li>관 굵기를 두 기둥에서 다른 눈금으로 그려 줄어든 정도가 왜곡됨</li><li>엔진이 실제로 내놓은 계획이 아니라 짐작한 순서를 그림</li></ul></div></div>
+<div class="r"><div class="k"><span lang="ko">표현법</span><span lang="en">Expression</span></div><div><ul class="vl"><li>두 기둥의 뒤 단계를 같은 높이에 맞춤</li><li>옮겨 간 단계 하나만 강조 면에 넘긴 줄 수</li><li>연산 이름은 엔진이 쓰는 영어 그대로 고정폭 꼬리표</li></ul></div></div>
+<div class="r"><div class="k"><span lang="ko">부위</span><span lang="en">Parts</span></div><div><div class="tags vtags"><span>단계 마디</span><span>관</span><span>연산 꼬리표</span><span>줄 수 표기</span><span>옮김 화살</span><span>기둥 머리</span></div></div></div>
+</section>
+<section class="vpieces" aria-labelledby="h-vp"><h2 class="sh" id="h-vp"><span lang="ko">이 종류의 조각</span><span lang="en">Pieces of this type</span></h2><div class="vp"><p class="k"><span lang="ko">대표 종류</span><span lang="en">Main type</span> 1</p><div class="plist"><a class="pt" href="../piece/lazy-query-plan.html"><div class="frame sm"><img src="../../pieces/lazy-query-plan/thumb.png" alt="" loading="lazy" decoding="async"></div><span class="cap">코드에 적은 순서와 실제 실행 계획: 걸러 내기가 앞으로 당겨져 줄어든 줄 수</span><code>lazy-query-plan</code></a></div></div></section>
+<div class="vend"></div>
+</div>
+</main>
+<footer class="foot"><div class="wrap footin"><span>awesome-ai-infographics</span><span class="fl"><a href="../../index/lite.json">index/lite.json</a><a href="../../index/routes.json">index/routes.json</a><a href="../../index.json">index.json</a></span></div></footer>
+<script src="../assets/app.js"></script>
+</body></html>

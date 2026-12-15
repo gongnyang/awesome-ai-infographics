@@ -1,0 +1,36 @@
+{
+  "slug": "base-use-case",
+  "type": "use-case",
+  "aliases": [
+    "사용 사례도",
+    "Use case diagram"
+  ],
+  "family": "infographic",
+  "kind": "유스케이스 다이어그램",
+  "ko": "유스케이스 다이어그램",
+  "en": "Use case diagram",
+  "oneLiner": "시스템 바깥의 회원과 경계 안의 기능을 연결해 이용 범위를 표시함",
+  "answers": [
+    "과정·구조"
+  ],
+  "expression": [
+    "시스템 경계",
+    "외부 행위자",
+    "유스케이스 타원",
+    "연관선"
+  ],
+  "dataShape": "{kicker, title, note, system, actor, actions: [이용 기능] 3개}",
+  "useWhen": "누가 시스템의 어떤 기능을 이용하는지 정의할 때",
+  "avoid": "작업 순서와 분기를 설명할 때는 활동 다이어그램을 사용",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": "SVG 기본형 직접 작도"
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "engine": "svg",
+  "themes": []
+}

@@ -1,8 +1,10 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>자동 응답으로 끝나는 문의가 세 배 넘게 늘어남</title>
+<script>(function(){var q=new URLSearchParams(location.search),h=document.documentElement;['embed','bare','static'].forEach(function(k){if(q.get(k)==='1')h.setAttribute('data-'+k,'');});var t=q.get('theme');if(t)h.setAttribute('data-theme',t);})();</script>
 <style>
-:root{--bg:#F1F2F4;--ink:#121316;--muted:#5F636C;--accent:#EE3F22;--accent-2:#2448F5;--surface:color-mix(in srgb,var(--ink) 16%,var(--bg));--line:2px;--font:"Pretendard","Pretendard Variable","Noto Sans CJK KR",system-ui,sans-serif}
+:root{--bg:#F4F4F2;--ink:#111111;--muted:#6B6B6B;--accent:#111111;--accent-2:#6B6B6B;--surface:#D9D9D9;--line:2px;--font:"Pretendard","Pretendard Variable","Noto Sans CJK KR",system-ui,sans-serif}
+html[data-theme="blue"]{--bg:#F6F9FC;--ink:#0A2540;--muted:#5E6E84;--accent:#1F4FE0;--surface:#D3DCE8}
 *{box-sizing:border-box}body{margin:0;display:grid;place-items:center;height:100dvh;background:var(--bg);font-family:var(--font)}
 .stage{width:min(100vw,177.77778dvh);aspect-ratio:16/9} [data-embed] .stage{width:100vw;height:100dvh;aspect-ratio:auto}
 svg{display:block;width:100%;height:100%;font-family:var(--font);letter-spacing:-.04em}
@@ -98,12 +100,8 @@ svg{display:block;width:100%;height:100%;font-family:var(--font);letter-spacing:
     if(now>was){
       const bx=xB+sizeB, ax=xA, mx=(bx+ax)/2;
       const bt=bottom-r1*pB, bb=bottom-r0*pB, at=bottom-r1*pA, ab=bottom-r0*pA;
-      const defs=element('defs',{});
-      const grad=element('linearGradient',{id:'flow',x1:0,x2:1,y1:0,y2:0},defs);
-      element('stop',{offset:0,'stop-color':'color-mix(in srgb,var(--accent) 5%,var(--bg))'},grad);
-      element('stop',{offset:1,'stop-color':'color-mix(in srgb,var(--accent) 24%,var(--bg))'},grad);
       const band=element('path',{d:`M${bx},${bt}C${mx},${bt} ${mx},${at} ${ax},${at}V${ab}C${mx},${ab} ${mx},${bb} ${bx},${bb}Z`,
-        fill:'url(#flow)'});
+        fill:'#D9D9D9'});
       band.classList.add('late'); band.style.setProperty('--delay','.2s');
     }
 
@@ -113,12 +111,12 @@ svg{display:block;width:100%;height:100%;font-family:var(--font);letter-spacing:
       if(i>=was && i<now){
         const sw=Math.max(1.4,pB*.075);
         element('path',{d:bubblePath(cx,cy,s-sw),fill:bg,stroke:'color-mix(in srgb,var(--accent) 70%,var(--muted))','stroke-width':sw,'stroke-linejoin':'round'});
-      } else element('path',{d:bubblePath(cx,cy,s),fill:i<was?ink:grey});
+      } else element('path',{d:bubblePath(cx,cy,s),fill:i<was?'#6B6B6B':grey});
     }
     /* 개선 후: 바뀐 문의만 강조색 채움 */
     for(let i=0;i<total;i++){
       const {cx,cy}=cellPos(xA,pA,i), s=pA*.86;
-      const node=element('path',{d:bubblePath(cx,cy,s),fill:i<was?ink:i<now?accent:grey});
+      const node=element('path',{d:bubblePath(cx,cy,s),fill:i<was?'#6B6B6B':i<now?accent:grey});
       if(i>=was && i<now){node.classList.add('arrive');node.style.setProperty('--delay',(.35+(i-was)*.018)+'s')}
     }
 
@@ -144,8 +142,8 @@ svg{display:block;width:100%;height:100%;font-family:var(--font);letter-spacing:
       const size=Math.max(narrow?24:28,Math.min(bandH*.74,sizeA*.17));
       const group=element('g',{});
       group.classList.add('late'); group.style.setProperty('--delay','.9s');
-      const num=label(0,0,`+${now-was}${d.unit}`,size,900,ink,'start',Infinity,group);
-      const cap=label(0,0,d.focusLabel,Math.max(18,size*.36),800,ink,'start',Infinity,group);
+      const num=label(0,0,`+${now-was}${d.unit}`,size,900,'#FFFFFF','start',Infinity,group);
+      const cap=label(0,0,d.focusLabel,Math.max(18,size*.36),800,'#FFFFFF','start',Infinity,group);
       const gapX=size*.22, nw=num.getComputedTextLength(), cw=cap.getComputedTextLength();
       let total2=nw+gapX+cw, left=cx-total2/2;
       if(total2>bandW*.94){ /* 좁으면 설명을 숫자 아래로 */
@@ -166,7 +164,7 @@ svg{display:block;width:100%;height:100%;font-family:var(--font);letter-spacing:
     /* 범례: 왼쪽 위 한 줄(개선 전 격자 위 빈 자리) */
     const ky=yStart+(narrow?18:20), ks=narrow?16:18, fs=narrow?18:16;
     let kx=pad;
-    for(const [text,color] of (narrow&&w<760?[]:[[d.baseLabel,ink],[d.restLabel,grey]])){
+    for(const [text,color] of (narrow&&w<760?[]:[[d.baseLabel,'#6B6B6B'],[d.restLabel,grey]])){
       element('path',{d:bubblePath(kx+ks/2,ky-fs*.32,ks),fill:color});
       const t=label(kx+ks+ks*.45,ky,text,fs,600,muted,'start');
       kx+=ks*1.45+t.getComputedTextLength()+(narrow?16:24);

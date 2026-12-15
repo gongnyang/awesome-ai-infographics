@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<script>(function(){var l='ko';try{var q=new URLSearchParams(location.search).get('lang');if(q==='ko'||q==='en'){l=q;localStorage.setItem('av-lang',q)}else if(localStorage.getItem('av-lang')==='en')l='en'}catch(e){}document.documentElement.dataset.lang=l;document.documentElement.lang=l})()</script>
+<title>배열 도해 · Awesome AI Infographics</title><meta name="description" content="값이 든 칸을 격자로 늘어놓아 배열을 그리고 축 화살표, 반복되는 점선 칸, 뷰가 가리키는 원본 칸 같은 표시로 연산이 배열 모양에 하는 일을 보인 도해">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/site.css">
+</head><body>
+<a class="skip" href="#main"><span lang="ko">본문으로</span><span lang="en">Skip to content</span></a>
+<header class="top"><div class="wrap topin">
+<a class="brand" href="../index.html"><span class="gn" aria-label="GNWORKS"><i aria-hidden="true"></i>GNWORKS</span><span class="bname">AWESOME AI INFOGRAPHICS</span></a>
+<nav aria-label="사이트"><a href="../pieces.html"><span lang="ko">조각</span><span lang="en">Pieces</span></a><a href="../recipes.html"><span lang="ko">조합</span><span lang="en">Recipes</span></a><a href="../layouts.html"><span lang="ko">배치</span><span lang="en">Layouts</span></a><a href="../examples.html"><span lang="ko">예시</span><span lang="en">Examples</span></a><a href="../vocab.html" class="on" aria-current="page"><span lang="ko">사전</span><span lang="en">Dictionary</span></a><a href="../index.html#routes"><span lang="ko">장표 루트</span><span lang="en">Routes</span></a><a href="../for-agents.html"><span lang="ko">에이전트용 안내</span><span lang="en">For agents</span></a></nav><button class="lang" type="button" aria-label="언어 전환 / language"></button>
+</div></header>
+<main id="main">
+<div class="wrap">
+<p class="crumb"><a href="../vocab.html"><span lang="ko">사전</span><span lang="en">Dictionary</span></a> / <a href="../vocab.html#g-17">데이터 처리 동작</a></p>
+<header class="dhead"><h1>배열 도해</h1><p class="sub"><span>Array diagram</span><code>array-diagram</code></p><p class="one-big">값이 든 칸을 격자로 늘어놓아 배열을 그리고 축 화살표, 반복되는 점선 칸, 뷰가 가리키는 원본 칸 같은 표시로 연산이 배열 모양에 하는 일을 보인 도해</p></header>
+<section class="rows vrows">
+<div class="r"><div class="k"><span lang="ko">다른 이름</span><span lang="en">Other names</span></div><div><p>NumPy 배열 도해 · 브로드캐스팅 그림 · 배열 모양과 축 · NumPy array diagram · Broadcasting diagram</p></div></div>
+
+<div class="r"><div class="k"><span lang="ko">전하는 말</span><span lang="en">What it says</span></div><div><p>배열 연산이 어느 축을 따라 일어나고 결과 모양이 어떻게 되는지, 연산이 원본을 공유하는지 복사하는지</p></div></div>
+<div class="r"><div class="k"><span lang="ko">시각 부호화</span><span lang="en">Encoding</span></div><div><div class="tbl vtbl"><table><thead><tr><th><span lang="ko">시각 채널</span><span lang="en">Channel</span></th><th><span lang="ko">나타내는 것</span><span lang="en">Means</span></th></tr></thead><tbody><tr><td>칸 격자의 행과 열</td><td>배열의 축과 길이</td></tr><tr><td>축 화살표</td><td>axis 번호와 방향</td></tr><tr><td>점선 칸</td><td>브로드캐스팅으로 반복된 값이나 건너뛴 값</td></tr><tr><td>칸 사이 연결 화살표</td><td>뷰가 원본의 같은 칸을 가리킴</td></tr><tr><td>결과 띠의 칸 수</td><td>연산 뒤 남는 모양</td></tr></tbody></table></div></div></div>
+<div class="r"><div class="k"><span lang="ko">데이터</span><span lang="en">Data</span></div><div><p>작은 배열 1-3개(칸 4-25개), 연산 1가지, 결과 배열</p></div></div>
+<div class="r"><div class="k"><span lang="ko">쓸 때</span><span lang="en">Use when</span></div><div><ul class="vl"><li>파이썬 데이터 강의에서 axis=0과 axis=1로 합칠 때 무엇이 남는지 보일 때</li><li>모양이 다른 배열끼리 더할 때 어느 축이 늘어나고 언제 오류가 나는지 보일 때</li><li>슬라이스를 고쳤더니 원본도 바뀐 이유를 설명할 때</li><li>반복문과 배열 연산이 같은 결과를 몇 번의 연산으로 내는지 비교할 때</li></ul></div></div>
+<div class="r"><div class="k"><span lang="ko">피할 때와 대안</span><span lang="en">Avoid when</span></div><div><ul class="vl"><li>배열 값의 크기 패턴을 읽혀야 할 때<span class="alt"><span lang="ko">대안</span><span lang="en">Instead</span> <a href="../vocab/heatmap.html">히트맵</a></span></li><li>표 단위로 행을 합치거나 묶을 때<span class="alt"><span lang="ko">대안</span><span lang="en">Instead</span> <a href="../vocab/join-diagram.html">조인 다이어그램</a></span></li></ul></div></div>
+<div class="r"><div class="k"><span lang="ko">유리한 점</span><span lang="en">Strengths</span></div><div><ul class="vl"><li>모양과 축처럼 말로는 헷갈리는 개념을 실제 값 칸으로 확인시킴</li></ul></div></div>
+<div class="r"><div class="k"><span lang="ko">흔한 잘못</span><span lang="en">Pitfalls</span></div><div><ul class="vl"><li>배열을 너무 크게 잡아 칸 숫자가 안 읽힘</li><li>축 번호와 화살표 방향을 어긋나게 그려 axis=0을 반대로 익히게 함</li></ul></div></div>
+<div class="r"><div class="k"><span lang="ko">표현법</span><span lang="en">Expression</span></div><div><ul class="vl"><li>모양을 (3, 4)처럼 배열 아래 고정폭으로 적음</li><li>axis 0은 세로 화살표, axis 1은 가로 화살표로 고정</li><li>반복되거나 공유되는 칸은 점선 테, 결과는 짙은 띠 한 줄</li></ul></div></div>
+<div class="r"><div class="k"><span lang="ko">부위</span><span lang="en">Parts</span></div><div><div class="tags vtags"><span>배열 칸</span><span>축 화살표</span><span>모양 표기</span><span>점선 칸</span><span>결과 띠</span><span>연산 기호</span></div></div></div>
+</section>
+<section class="vpieces" aria-labelledby="h-vp"><h2 class="sh" id="h-vp"><span lang="ko">이 종류의 조각</span><span lang="en">Pieces of this type</span></h2><div class="vp"><p class="k"><span lang="ko">대표 종류</span><span lang="en">Main type</span> 4</p><div class="plist"><a class="pt" href="../piece/numpy-broadcasting.html"><div class="frame sm"><img src="../../pieces/numpy-broadcasting/thumb.png" alt="" loading="lazy" decoding="async"></div><span class="cap">모양이 다른 두 배열이 늘어나 맞춰지는 도해</span><code>numpy-broadcasting</code></a><a class="pt" href="../piece/numpy-shape-axes.html"><div class="frame sm"><img src="../../pieces/numpy-shape-axes/thumb.png" alt="" loading="lazy" decoding="async"></div><span class="cap">2차원 배열을 axis 0·1로 접어 무엇이 남는지 보이는 도해</span><code>numpy-shape-axes</code></a><a class="pt" href="../piece/numpy-slicing-view.html"><div class="frame sm"><img src="../../pieces/numpy-slicing-view/thumb.png" alt="" loading="lazy" decoding="async"></div><span class="cap">배열 슬라이스의 뷰와 복사</span><code>numpy-slicing-view</code></a><a class="pt" href="../piece/numpy-vectorize-loop.html"><div class="frame sm"><img src="../../pieces/numpy-vectorize-loop/thumb.png" alt="" loading="lazy" decoding="async"></div><span class="cap">원소 순회와 배열 곱셈</span><code>numpy-vectorize-loop</code></a></div></div></section>
+<div class="vend"></div>
+</div>
+</main>
+<footer class="foot"><div class="wrap footin"><span>awesome-ai-infographics</span><span class="fl"><a href="../../index/lite.json">index/lite.json</a><a href="../../index/routes.json">index/routes.json</a><a href="../../index.json">index.json</a></span></div></footer>
+<script src="../assets/app.js"></script>
+</body></html>

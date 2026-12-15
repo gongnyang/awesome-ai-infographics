@@ -1,8 +1,8 @@
 {
   "slug": "block-agenda-steps",
   "id": "P131",
-  "ko": "시간 배분 블록 목차",
-  "en": "Block agenda steps",
+  "ko": "목차 표와 시간축 구간 막대를 한 줄씩 맞춘 강의 목차",
+  "en": "Editorial agenda table with time-axis intervals",
   "kind": "타임라인(구간 막대)",
   "answers": [
     "일정",
@@ -10,15 +10,16 @@
   ],
   "expression": [
     "한 곳 강조",
-    "큰 숫자"
+    "채움과 윤곽",
+    "직접 라벨"
   ],
   "shape": "intervals",
   "domain": "education",
-  "focus_device": "지금 장 노랑 블록",
-  "dataShape": "{title,kicker,note,unit,now,nowLabel,chapters:[{label,minutes}] 3-7개} · now는 1부터 세는 지금 장",
-  "oneLiner": "한 회차 강의를 장마다 배정 시간 폭의 계단 블록으로 세우고 지금 장을 노랑 블록과 큰 분 숫자로 짚는다.",
+  "focus_device": "지금 장의 채운 구간 막대와 굵은 장 이름",
+  "dataShape": "{title,kicker,note,chartTitle?,unit,now,nowLabel?,chapters:[{label,minutes}] 3~7개} · now는 1부터 세는 지금 장. 지난 장 회색 채움, 남은 장 윤곽",
+  "oneLiner": "왼쪽 목차 표(순서, 장, 시작, 시간)와 오른쪽 시간축 구간 막대를 같은 줄에 맞추고 지금 장 하나만 채워 짚는다.",
   "useWhen": "한 회차 안 시간 배분과 지금 진행 중인 장을 목차 한 장으로 보일 때",
-  "avoid": "여러 날·달에 걸친 기간이면 block-phase-timeline, 장이 8개 이상이면 쓰지 않음",
+  "avoid": "여러 날이나 달에 걸친 기간이면 block-phase-timeline 사용, 장이 8개 이상일 때",
   "track": "block",
   "family": "chart",
   "motion": "none",

@@ -1,9 +1,9 @@
 {
   "slug": "block-period-shift",
   "id": "P048",
-  "ko": "사건 앞뒤 기간 평균 두 블록",
-  "en": "Before and after period average blocks",
-  "kind": "막대(세로·가로)",
+  "ko": "같은 축 위 사건 전후 월별 막대와 두 기간 평균",
+  "en": "Before and after period averages on a shared monthly axis",
+  "kind": "전후 비교(before/after)",
   "answers": [
     "편차",
     "추이"
@@ -11,16 +11,16 @@
   "expression": [
     "큰 숫자",
     "한 곳 강조",
+    "기준선",
     "주석"
   ],
   "shape": "two-points",
   "domain": "product",
-  "focus_device": "사건 뒤 코발트 블록의 높이",
-  "number_in": "사건 뒤 블록 안 위쪽에 증가율",
-  "dataShape": "{title,kicker,note,unit,valueLabel,before:{label,value},after:{label,value},event:{label,sub}} · 기간 평균 2개, 양수",
-  "oneLiner": "사건 앞뒤 기간 평균을 맞붙은 두 블록의 높이로 세우고 계단 모서리에 사건 표지를 얹는다.",
-  "useWhen": "한 사건 전후로 평균 수준이 얼마나 달라졌는지 한 숫자로 말할 때",
-  "avoid": "월별 모양이 결론이면 line-annotated-event",
+  "focus_device": "1-6단과 7-12단에 나란히 선 두 기간 평균 숫자, 사건 뒤 평균선과 차이 꺾쇠",
+  "dataShape": "{title,kicker,note,unit,valueLabel?,chartTitle?,event:{label},before:{label,value,months?,values?},after:{label,value,months?,values?}} · 기간 평균 2개와 기간별 월 값. values를 빼면 두 숫자만 그림",
+  "oneLiner": "사건 앞뒤 기간 평균을 좌우 대칭 숫자로 세우고 아래 전체 폭에 같은 축 월별 막대, 두 평균선, 차이 꺾쇠를 붙인다.",
+  "useWhen": "한 사건 전후로 평균 수준이 얼마나 달라졌는지 두 숫자와 월별 근거로 한 면에 보일 때",
+  "avoid": "사건 없이 이어지는 추이가 결론이면 line-annotated-event, 비교 대상이 기간이 아니라 두 안이면 block-two-option-verdict",
   "track": "block",
   "family": "chart",
   "motion": "none",

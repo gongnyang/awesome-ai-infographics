@@ -1,0 +1,35 @@
+{
+  "slug": "base-proportional-symbol",
+  "type": "proportional-symbol",
+  "family": "chart",
+  "kind": "비례 면적",
+  "ko": "비례 면적",
+  "en": "Proportional area chart",
+  "aliases": [
+    "면적 비교",
+    "비례 원",
+    "Proportional area chart"
+  ],
+  "oneLiner": "채널별 문의 건수를 원 넓이로 비교한다.",
+  "answers": [
+    "비교"
+  ],
+  "expression": [
+    "값에 비례하는 원 넓이",
+    "공통 밑선"
+  ],
+  "dataShape": "kicker, title, note, rows: [채널, 양수 건수][]",
+  "useWhen": "양이 몇 배 차이 나는지 대략 비교할 때",
+  "avoid": "작은 차이를 읽을 때는 공통 축의 막대 차트 사용",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": "SVG 직접 작성"
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "engine": "svg",
+  "themes": []
+}

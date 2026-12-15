@@ -22,7 +22,7 @@
         "number-with-proof-chips",
         "raw-table-row-flag",
         "definition-box",
-        "oss-echarts-gauge"
+        "base-progress-bar"
       ],
       "examples": [
         {
@@ -44,7 +44,7 @@
         "scale-contrast-small-vs-large",
         "block-cover-number",
         "document-pile-scale",
-        "oss-echarts-gauge"
+        "base-progress-bar"
       ],
       "examples": []
     },
@@ -82,11 +82,11 @@
       "layouts": [],
       "pieces": [
         "marimekko-two-ratios",
-        "block-share-carveout",
         "block-mosaic-two-ratios",
         "block-treemap-slabs",
         "circle-packing",
-        "oss-echarts-treemap"
+        "oss-echarts-treemap",
+        "sunburst-levels"
       ],
       "examples": [
         {
@@ -131,9 +131,9 @@
         "bar-columns-period",
         "bar-stacked-periods",
         "line-short-points",
+        "line-step-change",
         "loss-curve-epochs",
-        "unit-retention-dots",
-        "oss-chartist-line"
+        "base-line-step"
       ],
       "examples": [
         {
@@ -177,10 +177,10 @@
       ],
       "pieces": [
         "pie-few-parts",
+        "block-share-carveout",
         "block-split-two",
         "block-cover-number",
         "kpi-card-hero",
-        "block-columns-share",
         "oss-chartist-pie"
       ],
       "examples": [

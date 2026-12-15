@@ -5,6 +5,10 @@
  * 품목마다 PASS/FAIL 한 줄, 끝줄 `VALIDATE PASS n` 또는 `VALIDATE FAIL 실패수/전체수`. 실패가 있으면 종료 코드 1.
  * build.mjs가 validateAll()을 가져다 씀.
  * routes/<slug>/route.json 도 검사함(validateRoutes, 결과 줄은 routes/<slug>). recipe.json 의 선택 칸 slides·routes·theme·alternates 는 있으면 꼴을 검사.
+ * 차트 사전 검사(validateVocab, main 에서만. build 의 validateAll 에는 안 들어감): 조각마다 vocab/piece-types.json 의 대표 type 이
+ *   vocab/vocab.json 에 있는지, subtypes 가 사전 id 인지, meta.expression 낱말이 vocab/src/expressions.json map 에 있고 표준 어휘(terms)로
+ *   가는지(FAIL). ontology 축 대조: family·answers(위), recipe slides·routes(위), example route·slides[].slide, meta domain·roles(FAIL),
+ *   meta shape 는 WARN(조각 meta 를 이 품목에서 못 고쳐 FAIL 로 올리지 않음). 대표 조각 0개인 종류는 끝줄 앞에 `EMPTY TYPES n: id, …`
  */
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
@@ -285,10 +289,101 @@ export function validateAll(root) {
   return listItems(root).map((item) => validateItem(root, item));
 }
 
+/** 사전·ontology 대조. {errors: Map<'pieces/slug'|'examples/slug', string[]>, warns: string[], empty: string[]} */
+export function validateVocab(root, items) {
+  const errors = new Map();
+  const warns = [];
+  const err = (key, msg) => {
+    if (!errors.has(key)) errors.set(key, []);
+    errors.get(key).push(msg);
+  };
+  const readOpt = (rel) => {
+    const p = path.join(root, rel);
+    if (!existsSync(p)) return null;
+    try {
+      return JSON.parse(readFileSync(p, 'utf8'));
+    } catch (e) {
+      warns.push(`${rel} not JSON: ${e.message}`);
+      return null;
+    }
+  };
+  const vocab = readOpt('vocab/vocab.json');
+  const pieceTypes = readOpt('vocab/piece-types.json');
+  const exprSrc = readOpt('vocab/src/expressions.json');
+  const onto = readOpt('ontology.json');
+  const keysOf = (a) => (Array.isArray(a?.values) ? a.values : Object.keys(a?.values ?? {}));
+  const axis = (k) => (onto?.axes?.[k] ? new Set(keysOf(onto.axes[k])) : null);
+  const shapes = axis('shape');
+  const domains = axis('domain');
+  const roles = axis('role');
+  const routes = axis('route');
+  const slides = axis('slide');
+  const ids = vocab ? new Set(vocab.types.map((t) => t.id)) : null;
+  const terms = vocab ? new Set((vocab.expressions?.terms ?? []).map((t) => t.id)) : null;
+  const exprMap = exprSrc?.map ?? null;
+  const counts = new Map();
+  if (!vocab) warns.push('vocab/vocab.json 없음: 종류·표현 검사 생략');
+  else if (!pieceTypes) warns.push('vocab/piece-types.json 없음: 종류 검사 생략');
+  for (const it of items) {
+    if (!it.meta) continue;
+    const key = `${it.kind}/${it.slug}`;
+    const m = it.meta;
+    if (it.kind === 'pieces') {
+      if (ids && pieceTypes) {
+        const pt = pieceTypes[it.slug];
+        if (!pt) err(key, 'type missing: no entry in vocab/piece-types.json');
+        else {
+          if (!ids.has(pt.type)) err(key, `type not in vocab: ${pt.type}`);
+          else counts.set(pt.type, (counts.get(pt.type) ?? 0) + 1);
+          if (pt.subtypes !== undefined && !Array.isArray(pt.subtypes)) err(key, 'subtypes must be an array');
+          else {
+            const bad = (pt.subtypes ?? []).filter((x) => !ids.has(x));
+            if (bad.length) err(key, `subtypes not in vocab: ${bad.join(', ')}`);
+            if ((pt.subtypes ?? []).includes(pt.type)) err(key, `subtypes repeats type: ${pt.type}`);
+          }
+        }
+      }
+      if (terms && exprMap && Array.isArray(m.expression)) {
+        const unmapped = m.expression.filter((e) => !Object.hasOwn(exprMap, e));
+        if (unmapped.length) err(key, `expression not in vocab map: ${unmapped.join(', ')}`);
+        const off = m.expression.filter((e) => Object.hasOwn(exprMap, e) && exprMap[e] !== null && !terms.has(exprMap[e]));
+        if (off.length) err(key, `expression maps outside vocab terms: ${off.map((e) => `${e}→${exprMap[e]}`).join(', ')}`);
+      } else if ('expression' in m && !Array.isArray(m.expression)) err(key, 'expression must be an array');
+      if (shapes && m.shape !== undefined && !shapes.has(m.shape)) warns.push(`${key}: shape not in ontology axes.shape: ${m.shape}`);
+      if (domains && m.domain !== undefined) {
+        const bad = (Array.isArray(m.domain) ? m.domain : [m.domain]).filter((x) => !domains.has(x));
+        if (bad.length) err(key, `domain not in ontology axes.domain: ${bad.join(', ')}`);
+      }
+      if (roles && m.roles !== undefined) {
+        const bad = (Array.isArray(m.roles) ? m.roles : [m.roles]).filter((x) => !roles.has(x));
+        if (bad.length) err(key, `roles not in ontology axes.role: ${bad.join(', ')}`);
+      }
+    }
+    if (it.kind === 'examples') {
+      if (routes && m.route !== undefined && m.route !== null && !routes.has(m.route)) err(key, `route not in ontology axes.route: ${m.route}`);
+      if (slides && Array.isArray(m.slides)) {
+        const bad = m.slides.map((x) => (typeof x === 'string' ? x : x?.slide)).filter((x) => !slides.has(x));
+        if (bad.length) err(key, `slides not in ontology axes.slide: ${bad.join(', ')}`);
+      }
+    }
+  }
+  const empty = vocab && pieceTypes ? vocab.types.map((t) => t.id).filter((id) => !counts.get(id)) : [];
+  return { errors, warns, empty, checked: Boolean(vocab && pieceTypes) };
+}
+
 function main() {
   const argv = process.argv.slice(2);
   const root = parseRoot(argv);
-  const results = [...validateAll(root), ...validateRoutes(root)];
+  const items = validateAll(root);
+  const vv = validateVocab(root, items);
+  for (const r of items) {
+    const extra = vv.errors.get(`${r.kind}/${r.slug}`);
+    if (extra) {
+      r.errors.push(...extra);
+      r.ok = false;
+    }
+  }
+  const results = [...items, ...validateRoutes(root)];
   const failed = results.filter((r) => !r.ok);
   if (argv.includes('--json')) {
     const out = {
@@ -296,6 +391,8 @@ function main() {
       ok: failed.length === 0,
       total: results.length,
       failed: failed.length,
+      warnings: vv.warns,
+      emptyTypes: vv.empty,
       items: results.map(({ kind, slug, ok, errors }) => ({ kind, slug, ok, errors })),
     };
     console.log(JSON.stringify(out, null, 2));
@@ -303,6 +400,8 @@ function main() {
     for (const r of results) {
       console.log(r.ok ? `PASS ${r.kind}/${r.slug}` : `FAIL ${r.kind}/${r.slug}: ${r.errors.join('; ')}`);
     }
+    for (const w of vv.warns) console.log(`WARN ${w}`);
+    if (vv.checked) console.log(`EMPTY TYPES ${vv.empty.length}: ${vv.empty.join(', ')}`);
     console.log(failed.length ? `VALIDATE FAIL ${failed.length}/${results.length}` : `VALIDATE PASS ${results.length}`);
   }
   process.exitCode = failed.length ? 1 : 0;

@@ -4,17 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>line-many-one-highlight</title>
+<script>(function(){var t=new URLSearchParams(location.search).get('theme');if(t)document.documentElement.setAttribute('data-theme',t);})();</script>
 <style>
   :root {
-    --bg: #FFFFFF;
+    --bg: #F4F4F2;
     --surface: color-mix(in srgb, var(--bg) 95%, var(--ink));
-    --ink: #16141F;
-    --muted: #A9A6B3;
-    --accent: #6B3DF5;
-    --accent-2: #6B3DF5;
+    --ink: #111111;
+    --muted: #A3A3A3;
+    --accent: #111111;
+    --accent-2: #111111;
     --line: 1px;
     --font: "Pretendard", "Pretendard Variable", system-ui, sans-serif;
   }
+  html[data-theme="blue"] { --bg: #F6F9FC; --ink: #0A2540; --muted: #5E6E84; --accent: #1F4FE0; --accent-2: #1F4FE0; }
   * { box-sizing: border-box; margin: 0; }
   html, body { height: 100%; overflow: hidden; background: var(--bg); }
   body { font-family: var(--font); color: var(--ink); -webkit-font-smoothing: antialiased; }
@@ -30,7 +32,7 @@
   }
   html[data-bare] .head, html[data-bare] .foot { display: none; }
   html[data-bare] .stage { padding: 28px 32px; grid-template-rows: 1fr; }
-  .head { margin-bottom: 30px; padding-left: 18px; border-left: calc(var(--line) * 5) solid var(--accent); }
+  .head { margin-bottom: 30px; padding-left: 18px; border-left: calc(var(--line) * 5) solid var(--ink); }
   .kicker {
     font-size: 17px; font-weight: 500;
     color: color-mix(in srgb, var(--ink) 55%, var(--bg));
@@ -56,7 +58,7 @@
   .halo { fill: none; stroke: var(--bg); stroke-width: calc(var(--line) * 9); stroke-linejoin: round; stroke-linecap: round; }
   .name { fill: color-mix(in srgb, var(--ink) 50%, var(--bg)); font-weight: 500; }
   .name.is-focus { fill: var(--accent); font-weight: 750; }
-  .val { fill: color-mix(in srgb, var(--accent) 70%, var(--ink)); font-weight: 600; }
+  .val { fill: var(--ink); font-weight: 600; }
   .lead { stroke: color-mix(in srgb, var(--muted) 55%, var(--bg)); stroke-width: var(--line); fill: none; }
   .lead.is-focus { stroke: var(--accent); }
   .dot { fill: var(--accent); stroke: var(--bg); stroke-width: calc(var(--line) * 2.5); }

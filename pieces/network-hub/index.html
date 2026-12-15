@@ -1,5 +1,7 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>network-hub</title><style>
-:root{--bg:#121523;--ink:#f2f0fa;--muted:#aaaec2;--accent:#b4a0ff;--accent-2:var(--accent);--surface:color-mix(in srgb,var(--bg) 90%,var(--ink));--line:1px;--font:"Pretendard","Pretendard Variable",system-ui,sans-serif}
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>network-hub</title><script>(function(){var q=new URLSearchParams(location.search),h=document.documentElement;['embed','bare','static'].forEach(function(k){if(q.get(k)==='1')h.setAttribute('data-'+k,'');});var t=q.get('theme');if(t)h.setAttribute('data-theme',t);})();</script>
+<style>
+:root{--bg:#F4F4F2;--ink:#111111;--muted:#6B6B6B;--accent:#111111;--accent-2:#6B6B6B;--surface:#D9D9D9;--line:1px;--font:"Pretendard","Pretendard Variable",system-ui,sans-serif}
+html[data-theme="blue"]{--bg:#F6F9FC;--ink:#0A2540;--muted:#5E6E84;--accent:#1F4FE0;--surface:#D3DCE8}
 *{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--font)}.stage{position:absolute;left:50%;top:50%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:46px 62px 29px;gap:22px}.kicker{font-size:16px;font-weight:650;color:var(--muted);margin:0 0 7px}h1{margin:0;line-height:1.25;letter-spacing:-.047em;white-space:nowrap}.plot{position:relative;min-height:0}.plot svg{position:absolute;width:100%;height:100%;font-family:var(--font);font-variant-numeric:tabular-nums}footer{font-size:14px;color:var(--muted)}[data-embed] .stage{padding:14px 20px;gap:8px}[data-bare] .stage{padding:10px 14px;grid-template-rows:1fr}[data-bare] header,[data-bare] footer{display:none}text{letter-spacing:-.025em}
 </style>
 <script data-tokens-override>
@@ -112,7 +114,7 @@ function draw(d,W,H,narrow){
       const y=pos+row*.5;pos+=row;
       const band=Math.min(row*.57,r*.30)*e.v/max;
       const port=cy+(y-cy)*.32;
-      const color=mix(accent,muted,30+65*e.v/max);
+      const color=mix('#3A3A3A',muted,30+65*e.v/max);
       path('M'+cx+' '+port+' C'+(cx+sign*W*.16)+' '+port+' '+(edge-sign*W*.14)+' '+y+' '+edge+' '+y,color,band);
       el('circle',{cx:edge,cy:y,r:Math.max(3,band*.54),fill:color});
       labels.push(()=>label(tx,y,e.key+'  '+fmt(e.v),narrow?18:22,ink,600,anchor,Math.min(tx,W-tx)-3));

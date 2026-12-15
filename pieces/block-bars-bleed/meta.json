@@ -1,23 +1,25 @@
 {
   "slug": "block-bars-bleed",
   "id": "P017",
-  "ko": "판 끝까지 닿는 가로 블록 막대",
-  "en": "Full-bleed horizontal block bars",
+  "ko": "결론 비중 숫자와 판 끝까지 닿는 가로 막대",
+  "en": "Editorial lead share with full-width bars",
   "kind": "막대(세로·가로)",
   "answers": [
-    "비교"
+    "비교",
+    "순위"
   ],
   "expression": [
-    "한 곳 강조",
     "큰 숫자",
-    "직접 라벨"
+    "기준선",
+    "한 곳 강조",
+    "칸 안 값"
   ],
   "shape": "category-value",
   "domain": "it",
-  "focus_device": "판 왼쪽 끝에서 뻗은 노랑 블록 하나",
-  "dataShape": "{title,kicker,note,unit,rows:[{label,value}] 3~5개} · 양수, 정렬은 조각이 함",
-  "oneLiner": "판 왼쪽 끝에서 가로 막대를 뻗어 가장 큰 항목이 오른쪽 끝까지 닿고 나머지는 같은 비율로 짧아지게 그린다.",
-  "useWhen": "3~5개 항목 중 하나가 크기로 압도한다는 것이 결론일 때",
+  "focus_device": "왼쪽 단의 1위 비중 숫자와 채운 1위 막대, 나머지 합계 기준선",
+  "dataShape": "{title,kicker,note,chartTitle?,period?,unit,rows:[{label,value}] 3~5개} · 양수, 정렬은 조각이 함. 1위 비중을 숫자로, 나머지 합계를 기준선으로",
+  "oneLiner": "1위 항목의 비중을 숫자로 세우고 옆에 판 오른쪽 끝까지 뻗는 가로 막대와 눈금, 나머지 합계 기준선을 붙인다.",
+  "useWhen": "3~5개 항목 중 하나가 나머지를 합친 만큼 크다는 것이 결론일 때",
   "avoid": "등수가 결론이면 block-rank-podium, 6개 넘으면 bar-ranked-top-n 사용",
   "track": "block",
   "family": "chart",

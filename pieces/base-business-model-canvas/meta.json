@@ -1,0 +1,36 @@
+{
+  "slug": "base-business-model-canvas",
+  "type": "business-model-canvas",
+  "kind": "비즈니스 모델 캔버스",
+  "family": "infographic",
+  "ko": "공구 대여점의 사업 모델",
+  "en": "Business model canvas",
+  "aliases": [
+    "BMC",
+    "린 캔버스",
+    "Business model canvas"
+  ],
+  "oneLiner": "가치 제안을 중심으로 고객과 운영, 비용과 수익을 아홉 칸에 정리한 사업 모형",
+  "answers": [
+    "개념 비교"
+  ],
+  "expression": [
+    "가운데 가치 제안",
+    "운영과 고객 영역",
+    "하단 재무 영역"
+  ],
+  "dataShape": "blocks: [열, 행, 열 너비, 행 높이, 구성 요소, 내용] 배열. 가로 다섯 칸, 세로 세 칸",
+  "useWhen": "사업의 고객 가치와 이를 뒷받침하는 운영 방식을 함께 검토할 때",
+  "avoid": "수익성의 월별 변화를 분석하려면 손익 추이 차트 사용",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": "SVG 기본형 직접 구현"
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "engine": "svg",
+  "themes": []
+}

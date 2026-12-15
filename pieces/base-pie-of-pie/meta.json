@@ -1,0 +1,36 @@
+{
+  "slug": "base-pie-of-pie",
+  "type": "pie-of-pie",
+  "family": "chart",
+  "kind": "원형 대 원형",
+  "ko": "원형 대 원형",
+  "en": "Pie of pie",
+  "aliases": [
+    "원형 대 원형(엑셀)",
+    "원형 대 가로 막대형(엑셀)",
+    "보조 원형",
+    "Pie of pie"
+  ],
+  "oneLiner": "전체 주문에서 기타로 묶은 항목을 옆 원에 풀어 보인다.",
+  "answers": [
+    "구성"
+  ],
+  "expression": [
+    "기타 조각의 보조 원형",
+    "분해 범위 연결선"
+  ],
+  "dataShape": "kicker, title, note, main, details: [항목, 양수 건수][]",
+  "useWhen": "전체 구성을 유지하면서 작은 항목 묶음의 내역을 보여 줄 때",
+  "avoid": "비슷한 비율을 정밀하게 비교할 때는 정렬한 가로 막대 사용",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": "SVG 직접 작성"
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "engine": "svg",
+  "themes": []
+}

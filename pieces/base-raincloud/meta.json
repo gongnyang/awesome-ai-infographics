@@ -1,0 +1,41 @@
+{
+  "slug": "base-raincloud",
+  "type": "raincloud",
+  "family": "chart",
+  "kind": "레인클라우드",
+  "ko": "레인클라우드",
+  "en": "Raincloud plot",
+  "aliases": [
+    "비구름 그림",
+    "Raincloud plot"
+  ],
+  "oneLiner": "같은 대기 시간 표본의 밀도와 사분위 범위, 개별 관측값을 한 축에 겹쳐 읽는다.",
+  "answers": [
+    "분포"
+  ],
+  "expression": [
+    "반쪽 커널 밀도",
+    "사분위 상자와 중앙값",
+    "개별 관측점"
+  ],
+  "dataShape": "kicker, title, note, groups: [창구, 대기 시간[]] 두 행, domain: [최솟값, 최댓값], bandwidth: 밀도 대역폭",
+  "useWhen": "집단 간 분포 모양과 개별 관측값을 함께 볼 때",
+  "avoid": "표본이 몇 개뿐이면 밀도 추정 대신 점도표 사용",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": "D3 기본 예제 꼴"
+  },
+  "license": "MIT",
+  "credits": [
+    {
+      "title": "D3 7.9.2",
+      "url": "https://github.com/d3/d3",
+      "license": "ISC"
+    }
+  ],
+  "track": "base",
+  "engine": "d3",
+  "themes": []
+}

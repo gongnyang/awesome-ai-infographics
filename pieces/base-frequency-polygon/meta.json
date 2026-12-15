@@ -1,0 +1,35 @@
+{
+  "slug": "base-frequency-polygon",
+  "type": "frequency-polygon",
+  "aliases": [
+    "도수분포다각형(교과)",
+    "Frequency polygon"
+  ],
+  "family": "chart",
+  "kind": "도수분포다각형",
+  "ko": "도수분포다각형",
+  "en": "Frequency polygon",
+  "oneLiner": "같은 폭으로 나눈 구간의 중앙값에 도수를 찍고 이웃한 점을 직선으로 연결함",
+  "answers": [
+    "분포"
+  ],
+  "expression": [
+    "구간 중앙의 점",
+    "도수 연결선",
+    "양 끝을 0에 연결"
+  ],
+  "dataShape": "{kicker, title, note, rows: [[등간격 구간 중앙값, 도수]], axis, unit, ceiling}",
+  "useWhen": "연속 자료의 구간별 빈도와 분포 모양을 읽을 때",
+  "avoid": "구간 폭이 다를 때는 도수밀도 히스토그램을 사용",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": "SVG 기본형 직접 작도"
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "engine": "svg",
+  "themes": []
+}

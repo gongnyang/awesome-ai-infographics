@@ -36,7 +36,7 @@ pieces/<slug>/index.html?embed=1&bare=1&static=1&theme=<테마>#data=<encodeURIC
 | `news` | 흰 지면, 강조는 진분홍 단색 면 | `#FFFFFF` | `#0D2B33` | `#C81E5B` |
 | `plain` | 그림자와 질감이 없는 평면 | `#F4F5F7` | `#111318` | `#2448F5` |
 
-테마 파일은 `kit/themes/<이름>.css`이고 기본은 `fintech`다. 테마를 받는 조각은 228개, 받지 않는 조각은 209개다. 갈래별로 보면 다음과 같다.
+테마 파일은 `kit/themes/<이름>.css`이고 기본은 `fintech`다. 테마를 받는 조각은 228개, 받지 않는 조각은 248개다. 갈래별로 보면 다음과 같다.
 
 | 갈래 | 개수 | `theme=` | `calm=1` | `tokens` |
 |---|---|---|---|---|
@@ -44,7 +44,7 @@ pieces/<slug>/index.html?embed=1&bare=1&static=1&theme=<테마>#data=<encodeURIC
 | 블록 포스터 | 24 | 무시 | 무시 | 받음 |
 | 낱개 표식 | 25 | 무시 | 무시 | 받음 |
 | 덱 인포그래픽 | 48 | 무시 | 무시 | 받음 |
-| 초기 조각 | 112 | 무시 | 무시 | 받음 |
+| 초기 조각 | 151 | 무시 | 무시 | 받음 |
 
 루트의 권장 테마 `a-glow`, `b-fintech`, `c-news`는 위 테마 파일을 가리킨다. `d-block`은 블록 포스터 조각, `e-unit`은 낱개 표식 조각으로 장을 채우라는 뜻이다.
 

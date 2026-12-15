@@ -1,0 +1,35 @@
+{
+  "slug": "base-hive-plot",
+  "type": "hive-plot",
+  "kind": "하이브 플롯",
+  "family": "chart",
+  "ko": "업무 유형과 처리 단계별 작업 연결",
+  "en": "Hive plot",
+  "aliases": [
+    "벌집 축 그림",
+    "Hive plot"
+  ],
+  "oneLiner": "작업 유형마다 축을 두고 같은 기준으로 점을 정렬해 유형 사이의 연결을 보이는 도해",
+  "answers": [
+    "연결"
+  ],
+  "expression": [
+    "유형별 방사 축",
+    "단계별 반지름",
+    "축 사이 곡선"
+  ],
+  "dataShape": "groups: 유형 세 개, nodes: [유형 번호, 단계] 배열, edges: [두 작업의 번호] 배열",
+  "useWhen": "노드의 유형과 순서가 정해져 있고 유형 간 연결을 비교할 때",
+  "avoid": "유형 구분 없이 개별 경로를 따라가려면 노드 연결도 사용",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": "SVG 기본형 직접 구현"
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "engine": "svg",
+  "themes": []
+}

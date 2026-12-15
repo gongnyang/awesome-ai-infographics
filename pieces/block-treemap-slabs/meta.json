@@ -1,8 +1,8 @@
 {
   "slug": "block-treemap-slabs",
   "id": "P074",
-  "ko": "판을 칸 넓이로 나눈 색 면",
-  "en": "Block treemap slabs",
+  "ko": "윤곽 분할 그림과 1위 비중 숫자",
+  "en": "Outlined slice treemap with leader share figure",
   "kind": "트리맵(1단)",
   "answers": [
     "구성",
@@ -10,15 +10,17 @@
   ],
   "expression": [
     "큰 숫자",
-    "한 곳 강조"
+    "한 곳 강조",
+    "직접 라벨",
+    "기준선"
   ],
   "shape": "category-value",
   "domain": "finance",
-  "focus_device": "가장 큰 노랑 면",
-  "dataShape": "{title,kicker,note,unit,rows:[{label,value}] 6-10개} · 양수 금액",
-  "oneLiner": "비용 항목 8개를 금액에 비례한 면으로 판 전체에 나누고 가장 큰 항목을 노랑 면의 큰 몫 숫자로 세운다.",
-  "useWhen": "6-10개 항목의 구성에서 한 항목이 판의 큰 몫을 차지함을 보일 때",
-  "avoid": "6몫까지 한 줄로 읽히면 block-columns-share, 항목 사이 순서·흐름이 중요하면 쓰지 않음",
+  "focus_device": "왼쪽 8단 분할 그림에서 채운 1위 칸과 절반 점선, 오른쪽 단의 비중 숫자",
+  "dataShape": "{title,kicker,note,label?,period?,chartTitle?,unit,mark?,markLabel?,rows:[{label,value}] 5~10개} · 양수 금액, 정렬은 조각이 함",
+  "oneLiner": "1위를 한 열로, 나머지를 세 열로 쌓은 윤곽 분할 그림을 누적 비중 축 위에 두고 오른쪽 단에 1위 비중 숫자와 근거 줄을 둔다.",
+  "useWhen": "5~10개 항목의 구성에서 한 항목이 전체의 큰 몫을 차지함을 나머지 구성과 함께 보일 때",
+  "avoid": "6몫까지 한 줄로 읽히면 block-columns-share, 항목 사이 순서가 중요하면 block-share-carveout",
   "track": "block",
   "family": "chart",
   "motion": "none",

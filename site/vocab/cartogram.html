@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<script>(function(){var l='ko';try{var q=new URLSearchParams(location.search).get('lang');if(q==='ko'||q==='en'){l=q;localStorage.setItem('av-lang',q)}else if(localStorage.getItem('av-lang')==='en')l='en'}catch(e){}document.documentElement.dataset.lang=l;document.documentElement.lang=l})()</script>
+<title>카토그램 · Awesome AI Infographics</title><meta name="description" content="지역 면적을 실제 땅 넓이 대신 인구나 득표 같은 값에 비례하게 키우거나 줄여 모양을 바꾼 지도">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/site.css">
+</head><body>
+<a class="skip" href="#main"><span lang="ko">본문으로</span><span lang="en">Skip to content</span></a>
+<header class="top"><div class="wrap topin">
+<a class="brand" href="../index.html"><span class="gn" aria-label="GNWORKS"><i aria-hidden="true"></i>GNWORKS</span><span class="bname">AWESOME AI INFOGRAPHICS</span></a>
+<nav aria-label="사이트"><a href="../pieces.html"><span lang="ko">조각</span><span lang="en">Pieces</span></a><a href="../recipes.html"><span lang="ko">조합</span><span lang="en">Recipes</span></a><a href="../layouts.html"><span lang="ko">배치</span><span lang="en">Layouts</span></a><a href="../examples.html"><span lang="ko">예시</span><span lang="en">Examples</span></a><a href="../vocab.html" class="on" aria-current="page"><span lang="ko">사전</span><span lang="en">Dictionary</span></a><a href="../index.html#routes"><span lang="ko">장표 루트</span><span lang="en">Routes</span></a><a href="../for-agents.html"><span lang="ko">에이전트용 안내</span><span lang="en">For agents</span></a></nav><button class="lang" type="button" aria-label="언어 전환 / language"></button>
+</div></header>
+<main id="main">
+<div class="wrap">
+<p class="crumb"><a href="../vocab.html"><span lang="ko">사전</span><span lang="en">Dictionary</span></a> / <a href="../vocab.html#g-12">공간</a></p>
+<header class="dhead"><h1>카토그램</h1><p class="sub"><span>Cartogram</span><code>cartogram</code></p><p class="one-big">지역 면적을 실제 땅 넓이 대신 인구나 득표 같은 값에 비례하게 키우거나 줄여 모양을 바꾼 지도</p></header>
+<section class="rows vrows">
+<div class="r"><div class="k"><span lang="ko">다른 이름</span><span lang="en">Other names</span></div><div><p>변량 비례도 · 면적 비례 지도 · 왜곡 지도 · Cartogram · Scaled cartogram · Value-by-area map · Area cartogram</p></div></div>
+
+<div class="r"><div class="k"><span lang="ko">전하는 말</span><span lang="en">What it says</span></div><div><p>땅 넓이를 빼고 봤을 때 지역마다 값으로 얼마나 큰 몫을 차지하는지</p></div></div>
+<div class="r"><div class="k"><span lang="ko">시각 부호화</span><span lang="en">Encoding</span></div><div><div class="tbl vtbl"><table><thead><tr><th><span lang="ko">시각 채널</span><span lang="en">Channel</span></th><th><span lang="ko">나타내는 것</span><span lang="en">Means</span></th></tr></thead><tbody><tr><td>지역 면적</td><td>그 지역의 값</td></tr><tr><td>상대 위치와 이웃 관계</td><td>실제 지리 배치(대략 유지)</td></tr><tr><td>색</td><td>두 번째 변수(득표 정당 등)</td></tr></tbody></table></div></div></div>
+<div class="r"><div class="k"><span lang="ko">데이터</span><span lang="en">Data</span></div><div><p>지역별 값 1개(인구, 의석, GDP 등). 지역 10-250개</p></div></div>
+<div class="r"><div class="k"><span lang="ko">쓸 때</span><span lang="en">Use when</span></div><div><ul class="vl"><li>총선 결과를 땅 넓이가 아닌 인구나 의석 비중으로 보일 때</li><li>국가별 GDP나 탄소 배출 몫을 세계 지도로 보일 때</li></ul></div></div>
+<div class="r"><div class="k"><span lang="ko">피할 때와 대안</span><span lang="en">Avoid when</span></div><div><ul class="vl"><li>독자가 원래 지도 모양을 잘 몰라 변형을 못 알아볼 때<span class="alt"><span lang="ko">대안</span><span lang="en">Instead</span> <a href="../vocab/tile-grid-map.html">타일 격자 지도</a></span></li><li>지역별 정확한 값 비교가 목적일 때<span class="alt"><span lang="ko">대안</span><span lang="en">Instead</span> <a href="../vocab/bar-horizontal.html">가로 막대 그래프</a></span></li></ul></div></div>
+<div class="r"><div class="k"><span lang="ko">유리한 점</span><span lang="en">Strengths</span></div><div><ul class="vl"><li>넓지만 인구 적은 지역이 크게 보이는 보통 지도의 착시를 바로잡음</li><li>부풀거나 쪼그라든 모양에서 값의 몰림이 드러남</li></ul></div></div>
+<div class="r"><div class="k"><span lang="ko">흔한 잘못</span><span lang="en">Pitfalls</span></div><div><ul class="vl"><li>모양이 많이 일그러져 어느 지역인지 못 알아봄</li><li>면적 비교라 비슷한 값끼리 차이를 못 읽음</li></ul></div></div>
+<div class="r"><div class="k"><span lang="ko">표현법</span><span lang="en">Expression</span></div><div><ul class="vl"><li>주요 지역에 이름을 직접 적음</li><li>원래 지도를 작게 옆에 둠</li><li>면적이 무슨 값인지와 단위를 제목 아래에 적음</li></ul></div></div>
+<div class="r"><div class="k"><span lang="ko">부위</span><span lang="en">Parts</span></div><div><div class="tags vtags"><span>변형된 지역 면</span><span>지역 라벨</span><span>원래 지도 참고 그림</span><span>색 범례</span></div></div></div>
+</section>
+<section class="vpieces" aria-labelledby="h-vp"><h2 class="sh" id="h-vp"><span lang="ko">이 종류의 조각</span><span lang="en">Pieces of this type</span></h2><div class="vp"><p class="k"><span lang="ko">대표 종류</span><span lang="en">Main type</span> 1</p><div class="plist"><a class="pt" href="../piece/cartogram-dorling.html"><div class="frame sm"><img src="../../pieces/cartogram-dorling/thumb.png" alt="" loading="lazy" decoding="async"></div><span class="cap">지역 위치 원, 크기 = 값</span><code>cartogram-dorling</code></a></div></div></section>
+<div class="vend"></div>
+</div>
+</main>
+<footer class="foot"><div class="wrap footin"><span>awesome-ai-infographics</span><span class="fl"><a href="../../index/lite.json">index/lite.json</a><a href="../../index/routes.json">index/routes.json</a><a href="../../index.json">index.json</a></span></div></footer>
+<script src="../assets/app.js"></script>
+</body></html>

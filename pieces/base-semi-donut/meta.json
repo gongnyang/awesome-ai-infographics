@@ -1,0 +1,36 @@
+{
+  "slug": "base-semi-donut",
+  "type": "semi-donut",
+  "kind": "반원 도넛",
+  "family": "chart",
+  "ko": "분과별 대표 의석",
+  "en": "Semi-circle donut",
+  "aliases": [
+    "의석 차트",
+    "반원 차트",
+    "파를리아먼트 차트",
+    "Semi-circle donut"
+  ],
+  "oneLiner": "전체 의석에서 각 분과가 차지하는 비율만큼 반원 띠를 나눈 도표",
+  "answers": [
+    "구성"
+  ],
+  "expression": [
+    "반원 띠",
+    "중심각 비례"
+  ],
+  "dataShape": "rows: [분과명, 의석 수] 배열",
+  "useWhen": "소수 집단의 의석 구성과 전체 규모를 함께 보일 때",
+  "avoid": "의석 차이가 작으면 공통 축의 막대 차트 사용",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": "SVG 기본형 직접 구현"
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "engine": "svg",
+  "themes": []
+}

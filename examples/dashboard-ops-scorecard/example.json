@@ -4,10 +4,10 @@
   "route": "dashboard",
   "ko": "물류 운영 주간 성적표 대시보드",
   "en": "Logistics operations weekly scorecard dashboard",
-  "oneLiner": "가상 물류 회사 운영팀이 매주 보는 흰 지면 성적표. 입고·보관·출고·배송 4개 영역을 한 줄씩 처리량, 핵심 지표, 품질, 12주 추이로 견주고, 목표에 못 미친 배송 정시율을 일별 관리도와 늦은 배송 원인 파레토로 이어서 짚음.",
-  "theme": "news",
+  "oneLiner": "가상 물류회사 물류운영팀이 매주 보는 흑백 성적표. 머리에 기준 기간·갱신 시각과 드롭다운 필터 6개, OTIF·OT·IF·출고·실패·리드타임 지표 줄, 4주 일별 출고와 OTIF 목표 대비 차이, 운송사별 OTIF, 노선별 실적·목표·차이 표, 실패 사유를 한 화면에 둠. 그림은 조각 대신 파일 안 SVG로 그림.",
+  "theme": "fintech",
   "uses": {
-    "pieces": ["line-control-band", "pareto-cumulative"],
+    "pieces": [],
     "layouts": [],
     "recipes": []
   }

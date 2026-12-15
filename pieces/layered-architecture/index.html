@@ -4,17 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>layered-architecture</title>
+<script>(function(){var t=new URLSearchParams(location.search).get('theme');if(t)document.documentElement.setAttribute('data-theme',t);})();</script>
 <style>
   :root {
-    --bg: #F3F5F9;
-    --ink: #121826;
-    --muted: #6B7587;
-    --accent: #6E56CF;
-    --accent-2: #6E56CF;
+    --bg: #F4F4F2;
+    --ink: #111111;
+    --muted: #6B6B6B;
+    --accent: #111111;
+    --accent-2: #111111;
     --surface: color-mix(in srgb, var(--bg) 93%, var(--ink));
     --line: 1.25px;
     --font: "Pretendard", "Pretendard Variable", system-ui, sans-serif;
   }
+  html[data-theme="blue"] { --bg: #F6F9FC; --ink: #0A2540; --muted: #5E6E84; --accent: #1F4FE0; --accent-2: #1F4FE0; }
   * { box-sizing: border-box; margin: 0; }
   html, body { height: 100%; overflow: hidden; background: var(--bg); }
   body { font-family: var(--font); color: var(--ink); -webkit-font-smoothing: antialiased; }
@@ -46,14 +48,14 @@
   .band { fill: var(--surface); }
   .band.is-focus { fill: color-mix(in srgb, var(--accent) 9%, var(--bg)); stroke: var(--accent); stroke-width: calc(var(--line) * 1.4); }
   .card { fill: var(--bg); stroke: color-mix(in srgb, var(--muted) 38%, var(--bg)); stroke-width: var(--line); }
-  .card.is-focus { fill: var(--bg); stroke: color-mix(in srgb, var(--accent) 70%, var(--bg)); stroke-width: calc(var(--line) * 1.2); }
+  .card.is-focus { fill: var(--bg); stroke: color-mix(in srgb, var(--ink) 70%, var(--bg)); stroke-width: calc(var(--line) * 1.2); }
   .card-t { fill: var(--ink); font-weight: 600; }
-  .card-t.is-focus { fill: color-mix(in srgb, var(--accent) 80%, var(--ink)); }
+  .card-t.is-focus { fill: var(--ink); }
   .lname { fill: var(--ink); font-weight: 700; letter-spacing: -0.01em; }
   .lname.is-focus { fill: var(--accent); }
   .ldesc { fill: color-mix(in srgb, var(--ink) 55%, var(--bg)); }
   .lidx { fill: color-mix(in srgb, var(--muted) 70%, var(--bg)); font-weight: 600; letter-spacing: 0.06em; }
-  .lidx.is-focus { fill: var(--accent); }
+  .lidx.is-focus { fill: var(--ink); }
   .tick { fill: var(--accent); }
   .link { fill: none; stroke: color-mix(in srgb, var(--ink) 55%, var(--bg)); stroke-width: var(--line); }
   .link-head { fill: color-mix(in srgb, var(--ink) 55%, var(--bg)); }

@@ -5,7 +5,9 @@
  * 읽는 것: index.json(조각·조합·배치·예시), index/routes.json(루트와 장 순서), ontology.json(장 유형 이름),
  *   kit/themes/*.css(테마 색), LICENSE(라이선스 이름), scripts/find.mjs 실행 결과(SKILL.md 출력 예).
  * 만드는 것: SKILL.md, README.md, README.ko.md, ATTRIBUTIONS.md,
- *   references/catalog.md, decision-table.md, recipes.md, layouts.md, routes.md, embedding.md
+ *   references/catalog.md, decision-table.md, recipes.md, layouts.md, routes.md, embedding.md,
+ *   references/vocabulary.md(차트 사전 목차), references/vocabulary/<갈래>.md, references/chart-parts.md
+ *   (사전 셋은 vocab/vocab.json, vocab/piece-types.json 이 있을 때만)
  * 개수는 전부 색인에서 셈. 정렬을 고정하고 날짜를 넣지 않아 같은 입력이면 같은 파일이 나옴.
  * LICENSE, SPEC.md는 손으로 쓰는 파일이라 만들지 않음.
  * 끝줄: DOCS <파일 수> files (pieces n recipes n layouts n examples n routes n)
@@ -14,7 +16,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { pieceQuestions } from './build-routes.mjs';
+import { pieceQuestions, readPieceTypeNames, splitSlideKo } from './build-routes.mjs';
 
 const SIBLING_URL = 'https://github.com/gongnyang/awesome-ai-motion';
 const ZTD_URL = 'https://github.com/Junhan2/ztd-charts';
@@ -272,6 +274,35 @@ const GEN = '<!-- 생성 문서. node scripts/build-docs.mjs 로 다시 만든�
 const GEN_REF = '색인에서 `scripts/build-docs.mjs`로 만든 문서다. 손으로 고치지 않는다.';
 
 // ---------- SKILL.md ----------
+// 맨 위 사용 규칙. 부품 정의는 vocab.json repoParts 를 줄여 씀. 20줄 안
+function usageRules() {
+  const bad = vTypes.filter((t) => t.discouraged).map((t) => t.ko);
+  const out = [
+    '## 사용 규칙',
+    '',
+    '- 다섯 부분',
+    '  - 조각 `pieces/`: 그림 1개짜리 HTML. 주소 끝 `#data=`로 데이터를 받음. 그림 하나가 필요할 때 iframe으로 끼움',
+    '  - 조합 `recipes/`: 배치 1개의 칸마다 조각을 끼운 16:9 장 한 장의 본보기. 끼우는 방식을 그대로 따르고 데이터만 바꿈',
+    '  - 배치 `layouts/`: 16:9 한 장의 칸 나누기. 맞는 조합이 없는 장을 새로 짤 때 씀',
+    '  - 루트 `routes/`: 덱 용도마다 독자, 권장 테마, 장 유형 순서를 정한 입구. 덱을 만들 때 가장 먼저 고름',
+    '  - 예시 `examples/`: 완성 대시보드와 완성 덱. 화면 짜임과 덱 흐름의 본보기',
+    '- 찾는 순서',
+    '  1. 장 유형이 정해졌으면 루트: `node scripts/find.mjs --route <slug>`, 장 하나는 `--slide <slug>`',
+    '  2. 말할 것이 정해졌으면 종류 이름으로 조각: `node scripts/find.mjs --type <이름>`',
+    '  3. 한 장에 조각이 여럿이면 조합을 본보기로 삼고, 맞는 조합이 없으면 배치 칸에 조각을 넣음',
+  ];
+  if (vocab) {
+    out.push('- 종류 이름은 [차트 사전](references/vocabulary.md)이 정본. 실무 별칭이나 영어 이름으로 찾아도 같은 종류');
+    if (bad.length) out.push(`- 비권장 종류(${bad.join(', ')})는 쓰지 않고 사전에 적힌 대안을 씀`);
+  }
+  out.push(
+    '- 색은 흑백이 기본. 강조는 `?theme=blue`로 한 장에 1곳만 줌',
+    ...(vocab ? ['- 그림 안 부분 이름과 레포 부품 이름: [references/chart-parts.md](references/chart-parts.md)'] : []),
+    '',
+  );
+  return out;
+}
+
 function skill() {
   const routesOut = runFind(['--routes']);
   const routeOut = runFind(['--route', DEMO_ROUTE]);
@@ -289,7 +320,7 @@ function skill() {
   const out = [
     '---',
     `name: ${SKILL_NAME}`,
-    `description: HTML 덱이나 대시보드를 만들기 전에 가져다 쓰는 시각화 모음. 덱이면 루트로 장 순서와 장마다 조합을 받고, 대시보드면 dashboard 루트와 예시 대시보드를 본보기로 삼고, 그림 1개면 질문·데이터 꼴·낱말로 조각을 찾는다. 조각은 iframe으로 끼우고 #data=로 자기 데이터를 넘긴다. 슬라이드 덱, 보고서 장표, 운영 대시보드, 차트·도해 고르기에 쓴다. A collection of visualization pieces to pull from before building an HTML deck or dashboard: get a slide order and per-slide recipes from a route, then embed pieces by iframe and pass your own data in the #data= hash.`,
+    `description: HTML 덱이나 대시보드를 만들기 전에 가져다 쓰는 시각화 모음. 덱이면 루트로 장 순서와 장마다 조합을 받고, 대시보드면 dashboard 루트와 예시 대시보드를 본보기로 삼고, 그림 1개면 차트 종류 이름·질문·데이터 꼴·낱말로 조각을 찾는다. 조각은 iframe으로 끼우고 #data=로 자기 데이터를 넘긴다. 슬라이드 덱, 보고서 장표, 운영 대시보드, 차트·도해 고르기에 쓴다. A collection of visualization pieces to pull from before building an HTML deck or dashboard: get a slide order and per-slide recipes from a route, then embed pieces by iframe and pass your own data in the #data= hash.`,
     '---',
     '',
     GEN,
@@ -298,7 +329,8 @@ function skill() {
     '',
     countLine('ko'),
     '',
-    'HTML 덱이나 대시보드를 만들 때 그림을 새로 그리기 전에 여기서 찾는다. 조각은 빌드 없이 열리는 HTML 파일 1개이고, 주소 끝 `#data=`로 데이터를 받아 그린다. 명령은 레포 루트에서 Node.js로 돌린다. 의존성은 없다.',
+    ...usageRules(),
+    'HTML 덱이나 대시보드를 만들 때 그림을 새로 그리기 전에 여기서 찾는다. 명령은 레포 루트에서 Node.js로 돌린다. 의존성은 없다.',
     '',
     '## 길 고르기',
     '',
@@ -312,7 +344,7 @@ function skill() {
     '',
     '1. `--routes`로 덱 용도(루트)를 고른다.',
     '2. `--route <slug>`로 장 순서와 장마다 조합·대안 조각을 받는다.',
-    '3. 장마다 조합 `recipes/<slug>/index.html`을 본보기로 연다. 그 파일이 조각을 iframe으로 끼우는 방식을 그대로 따르고 데이터만 바꾼다.',
+    '3. 장마다 조합 `recipes/<slug>/index.html`을 본보기로 연다.',
     '4. 조각의 데이터 키는 `--piece <slug>`로 확인한다.',
     '',
     '```text',
@@ -354,18 +386,17 @@ function skill() {
     '',
     '- 주소 꼴: `pieces/<slug>/index.html?embed=1&bare=1&static=1&theme=<테마>#data=<encodeURIComponent(JSON)>`',
     '- `embed=1` 창에 맞춤, `bare=1` 조각 제목·각주 숨김(장 제목은 덱이 쓴다), `static=1` 움직임 없이 끝 상태.',
-    `- 테마는 ${themeNames.map(code).join(', ')} ${themeNames.length}개다. 테마를 받는 조각은 ${themedCount}개이고 \`--piece\` 출력의 끼우는 주소에 \`theme=\`이 붙어 나온다. 나머지(${otherGroups})는 \`theme=\`을 무시한다.`,
+    `- 테마는 ${themeFiles.map(code).join(', ')} ${themeFiles.length}개다. 테마를 받는 조각은 ${themedCount}개이고 \`--piece\` 출력의 끼우는 주소에 \`theme=\`이 붙어 나온다. 나머지(${otherGroups})는 \`theme=\`을 무시한다.`,
     '- 색은 `#data=` 객체의 `tokens`로 덮는다. 예: `{"tokens": {"--bg": "#FFFFFF"}}`. 한 장의 조각에는 같은 값을 넣고, `--bg`를 바꾸면 `--ink`와 `--muted`도 같이 바꾼다.',
     '- 보조 칸의 강조는 가라앉힌다. 테마를 받는 조각은 `calm=1`(또는 데이터 `"calm": true`), 나머지는 `tokens`의 `--accent`를 `--muted`와 같은 회색으로 준다.',
     '- 자세한 옵션과 코드 예는 [references/embedding.md](references/embedding.md).',
     '',
     '## 지킬 것',
     '',
-    '1. 한 장에 강조는 1곳이다. 주인공 칸 하나만 강조색을 쓰고 나머지 칸은 근거로 둔다.',
-    '2. 숫자는 서로 맞아야 한다. 장 제목, 옆 글, 조각 안 숫자를 데이터 하나에서 계산해 넣는다. 부분의 합은 전체와 같고, 표지 숫자와 본문 숫자가 같다.',
-    '3. 제목은 측정 항목 이름이 아니라 결론 문장으로 쓴다. 단위와 출처는 각주에 둔다.',
-    '4. 조각에 든 예시 데이터는 지어낸 값이다. 자기 데이터로 바꾼다.',
-    '5. 데이터가 조각의 `dataShape` 범위를 벗어나거나 `avoid`에 걸리면 다른 조각을 고른다.',
+    '1. 숫자는 서로 맞아야 한다. 장 제목, 옆 글, 조각 안 숫자를 데이터 하나에서 계산해 넣는다. 부분의 합은 전체와 같고, 표지 숫자와 본문 숫자가 같다.',
+    '2. 제목은 측정 항목 이름이 아니라 결론 문장으로 쓴다. 단위와 출처는 각주에 둔다.',
+    '3. 조각에 든 예시 데이터는 지어낸 값이다. 자기 데이터로 바꾼다.',
+    '4. 데이터가 조각의 `dataShape` 범위를 벗어나거나 `avoid`에 걸리면 다른 조각을 고른다.',
     '',
     '## 하지 말 것',
     '',
@@ -376,6 +407,7 @@ function skill() {
     '',
     '## 더 읽을 것',
     '',
+    ...(vocab ? [`- [references/vocabulary.md](references/vocabulary.md): 차트 사전. 종류 ${vTypes.length}개의 이름, 다른 이름, 정의, 쓸 때, 표현법`, '- [references/chart-parts.md](references/chart-parts.md): 부위, 표현 낱말, 레포 부품 이름'] : []),
     `- [references/routes.md](references/routes.md): 루트 ${routes.length}개의 장 순서와 조합`,
     '- [references/decision-table.md](references/decision-table.md): 하려는 말에서 장 유형, 조합, 조각으로',
     '- [references/recipes.md](references/recipes.md): 조합 전체와 칸마다 조각',
@@ -687,10 +719,18 @@ function readme(lang) {
 }
 
 // ---------- references/routes.md ----------
+// 루트 문서의 조각 표기: 사전 종류 이름(slug). 루트 README 와 같은 원본(build-routes.mjs readPieceTypeNames)
+const routeTypeNames = readPieceTypeNames(OUT);
+const routePieceLink = (s) => {
+  const p = pieceMap.get(s);
+  const label = routeTypeNames.has(s) ? `${cell(routeTypeNames.get(s))}(${s})` : s;
+  return p ? `[${label}](../${dirOf(p.files)}/index.html)` : label;
+};
+
 function routesDoc() {
   const out = ['# 루트 · Routes', '', GEN_REF, ''];
   out.push(
-    `루트는 덱 용도마다 정한 장 순서다. 장마다 조합(배치 1개와 조각 여러 개)과 대안 조각 후보가 있다. 같은 내용을 \`node scripts/find.mjs --route <slug>\`로 볼 수 있다. 루트 ${routes.length}개.`,
+    `루트는 덱 용도마다 정한 장 순서다. 장마다 조합(배치 1개와 조각 여러 개)과 대안 조각 후보가 있다. 같은 내용을 \`node scripts/find.mjs --route <slug>\`로 볼 수 있다. 루트 ${routes.length}개. 대안 조각은 사전 종류 이름(조각 slug) 꼴이고 종류 정의는 [차트 사전](vocabulary.md)에 있다.`,
     '',
   );
   out.push('| 루트 | 이름 | 독자 | 권장 테마 | 장 수 | 예시 |', '|---|---|---|---|---|---|');
@@ -711,11 +751,12 @@ function routesDoc() {
     if ((r.examples ?? []).length) out.push(`- 예시: ${r.examples.map((s) => exampleLink(s, '../')).join(' ')}`);
     out.push(`- 장 순서 파일: [routes/${r.slug}/README.md](../routes/${r.slug}/README.md)`);
     out.push('');
-    out.push('| 순서 | 장 유형 | 뜻 | 조합 | 대안 조각 |', '|---|---|---|---|---|');
+    out.push('| 순서 | 장 유형 | 하려는 말 | 조합 | 대안 조각 |', '|---|---|---|---|---|');
     r.slides.forEach((s, i) => {
+      const { name, says } = splitSlideKo(s.ko ?? slideKo[s.slide] ?? s.slide);
       const rs = (s.recipes ?? []).map((x) => recipeAnchor(x, 'recipes.md')).join('<br>') || '-';
-      const ps = (s.pieces ?? []).map((x) => pieceLink(x, '../')).join(' ') || '-';
-      out.push(`| ${i + 1} | ${code(s.slide)} | ${cell(s.ko ?? slideKo[s.slide])} | ${rs} | ${ps} |`);
+      const ps = (s.pieces ?? []).map((x) => routePieceLink(x)).join('<br>') || '-';
+      out.push(`| ${i + 1} | ${cell(name || s.slide)} ${code(s.slide)} | ${cell(says) || '-'} | ${rs} | ${ps} |`);
     });
     out.push('');
   }
@@ -1021,6 +1062,28 @@ function embeddingDoc() {
 }
 
 // ---------- ATTRIBUTIONS.md ----------
+// 차트 사전 조사 체계 절. 사전 항목의 sources 에 실린 체계만, 실린 항목 수와 함께
+function vocabSourcesSection() {
+  if (!vocab) return [];
+  const used = VOCAB_SOURCES.filter(([abbr]) => vSourceCount(abbr) > 0);
+  if (!used.length) return [];
+  return [
+    '<a id="vocab-sources"></a>',
+    '',
+    '## 차트 사전 조사 체계 · Chart vocabulary sources',
+    '',
+    '- [차트 사전](references/vocabulary.md)의 종류 이름, 다른 이름, 갈래는 아래 분류 체계를 조사해 정함',
+    '- 정의, 전하는 말, 쓸 때 같은 사전 글은 체계의 문장을 옮기지 않고 우리 말로 다시 씀',
+    '',
+    'The chart vocabulary drew type names, aliases and groupings from the taxonomies below. Definitions and usage notes were rewritten in our own words, not copied.',
+    '',
+    '| 약칭 · Key | 체계 · Taxonomy | 사전 항목 수 · Entries |',
+    '|---|---|---|',
+    ...used.map(([abbr, name, url]) => `| ${abbr} | [${cell(name)}](${url}) | ${vSourceCount(abbr)} |`),
+    '',
+  ];
+}
+
 function attributions() {
   const out = [
     GEN,
@@ -1036,6 +1099,7 @@ function attributions() {
     '',
     `- [ztd-charts](${ZTD_URL}) (MIT): 차트 종류 분류를 참고했다. Referenced for the chart type taxonomy.`,
     '',
+    ...vocabSourcesSection(),
     '## 조각별 출처 · Sources cited by pieces',
     '',
   ];
@@ -1098,6 +1162,191 @@ function attributions() {
   return out;
 }
 
+// ---------- 차트 사전: references/vocabulary.md, references/vocabulary/<갈래>.md, references/chart-parts.md ----------
+// 원본 vocab/vocab.json(build-vocab.mjs 생성)과 vocab/piece-types.json(조각 → 대표·부 종류). 글은 그대로 옮기고 더하지 않음
+const vocab = readJson('vocab/vocab.json', null);
+const pieceTypesFile = readJson('vocab/piece-types.json', {});
+const vTypes = vocab?.types ?? [];
+const vTypeById = new Map(vTypes.map((t) => [t.id, t]));
+// 갈래 id 가 한글이면 영어 이름으로 파일 이름을 만듦(비교 → comparison)
+const vGroupSlug = (g) => (/^[a-z0-9-]+$/.test(g.id) ? g.id : String(g.en).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''));
+const vGroups = (vocab?.groups ?? []).map((g) => ({ ...g, slug: vGroupSlug(g), types: vTypes.filter((t) => t.group === g.id) }));
+const vGroupOfType = new Map(vGroups.flatMap((g) => g.types.map((t) => [t.id, g])));
+// 조각 → 종류. piece-types.json 을 먼저(루트 README 와 같은 원본), 없으면 색인 칸
+const pieceTypeOf = (p) => pieceTypesFile[p.slug] ?? { type: p.type ?? null, subtypes: p.subtypes ?? [] };
+const vMainPieces = new Map();
+const vSubPieces = new Map();
+for (const p of pieces) {
+  const pt = pieceTypeOf(p);
+  if (pt.type) (vMainPieces.get(pt.type) ?? vMainPieces.set(pt.type, []).get(pt.type)).push(p.slug);
+  for (const s of pt.subtypes ?? []) (vSubPieces.get(s) ?? vSubPieces.set(s, []).get(s)).push(p.slug);
+}
+
+// 사전 출처 체계. 이름과 주소는 조사 기록(_survey/vocab/V1-taxonomies.md 가 표)에서 옮김. 약칭은 vocab.json sources 값
+const VOCAB_SOURCES = [
+  ['FT', 'Financial Times Visual Vocabulary', 'https://github.com/Financial-Times/chart-doctor/tree/main/visual-vocabulary'],
+  ['DVP', 'Data Viz Project (Ferdio)', 'https://datavizproject.com/'],
+  ['DVC', 'The Data Visualisation Catalogue', 'https://datavizcatalogue.com/'],
+  ['D2V', 'From Data to Viz', 'https://www.data-to-viz.com/'],
+  ['Abela', 'Chart Chooser (Andrew Abela)', 'https://jsoma.github.io/data-studio-2024/assets/chart-chooser-2020.pdf'],
+  ['Xeno', 'Xenographics', 'https://xeno.graphics/'],
+  ['DW', 'Datawrapper', 'https://www.datawrapper.de/developer/visualization-types'],
+  ['Excel', 'Office 차트 종류', 'https://support.microsoft.com/en-us/office/available-chart-types-in-office-a6187218-807e-4103-9e0a-27cdb19afb90'],
+  ['SmartArt', 'PowerPoint SmartArt 그래픽 선택', 'https://support.microsoft.com/ko-kr/Office/graphics-visuals/choose-a-smartart-graphic'],
+  ['Tableau', 'Tableau 차트 종류 안내', 'https://help.tableau.com/current/pro/desktop/en-us/what_chart_example.htm'],
+  ['PowerBI', 'Power BI 시각화 개요', 'https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualizations-overview'],
+  ['Sheets', 'Google Sheets 차트 종류', 'https://support.google.com/docs/answer/190718?hl=en'],
+  ['ECharts', 'Apache ECharts option series', 'https://echarts.apache.org/en/llms.txt'],
+  ['VegaLite', 'Vega-Lite mark', 'https://vega.github.io/vega-lite/docs/mark.html'],
+  ['Plotly', 'Plotly.js trace 종류', 'https://plotly.com/javascript/reference/'],
+  ['Mermaid', 'Mermaid Diagram Syntax', 'https://mermaid.js.org/intro/'],
+  ['think-cell', 'think-cell 사용 설명서 목차', 'https://www.thinkcell.com/en/resources/manual'],
+  ['Umbrex', "The Busy Consultant's Guide to Quantitative Charts", 'https://umbrex.com/resources/the-busy-consultants-guide-to-quantitative-charts/'],
+  ['생글', '한경 생글생글 수치형 자료는 히스토그램, 범주형은 막대 그래프', 'https://sgsg.hankyung.com/article/2025071120401'],
+  ['ztd', 'ztd-charts', ZTD_URL],
+];
+const vSourceCount = (abbr) => vTypes.filter((t) => (t.sources ?? []).includes(abbr)).length;
+
+// 종류 링크. here 는 지금 쓰는 갈래 파일 slug, 목차(references/)에서는 null
+function typeRef(id, here) {
+  const t = vTypeById.get(id);
+  const g = vGroupOfType.get(id);
+  if (!t || !g) return code(id);
+  const href = here === null ? `vocabulary/${g.slug}.md#${id}` : g.slug === here ? `#${id}` : `${g.slug}.md#${id}`;
+  return `[${t.ko}](${href})`;
+}
+const typeFlags = (t) => {
+  const f = [];
+  if (t.origin === 'own') f.push(t.own ? '고유 종류(이 레포 이름)' : '고유 종류');
+  if (t.discouraged) f.push('비권장');
+  return f;
+};
+const noDot = (s) => String(s ?? '').trim().replace(/\.$/, '');
+
+function typeEntry(t, here) {
+  const out = [`<a id="${t.id}"></a>`, '', `### ${t.ko} / ${t.en}`, ''];
+  const flags = typeFlags(t);
+  out.push(`- id: ${code(t.id)}${flags.length ? ` · ${flags.join(' · ')}` : ''}`);
+  if (t.discouraged) out.push(`- 비권장: ${noDot(t.discouraged.why)}. 대안 ${t.discouraged.use ? typeRef(t.discouraged.use, here) : '없음'}`);
+  out.push(`- 다른 이름: ${[...(t.aliases_ko ?? []), ...(t.aliases_en ?? [])].join(', ') || '없음'}`);
+  out.push(`- 정의: ${t.definition}`);
+  out.push(`- 전하는 말: ${t.says}`);
+  out.push(`- 데이터: ${t.data}`);
+  out.push('', '| 시각 요소 | 뜻 |', '|---|---|');
+  for (const e of t.encoding ?? []) out.push(`| ${cell(e.channel)} | ${cell(e.means)} |`);
+  out.push('');
+  const list = (label, items) => {
+    if (!items?.length) return;
+    out.push(`- ${label}`);
+    for (const x of items) out.push(`  - ${x}`);
+  };
+  list('쓸 때', t.useWhen);
+  if (t.avoidWhen?.length) {
+    out.push('- 피할 때와 대안');
+    for (const a of t.avoidWhen) out.push(`  - ${noDot(a.when)}: ${a.use ? typeRef(a.use, here) : '대안 없음'}`);
+  }
+  list('유리한 점', t.strengths);
+  list('흔한 잘못', t.pitfalls);
+  list('표현법', t.expression);
+  if (t.parts?.length) out.push(`- 부위: ${t.parts.join(', ')}`);
+  const main = vMainPieces.get(t.id) ?? [];
+  const sub = (vSubPieces.get(t.id) ?? []).filter((s) => !main.includes(s));
+  out.push(`- 대표 조각(${main.length}): ${main.map((s) => pieceLink(s, '../../')).join(' ') || '없음'}`);
+  if (sub.length) out.push(`- 부 종류로 걸린 조각(${sub.length}): ${sub.map((s) => pieceLink(s, '../../')).join(' ')}`);
+  if (t.sources?.length) out.push(`- 조사 체계: ${t.sources.join(', ')} ([출처](../../ATTRIBUTIONS.md#vocab-sources))`);
+  out.push('');
+  return out;
+}
+
+function vocabGroupDoc(g) {
+  const out = [GEN, '', `# ${g.ko} · ${g.en}`, ''];
+  out.push(`- 종류 ${g.types.length}개. 갈래 목차: [차트 사전](../vocabulary.md)`);
+  out.push(`- 이 갈래의 종류: ${g.types.map((t) => `[${t.ko}](#${t.id})`).join(', ')}`);
+  out.push('');
+  for (const t of g.types) out.push(...typeEntry(t, g.slug));
+  return out;
+}
+
+function vocabularyDoc() {
+  const std = vTypes.filter((t) => t.origin !== 'own').length;
+  const out = [GEN, '', '# 차트 사전 · Chart vocabulary', ''];
+  out.push(
+    `- 종류 ${vTypes.length}개(표준 ${std}, 고유 ${vTypes.length - std}), 갈래 ${vGroups.length}개. 원본은 \`vocab/vocab.json\``,
+    '- 이름으로 찾기: `node scripts/find.mjs --type <이름>`. 대표 이름, 다른 이름, 영어 이름을 받음',
+    '- 항목 칸: 이름(ko / en), 다른 이름, 정의, 전하는 말, 데이터, 시각 부호화, 쓸 때, 피할 때와 대안, 유리한 점, 흔한 잘못, 표현법, 부위, 대표 조각, 부 종류로 걸린 조각',
+    '- 표시: 고유 종류는 조사한 분류 체계 밖에서 이 레포가 더한 종류. 그중 원본 `own` 칸이 참인 종류는 이 레포 이름 표시를 붙임. 비권장은 실무 지침이 피하라는 종류로, 항목에 이유와 대안이 있음',
+    '- 조각은 대표 종류 1개와 부 종류 여러 개를 가짐. 대표 조각 수는 대표로만 셈',
+    '- 그림 안 부분 이름(축, 범례, 주석), 표현 낱말, 레포 부품 이름: [chart-parts.md](chart-parts.md)',
+    '',
+    '## 갈래',
+    '',
+    '| 갈래 | 영어 | 종류 | 파일 |',
+    '|---|---|---|---|',
+  );
+  for (const g of vGroups) {
+    const file = g.types.length ? `[vocabulary/${g.slug}.md](vocabulary/${g.slug}.md)` : '종류 없음';
+    out.push(`| ${cell(g.ko)} | ${cell(g.en)} | ${g.types.length} | ${file} |`);
+  }
+  out.push('', '## 종류 전체', '', '| 종류 | 영어 | 갈래 | 대표 조각 | 표시 |', '|---|---|---|---|---|');
+  for (const g of vGroups) {
+    for (const t of g.types) {
+      out.push(`| ${typeRef(t.id, null)} | ${cell(t.en)} | ${cell(g.ko)} | ${(vMainPieces.get(t.id) ?? []).length} | ${typeFlags(t).join(', ') || '-'} |`);
+    }
+  }
+  out.push('');
+  return out;
+}
+
+function chartPartsDoc() {
+  const parts = vocab?.parts ?? [];
+  const terms = vocab?.expressions?.terms ?? [];
+  const repo = vocab?.repoParts ?? [];
+  const out = [GEN, '', '# 차트 부위와 표현 낱말 · Chart parts and terms', ''];
+  out.push(
+    `- 부위 ${parts.length}개: 그림 한 장 안의 부분 이름. 축, 눈금, 범례, 주석 같은 것`,
+    `- 표현 낱말 ${terms.length}개: 그리는 방식을 가리키는 낱말. 조각 \`meta.json\` 의 \`expression\` 칸 표준 어휘`,
+    `- 레포 부품 ${repo.length}개: 조각, 조합, 배치, 루트, 예시처럼 이 레포를 이루는 품목과 메타 칸 이름`,
+    '- 종류 이름과 정의: [차트 사전](vocabulary.md)',
+    '',
+    '## 1. 부위',
+    '',
+    '| 부위 | 영어 | 다른 이름 | 정의 | 쓰는 곳 | 요령 |',
+    '|---|---|---|---|---|---|',
+  );
+  for (const p of parts) {
+    const alias = [...(p.aliases_ko ?? []), ...(p.aliases_en ?? [])].join(', ') || '-';
+    out.push(`| <a id="part-${p.id}"></a>${cell(p.ko)} | ${cell(p.en)} | ${cell(alias)} | ${cell(p.definition)} | ${cell(p.where)} | ${cell(p.tip)} |`);
+  }
+  out.push('', '## 2. 표현 낱말', '', '| 낱말 | 영어 | 정의 | 예시 조각 | 조각 메타에 쓰인 다른 표기 |', '|---|---|---|---|---|');
+  for (const t of terms) {
+    const ex = String(t.example ?? '');
+    const slug = ex.replace(/^pieces\//, '').replace(/\/$/, '');
+    const exCell = ex ? pieceLink(slug, '../') : '-';
+    out.push(`| ${cell(t.ko)} | ${cell(t.en)} | ${cell(t.definition)} | ${exCell} | ${cell((t.aliases_ko ?? []).join(', ')) || '-'} |`);
+  }
+  out.push('', '## 3. 레포 부품', '', '| 부품 | 영어 | 정의 | 담는 것 | 쓸 때 | 위치 |', '|---|---|---|---|---|---|');
+  for (const r of repo) {
+    out.push(`| <a id="repo-${r.id}"></a>${cell(r.ko)} ${code(r.id)} | ${cell(r.en)} | ${cell(r.definition)} | ${cell(r.holds)} | ${cell(r.usedFor)} | ${cell(r.path)} |`);
+  }
+  const confusing = repo.filter((r) => (r.notes ?? []).length);
+  out.push('', '## 4. 헷갈리는 곳', '');
+  out.push('- 같은 낱말이 다른 뜻으로 쓰이거나 같은 것이 여러 이름으로 불리는 곳. 부품마다 모음', '');
+  for (const r of confusing) {
+    out.push(`### ${r.ko} ${code(r.id)}`, '');
+    for (const n of r.notes) out.push(`- ${n}`);
+    out.push('');
+  }
+  return out;
+}
+
+const vocabDocs = vocab
+  ? [
+      ['references/vocabulary.md', vocabularyDoc()],
+      ...vGroups.filter((g) => g.types.length).map((g) => [`references/vocabulary/${g.slug}.md`, vocabGroupDoc(g)]),
+      ['references/chart-parts.md', chartPartsDoc()],
+    ]
+  : [];
+
 // ---------- 쓰기 ----------
 const written = [
   write('SKILL.md', skill()),
@@ -1110,6 +1359,7 @@ const written = [
   write('references/layouts.md', layoutsDoc()),
   write('references/routes.md', routesDoc()),
   write('references/embedding.md', embeddingDoc()),
+  ...vocabDocs.map(([rel, lines]) => write(rel, lines)),
 ];
 if (!existsSync(path.join(OUT, 'LICENSE'))) console.log('NOTE LICENSE missing (hand-written file)');
 console.log(

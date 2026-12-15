@@ -5,266 +5,548 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>B2B 소프트웨어 영업팀 분기 대시보드</title>
 <style>
-  /* 색은 kit/themes/fintech.css 변수 값을 옮겨 씀 */
+  /* 흑백 기본. ?theme=blue 는 강조 1곳(목표 대비 예측 차이 숫자)만 블루 */
   :root {
-    --bg: #F6F9FC;
-    --panel: #FFFFFF;
-    --ink: #0A2540;
-    --muted: #5E6E84;
-    --label: #425466;
-    --accent: #111111;
-    --mark: #C9D4E3;
-    --mark-strong: #7F95B8;
-    --good: #0E8A5F;
-    --bad: #DF1B41;
-    --panel-shadow: 0 12px 28px -14px rgba(50, 50, 93, .18), 0 0 0 1px rgba(10, 37, 64, .06);
-    --font: "Pretendard Variable", "Pretendard", "Noto Sans CJK KR", system-ui, sans-serif;
-    --pad-x: 32px;
-    --pad-y: 16px;
-    --gap: 12px;
+    --bg: #F4F4F2;
+    --paper: #FFFFFF;
+    --ink: #111111;
+    --ink-2: #4D4D4A;
+    --ink-3: #85857F;
+    --mark-past: #8C8C87;
+    --mark-under: #BDBDB7;
+    --rule: #111111;
+    --hair: #D6D6D0;
+    --grid: #E2E2DC;
+    --hl: #111111;
+    --font: "Pretendard", "Pretendard Variable", "Noto Sans CJK KR", system-ui, sans-serif;
   }
+  html[data-theme="blue"] { --hl: #1F4FE0; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { height: 100%; overflow: hidden; background: var(--bg); }
-  body { font-family: var(--font); color: var(--ink); -webkit-font-smoothing: antialiased; }
+  html, body { background: var(--bg); }
+  body { font-family: var(--font); color: var(--ink); font-size: 12px; line-height: 1.35;
+    -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; word-break: keep-all; }
 
-  /* 무대 1280x720, 창에 비율 유지로 맞춤 */
-  .stage {
-    position: absolute; left: 50%; top: 50%;
-    width: 1280px; height: 720px;
-    transform: translate(-50%, -50%); transform-origin: 50% 50%;
-    background: var(--bg);
-    display: grid; padding: var(--pad-y) var(--pad-x); gap: var(--gap);
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    grid-template-rows: 36px 88px minmax(0, 1.08fr) minmax(0, 1fr) 18px;
+  .page { height: 100vh; min-height: 820px; display: grid; column-gap: 32px; row-gap: 0;
+    grid-template-columns: minmax(0, 1fr) 500px;
+    grid-template-rows: auto auto auto minmax(0, 1fr) auto;
+    grid-template-areas: "head head" "kpi kpi" "team conv" "week deals" "foot foot";
+    padding: 16px 28px 10px; }
+  .page > * { min-width: 0; min-height: 0; }
+
+  /* 머리 */
+  .head { grid-area: head; display: flex; justify-content: space-between; align-items: flex-end; gap: 32px;
+    padding-bottom: 10px; border-bottom: 1px solid var(--rule); }
+  .crumb { font-size: 12px; color: var(--ink-2); }
+  h1 { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.25; margin-top: 2px; }
+  .meta { margin-top: 6px; font-size: 11px; color: var(--ink-2); display: flex; flex-wrap: wrap; gap: 0 14px; }
+  .meta b { font-weight: 600; color: var(--ink); }
+  .filters { display: grid; grid-template-columns: repeat(3, 150px); gap: 6px 10px; flex: none; }
+  .filter { display: flex; flex-direction: column; gap: 2px; }
+  .filter span { font-size: 11px; color: var(--ink-2); }
+  .filter div { height: 24px; padding: 0 22px 0 7px; position: relative; background: var(--paper);
+    border: 1px solid #A3A39D; border-radius: 2px; font-size: 12px; line-height: 22px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .filter div::after { content: "▾"; position: absolute; right: 7px; top: 0; color: var(--ink-2); font-size: 11px; }
+
+  /* 숫자 줄: 왼쪽 분기 목표 진행 막대, 오른쪽 파이프라인·효율 4칸 */
+  .kpis { grid-area: kpi; display: grid; grid-template-columns: minmax(0, 2fr) repeat(4, minmax(0, 1fr)); border-bottom: 1px solid var(--hair); }
+  .kq { padding: 9px 22px 8px 0; }
+  .kq h3, .k h3 { font-size: 12px; font-weight: 700; margin-bottom: 3px; white-space: nowrap; }
+  .kq h3 span, .k h3 span { font-weight: 400; color: var(--ink-2); margin-left: 6px; }
+  .kqrow { display: grid; grid-template-columns: repeat(5, auto); justify-content: space-between; gap: 18px; }
+  .kv b { display: block; font-size: 22px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; white-space: nowrap; }
+  .kv b small { font-size: 12px; font-weight: 500; margin-left: 3px; color: var(--ink-2); letter-spacing: 0; }
+  .kv span { font-size: 11px; color: var(--ink-2); white-space: nowrap; }
+  .kv.hl b { color: var(--hl); }
+  .kbar { height: 30px; margin-top: 5px; position: relative; }
+  .kbar svg { position: absolute; inset: 0; display: block; overflow: visible; }
+  .k { padding: 9px 0 8px 16px; border-left: 1px solid var(--hair); }
+  .k .kv b { margin-top: 1px; }
+  .k p { font-size: 11px; color: var(--ink-2); white-space: nowrap; line-height: 1.45; }
+  .k p .bad { color: var(--ink); font-weight: 700; }
+
+  /* 그림 칸 */
+  .cell { display: flex; flex-direction: column; padding-top: 10px; }
+  .team { grid-area: team; padding-bottom: 10px; }
+  .conv { grid-area: conv; padding-left: 24px; border-left: 1px solid var(--hair); padding-bottom: 10px; }
+  .week { grid-area: week; border-top: 1px solid var(--hair); }
+  .deals { grid-area: deals; padding-left: 24px; border-left: 1px solid var(--hair); border-top: 1px solid var(--hair); }
+  .chead { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .chead h2 { font-size: 13px; font-weight: 700; letter-spacing: -0.01em; }
+  .chead h2 span { font-weight: 400; color: var(--ink-2); margin-left: 6px; }
+  .legend { display: flex; gap: 12px; font-size: 11px; color: var(--ink-2); white-space: nowrap; }
+  .legend i { display: inline-block; width: 10px; height: 10px; margin-right: 4px; vertical-align: -1px; }
+  .sw-act { background: var(--mark-past); }
+  .sw-now { background: var(--ink); }
+  .sw-won { background: var(--ink); }
+  .sw-commit { border: 1px solid var(--ink); background: repeating-linear-gradient(135deg, var(--ink) 0 1px, var(--paper) 1px 4px); }
+  .sw-best { border: 1px solid var(--ink); background: var(--paper); }
+  .sw-quota { width: 2px !important; height: 12px !important; background: var(--ink); vertical-align: -2px !important; }
+  .sw-under { background: var(--mark-under); }
+  .plot { flex: 1; min-height: 0; position: relative; }
+  .plot svg { position: absolute; inset: 0; display: block; overflow: visible; }
+  .conv .plot { flex: none; height: 176px; margin-top: 4px; }
+  svg text { font-family: var(--font); font-variant-numeric: tabular-nums; }
+
+  /* 표 */
+  .tscroll { overflow-x: auto; margin-top: 6px; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: 0 6px; height: 22px; text-align: right; white-space: nowrap; }
+  th:first-child, td:first-child { text-align: left; padding-left: 0; }
+  thead tr.grp th { font-size: 11px; font-weight: 700; color: var(--ink); height: 18px; text-align: left; border-bottom: 1px solid var(--ink); }
+  thead tr.grp th + th { padding-left: 10px; }
+  thead tr.col th { font-size: 11px; font-weight: 500; color: var(--ink-2); height: 20px; border-bottom: 1px solid var(--hair); }
+  tbody td { border-bottom: 1px solid var(--grid); }
+  tbody tr.total td { border-top: 1px solid var(--ink); border-bottom: 0; font-weight: 700; }
+  td.gs, th.gs { border-left: 1px solid var(--hair); }
+  td.l, th.l { text-align: left; }
+  td.mute { color: var(--ink-3); }
+  td.bad { font-weight: 700; }
+  td.bar { width: 136px; padding: 0 6px; }
+  td.bar svg { display: block; }
+  #tteam { min-width: 800px; }
+  #tdeals { min-width: 476px; }
+  #tdeals thead th { font-size: 11px; font-weight: 500; color: var(--ink-2); height: 22px; border-bottom: 1px solid var(--ink); }
+  #tdeals td.opp { font-weight: 600; }
+  .tnote { margin-top: 5px; font-size: 11px; color: var(--ink-3); }
+
+  .foot { grid-area: foot; display: flex; justify-content: space-between; gap: 24px; padding-top: 6px; font-size: 11px; color: var(--ink-3); border-top: 1px solid var(--hair); }
+
+  @media (max-width: 1100px) {
+    .page { height: auto; min-height: 0; grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: "head" "kpi" "team" "conv" "week" "deals" "foot"; padding: 14px 14px 12px; }
+    .head { flex-direction: column; align-items: stretch; gap: 12px; }
+    .filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .kq { grid-column: 1 / -1; padding-right: 0; }
+    .kqrow { grid-template-columns: repeat(3, auto); justify-content: start; gap: 6px 22px; }
+    .k { border-left: 0; border-top: 1px solid var(--hair); padding-left: 0; }
+    .k:nth-child(odd) { padding-left: 14px; border-left: 1px solid var(--hair); }
+    .kv b { font-size: 19px; }
+    .conv, .deals { padding-left: 0; border-left: 0; border-top: 1px solid var(--hair); }
+    .conv .plot { height: 250px; }
+    .week .plot { height: 320px; flex: none; }
+    .chead { flex-direction: column; gap: 4px; }
+    .legend { flex-wrap: wrap; white-space: normal; }
+    .foot { flex-direction: column; gap: 2px; }
   }
-  .stage > * { min-width: 0; min-height: 0; }
-
-  /* 행A: c1-8 결론 제목, c9-12 필터 칩 */
-  .head { grid-column: 1 / 9; grid-row: 1; display: flex; align-items: center; }
-  h1 { font-size: 25px; line-height: 1.2; font-weight: 300; letter-spacing: -0.025em; color: var(--muted); white-space: nowrap; }
-  h1 em { font-style: normal; font-weight: 500; color: var(--ink); }
-  .filters { grid-column: 9 / 13; grid-row: 1; display: flex; justify-content: flex-end; align-items: center; gap: 8px; }
-  .chip { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; border-radius: 16px;
-    background: var(--panel); box-shadow: var(--panel-shadow); font-size: 14px; color: var(--label); white-space: nowrap; }
-  .chip b { font-weight: 600; color: var(--ink); }
-  .chip svg { width: 10px; height: 10px; fill: none; stroke: var(--muted); stroke-width: 1.6; }
-
-  /* 행B: 지표 띠 4칸, 한 판 */
-  .kpis { grid-column: 1 / 13; grid-row: 2; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px;
-    background: var(--panel); border-radius: 8px; box-shadow: var(--panel-shadow); padding: 12px 24px 12px; }
-  .kpi { display: grid; grid-template-columns: minmax(0, 1fr) 92px; grid-template-rows: auto 1fr auto; column-gap: 12px; }
-  .kpi-label { grid-column: 1 / 3; font-size: 14px; font-weight: 500; color: var(--label); }
-  .kpi-value { grid-column: 1; align-self: end; font-size: 32px; font-weight: 300; letter-spacing: -0.04em; line-height: 1; white-space: nowrap; font-variant-numeric: tabular-nums; }
-  .kpi-value small { font-size: 16px; font-weight: 400; letter-spacing: -0.01em; margin-left: 3px; color: var(--label); }
-  .kpi-spark { grid-column: 2; grid-row: 2 / 4; align-self: end; width: 92px; height: 46px; display: block; }
-  .kpi-spark .bar { fill: var(--mark); }
-  .kpi-spark .bar.now { fill: var(--ink); }
-  .kpi-cmp { grid-column: 1; margin-top: 6px; font-size: 14px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
-  .kpi-cmp .up { color: var(--good); font-weight: 600; margin-right: 6px; }
-  .kpi-cmp .down { color: var(--bad); font-weight: 600; margin-right: 6px; }
-
-  /* 칸: 라벨 1줄 + 조각 iframe, 흰 판 */
-  .cell { display: flex; flex-direction: column; background: var(--panel); border-radius: 8px; box-shadow: var(--panel-shadow); padding: 10px 14px 4px; }
-  .cell h2 { font-size: 15px; font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .cell h2 span { font-weight: 400; color: var(--muted); margin-left: 8px; font-size: 14px; }
-  .cell iframe { flex: 1; width: 100%; min-height: 0; border: 0; display: block; margin-top: 4px; background: var(--panel); }
-  .c-trend { grid-column: 1 / 8; grid-row: 3; }
-  .c-segment { grid-column: 8 / 13; grid-row: 3; }
-  .c-funnel { grid-column: 1 / 8; grid-row: 4; }
-  .c-table { grid-column: 8 / 13; grid-row: 4; }
-
-  .foot { grid-column: 1 / 13; grid-row: 5; font-size: 14px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; align-self: center; }
 </style>
 </head>
 <body>
-<main class="stage" data-example="dashboard-sales-pipeline">
+<main class="page stage" data-example="dashboard-sales-pipeline">
   <header class="head">
-    <h1 id="title"></h1>
+    <div>
+      <p class="crumb" id="crumb"></p>
+      <h1 id="title"></h1>
+      <p class="meta" id="meta"></p>
+    </div>
+    <div class="filters" id="filters" aria-label="필터"></div>
   </header>
-  <nav class="filters" id="filters" aria-label="필터"></nav>
-  <section class="kpis" id="kpis" aria-label="3분기 주요 지표"></section>
-  <section class="cell c-trend"><h2 data-label="trend"></h2><iframe data-piece="trend" title="누적 신규 계약액과 연간 계획" loading="lazy"></iframe></section>
-  <section class="cell c-segment"><h2 data-label="segment"></h2><iframe data-piece="segment" title="부문별 신규 계약액, 전년 동기 대비" loading="lazy"></iframe></section>
-  <section class="cell c-funnel"><h2 data-label="funnel"></h2><iframe data-piece="funnel" title="영업 단계별 건수" loading="lazy"></iframe></section>
-  <section class="cell c-table"><h2 data-label="table"></h2><iframe data-piece="table" title="영업 운영 지표 6분기" loading="lazy"></iframe></section>
-  <footer class="foot" id="foot"></footer>
+
+  <section class="kpis" id="kpis" aria-label="4분기 주요 지표"></section>
+
+  <section class="cell team">
+    <div class="chead">
+      <h2 id="h-team"></h2>
+      <p class="legend"><span><i class="sw-won"></i>계약 완료</span><span><i class="sw-commit"></i>확정 예상</span><span><i class="sw-best"></i>가능</span><span><i class="sw-quota"></i>목표</span></p>
+    </div>
+    <div class="tscroll"><table id="tteam"></table></div>
+  </section>
+
+  <section class="cell conv">
+    <div class="chead">
+      <h2 id="h-conv"></h2>
+      <p class="legend"><span><i class="sw-now"></i>평균 미달</span><span><i class="sw-under"></i>평균 이상</span><span><i class="sw-quota"></i>평균</span></p>
+    </div>
+    <div class="plot" id="conv" role="img" aria-label="영업 단계별 전환율, 이번 분기와 지난 4개 분기 평균"></div>
+  </section>
+
+  <section class="cell week">
+    <div class="chead">
+      <h2 id="h-week"></h2>
+      <p class="legend"><span><i class="sw-act"></i>계약 완료</span><span><i class="sw-now"></i>지난주</span><span><i class="sw-commit"></i>확정 예상</span><span><i class="sw-best"></i>가능</span></p>
+    </div>
+    <div class="plot" id="week" role="img" aria-label="주별 계약 완료 금액과 남은 주의 마감 예정 금액"></div>
+  </section>
+
+  <section class="cell deals">
+    <div class="chead">
+      <h2 id="h-deals"></h2>
+    </div>
+    <div class="tscroll"><table id="tdeals"></table></div>
+    <p class="tnote" id="n-deals"></p>
+  </section>
+
+  <footer class="foot"><span id="foot-l"></span><span id="foot-r"></span></footer>
 </main>
 
-<!-- 데이터는 이 블록 한 곳. 지표 띠 숫자와 조각별 #data= 는 아래 스크립트가 여기서 계산해 만듦 -->
+<!-- 데이터는 이 블록 한 곳. 금액은 0.1억 원 정수(합계가 반올림 없이 맞게). 화면 숫자는 전부 여기서 계산 -->
 <script type="application/json" id="data">
 {
-  "titleLead": "3분기 신규 계약,",
-  "titleEm": "누적 실적이 계획을 앞선 폭이 연중 최대",
-  "foot": "예시 데이터, 가상 B2B 소프트웨어 회사 영업팀. 금액 단위 억 원, 연간 계획 130억. 성사율 = 계약 / 제안 건수. 영업 주기 = 기회 등록부터 계약까지 날수. 띠 막대는 최근 6분기.",
-  "filters": [["기간", "2026년 3분기"], ["부문", "전체"], ["담당", "전체 영업팀"]],
-  "months": ["1월", "2월", "3월", "4월", "5월", "6월", "7월", "8월", "9월", "10월", "11월", "12월"],
-  "bookings": {
-    "2025": [8.2, 7.6, 10.4, 8.8, 9.1, 11.2, 9.4, 9.0, 12.1, 10.2, 10.8, 13.5],
-    "2026": [9.0, 8.4, 11.8, 10.1, 10.6, 13.0, 11.6, 12.2, 15.4]
-  },
-  "plan2026": [9.0, 9.0, 10.5, 9.8, 10.2, 11.5, 10.5, 10.8, 11.2, 12.0, 12.5, 13.0],
-  "planTotal": 130,
-  "quarters": ["25년 2분기", "25년 3분기", "25년 4분기", "26년 1분기", "26년 2분기", "26년 3분기"],
-  "deals":     [46, 48, 53, 44, 50, 56],
-  "proposals": [196, 200, 206, 190, 200, 208],
-  "segments": [
-    { "label": "엔터프라이즈", "prev": 12.4, "value": 18.6 },
-    { "label": "중견기업",     "prev": 9.8,  "value": 11.2 },
-    { "label": "공공·교육",    "prev": 4.9,  "value": 5.8 },
-    { "label": "스타트업",     "prev": 3.4,  "value": 3.6 }
+  "crumb": "가상 B2B 소프트웨어 회사 영업본부 · 파이프라인 리뷰 · 2026년 4분기",
+  "title": "4분기 예측 43.1억 원으로 목표에 1.9억 원 모자라고, 가장 큰 미달은 엔터프라이즈 2팀 2.3억 원",
+  "asOf": "2026-12-14",
+  "snapshot": "2026-12-14 06:00 CRM 스냅숏",
+  "updated": "2026-12-14 06:20",
+  "quarter": "2026.10.1-12.31",
+  "quarterEnd": "2026-12-31",
+  "unit": "억 원",
+  "currency": "KRW",
+  "filters": [
+    ["회계 분기", "2026년 4분기"], ["기준일", "12월 14일"], ["영업팀", "(전체)"],
+    ["담당자", "(전체)"], ["거래 유형", "신규·확장"], ["예측 분류", "(전체)"]
   ],
-  "funnel": [
-    { "label": "신규 리드",   "value": 1240 },
-    { "label": "영업 기회",   "value": 412 },
-    { "label": "제안",        "value": 208 },
-    { "label": "협상",        "value": 96 },
-    { "label": "계약",        "value": 56 }
+  "coverageTarget": 3.0,
+  "prior": { "dealsLastYear": 47, "cycleLastQ": 66.1 },
+  "teams": [
+    { "name": "엔터프라이즈 1팀", "short": "엔터1팀", "quota": 140, "won": 118, "commit": 19, "best": 14, "pipe": 30, "wonN": 12, "proposals": 41, "cycle": 88 },
+    { "name": "엔터프라이즈 2팀", "short": "엔터2팀", "quota": 120, "won": 75,  "commit": 22, "best": 21, "pipe": 38, "wonN": 9,  "proposals": 44, "cycle": 97 },
+    { "name": "중견기업팀",       "short": "중견팀",  "quota": 95,  "won": 86,  "commit": 13, "best": 8,  "pipe": 15, "wonN": 14, "proposals": 46, "cycle": 61 },
+    { "name": "공공·교육팀",      "short": "공공팀",  "quota": 60,  "won": 43,  "commit": 21, "best": 6,  "pipe": 9,  "wonN": 8,  "proposals": 25, "cycle": 74 },
+    { "name": "스타트업팀",       "short": "스타트업팀", "quota": 35, "won": 31, "commit": 3,  "best": 4,  "pipe": 6,  "wonN": 9,  "proposals": 27, "cycle": 32 }
   ],
-  "ops": [
-    { "label": "파이프라인 금액", "values": [96, 102, 110, 104, 118, 131], "target": 120, "better": "up", "unit": "억", "digits": 0 },
-    { "label": "신규 리드",       "values": [1020, 1080, 1150, 1060, 1180, 1240], "target": 1200, "better": "up", "unit": "건", "digits": 0 },
-    { "label": "평균 영업 주기",  "values": [74, 71, 69, 72, 70, 78], "target": 70, "better": "down", "unit": "일", "digits": 0 }
+  "weeks": [
+    { "start": "10-01", "won": 8 },  { "start": "10-05", "won": 22 }, { "start": "10-12", "won": 27 },
+    { "start": "10-19", "won": 24 }, { "start": "10-26", "won": 46 }, { "start": "11-02", "won": 19 },
+    { "start": "11-09", "won": 31 }, { "start": "11-16", "won": 28 }, { "start": "11-23", "won": 49 },
+    { "start": "11-30", "won": 39 }, { "start": "12-07", "won": 60 },
+    { "start": "12-14", "commit": 22, "best": 6 },
+    { "start": "12-21", "commit": 41, "best": 13 },
+    { "start": "12-28", "commit": 15, "best": 34 }
   ],
-  "opsFocus": "평균 영업 주기",
-  "tokens": {
-    "main": { "--bg": "#FFFFFF" },
-    "support": { "--bg": "#FFFFFF" }
-  }
+  "stages": ["리드", "영업 기회", "요건 확인", "제안", "협상", "계약"],
+  "stageNow":   [1310, 441, 268, 183, 97, 52],
+  "stagePrior": [5020, 1601, 935, 617, 340, 218],
+  "deals": [
+    { "opp": "금융사 A 전사 확장",     "team": "엔터프라이즈 2팀", "stage": "협상", "amt": 18, "cat": "best",   "close": "12-30", "push": 3, "days": 47 },
+    { "opp": "공공기관 C 차세대 1단계", "team": "공공·교육팀",      "stage": "협상", "amt": 14, "cat": "commit", "close": "12-24", "push": 0, "days": 12 },
+    { "opp": "제조사 B 신규 도입",     "team": "엔터프라이즈 1팀", "stage": "협상", "amt": 12, "cat": "commit", "close": "12-22", "push": 1, "days": 18 },
+    { "opp": "통신사 E 갱신 확장",     "team": "엔터프라이즈 2팀", "stage": "협상", "amt": 11, "cat": "commit", "close": "12-18", "push": 2, "days": 35 },
+    { "opp": "보험사 H 부서 확장",     "team": "엔터프라이즈 1팀", "stage": "제안", "amt": 9,  "cat": "best",   "close": "12-30", "push": 2, "days": 38 },
+    { "opp": "유통사 D 신규 도입",     "team": "엔터프라이즈 2팀", "stage": "제안", "amt": 7,  "cat": "commit", "close": "12-29", "push": 1, "days": 29 },
+    { "opp": "물류사 G 신규 도입",     "team": "중견기업팀",       "stage": "협상", "amt": 7,  "cat": "commit", "close": "12-19", "push": 0, "days": 14 },
+    { "opp": "대학 F 전사 도입",       "team": "공공·교육팀",      "stage": "협상", "amt": 6,  "cat": "commit", "close": "12-23", "push": 0, "days": 9 },
+    { "opp": "제조사 I 신규 도입",     "team": "중견기업팀",       "stage": "제안", "amt": 5,  "cat": "best",   "close": "12-26", "push": 1, "days": 21 },
+    { "opp": "건설사 J 현장 확장",     "team": "엔터프라이즈 1팀", "stage": "협상", "amt": 5,  "cat": "commit", "close": "12-21", "push": 0, "days": 16 },
+    { "opp": "병원 K 진료부 도입",     "team": "공공·교육팀",      "stage": "제안", "amt": 4,  "cat": "best",   "close": "12-29", "push": 1, "days": 19 },
+    { "opp": "유통사 M 매장 확장",     "team": "중견기업팀",       "stage": "협상", "amt": 4,  "cat": "commit", "close": "12-21", "push": 0, "days": 11 },
+    { "opp": "금융사 N 부서 도입",     "team": "엔터프라이즈 2팀", "stage": "제안", "amt": 3,  "cat": "best",   "close": "12-30", "push": 2, "days": 31 },
+    { "opp": "스타트업 L 연간 전환",   "team": "스타트업팀",       "stage": "협상", "amt": 3,  "cat": "commit", "close": "12-17", "push": 0, "days": 6 }
+  ],
+  "flag": { "push": 2, "days": 30 }
 }
 </script>
 <script>
-  (() => {
-    const D = JSON.parse(document.getElementById('data').textContent);
-    const SVG = 'http://www.w3.org/2000/svg';
-    const sum = (a) => a.reduce((s, v) => s + v, 0);
-    const r1 = (v) => Math.round(v * 10) / 10;
-    const fmt = (n, d = 0) => n.toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d });
-    const mk = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+(() => {
+  const D = JSON.parse(document.getElementById('data').textContent);
+  const q = new URLSearchParams(location.search);
+  if (q.get('theme') === 'blue') document.documentElement.setAttribute('data-theme', 'blue');
 
-    // 분기 합계: 월별 신규 계약액에서 계산(25년 2분기부터 26년 3분기까지)
-    const b25 = D.bookings['2025'], b26 = D.bookings['2026'];
-    const q = (arr, i) => r1(sum(arr.slice(i * 3, i * 3 + 3)));
-    const qBookings = [q(b25, 1), q(b25, 2), q(b25, 3), q(b26, 0), q(b26, 1), q(b26, 2)];
-    const avgDeal = qBookings.map((v, i) => Math.round(v * 10000 / D.deals[i]));   // 만 원
-    const winRate = D.deals.map((v, i) => r1(v / D.proposals[i] * 100));
-    const now = 5, prevYear = 1;
-    // 누적: 2026년 실적과 계획(1월부터)
-    const cumOf = (arr) => arr.reduce((acc, v) => { acc.push(r1((acc.length ? acc[acc.length - 1] : 0) + v)); return acc; }, []);
-    const cum26 = cumOf(b26), cumPlan = cumOf(D.plan2026).slice(0, b26.length);
+  // ---------- 숫자 ----------
+  const MINUS = '−';
+  const f1 = (t) => (Math.abs(t) / 10).toLocaleString('ko-KR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  const num = (t) => (t < 0 ? MINUS : '') + f1(t);
+  const sgn = (t) => (t > 0 ? '+' : t < 0 ? MINUS : '') + f1(t);
+  const sgnD = (v, d) => { const r = Number(v.toFixed(d)); return (r > 0 ? '+' : r < 0 ? MINUS : '') + Math.abs(r).toFixed(d); };
+  const pctS = (a, b) => (a / b * 100).toFixed(1) + '%';
+  const sum = (a) => a.reduce((s, v) => s + v, 0);
+  const T = D.teams.map((t) => {
+    const fc = t.won + t.commit, open = t.commit + t.best + t.pipe, left = t.quota - t.won;
+    return Object.assign({}, t, { fc, gap: fc - t.quota, open, left, cov: open / left, win: t.wonN / t.proposals * 100 });
+  });
+  const tot = ['quota', 'won', 'commit', 'best', 'pipe', 'wonN', 'proposals', 'fc', 'open', 'left'].reduce((o, k) => (o[k] = sum(T.map((t) => t[k])), o), {});
+  tot.gap = tot.fc - tot.quota; tot.cov = tot.open / tot.left; tot.win = tot.wonN / tot.proposals * 100;
+  tot.cycle = sum(T.map((t) => t.cycle * t.wonN)) / tot.wonN;
+  const W = D.weeks;
+  const wWon = sum(W.map((w) => w.won || 0)), wCommit = sum(W.map((w) => w.commit || 0)), wBest = sum(W.map((w) => w.best || 0));
+  const S = D.stages, sN = D.stageNow, sP = D.stagePrior;
+  const conv = S.slice(1).map((name, i) => ({ from: S[i], to: name, a: sN[i], b: sN[i + 1], now: sN[i + 1] / sN[i] * 100, avg: sP[i + 1] / sP[i] * 100 }))
+    .map((c) => Object.assign(c, { d: c.now - c.avg }));
+  const winAvg = sP[sP.length - 1] / sP[3] * 100;                // 제안 → 계약, 지난 4개 분기
+  const worst = T.slice().sort((a, b) => a.gap - b.gap)[0];
 
-    // 숫자 맞춤 검사
-    const segNow = r1(sum(D.segments.map((s) => s.value))), segPrev = r1(sum(D.segments.map((s) => s.prev)));
-    const fn = D.funnel;
-    [
-      ['부문 합 = 3분기 계약액', segNow, qBookings[now]],
-      ['부문 전년 합 = 작년 3분기 계약액', segPrev, qBookings[prevYear]],
-      ['깔때기 계약 = 계약 건수', fn[fn.length - 1].value, D.deals[now]],
-      ['깔때기 제안 = 제안 건수', fn[2].value, D.proposals[now]],
-      ['깔때기 리드 = 표 신규 리드', fn[0].value, D.ops[1].values[now]],
-      ['월별 계획 합 = 연간 계획', r1(sum(D.plan2026)), D.planTotal],
-    ].forEach(([name, a, b]) => { if (a !== b) console.error('데이터 불일치: ' + name + ' ' + a + ' != ' + b); });
+  // ---------- 합 맞춤 ----------
+  const checks = [
+    ['주별 계약 완료 합 = 팀 계약 완료 합', wWon, tot.won],
+    ['주별 확정 예상 합 = 팀 확정 예상 합', wCommit, tot.commit],
+    ['주별 가능 합 = 팀 가능 합', wBest, tot.best],
+    ['계약 단계 건수 = 팀 계약 건수 합', sN[sN.length - 1], tot.wonN],
+    ['제안 단계 건수 = 팀 제안 건수 합', sN[3], tot.proposals],
+  ];
+  T.forEach((t) => ['commit', 'best'].forEach((c) => {
+    const s = sum(D.deals.filter((d) => d.team === t.name && d.cat === c).map((d) => d.amt));
+    if (s > t[c]) checks.push([t.name + ' 표 ' + c + ' 합 <= 팀 ' + c, s, t[c]]);
+  }));
+  const weekOf = (md) => { let k = -1; W.forEach((w, i) => { if (w.start <= md) k = i; }); return k; };
+  W.forEach((w, i) => ['commit', 'best'].forEach((c) => {
+    const s = sum(D.deals.filter((d) => d.cat === c && weekOf(d.close) === i).map((d) => d.amt));
+    if (s > (w[c] || 0)) checks.push([w.start + ' 주 표 ' + c + ' 합 <= 주별 ' + c, s, w[c] || 0]);
+  }));
+  D.deals.forEach((d) => { if (!T.some((t) => t.name === d.team)) checks.push(['표 팀 이름 ' + d.team, 0, 1]); });
+  [f1(tot.fc), f1(-tot.gap), worst.name, f1(-worst.gap)].forEach((s) => { if (!D.title.includes(s)) checks.push(['제목 숫자 ' + s, 0, 1]); });
+  checks.forEach(([n, a, b]) => { if (a !== b) console.error('데이터 불일치: ' + n + ' ' + a + ' != ' + b); });
 
-    // 제목 줄
-    const h1 = document.getElementById('title');
-    h1.append(document.createTextNode(D.titleLead + ' '), mk('em', '', D.titleEm));
-    document.getElementById('foot').textContent = D.foot;
-    const filters = document.getElementById('filters');
-    D.filters.forEach(([k, v]) => {
-      const c = mk('span', 'chip');
-      c.append(document.createTextNode(k + ' '), mk('b', '', v));
-      const s = document.createElementNS(SVG, 'svg'); s.setAttribute('viewBox', '0 0 10 10');
-      const p = document.createElementNS(SVG, 'path'); p.setAttribute('d', 'M2 3.5 L5 6.5 L8 3.5'); s.appendChild(p);
-      c.appendChild(s); filters.appendChild(c);
-    });
+  // ---------- 머리 ----------
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+  const day = (s) => new Date(s + 'T00:00:00');
+  const daysLeft = Math.round((day(D.quarterEnd) - day(D.asOf)) / 864e5) + 1;
+  $('crumb').textContent = D.crumb;
+  $('title').textContent = D.title;
+  [['기준', D.snapshot], ['갱신', D.updated], ['분기', D.quarter + ', 남은 ' + daysLeft + '일'], ['통화·단위', D.currency + ', ' + D.unit]].forEach(([k, v]) => {
+    const s = el('span'); s.append(k + ' '); s.appendChild(el('b', '', v)); $('meta').appendChild(s);
+  });
+  D.filters.forEach(([k, v]) => { const f = el('label', 'filter'); f.append(el('span', '', k), el('div', '', v)); $('filters').appendChild(f); });
 
-    // 지표 띠: 라벨 + 숫자 + 전년 동기 비교 + 6분기 막대(이번 분기만 진하게)
-    const pctChange = (a, b) => r1((a - b) / b * 100);
-    const kpis = [
-      { label: '신규 계약액', value: fmt(qBookings[now], 1), unit: '억 원', series: qBookings,
-        delta: pctChange(qBookings[now], qBookings[prevYear]), deltaUnit: '%', ref: '전년 동기 ' + fmt(qBookings[prevYear], 1) + '억' },
-      { label: '계약 건수', value: fmt(D.deals[now]), unit: '건', series: D.deals,
-        delta: D.deals[now] - D.deals[prevYear], deltaUnit: '건', ref: '전년 동기 ' + D.deals[prevYear] + '건' },
-      { label: '평균 계약액', value: fmt(avgDeal[now]), unit: '만 원', series: avgDeal,
-        delta: pctChange(avgDeal[now], avgDeal[prevYear]), deltaUnit: '%', ref: '전년 동기 ' + fmt(avgDeal[prevYear]) + '만' },
-      { label: '성사율', value: fmt(winRate[now], 1), unit: '%', series: winRate,
-        delta: r1(winRate[now] - winRate[prevYear]), deltaUnit: '%p', ref: '전년 동기 ' + fmt(winRate[prevYear], 1) + '%' },
-    ];
-    const box = document.getElementById('kpis');
-    kpis.forEach((k) => {
-      const t = mk('div', 'kpi');
-      t.appendChild(mk('div', 'kpi-label', k.label));
-      const v = mk('div', 'kpi-value', k.value); v.appendChild(mk('small', '', k.unit)); t.appendChild(v);
-      // 막대 스파크: 0이 아닌 바닥(최솟값의 85%)에서 시작해 분기 간 차이가 보이게
-      const s = document.createElementNS(SVG, 'svg'); s.setAttribute('class', 'kpi-spark'); s.setAttribute('viewBox', '0 0 92 50');
-      const lo = Math.min(...k.series) * 0.85, hi = Math.max(...k.series);
-      const bw = 11, step = 16;
-      k.series.forEach((val, i) => {
-        const h = 6 + (val - lo) / (hi - lo) * 44;
-        const r = document.createElementNS(SVG, 'rect');
-        r.setAttribute('x', i * step); r.setAttribute('y', 50 - h); r.setAttribute('width', bw); r.setAttribute('height', h); r.setAttribute('rx', 2);
-        r.setAttribute('class', 'bar' + (i === now ? ' now' : ''));
-        const tt = document.createElementNS(SVG, 'title'); tt.textContent = D.quarters[i] + ' ' + val; r.appendChild(tt);
-        s.appendChild(r);
-      });
-      t.appendChild(s);
-      const c = mk('div', 'kpi-cmp');
-      const up = k.delta >= 0;
-      c.appendChild(mk('span', up ? 'up' : 'down', (up ? '▲ ' : '▼ ') + (k.deltaUnit === '건' ? Math.abs(k.delta) : fmt(Math.abs(k.delta), 1)) + k.deltaUnit));
-      c.appendChild(document.createTextNode(k.ref));
-      t.appendChild(c);
-      box.appendChild(t);
-    });
+  // ---------- 숫자 줄 ----------
+  const kv = (val, unit, label, cls) => { const k = el('div', 'kv' + (cls ? ' ' + cls : '')); const b = el('b', '', val); if (unit) b.appendChild(el('small', '', unit)); k.append(b, el('span', '', label)); return k; };
+  const kq = el('div', 'kq');
+  const h = el('h3', '', '분기 목표 대비'); h.appendChild(el('span', '', '10월 1일-12월 13일 실적, 12월 31일까지 예측 · ' + D.unit)); kq.appendChild(h);
+  const kr = el('div', 'kqrow');
+  kr.append(
+    kv(num(tot.won), '', '계약 완료 · 달성 ' + pctS(tot.won, tot.quota)),
+    kv('+' + f1(tot.commit), '', '확정 예상'),
+    kv(num(tot.fc), '', '예측 · 달성 ' + pctS(tot.fc, tot.quota)),
+    kv(num(tot.quota), '', '분기 목표'),
+    kv(sgn(tot.gap), '', '예측 차이', 'hl'),
+  );
+  kq.appendChild(kr);
+  const kb = el('div', 'kbar'); kb.id = 'kbar'; kq.appendChild(kb);
+  $('kpis').appendChild(kq);
+  const ksmall = (title, sub, val, unit, lines) => {
+    const k = el('div', 'k'); const hh = el('h3', '', title); if (sub) hh.appendChild(el('span', '', sub)); k.appendChild(hh);
+    k.appendChild(kv(val, unit, ''));
+    k.querySelector('.kv span').remove();
+    lines.forEach((ln) => { const p = el('p'); ln.forEach((part) => p.append(typeof part === 'string' ? part : el('span', 'bad', part[0]))); k.appendChild(p); });
+    $('kpis').appendChild(k);
+  };
+  ksmall('파이프라인 커버리지', '', tot.cov.toFixed(1), '배',
+    [['열린 기회 ' + f1(tot.open) + ' ÷ 남은 목표 ' + f1(tot.left)], ['기준 ' + D.coverageTarget.toFixed(1) + '배  ', [(tot.cov < D.coverageTarget ? '▼ ' : '') + sgnD(tot.cov - D.coverageTarget, 1) + '배']]]);
+  ksmall('계약 건수', '10월 1일-12월 13일', String(tot.wonN), '건',
+    [['전년 동기 ' + D.prior.dealsLastYear + '건  ' + sgnD(tot.wonN - D.prior.dealsLastYear, 0) + '건'], ['평균 계약액 ' + Math.round(tot.won * 1000 / tot.wonN).toLocaleString('ko-KR') + '만 원']]);
+  ksmall('성사율', '제안 → 계약', (tot.win).toFixed(1), '%',
+    [['지난 4개 분기 ' + winAvg.toFixed(1) + '%  ', [(tot.win < winAvg ? '▼ ' : '') + sgnD(tot.win - winAvg, 1) + '%p']], ['제안 ' + sN[3] + '건 중 계약 ' + tot.wonN + '건']]);
+  ksmall('평균 영업 주기', '계약 건 기준', tot.cycle.toFixed(1), '일',
+    [['전 분기 ' + D.prior.cycleLastQ.toFixed(1) + '일  ', [(tot.cycle > D.prior.cycleLastQ ? '▲ ' : '') + sgnD(tot.cycle - D.prior.cycleLastQ, 1) + '일']], ['기회 등록부터 계약까지']]);
 
-    // 칸 라벨
-    const labels = {
-      trend: ['누적 신규 계약액과 연간 계획', '2026년 1월부터 9월까지, 억 원'],
-      segment: ['부문별 신규 계약액', '3분기, 전년 동기 대비'],
-      funnel: ['영업 단계별 건수', '3분기'],
-      table: ['영업 운영 지표', '최근 6분기와 3분기 값'],
-    };
-    Object.entries(labels).forEach(([k, [main, sub]]) => {
-      const h = document.querySelector('[data-label="' + k + '"]');
-      h.append(document.createTextNode(main), mk('span', '', sub));
-    });
+  const setHead = (id, main, sub) => { const hh = $(id); hh.textContent = main; hh.appendChild(el('span', '', sub)); };
+  setHead('h-team', '영업팀별 분기 목표 대비 예측 (' + D.unit + ')', T.length + '개 팀, 예측 차이 작은 순');
+  setHead('h-conv', '단계별 전환율 (%)', '이번 분기 대 지난 4개 분기 평균');
+  setHead('h-week', '주별 계약 완료와 마감 예정 (' + D.unit + ')', '주 시작일 기준, ' + (+D.asOf.slice(5, 7)) + '월 ' + (+D.asOf.slice(8)) + '일부터 마감 예정');
+  setHead('h-deals', '12월 마감 예정 기회 (' + D.unit + ')', '확정 예상·가능 ' + D.deals.length + '건, 금액 큰 순');
+  $('foot-l').textContent = '가상 B2B 소프트웨어 회사 영업본부 파이프라인 리뷰 · 사내 한정 · 가상 회사와 예시 데이터';
+  $('foot-r').textContent = '예측 = 계약 완료 + 확정 예상 · 커버리지 = 열린 기회 ÷ 남은 목표 · 성사율 = 계약 ÷ 제안 · 전환율 = 다음 단계 진입 ÷ 이 단계 진입';
 
-    // 조각별 데이터
-    const pieces = {
-      trend: ['line-actual-vs-plan', 'main', {
-        unit: '억', planText: '계획', actualText: '실적', gapText: '계획보다 앞섬',
-        rows: b26.map((v, i) => ({ label: D.months[i], value: cum26[i], plan: cumPlan[i] })),
-      }],
-      segment: ['bar-overlap-prior-period', 'support', {
-        unit: '억', prevText: '전년 동기', focus: '엔터프라이즈',
-        rows: D.segments.map((s) => ({ label: s.label, prev: s.prev, value: s.value })),
-      }],
-      funnel: ['funnel-stage-bars', 'support', {
-        unit: '건', stages: D.funnel.map((f) => ({ label: f.label, value: f.value })),
-      }],
-      table: ['spark-table-metrics', 'support', {
-        span: '25년 2분기부터 26년 3분기까지', lastLabel: '3분기', focus: D.opsFocus,
-        headers: ['운영 지표', '최근 6분기 흐름', '3분기'], digits: 0,
-        rows: D.ops.map((o) => ({ label: o.label, values: o.values, target: o.target, better: o.better, unit: o.unit, digits: o.digits })),
-      }],
-    };
+  // ---------- SVG 도구 ----------
+  const NS = 'http://www.w3.org/2000/svg';
+  const Sv = (tag, attrs, parent, text) => {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (text !== undefined) e.textContent = text;
+    if (parent) parent.appendChild(e);
+    return e;
+  };
+  const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  // 빗금(확정 예상) 무늬는 문서 하나에 1벌
+  const defs = Sv('svg', { width: 0, height: 0, style: 'position:absolute', 'aria-hidden': 'true' });
+  document.body.appendChild(defs);
+  const pat = Sv('pattern', { id: 'hatch', width: 4, height: 4, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' }, Sv('defs', {}, defs));
+  Sv('rect', { width: 4, height: 4, fill: css('--paper') }, pat);
+  Sv('line', { x1: 0, y1: 0, x2: 0, y2: 4, stroke: css('--ink'), 'stroke-width': 1.1 }, pat);
+  const HATCH = 'url(#hatch)';
+  const niceStep = (span, count) => {
+    const raw = span / count, p = Math.pow(10, Math.floor(Math.log10(raw)));
+    const m = raw / p;
+    return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10) * p;
+  };
+  const fresh = (host) => { host.textContent = ''; const r = host.getBoundingClientRect(); const svg = Sv('svg', { width: r.width, height: r.height, viewBox: '0 0 ' + r.width + ' ' + r.height }); host.appendChild(svg); return [svg, r.width, r.height]; };
 
-    // 같은 예시 안 조각은 fintech 하나. 주인공 칸만 강조 면 그라디언트, 보조 칸은 calm=1(회청색 단색 면, 큰 숫자 60%)
-    const still = new URLSearchParams(location.search).get('static') === '1';
-    Object.entries(pieces).forEach(([slot, [slug, tone, body]]) => {
-      const data = Object.assign({ tokens: D.tokens[tone] }, body);
-      const qs = 'embed=1&bare=1&theme=fintech' + (tone === 'support' ? '&calm=1' : '') + (still ? '&static=1' : '');
-      document.querySelector('[data-piece="' + slot + '"]').src =
-        '../../pieces/' + slug + '/index.html?' + qs + '#data=' + encodeURIComponent(JSON.stringify(data));
-    });
+  // 완료 채움 + 확정 빗금 + 가능 윤곽, 목표는 세로 선
+  function stack(svg, x, y, h, t, X) {
+    const ink = css('--ink');
+    const a = X(0), b = X(t.won), c = X(t.won + t.commit), d = X(t.won + t.commit + t.best);
+    Sv('rect', { x: a, y, width: b - a, height: h, fill: ink }, svg);
+    if (t.commit) Sv('rect', { x: b, y: y + 0.5, width: c - b, height: h - 1, fill: HATCH, stroke: ink, 'stroke-width': 1 }, svg);
+    if (t.best) Sv('rect', { x: c, y: y + 0.5, width: d - c, height: h - 1, fill: css('--paper'), stroke: ink, 'stroke-width': 1 }, svg);
+    Sv('rect', { x: X(t.quota) - 1, y: y - 3, width: 2, height: h + 6, fill: ink }, svg);
+  }
 
-    // 무대 1280x720을 창에 맞춰 비율 유지로 늘림
-    const stage = document.querySelector('.stage');
-    function fit() {
-      const s = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
-      stage.style.transform = 'translate(-50%, -50%) scale(' + s + ')';
+  // ---------- 숫자 줄 막대: 분기 합계 ----------
+  function drawKbar() {
+    const [svg, Wd] = fresh($('kbar'));
+    const ink3 = css('--ink-3'), grid = css('--grid');
+    const top = Math.ceil((tot.won + tot.commit + tot.best) / 50) * 50;
+    const X = (v) => v / top * (Wd - 2);
+    for (let v = 0; v <= top; v += 50) {
+      Sv('line', { x1: X(v), x2: X(v), y1: 0, y2: 18, stroke: v === 0 ? css('--ink') : grid, 'stroke-width': 1 }, svg);
+      Sv('text', { x: X(v), y: 29, 'font-size': 10, fill: ink3, 'text-anchor': v === 0 ? 'start' : v === top ? 'end' : 'middle' }, svg, String(v / 10));
     }
-    window.addEventListener('resize', fit);
-    fit();
-  })();
+    stack(svg, 0, 3, 13, tot, X);
+  }
+
+  // ---------- 팀 표 ----------
+  function buildTeam() {
+    const rows = T.slice().sort((a, b) => a.gap - b.gap);
+    const tbl = $('tteam'); tbl.textContent = '';
+    const thead = el('thead');
+    const g = el('tr', 'grp');
+    [['영업팀', 1, ''], ['분기 목표 대비', 7, 'gs'], ['파이프라인', 2, 'gs'], ['효율', 2, 'gs']].forEach(([t, span, cls]) => { const th = el('th', cls, t); th.colSpan = span; g.appendChild(th); });
+    const hr = el('tr', 'col');
+    [['', ''], ['목표', 'gs'], ['완료', ''], ['확정', ''], ['예측', ''], ['차이', ''], ['예측 달성', ''], ['완료 · 확정 · 가능 대 목표', 'l'], ['열린 기회', 'gs'], ['커버리지', ''], ['성사율', 'gs'], ['주기 (일)', '']].forEach(([t, cls]) => hr.appendChild(el('th', cls, t)));
+    thead.append(g, hr); tbl.appendChild(thead);
+    const tb = el('tbody');
+    const xmax = Math.ceil(Math.max(...rows.map((r) => Math.max(r.quota, r.won + r.commit + r.best))) / 20) * 20;
+    rows.concat([Object.assign({ name: '합계', total: true }, tot)]).forEach((r) => {
+      const tr = el('tr', r.total ? 'total' : '');
+      const miss = r.gap < 0;
+      const td = (v, cls) => { const c = el('td', cls || '', v); tr.appendChild(c); return c; };
+      td(r.name);
+      td(num(r.quota), 'gs'); td(num(r.won)); td(num(r.commit)); td(num(r.fc), miss && !r.total ? 'bad' : '');
+      td((miss ? '▼ ' : '') + sgn(r.gap), miss ? 'bad' : 'mute');
+      td(pctS(r.fc, r.quota), miss && !r.total ? 'bad' : '');
+      const bc = td('', 'bar');
+      if (!r.total) {
+        const w = 136, hgt = 14;
+        const svg = Sv('svg', { width: w, height: hgt, viewBox: '0 0 ' + w + ' ' + hgt, 'aria-hidden': 'true', overflow: 'visible' });
+        stack(svg, 0, 3, 8, r, (v) => v / xmax * (w - 2));
+        bc.appendChild(svg);
+      } else bc.textContent = '';
+      td(num(r.open), 'gs');
+      const covBad = r.cov < D.coverageTarget;
+      td(r.cov.toFixed(1) + '배', covBad && !r.total ? 'bad' : '');
+      td(r.win.toFixed(1) + '%', 'gs' + (r.win < winAvg && !r.total ? ' bad' : ''));
+      td(r.total ? r.cycle.toFixed(1) : r.cycle.toFixed(0));
+      tb.appendChild(tr);
+    });
+    tbl.appendChild(tb);
+  }
+
+  // ---------- 단계별 전환율 ----------
+  function drawConv() {
+    const [svg, Wd, H] = fresh($('conv'));
+    const ink = css('--ink'), ink2 = css('--ink-2'), ink3 = css('--ink-3'), grid = css('--grid');
+    const narrow = Wd < 420;                                 // 좁은 폭: 단계 이름을 막대 위 한 줄로
+    const colW = narrow ? 54 : 58, L = narrow ? 0 : 116, R = colW * 3 + 10, Tp = 16, B = 18;
+    const X = (v) => L + v / 100 * (Wd - L - R);
+    const rh = (H - Tp - B) / conv.length, bh = Math.min(12, rh * (narrow ? 0.3 : 0.42));
+    ['이번 분기', '평균', '차이'].forEach((t, k) => Sv('text', { x: Wd - (2 - k) * colW, y: 9, 'font-size': 11, fill: ink2, 'text-anchor': 'end' }, svg, t));
+    [0, 25, 50, 75, 100].forEach((v) => {
+      Sv('line', { x1: X(v), x2: X(v), y1: Tp - 2, y2: H - B, stroke: v === 0 ? ink : grid, 'stroke-width': 1 }, svg);
+      Sv('text', { x: X(v), y: H - 4, 'font-size': 11, fill: ink3, 'text-anchor': v === 0 ? 'start' : v === 100 ? 'end' : 'middle' }, svg, String(v));
+    });
+    conv.forEach((c, i) => {
+      const bad = c.d < 0, cy = Tp + rh * (i + 0.5) + (narrow ? 7 : 0);
+      const cnt = c.a.toLocaleString('ko-KR') + ' → ' + c.b.toLocaleString('ko-KR') + '건';
+      if (narrow) {
+        const t = Sv('text', { x: 0, y: cy - bh / 2 - 6, 'font-size': 12, fill: ink, 'font-weight': bad ? 700 : 400 }, svg, c.from + ' → ' + c.to + '  ');
+        Sv('tspan', { 'font-size': 10.5, fill: ink3, 'font-weight': 400 }, t, cnt);
+      } else {
+        Sv('text', { x: 0, y: cy - 1, 'font-size': 12, fill: ink, 'font-weight': bad ? 700 : 400 }, svg, c.from + ' → ' + c.to);
+        Sv('text', { x: 0, y: cy + 12, 'font-size': 10.5, fill: ink3 }, svg, cnt);
+      }
+      Sv('rect', { x: X(0), y: cy - bh / 2, width: X(c.now) - X(0), height: bh, fill: bad ? ink : css('--mark-under') }, svg);
+      Sv('rect', { x: X(c.avg) - 1, y: cy - bh / 2 - 4, width: 2, height: bh + 8, fill: ink }, svg);
+      [[c.now.toFixed(1), ink, 600], [c.avg.toFixed(1), ink2, 400], [(bad ? '▼ ' : '') + sgnD(c.d, 1), bad ? ink : ink3, bad ? 700 : 400]].forEach(([v, f, w], k) =>
+        Sv('text', { x: Wd - (2 - k) * colW, y: cy + 4, 'font-size': narrow ? 11 : 12, 'text-anchor': 'end', fill: f, 'font-weight': w }, svg, v));
+    });
+  }
+
+  // ---------- 주별 계약 완료와 마감 예정 ----------
+  function drawWeek() {
+    const [svg, Wd, H] = fresh($('week'));
+    const ink = css('--ink'), ink2 = css('--ink-2'), ink3 = css('--ink-3'), grid = css('--grid');
+    const n = W.length, narrow = (Wd - 40) / n < 40;          // 좁은 폭: 값표·날짜를 덜어 냄
+    const L = 34, R = 6, Tp = narrow ? 48 : 30, B = 36;
+    const slot = (Wd - L - R) / n, bw = Math.min(30, slot * 0.5);
+    const vals = W.map((w) => (w.won || 0) + (w.commit || 0) + (w.best || 0));
+    const step = niceStep(Math.max(...vals), 5), top = Math.ceil(Math.max(...vals) * 1.1 / step) * step;
+    const y0 = H - B, Y = (v) => y0 - v / top * (y0 - Tp);
+    Sv('text', { x: 0, y: 10, 'font-size': 11, fill: ink2 }, svg, D.unit);
+    for (let v = 0; v <= top + 1e-9; v += step) {
+      Sv('line', { x1: L, x2: Wd - R, y1: Y(v), y2: Y(v), stroke: v === 0 ? ink : grid, 'stroke-width': 1 }, svg);
+      Sv('text', { x: L - 6, y: Y(v) + 4, 'font-size': 11, fill: ink3, 'text-anchor': 'end' }, svg, (v / 10).toFixed(0));
+    }
+    const firstFc = W.findIndex((w) => w.won === undefined);
+    const gLine = Sv('g', {}, svg);                          // 필요 주당 금액 선은 막대·값표 아래 층
+    // 기준일 경계
+    const xb = L + slot * firstFc;
+    const rem = W.length - firstFc, need = tot.left / rem;
+    Sv('line', { x1: xb, x2: xb, y1: narrow ? Tp - 4 : Tp - 18, y2: y0 + 30, stroke: ink3, 'stroke-width': 1, 'stroke-dasharray': '2 3' }, svg);
+    if (narrow) {
+      Sv('text', { x: L, y: Tp - 26, 'font-size': 11, fill: ink2 }, svg, '실적 ' + f1(wWon) + ' · 마감 예정 확정 ' + f1(wCommit) + ' · 가능 ' + f1(wBest));
+      Sv('text', { x: L, y: Tp - 11, 'font-size': 11, fill: ink, 'font-weight': 600 }, svg, '점선: 목표까지 주당 ' + (need / 10).toFixed(1));
+    } else {
+      Sv('text', { x: xb - 6, y: Tp - 8, 'font-size': 11, fill: ink2, 'text-anchor': 'end' }, svg, '실적 ' + f1(wWon));
+      Sv('text', { x: xb + 6, y: Tp - 8, 'font-size': 11, fill: ink2 }, svg, '마감 예정 확정 ' + f1(wCommit) + ' · 가능 ' + f1(wBest));
+    }
+    W.forEach((w, i) => {
+      const cx = L + slot * (i + 0.5), x = cx - bw / 2;
+      if (w.won !== undefined) {
+        const last = i === firstFc - 1;
+        Sv('rect', { x, y: Y(w.won), width: bw, height: y0 - Y(w.won), fill: last ? ink : css('--mark-past') }, svg);
+        if (!narrow || last) Sv('text', { x: cx, y: Y(w.won) - 4, 'font-size': 11, 'text-anchor': 'middle', fill: last ? ink : ink2, 'font-weight': last ? 700 : 400 }, svg, f1(w.won));
+      } else {
+        const yc = Y(w.commit), yb = Y(w.commit + w.best);
+        Sv('rect', { x, y: yc, width: bw, height: y0 - yc, fill: HATCH, stroke: ink, 'stroke-width': 1 }, svg);
+        Sv('rect', { x, y: yb, width: bw, height: yc - yb, fill: css('--paper'), stroke: ink, 'stroke-width': 1 }, svg);
+        const halo = { stroke: css('--paper'), 'stroke-width': 3, 'paint-order': 'stroke' };
+        if (!narrow) Sv('text', Object.assign({ x: x + bw + 4, y: (yc + y0) / 2 + 4, 'font-size': 11, fill: ink }, halo), svg, f1(w.commit));
+        if (!narrow) Sv('text', Object.assign({ x: x + bw + 4, y: (yb + yc) / 2 + 4, 'font-size': 11, fill: ink2 }, halo), svg, f1(w.best));
+      }
+      const [m, d] = w.start.split('-').map(Number);
+      const cur = i === firstFc - 1;
+      if (!narrow || i % 2 === 0) Sv('text', { x: cx, y: y0 + 15, 'font-size': narrow ? 10 : 11, 'text-anchor': 'middle', fill: cur ? ink : ink2, 'font-weight': cur ? 700 : 400 }, svg, m + '/' + d);
+    });
+    // 월 이름
+    let prevM = 0;
+    W.forEach((w, i) => {
+      const m = Number(w.start.slice(0, 2));
+      if (m !== prevM) {
+        const x = L + slot * i;
+        if (i > 0) Sv('line', { x1: x, x2: x, y1: y0, y2: y0 + 30, stroke: css('--hair'), 'stroke-width': 1 }, svg);
+        Sv('text', { x: x + 4, y: y0 + 30, 'font-size': 11, fill: ink3 }, svg, m + '월');
+        prevM = m;
+      }
+    });
+    // 목표까지 필요한 주당 금액
+    const xa = L + slot * firstFc + 2, xz = Wd - R;
+    Sv('line', { x1: xa, x2: xz, y1: Y(need), y2: Y(need), stroke: ink, 'stroke-width': 1.2, 'stroke-dasharray': '5 3' }, gLine);
+    if (!narrow) {
+      Sv('text', { x: xa + 2, y: Y(need) - 19, 'font-size': 11, fill: ink, 'font-weight': 600 }, svg, '목표까지');
+      Sv('text', { x: xa + 2, y: Y(need) - 6, 'font-size': 11, fill: ink, 'font-weight': 600 }, svg, '주당 ' + (need / 10).toFixed(1));
+    }
+  }
+
+  // ---------- 마감 예정 기회 표 ----------
+  function buildDeals() {
+    const tbl = $('tdeals'); tbl.textContent = '';
+    const thead = el('thead'); const hr = el('tr');
+    [['기회', ''], ['팀', 'l'], ['단계', 'l'], ['금액', ''], ['분류', 'l'], ['마감 예정', ''], ['연기 (회)', ''], ['단계 체류 (일)', '']].forEach(([t, c]) => hr.appendChild(el('th', c, t)));
+    thead.appendChild(hr); tbl.appendChild(thead);
+    const tb = el('tbody');
+    const short = Object.fromEntries(T.map((t) => [t.name, t.short]));
+    D.deals.slice().sort((a, b) => b.amt - a.amt || a.close.localeCompare(b.close)).forEach((d) => {
+      const tr = el('tr');
+      const pushBad = d.push >= D.flag.push, daysBad = d.days > D.flag.days;
+      const [m, dd] = d.close.split('-').map(Number);
+      [[d.opp, 'opp'], [short[d.team], 'l'], [d.stage, 'l'], [num(d.amt), ''], [d.cat === 'commit' ? '확정' : '가능', d.cat === 'commit' ? 'l' : 'l mute'],
+        [m + '/' + dd, ''], [(pushBad ? '▲ ' : '') + d.push, pushBad ? 'bad' : (d.push ? '' : 'mute')], [String(d.days), daysBad ? 'bad' : '']]
+        .forEach(([v, c]) => tr.appendChild(el('td', c, v)));
+      tb.appendChild(tr);
+    });
+    tbl.appendChild(tb);
+    const sc = sum(D.deals.filter((d) => d.cat === 'commit').map((d) => d.amt)), sb = sum(D.deals.filter((d) => d.cat === 'best').map((d) => d.amt));
+    $('n-deals').textContent = '표 합계 확정 ' + f1(sc) + ' · 가능 ' + f1(sb) + ' (전체 확정 ' + f1(tot.commit) + ' · 가능 ' + f1(tot.best) + '). 굵은 글씨는 연기 ' + D.flag.push + '회 이상, 체류 ' + D.flag.days + '일 초과.';
+  }
+
+  buildTeam();
+  buildDeals();
+  const draw = () => { drawKbar(); drawConv(); drawWeek(); };
+  draw();
+  let raf = 0;
+  new ResizeObserver(() => { cancelAnimationFrame(raf); raf = requestAnimationFrame(draw); }).observe(document.querySelector('.page'));
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+})();
 </script>
 </body>
 </html>

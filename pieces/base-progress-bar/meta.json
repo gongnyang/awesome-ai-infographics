@@ -1,0 +1,35 @@
+{
+  "slug": "base-progress-bar",
+  "type": "progress-bar",
+  "family": "chart",
+  "kind": "진행 막대",
+  "ko": "진행 막대",
+  "en": "Progress bar",
+  "aliases": [
+    "진척 막대",
+    "달성률 막대",
+    "Progress bar"
+  ],
+  "oneLiner": "전체 목표 길이 가운데 완료한 비율만큼을 채운 가로 막대",
+  "answers": [
+    "단일 수치"
+  ],
+  "expression": [
+    "전체 대비 채움 길이",
+    "완료 건수와 전체 건수"
+  ],
+  "dataShape": "done: 완료 건수, total: 전체 건수 (0 ≤ done ≤ total, total > 0)",
+  "useWhen": "끝점이 정해진 작업 하나의 완료 비율을 알릴 때",
+  "avoid": "시간에 따른 진행 속도까지 보려면 누적 선 차트를 사용",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": "진행 막대 기본형"
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "engine": "svg",
+  "themes": []
+}

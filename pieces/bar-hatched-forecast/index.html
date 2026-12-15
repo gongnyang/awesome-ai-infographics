@@ -9,19 +9,21 @@
   (function () {
     var q = new URLSearchParams(location.search), h = document.documentElement;
     ['embed', 'bare', 'static'].forEach(function (k) { if (q.get(k) === '1') h.setAttribute('data-' + k, ''); });
+    var t = q.get('theme'); if (t) h.setAttribute('data-theme', t);
   })();
 </script>
 <style>
   :root {
-    --bg: #12171D;
-    --ink: #E8EDF1;
-    --muted: #6F7B87;
-    --accent: #4FCFAE;
-    --accent-2: #4FCFAE;
+    --bg: #F4F4F2;
+    --ink: #111111;
+    --muted: #6B6B6B;
+    --accent: #111111;
+    --accent-2: var(--accent);
     --surface: color-mix(in srgb, var(--ink) 6%, var(--bg));
     --line: 1px;
     --font: "Pretendard", "Pretendard Variable", system-ui, sans-serif;
   }
+  html[data-theme="blue"] { --bg: #F6F9FC; --ink: #0A2540; --muted: #5E6E84; --accent: #1F4FE0; }
   * { box-sizing: border-box; margin: 0; }
   html, body { height: 100%; overflow: hidden; background: var(--bg); }
   body { font-family: var(--font); color: var(--ink); -webkit-font-smoothing: antialiased; }
@@ -53,10 +55,13 @@
   }
 
   svg text { font-family: var(--font); font-variant-numeric: tabular-nums; }
-  .col { fill: var(--accent); }
-  .col-h { fill: url(#hatch); stroke: var(--accent); stroke-width: calc(var(--line) * 1.5); }
+  .col { fill: var(--ink); }
+  .col.is-focus { fill: var(--accent); }
+  .col-h { fill: url(#hatch); stroke: var(--ink); stroke-width: calc(var(--line) * 1.5); }
+  .col-h.is-focus { fill: url(#hatch-f); stroke: var(--accent); }
   .hatch-bg { fill: var(--bg); }
-  .hatch-line { stroke: var(--accent); stroke-width: 3.2; }
+  .hatch-line { stroke: var(--ink); stroke-width: 3.2; }
+  .hatch-line.is-focus { stroke: var(--accent); }
   .base { stroke: color-mix(in srgb, var(--ink) 55%, var(--bg)); stroke-width: var(--line); }
   .ref { stroke: color-mix(in srgb, var(--ink) 45%, var(--bg)); stroke-width: var(--line); stroke-dasharray: 2 5; stroke-linecap: round; }
   .ref-lab { fill: color-mix(in srgb, var(--ink) 55%, var(--bg)); font-weight: 500; }
@@ -253,6 +258,12 @@
     }, defs);
     el('rect', { class: 'hatch-bg', width: 9, height: 9 }, pat);
     el('line', { class: 'hatch-line', x1: 1.6, y1: 0, x2: 1.6, y2: 9 }, pat);
+    const patF = el('pattern', {
+      id: 'hatch-f', patternUnits: 'userSpaceOnUse', width: 9, height: 9,
+      patternTransform: 'rotate(45)'
+    }, defs);
+    el('rect', { class: 'hatch-bg', width: 9, height: 9 }, patF);
+    el('line', { class: 'hatch-line is-focus', x1: 1.6, y1: 0, x2: 1.6, y2: 9 }, patF);
 
     // 확정 최고치 기준선: 확정 값과 빗금 값이 둘 다 있을 때만
     const actual = rows.filter((r) => !isHatched(r));
@@ -302,10 +313,10 @@
       if (isHatched(r)) {
         // 테두리가 막대 바깥으로 삐지지 않게 선 굵기 반만큼 안으로
         if (h > sw) {
-          el('rect', { class: 'col-h', x: x + sw / 2, y: y + sw / 2, width: bw - sw, height: h - sw / 2 }, gCol);
+          el('rect', { class: 'col-h' + (isF ? ' is-focus' : ''), x: x + sw / 2, y: y + sw / 2, width: bw - sw, height: h - sw / 2 }, gCol);
         }
       } else {
-        el('rect', { class: 'col', x: x, y: y, width: bw, height: h }, gCol);
+        el('rect', { class: 'col' + (isF ? ' is-focus' : ''), x: x, y: y, width: bw, height: h }, gCol);
       }
 
       const fsThis = isF ? fsF : fsV;

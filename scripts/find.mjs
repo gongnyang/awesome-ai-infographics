@@ -9,6 +9,10 @@
  *   node scripts/find.mjs --question 추이 --shape time-series --family chart --track base --text 목표 --limit 10
  *                                                        조각 조회(함께 쓰면 교집합, 기본 limit 20)
  *   node scripts/find.mjs --piece <slug>                 조각 1개 요약(dataShape, 끼우는 주소 꼴, 쓰인 조합·예시)
+ *   node scripts/find.mjs --type 폭포                     사전 종류(id, 한국어·영어 이름, 별칭)로 조각 조회. 대표 종류 먼저, 부 종류 다음
+ *   node scripts/find.mjs --types                         사전 종류 목록(id, ko, 대표 조각 수)
+ *   종류 이름 맞추기는 띄어쓰기·대소문자·꼬리(차트/그래프/도/다이어그램/chart/graph/diagram)를 흡수함. --text 도 종류 이름·별칭을 봄
+ *   search({type, text, question, shape, family, track}) 를 내보냄(test-search.mjs 가 씀)
  *   --json 을 붙이면 JSON 으로 출력. --root <dir> 로 레포 위치를 바꿈
  */
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
@@ -22,8 +26,11 @@ const USAGE = `쓰는 법: node scripts/find.mjs <명령> [--json]
   --route <slug>               루트의 장 순서와 장마다 조합·조각 후보, 권장 테마, 예시
   --slide <slug>               장 유형 1개의 조합과 조각
   --question <값> --shape <값> --family <값> --track <값> --text <낱말> [--limit n]
-                               조각 조회. 여럿 주면 교집합. 기본 limit 20
+                               조각 조회. 여럿 주면 교집합. 기본 limit 20. --text 는 종류 이름·별칭도 봄
   --piece <slug>               조각 1개 요약: dataShape, 끼우는 주소 꼴, 쓰인 조합·예시
+  --type <이름>                사전 종류(id, 한국어·영어 이름, 별칭)로 조각 조회. 대표 먼저, 부 종류 다음
+                               다른 조회 칸과 함께 쓰면 교집합
+  --types                      사전 종류 목록: id, ko, 대표 조각 수
   --json                       JSON 출력
 처음이면: node scripts/find.mjs --routes → --route <slug> → --piece <slug>`;
 
@@ -76,7 +83,10 @@ function data() {
   }
   if (!routes.length) routes = readJson('index/routes.json', false) ?? [];
   const onto = readJson('ontology.json', false);
+  const vocab = readJson('vocab/vocab.json', false);
   _cache = {
+    vocab,
+    typeBy: new Map((vocab?.types ?? []).map((t) => [t.id, t])),
     pieces,
     recipes,
     examples,
@@ -119,6 +129,9 @@ function pieceBrief(p) {
     ko: p.ko,
     family: p.family,
     kind: p.kind,
+    type: p.type ?? null,
+    typeKo: p.typeKo ?? null,
+    subtypes: p.subtypes ?? [],
     question: questions(p),
     shape: p.shape ?? null,
     track: p.track ?? null,
@@ -231,32 +244,169 @@ function cmdSlide(slug) {
   out(obj, lines);
 }
 
-function cmdQuery() {
+// ---------- 종류 이름 맞추기 ----------
+const TAIL = /(?:다이어그램|diagrams?|charts?|graphs?|plots?|visuals?|시각적개체|시각화|차트|그래프|도)$/;
+/**
+ * 띄어쓰기·대소문자·기호를 지우고, 끝 「지도」는 「맵」으로 맞추고, 꼬리(차트/그래프/도/다이어그램/시각적 개체…)를 뗀 뒤
+ * 끝 「형」(엑셀식 「막대형」)을 뗌. 꼬리를 떼면 1자만 남는 이름(선 차트, 원 그래프)은 꼬리를 「#」 하나로 바꿔 같은 꼬리끼리 맞게 함
+ */
+export function normName(v) {
+  let s = String(v ?? '')
+    .normalize('NFKC')
+    .toLowerCase()
+    .replace(/[\s\-_·・/(),.'"’‘“”:;!?]+/g, '')
+    .replace(/지도$/, '맵');
+  const cut = s.replace(TAIL, '');
+  if (cut !== s) s = cut.length >= 2 ? cut : `${cut}#`;
+  const cut2 = s.replace(/형$/, '');
+  if (cut2.length >= 2) s = cut2;
+  return s;
+}
+
+/** 종류 1개의 이름 목록: id, ko, en, aliases_ko, aliases_en */
+function typeNames(t) {
+  return [t.id, t.ko, t.en, ...(t.aliases_ko ?? []), ...(t.aliases_en ?? [])].filter((x) => typeof x === 'string' && x);
+}
+
+let _nameIndex = null;
+/** 정규화한 이름 → 종류 id 집합 */
+function nameIndex() {
+  if (_nameIndex) return _nameIndex;
+  _nameIndex = new Map();
+  for (const t of data().vocab?.types ?? []) {
+    for (const n of typeNames(t)) {
+      const k = normName(n);
+      if (!k) continue;
+      if (!_nameIndex.has(k)) _nameIndex.set(k, new Set());
+      _nameIndex.get(k).add(t.id);
+    }
+  }
+  return _nameIndex;
+}
+
+/**
+ * 낱말 → 맞는 종류 id 목록. 사전 순서.
+ * 1) 정규화한 이름이 같은 종류. 2) 없으면 낱말이 어떤 이름(2자 이상)으로 끝나는 종류 중 가장 긴 이름
+ *    (「가로 조직도」→ 조직도, 「100% 누적 영역 차트」→ 누적 영역. 한국어·영어 모두 머리말이 끝에 옴)
+ */
+export function resolveTypes(q) {
+  const key = normName(q);
+  const idx = nameIndex();
+  let hit = idx.get(key);
+  if (!hit && key.length >= 3) {
+    let best = 0;
+    for (const [k, ids] of idx) {
+      if (k.length < 2 || k.length >= key.length || !key.endsWith(k)) continue;
+      if (k.length > best) {
+        best = k.length;
+        hit = new Set(ids);
+      } else if (k.length === best) for (const id of ids) hit.add(id);
+    }
+  }
+  if (!hit) return [];
+  return (data().vocab?.types ?? []).map((t) => t.id).filter((id) => hit.has(id));
+}
+
+/**
+ * 조각 조회. f = {type, text, question, shape, family, track}. 여럿이면 교집합.
+ * 돌려줌 {types: 맞은 종류 id, list: 정렬된 조각}. 순서: 종류 대표 → 종류 부 → 글자만 맞음, 각 안에서 legacy 뒤, slug 순
+ */
+export function search(f) {
   const { pieces } = data();
   let list = pieces;
-  const f = {};
-  for (const k of ['question', 'shape', 'family', 'track', 'text']) if (typeof flags[k] === 'string') f[k] = flags[k];
+  const rank = new Map();
   if (f.question) list = list.filter((p) => questions(p).includes(f.question));
   if (f.shape) list = list.filter((p) => p.shape === f.shape);
   if (f.family) list = list.filter((p) => p.family === f.family);
   if (f.track) list = list.filter((p) => p.track === f.track);
+  let types = [];
+  const byType = (ids) => {
+    const set = new Set(ids);
+    const r = new Map();
+    for (const p of list) {
+      if (set.has(p.type)) r.set(p.slug, 0);
+      else if ((p.subtypes ?? []).some((x) => set.has(x))) r.set(p.slug, 1);
+    }
+    return r;
+  };
+  if (f.type) {
+    types = resolveTypes(f.type);
+    const r = byType(types);
+    list = list.filter((p) => r.has(p.slug));
+    for (const [k, v] of r) rank.set(k, v);
+  }
   if (f.text) {
     const t = f.text.toLowerCase();
-    list = list.filter((p) =>
-      [p.slug, p.ko, p.en, p.kind, p.oneLiner, p.useWhen].some((v) => typeof v === 'string' && v.toLowerCase().includes(t)),
-    );
+    const tn = t.replace(/\s+/g, '');
+    const textTypes = resolveTypes(f.text);
+    for (const id of textTypes) if (!types.includes(id)) types.push(id);
+    const r = byType(textTypes);
+    list = list.filter((p) => {
+      if (r.has(p.slug)) {
+        if (!rank.has(p.slug)) rank.set(p.slug, r.get(p.slug));
+        return true;
+      }
+      const hit = [p.slug, p.ko, p.en, p.kind, p.form, p.typeKo, p.typeEn, p.oneLiner, p.useWhen, ...(p.aliases ?? [])].some(
+        (v) => typeof v === 'string' && (v.toLowerCase().includes(t) || (tn && v.toLowerCase().replace(/\s+/g, '').includes(tn))),
+      );
+      if (hit && !rank.has(p.slug)) rank.set(p.slug, 2);
+      return hit;
+    });
   }
-  // legacy 는 뒤로, 그다음 slug 순
-  list = [...list].sort((a, b) => (a.track === 'legacy') - (b.track === 'legacy') || (a.slug < b.slug ? -1 : 1));
+  list = [...list].sort(
+    (a, b) =>
+      (rank.get(a.slug) ?? 0) - (rank.get(b.slug) ?? 0) ||
+      (a.track === 'legacy') - (b.track === 'legacy') ||
+      (a.slug < b.slug ? -1 : 1),
+  );
+  return { types, list, rank };
+}
+
+const QUERY_KEYS = ['type', 'question', 'shape', 'family', 'track', 'text'];
+
+function cmdQuery() {
+  const f = {};
+  for (const k of QUERY_KEYS) if (typeof flags[k] === 'string') f[k] = flags[k];
+  const { types, list, rank } = search(f);
   const total = list.length;
   const limit = Number.parseInt(flags.limit, 10) > 0 ? Number.parseInt(flags.limit, 10) : 20;
-  const shown = list.slice(0, limit).map(pieceBrief);
-  const obj = { filter: f, total, shown: shown.length, pieces: shown };
+  const match = ['type', 'subtype', 'text'];
+  const shown = list.slice(0, limit).map((p) => ({ ...pieceBrief(p), match: match[rank.get(p.slug) ?? 2] ?? 'text' }));
+  if (!f.text && !f.type) for (const p of shown) delete p.match;
+  const { typeBy } = data();
+  const typeInfo = types.map((id) => ({ id, ko: typeBy.get(id)?.ko ?? null, en: typeBy.get(id)?.en ?? null }));
+  const obj = { filter: f, types: typeInfo, total, shown: shown.length, pieces: shown };
   const lines = [`조각 ${total}개 중 ${shown.length}개 (${Object.entries(f).map(([k, v]) => `${k}=${v}`).join(' ')})`];
+  if (f.type || f.text) lines.push(`맞은 종류: ${typeInfo.map((t) => `${t.id}(${t.ko})`).join(', ') || '없음'}`);
   for (const p of shown) {
-    lines.push(`${p.slug.padEnd(30)} ${p.ko} | ${p.family}/${p.shape ?? '-'} | ${p.question.join('/')}${p.track === 'legacy' ? ' | legacy' : ''}`);
+    const m = p.match === 'subtype' ? ' | 부 종류' : '';
+    lines.push(`${p.slug.padEnd(30)} ${p.ko} | ${p.typeKo ?? '-'}${m} | ${p.family}/${p.shape ?? '-'} | ${p.question.join('/')}${p.track === 'legacy' ? ' | legacy' : ''}`);
   }
   if (total > shown.length) lines.push(`... ${total - shown.length}개 더. --limit 로 늘림`);
+  if (f.type && !types.length) lines.push(`종류 이름 없음: ${f.type}. 목록은 --types`);
+  out(obj, lines);
+}
+
+function cmdTypes() {
+  const { vocab, pieces } = data();
+  if (!vocab) fail('vocab/vocab.json 없음. 먼저 node scripts/build-vocab.mjs');
+  const rep = new Map();
+  const sub = new Map();
+  for (const p of pieces) {
+    if (p.type) rep.set(p.type, (rep.get(p.type) ?? 0) + 1);
+    for (const x of p.subtypes ?? []) sub.set(x, (sub.get(x) ?? 0) + 1);
+  }
+  const obj = vocab.types.map((t) => ({
+    id: t.id,
+    ko: t.ko,
+    en: t.en,
+    group: t.group,
+    pieces: rep.get(t.id) ?? 0,
+    subPieces: sub.get(t.id) ?? 0,
+  }));
+  const empty = obj.filter((t) => t.pieces === 0).length;
+  const lines = [`종류 ${obj.length}개(대표 조각 0개 ${empty}). 다음: --type <id 나 이름>`];
+  for (const t of obj) lines.push(`${t.id.padEnd(28)} ${t.ko} | ${t.en} | ${t.group} | 대표 ${t.pieces}${t.subPieces ? ` 부 ${t.subPieces}` : ''}`);
   out(obj, lines);
 }
 
@@ -314,6 +464,7 @@ function cmdPiece(slug) {
     useWhen: p.useWhen,
     avoid: p.avoid,
     expression: p.expression,
+    aliases: p.aliases ?? [],
     embed,
     themes,
     embedNote: '#data= 객체는 데이터 블록에 얕게 덮어씀(같은 키 통째 교체). tokens 키로 색 덮어쓰기. bare=1 은 제목·각주 숨김',
@@ -324,7 +475,8 @@ function cmdPiece(slug) {
   };
   const lines = [];
   lines.push(`${slug}: ${p.ko}`);
-  lines.push(`갈래 ${p.family} | 형태 ${p.kind} | 질문 ${obj.question.join('/')} | 데이터 꼴 ${p.shape ?? '-'} | track ${p.track ?? '-'}`);
+  lines.push(`종류 ${p.typeKo ?? '-'}(${p.type ?? '-'})${(p.subtypes ?? []).length ? ` 부 종류 ${p.subtypes.join(', ')}` : ''}`);
+  lines.push(`갈래 ${p.family} | 형태 ${p.form ?? p.kind} | 질문 ${obj.question.join('/')} | 데이터 꼴 ${p.shape ?? '-'} | track ${p.track ?? '-'}`);
   lines.push(`한 줄: ${p.oneLiner}`);
   lines.push(`쓸 때: ${p.useWhen}`);
   lines.push(`피할 때: ${p.avoid}`);
@@ -340,9 +492,14 @@ function cmdPiece(slug) {
 }
 
 // ---------- 분기 ----------
-if (flags.routes) cmdRoutes();
-else if (typeof flags.route === 'string') cmdRoute(flags.route);
-else if (typeof flags.slide === 'string') cmdSlide(flags.slide);
-else if (typeof flags.piece === 'string') cmdPiece(flags.piece);
-else if (['question', 'shape', 'family', 'track', 'text'].some((k) => typeof flags[k] === 'string')) cmdQuery();
-else console.log(USAGE);
+function main() {
+  if (flags.routes) cmdRoutes();
+  else if (flags.types) cmdTypes();
+  else if (typeof flags.route === 'string') cmdRoute(flags.route);
+  else if (typeof flags.slide === 'string') cmdSlide(flags.slide);
+  else if (typeof flags.piece === 'string') cmdPiece(flags.piece);
+  else if (QUERY_KEYS.some((k) => typeof flags[k] === 'string')) cmdQuery();
+  else console.log(USAGE);
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();

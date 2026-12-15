@@ -119,4 +119,23 @@
     document.addEventListener('keydown',function(e){if(e.key==='/'&&document.activeElement!==$('#q')&&!/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName||'')){e.preventDefault();$('#q').focus()}});
     fromHash();apply();
   }
+
+  // 사전 목록: 이름·다른 이름으로 거름. 조각 격자와 같은 맞춤(공백 빼고 소문자)
+  var vc=$('#vcards');
+  if(vc){
+    var vi=$$('.vcard',vc),vg=$$('.vgroup',vc),vq=$('#vq'),vn=0;
+    var vnorm=function(s){return (s||'').toLowerCase().replace(/s+/g,'')};
+    window.__count=function(){$('#vcnt').textContent=isEn()?vn+' types':vn+"개"};
+    var vapply=function(){
+      var q=vnorm(vq.value);vn=0;
+      vi.forEach(function(c){var ok=!q||vnorm(c.dataset.q).indexOf(q)>=0;c.hidden=!ok;if(ok)vn++});
+      vg.forEach(function(g){g.hidden=!$$('.vcard',g).some(function(c){return !c.hidden})});
+      $('#vnone').hidden=vn>0;window.__count();
+    };
+    var vhash=function(){vq.value=new URLSearchParams(location.hash.slice(1)).get('q')||'';vapply()};
+    vq.addEventListener('input',function(){var v=vq.value;history.replaceState(null,'',v?'#q='+encodeURIComponent(v):location.pathname+location.search);vapply()});
+    window.addEventListener('hashchange',function(){if(/^#q=/.test(location.hash))vhash()});
+    document.addEventListener('keydown',function(e){if(e.key==='/'&&document.activeElement!==vq&&!/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName||'')){e.preventDefault();vq.focus()}});
+    if(/^#q=/.test(location.hash))vhash();else vapply();
+  }
 })();

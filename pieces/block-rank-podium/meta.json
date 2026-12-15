@@ -1,25 +1,26 @@
 {
   "slug": "block-rank-podium",
   "id": "P016",
-  "ko": "상위 3개 블록 높이 순위",
-  "en": "Podium blocks ranked by height",
+  "ko": "1위 숫자와 순위 가로 막대, 평균 기준선",
+  "en": "Editorial leader figure with ranked bars and mean line",
   "kind": "정렬 막대",
   "answers": [
     "순위",
     "비교"
   ],
   "expression": [
-    "한 곳 강조",
     "큰 숫자",
-    "직접 라벨"
+    "한 곳 강조",
+    "직접 라벨",
+    "기준선"
   ],
   "shape": "category-value",
   "domain": "marketing",
-  "focus_device": "판 바닥에서 솟은 1위 노랑 블록",
-  "dataShape": "{title,kicker,note,unit,rows:[{label,value}] 3~5개} · 양수, 정렬은 조각이 함",
-  "oneLiner": "항목을 시상대처럼 1위를 가운데에 두고 바깥으로 갈수록 낮은 등수를 세워 블록 높이로 값을 나타낸다.",
-  "useWhen": "3~5개 항목에서 1위가 무엇인지가 결론일 때",
-  "avoid": "같은 기준의 크기 비교가 결론이면 block-bars-bleed, 6개 넘으면 bar-ranked-top-n 사용",
+  "focus_device": "왼쪽 단의 1위 값과 오른쪽 단의 채운 1위 막대, 막대 칸을 지나는 평균 점선",
+  "dataShape": "{title,kicker,note,label?,period?,chartTitle?,unit,markLabel?,rows:[{label,value}] 3~6개} · 양수, 정렬은 조각이 함. 평균은 rows에서 계산",
+  "oneLiner": "1위 값을 숫자로 세우고 옆에 순위 번호가 붙은 가로 막대와 평균 점선, 눈금 축을 둔다.",
+  "useWhen": "3~6개 항목에서 1위가 무엇이고 2위·평균과 얼마나 벌어졌는지가 결론일 때",
+  "avoid": "같은 기준의 크기 비교가 결론이면 block-bars-bleed, 7개 넘으면 bar-ranked-top-n 사용",
   "track": "block",
   "family": "chart",
   "motion": "none",

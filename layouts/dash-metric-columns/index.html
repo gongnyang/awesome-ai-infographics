@@ -4,22 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>dash-metric-columns</title>
+<script>(function(){var q=new URLSearchParams(location.search),h=document.documentElement;['embed','bare','static'].forEach(function(k){if(q.get(k)==='1')h.setAttribute('data-'+k,'');});var t=q.get('theme');if(t)h.setAttribute('data-theme',t);})();</script>
 <style>
   /* 색: kit/themes/news.css 값 그대로 */
   :root {
-    --bg: #FFFFFF;
+    --bg: #F4F4F2;
     --panel: #FFFFFF;
-    --ink: #0D2B33;
-    --muted: #5A6E74;
-    --label: #3E575F;
-    --accent: #C81E5B;
-    --accent-2: #C81E5B;
-    --rule: #AFC0C4;
+    --ink: #111111;
+    --muted: #6B6B6B;
+    --label: #3A3A3A;
+    --accent: #111111;
+    --accent-2: #3A3A3A;
+    --rule: var(--hair);
     --line: 1px;
     --font: "Pretendard", "Pretendard Variable", "Noto Sans CJK KR", system-ui, sans-serif;
     --serif: "Noto Serif KR", "Noto Serif CJK KR", serif;
     --pad: 20px;
     --gap: 12px;
+    --hair: #D9D9D9;
+  }
+  html[data-theme="blue"] {
+    --bg: #F6F9FC; --ink: #0A2540; --muted: #5E6E84;
+    --accent: #1F4FE0; --hair: #D3DCE8;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { height: 100%; overflow: hidden; background: var(--bg); }
@@ -60,9 +66,9 @@
   [data-slot="foot"] { grid-area: foot; }
 
   /* 열 바탕: 세 칸을 한 열로 묶는 선. 칸 뒤에 깔림 */
-  .colbox { grid-row: 2 / 5; border-top: 3px solid var(--ink); background: #F5F8F9; z-index: 0; }
+  .colbox { grid-row: 2 / 5; border-top: 3px solid var(--ink); background: #ECECEA; z-index: 0; }
   .colbox.c1 { grid-column: 1; } .colbox.c2 { grid-column: 2; } .colbox.c3 { grid-column: 3; }
-  .colbox.is-focus { border-top-color: var(--accent); background: #FCF1F5; }
+  .colbox.is-focus { border-top-color: #3A3A3A; background: #D9D9D9; }
 
   /* 제목 줄: 결론 문장 + 필터 칩 */
   [data-slot="title"] { display: flex; flex-direction: column; justify-content: flex-end; }
@@ -80,7 +86,8 @@
   .cell { display: flex; flex-direction: column; padding: 6px 4px 0; }
   .cell h2 { padding: 0 12px; font-size: 13px; font-weight: 400; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .cell h2 b { font-size: 14px; font-weight: 700; color: var(--ink); margin-right: 6px; }
-  .cell[data-role="주인공"] h2 b { color: var(--accent); }
+  .cell[data-role="주인공"] h2 { background: var(--accent); color: #FFFFFF; }
+  .cell[data-role="주인공"] h2 b { color: #FFFFFF; }
   [data-slot^="head-"] { padding: 0; }
   iframe { flex: 1; width: 100%; min-height: 0; border: 0; display: block; background: transparent; }
 
@@ -115,7 +122,7 @@
 <!-- 데이터는 이 블록 한 곳. 열 머리 숫자와 조각별 #data= 는 아래 스크립트가 여기서 계산해 만듦 -->
 <script type="application/json" id="data">
 {
-  "theme": "news",
+  "theme": "fintech",
   "title": "주문은 작년보다 늘고, 배달 시간은 강북 권역에서 가장 김",
   "kicker": "가상 동네 마트 배달 앱 운영팀, 2026년 11월 월간 주문·배달",
   "foot": "예시 데이터, 가상 배달 앱. 평균 배달 시간 = 주문 접수부터 문 앞 도착까지, 권역 주문 수로 가중 평균. 취소율 = 취소 ÷ 주문. 작년 = 2025년 같은 달.",
@@ -135,7 +142,24 @@
     "도심": { "orders": 18500, "minutes": 29, "minutesOct": 29, "cancels": 290 }
   },
   "focusRegion": "강북",
-  "tokens": { "--bg": "rgba(0, 0, 0, 0)", "--surface": "rgba(0, 0, 0, 0)", "--stage-deco": "none" }
+  "tokens": {
+    "--bg": "rgba(0, 0, 0, 0)",
+    "--surface": "rgba(0, 0, 0, 0)",
+    "--stage-deco": "none",
+    "--font": "\"Pretendard\", \"Pretendard Variable\", \"Noto Sans CJK KR\", system-ui, sans-serif",
+    "--title-weight": "700",
+    "--title-tracking": "-0.02em",
+    "--mark-radius": "0px",
+    "--num-weight": "800",
+    "--num-tracking": "-0.045em",
+    "--num-unit-weight": "800",
+    "--num-max": "160",
+    "--num-unit-ratio": "0.5",
+    "--num-label-size": "22",
+    "--line-width": "2px",
+    "--panel-radius": "0px",
+    "--bad": "#3A3A3A"
+  }
 }
 </script>
 <script>

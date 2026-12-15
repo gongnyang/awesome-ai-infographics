@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<script>(function(){var l='ko';try{var q=new URLSearchParams(location.search).get('lang');if(q==='ko'||q==='en'){l=q;localStorage.setItem('av-lang',q)}else if(localStorage.getItem('av-lang')==='en')l='en'}catch(e){}document.documentElement.dataset.lang=l;document.documentElement.lang=l})()</script>
+<title>조인 다이어그램 · Awesome AI Infographics</title><meta name="description" content="합칠 두 표와 결과 표를 실제 값 칸으로 나란히 놓고 같은 키끼리 선이나 같은 높이로 맞춰 어떤 행이 남고 빠지며 짝 없는 칸이 결측이 되는지 보이는 도해">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/site.css">
+</head><body>
+<a class="skip" href="#main"><span lang="ko">본문으로</span><span lang="en">Skip to content</span></a>
+<header class="top"><div class="wrap topin">
+<a class="brand" href="../index.html"><span class="gn" aria-label="GNWORKS"><i aria-hidden="true"></i>GNWORKS</span><span class="bname">AWESOME AI INFOGRAPHICS</span></a>
+<nav aria-label="사이트"><a href="../pieces.html"><span lang="ko">조각</span><span lang="en">Pieces</span></a><a href="../recipes.html"><span lang="ko">조합</span><span lang="en">Recipes</span></a><a href="../layouts.html"><span lang="ko">배치</span><span lang="en">Layouts</span></a><a href="../examples.html"><span lang="ko">예시</span><span lang="en">Examples</span></a><a href="../vocab.html" class="on" aria-current="page"><span lang="ko">사전</span><span lang="en">Dictionary</span></a><a href="../index.html#routes"><span lang="ko">장표 루트</span><span lang="en">Routes</span></a><a href="../for-agents.html"><span lang="ko">에이전트용 안내</span><span lang="en">For agents</span></a></nav><button class="lang" type="button" aria-label="언어 전환 / language"></button>
+</div></header>
+<main id="main">
+<div class="wrap">
+<p class="crumb"><a href="../vocab.html"><span lang="ko">사전</span><span lang="en">Dictionary</span></a> / <a href="../vocab.html#g-17">데이터 처리 동작</a></p>
+<header class="dhead"><h1>조인 다이어그램</h1><p class="sub"><span>Join diagram</span><code>join-diagram</code></p><p class="one-big">합칠 두 표와 결과 표를 실제 값 칸으로 나란히 놓고 같은 키끼리 선이나 같은 높이로 맞춰 어떤 행이 남고 빠지며 짝 없는 칸이 결측이 되는지 보이는 도해</p></header>
+<section class="rows vrows">
+<div class="r"><div class="k"><span lang="ko">다른 이름</span><span lang="en">Other names</span></div><div><p>조인 도해 · 표 합치기 도해 · 병합 도해 · Merge diagram · SQL join diagram · Table join diagram</p></div></div>
+
+<div class="r"><div class="k"><span lang="ko">전하는 말</span><span lang="en">What it says</span></div><div><p>두 표를 키나 라벨, 축 기준으로 합칠 때 결과에 어떤 행이 남고 늘고 빠지며 어느 칸이 비는지</p></div></div>
+<div class="r"><div class="k"><span lang="ko">시각 부호화</span><span lang="en">Encoding</span></div><div><div class="tbl vtbl"><table><thead><tr><th><span lang="ko">시각 채널</span><span lang="en">Channel</span></th><th><span lang="ko">나타내는 것</span><span lang="en">Means</span></th></tr></thead><tbody><tr><td>같은 높이나 연결선</td><td>키가 같은 행의 짝</td></tr><tr><td>결과 표의 빈 자리</td><td>조인 방식 때문에 빠진 행</td></tr><tr><td>점선 칸</td><td>짝이 없어 생긴 결측(NaN)</td></tr><tr><td>한 행에서 갈라지는 선</td><td>중복 키로 늘어난 행</td></tr><tr><td>결과 표를 붙인 방향</td><td>세로로 이어 붙임과 가로로 이어 붙임</td></tr></tbody></table></div></div></div>
+<div class="r"><div class="k"><span lang="ko">데이터</span><span lang="en">Data</span></div><div><p>작은 표 2개(행 3-8개, 열 2-4개), 키 열 1개, 조인 방식 1-4가지</p></div></div>
+<div class="r"><div class="k"><span lang="ko">쓸 때</span><span lang="en">Use when</span></div><div><ul class="vl"><li>데이터 분석 입문 강의에서 inner, left, right, outer 조인의 결과 차이를 실제 값으로 보일 때</li><li>주문과 출고 기록을 조인했더니 행 수가 늘어난 원인을 설명할 때</li><li>두 표를 세로로 붙이거나 라벨 기준으로 더할 때 왜 NaN이 생기는지 보일 때</li></ul></div></div>
+<div class="r"><div class="k"><span lang="ko">피할 때와 대안</span><span lang="en">Avoid when</span></div><div><ul class="vl"><li>표 구조와 키 관계만 설계할 때<span class="alt"><span lang="ko">대안</span><span lang="en">Instead</span> <a href="../vocab/er-diagram.html">ERD</a></span></li><li>두 집합의 겹침만 개념으로 보일 때<span class="alt"><span lang="ko">대안</span><span lang="en">Instead</span> <a href="../vocab/venn.html">벤 다이어그램</a></span></li></ul></div></div>
+<div class="r"><div class="k"><span lang="ko">유리한 점</span><span lang="en">Strengths</span></div><div><ul class="vl"><li>결과 행 수가 왜 그렇게 나왔는지 칸 단위로 추적됨</li><li>벤 다이어그램으로는 안 보이는 중복 키와 결측 칸까지 드러남</li></ul></div></div>
+<div class="r"><div class="k"><span lang="ko">흔한 잘못</span><span lang="en">Pitfalls</span></div><div><ul class="vl"><li>조인을 벤 다이어그램으로만 설명해 행이 늘어나는 경우를 놓침</li><li>예시 표의 키를 모두 겹치게 만들어 방식 사이 차이가 안 생김</li></ul></div></div>
+<div class="r"><div class="k"><span lang="ko">표현법</span><span lang="en">Expression</span></div><div><ul class="vl"><li>모든 표에서 같은 키를 같은 높이에 맞춤</li><li>짝 없는 칸은 점선 테에 NaN</li><li>조인 방식 이름은 코드 인자 그대로 고정폭 글꼴로 작게</li></ul></div></div>
+<div class="r"><div class="k"><span lang="ko">부위</span><span lang="en">Parts</span></div><div><div class="tags vtags"><span>왼쪽 표</span><span>오른쪽 표</span><span>키 열</span><span>결과 표</span><span>결측 칸</span><span>연결선</span><span>방식 라벨</span></div></div></div>
+</section>
+<section class="vpieces" aria-labelledby="h-vp"><h2 class="sh" id="h-vp"><span lang="ko">이 종류의 조각</span><span lang="en">Pieces of this type</span></h2><div class="vp"><p class="k"><span lang="ko">대표 종류</span><span lang="en">Main type</span> 5</p><div class="plist"><a class="pt" href="../piece/index-alignment-nan.html"><div class="frame sm"><img src="../../pieces/index-alignment-nan/thumb.png" alt="" loading="lazy" decoding="async"></div><span class="cap">같은 라벨끼리 더하고 짝이 없는 칸은 결측</span><code>index-alignment-nan</code></a><a class="pt" href="../piece/join-types-four.html"><div class="frame sm"><img src="../../pieces/join-types-four/thumb.png" alt="" loading="lazy" decoding="async"></div><span class="cap">두 표 + 조인 결과 표 4개</span><code>join-types-four</code></a><a class="pt" href="../piece/concat-axis-union.html"><div class="frame sm"><img src="../../pieces/concat-axis-union/thumb.png" alt="" loading="lazy" decoding="async"></div><span class="cap">관측표의 행과 열 결합</span><code>concat-axis-union</code></a><a class="pt" href="../piece/join-row-explosion.html"><div class="frame sm"><img src="../../pieces/join-row-explosion/thumb.png" alt="" loading="lazy" decoding="async"></div><span class="cap">중복 키의 일대다 행 확장</span><code>join-row-explosion</code></a><a class="pt" href="../piece/join-semi-anti-asof.html"><div class="frame sm"><img src="../../pieces/join-semi-anti-asof/thumb.png" alt="" loading="lazy" decoding="async"></div><span class="cap">키 필터와 직전 시점 결합</span><code>join-semi-anti-asof</code></a></div></div></section>
+<div class="vend"></div>
+</div>
+</main>
+<footer class="foot"><div class="wrap footin"><span>awesome-ai-infographics</span><span class="fl"><a href="../../index/lite.json">index/lite.json</a><a href="../../index/routes.json">index/routes.json</a><a href="../../index.json">index.json</a></span></div></footer>
+<script src="../assets/app.js"></script>
+</body></html>

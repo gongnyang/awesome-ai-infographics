@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<script>(function(){var l='ko';try{var q=new URLSearchParams(location.search).get('lang');if(q==='ko'||q==='en'){l=q;localStorage.setItem('av-lang',q)}else if(localStorage.getItem('av-lang')==='en')l='en'}catch(e){}document.documentElement.dataset.lang=l;document.documentElement.lang=l})()</script>
+<title>레인클라우드 플롯 · Awesome AI Infographics</title><meta name="description" content="한쪽으로만 펼친 밀도 곡선(구름), 그 옆에 흩뿌린 관측 점(비), 그 사이 작은 상자를 한 줄에 겹쳐 그린 분포 차트">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/site.css">
+</head><body>
+<a class="skip" href="#main"><span lang="ko">본문으로</span><span lang="en">Skip to content</span></a>
+<header class="top"><div class="wrap topin">
+<a class="brand" href="../index.html"><span class="gn" aria-label="GNWORKS"><i aria-hidden="true"></i>GNWORKS</span><span class="bname">AWESOME AI INFOGRAPHICS</span></a>
+<nav aria-label="사이트"><a href="../pieces.html"><span lang="ko">조각</span><span lang="en">Pieces</span></a><a href="../recipes.html"><span lang="ko">조합</span><span lang="en">Recipes</span></a><a href="../layouts.html"><span lang="ko">배치</span><span lang="en">Layouts</span></a><a href="../examples.html"><span lang="ko">예시</span><span lang="en">Examples</span></a><a href="../vocab.html" class="on" aria-current="page"><span lang="ko">사전</span><span lang="en">Dictionary</span></a><a href="../index.html#routes"><span lang="ko">장표 루트</span><span lang="en">Routes</span></a><a href="../for-agents.html"><span lang="ko">에이전트용 안내</span><span lang="en">For agents</span></a></nav><button class="lang" type="button" aria-label="언어 전환 / language"></button>
+</div></header>
+<main id="main">
+<div class="wrap">
+<p class="crumb"><a href="../vocab.html"><span lang="ko">사전</span><span lang="en">Dictionary</span></a> / <a href="../vocab.html#g-8">분포</a></p>
+<header class="dhead"><h1>레인클라우드 플롯</h1><p class="sub"><span>Raincloud plot</span><code>raincloud</code></p><p class="one-big">한쪽으로만 펼친 밀도 곡선(구름), 그 옆에 흩뿌린 관측 점(비), 그 사이 작은 상자를 한 줄에 겹쳐 그린 분포 차트</p></header>
+<section class="rows vrows">
+<div class="r"><div class="k"><span lang="ko">다른 이름</span><span lang="en">Other names</span></div><div><p>레인클라우드 · 비구름 그림</p></div></div>
+
+<div class="r"><div class="k"><span lang="ko">전하는 말</span><span lang="en">What it says</span></div><div><p>집단별 분포 모양, 요약 통계, 개별 관측을 한 줄에서 함께</p></div></div>
+<div class="r"><div class="k"><span lang="ko">시각 부호화</span><span lang="en">Encoding</span></div><div><div class="tbl vtbl"><table><thead><tr><th><span lang="ko">시각 채널</span><span lang="en">Channel</span></th><th><span lang="ko">나타내는 것</span><span lang="en">Means</span></th></tr></thead><tbody><tr><td>반쪽 밀도 면</td><td>분포 모양</td></tr><tr><td>흩뿌린 점</td><td>관측 하나</td></tr><tr><td>작은 상자</td><td>사분위수와 중앙값</td></tr><tr><td>값 축 위치</td><td>값</td></tr></tbody></table></div></div></div>
+<div class="r"><div class="k"><span lang="ko">데이터</span><span lang="en">Data</span></div><div><p>수치 변수 1개와 범주 변수 0-1개. 집단 2-6개, 집단마다 관측 20-500개</p></div></div>
+<div class="r"><div class="k"><span lang="ko">쓸 때</span><span lang="en">Use when</span></div><div><ul class="vl"><li>실험 조건별 반응 시간을 논문이나 연구 발표에서 원자료까지 보일 때</li><li>교육 전후 점수 분포를 학습자 개인 점까지 함께 보일 때</li></ul></div></div>
+<div class="r"><div class="k"><span lang="ko">피할 때와 대안</span><span lang="en">Avoid when</span></div><div><ul class="vl"><li>집단이 7개 이상일 때<span class="alt"><span lang="ko">대안</span><span lang="en">Instead</span> <a href="../vocab/boxplot.html">박스 플롯</a></span></li><li>집단마다 관측이 수천 개일 때<span class="alt"><span lang="ko">대안</span><span lang="en">Instead</span> <a href="../vocab/violin.html">바이올린 플롯</a></span></li></ul></div></div>
+<div class="r"><div class="k"><span lang="ko">유리한 점</span><span lang="en">Strengths</span></div><div><ul class="vl"><li>박스 플롯과 바이올린이 숨기는 개별 관측과 표본 크기가 드러남</li><li>분포 모양, 요약값, 원자료를 집단 하나에 다 담음</li></ul></div></div>
+<div class="r"><div class="k"><span lang="ko">흔한 잘못</span><span lang="en">Pitfalls</span></div><div><ul class="vl"><li>요소가 셋이라 집단이 많으면 장표가 복잡해짐</li><li>점이 많으면 비 부분이 덩어리로 뭉쳐 정보가 사라짐</li></ul></div></div>
+<div class="r"><div class="k"><span lang="ko">표현법</span><span lang="en">Expression</span></div><div><ul class="vl"><li>구름, 상자, 비를 같은 집단 색 하나로 명도만 달리함</li><li>점은 작게 찍고 값 축과 수직 방향으로만 흩음</li><li>가로 방향으로 눕혀 집단 이름을 왼쪽에 둠</li></ul></div></div>
+<div class="r"><div class="k"><span lang="ko">부위</span><span lang="en">Parts</span></div><div><div class="tags vtags"><span>구름(반쪽 밀도)</span><span>비(관측 점)</span><span>상자</span><span>중앙값 선</span><span>집단 축</span></div></div></div>
+</section>
+<section class="vpieces" aria-labelledby="h-vp"><h2 class="sh" id="h-vp"><span lang="ko">이 종류의 조각</span><span lang="en">Pieces of this type</span></h2><div class="vp"><p class="k"><span lang="ko">대표 종류</span><span lang="en">Main type</span> 1</p><div class="plist"><a class="pt" href="../piece/base-raincloud.html"><div class="frame sm"><img src="../../pieces/base-raincloud/thumb.png" alt="" loading="lazy" decoding="async"></div><span class="cap">레인클라우드</span><code>base-raincloud</code></a></div></div></section>
+<div class="vend"></div>
+</div>
+</main>
+<footer class="foot"><div class="wrap footin"><span>awesome-ai-infographics</span><span class="fl"><a href="../../index/lite.json">index/lite.json</a><a href="../../index/routes.json">index/routes.json</a><a href="../../index.json">index.json</a></span></div></footer>
+<script src="../assets/app.js"></script>
+</body></html>

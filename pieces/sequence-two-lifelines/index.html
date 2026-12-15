@@ -9,18 +9,20 @@
   (function () {
     var q = new URLSearchParams(location.search), h = document.documentElement;
     ['embed', 'bare', 'static'].forEach(function (k) { if (q.get(k) === '1') h.setAttribute('data-' + k, ''); });
+    var t = q.get('theme'); if (t) h.setAttribute('data-theme', t);
   })();
 </script>
 <style>
   :root {
-    --bg: #ffffff;
+    --bg: #F4F4F2;
     --surface: color-mix(in srgb, var(--ink) 4%, var(--bg));
-    --ink: #1c2126;
-    --muted: #5a6167;
-    --accent: #1b6e9c;
+    --ink: #111111;
+    --muted: #6B6B6B;
+    --accent: #111111;
     --line: 2px;
     --font: "Pretendard", "Pretendard Variable", system-ui, sans-serif;
   }
+  html[data-theme="blue"] { --bg: #F6F9FC; --ink: #0A2540; --muted: #5E6E84; --accent: #1F4FE0; }
   html, body { margin: 0; height: 100%; background: var(--bg); overflow: hidden; }
   .stage {
     position: absolute; left: 50%; top: 50%;
@@ -30,8 +32,8 @@
     display: grid; grid-template-rows: auto 1fr auto; grid-template-columns: minmax(0, 1fr);
     background: var(--bg); color: var(--ink); font-family: var(--font);
     /* 토큰에서 끌어낸 값: 덱이 토큰만 덮어써도 같이 바뀜 */
-    --accent-deep: color-mix(in srgb, var(--accent) 78%, var(--ink));
-    --accent-soft: color-mix(in srgb, var(--accent) 9%, var(--bg));
+    --accent-deep: var(--ink);
+    --accent-soft: color-mix(in srgb, var(--ink) 6%, var(--bg));
     --rule: color-mix(in srgb, var(--muted) 28%, var(--bg));
   }
   .head { margin-bottom: 14px; }
@@ -49,7 +51,7 @@
   #seq text { font-family: var(--font); }
   .lifeline { stroke: var(--rule); stroke-width: var(--line); stroke-dasharray: 2 6; stroke-linecap: round; }
   .bar { fill: var(--accent); }
-  .actor-box { fill: var(--accent-soft); stroke: var(--accent); stroke-width: calc(var(--line) * 0.9); }
+  .actor-box { fill: var(--accent-soft); stroke: var(--ink); stroke-width: calc(var(--line) * 0.9); }
   .actor-t { font-size: var(--fs-actor, 19px); font-weight: 700; fill: var(--accent-deep); }
   .msg-req { stroke: var(--accent-deep); stroke-width: calc(var(--line) * 0.9); fill: none; }
   .msg-res { stroke: var(--muted); stroke-width: calc(var(--line) * 0.9); stroke-dasharray: 8 6; fill: none; }
@@ -71,7 +73,7 @@
   html[data-bare] .stage { grid-template-rows: 1fr; padding: 40px 80px; }
   html[data-embed][data-bare] .stage { padding: 14px 18px; }
   .side-t {
-    font-size: var(--fs-note, 17px); font-weight: 600; fill: var(--accent);
+    font-size: var(--fs-note, 17px); font-weight: 600; fill: var(--ink);
     paint-order: stroke; stroke: var(--bg); stroke-width: 6px; stroke-linejoin: round;
   }
   /* 좁은 판(embed에서 그리는 폭 900 미만): 글자 크기는 build()가 --fs-* 로 정함. 그리는 좌표 18px 아래로 내리지 않음 */

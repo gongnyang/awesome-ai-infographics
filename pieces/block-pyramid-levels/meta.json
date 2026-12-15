@@ -1,24 +1,26 @@
 {
   "slug": "block-pyramid-levels",
   "id": "P166",
-  "ko": "층 넓이 = 인원인 피라미드",
-  "en": "Headcount-width block pyramid",
-  "kind": "피라미드·계단",
+  "ko": "직급 순서 가로 막대와 비교 층 기준선",
+  "en": "Level-ordered horizontal bars with a comparison line",
+  "kind": "막대(세로·가로)",
   "answers": [
     "위계",
-    "구성"
+    "순위"
   ],
   "expression": [
     "큰 숫자",
-    "한 곳 강조"
+    "한 곳 강조",
+    "기준선",
+    "직접 라벨"
   ],
   "shape": "category-value",
   "domain": "people",
-  "focus_device": "노랑 층",
-  "dataShape": "{title,kicker,note,unit,rows:[{label,value,focus?,compare?}] 위 단계부터 3~7개} · 양수 인원",
-  "oneLiner": "위계 단계를 위에서부터 쌓고 층 너비를 인원에 맞춰 조직의 모양과 가장 두꺼운 층을 보여 준다.",
-  "useWhen": "단계마다 실제 인원·건수가 있고 어느 층이 두꺼운지가 결론일 때",
-  "avoid": "층에 값이 없는 성숙도·단계 설명이면 stair-maturity 사용",
+  "focus_device": "오른쪽 단의 강조 층 인원 숫자와 채운 막대 하나, 비교 층 기준선을 넘는 길이",
+  "dataShape": "{title,kicker,note,unit,chartTitle?,rows:[{label,value,focus?,compare?}] 위 단계부터 3~7개} · 양수 인원. focus 층을 숫자로, compare 층을 기준선으로",
+  "oneLiner": "위계 단계를 위에서부터 가로 막대로 쌓고 비교 층 기준선을 그어 강조 층이 얼마나 넘는지 보이며, 오른쪽 단에 그 인원을 숫자로 세운다.",
+  "useWhen": "단계마다 실제 인원·건수가 있고 어느 층이 다른 층보다 두꺼운지가 결론일 때",
+  "avoid": "층에 값이 없는 성숙도·단계 설명이면 level-stair-you-are-here 사용, 순서 없는 항목의 순위면 block-bars-bleed",
   "track": "block",
   "family": "chart",
   "motion": "none",
@@ -29,6 +31,6 @@
   },
   "license": "MIT",
   "credits": [],
-  "question": "위계,구성",
+  "question": "위계,순위",
   "themes": []
 }

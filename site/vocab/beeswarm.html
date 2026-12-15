@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<script>(function(){var l='ko';try{var q=new URLSearchParams(location.search).get('lang');if(q==='ko'||q==='en'){l=q;localStorage.setItem('av-lang',q)}else if(localStorage.getItem('av-lang')==='en')l='en'}catch(e){}document.documentElement.dataset.lang=l;document.documentElement.lang=l})()</script>
+<title>비스웜 플롯 · Awesome AI Infographics</title><meta name="description" content="값 축을 따라 관측 점을 찍되 겹치는 점을 옆으로 밀어 쌓아 벌떼처럼 퍼진 모양을 만든 분포 차트">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/site.css">
+</head><body>
+<a class="skip" href="#main"><span lang="ko">본문으로</span><span lang="en">Skip to content</span></a>
+<header class="top"><div class="wrap topin">
+<a class="brand" href="../index.html"><span class="gn" aria-label="GNWORKS"><i aria-hidden="true"></i>GNWORKS</span><span class="bname">AWESOME AI INFOGRAPHICS</span></a>
+<nav aria-label="사이트"><a href="../pieces.html"><span lang="ko">조각</span><span lang="en">Pieces</span></a><a href="../recipes.html"><span lang="ko">조합</span><span lang="en">Recipes</span></a><a href="../layouts.html"><span lang="ko">배치</span><span lang="en">Layouts</span></a><a href="../examples.html"><span lang="ko">예시</span><span lang="en">Examples</span></a><a href="../vocab.html" class="on" aria-current="page"><span lang="ko">사전</span><span lang="en">Dictionary</span></a><a href="../index.html#routes"><span lang="ko">장표 루트</span><span lang="en">Routes</span></a><a href="../for-agents.html"><span lang="ko">에이전트용 안내</span><span lang="en">For agents</span></a></nav><button class="lang" type="button" aria-label="언어 전환 / language"></button>
+</div></header>
+<main id="main">
+<div class="wrap">
+<p class="crumb"><a href="../vocab.html"><span lang="ko">사전</span><span lang="en">Dictionary</span></a> / <a href="../vocab.html#g-8">분포</a></p>
+<header class="dhead"><h1>비스웜 플롯</h1><p class="sub"><span>Beeswarm plot</span><code>beeswarm</code></p><p class="one-big">값 축을 따라 관측 점을 찍되 겹치는 점을 옆으로 밀어 쌓아 벌떼처럼 퍼진 모양을 만든 분포 차트</p></header>
+<section class="rows vrows">
+<div class="r"><div class="k"><span lang="ko">다른 이름</span><span lang="en">Other names</span></div><div><p>비스웜 · 벌떼 그림 · 점 분포 · 스웜 플롯 · Swarm plot · Beeswarm chart</p></div></div>
+
+<div class="r"><div class="k"><span lang="ko">전하는 말</span><span lang="en">What it says</span></div><div><p>관측 하나하나를 살린 채 값이 어디에 몰리는지</p></div></div>
+<div class="r"><div class="k"><span lang="ko">시각 부호화</span><span lang="en">Encoding</span></div><div><div class="tbl vtbl"><table><thead><tr><th><span lang="ko">시각 채널</span><span lang="en">Channel</span></th><th><span lang="ko">나타내는 것</span><span lang="en">Means</span></th></tr></thead><tbody><tr><td>값 축 위치</td><td>관측 값</td></tr><tr><td>옆으로 밀린 폭</td><td>그 값 근처의 관측 수</td></tr><tr><td>점 색</td><td>하위 범주</td></tr><tr><td>점 크기</td><td>두 번째 값(쓸 때만)</td></tr></tbody></table></div></div></div>
+<div class="r"><div class="k"><span lang="ko">데이터</span><span lang="en">Data</span></div><div><p>수치 변수 1개와 범주 변수 0-2개. 관측 20-1000개</p></div></div>
+<div class="r"><div class="k"><span lang="ko">쓸 때</span><span lang="en">Use when</span></div><div><ul class="vl"><li>의원별 표결 성향 점수를 정당 색으로 찍어 보일 때</li><li>팀원 개인별 성과 점수 분포에서 특정 팀을 색으로 강조할 때</li><li>SHAP 값 요약처럼 특성별 영향 분포를 관측 점으로 보일 때</li></ul></div></div>
+<div class="r"><div class="k"><span lang="ko">피할 때와 대안</span><span lang="en">Avoid when</span></div><div><ul class="vl"><li>관측이 수천 개를 넘어 점을 밀어낼 자리가 없을 때<span class="alt"><span lang="ko">대안</span><span lang="en">Instead</span> <a href="../vocab/violin.html">바이올린 플롯</a></span></li><li>판면 폭이 좁고 관측이 적을 때<span class="alt"><span lang="ko">대안</span><span lang="en">Instead</span> <a href="../vocab/strip-plot.html">스트립 플롯</a></span></li></ul></div></div>
+<div class="r"><div class="k"><span lang="ko">유리한 점</span><span lang="en">Strengths</span></div><div><ul class="vl"><li>점이 겹치지 않아 개수를 셀 수 있음</li><li>개별 사례를 색이나 라벨로 짚어 말하기 좋음</li></ul></div></div>
+<div class="r"><div class="k"><span lang="ko">흔한 잘못</span><span lang="en">Pitfalls</span></div><div><ul class="vl"><li>옆으로 밀린 위치를 값으로 읽게 둠</li><li>점이 많아지면 폭이 넘쳐 이웃 집단과 섞임</li></ul></div></div>
+<div class="r"><div class="k"><span lang="ko">표현법</span><span lang="en">Expression</span></div><div><ul class="vl"><li>점 지름을 작게 잡아 무리 모양이 드러나게 함</li><li>강조할 사람이나 사례 1-2개에만 이름 라벨</li><li>집단별 중앙값을 짧은 선으로 표시</li></ul></div></div>
+<div class="r"><div class="k"><span lang="ko">부위</span><span lang="en">Parts</span></div><div><div class="tags vtags"><span>점</span><span>값 축</span><span>집단 줄</span><span>강조 라벨</span><span>중앙값 선</span></div></div></div>
+</section>
+<section class="vpieces" aria-labelledby="h-vp"><h2 class="sh" id="h-vp"><span lang="ko">이 종류의 조각</span><span lang="en">Pieces of this type</span></h2><div class="vp"><p class="k"><span lang="ko">대표 종류</span><span lang="en">Main type</span> 2</p><div class="plist"><a class="pt" href="../piece/oss-plot-beeswarm.html"><div class="frame sm"><img src="../../pieces/oss-plot-beeswarm/thumb.png" alt="" loading="lazy" decoding="async"></div><span class="cap">겹치지 않게 쌓은 점 분포</span><code>oss-plot-beeswarm</code></a><a class="pt" href="../piece/dot-strip-distribution.html"><div class="frame sm"><img src="../../pieces/dot-strip-distribution/thumb.png" alt="" loading="lazy" decoding="async"></div><span class="cap">집단별 점 분포 띠</span><code>dot-strip-distribution</code></a></div></div></section>
+<div class="vend"></div>
+</div>
+</main>
+<footer class="foot"><div class="wrap footin"><span>awesome-ai-infographics</span><span class="fl"><a href="../../index/lite.json">index/lite.json</a><a href="../../index/routes.json">index/routes.json</a><a href="../../index.json">index.json</a></span></div></footer>
+<script src="../assets/app.js"></script>
+</body></html>

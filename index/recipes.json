@@ -932,7 +932,7 @@
     ],
     "files": {
       "html": "recipes/oss-activity-calendar/index.html",
-      "thumb": null
+      "thumb": "recipes/oss-activity-calendar/thumb.png"
     }
   },
   {
@@ -972,7 +972,7 @@
     ],
     "files": {
       "html": "recipes/oss-bookings-proof/index.html",
-      "thumb": null
+      "thumb": "recipes/oss-bookings-proof/thumb.png"
     }
   },
   {
@@ -1011,7 +1011,7 @@
     ],
     "files": {
       "html": "recipes/oss-member-return/index.html",
-      "thumb": null
+      "thumb": "recipes/oss-member-return/thumb.png"
     }
   },
   {
@@ -1055,7 +1055,7 @@
     ],
     "files": {
       "html": "recipes/oss-monthly-visits/index.html",
-      "thumb": null
+      "thumb": "recipes/oss-monthly-visits/thumb.png"
     }
   },
   {
@@ -1093,7 +1093,7 @@
     ],
     "files": {
       "html": "recipes/oss-order-record/index.html",
-      "thumb": null
+      "thumb": "recipes/oss-order-record/thumb.png"
     }
   },
   {
@@ -1129,7 +1129,7 @@
     ],
     "files": {
       "html": "recipes/oss-outreach-response/index.html",
-      "thumb": null
+      "thumb": "recipes/oss-outreach-response/thumb.png"
     }
   },
   {
@@ -1165,7 +1165,7 @@
     ],
     "files": {
       "html": "recipes/oss-reading-week/index.html",
-      "thumb": null
+      "thumb": "recipes/oss-reading-week/thumb.png"
     }
   },
   {
@@ -1203,7 +1203,7 @@
     ],
     "files": {
       "html": "recipes/oss-release-plan/index.html",
-      "thumb": null
+      "thumb": "recipes/oss-release-plan/thumb.png"
     }
   },
   {
@@ -1239,7 +1239,7 @@
     ],
     "files": {
       "html": "recipes/oss-service-time/index.html",
-      "thumb": null
+      "thumb": "recipes/oss-service-time/thumb.png"
     }
   },
   {
@@ -1275,7 +1275,7 @@
     ],
     "files": {
       "html": "recipes/oss-visit-conversion/index.html",
-      "thumb": null
+      "thumb": "recipes/oss-visit-conversion/thumb.png"
     }
   },
   {

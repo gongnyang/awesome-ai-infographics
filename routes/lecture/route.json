@@ -22,7 +22,7 @@
         "source-vs-rendered-pair",
         "same-input-three-runs",
         "scale-contrast-small-vs-large",
-        "oss-echarts-gauge"
+        "base-bcg-matrix"
       ],
       "examples": []
     },
@@ -39,7 +39,7 @@
         "journey-map",
         "document-stations-five",
         "token-autoregressive-stair",
-        "oss-mermaid-journey"
+        "base-agenda"
       ],
       "examples": []
     },
@@ -94,9 +94,9 @@
         "three-compare"
       ],
       "pieces": [
+        "block-two-option-verdict",
         "compare-numbers-board",
         "compare-two-conditions-score",
-        "block-two-option-verdict",
         "compare-pros-cons",
         "same-input-three-runs",
         "oss-mermaid-quadrant"

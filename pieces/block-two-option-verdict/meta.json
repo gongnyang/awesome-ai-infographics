@@ -1,23 +1,25 @@
 {
   "slug": "block-two-option-verdict",
   "id": "P157",
-  "ko": "두 대안 반 판, 고른 쪽 노랑",
-  "en": "Two-option verdict on a slanted split",
+  "ko": "두 대안 대칭 숫자와 같은 축 누계 막대",
+  "en": "Two-option verdict with mirrored figures and shared-axis bars",
   "kind": "비교판(대조표)",
   "answers": [
-    "개념 비교"
+    "개념 비교",
+    "비교"
   ],
   "expression": [
     "큰 숫자",
-    "한 곳 강조"
+    "한 곳 강조",
+    "직접 라벨"
   ],
   "shape": "options",
   "domain": "it",
-  "focus_device": "고른 쪽 노랑 반 판",
-  "dataShape": "{title,kicker,note,metric,unit,pickTag,options:[{label,value,chosen?}] 2개} · 같은 기준의 양수 1개씩, chosen 1개",
-  "oneLiner": "판을 비스듬히 둘로 갈라 고른 대안을 더 넓은 노랑 반 판에 세우고 대안마다 핵심 수치 1개와 차이를 보인다.",
-  "useWhen": "대안 두 개를 한 기준 수치로 견주고 어느 쪽으로 정했는지 결론을 보일 때",
-  "avoid": "비교 기준이 여럿이면 compare-two-columns, 대안이 셋 이상이면 순위 조각",
+  "focus_device": "오른쪽 단의 고른 대안 숫자와 아래 채운 막대, 두 막대 차이의 점선 칸",
+  "dataShape": "{title,kicker,note,metric,unit,pickTag?,chartTitle?,periods?,options:[{label,values:[...]|value,chosen?}] 2개} · 같은 기준의 양수, chosen 1개. values는 기간별 값",
+  "oneLiner": "두 대안의 총액을 1-6단과 7-12단에 대칭으로 세우고 아래 같은 축 위에 기간별로 나눈 두 막대와 차이 칸을 둔다.",
+  "useWhen": "대안 두 개를 한 기준 수치로 견주고 어느 쪽으로 정했는지와 그 차이가 어디서 생기는지를 보일 때",
+  "avoid": "비교 기준이 여럿이면 compare-two-columns, 대안이 셋 이상이면 block-rank-podium",
   "track": "block",
   "family": "chart",
   "motion": "none",

@@ -22,7 +22,7 @@
         "number-with-proof-chips",
         "raw-table-row-flag",
         "definition-box",
-        "oss-echarts-gauge"
+        "base-progress-bar"
       ],
       "examples": []
     },
@@ -82,7 +82,7 @@
         "spark-table-metrics",
         "sparkline-strip",
         "table-period-summary",
-        "oss-echarts-gauge"
+        "base-progress-bar"
       ],
       "examples": []
     },
@@ -116,9 +116,9 @@
       "pieces": [
         "block-bridge-steps",
         "block-funnel-slabs",
-        "funnel-stage-bars",
         "unit-people-funnel",
         "waterfall-bridge",
+        "fishbone-causes",
         "oss-echarts-funnel"
       ],
       "examples": []
@@ -137,10 +137,10 @@
       "pieces": [
         "block-two-option-verdict",
         "compare-pros-cons",
-        "block-quadrant-areas",
         "compare-numbers-board",
+        "block-quadrant-areas",
         "branch-rails-diverge",
-        "oss-mermaid-quadrant"
+        "base-bcg-matrix"
       ],
       "examples": []
     }

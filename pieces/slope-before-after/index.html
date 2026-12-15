@@ -4,17 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>slope-before-after</title>
+<script>(function(){var t=new URLSearchParams(location.search).get('theme');if(t)document.documentElement.setAttribute('data-theme',t);})();</script>
 <style>
   :root {
-    --bg: #E5E8DF;
+    --bg: #F4F4F2;
     --surface: color-mix(in srgb, var(--bg) 90%, var(--ink));
-    --ink: #18212B;
-    --muted: #7A8377;
-    --accent: #C0185A;
-    --accent-2: #C0185A;
+    --ink: #111111;
+    --muted: #A3A3A3;
+    --accent: #111111;
+    --accent-2: #111111;
     --line: 4px;
     --font: "Pretendard", "Pretendard Variable", system-ui, sans-serif;
   }
+  html[data-theme="blue"] { --bg: #F6F9FC; --ink: #0A2540; --muted: #5E6E84; --accent: #1F4FE0; --accent-2: #1F4FE0; }
   * { box-sizing: border-box; margin: 0; }
   html, body { height: 100%; overflow: hidden; background: var(--bg); }
   body { font-family: var(--font); color: var(--ink); -webkit-font-smoothing: antialiased; }
@@ -71,7 +73,7 @@
   .sub { fill: color-mix(in srgb, var(--ink) 52%, var(--bg)); font-weight: 600; }
   .val { fill: color-mix(in srgb, var(--ink) 80%, var(--bg)); font-weight: 700; }
   .val.is-focus { fill: var(--ink); font-weight: 800; letter-spacing: -0.03em; }
-  .delta { fill: var(--accent); font-weight: 800; }
+  .delta { fill: var(--ink); font-weight: 800; }
 </style>
 <script data-tokens-override>
 /* #data= 안의 tokens 객체({"--accent":"#..."})를 :root에 덮어씀. 조합·예시가 조각 색을 한 체계로 맞출 때 씀 */

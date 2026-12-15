@@ -4,22 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>dash-target-subunits</title>
+<script>(function(){var q=new URLSearchParams(location.search),h=document.documentElement;['embed','bare','static'].forEach(function(k){if(q.get(k)==='1')h.setAttribute('data-'+k,'');});var t=q.get('theme');if(t)h.setAttribute('data-theme',t);})();</script>
 <style>
   /* 색: kit/themes/news.css 값 그대로 */
   :root {
-    --bg: #FFFFFF;
+    --bg: #F4F4F2;
     --panel: #FFFFFF;
-    --ink: #0D2B33;
-    --muted: #5A6E74;
-    --label: #3E575F;
-    --accent: #C81E5B;
-    --accent-2: #C81E5B;
-    --rule: #AFC0C4;
+    --ink: #111111;
+    --muted: #6B6B6B;
+    --label: #3A3A3A;
+    --accent: #111111;
+    --accent-2: #3A3A3A;
+    --rule: var(--hair);
     --line: 1px;
     --font: "Pretendard", "Pretendard Variable", "Noto Sans CJK KR", system-ui, sans-serif;
     --serif: "Noto Serif KR", "Noto Serif CJK KR", serif;
     --pad: 20px;
     --gap: 12px;
+    --hair: #D9D9D9;
+  }
+  html[data-theme="blue"] {
+    --bg: #F6F9FC; --ink: #0A2540; --muted: #5E6E84;
+    --accent: #1F4FE0; --hair: #D3DCE8;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { height: 100%; overflow: hidden; background: var(--bg); }
@@ -65,13 +71,14 @@
   .chip.on { border-color: var(--ink); }
 
   /* 칸: 옅은 바탕 + 위 굵은 선, 칸 제목 + 조각. 위 줄은 한 덩이로 읽히게 바탕을 이음 */
-  .cell { display: flex; flex-direction: column; padding: 8px 4px 0; background: #F5F8F9; border-top: 3px solid var(--ink); }
+  .cell { display: flex; flex-direction: column; padding: 8px 4px 0; background: #ECECEA; border-top: 3px solid var(--ink); }
   .cell h2 { display: flex; align-items: baseline; gap: 6px; padding: 0 12px; font-size: 13px; font-weight: 400; color: var(--muted); white-space: nowrap; overflow: hidden; }
   .cell h2 b { font-size: 14px; font-weight: 700; color: var(--ink); }
   .cell h2 i { margin-left: auto; font-style: normal; font-variant-numeric: tabular-nums; color: var(--label); }
-  .cell[data-role="주인공"] { border-top-color: var(--accent); background: #FCF1F5; }
-  .cell[data-role="주인공"] h2 b { color: var(--accent); }
-  .cell[data-role="주인공"] h2 i { color: var(--accent); font-weight: 700; }
+  .cell[data-role="주인공"] { border-top-color: var(--accent); background: #D9D9D9; }
+  .cell[data-role="주인공"] h2 { background: var(--accent); color: #FFFFFF; }
+  .cell[data-role="주인공"] h2 b { color: #FFFFFF; }
+  .cell[data-role="주인공"] h2 i { color: #FFFFFF; font-weight: 700; }
   iframe { flex: 1; width: 100%; min-height: 0; border: 0; display: block; background: transparent; }
 
   [data-slot="foot"] { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -95,7 +102,7 @@
 <!-- 데이터는 이 블록 한 곳. 누적, 달성률, 모자란 양과 조각별 #data= 는 아래 스크립트가 여기서 계산해 만듦 -->
 <script type="application/json" id="data">
 {
-  "theme": "news",
+  "theme": "fintech",
   "title": "11월 누적 발전량 계획 미달, 모자란 양의 87%가 영암 발전소",
   "kicker": "가상 태양광 발전 회사 운영팀, 2026년 1-11월 발전소 4곳 발전량",
   "foot": "예시 데이터, 가상 태양광 발전 회사. 누적 = 1월부터 그달까지 합, GWh. 연 목표 = 4곳 1-12월 계획 합. 게이지 채움 = 누적 실적 ÷ 발전소 연 계획, 눈금 = 11월까지 계획 ÷ 연 계획. 합계 칸 세로축은 0이 아님.",
@@ -109,7 +116,24 @@
   },
   "focus": "영암",
   "focusShare": 87,
-  "tokens": { "--bg": "rgba(0, 0, 0, 0)", "--surface": "rgba(0, 0, 0, 0)", "--stage-deco": "none" }
+  "tokens": {
+    "--bg": "rgba(0, 0, 0, 0)",
+    "--surface": "rgba(0, 0, 0, 0)",
+    "--stage-deco": "none",
+    "--font": "\"Pretendard\", \"Pretendard Variable\", \"Noto Sans CJK KR\", system-ui, sans-serif",
+    "--title-weight": "700",
+    "--title-tracking": "-0.02em",
+    "--mark-radius": "0px",
+    "--num-weight": "800",
+    "--num-tracking": "-0.045em",
+    "--num-unit-weight": "800",
+    "--num-max": "160",
+    "--num-unit-ratio": "0.5",
+    "--num-label-size": "22",
+    "--line-width": "2px",
+    "--panel-radius": "0px",
+    "--bad": "#3A3A3A"
+  }
 }
 </script>
 <script>

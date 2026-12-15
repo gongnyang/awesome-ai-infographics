@@ -1,24 +1,25 @@
 {
   "slug": "block-funnel-slabs",
   "id": "P096",
-  "ko": "폭이 줄어드는 단계 블록",
-  "en": "Block funnel with dropped slabs",
-  "kind": "퍼널",
+  "ko": "단계별 막대와 전환율 위에 최대 이탈률을 붙인 깔때기 면",
+  "en": "Editorial funnel bars with step conversion and top drop rate",
+  "kind": "깔때기",
   "answers": [
     "흐름",
     "비교"
   ],
   "expression": [
     "큰 숫자",
-    "한 곳 강조"
+    "한 곳 강조",
+    "직접 라벨"
   ],
   "shape": "steps",
   "domain": "sales",
-  "focus_device": "가장 크게 잘려 나간 노랑 틈",
-  "dataShape": "{title,kicker,note,unit,steps:[{label,value}] 3-5개} · 단계마다 줄어드는 양수 건수",
-  "oneLiner": "단계마다 남은 건수를 왼쪽 블록 폭으로, 빠진 건수를 바닥까지 떨어진 면으로 그리고 가장 크게 빠진 틈 안에 이탈률을 세운다.",
-  "useWhen": "3-5단계 전환에서 어느 구간에서 가장 많이 빠지는지 보일 때",
-  "avoid": "6단계 이상이면 funnel-stage-drop, 단계가 늘었다 줄었다 하면 쓰지 않음",
+  "focus_device": "가장 많이 빠진 단계 막대의 채운 이탈 칸과 아래 이탈률 숫자",
+  "dataShape": "{title,kicker,note,chartTitle?,unit,steps:[{label,value}] 3~5개} · 단계마다 줄어드는 양수 건수. 건수 기준 최대 이탈 구간을 숫자로 세움",
+  "oneLiner": "단계별 남은 건수를 축 있는 막대로 그리고 막대 사이에 전환율을 적은 뒤, 가장 크게 빠진 구간의 이탈률을 아래 숫자로 세운다.",
+  "useWhen": "3~5단계 전환에서 어느 구간에서 가장 많이 빠지는지를 결론으로 세우고 단계별 전환율까지 한 면에 보일 때",
+  "avoid": "6단계 이상이면 funnel-stage-drop 사용, 단계가 늘었다 줄었다 하면 쓰지 않음",
   "track": "block",
   "family": "chart",
   "motion": "none",

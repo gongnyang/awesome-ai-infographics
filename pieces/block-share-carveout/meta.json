@@ -1,25 +1,25 @@
 {
   "slug": "block-share-carveout",
   "id": "P073",
-  "ko": "큰 블록 안 파낸 하위 몫",
-  "en": "Sub-share carved out of a block",
-  "kind": "트리맵(2단)",
+  "ko": "비율 띠에서 떼어 낸 앞 구간 몫",
+  "en": "Carved-out share on a full-width proportion band",
+  "kind": "비율 막대(한 줄)",
   "answers": [
     "구성",
-    "위계"
+    "단일 수치"
   ],
   "expression": [
     "큰 숫자",
-    "한 곳 강조"
+    "한 곳 강조",
+    "직접 라벨"
   ],
-  "shape": "tree",
+  "shape": "part-whole",
   "domain": "education",
-  "focus_device": "큰 블록 안 파낸 면",
-  "number_in": "파낸 면 안에 하위 몫",
-  "dataShape": "{title,kicker,note,unit,whole:{label,value,sub},part:{label,value},restLabel} · 부모 1개와 하위 몫 1개, part ≤ whole",
-  "oneLiner": "부모 블록의 오른쪽 아래를 하위 몫의 넓이만큼 파내 노랑 면으로 두고 그 안에 비율을 새긴다.",
-  "useWhen": "한 묶음 안에서 특정 하위 집단이 차지하는 몫을 한 장에 말할 때",
-  "avoid": "부모가 여럿이거나 단이 더 깊으면 treemap-nested",
+  "focus_device": "전체 폭 비율 띠에서 채운 앞 구간과 그 위 꺾쇠, 아래 줄의 몫 숫자",
+  "dataShape": "{title,kicker,note,label?,period?,chartTitle?,unit,partLabel,restLabel?,rows:[{label,value,part?}] 3~6개} · 순서 있는 구간, part가 true인 구간이 떼어 낸 몫",
+  "oneLiner": "순서 있는 구간을 0~100% 비율 띠에 펼쳐 앞 구간 몫만 채우고 꺾쇠로 묶은 뒤 아래에 그 비중 숫자와 근거 줄을 둔다.",
+  "useWhen": "시점·단계 순서가 있는 구성에서 앞쪽 몇 구간이 전체의 큰 몫을 차지함을 보일 때",
+  "avoid": "순서 없는 항목의 1위 몫이면 block-columns-share, 항목이 6개를 넘으면 block-treemap-slabs",
   "track": "block",
   "family": "chart",
   "motion": "none",

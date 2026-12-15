@@ -1,8 +1,10 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>분기 보안 사고가 6주 차 한 주에 몰림</title>
+<script>(function(){var q=new URLSearchParams(location.search),h=document.documentElement;['embed','bare','static'].forEach(function(k){if(q.get(k)==='1')h.setAttribute('data-'+k,'');});var t=q.get('theme');if(t)h.setAttribute('data-theme',t);})();</script>
 <style>
-:root{--bg:#F1F2F4;--ink:#121316;--muted:#5F636C;--accent:#EE3F22;--accent-2:#2448F5;--surface:color-mix(in srgb,var(--ink) 18%,var(--bg));--line:2px;--font:"Pretendard","Pretendard Variable","Noto Sans CJK KR",sans-serif}
+:root{--bg:#F4F4F2;--ink:#111111;--muted:#6B6B6B;--accent:#111111;--accent-2:#6B6B6B;--surface:#D9D9D9;--line:2px;--font:"Pretendard","Pretendard Variable","Noto Sans CJK KR",sans-serif}
+html[data-theme="blue"]{--bg:#F6F9FC;--ink:#0A2540;--muted:#5E6E84;--accent:#1F4FE0;--surface:#D3DCE8}
 *{box-sizing:border-box}body{margin:0;display:grid;place-items:center;height:100dvh;background:var(--bg);font-family:var(--font)}
 .stage{width:min(100vw,177.77778dvh);aspect-ratio:16/9} [data-embed] .stage{width:100vw;height:100dvh;aspect-ratio:auto}
 svg{display:block;width:100%;height:100%;font-family:var(--font);letter-spacing:-.04em}
@@ -59,7 +61,7 @@ svg{display:block;width:100%;height:100%;font-family:var(--font);letter-spacing:
     {ring:'color-mix(in srgb,var(--ink) 45%,var(--bg))'}
   ];
   const accentGrade=[
-    {fill:'color-mix(in srgb,var(--ink) 30%,var(--accent))'},
+    {fill:'color-mix(in srgb,var(--bg) 45%,var(--accent))'},
     {fill:'var(--accent)'},
     {ring:'var(--accent)'}
   ];

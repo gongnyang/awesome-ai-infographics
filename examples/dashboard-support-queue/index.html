@@ -3,229 +3,538 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>고객지원 오늘의 문의 흐름 대시보드</title>
+<title>고객지원 일일 대기열과 처리량 대시보드</title>
 <style>
+  /* 흑백 기본. ?theme=blue 면 --hi 한 곳만 파랑(미결이 늘어난 시간대의 대기열 막대) */
   :root {
-    --bg: #0B101B;
-    --surface: #121927;
-    --ink: #E8ECF2;
-    --muted: #8A93A3;
-    --accent: #47C8F0;
-    --line: 1px;
-    --font: "Pretendard", "Pretendard Variable", system-ui, sans-serif;
-    --pad: 36px;
-    --gap: 20px;
+    --bg: #FFFFFF;
+    --ink: #111111;
+    --ink-2: #3D3D3D;
+    --muted: #6B6B6B;
+    --hair: #D4D4D4;
+    --grid: #EAEAEA;
+    --past: #A9A9A9;
+    --met: #C4C4C4;
+    --hi: #111111;
+    --font: "Pretendard", "Pretendard Variable", "Noto Sans CJK KR", system-ui, sans-serif;
+    --fs-xs: 11px;   /* 축, 표 보조 */
+    --fs-s: 12px;    /* 표, 칸 라벨 */
+    --fs-h: 13px;    /* 칸 제목 */
+    --fs-kpi: 26px;  /* 지표 값 */
+    --fs-t: 22px;    /* 화면 제목 */
   }
-  * { box-sizing: border-box; margin: 0; }
-  html, body { height: 100%; overflow: hidden; background: var(--bg); }
-  body { font-family: var(--font); color: var(--ink); -webkit-font-smoothing: antialiased; }
+  html[data-theme="blue"] { --hi: #1F4FE0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--bg); }
+  body { font-family: var(--font); color: var(--ink); font-size: var(--fs-s); -webkit-font-smoothing: antialiased; word-break: keep-all; }
+  .num, td.n, th.n { font-variant-numeric: tabular-nums; }
 
-  /* stage: 1280x720 무대, 창에 비율 유지로 맞춤 */
-  .stage {
-    position: absolute; left: 50%; top: 50%;
-    width: 1280px; height: 720px;
-    transform: translate(-50%, -50%); transform-origin: 50% 50%;
-    background: var(--bg);
+  .dash {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 470px;
+    grid-template-rows: auto auto minmax(0, 1fr) auto auto;
+    grid-template-areas: "top top" "kpi kpi" "flow wait" "agents topic" "foot foot";
+    column-gap: 32px; row-gap: 14px;
+    height: 100vh; min-height: 820px;
+    padding: 16px 24px 10px;
   }
+  .dash > * { min-width: 0; min-height: 0; }
 
-  /* layout: dash-two-by-two-lead 의 grid 그대로. title 줄만 제목 + KPI 줄 두 줄 높이로 키움 */
-  .stage {
-    display: grid; padding: var(--pad); gap: var(--gap);
-    /* 열 2fr:1fr → 1.5fr:1fr(해결률 칸 글자 크기), 줄 2fr:1fr → 1.3fr:1fr(아래 두 칸 높이) */
-    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-    grid-template-rows: 92px minmax(0, 1.3fr) minmax(0, 1fr) 20px;
-    grid-template-areas:
-      "title title"
-      "hero side-1"
-      "side-2 side-3"
-      "foot foot";
+  /* 머리 */
+  .top { grid-area: top; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; padding-bottom: 12px; border-bottom: 1px solid var(--hair); }
+  .crumb { font-size: var(--fs-s); color: var(--muted); }
+  h1 { margin-top: 4px; font-size: var(--fs-t); font-weight: 700; letter-spacing: -0.02em; line-height: 1.3; }
+  .meta { margin-top: 6px; font-size: var(--fs-xs); color: var(--muted); display: flex; flex-wrap: wrap; column-gap: 14px; row-gap: 2px; }
+  .meta b { color: var(--ink-2); font-weight: 600; margin-right: 4px; }
+  .filters { display: grid; grid-template-columns: repeat(3, 136px); gap: 6px 10px; flex: none; }
+  .flt label { display: block; font-size: var(--fs-xs); color: var(--muted); margin-bottom: 2px; }
+  .flt .box { display: flex; justify-content: space-between; align-items: center; height: 26px; padding: 0 8px; border: 1px solid #B5B5B5; background: #FFFFFF; font-size: var(--fs-s); white-space: nowrap; overflow: hidden; }
+  .flt .box::after { content: "\25BE"; color: var(--muted); font-size: 11px; margin-left: 6px; }
+
+  /* 지표 줄 */
+  .kpis { grid-area: kpi; display: grid; grid-template-columns: 1.25fr repeat(5, minmax(0, 1fr)); border-bottom: 1px solid var(--hair); }
+  .kpi { padding: 2px 16px 10px; border-left: 1px solid var(--hair); }
+  .kpi:first-child { border-left: 0; padding-left: 0; }
+  .kpi .lb { font-size: var(--fs-s); font-weight: 700; color: var(--ink-2); white-space: nowrap; }
+  .kpi .lb span { font-weight: 400; color: var(--muted); margin-left: 4px; }
+  .kpi .v { margin-top: 2px; font-size: var(--fs-kpi); font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .kpi .v small { font-size: 14px; font-weight: 500; margin-left: 2px; letter-spacing: 0; }
+  .kpi .c { margin-top: 2px; font-size: var(--fs-xs); color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .kpi .c .bad { color: var(--ink); font-weight: 700; }
+
+  /* 칸 */
+  .p { display: flex; flex-direction: column; }
+  .p-flow { grid-area: flow; } .p-wait { grid-area: wait; } .p-agents { grid-area: agents; } .p-topic { grid-area: topic; }
+  .ph { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-top: 6px; border-top: 1px solid var(--ink); margin-bottom: 6px; }
+  .ph h2 { font-size: var(--fs-h); font-weight: 700; white-space: nowrap; }
+  .ph h2 span { font-weight: 400; color: var(--muted); margin-left: 6px; }
+  .lg { display: flex; gap: 12px; font-size: var(--fs-xs); color: var(--muted); white-space: nowrap; }
+  .lg i { display: inline-block; width: 10px; height: 10px; margin-right: 4px; vertical-align: -1px; }
+  .lg i.ln { height: 0; border-top: 2px solid var(--past); vertical-align: 3px; }
+  .lg i.dl { height: 0; border-top: 1px dashed var(--ink); vertical-align: 3px; }
+  .lg .k-in { background: var(--ink-2); }
+  .lg .k-out { background: var(--met); }
+  .lg .k-up { background: var(--hi); }
+  .lg .k-down { background: var(--past); }
+  .lg .k-mid { background: #7A7A7A; }
+  .lg .k-tail { background: var(--ink); }
+  .plot { flex: 1; min-height: 0; position: relative; }
+  .plot svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; }
+  svg text { font-family: var(--font); font-variant-numeric: tabular-nums; }
+
+  /* 표 */
+  .tbl-wrap { flex: 1; min-height: 0; overflow: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: var(--fs-s); }
+  th, td { padding: 0 6px; height: 22px; white-space: nowrap; text-align: left; }
+  th { font-size: var(--fs-xs); font-weight: 600; color: var(--muted); vertical-align: bottom; padding-bottom: 4px; height: auto; }
+  thead tr.grp th { padding-bottom: 2px; color: var(--ink-2); }
+  thead tr.grp th.g { border-bottom: 1px solid var(--hair); text-align: center; }
+  thead tr:last-child th { border-bottom: 1px solid var(--ink); }
+  tbody td { border-bottom: 1px solid var(--grid); }
+  .n { text-align: right; }
+  td.mute { color: var(--muted); }
+  td.bad { font-weight: 700; }
+  td.gap { width: 118px; }
+  .gapcell { display: flex; align-items: center; justify-content: flex-end; gap: 6px; }
+  .gapcell svg, td.age svg { flex: none; display: block; }
+  tfoot td { border-top: 1px solid var(--ink); font-weight: 700; }
+  td.who { font-weight: 600; }
+  td.age { width: 150px; padding-right: 0; }
+  #topics td { height: 27px; }
+  #chans { margin-top: 14px; }
+  #chans td { height: 24px; }
+  .tnote { margin-top: 6px; font-size: var(--fs-xs); color: var(--muted); }
+
+  .foot { grid-area: foot; font-size: var(--fs-xs); color: var(--muted); display: flex; justify-content: space-between; gap: 16px; }
+  .foot span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .foot span:last-child { flex: none; }
+
+  /* 좁은 화면: 한 줄로 쌓고 세로 스크롤 */
+  @media (max-width: 1000px) {
+    .dash { display: block; height: auto; min-height: 0; padding: 14px 16px 16px; }
+    .dash > * + * { margin-top: 18px; }
+    .top { flex-direction: column; align-items: stretch; gap: 12px; }
+    h1 { font-size: 19px; }
+    .filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); border-bottom: 0; }
+    .kpi { border-left: 0; padding: 8px 0 10px; border-bottom: 1px solid var(--hair); }
+    .kpi:nth-child(even) { padding-left: 14px; border-left: 1px solid var(--hair); }
+    .ph { flex-wrap: wrap; }
+    .ph h2 { white-space: normal; }
+    .lg { flex-wrap: wrap; white-space: normal; }
+    .p-flow .plot { height: 340px; flex: none; }
+    .p-wait .plot { height: 250px; flex: none; }
+    .tbl-wrap { overflow-x: auto; }
+    #agents { min-width: 860px; }
+    #topics, #chans { min-width: 440px; }
+    .foot { flex-direction: column; }
+    .foot span:first-child { white-space: normal; }
   }
-  [data-slot] { min-width: 0; min-height: 0; }
-  [data-slot="title"] { grid-area: title; }
-  [data-slot="hero"] { grid-area: hero; }
-  [data-slot="side-1"] { grid-area: side-1; }
-  [data-slot="side-2"] { grid-area: side-2; }
-  [data-slot="side-3"] { grid-area: side-3; }
-  [data-slot="foot"] { grid-area: foot; }
-
-  /* 제목 칸: 결론 문장 + KPI 줄 */
-  [data-slot="title"] { display: flex; flex-direction: column; justify-content: space-between; }
-  .kicker { font-size: 14px; font-weight: 500; color: var(--muted); }
-  h1 { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
-  .kpis { display: flex; gap: 36px; align-items: baseline; }
-  .kpi { display: flex; align-items: baseline; gap: 8px; white-space: nowrap; }
-  .kpi dt { font-size: 14px; color: var(--muted); }
-  .kpi dd { font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; }
-  .kpi dd small { font-size: 13px; font-weight: 500; color: var(--muted); margin-left: 4px; }
-  .kpi.focus dd { color: var(--accent); }
-
-  /* 칸: 명사구 라벨 1줄 + 조각 iframe */
-  .cell { display: flex; flex-direction: column; gap: 6px; }
-  .cell h2 { font-size: 14px; font-weight: 600; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .cell h2 b { color: var(--ink); font-weight: 700; }
-  [data-slot="hero"] h2 { font-size: 15px; }
-  .cell iframe { flex: 1; width: 100%; min-height: 0; border: 0; display: block; border-radius: 6px; background: var(--surface); }
-
-  [data-slot="foot"] { display: flex; align-items: center; font-size: 13px; color: var(--muted);
-    border-top: var(--line) solid color-mix(in srgb, var(--muted) 30%, var(--bg)); padding-top: 6px; }
 </style>
 </head>
 <body>
-<main class="stage" data-example="dashboard-support-queue">
-  <header data-slot="title">
-    <p class="kicker" id="kicker"></p>
-    <h1 id="title"></h1>
-    <dl class="kpis" id="kpis"></dl>
+<main class="dash stage" data-example="dashboard-support-queue">
+  <header class="top">
+    <div>
+      <p class="crumb" id="crumb"></p>
+      <h1 id="title"></h1>
+      <p class="meta" id="meta"></p>
+    </div>
+    <div class="filters" id="filters" aria-label="보기 조건"></div>
   </header>
-  <section data-slot="hero" class="cell"><h2 data-label="hero"></h2><iframe data-piece="hero" title="문의 흐름 생키 도표" loading="lazy"></iframe></section>
-  <section data-slot="side-1" class="cell"><h2 data-label="side-1"></h2><iframe data-piece="side-1" title="분류별 해결률 불릿 차트" loading="lazy"></iframe></section>
-  <section data-slot="side-2" class="cell"><h2 data-label="side-2"></h2><iframe data-piece="side-2" title="첫 응답 시간 히스토그램" loading="lazy"></iframe></section>
-  <section data-slot="side-3" class="cell"><h2 data-label="side-3"></h2><iframe data-piece="side-3" title="시간대별 접수량 선 차트" loading="lazy"></iframe></section>
-  <footer data-slot="foot" id="foot"></footer>
+
+  <section class="kpis" id="kpis" aria-label="일일 대기열 지표"></section>
+
+  <section class="p p-flow">
+    <div class="ph"><h2>시간대별 접수·처리와 미결 대기열<span>09-18시 (건)</span></h2>
+      <div class="lg"><span><i class="k-in"></i>접수</span><span><i class="k-out"></i>처리</span><span><i class="k-up"></i>미결 늘어남</span><span><i class="k-down"></i>미결 줄어듦</span><span><i class="ln"></i>전주 같은 요일 미결</span></div></div>
+    <div class="plot" id="flow"></div>
+  </section>
+
+  <section class="p p-wait">
+    <div class="ph"><h2>첫 응답까지 대기 시간<span id="waitSub"></span></h2>
+      <div class="lg"><span><i class="k-mid"></i>오늘</span><span><i class="k-tail"></i>P90 넘음</span><span><i class="ln"></i>전주</span></div></div>
+    <div class="plot" id="wait"></div>
+  </section>
+
+  <section class="p p-agents">
+    <div class="ph"><h2>상담원별 처리<span>오늘, 시간당 처리 목표 대비 낮은 순</span></h2>
+      <div class="lg"><span>굵은 글씨와 검은 막대는 목표 미달</span></div></div>
+    <div class="tbl-wrap"><table id="agents"></table></div>
+  </section>
+
+  <section class="p p-topic">
+    <div class="ph"><h2>분류·경로별 흐름과 미결 경과 시간<span>(건)</span></h2></div>
+    <div class="lg" id="ageLg"></div>
+    <div class="tbl-wrap"><table id="topics"></table><table id="chans"></table></div>
+    <p class="tnote" id="topicNote"></p>
+  </section>
+
+  <footer class="foot"><span id="foot"></span><span id="footR"></span></footer>
 </main>
 
-<!-- 데이터는 이 블록 한 곳. 조각별 #data= 와 KPI 숫자는 아래 스크립트가 여기서 계산해 만듦 -->
+<!-- 데이터는 이 블록 한 곳. 지표, 대기열, 중앙값, 합계는 아래 스크립트가 계산하고 서로 맞는지 대조함 -->
 <script type="application/json" id="data">
 {
-  "kicker": "가상 구독 서비스 고객지원팀, 오늘 09-18시",
-  "title": "오늘 미해결 문의의 대부분이 결제·환불에서 나옴",
-  "foot": "예시 데이터, 가상 서비스. 단위: 건. 오늘 09-18시 접수 기준, 한 문의는 한 경로로만 셈. 해결률 = (첫 응답 해결 + 상담원 해결) / 접수.",
-  "stages": ["접수 경로", "문의 분류", "처리 결과"],
-  "channels": ["앱 채팅", "이메일", "전화"],
-  "topics": ["결제·환불", "해지·변경", "이용 방법", "계정·로그인"],
-  "outcomes": { "first": "첫 응답에서 해결", "agent": "상담원 연결 뒤 해결", "open": "미해결 대기" },
-  "intake": {
-    "앱 채팅": { "결제·환불": 232, "해지·변경": 98, "이용 방법": 104, "계정·로그인": 52 },
-    "이메일":  { "결제·환불": 108, "해지·변경": 76, "이용 방법": 62,  "계정·로그인": 56 },
-    "전화":    { "결제·환불": 58,  "해지·변경": 40, "이용 방법": 40,  "계정·로그인": 26 }
+  "crumb": "가상 구독 서비스 회사 고객지원팀 · 일일 대기열과 처리량",
+  "title": "미결 190건으로 전주 같은 요일의 2.3배, 61%가 11시 결제 오류 공지 뒤 몰린 결제·환불 문의",
+  "meta": [
+    ["기준", "2026-12-14 (월) 09:00-18:00"],
+    ["데이터 기준", "18:00"],
+    ["갱신", "2026-12-14 18:05"],
+    ["비교", "전주 같은 요일 12-07 (월)"]
+  ],
+  "filters": [
+    ["날짜", "2026-12-14 (월)"], ["비교 기준", "전주 같은 요일"], ["접수 경로", "전체 3개"],
+    ["문의 분류", "전체"], ["상담 조", "전체 3개"], ["상담원", "전체"]
+  ],
+  "footR": "고객지원팀 일일 운영 보고 · 사내 한정",
+  "event": { "hour": 11, "minute": 5, "text": "11:05 결제 오류 공지" },
+  "hours": [9, 10, 11, 12, 13, 14, 15, 16, 17],
+  "today": {
+    "startBacklog": 86,
+    "intake": [92, 118, 171, 158, 124, 109, 102, 96, 88],
+    "solved": [64, 97, 112, 104, 118, 121, 116, 113, 109],
+    "awaitingFirst": 94,
+    "unassigned": 57,
+    "wait": { "binWidth": 5, "counts": [138, 171, 149, 118, 92, 71, 54, 42, 33, 26, 19, 15, 36] }
   },
-  "result": {
-    "결제·환불":   { "first": 120, "agent": 152, "open": 126 },
-    "해지·변경":   { "first": 98,  "agent": 92,  "open": 24 },
-    "이용 방법":   { "first": 158, "agent": 38,  "open": 10 },
-    "계정·로그인": { "first": 72,  "agent": 50,  "open": 12 }
+  "prev": {
+    "startBacklog": 78,
+    "intake": [88, 104, 112, 109, 101, 98, 94, 90, 84],
+    "solved": [70, 101, 108, 106, 104, 103, 98, 95, 92],
+    "awaitingFirst": 22,
+    "wait": { "binWidth": 5, "counts": [176, 198, 151, 105, 72, 50, 34, 24, 16, 11, 8, 5, 8] }
   },
-  "focus": ["앱 채팅", "결제·환불", "미해결 대기"],
-  "tokens": {
-    "main":    { "--bg": "#121927", "--ink": "#E8ECF2", "--muted": "#8A93A3", "--accent": "#47C8F0", "--accent-2": "#47C8F0" },
-    "support": { "--bg": "#121927", "--ink": "#E8ECF2", "--muted": "#8A93A3", "--accent": "#C3CAD5", "--accent-2": "#C3CAD5" }
-  },
-  "resolveTarget": 85,
-  "firstResponse": { "binStart": 0, "binWidth": 5, "counts": [96, 162, 178, 150, 112, 80, 58, 40, 30, 22, 14, 10] },
-  "hourly": {
-    "labels": ["9시", "10시", "11시", "12시", "13시", "14시", "15시", "16시", "17시", "18시"],
-    "values": [62, 88, 164, 142, 96, 84, 90, 82, 76, 68],
-    "events": [{ "at": "11시", "text": "결제 오류 공지" }]
-  }
+  "ageBuckets": ["1시간 미만", "1-3시간", "3-6시간", "6-9시간", "전날 이월"],
+  "topics": [
+    { "name": "결제·환불",   "start": 45, "intake": 446, "solved": 375, "openByAge": [19, 27, 41, 22, 7] },
+    { "name": "해지·변경",   "start": 24, "intake": 228, "solved": 221, "openByAge": [6, 7, 6, 4, 8] },
+    { "name": "이용 방법",   "start": 14, "intake": 214, "solved": 210, "openByAge": [7, 4, 3, 1, 3] },
+    { "name": "계정·로그인", "start": 3,  "intake": 170, "solved": 148, "openByAge": [5, 6, 4, 3, 7] }
+  ],
+  "channels": [
+    { "name": "앱 채팅", "team": "채팅",   "start": 31, "intake": 548 },
+    { "name": "이메일",  "team": "이메일", "start": 43, "intake": 316 },
+    { "name": "전화",    "team": "전화",   "start": 12, "intake": 194 }
+  ],
+  "rateTarget": { "채팅": 14, "이메일": 9, "전화": 8 },
+  "agents": [
+    { "name": "한서윤", "team": "채팅",   "hours": 8, "solved": 121, "aht": 6.4,  "held": 9,  "reopen": 3 },
+    { "name": "오지훈", "team": "채팅",   "hours": 8, "solved": 118, "aht": 6.7,  "held": 11, "reopen": 2 },
+    { "name": "배하린", "team": "채팅",   "hours": 8, "solved": 104, "aht": 7.6,  "held": 14, "reopen": 5 },
+    { "name": "정민재", "team": "채팅",   "hours": 6, "solved": 69,  "aht": 8.1,  "held": 12, "reopen": 4 },
+    { "name": "윤채원", "team": "채팅",   "hours": 8, "solved": 97,  "aht": 8.3,  "held": 17, "reopen": 6 },
+    { "name": "서도윤", "team": "이메일", "hours": 8, "solved": 79,  "aht": 14.2, "held": 13, "reopen": 1 },
+    { "name": "임수아", "team": "이메일", "hours": 8, "solved": 72,  "aht": 15.8, "held": 16, "reopen": 2 },
+    { "name": "권태오", "team": "이메일", "hours": 8, "solved": 61,  "aht": 18.9, "held": 19, "reopen": 3 },
+    { "name": "신예린", "team": "이메일", "hours": 4, "solved": 33,  "aht": 16.1, "held": 6,  "reopen": 0 },
+    { "name": "조현우", "team": "전화",   "hours": 8, "solved": 71,  "aht": 9.6,  "held": 4,  "reopen": 1 },
+    { "name": "문가영", "team": "전화",   "hours": 8, "solved": 66,  "aht": 10.3, "held": 5,  "reopen": 2 },
+    { "name": "장우진", "team": "전화",   "hours": 8, "solved": 63,  "aht": 10.8, "held": 7,  "reopen": 1 }
+  ]
 }
 </script>
 <script>
-  (() => {
-    const D = JSON.parse(document.getElementById('data').textContent);
-    const sum = (a) => a.reduce((s, v) => s + v, 0);
-    const fmt = (n) => n.toLocaleString('ko-KR');
-    const O = D.outcomes;
+(() => {
+  const D = JSON.parse(document.getElementById('data').textContent);
+  const q = new URLSearchParams(location.search);
+  if (q.get('theme') === 'blue') document.documentElement.setAttribute('data-theme', 'blue');
 
-    // 숫자 맞춤: 접수 합 = 분류 합 = 결과 합 = 첫 응답 분포 합 = 시간대 합
-    const byTopic = Object.fromEntries(D.topics.map((t) => [t, sum(D.channels.map((c) => D.intake[c][t]))]));
-    const total = sum(Object.values(byTopic));
-    const outTotal = (k) => sum(D.topics.map((t) => D.result[t][k]));
-    const resolved = outTotal('first') + outTotal('agent');
-    const open = outTotal('open');
-    const checks = [
-      ['분류별 결과 합', sum(D.topics.map((t) => D.result[t].first + D.result[t].agent + D.result[t].open))],
-      ['첫 응답 분포 합', sum(D.firstResponse.counts)],
-      ['시간대 합', sum(D.hourly.values)],
-    ];
-    D.topics.forEach((t) => checks.push([t + ' 결과 합 vs 접수', sum(Object.values(D.result[t])) - byTopic[t] + total]));
-    checks.forEach(([name, v]) => { if (v !== total) console.error('데이터 불일치: ' + name + ' ' + v + ' != ' + total); });
+  const sum = (a) => a.reduce((s, v) => s + v, 0);
+  const pct = (a, b) => a / b * 100;
+  const f0 = (n) => Math.round(n).toLocaleString('ko-KR');
+  const f1 = (n) => (Math.round(n * 10) / 10).toFixed(1);
+  const sgn = (n, d) => { const r = Number(n.toFixed(d)); return (r > 0 ? '+' : r < 0 ? '−' : '') + Math.abs(r).toFixed(d); };
+  const mk = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; };
+  const NS = 'http://www.w3.org/2000/svg';
+  const sv = (tag, a, p) => { const n = document.createElementNS(NS, tag); for (const k in a) n.setAttribute(k, a[k]); if (p) p.appendChild(n); return n; };
+  const tx = (p, x, y, s, a) => { const t = sv('text', Object.assign({ x, y, 'font-size': 11, fill: '#6B6B6B' }, a || {}), p); t.textContent = s; return t; };
+  const hiColor = () => getComputedStyle(document.documentElement).getPropertyValue('--hi').trim();
 
-    // 첫 응답 중앙값: 구간 안 선형 보간(histogram-median 조각과 같은 계산)
-    const fr = D.firstResponse;
-    let acc = 0, median = fr.binStart;
-    for (let i = 0; i < fr.counts.length; i += 1) {
-      if (acc + fr.counts[i] >= total / 2) { median = fr.binStart + fr.binWidth * (i + (total / 2 - acc) / fr.counts[i]); break; }
-      acc += fr.counts[i];
+  /* ---------- 집계 ---------- */
+  const day = (o) => {
+    const intake = sum(o.intake), solved = sum(o.solved);
+    const backlog = []; let b = o.startBacklog;
+    o.intake.forEach((v, i) => { b += v - o.solved[i]; backlog.push(b); });
+    const responded = sum(o.wait.counts);
+    const quant = (p) => {
+      const c = o.wait.counts, target = responded * p; let acc = 0;
+      for (let i = 0; i < c.length; i += 1) {
+        if (acc + c[i] >= target) return o.wait.binWidth * (i + (target - acc) / c[i]);
+        acc += c[i];
+      }
+      return o.wait.binWidth * c.length;
+    };
+    return { intake, solved, backlog, end: backlog[backlog.length - 1], responded, median: quant(0.5), p90: quant(0.9) };
+  };
+  const T = day(D.today), P = day(D.prev);
+
+  const TP = D.topics.map((t) => Object.assign({}, t, { open: sum(t.openByAge) }));
+  const ageTot = D.ageBuckets.map((_, i) => sum(TP.map((t) => t.openByAge[i])));
+
+  const A = D.agents.map((a) => {
+    const rate = a.solved / a.hours, target = D.rateTarget[a.team];
+    return Object.assign({}, a, { rate, target, gap: pct(rate, target) - 100 });
+  });
+  const aTot = { hours: sum(A.map((a) => a.hours)), solved: sum(A.map((a) => a.solved)), held: sum(A.map((a) => a.held)), reopen: sum(A.map((a) => a.reopen)) };
+  aTot.rate = aTot.solved / aTot.hours;
+  aTot.target = sum(A.map((a) => a.target * a.hours)) / aTot.hours;
+  aTot.aht = sum(A.map((a) => a.aht * a.solved)) / aTot.solved;
+  const missN = A.filter((a) => a.gap < 0).length;
+
+  const CH = D.channels.map((c) => {
+    const solved = sum(A.filter((a) => a.team === c.team).map((a) => a.solved));
+    return Object.assign({}, c, { solved, open: c.start + c.intake - solved });
+  });
+  const payTop = TP.slice().sort((a, b) => b.open - a.open)[0];
+  const ratio = T.end / P.end;
+
+  /* 숫자 맞춤 확인 */
+  const checks = [
+    ['분류 접수 합 = 시간대 접수 합', sum(TP.map((t) => t.intake)), T.intake],
+    ['분류 처리 합 = 시간대 처리 합', sum(TP.map((t) => t.solved)), T.solved],
+    ['상담원 처리 합 = 시간대 처리 합', aTot.solved, T.solved],
+    ['분류 이월 합 = 시작 이월', sum(TP.map((t) => t.start)), D.today.startBacklog],
+    ['분류 미결 합 = 마감 미결', sum(TP.map((t) => t.open)), T.end],
+    ['상담원 보유 + 미배정 = 마감 미결', aTot.held + D.today.unassigned, T.end],
+    ['첫 응답 분포 합 + 첫 응답 전 = 접수', T.responded + D.today.awaitingFirst, T.intake],
+    ['전주 첫 응답 분포 합 + 첫 응답 전 = 접수', P.responded + D.prev.awaitingFirst, P.intake],
+  ];
+  checks.push(['경로 접수 합 = 시간대 접수 합', sum(CH.map((c) => c.intake)), T.intake]);
+  checks.push(['경로 이월 합 = 시작 이월', sum(CH.map((c) => c.start)), D.today.startBacklog]);
+  checks.push(['경로 미결 합 = 마감 미결', sum(CH.map((c) => c.open)), T.end]);
+  CH.forEach((c) => { if (c.open < 0) checks.push([c.name + ' 미결 음수', c.open, 0]); });
+  TP.forEach((t) => checks.push([t.name + ' 이월 + 접수 − 처리 = 미결', t.start + t.intake - t.solved, t.open]));
+  checks.push(['전날 이월 잔량 <= 시작 이월', Math.min(ageTot[ageTot.length - 1], D.today.startBacklog), ageTot[ageTot.length - 1]]);
+  checks.push(['첫 응답 전 <= 마감 미결', Math.min(D.today.awaitingFirst, T.end), D.today.awaitingFirst]);
+  [f0(T.end) + '건', f1(ratio) + '배', Math.round(pct(payTop.open, T.end)) + '%', payTop.name].forEach((s) => { if (!D.title.includes(s)) checks.push(['제목 숫자 ' + s, 0, 1]); });
+  checks.forEach(([n, a, b]) => { if (a !== b) console.error('데이터 불일치: ' + n + ' ' + a + ' != ' + b); });
+
+  /* ---------- 머리 ---------- */
+  document.getElementById('crumb').textContent = D.crumb;
+  document.getElementById('title').textContent = D.title;
+  const meta = document.getElementById('meta');
+  D.meta.forEach(([k, v]) => { const s = mk('span'); s.append(mk('b', '', k), v); meta.appendChild(s); });
+  const fl = document.getElementById('filters');
+  D.filters.forEach(([k, v]) => { const d = mk('div', 'flt'); d.append(mk('label', '', k), mk('div', 'box', v)); fl.appendChild(d); });
+  document.getElementById('foot').textContent =
+    '예시 데이터, 가상 구독 서비스 회사. 미결 = 종료 안 된 문의(시작 이월 + 접수 − 처리). 처리 = 해결 종료. ' +
+    '첫 응답 대기 = 접수부터 상담원 첫 답변까지, 오늘 접수 중 답변한 ' + f0(T.responded) + '건 기준. 시간당 처리 = 처리 ÷ 근무 시간, 목표는 조별.';
+  document.getElementById('footR').textContent = D.footR;
+
+  /* ---------- 지표 줄 ---------- */
+  const kpis = document.getElementById('kpis');
+  const kpi = (label, sub, val, unit, lines) => {
+    const k = mk('div', 'kpi');
+    const lb = mk('div', 'lb', label); if (sub) lb.append(mk('span', '', sub));
+    const v = mk('div', 'v', val); v.append(mk('small', '', unit));
+    k.append(lb, v);
+    lines.forEach((ln) => { const c = mk('div', 'c'); ln.forEach((part) => c.append(typeof part === 'string' ? part : mk('span', part[1], part[0]))); k.appendChild(c); });
+    kpis.appendChild(k);
+  };
+  const peak = T.backlog.indexOf(Math.max.apply(null, T.backlog));
+  kpi('미결', '18:00 마감', f0(T.end), '건', [['전주 ' + f0(P.end) + '  ', ['▲ ' + sgn(T.end - P.end, 0) + '건', 'bad']], ['시작 이월 ' + f0(D.today.startBacklog) + ' · 최대 ' + f0(T.backlog[peak]) + ' (' + (D.hours[peak] + 1) + '시)']]);
+  const inMax = D.today.intake.indexOf(Math.max.apply(null, D.today.intake));
+  kpi('접수', '', f0(T.intake), '건', [['전주 ' + f0(P.intake) + '  ' + sgn(pct(T.intake - P.intake, P.intake), 1) + '%'], ['최다 ' + D.hours[inMax] + '-' + (D.hours[inMax] + 1) + '시 ' + f0(D.today.intake[inMax])]]);
+  kpi('처리', '해결 종료', f0(T.solved), '건', [['전주 ' + f0(P.solved) + '  ' + sgn(pct(T.solved - P.solved, P.solved), 1) + '%'], ['처리율 ' + f1(pct(T.solved, D.today.startBacklog + T.intake)) + '%  전주 ' + f1(pct(P.solved, D.prev.startBacklog + P.intake)) + '%']]);
+  kpi('첫 응답 대기', '중앙값', f1(T.median), '분', [['전주 ' + f1(P.median) + '분  ', ['▲ ' + sgn(T.median - P.median, 1) + '분', 'bad']], ['P90 ' + f1(T.p90) + '분  전주 ' + f1(P.p90) + '분']]);
+  kpi('첫 응답 전 대기', '', f0(D.today.awaitingFirst), '건', [['전주 ' + f0(D.prev.awaitingFirst) + '  ', ['▲ ' + sgn(D.today.awaitingFirst - D.prev.awaitingFirst, 0) + '건', 'bad']], ['미배정 ' + f0(D.today.unassigned) + '건']]);
+  kpi('시간당 처리', '상담원 1인', f1(aTot.rate), '건', [['조별 목표 가중 ' + f1(aTot.target) + '건'], ['목표 미달 ' + missN + '명 / ' + A.length + '명']]);
+
+  /* ---------- 상담원 표 ---------- */
+  const gapScale = 20; // %, 차이 막대 반폭
+  const gapBar = (g) => {
+    const w = 56, h = 10, cx = w / 2;
+    const s = sv('svg', { width: w, height: h, viewBox: '0 0 ' + w + ' ' + h, 'aria-hidden': 'true' });
+    const len = Math.min(Math.abs(g) / gapScale, 1) * (cx - 1);
+    if (g < 0) sv('rect', { x: cx - len, y: 1, width: len, height: h - 2, fill: '#111111' }, s);
+    else sv('rect', { x: cx, y: 1, width: len, height: h - 2, fill: '#C4C4C4' }, s);
+    sv('line', { x1: cx, x2: cx, y1: 0, y2: h, stroke: '#6B6B6B', 'stroke-width': 1 }, s);
+    return s;
+  };
+  const gapTd = (g) => {
+    const miss = g < -0.05;
+    const td = mk('td', 'n gap' + (miss ? ' bad' : ' mute'));
+    const gc = mk('div', 'gapcell'); gc.append(mk('span', '', (miss ? '▼ ' : '') + sgn(g, 1)), gapBar(g)); td.appendChild(gc);
+    return td;
+  };
+  const at = document.getElementById('agents');
+  at.innerHTML =
+    '<thead><tr class="grp"><th colspan="3"></th><th class="g" colspan="4">시간당 처리 (건)</th><th colspan="4"></th></tr>' +
+    '<tr><th>상담원</th><th>조</th><th class="n">근무 (시간)</th><th class="n">실적</th><th class="n">목표</th><th class="n">차이 (%)</th><th class="n">처리 (건)</th>' +
+    '<th class="n">평균 처리 (분)</th><th class="n">보유 미결</th><th class="n">재문의</th><th class="n">재문의율</th></tr></thead>';
+  const atb = mk('tbody');
+  A.slice().sort((a, b) => a.gap - b.gap).forEach((a) => {
+    const miss = a.gap < -0.05;
+    const tr = mk('tr');
+    tr.append(
+      mk('td', 'who', a.name), mk('td', '', a.team), mk('td', 'n' + (a.hours < 8 ? '' : ' mute'), f1(a.hours)),
+      mk('td', 'n' + (miss ? ' bad' : ''), f1(a.rate)), mk('td', 'n mute', f1(a.target)), gapTd(a.gap),
+      mk('td', 'n', f0(a.solved)), mk('td', 'n', f1(a.aht)), mk('td', 'n', f0(a.held)),
+      mk('td', 'n', f0(a.reopen)), mk('td', 'n mute', f1(pct(a.reopen, a.solved)) + '%')
+    );
+    atb.appendChild(tr);
+  });
+  at.appendChild(atb);
+  const atf = mk('tfoot'); const atr = mk('tr');
+  atr.append(mk('td', '', '전체 ' + A.length + '명'), mk('td', '', Object.keys(D.rateTarget).length + '개 조'), mk('td', 'n', f1(aTot.hours)),
+    mk('td', 'n', f1(aTot.rate)), mk('td', 'n', f1(aTot.target)), gapTd(pct(aTot.rate, aTot.target) - 100),
+    mk('td', 'n', f0(aTot.solved)), mk('td', 'n', f1(aTot.aht)), mk('td', 'n', f0(aTot.held)), mk('td', 'n', f0(aTot.reopen)), mk('td', 'n', f1(pct(aTot.reopen, aTot.solved)) + '%'));
+  atf.appendChild(atr); at.appendChild(atf);
+
+  /* ---------- 분류 표 ---------- */
+  const AGE = ['#D4D4D4', '#B5B5B5', '#8C8C8C', '#5A5A5A', '#111111'];
+  const ageLg = document.getElementById('ageLg');
+  ageLg.style.marginBottom = '4px';
+  ageLg.append(mk('span', '', '미결 경과 시간'));
+  D.ageBuckets.forEach((b, i) => { const s = mk('span'); const sw = mk('i'); sw.style.background = AGE[i]; s.append(sw, b); ageLg.appendChild(s); });
+  const ageMax = Math.max.apply(null, TP.map((t) => t.open));
+  const ageBar = (arr, w) => {
+    const h = 12, s = sv('svg', { width: w, height: h, viewBox: '0 0 ' + w + ' ' + h, 'aria-hidden': 'true' });
+    let x = 0;
+    arr.forEach((v, i) => { const bw = v / ageMax * (w - 2); sv('rect', { x, y: 0, width: Math.max(bw - 1, 0), height: h, fill: AGE[i] }, s); x += bw; });
+    return s;
+  };
+  const tt = document.getElementById('topics');
+  tt.innerHTML = '<thead><tr><th>분류</th><th class="n">시작 이월</th><th class="n">접수</th><th class="n">처리</th><th class="n">미결</th><th class="n">비중</th><th>미결 경과 시간</th></tr></thead>';
+  const ttb = mk('tbody');
+  TP.slice().sort((a, b) => b.open - a.open).forEach((t) => {
+    const top = t === payTop;
+    const tr = mk('tr');
+    const ag = mk('td', 'age'); ag.appendChild(ageBar(t.openByAge, 148));
+    tr.append(mk('td', 'who', t.name), mk('td', 'n mute', f0(t.start)), mk('td', 'n', f0(t.intake)), mk('td', 'n', f0(t.solved)),
+      mk('td', 'n' + (top ? ' bad' : ''), f0(t.open)), mk('td', 'n' + (top ? ' bad' : ' mute'), f1(pct(t.open, T.end)) + '%'), ag);
+    ttb.appendChild(tr);
+  });
+  tt.appendChild(ttb);
+  const ttf = mk('tfoot'); const ttr = mk('tr');
+  const agT = mk('td', 'age');
+  ttr.append(mk('td', '', '전체'), mk('td', 'n', f0(D.today.startBacklog)), mk('td', 'n', f0(T.intake)), mk('td', 'n', f0(T.solved)), mk('td', 'n', f0(T.end)), mk('td', 'n', '100.0%'), agT);
+  ttf.appendChild(ttr); tt.appendChild(ttf);
+  const ct = document.getElementById('chans');
+  ct.innerHTML = '<thead><tr><th>접수 경로</th><th>담당 조</th><th class="n">시작 이월</th><th class="n">접수</th><th class="n">처리</th><th class="n">미결</th><th class="n">비중</th><th class="n">처리율</th></tr></thead>';
+  const ctb = mk('tbody');
+  const chTop = CH.slice().sort((a, b) => b.open - a.open)[0];
+  CH.slice().sort((a, b) => b.open - a.open).forEach((c) => {
+    const top = c === chTop;
+    const tr = mk('tr');
+    tr.append(mk('td', 'who', c.name), mk('td', 'mute', c.team), mk('td', 'n mute', f0(c.start)), mk('td', 'n', f0(c.intake)), mk('td', 'n', f0(c.solved)),
+      mk('td', 'n' + (top ? ' bad' : ''), f0(c.open)), mk('td', 'n' + (top ? ' bad' : ' mute'), f1(pct(c.open, T.end)) + '%'), mk('td', 'n', f1(pct(c.solved, c.start + c.intake)) + '%'));
+    ctb.appendChild(tr);
+  });
+  ct.appendChild(ctb);
+  document.getElementById('topicNote').textContent =
+    '경과 시간별 미결: ' + D.ageBuckets.map((b, i) => b + ' ' + f0(ageTot[i])).join(' · ') + '. 막대 길이는 분류 미결 최대 ' + f0(ageMax) + '건 기준. 경로별 처리는 담당 조 상담원 처리 합.';
+
+  document.getElementById('waitSub').textContent = '오늘 답변 ' + f0(T.responded) + '건 (분, 건)';
+
+  /* ---------- 그림 ---------- */
+  const niceStep = (max, n) => { const raw = max / n, p = Math.pow(10, Math.floor(Math.log10(raw))); const m = raw / p; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10) * p; };
+  const prevLine = (s, xy) => {
+    const pts = xy.map((p) => p.join(',')).join(' ');
+    sv('polyline', { points: pts, fill: 'none', stroke: '#FFFFFF', 'stroke-width': 4, 'stroke-linejoin': 'round' }, s);
+    sv('polyline', { points: pts, fill: 'none', stroke: '#9A9A9A', 'stroke-width': 1.5, 'stroke-linejoin': 'round' }, s);
+    xy.forEach(([x, y]) => sv('circle', { cx: x, cy: y, r: 2.5, fill: '#FFFFFF', stroke: '#6B6B6B', 'stroke-width': 1.2 }, s));
+  };
+  const box = (id) => { const el = document.getElementById(id); el.innerHTML = ''; const w = el.clientWidth, h = el.clientHeight; const s = sv('svg', { viewBox: '0 0 ' + w + ' ' + h, role: 'img' }, el); return { s, w, h }; };
+
+  function drawFlow() {
+    const { s, w, h } = box('flow');
+    s.setAttribute('aria-label', '시간대별 접수와 처리 건수, 시간대 끝 미결 대기열');
+    const ml = 46, mr = 6, n = D.hours.length;
+    const xAx = 20, gapMid = 14, subH = 22;
+    const avail = h - xAx - gapMid - subH * 2;
+    const hTop = Math.round(avail * 0.52), hBot = avail - hTop;
+    const yT0 = subH, yT1 = yT0 + hTop;
+    const yB0 = yT1 + gapMid + subH, yB1 = yB0 + hBot;
+    const band = (w - ml - mr) / n, bw = Math.min(band * 0.3, 30);
+    const X = (i) => ml + band * i + band / 2;
+
+    // 위: 접수와 처리
+    const maxT = Math.max.apply(null, D.today.intake.concat(D.today.solved));
+    const st = niceStep(maxT, hTop < 60 ? 2 : 4), top = Math.ceil(maxT / st) * st;
+    const YT = (v) => yT1 - v / top * hTop;
+    for (let v = 0; v <= top + 0.1; v += st) {
+      sv('line', { x1: ml, x2: w - mr, y1: YT(v), y2: YT(v), stroke: v === 0 ? '#111111' : '#EAEAEA', 'stroke-width': 1 }, s);
+      tx(s, ml - 6, YT(v) + 4, f0(v), { 'text-anchor': 'end' });
     }
-    const pct = (a, b) => Math.round(a / b * 100);
-
-    // 제목 칸
-    document.getElementById('kicker').textContent = D.kicker;
-    document.getElementById('title').textContent = D.title;
-    document.getElementById('foot').textContent = D.foot;
-    const kpis = [
-      { label: '접수', value: fmt(total) + '건' },
-      { label: '해결', value: fmt(resolved) + '건', sub: '해결률 ' + pct(resolved, total) + '%' },
-      { label: D.outcomes.open, value: fmt(open) + '건', sub: '결제·환불 ' + fmt(D.result['결제·환불'].open) + '건', focus: true },
-      { label: '첫 응답 중앙값', value: (Math.round(median * 10) / 10) + '분' },
-    ];
-    const dl = document.getElementById('kpis');
-    kpis.forEach((k) => {
-      const div = document.createElement('div');
-      div.className = 'kpi' + (k.focus ? ' focus' : '');
-      const dt = document.createElement('dt'); dt.textContent = k.label;
-      const dd = document.createElement('dd'); dd.textContent = k.value;
-      if (k.sub) { const s = document.createElement('small'); s.textContent = k.sub; dd.appendChild(s); }
-      div.append(dt, dd); dl.appendChild(div);
+    tx(s, 0, yT0 - 10, '접수·처리 (건)', { fill: '#3D3D3D', 'font-weight': 600 });
+    D.hours.forEach((hr, i) => {
+      const a = D.today.intake[i], b = D.today.solved[i];
+      sv('rect', { x: X(i) - bw - 1, y: YT(a), width: bw, height: YT(0) - YT(a), fill: '#3D3D3D' }, s);
+      sv('rect', { x: X(i) + 1, y: YT(b), width: bw, height: YT(0) - YT(b), fill: '#C4C4C4' }, s);
+      tx(s, X(i) - bw / 2 - 1, YT(a) - 4, f0(a), { 'text-anchor': 'middle', fill: '#111111', 'font-size': 10.5 });
+      tx(s, X(i) + bw / 2 + 1, YT(b) - 4, f0(b), { 'text-anchor': 'middle', 'font-size': 10.5 });
     });
 
-    // 칸 라벨
-    const labels = {
-      'hero': '<b>문의 흐름</b> · 접수 경로 → 문의 분류 → 처리 결과',
-      'side-1': '<b>분류별 해결률</b> · 목표 ' + D.resolveTarget + '%',
-      'side-2': '<b>첫 응답까지 걸린 시간</b> · 5분 구간별 문의 수',
-      'side-3': '<b>시간대별 접수량</b>',
-    };
-    Object.entries(labels).forEach(([k, html]) => { document.querySelector('[data-label="' + k + '"]').innerHTML = html; });
-
-    // 조각별 데이터
-    const links = [];
-    D.channels.forEach((c) => D.topics.forEach((t) => links.push({ from: c, to: t, value: D.intake[c][t] })));
-    D.topics.forEach((t) => Object.keys(O).forEach((k) => links.push({ from: t, to: O[k], value: D.result[t][k] })));
-    const pieces = {
-      'hero': ['sankey-three-stage', {
-        stages: D.stages,
-        nodes: [D.channels, D.topics, [O.first, O.agent, O.open]],
-        links, focus: D.focus,
-      }],
-      'side-1': ['bullet-target-progress', {
-        unit: '%', bands: [0.6, 0.9],
-        rows: D.topics.map((t) => {
-          const r = D.result[t];
-          return { label: t, value: pct(r.first + r.agent, byTopic[t]), target: D.resolveTarget,
-            sub: '접수 ' + fmt(byTopic[t]) + '건', focus: t === D.focus[1] };
-        }),
-      }],
-      'side-2': ['histogram-median', {
-        unit: '분', countUnit: '건', medianLabel: '중앙값', medianNote: '',
-        binStart: fr.binStart, binWidth: fr.binWidth, counts: fr.counts, median: Math.round(median * 10) / 10,
-      }],
-      'side-3': ['line-annotated-event', {
-        unit: '건',
-        points: D.hourly.labels.map((l, i) => ({ label: l, value: D.hourly.values[i] })),
-        events: D.hourly.events,
-      }],
-    };
-
-    // ?static=1 은 조각에도 넘김
-    const still = new URLSearchParams(location.search).get('static') === '1';
-    // 색: 주인공 칸만 강조색, 보조 칸은 강조를 밝은 회색으로 낮춤. 조각 바탕 = 칸 바탕(--surface)
-    Object.entries(pieces).forEach(([slot, [slug, body]]) => {
-      const data = Object.assign({ tokens: D.tokens[slot === 'hero' ? 'main' : 'support'] }, body);
-      const q = 'embed=1&bare=1' + (still ? '&static=1' : '');
-      document.querySelector('[data-piece="' + slot + '"]').src =
-        '../../pieces/' + slug + '/index.html?' + q + '#data=' + encodeURIComponent(JSON.stringify(data));
-    });
-
-    // 무대 1280x720을 창에 맞춰 비율 유지로 늘림
-    const stage = document.querySelector('.stage');
-    function fit() {
-      const s = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
-      stage.style.transform = 'translate(-50%, -50%) scale(' + s + ')';
+    // 사건 표시: 공지 시각
+    const ei = D.hours.indexOf(D.event.hour);
+    if (ei >= 0) {
+      const xe = ml + band * (ei + D.event.minute / 60);
+      sv('line', { x1: xe, x2: xe, y1: yT0 - 20, y2: yB1, stroke: '#6B6B6B', 'stroke-width': 1 }, s);
+      tx(s, xe + 4, yT0 - 10, D.event.text, { fill: '#111111', 'font-weight': 600 });
     }
-    window.addEventListener('resize', fit);
-    fit();
-  })();
+
+    // 아래: 시간대 끝 미결
+    const maxB = Math.max.apply(null, T.backlog.concat(P.backlog));
+    const sb = niceStep(maxB, hBot < 60 ? 2 : 3), topB = Math.ceil(maxB / sb) * sb;
+    const YB = (v) => yB1 - v / topB * hBot;
+    for (let v = 0; v <= topB + 0.1; v += sb) {
+      sv('line', { x1: ml, x2: w - mr, y1: YB(v), y2: YB(v), stroke: v === 0 ? '#111111' : '#EAEAEA', 'stroke-width': 1 }, s);
+      tx(s, ml - 6, YB(v) + 4, f0(v), { 'text-anchor': 'end' });
+    }
+    tx(s, 0, yB0 - 10, '시간대 끝 미결 (건), 09:00 시작 이월 ' + f0(D.today.startBacklog) + ' · 전주 ' + f0(D.prev.startBacklog), { fill: '#3D3D3D', 'font-weight': 600 });
+    const bb = Math.min(band * 0.5, 44);
+    const hi = hiColor();
+    T.backlog.forEach((v, i) => {
+      const up = D.today.intake[i] > D.today.solved[i];
+      sv('rect', { x: X(i) - bb / 2, y: YB(v), width: bb, height: YB(0) - YB(v), fill: up ? hi : '#A9A9A9' }, s);
+      tx(s, X(i), YB(v) - 4, f0(v), { 'text-anchor': 'middle', fill: '#111111', 'font-size': 10.5, 'font-weight': up ? 700 : 400 });
+    });
+    const pts = P.backlog.map((v, i) => X(i) + ',' + YB(v)).join(' ');
+    prevLine(s, P.backlog.map((v, i) => [X(i), YB(v)]));
+
+    // x축
+    D.hours.forEach((hr, i) => tx(s, X(i), yB1 + 14, band >= 60 ? hr + '-' + (hr + 1) + '시' : hr + '시', { 'text-anchor': 'middle', 'font-size': 10.5 }));
+  }
+
+  function drawWait() {
+    const { s, w, h } = box('wait');
+    s.setAttribute('aria-label', '첫 응답까지 대기 시간 분포, 오늘과 전주');
+    const ml = 34, mr = 8, top = 22, bot = 22;
+    const c = D.today.wait.counts, pc = D.prev.wait.counts, bwM = D.today.wait.binWidth, n = c.length;
+    const max = Math.max.apply(null, c.concat(pc));
+    const st = niceStep(max, 4), ym = Math.ceil(max / st) * st;
+    const band = (w - ml - mr) / n;
+    const X = (m) => ml + m / bwM * band;
+    const Y = (v) => h - bot - v / ym * (h - top - bot);
+    for (let v = 0; v <= ym + 0.1; v += st) {
+      sv('line', { x1: ml, x2: w - mr, y1: Y(v), y2: Y(v), stroke: v === 0 ? '#111111' : '#EAEAEA', 'stroke-width': 1 }, s);
+      tx(s, ml - 6, Y(v) + 4, f0(v), { 'text-anchor': 'end' });
+    }
+    const tailFrom = Math.ceil(T.p90 / bwM) * bwM;
+    c.forEach((v, i) => {
+      const tail = i * bwM >= tailFrom;
+      sv('rect', { x: ml + band * i + 1, y: Y(v), width: band - 2, height: Y(0) - Y(v), fill: tail ? '#111111' : '#7A7A7A' }, s);
+    });
+    prevLine(s, pc.map((v, i) => [ml + band * i + band / 2, Y(v)]));
+    for (let i = 0; i < n - 1; i += 2) tx(s, ml + band * i, h - bot + 14, String(i * bwM), { 'text-anchor': 'middle', 'font-size': 10.5 });
+    tx(s, ml + band * (n - 1) + band / 2, h - bot + 14, (n - 1) * bwM + '+', { 'text-anchor': 'middle', 'font-size': 10.5 });
+    const mark = (m, label, anchor) => {
+      const x = X(m);
+      sv('line', { x1: x, x2: x, y1: top - 8, y2: Y(0), stroke: '#111111', 'stroke-width': 1, 'stroke-dasharray': '3 3' }, s);
+      tx(s, x + (anchor === 'end' ? -4 : 4), top - 10, label, { 'text-anchor': anchor, fill: '#111111', 'font-weight': 600 });
+    };
+    mark(T.median, '중앙값 ' + f1(T.median) + '분 (전주 ' + f1(P.median) + ')', 'start');
+    mark(T.p90, 'P90 ' + f1(T.p90) + '분', 'start');
+  }
+
+  let raf = 0;
+  const draw = () => { drawFlow(); drawWait(); };
+  window.addEventListener('resize', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(draw); });
+  draw();
+})();
 </script>
 </body>
 </html>

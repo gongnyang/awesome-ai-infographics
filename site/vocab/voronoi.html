@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<script>(function(){var l='ko';try{var q=new URLSearchParams(location.search).get('lang');if(q==='ko'||q==='en'){l=q;localStorage.setItem('av-lang',q)}else if(localStorage.getItem('av-lang')==='en')l='en'}catch(e){}document.documentElement.dataset.lang=l;document.documentElement.lang=l})()</script>
+<title>보로노이 다이어그램 · Awesome AI Infographics</title><meta name="description" content="평면을 기준점마다 가장 가까운 영역으로 나누거나, 원 같은 바깥 틀을 값에 비례하는 다각형 칸으로 나눠 채운 분할도">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/site.css">
+</head><body>
+<a class="skip" href="#main"><span lang="ko">본문으로</span><span lang="en">Skip to content</span></a>
+<header class="top"><div class="wrap topin">
+<a class="brand" href="../index.html"><span class="gn" aria-label="GNWORKS"><i aria-hidden="true"></i>GNWORKS</span><span class="bname">AWESOME AI INFOGRAPHICS</span></a>
+<nav aria-label="사이트"><a href="../pieces.html"><span lang="ko">조각</span><span lang="en">Pieces</span></a><a href="../recipes.html"><span lang="ko">조합</span><span lang="en">Recipes</span></a><a href="../layouts.html"><span lang="ko">배치</span><span lang="en">Layouts</span></a><a href="../examples.html"><span lang="ko">예시</span><span lang="en">Examples</span></a><a href="../vocab.html" class="on" aria-current="page"><span lang="ko">사전</span><span lang="en">Dictionary</span></a><a href="../index.html#routes"><span lang="ko">장표 루트</span><span lang="en">Routes</span></a><a href="../for-agents.html"><span lang="ko">에이전트용 안내</span><span lang="en">For agents</span></a></nav><button class="lang" type="button" aria-label="언어 전환 / language"></button>
+</div></header>
+<main id="main">
+<div class="wrap">
+<p class="crumb"><a href="../vocab.html"><span lang="ko">사전</span><span lang="en">Dictionary</span></a> / <a href="../vocab.html#g-1">구성</a></p>
+<header class="dhead"><h1>보로노이 다이어그램</h1><p class="sub"><span>Voronoi diagram</span><code>voronoi</code></p><p class="one-big">평면을 기준점마다 가장 가까운 영역으로 나누거나, 원 같은 바깥 틀을 값에 비례하는 다각형 칸으로 나눠 채운 분할도</p></header>
+<section class="rows vrows">
+<div class="r"><div class="k"><span lang="ko">다른 이름</span><span lang="en">Other names</span></div><div><p>보로노이 · 보로노이 트리맵 · 볼록 트리맵 · 티센 다각형 · Voronoi · Voronoi treemap · Convex treemap · Voronoi tessellation · Thiessen polygons</p></div></div>
+
+<div class="r"><div class="k"><span lang="ko">전하는 말</span><span lang="en">What it says</span></div><div><p>공간형은 기준점 하나가 맡는 영역의 범위, 트리맵형은 전체 안에서 항목별 몫과 소속 묶음</p></div></div>
+<div class="r"><div class="k"><span lang="ko">시각 부호화</span><span lang="en">Encoding</span></div><div><div class="tbl vtbl"><table><thead><tr><th><span lang="ko">시각 채널</span><span lang="en">Channel</span></th><th><span lang="ko">나타내는 것</span><span lang="en">Means</span></th></tr></thead><tbody><tr><td>다각형 넓이</td><td>트리맵형은 항목 값, 공간형은 그 점이 가장 가까운 범위의 크기</td></tr><tr><td>다각형 경계</td><td>이웃한 두 기준점까지 거리가 같은 선</td></tr><tr><td>상자 포함 관계</td><td>트리맵형에서 하위 항목이 속한 상위 묶음</td></tr><tr><td>칸 색</td><td>묶음 구분이나 두 번째 값</td></tr></tbody></table></div></div></div>
+<div class="r"><div class="k"><span lang="ko">데이터</span><span lang="en">Data</span></div><div><p>공간형은 기준점 좌표 수십-수백 개. 트리맵형은 위계 1-3단과 항목별 양수 값, 칸 10-60개</p></div></div>
+<div class="r"><div class="k"><span lang="ko">쓸 때</span><span lang="en">Use when</span></div><div><ul class="vl"><li>매장이나 물류 거점마다 가장 가까운 상권 범위를 지도 위에 나눠 보일 때</li><li>국가별 GDP를 대륙 묶음 안 다각형 칸으로 원형 틀에 담아 보고서 표지 그림으로 쓸 때</li><li>관측소 몇 곳의 강수량을 주변 지역에 나눠 배정하는 범위를 보일 때</li></ul></div></div>
+<div class="r"><div class="k"><span lang="ko">피할 때와 대안</span><span lang="en">Avoid when</span></div><div><ul class="vl"><li>항목 값을 정밀하게 비교해야 할 때<span class="alt"><span lang="ko">대안</span><span lang="en">Instead</span> <a href="../vocab/bar-horizontal.html">가로 막대 그래프</a></span></li><li>직사각형 판면에서 단순 구성 비율만 보일 때<span class="alt"><span lang="ko">대안</span><span lang="en">Instead</span> <a href="../vocab/treemap.html">트리맵</a></span></li></ul></div></div>
+<div class="r"><div class="k"><span lang="ko">유리한 점</span><span lang="en">Strengths</span></div><div><ul class="vl"><li>원이나 지역 윤곽 같은 자유로운 틀 안을 채울 수 있음</li><li>공간형은 가장 가까운 거점의 범위를 계산식 없이 그림으로 보여 줌</li></ul></div></div>
+<div class="r"><div class="k"><span lang="ko">흔한 잘못</span><span lang="en">Pitfalls</span></div><div><ul class="vl"><li>다각형 넓이는 사각형보다 크기 비교가 더 어려움</li><li>그릴 때마다 칸 배치가 달라져 두 시점 그림을 나란히 비교할 수 없음</li></ul></div></div>
+<div class="r"><div class="k"><span lang="ko">표현법</span><span lang="en">Expression</span></div><div><ul class="vl"><li>큰 칸에만 이름을 적고 작은 칸은 묶음 라벨로 대신함</li><li>상위 묶음 경계를 하위 경계보다 굵게</li><li>공간형은 기준점을 점으로 찍어 칸과 함께 보임</li></ul></div></div>
+<div class="r"><div class="k"><span lang="ko">부위</span><span lang="en">Parts</span></div><div><div class="tags vtags"><span>기준점(시드)</span><span>다각형 칸</span><span>경계선</span><span>바깥 틀</span><span>칸 라벨</span></div></div></div>
+</section>
+<section class="vpieces" aria-labelledby="h-vp"><h2 class="sh" id="h-vp"><span lang="ko">이 종류의 조각</span><span lang="en">Pieces of this type</span></h2><div class="vp"><p class="k"><span lang="ko">대표 종류</span><span lang="en">Main type</span> 1</p><div class="plist"><a class="pt" href="../piece/oss-plot-voronoi.html"><div class="frame sm"><img src="../../pieces/oss-plot-voronoi/thumb.png" alt="" loading="lazy" decoding="async"></div><span class="cap">가장 가까운 점 영역 보로노이</span><code>oss-plot-voronoi</code></a></div></div></section>
+<div class="vend"></div>
+</div>
+</main>
+<footer class="foot"><div class="wrap footin"><span>awesome-ai-infographics</span><span class="fl"><a href="../../index/lite.json">index/lite.json</a><a href="../../index/routes.json">index/routes.json</a><a href="../../index.json">index.json</a></span></div></footer>
+<script src="../assets/app.js"></script>
+</body></html>

@@ -4,17 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>timeline-milestones</title>
+<script>(function(){var t=new URLSearchParams(location.search).get('theme');if(t)document.documentElement.setAttribute('data-theme',t);})();</script>
 <style>
   :root {
-    --bg: #141A3A;
+    --bg: #F4F4F2;
     --surface: color-mix(in srgb, var(--bg) 90%, var(--ink));
-    --ink: #EEF0FA;
-    --muted: #7C84AE;
-    --accent: #FFD23F;
-    --accent-2: #FFD23F;
+    --ink: #111111;
+    --muted: #6B6B6B;
+    --accent: #111111;
+    --accent-2: #111111;
     --line: 1px;
     --font: "Pretendard", "Pretendard Variable", system-ui, sans-serif;
   }
+  html[data-theme="blue"] { --bg: #F6F9FC; --ink: #0A2540; --muted: #5E6E84; --accent: #1F4FE0; --accent-2: #1F4FE0; }
   * { box-sizing: border-box; margin: 0; }
   html, body { height: 100%; overflow: hidden; background: var(--bg); }
   body { font-family: var(--font); color: var(--ink); -webkit-font-smoothing: antialiased; }
@@ -24,8 +26,7 @@
     width: 1280px; height: 720px;
     transform: translate(-50%, -50%);
     transform-origin: 50% 50%;
-    background:
-      radial-gradient(120% 80% at 50% 55%, color-mix(in srgb, var(--bg) 88%, var(--muted)) 0%, var(--bg) 70%);
+    background: var(--bg);
     display: grid; grid-template-rows: auto 1fr auto;
     padding: 58px 72px 38px;
   }
@@ -57,9 +58,9 @@
   .dot.is-focus { fill: var(--accent); stroke: none; }
   .halo { fill: color-mix(in srgb, var(--accent) 22%, transparent); }
   .when { fill: color-mix(in srgb, var(--ink) 55%, var(--bg)); font-weight: 600; letter-spacing: 0.02em; }
-  .when.is-focus { fill: var(--accent); }
+  .when.is-focus { fill: var(--ink); }
   .ttl { fill: var(--ink); font-weight: 700; letter-spacing: -0.015em; }
-  .ttl.is-focus { fill: var(--accent); font-weight: 800; }
+  .ttl.is-focus { fill: var(--ink); font-weight: 800; }
   .txt { fill: color-mix(in srgb, var(--ink) 62%, var(--bg)); font-weight: 400; }
 </style>
 <script data-tokens-override>

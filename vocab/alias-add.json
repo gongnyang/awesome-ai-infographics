@@ -1,0 +1,74 @@
+{
+  "line": [
+    "선형 차트"
+  ],
+  "funnel": [
+    "깔대기형 차트",
+    "깔대기"
+  ],
+  "gauge": [
+    "계기 차트",
+    "방사형 계기"
+  ],
+  "scorecard": [
+    "성과 기록표"
+  ],
+  "choropleth": [
+    "초로플스 맵",
+    "셰이프 맵",
+    "지역 차트",
+    "등치지역도"
+  ],
+  "slope": [
+    "경사 차트"
+  ],
+  "circle-packing": [
+    "채워진 거품형 차트"
+  ],
+  "pivot-table": [
+    "텍스트 테이블"
+  ],
+  "bar-vertical": [
+    "열 차트"
+  ],
+  "bar-stacked": [
+    "누적 열 차트"
+  ],
+  "bar-stacked-100": [
+    "100% 누적 열 차트"
+  ],
+  "line-step": [
+    "계단식 영역 차트"
+  ],
+  "table": [
+    "표 차트"
+  ],
+  "waterfall": [
+    "폭포수 차트"
+  ],
+  "five-forces": [
+    "포터의 5가지 힘"
+  ],
+  "tree-view": [
+    "계층도",
+    "트리 다이어그램"
+  ],
+  "polar-area": [
+    "장미 차트"
+  ],
+  "correlogram": [
+    "상관관계 히트맵"
+  ],
+  "causal-loop": [
+    "인과관계도"
+  ],
+  "process-linear": [
+    "쉐브론"
+  ],
+  "density": [
+    "밀도 그래프"
+  ],
+  "balance-scale": [
+    "밸런스"
+  ]
+}

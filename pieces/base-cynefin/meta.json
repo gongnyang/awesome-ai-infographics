@@ -1,0 +1,34 @@
+{
+  "slug": "base-cynefin",
+  "type": "cynefin",
+  "family": "infographic",
+  "kind": "커네빈",
+  "ko": "커네빈",
+  "en": "Cynefin framework",
+  "aliases": [
+    "커네빈 프레임워크",
+    "Cynefin framework"
+  ],
+  "oneLiner": "인과관계가 드러나는 방식에 따라 의사결정 맥락과 대응 순서를 구분하는 도해",
+  "answers": [
+    "개념 비교"
+  ],
+  "expression": [
+    "네 맥락과 대응 순서",
+    "가운데 미분류 영역"
+  ],
+  "dataShape": "domains: [레이블 중심 x, 기준선 y, 영역명, 대응 순서][], center: 중앙 영역명",
+  "useWhen": "상황에 따라 실험, 전문가 분석, 즉각 행동, 표준 절차 중 접근법을 고를 때",
+  "avoid": "업무 우선순위를 수치로 정할 때는 영향도와 긴급도의 4분면 산점도를 사용",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": "커네빈 기본형"
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "engine": "svg",
+  "themes": []
+}

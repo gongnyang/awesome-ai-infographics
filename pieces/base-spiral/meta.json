@@ -1,0 +1,35 @@
+{
+  "slug": "base-spiral",
+  "type": "spiral",
+  "aliases": [
+    "나선형 시계열",
+    "원형 시계열",
+    "Spiral plot"
+  ],
+  "family": "chart",
+  "kind": "나선 그래프",
+  "ko": "나선 그래프",
+  "en": "Spiral plot",
+  "oneLiner": "월별 건수를 시간 순서대로 나선에 놓아 세 해의 계절 패턴을 비교함",
+  "answers": [
+    "추이"
+  ],
+  "expression": [
+    "한 바퀴에 12개월",
+    "진하기로 건수 표시"
+  ],
+  "dataShape": "{kicker, title, note, values: [월별 예약 수] 36개, 0~50건}",
+  "useWhen": "여러 주기에 걸쳐 같은 시기에 반복되는 패턴을 찾을 때",
+  "avoid": "월별 차이를 정확히 읽어야 할 때는 월별 꺾은선을 사용",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": "SVG 기본형 직접 작도"
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "engine": "svg",
+  "themes": []
+}

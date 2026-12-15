@@ -11,6 +11,38 @@ Pieces in this repository are released under MIT. Pieces that referenced other c
 
 - [ztd-charts](https://github.com/Junhan2/ztd-charts) (MIT): 차트 종류 분류를 참고했다. Referenced for the chart type taxonomy.
 
+<a id="vocab-sources"></a>
+
+## 차트 사전 조사 체계 · Chart vocabulary sources
+
+- [차트 사전](references/vocabulary.md)의 종류 이름, 다른 이름, 갈래는 아래 분류 체계를 조사해 정함
+- 정의, 전하는 말, 쓸 때 같은 사전 글은 체계의 문장을 옮기지 않고 우리 말로 다시 씀
+
+The chart vocabulary drew type names, aliases and groupings from the taxonomies below. Definitions and usage notes were rewritten in our own words, not copied.
+
+| 약칭 · Key | 체계 · Taxonomy | 사전 항목 수 · Entries |
+|---|---|---|
+| FT | [Financial Times Visual Vocabulary](https://github.com/Financial-Times/chart-doctor/tree/main/visual-vocabulary) | 55 |
+| DVP | [Data Viz Project (Ferdio)](https://datavizproject.com/) | 97 |
+| DVC | [The Data Visualisation Catalogue](https://datavizcatalogue.com/) | 58 |
+| D2V | [From Data to Viz](https://www.data-to-viz.com/) | 38 |
+| Abela | [Chart Chooser (Andrew Abela)](https://jsoma.github.io/data-studio-2024/assets/chart-chooser-2020.pdf) | 13 |
+| Xeno | [Xenographics](https://xeno.graphics/) | 5 |
+| DW | [Datawrapper](https://www.datawrapper.de/developer/visualization-types) | 21 |
+| Excel | [Office 차트 종류](https://support.microsoft.com/en-us/office/available-chart-types-in-office-a6187218-807e-4103-9e0a-27cdb19afb90) | 27 |
+| SmartArt | [PowerPoint SmartArt 그래픽 선택](https://support.microsoft.com/ko-kr/Office/graphics-visuals/choose-a-smartart-graphic) | 7 |
+| Tableau | [Tableau 차트 종류 안내](https://help.tableau.com/current/pro/desktop/en-us/what_chart_example.htm) | 22 |
+| PowerBI | [Power BI 시각화 개요](https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualizations-overview) | 22 |
+| Sheets | [Google Sheets 차트 종류](https://support.google.com/docs/answer/190718?hl=en) | 23 |
+| ECharts | [Apache ECharts option series](https://echarts.apache.org/en/llms.txt) | 23 |
+| VegaLite | [Vega-Lite mark](https://vega.github.io/vega-lite/docs/mark.html) | 9 |
+| Plotly | [Plotly.js trace 종류](https://plotly.com/javascript/reference/) | 33 |
+| Mermaid | [Mermaid Diagram Syntax](https://mermaid.js.org/intro/) | 28 |
+| think-cell | [think-cell 사용 설명서 목차](https://www.thinkcell.com/en/resources/manual) | 14 |
+| Umbrex | [The Busy Consultant's Guide to Quantitative Charts](https://umbrex.com/resources/the-busy-consultants-guide-to-quantitative-charts/) | 27 |
+| 생글 | [한경 생글생글 수치형 자료는 히스토그램, 범주형은 막대 그래프](https://sgsg.hankyung.com/article/2025071120401) | 8 |
+| ztd | [ztd-charts](https://github.com/Junhan2/ztd-charts) | 50 |
+
 ## 같이 실은 라이브러리 · Bundled libraries
 
 `oss-` 로 시작하는 조각은 `vendor/` 의 라이브러리 파일을 고치지 않은 채 불러 쓴다. 라이선스 원문은 같은 폴더에 있다. 이 조각을 옮길 때는 `vendor/` 의 해당 파일과 라이선스 파일을 같이 옮긴다.
@@ -39,7 +71,7 @@ Pieces whose slug starts with `oss-` load unmodified library files from `vendor/
 | [cathrynlavery/diagram-design (원본 도해 규칙의 출처, 코드는 가져오지 않음)](https://github.com/cathrynlavery/diagram-design) | MIT | `sequence-two-lifelines` |
 | [Chartist 2.4.0](https://github.com/chartist-js/chartist) | MIT OR WTFPL | `oss-chartist-bar` `oss-chartist-line` `oss-chartist-pie` |
 | [Chart.js 4.6.3](https://github.com/chartjs/Chart.js) | MIT | `oss-chartjs-bar` `oss-chartjs-bubble` `oss-chartjs-doughnut` `oss-chartjs-line` `oss-chartjs-pie` `oss-chartjs-polar` `oss-chartjs-radar` `oss-chartjs-scatter` |
-| [D3 7.9.2](https://github.com/d3/d3) | ISC | `oss-d3-chord` `oss-d3-pack` `oss-d3-streamgraph` `oss-d3-tree-radial` |
+| [D3 7.9.2](https://github.com/d3/d3) | ISC | `base-edge-bundling` `base-raincloud` `oss-d3-chord` `oss-d3-pack` `oss-d3-streamgraph` `oss-d3-tree-radial` |
 | [dagre 3.1.5](https://github.com/dagrejs/dagre) | MIT | `oss-dagre-flow` |
 | [Frappe Charts 2.3.0](https://github.com/frappe/charts) | MIT | `oss-frappe-heatmap` `oss-frappe-mixed` `oss-frappe-percentage` |
 | [uPlot 1.6.32](https://github.com/leeoniya/uPlot) | MIT | `oss-uplot-band` `oss-uplot-dense-line` |

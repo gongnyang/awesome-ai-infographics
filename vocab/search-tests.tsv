@@ -1,0 +1,286 @@
+term	expect_type_id	source
+세로 막대형 차트	bar-vertical	excel-ko https://support.microsoft.com/ko-kr/office/office에서-사용할-수-있는-차트-종류-a6187218-807e-4103-9e0a-27cdb19afb90
+묶은 세로 막대형	bar-grouped	excel-ko https://support.microsoft.com/ko-kr/office/office에서-사용할-수-있는-차트-종류-a6187218-807e-4103-9e0a-27cdb19afb90
+누적 세로 막대형	bar-stacked	excel-ko https://support.microsoft.com/ko-kr/office/office에서-사용할-수-있는-차트-종류-a6187218-807e-4103-9e0a-27cdb19afb90
+100% 기준 누적 세로 막대형	bar-stacked-100	excel-ko https://support.microsoft.com/ko-kr/office/office에서-사용할-수-있는-차트-종류-a6187218-807e-4103-9e0a-27cdb19afb90
+3차원 묶은 세로 막대형	bar-3d	excel-ko https://support.microsoft.com/ko-kr/office/office에서-사용할-수-있는-차트-종류-a6187218-807e-4103-9e0a-27cdb19afb90
+3차원 세로 막대	bar-3d	excel-ko https://support.microsoft.com/ko-kr/office/office에서-사용할-수-있는-차트-종류-a6187218-807e-4103-9e0a-27cdb19afb90
+가로 막대형 차트	bar-horizontal	excel-ko https://support.microsoft.com/ko-kr/office/office에서-사용할-수-있는-차트-종류-a6187218-807e-4103-9e0a-27cdb19afb90
+묶은 가로 막대형	bar-grouped	excel-ko https://support.microsoft.com/ko-kr/office/office에서-사용할-수-있는-차트-종류-a6187218-807e-4103-9e0a-27cdb19afb90
+누적 가로 막대형	bar-stacked	excel-ko https://support.microsoft.com/ko-kr/office/office에서-사용할-수-있는-차트-종류-a6187218-807e-4103-9e0a-27cdb19afb90
+100% 기준 누적 가로 막대형	bar-stacked-100	excel-ko https://support.microsoft.com/ko-kr/office/office에서-사용할-수-있는-차트-종류-a6187218-807e-4103-9e0a-27cdb19afb90
+꺾은선형 차트	line	excel-ko https://support.microsoft.com/ko-kr/office/office에서-사용할-수-있는-차트-종류-a6187218-807e-4103-9e0a-27cdb19afb90
+표식이 있는 꺾은선형	line	excel-ko https://support.microsoft.com/ko-kr/office/office에서-사용할-수-있는-차트-종류-a6187218-807e-4103-9e0a-27cdb19afb90
+원형 차트	pie	excel-ko https://support.microsoft.com/ko-kr/office/office에서-사용할-수-있는-차트-종류-a6187218-807e-4103-9e0a-27cdb19afb90
+원형 대 원형	pie-of-pie	excel-ko https://support.microsoft.com/ko-kr/office/office에서-사용할-수-있는-차트-종류-a6187218-807e-4103-9e0a-27cdb19afb90
+원형 대 가로 막대형	pie-of-pie	excel-ko https://support.microsoft.com/ko-kr/office/office에서-사용할-수-있는-차트-종류-a6187218-807e-4103-9e0a-27cdb19afb90 weak
+도넛형 차트	donut	excel-ko https://support.microsoft.com/ko-kr/office/office에서-사용할-수-있는-차트-종류-a6187218-807e-4103-9e0a-27cdb19afb90
+영역형 차트	area	excel-ko https://support.microsoft.com/ko-kr/office/office에서-사용할-수-있는-차트-종류-a6187218-807e-4103-9e0a-27cdb19afb90
+누적 영역형	area-stacked	excel-ko https://support.microsoft.com/ko-kr/office/office에서-사용할-수-있는-차트-종류-a6187218-807e-4103-9e0a-27cdb19afb90
+100% 기준 누적 영역형	area-stacked	excel-ko https://support.microsoft.com/ko-kr/office/office에서-사용할-수-있는-차트-종류-a6187218-807e-4103-9e0a-27cdb19afb90 weak
+분산형 차트	scatter	excel-ko https://support.microsoft.com/ko-kr/office/office에서-사용할-수-있는-차트-종류-a6187218-807e-4103-9e0a-27cdb19afb90
+XY 분산형	scatter	excel-ko https://support.microsoft.com/ko-kr/office/office에서-사용할-수-있는-차트-종류-a6187218-807e-4103-9e0a-27cdb19afb90
+거품형 차트	bubble	excel-ko https://support.microsoft.com/ko-kr/office/office에서-사용할-수-있는-차트-종류-a6187218-807e-4103-9e0a-27cdb19afb90
+주식형 차트	candlestick	excel-ko https://support.microsoft.com/ko-kr/office/office에서-사용할-수-있는-차트-종류-a6187218-807e-4103-9e0a-27cdb19afb90
+시가-고가-저가-종가	candlestick	excel-ko https://support.microsoft.com/ko-kr/office/office에서-사용할-수-있는-차트-종류-a6187218-807e-4103-9e0a-27cdb19afb90
+표면형 차트	surface-3d	excel-ko https://support.microsoft.com/ko-kr/office/office에서-사용할-수-있는-차트-종류-a6187218-807e-4103-9e0a-27cdb19afb90
+3차원 표면	surface-3d	excel-ko https://support.microsoft.com/ko-kr/office/office에서-사용할-수-있는-차트-종류-a6187218-807e-4103-9e0a-27cdb19afb90
+조감도	contour-2d	excel-ko https://support.microsoft.com/ko-kr/office/office에서-사용할-수-있는-차트-종류-a6187218-807e-4103-9e0a-27cdb19afb90
+방사형 차트	radar	excel-ko https://support.microsoft.com/ko-kr/office/office에서-사용할-수-있는-차트-종류-a6187218-807e-4103-9e0a-27cdb19afb90
+채워진 방사형	radar	excel-ko https://support.microsoft.com/ko-kr/office/office에서-사용할-수-있는-차트-종류-a6187218-807e-4103-9e0a-27cdb19afb90
+콤보 차트	combo	excel-ko https://support.microsoft.com/ko-kr/office/office에서-사용할-수-있는-차트-종류-a6187218-807e-4103-9e0a-27cdb19afb90
+히스토그램	histogram	excel-ko https://support.microsoft.com/ko-kr/office/office에서-사용할-수-있는-차트-종류-a6187218-807e-4103-9e0a-27cdb19afb90
+파레토 차트	pareto	excel-ko https://support.microsoft.com/ko-kr/office/office에서-사용할-수-있는-차트-종류-a6187218-807e-4103-9e0a-27cdb19afb90
+지도 차트	choropleth	excel-ko https://support.microsoft.com/ko-kr/office/office에서-사용할-수-있는-차트-종류-a6187218-807e-4103-9e0a-27cdb19afb90
+채워진 지도 차트	choropleth	excel-ko https://support.microsoft.com/ko-kr/office/office에서-사용할-수-있는-차트-종류-a6187218-807e-4103-9e0a-27cdb19afb90
+트리맵 차트	treemap	excel-ko https://support.microsoft.com/ko-kr/office/office에서-사용할-수-있는-차트-종류-a6187218-807e-4103-9e0a-27cdb19afb90
+선버스트 차트	sunburst	excel-ko https://support.microsoft.com/ko-kr/office/office에서-사용할-수-있는-차트-종류-a6187218-807e-4103-9e0a-27cdb19afb90
+상자 수염 차트	boxplot	excel-ko https://support.microsoft.com/ko-kr/office/office에서-사용할-수-있는-차트-종류-a6187218-807e-4103-9e0a-27cdb19afb90
+폭포 차트	waterfall	excel-ko https://support.microsoft.com/ko-kr/office/office에서-사용할-수-있는-차트-종류-a6187218-807e-4103-9e0a-27cdb19afb90
+깔때기형 차트	funnel	excel-ko https://support.microsoft.com/ko-kr/office/office에서-사용할-수-있는-차트-종류-a6187218-807e-4103-9e0a-27cdb19afb90
+목록형	list	smartart-ko https://support.microsoft.com/ko-kr/Office/graphics-visuals/choose-a-smartart-graphic
+프로세스형	process-linear	smartart-ko https://support.microsoft.com/ko-kr/Office/graphics-visuals/choose-a-smartart-graphic
+주기형	cycle	smartart-ko https://support.microsoft.com/ko-kr/Office/graphics-visuals/choose-a-smartart-graphic
+계층 구조형	tree-view	smartart-ko https://support.microsoft.com/ko-kr/Office/graphics-visuals/choose-a-smartart-graphic weak
+행렬형	matrix-2x2	smartart-ko https://support.microsoft.com/ko-kr/Office/graphics-visuals/choose-a-smartart-graphic
+피라미드형	pyramid	smartart-ko https://support.microsoft.com/ko-kr/Office/graphics-visuals/choose-a-smartart-graphic
+조직도	org-chart	smartart-ko https://support.microsoft.com/ko-kr/Office/graphics-visuals/choose-a-smartart-graphic
+가로 조직도	org-chart	smartart-ko https://support.microsoft.com/ko-kr/Office/graphics-visuals/hierarchy-type-smartart-graphic-descriptions
+반원 조직도	org-chart	smartart-ko https://support.microsoft.com/ko-kr/Office/graphics-visuals/hierarchy-type-smartart-graphic-descriptions
+가로 계층 구조형	tree-view	smartart-ko https://support.microsoft.com/ko-kr/Office/graphics-visuals/hierarchy-type-smartart-graphic-descriptions weak
+기본 프로세스	process-linear	smartart-ko https://support.microsoft.com/ko-kr/Office/graphics-visuals/choose-a-smartart-graphic
+세로 프로세스	process-linear	smartart-ko https://support.microsoft.com/ko-kr/Office/graphics-visuals/choose-a-smartart-graphic
+프로세스 화살표형	process-linear	smartart-ko https://support.microsoft.com/ko-kr/Office/graphics-visuals/choose-a-smartart-graphic
+기본 타임라인	timeline	smartart-ko https://support.microsoft.com/ko-kr/Office/graphics-visuals/choose-a-smartart-graphic
+기본 주기	cycle	smartart-ko https://support.microsoft.com/ko-kr/Office/graphics-visuals/cycle-type-smartart-graphic-descriptions
+연속 주기	cycle	smartart-ko https://support.microsoft.com/ko-kr/Office/graphics-visuals/cycle-type-smartart-graphic-descriptions
+블록 주기	cycle	smartart-ko https://support.microsoft.com/ko-kr/Office/graphics-visuals/cycle-type-smartart-graphic-descriptions
+기본 방사형	hub-spoke	smartart-ko https://support.microsoft.com/ko-kr/Office/graphics-visuals/cycle-type-smartart-graphic-descriptions
+방사형 주기	hub-spoke	smartart-ko https://support.microsoft.com/ko-kr/Office/graphics-visuals/cycle-type-smartart-graphic-descriptions weak
+기본 벤	venn	smartart-ko https://support.microsoft.com/ko-kr/Office/graphics-visuals/relationship-type-smartart-graphic-descriptions
+선형 벤	venn	smartart-ko https://support.microsoft.com/ko-kr/Office/graphics-visuals/relationship-type-smartart-graphic-descriptions weak
+기본 과녁형	concentric	smartart-ko https://support.microsoft.com/ko-kr/Office/graphics-visuals/relationship-type-smartart-graphic-descriptions
+중첩 과녁형	concentric	smartart-ko https://support.microsoft.com/ko-kr/Office/graphics-visuals/relationship-type-smartart-graphic-descriptions
+밸런스	balance-scale	smartart-ko https://support.microsoft.com/ko-kr/Office/graphics-visuals/relationship-type-smartart-graphic-descriptions
+깔때기형	funnel	smartart-ko https://support.microsoft.com/ko-kr/Office/graphics-visuals/relationship-type-smartart-graphic-descriptions
+아키텍처 레이아웃형	layer-diagram	smartart-ko https://support.microsoft.com/ko-kr/Office/graphics-visuals/relationship-type-smartart-graphic-descriptions weak
+기본 행렬	matrix-2x2	smartart-ko https://support.microsoft.com/ko-kr/Office/graphics-visuals/matrix-type-smartart-graphic-descriptions
+그리드 행렬	matrix-2x2	smartart-ko https://support.microsoft.com/ko-kr/Office/graphics-visuals/matrix-type-smartart-graphic-descriptions
+제목이 있는 행렬	matrix-2x2	smartart-ko https://support.microsoft.com/ko-kr/Office/graphics-visuals/matrix-type-smartart-graphic-descriptions
+기본 피라미드형	pyramid	smartart-ko https://support.microsoft.com/ko-kr/Office/graphics-visuals/pyramid-type-smartart-graphic-descriptions
+역피라미드형	pyramid	smartart-ko https://support.microsoft.com/ko-kr/Office/graphics-visuals/pyramid-type-smartart-graphic-descriptions weak
+피라미드 목록	pyramid	smartart-ko https://support.microsoft.com/ko-kr/Office/graphics-visuals/pyramid-type-smartart-graphic-descriptions
+세그먼트 피라미드	pyramid	smartart-ko https://support.microsoft.com/ko-kr/Office/graphics-visuals/pyramid-type-smartart-graphic-descriptions
+선형 차트	line	powerbi-ko https://learn.microsoft.com/ko-kr/power-bi/visuals/power-bi-visualizations-overview
+트리맵	treemap	powerbi-ko https://learn.microsoft.com/ko-kr/power-bi/visuals/power-bi-visualizations-overview
+깔대기형 차트	funnel	powerbi-ko https://learn.microsoft.com/ko-kr/power-bi/visuals/power-bi-visualizations-overview
+점 그림 차트	dot-plot	powerbi-ko https://learn.microsoft.com/ko-kr/power-bi/visuals/power-bi-visualizations-overview weak
+Gantt 시각적 개체	gantt	powerbi-ko https://learn.microsoft.com/ko-kr/power-bi/visuals/power-bi-visualizations-overview
+테이블	table	powerbi-ko https://learn.microsoft.com/ko-kr/power-bi/visuals/power-bi-visualizations-overview
+행렬	pivot-table	powerbi-ko https://learn.microsoft.com/ko-kr/power-bi/visuals/power-bi-visualizations-overview weak
+매트릭스 시각화	pivot-table	powerbi-ko https://learn.microsoft.com/ko-kr/power-bi/visuals/power-bi-visualizations-overview
+카드 시각적 개체	kpi-card	powerbi-ko https://learn.microsoft.com/ko-kr/power-bi/visuals/power-bi-visualizations-overview
+KPI 시각적 개체	kpi-card	powerbi-ko https://learn.microsoft.com/ko-kr/power-bi/visuals/power-bi-visualizations-overview
+계기 차트	gauge	powerbi-ko https://learn.microsoft.com/ko-kr/power-bi/visuals/power-bi-visualizations-overview
+방사형 계기	gauge	powerbi-ko https://learn.microsoft.com/ko-kr/power-bi/visuals/power-bi-visualizations-overview
+성과 기록표	scorecard	powerbi-ko https://learn.microsoft.com/ko-kr/power-bi/visuals/power-bi-visualizations-overview
+분해 트리	decomposition-tree	powerbi-ko https://learn.microsoft.com/ko-kr/power-bi/visuals/power-bi-visualizations-overview
+작은 배수	small-multiples	powerbi-ko https://learn.microsoft.com/ko-kr/power-bi/visuals/power-bi-visualizations-overview
+격자 차트	small-multiples	powerbi-ko https://learn.microsoft.com/ko-kr/power-bi/visuals/power-bi-visualizations-overview
+오차 막대	error-bar	powerbi-ko https://learn.microsoft.com/ko-kr/power-bi/visuals/power-bi-visualizations-overview
+채워진 지도	choropleth	powerbi-ko https://learn.microsoft.com/ko-kr/power-bi/visuals/power-bi-map-visualizations-overview
+초로플스 맵	choropleth	powerbi-ko https://learn.microsoft.com/ko-kr/power-bi/visuals/power-bi-map-visualizations-overview
+셰이프 맵	choropleth	powerbi-ko https://learn.microsoft.com/ko-kr/power-bi/visuals/power-bi-map-visualizations-overview weak
+라인 차트	line	tableau-ko https://help.tableau.com/current/pro/desktop/ko-kr/what_chart_example.htm
+경사 차트	slope	tableau-ko https://help.tableau.com/current/pro/desktop/ko-kr/what_chart_example.htm
+하이라이트 테이블	highlight-table	tableau-ko https://help.tableau.com/current/pro/desktop/ko-kr/buildexamples_highlight.htm
+히트 맵	heatmap	tableau-ko https://help.tableau.com/current/pro/desktop/ko-kr/what_chart_example.htm
+막대 차트	bar-vertical	tableau-ko https://help.tableau.com/current/pro/desktop/ko-kr/what_chart_example.htm
+채워진 거품형 차트	circle-packing	tableau-ko https://help.tableau.com/current/pro/desktop/ko-kr/buildexamples_bubbles.htm weak
+불릿 차트	bullet	tableau-ko https://help.tableau.com/current/pro/desktop/ko-kr/what_chart_example.htm
+불릿 그래프	bullet	tableau-ko https://help.tableau.com/current/pro/desktop/ko-kr/what_chart_example.htm
+혼합형 차트	combo	tableau-ko https://help.tableau.com/current/pro/desktop/ko-kr/what_chart_example.htm
+인구 피라미드	population-pyramid	tableau-ko https://help.tableau.com/current/pro/desktop/ko-kr/what_chart_example.htm
+박스 플롯	boxplot	tableau-ko https://help.tableau.com/current/pro/desktop/ko-kr/what_chart_example.htm
+파이 차트	pie	tableau-ko https://help.tableau.com/current/pro/desktop/ko-kr/what_chart_example.htm
+영역 차트	area	tableau-ko https://help.tableau.com/current/pro/desktop/ko-kr/what_chart_example.htm
+누적 막대 차트	bar-stacked	tableau-ko https://help.tableau.com/current/pro/desktop/ko-kr/what_chart_example.htm
+채워진 맵	choropleth	tableau-ko https://help.tableau.com/current/pro/desktop/ko-kr/what_chart_example.htm
+요소 분포 맵	dot-density-map	tableau-ko https://help.tableau.com/current/pro/desktop/ko-kr/what_chart_example.htm
+기호 맵	symbol-map	tableau-ko https://help.tableau.com/current/pro/desktop/ko-kr/what_chart_example.htm
+밀도 맵	heat-density-map	tableau-ko https://help.tableau.com/current/pro/desktop/ko-kr/what_chart_example.htm
+Sankey 다이어그램	sankey	tableau-ko https://help.tableau.com/current/pro/desktop/ko-kr/what_chart_example.htm
+흐름 맵	flow-map	tableau-ko https://help.tableau.com/current/pro/desktop/ko-kr/what_chart_example.htm
+스파이더 맵	flow-map	tableau-ko https://help.tableau.com/current/pro/desktop/ko-kr/what_chart_example.htm weak
+텍스트 테이블	pivot-table	tableau-ko https://help.tableau.com/current/pro/desktop/ko-kr/buildexamples_text.htm
+크로스탭	pivot-table	tableau-ko https://help.tableau.com/current/pro/desktop/ko-kr/buildexamples_text.htm
+선 차트	line	sheets-ko https://support.google.com/docs/answer/190718?hl=ko
+열 차트	bar-vertical	sheets-ko https://support.google.com/docs/answer/190718?hl=ko
+누적 열 차트	bar-stacked	sheets-ko https://support.google.com/docs/answer/190718?hl=ko
+100% 누적 열 차트	bar-stacked-100	sheets-ko https://support.google.com/docs/answer/190718?hl=ko
+누적 막대 그래프	bar-stacked	sheets-ko https://support.google.com/docs/answer/190718?hl=ko
+100% 누적 막대 그래프	bar-stacked-100	sheets-ko https://support.google.com/docs/answer/190718?hl=ko
+원형 그래프	pie	sheets-ko https://support.google.com/docs/answer/190718?hl=ko
+도넛 차트	donut	sheets-ko https://support.google.com/docs/answer/190718?hl=ko
+버블 차트	bubble	sheets-ko https://support.google.com/docs/answer/190718?hl=ko
+누적 영역 차트	area-stacked	sheets-ko https://support.google.com/docs/answer/190718?hl=ko
+100% 누적 영역 차트	area-stacked	sheets-ko https://support.google.com/docs/answer/190718?hl=ko weak
+계단식 영역 차트	line-step	sheets-ko https://support.google.com/docs/answer/190718?hl=ko weak
+주식 차트	candlestick	sheets-ko https://support.google.com/docs/answer/190718?hl=ko
+조직 차트	org-chart	sheets-ko https://support.google.com/docs/answer/190718?hl=ko
+트리 맵	treemap	sheets-ko https://support.google.com/docs/answer/190718?hl=ko
+지역 차트	choropleth	sheets-ko https://support.google.com/docs/answer/190718?hl=ko
+게이지 차트	gauge	sheets-ko https://support.google.com/docs/answer/190718?hl=ko
+표 차트	table	sheets-ko https://support.google.com/docs/answer/190718?hl=ko
+스코어카드 차트	kpi-card	sheets-ko https://support.google.com/docs/answer/9245873?hl=ko weak
+히스토그램 차트	histogram	sheets-ko https://support.google.com/docs/answer/190718?hl=ko
+막대그래프	bar-vertical	common-ko https://koreascience.kr/article/JAKO201921040062101.pdf
+꺾은선그래프	line	common-ko https://koreascience.kr/article/JAKO201921040062101.pdf
+원그래프	pie	common-ko https://koreascience.kr/article/JAKO201921040062101.pdf
+파이차트	pie	common-ko -
+띠그래프	bar-100-single	common-ko https://koreascience.kr/article/JAKO201921040062101.pdf
+그림그래프	isotype	common-ko https://koreascience.kr/article/JAKO201921040062101.pdf
+산포도	scatter	common-ko -
+히트맵	heatmap	common-ko -
+버블차트	bubble	common-ko -
+간트차트	gantt	common-ko -
+순서도	flowchart	common-ko -
+플로우차트	flowchart	common-ko -
+흐름도	flowchart	common-ko -
+마인드맵	mind-map	common-ko -
+피라미드	pyramid	common-ko -
+벤다이어그램	venn	common-ko -
+깔때기	funnel	common-ko -
+퍼널	funnel	common-ko -
+폭포수 차트	waterfall	common-ko -
+타임라인	timeline	common-ko -
+연표	timeline	common-ko -
+로드맵	roadmap	common-ko -
+거미줄 차트	radar	common-ko -
+스파이더 차트	radar	common-ko -
+샌키 다이어그램	sankey	common-ko -
+네트워크 그래프	network	common-ko -
+관계도	network	common-ko - weak
+태그 클라우드	word-cloud	common-ko -
+봉차트	candlestick	common-ko -
+캔들스틱 차트	candlestick	common-ko -
+상자그림	boxplot	common-ko -
+피시본	fishbone	common-ko -
+특성요인도	fishbone	common-ko -
+이시카와 다이어그램	fishbone	common-ko -
+SWOT	swot	common-ko -
+스왓 분석	swot	common-ko -
+4분면 매트릭스	matrix-2x2	common-ko -
+사분면 차트	quadrant-scatter	common-ko - weak
+포터의 5가지 힘	five-forces	common-ko -
+파이브 포스	five-forces	common-ko -
+BMC	business-model-canvas	common-ko -
+고객여정맵	journey-map	common-ko -
+사용자 여정 지도	journey-map	common-ko -
+칸반	kanban	common-ko -
+ER 다이어그램	er-diagram	common-ko -
+개체 관계도	er-diagram	common-ko -
+상태 전이도	state-diagram	common-ko -
+DFD	dfd	common-ko -
+시스템 구성도	architecture	common-ko -
+계층도	tree-view	common-ko -
+트리 다이어그램	tree-view	common-ko -
+WBS	tree-view	common-ko - weak
+의사결정나무	decision-tree	common-ko -
+개념도	concept-map	common-ko -
+진행률 막대	progress-bar	common-ko -
+와이어프레임	mockup	common-ko -
+비포 애프터	before-after	common-ko -
+R&R 표	raci	common-ko - weak
+책임분담표	raci	common-ko -
+위험 매트릭스	risk-matrix	common-ko -
+리스크 맵	risk-matrix	common-ko -
+목차	agenda	common-ko -
+아젠다	agenda	common-ko -
+달력 히트맵	calendar-heatmap	common-ko -
+잔디 그래프	calendar-heatmap	common-ko -
+등치지역도	choropleth	common-ko -
+지하철 노선도	transit-map	common-ko -
+장미 차트	polar-area	common-ko -
+메코 차트	marimekko	common-ko -
+피벗표	pivot-table	common-ko -
+속도계 차트	gauge	common-ko -
+게이지	gauge	common-ko -
+오차 행렬	confusion-matrix	common-ko -
+ROC 커브	roc-curve	common-ko -
+상관관계 히트맵	correlogram	common-ko -
+잔차도	residual-plot	common-ko -
+성숙도 모델	maturity-stairs	common-ko -
+인과관계도	causal-loop	common-ko -
+사이클 다이어그램	cycle	common-ko -
+쉐브론	process-linear	common-ko -
+프로세스 흐름도	process-linear	common-ko - weak
+업무 흐름도	swimlane	common-ko - weak
+토네이도 차트	butterfly	common-ko - weak
+밀도 그래프	density	common-ko -
+RACI	raci	common-ko -
+파레토도	pareto	common-ko -
+waterfall chart	waterfall	common-en -
+gantt	gantt	common-en -
+sankey	sankey	common-en -
+treemap	treemap	common-en -
+funnel chart	funnel	common-en -
+heatmap	heatmap	common-en -
+scatter plot	scatter	common-en -
+scatter chart	scatter	common-en -
+org chart	org-chart	common-en -
+line graph	line	common-en -
+doughnut chart	donut	common-en -
+box and whisker	boxplot	common-en -
+product roadmap	roadmap	common-en -
+spider chart	radar	common-en -
+stacked column chart	bar-stacked	common-en -
+clustered column chart	bar-grouped	common-en -
+clustered bar chart	bar-grouped	common-en -
+100% stacked column chart	bar-stacked-100	common-en -
+dual axis chart	combo	common-en -
+bullet chart	bullet	common-en -
+slope graph	slope	common-en -
+dumbbell chart	dumbbell	common-en -
+gauge chart	gauge	common-en -
+speedometer chart	gauge	common-en -
+tag cloud	word-cloud	common-en -
+OHLC chart	candlestick	common-en -
+filled map	choropleth	common-en -
+bubble map	symbol-map	common-en -
+dot map	dot-density-map	common-en -
+cross-functional flowchart	swimlane	common-en -
+Ishikawa diagram	fishbone	common-en -
+cause and effect diagram	fishbone	common-en -
+ER diagram	er-diagram	common-en -
+UML class diagram	class-diagram	common-en -
+system architecture	architecture	common-en -
+customer journey map	journey-map	common-en -
+kanban	kanban	common-en -
+quadrant chart	quadrant-scatter	common-en - weak
+Eisenhower matrix	matrix-2x2	common-en -
+growth-share matrix	bcg-matrix	common-en -
+RACI chart	raci	common-en -
+risk heat map	risk-matrix	common-en -
+mekko chart	marimekko	common-en -
+pictogram	isotype	common-en -
+trellis chart	small-multiples	common-en -
+tornado chart	butterfly	common-en - weak
+pyramid chart	pyramid	common-en -
+step chart	line-step	common-en -
+network graph	network	common-en -
+packed bubble chart	circle-packing	common-en - weak
+tree diagram	tree-view	common-en -
+rose chart	polar-area	common-en -
+swarm plot	beeswarm	common-en -
+correlation matrix	correlogram	common-en -
+wireframe	mockup	common-en -
+before and after	before-after	common-en -
+maturity model	maturity-stairs	common-en -
+Porter's five forces	five-forces	common-en -
+state machine diagram	state-diagram	common-en -
+chevron diagram	process-linear	common-en -
+sunburst chart	sunburst	common-en -
+Likert chart	diverging-stacked-bar	common-en -
+hexbin	hexbin	common-en -
+icicle chart	icicle	common-en -

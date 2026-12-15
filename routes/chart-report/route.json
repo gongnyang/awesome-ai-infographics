@@ -39,8 +39,8 @@
       "layouts": [],
       "pieces": [
         "oss-echarts-donut",
-        "block-share-carveout",
         "composition-shift-two",
+        "base-semi-donut",
         "block-treemap-slabs",
         "donut-one-slice",
         "oss-echarts-bar-stacked"
@@ -96,8 +96,8 @@
         "oss-echarts-sankey",
         "oss-d3-chord",
         "sankey-two-column-shift",
-        "block-funnel-slabs",
-        "unit-people-funnel"
+        "unit-people-funnel",
+        "container-agent-tools"
       ],
       "examples": []
     },

@@ -22,7 +22,7 @@
         "number-with-proof-chips",
         "raw-table-row-flag",
         "definition-box",
-        "oss-echarts-gauge"
+        "base-progress-bar"
       ],
       "examples": []
     },
@@ -39,7 +39,7 @@
         "scale-contrast-small-vs-large",
         "block-cover-number",
         "document-pile-scale",
-        "oss-echarts-gauge"
+        "base-progress-bar"
       ],
       "examples": []
     },
@@ -74,10 +74,10 @@
       "pieces": [
         "block-before-after-halves",
         "illustrated-price-stack",
-        "block-period-shift",
         "oss-plot-arrow",
         "balance-scale-equal",
-        "bar-overlap-prior-period"
+        "bar-overlap-prior-period",
+        "before-after-split"
       ],
       "examples": []
     },
@@ -116,7 +116,7 @@
         "scale-contrast-small-vs-large",
         "block-cover-number",
         "document-pile-scale",
-        "oss-echarts-gauge"
+        "base-progress-bar"
       ],
       "examples": []
     },
@@ -133,7 +133,7 @@
         "block-cover-number",
         "kpi-card-hero",
         "gantt-today-progress",
-        "oss-echarts-gauge"
+        "base-progress-bar"
       ],
       "examples": []
     }

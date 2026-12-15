@@ -1,0 +1,35 @@
+{
+  "slug": "base-bar-3d",
+  "type": "bar-3d",
+  "aliases": [
+    "3차원 세로 막대(엑셀)",
+    "3D 막대",
+    "3-D column chart"
+  ],
+  "family": "chart",
+  "kind": "3차원 막대",
+  "ko": "3차원 막대",
+  "en": "3-D column chart",
+  "oneLiner": "같은 바닥면에 세운 입체 기둥의 높이로 분기별 출고량을 비교함",
+  "answers": [
+    "비교"
+  ],
+  "expression": [
+    "등각 투영",
+    "높이로 수량 표시"
+  ],
+  "dataShape": "{kicker, title, note, rows: [[분기, 상자 수]]}",
+  "useWhen": "기존 입체 막대 보고서와 같은 형식으로 소수 범주를 제시할 때",
+  "avoid": "작은 차이를 비교하거나 막대가 서로 가릴 때는 공통 기준선의 평면 막대를 사용",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": "SVG 기본형 직접 작도"
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "engine": "svg",
+  "themes": []
+}

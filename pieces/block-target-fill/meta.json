@@ -1,25 +1,26 @@
 {
   "slug": "block-target-fill",
   "id": "P018",
-  "ko": "목표 블록 안에 찬 달성분",
-  "en": "Target block filled to attainment",
+  "ko": "달성률 숫자와 목표선이 있는 분기 진행 막대",
+  "en": "Attainment figure with target line on a staged progress bar",
   "kind": "불릿",
   "answers": [
-    "편차",
-    "단일 수치"
+    "단일 수치",
+    "편차"
   ],
   "expression": [
     "큰 숫자",
-    "한 곳 강조"
+    "한 곳 강조",
+    "기준선",
+    "직접 라벨"
   ],
   "shape": "single",
   "domain": "sales",
-  "focus_device": "판 폭 목표 블록 안에 차오른 노랑 달성분",
-  "number_in": "노랑 면 안에 달성률, 빈 면 안에 남은 양",
-  "dataShape": "{title,kicker,note,unit,target:{label,value},actual:{label,value},remainLabel} · 값 1개와 목표 1개, 양수",
-  "oneLiner": "판 폭 전체를 목표로 두고 실적만큼 노랑으로 채워 달성률과 남은 양을 한 블록에서 읽게 한다.",
-  "useWhen": "값 하나가 목표에 얼마나 다가섰는지와 남은 양을 한 장에 보일 때",
-  "avoid": "기간 경과와 같이 보려면 block-progress-cover. 항목이 여럿이면 block-columns-share",
+  "focus_device": "위 줄의 달성률 숫자와 아래 진행 막대의 채운 분기 칸, 목표선",
+  "dataShape": "{title,kicker,note,label?,period?,chartTitle?,unit,target:{label,value},steps:[{label,value}] 1~4개,remainLabel?} · 양수, 누계는 steps 합",
+  "oneLiner": "달성률 숫자와 근거 줄을 위에 두고 아래 전체 폭 막대에 기간별 실적을 채워 쌓은 뒤 남은 양을 점선 칸, 목표를 세로선으로 표시한다.",
+  "useWhen": "값 하나가 목표에 얼마나 다가섰는지, 어느 기간에 얼마씩 쌓였고 얼마가 남았는지를 한 면에 보일 때",
+  "avoid": "기간 경과율과 나란히 보려면 block-progress-cover, 항목이 여럿이면 block-columns-share",
   "track": "block",
   "family": "chart",
   "motion": "none",

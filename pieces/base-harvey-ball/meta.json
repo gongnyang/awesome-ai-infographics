@@ -1,0 +1,36 @@
+{
+  "slug": "base-harvey-ball",
+  "type": "harvey-ball",
+  "aliases": [
+    "하비 볼",
+    "채움 원",
+    "평가 원",
+    "Harvey balls"
+  ],
+  "family": "infographic",
+  "kind": "하비볼",
+  "ko": "하비볼",
+  "en": "Harvey balls",
+  "oneLiner": "각 보관 방식이 기준을 충족하는 정도를 다섯 단계의 원으로 나타냄",
+  "answers": [
+    "개념 비교"
+  ],
+  "expression": [
+    "항목과 기준의 교차표",
+    "원 부채꼴 채움"
+  ],
+  "dataShape": "{kicker, title, note, criteria: [기준], rows: [[방식, 기준별 충족률 0·25·50·75·100]]}",
+  "useWhen": "같은 기준으로 여러 대안의 충족 단계를 훑어볼 때",
+  "avoid": "미세한 수치 차이가 중요할 때는 숫자 표를 사용",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": "SVG 기본형 직접 작도"
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "engine": "svg",
+  "themes": []
+}

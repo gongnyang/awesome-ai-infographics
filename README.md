@@ -8,7 +8,7 @@
 
 <p align="center">A library of visualization pieces that AI agents such as Claude Code and Codex pull into HTML decks and dashboards.</p>
 
-<p align="center"><b>437 pieces · 48 recipes · 35 layouts · 15 examples · 10 deck routes</b></p>
+<p align="center"><b>476 pieces · 48 recipes · 35 layouts · 15 examples · 10 deck routes</b></p>
 
 <p align="center">
 <a href="README.ko.md">한국어</a> · <a href="#try-it-in-30-seconds">Try it</a> · <a href="SKILL.md">Agent guide</a> · <a href="references/catalog.md">All pieces</a> · <a href="references/routes.md">Deck routes</a>
@@ -58,7 +58,7 @@ pieces/<slug>/index.html?embed=1&bare=1&static=1&theme=blue#data=<encodeURICompo
 
 | Kind | Count | What it is | Folder |
 |---|---|---|---|
-| Pieces | 437 | One figure: a standalone HTML file, `meta.json` and a thumbnail. | [`pieces/`](pieces/) |
+| Pieces | 476 | One figure: a standalone HTML file, `meta.json` and a thumbnail. | [`pieces/`](pieces/) |
 | Recipes | 48 | One 16:9 slide: a layout filled with several pieces. | [`recipes/`](recipes/) |
 | Layouts | 35 | Slot layouts for a 16:9 slide. | [`layouts/`](layouts/) |
 | Examples | 15 | Finished dashboards and decks built from the pieces. | [`examples/`](examples/) |
@@ -94,7 +94,7 @@ A route is the slide order for one deck purpose. Each slide comes with recipes (
 |---|---|---|---|
 | [`analysis`](routes/analysis/README.md)<br>Analysis report | Practitioners and reviewers who follow the evidence | summary → finding → distribution → relation → cause → segment-compare → method-note | [`deck-analysis`](examples/deck-analysis/index.html) |
 | [`chart-report`](routes/chart-report/README.md)<br>Basic chart report | Analysts reviewing how operating metrics change and spread | kpi-trend → breakdown → distribution → relation → flow → finding | - |
-| [`dashboard`](routes/dashboard/README.md)<br>Operations dashboard | The person who checks it every day | kpi-row → main-trend → breakdown → flow → detail-table | [`dashboard-finance-budget`](examples/dashboard-finance-budget/index.html) [`dashboard-marketing-channels`](examples/dashboard-marketing-channels/index.html) [`dashboard-ops-scorecard`](examples/dashboard-ops-scorecard/index.html) [`dashboard-people-hr`](examples/dashboard-people-hr/index.html) [`dashboard-sales-pipeline`](examples/dashboard-sales-pipeline/index.html) [`dashboard-support-sla`](examples/dashboard-support-sla/index.html) |
+| [`dashboard`](routes/dashboard/README.md)<br>Operations dashboard | The person who checks it every day | kpi-row → main-trend → breakdown → flow → detail-table | [`dashboard-finance-budget`](examples/dashboard-finance-budget/index.html) [`dashboard-marketing-channels`](examples/dashboard-marketing-channels/index.html) [`dashboard-ops-scorecard`](examples/dashboard-ops-scorecard/index.html) [`dashboard-people-hr`](examples/dashboard-people-hr/index.html) [`dashboard-sales-pipeline`](examples/dashboard-sales-pipeline/index.html) [`dashboard-support-queue`](examples/dashboard-support-queue/index.html) [`dashboard-support-sla`](examples/dashboard-support-sla/index.html) |
 | [`exec-report`](routes/exec-report/README.md)<br>Executive results deck | Executives who need the conclusion in three seconds | cover → summary → one-number → kpi-trend → target-gap → cause → decide | [`deck-exec-report`](examples/deck-exec-report/index.html) |
 | [`keynote`](routes/keynote/README.md)<br>Event keynote | An audience watching from a distance | cover → statement → one-number → before-after → quote → big-statement-proof → closing | [`deck-keynote`](examples/deck-keynote/index.html) |
 | [`lecture`](routes/lecture/README.md)<br>Lecture deck | First-time learners | question → agenda → concept-structure → process → compare → example-walk → recap-structure | [`deck-lecture`](examples/deck-lecture/index.html) |

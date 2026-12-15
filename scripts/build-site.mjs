@@ -22,6 +22,11 @@ const routesFull = readJson('index/routes.json');
 const onto = readJson('ontology.json');
 const pieces = idx.pieces || [], recipes = idx.recipes || [], layouts = idx.layouts || [], examples = idx.examples || [];
 const warn = m => console.error('경고: ' + m);
+// 차트 사전: vocab/vocab.json(종류, 갈래). 별칭이 늘 수 있어 빌드마다 다시 읽음
+const vocab = readJson('vocab/vocab.json');
+const vTypes = vocab.types || [], vGroups = vocab.groups || [];
+const typeById = Object.fromEntries(vTypes.map(x => [x.id, x]));
+const otherNames = p => (p.aliases || []).filter(a => a && a !== p.typeKo && a !== p.typeEn);
 
 // ---------- 공용 ----------
 const COPY = new Set();
@@ -134,6 +139,7 @@ function page({ title, depth, on, body, desc }) {
     ['recipes.html', '조합', 'Recipes', 'recipes'],
     ['layouts.html', '배치', 'Layouts', 'layouts'],
     ['examples.html', '예시', 'Examples', 'examples'],
+    ['vocab.html', '사전', 'Dictionary', 'vocab'],
     ['index.html#routes', '장표 루트', 'Routes', 'routes'],
     ['for-agents.html', '에이전트용 안내', 'For agents', 'agents'],
   ].map(n => `<a href="${up}${n[0]}"${on === n[3] ? ' class="on" aria-current="page"' : ''}>${ui(n[1], n[2])}</a>`).join('');
@@ -422,7 +428,7 @@ ${rows}
 
 // ---------- 조각 격자 ----------
 function pieceCard(p) {
-  const q = [p.slug, ko(p.ko), p.en, p.kind, FORM[formById[p.slug]] ? FORM[formById[p.slug]][1] : '', ko(p.oneLiner), ...(p.expression || []), ...(p.answers || []), p.useWhen].join(' ');
+  const q = [p.slug, ko(p.ko), p.en, p.kind, p.typeKo, p.typeEn, ...(p.aliases || []), FORM[formById[p.slug]] ? FORM[formById[p.slug]][1] : '', ko(p.oneLiner), ...(p.expression || []), ...(p.answers || []), p.useWhen].join(' ');
   const live = isMover(p) ? ` data-live="../${esc(fileOf(p, 'pieces'))}?embed=1"` : '';
   return `<article class="card" data-form="${esc(formById[p.slug] || '')}" data-fam="${esc(p.family)}" data-ans="${esc((p.answers || []).join('|'))}" data-trk="${esc(p.track || '')}" data-q="${esc(q)}"${live}>
 ${shot(p, 'pieces', '', 'media frame')}
@@ -517,7 +523,7 @@ function buildPiece(p) {
 <p class="crumb"><a href="../pieces.html">${ui('조각', 'Pieces')}</a> / <a href="../pieces.html#fam=${enc(p.family)}">${famLabel(p.family)}</a> / <a href="../pieces.html#trk=${enc(p.track || '')}">${trkLabel(p.track)}</a></p>
 <header class="dhead"><h1>${bi(p.ko, p.en)}</h1><p class="one-big">${biF(p, 'oneLiner')}</p><p class="sub"><code>${esc(p.slug)}</code><span>${esc(p.kind || '')}</span><span>${motionLabel(p.motion || 'none')}</span></p></header>
 <section class="stage" aria-label="${esc(ko(p.ko))}">
-<div class="frame big"><iframe id="live" src="../../${esc(rel)}" data-base="../../${esc(rel)}" title="${esc(ko(p.ko))}"></iframe></div>
+<div class="frame big fit" data-min="960"><iframe id="live" src="../../${esc(rel)}" data-base="../../${esc(rel)}" title="${esc(ko(p.ko))}"></iframe></div>
 <div class="stagebar">
 ${themeBar}
 <button type="button" class="ghostbtn" id="replay">${ui('다시 재생', 'Replay')}</button>
@@ -529,6 +535,7 @@ ${!themed && html ? `<p class="tokline"><span class="k">${ui('덮어쓴 변수',
 <div class="cols">
 <section class="gb"><div class="g"><h2>${ui('언제 고르나', 'Use when')}</h2><p>${biF(p, 'useWhen')}</p></div><div class="b"><h2>${ui('언제 안 쓰나', 'Avoid when')}</h2><p>${biF(p, 'avoid')}</p></div></section>
 <section class="rows">
+${typeById[p.type] ? `<div class="r"><div class="k">${ui('그림 종류', 'Chart type')}</div><div><p><a class="tlink" href="../vocab/${esc(p.type)}.html">${esc(p.typeKo || typeById[p.type].ko)}</a>${p.typeEn ? ` <span class="muted">${esc(p.typeEn)}</span>` : ''}</p>${otherNames(p).length ? `<p class="note">${otherNames(p).map(esc).join(' · ')}</p>` : ''}</div></div>` : ''}
 <div class="r"><div class="k">${ui('받는 데이터 꼴', 'Data shape')}</div><div><code class="shape">${esc(shape)}</code></div></div>
 <div class="r"><div class="k">${ui('끼우는 주소', 'Embed address')}</div><div><code class="shape" id="embedcode">${esc(embed)}</code><p class="note">${ui('#data= 객체는 데이터 블록에 얕게 덮어씀. bare=1 은 제목·각주를 숨김. static=1 은 움직임 없는 끝 상태.', '')}${themed ? '' : ` ${ui('이 조각은 theme= 를 받지 않음.', '')}`}</p></div></div>
 <div class="r"><div class="k">${ui('답하는 질문', 'Answers')}</div><div class="tags">${(p.answers || []).map(a => `<a href="../pieces.html#ans=${enc(a)}">${ansLabel(a)}</a>`).join('')}</div></div>
@@ -705,6 +712,104 @@ function buildAgents() {
   return page({ title: '에이전트용 안내 · Awesome AI Infographics', depth: 0, on: 'agents', body });
 }
 
+// ---------- 차트 사전 ----------
+// 종류별 조각: 대표 종류(type)로 쓴 조각 먼저, 부 종류(subtypes)로 쓴 조각 뒤. 각각 진열 점수순
+const piecesOfType = {};
+for (const x of vTypes) {
+  const main = pieces.filter(p => p.type === x.id).sort(byShow);
+  const sub = pieces.filter(p => p.type !== x.id && (p.subtypes || []).includes(x.id)).sort(byShow);
+  piecesOfType[x.id] = { main, sub };
+}
+const groupIndex = Object.fromEntries(vGroups.map((g, i) => [g.id, i]));
+const groupOf = id => vGroups[groupIndex[id]] || { id, ko: id, en: '' };
+const typeLink = (id, up) => typeById[id] ? `<a href="${up}vocab/${esc(id)}.html">${esc(typeById[id].ko)}</a>` : `<code>${esc(id)}</code>`;
+const vocabNames = x => [...(x.aliases_ko || []), ...(x.aliases_en || [])];
+// 대표 썸네일: 썸네일 파일이 있는 조각을 먼저, 진열 점수순
+function vocabRep(x) {
+  const { main, sub } = piecesOfType[x.id];
+  const all = [...main, ...sub].filter(p => !skipShow.has(p.slug));
+  return all.find(p => exists(thumbOf(p, 'pieces'))) || all[0] || main[0] || sub[0] || null;
+}
+const discTag = () => `<span class="disc">${ui('비권장', 'Not recommended')}</span>`;
+
+function vocabCard(x) {
+  const { main, sub } = piecesOfType[x.id];
+  const n = main.length + sub.length;
+  const rep = vocabRep(x);
+  const few = [...(x.aliases_ko || []).slice(0, 2), ...(x.aliases_en || []).slice(0, 1)];
+  const q = [x.id, x.ko, x.en, ...vocabNames(x)].join(' ');
+  return `<article class="card vcard${rep ? '' : ' bare'}" data-q="${esc(q)}">
+${rep ? shot(rep, 'pieces', '', 'media frame') : ''}
+<h3><a class="stretch" href="vocab/${esc(x.id)}.html">${esc(x.ko)}</a></h3>
+<p class="ven">${esc(x.en)}</p>
+${rep && few.length ? `<p class="pm">${few.map(a => `<span>${esc(a)}</span>`).join('')}</p>` : ''}
+${rep ? `<p class="pm">${x.discouraged ? discTag() : ''}<span>${ui('조각', 'Pieces')} ${n}</span></p>` : (x.discouraged ? `<p class="pm">${discTag()}</p>` : '')}
+</article>`;
+}
+
+function buildVocab() {
+  const bands = vGroups.map((g, i) => {
+    const list = vTypes.filter(x => x.group === g.id);
+    if (!list.length) return '';
+    return `<section class="vgroup" id="g-${i}" aria-labelledby="gh-${i}">
+<div class="shead"><h2 class="sh" id="gh-${i}">${esc(g.ko)}<small class="ven">${esc(g.en)}</small></h2><span class="cnt">${list.length}</span></div>
+<div class="pgrid">
+${list.map(vocabCard).join('\n')}
+</div>
+</section>`;
+  }).join('\n');
+  const orphan = vTypes.filter(x => !(x.group in groupIndex));
+  if (orphan.length) warn(`갈래 없는 종류: ${orphan.map(x => x.id).join(', ')}`);
+  const body = `<div class="wrap">
+<header class="lhead"><h1>${ui('사전', 'Dictionary')}</h1><span class="cnt" id="vcnt" aria-live="polite"></span></header>
+<div class="filters">
+<label class="search"><span class="vh">${ui('검색', 'Search')}</span><input id="vq" type="search" autocomplete="off" data-ph-ko="이름, 다른 이름으로 찾기" data-ph-en="Search by name or other name" placeholder="이름, 다른 이름으로 찾기"></label>
+</div>
+<div id="vcards">
+${bands}
+</div>
+<p class="none" id="vnone" hidden>${ui('맞는 종류 없음', 'No matching types')}</p>
+<div class="vend"></div>
+</div>`;
+  return page({ title: '사전 · Awesome AI Infographics', depth: 0, on: 'vocab', body, desc: '차트와 도해 종류 사전.' });
+}
+
+function buildVocabType(x) {
+  const g = groupOf(x.group);
+  const { main, sub } = piecesOfType[x.id];
+  const li = arr => `<ul class="vl">${arr.map(s => `<li>${esc(s)}</li>`).join('')}</ul>`;
+  const row = (k, e, v) => v ? `<div class="r"><div class="k">${ui(k, e)}</div><div>${v}</div></div>` : '';
+  const names = vocabNames(x);
+  const enc_ = (x.encoding || []).length ? `<div class="tbl vtbl"><table><thead><tr><th>${ui('시각 채널', 'Channel')}</th><th>${ui('나타내는 것', 'Means')}</th></tr></thead><tbody>${x.encoding.map(c => `<tr><td>${esc(c.channel)}</td><td>${esc(c.means)}</td></tr>`).join('')}</tbody></table></div>` : '';
+  const avoid = (x.avoidWhen || []).length ? `<ul class="vl">${x.avoidWhen.map(a => `<li>${esc(a.when)}${a.use ? `<span class="alt">${ui('대안', 'Instead')} ${typeLink(a.use, '../')}</span>` : ''}</li>`).join('')}</ul>` : '';
+  const disc = x.discouraged ? `<p>${esc(x.discouraged.why || '')}${x.discouraged.use ? `<span class="alt">${ui('대안', 'Instead')} ${typeLink(x.discouraged.use, '../')}</span>` : ''}</p>` : '';
+  const parts = (x.parts || []).length ? `<div class="tags vtags">${x.parts.map(s => `<span>${esc(s)}</span>`).join('')}</div>` : '';
+  const grid = (h, e, list) => list.length ? `<div class="vp"><p class="k">${ui(h, e)} ${list.length}</p><div class="plist">${list.map(p => pieceThumb(p.slug, '../')).join('')}</div></div>` : '';
+  const piecesSec = main.length + sub.length
+    ? `<section class="vpieces" aria-labelledby="h-vp"><h2 class="sh" id="h-vp">${ui('이 종류의 조각', 'Pieces of this type')}</h2>${grid('대표 종류', 'Main type', main)}${grid('부 종류', 'Secondary type', sub)}</section>`
+    : '';
+  const body = `<div class="wrap">
+<p class="crumb"><a href="../vocab.html">${ui('사전', 'Dictionary')}</a> / <a href="../vocab.html#g-${groupIndex[x.group] ?? ''}">${esc(g.ko)}</a></p>
+<header class="dhead"><h1>${esc(x.ko)}</h1><p class="sub"><span>${esc(x.en)}</span><code>${esc(x.id)}</code>${x.discouraged ? discTag() : ''}</p>${x.definition ? `<p class="one-big">${esc(x.definition)}</p>` : ''}</header>
+<section class="rows vrows">
+${row('다른 이름', 'Other names', names.length ? `<p>${names.map(esc).join(' · ')}</p>` : '')}
+${row('비권장', 'Not recommended', disc)}
+${row('전하는 말', 'What it says', x.says ? `<p>${esc(x.says)}</p>` : '')}
+${row('시각 부호화', 'Encoding', enc_)}
+${row('데이터', 'Data', x.data ? `<p>${esc(x.data)}</p>` : '')}
+${row('쓸 때', 'Use when', (x.useWhen || []).length ? li(x.useWhen) : '')}
+${row('피할 때와 대안', 'Avoid when', avoid)}
+${row('유리한 점', 'Strengths', (x.strengths || []).length ? li(x.strengths) : '')}
+${row('흔한 잘못', 'Pitfalls', (x.pitfalls || []).length ? li(x.pitfalls) : '')}
+${row('표현법', 'Expression', (x.expression || []).length ? li(x.expression) : '')}
+${row('부위', 'Parts', parts)}
+</section>
+${piecesSec}
+<div class="vend"></div>
+</div>`;
+  return page({ title: `${x.ko} · Awesome AI Infographics`, depth: 1, on: 'vocab', body, desc: x.definition || x.ko });
+}
+
 // ---------- 자산 ----------
 const CSS = `/* awesome-ai-infographics 카탈로그: 흰 바탕, 코발트 한 색, 넓은 판면 같은 왼쪽 선 */
 :root{
@@ -846,7 +951,7 @@ a:hover .cap{color:var(--accent)}
 .ixf span{color:var(--ink2)}
 .agcmd .k{margin:0 0 6px}
 .agcmd pre{margin-bottom:16px;font-size:12.5px}
-.btn{display:inline-block;background:var(--ink);color:var(--bg);border:1px solid var(--ink);border-radius:4px;padding:9px 14px;font:inherit;font-size:var(--t-s);font-weight:600;white-space:nowrap;cursor:pointer}
+.btn[hidden]{display:none}.btn{display:inline-block;background:var(--ink);color:var(--bg);border:1px solid var(--ink);border-radius:4px;padding:9px 14px;font:inherit;font-size:var(--t-s);font-weight:600;white-space:nowrap;cursor:pointer}
 .btn:hover{text-decoration:none;background:var(--accent);border-color:var(--accent)}
 .btn.ghost{background:var(--bg);color:var(--ink)}
 .btn.ghost:hover{color:var(--bg)}
@@ -888,6 +993,9 @@ a:hover .cap{color:var(--accent)}
 .rhead .kv{margin-top:18px}
 .rt-ex{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .rt-ex .et:only-child{grid-column:1/-1}
+/* 예시·조합·배치 미리보기: 16:9 바탕 위에 그림 한 장을 여백 두고 올림. 끝까지 칠한 장도 테두리 안에 온전히 보이게 */
+.rt-ex .frame,.ivis .frame,.exvis .frame{background:var(--panel);border-color:var(--rule)}
+.rt-ex .frame img,.ivis .frame img,.exvis .frame img{inset:5%;width:90%;height:90%;object-fit:contain;background:var(--bg);box-shadow:0 0 0 1px var(--rule),0 4px 14px -6px rgba(17,19,24,.18)}
 .tchips{display:flex;flex-wrap:wrap;gap:6px}
 .tchip{display:inline-flex;gap:6px;align-items:baseline;border:1px solid var(--rule);border-radius:999px;padding:2px 10px;font-size:var(--t-s)}
 .tchip code{font-size:11px;color:var(--ink3)}
@@ -925,8 +1033,8 @@ a.tchip:hover{border-color:var(--accent);text-decoration:none}
 .dhead h1{font-size:var(--t-2xl);font-weight:800;line-height:1.2}
 .dhead .sub{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0 0;font-size:var(--t-s);color:var(--ink3)}
 .one-big{font-size:var(--t-l);font-weight:500;line-height:1.55;margin:10px 0 0;max-width:900px;color:var(--ink2)}
-.frame.big{border-color:var(--ink3)}
-.frame.big iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:var(--bg)}
+.frame.big{border-color:var(--ink3);width:min(100%,max(480px,calc((100svh - 340px) * 16 / 9)))}
+.frame.big iframe{position:absolute;left:0;top:0;width:100%;height:100%;border:0;display:block;background:var(--bg);pointer-events:auto}
 .stagebar{display:flex;justify-content:space-between;align-items:center;gap:10px 16px;flex-wrap:wrap;margin-top:10px;font-size:var(--t-s)}
 .themes,.tokens{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-right:auto}
 .tk{font-size:var(--t-xs);font-weight:700;color:var(--ink3);margin:0 4px 0 10px}
@@ -1004,7 +1112,7 @@ pre{margin:0;padding:16px 18px;background:var(--panel);border-left:3px solid var
 .useP{margin-top:16px}
 .ex .plist{grid-template-columns:repeat(4,minmax(0,1fr))}
 .exs.decks{grid-template-columns:1fr;gap:0;padding-top:0}
-.exs.decks .ex{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px 32px;border-bottom:1px solid var(--rule);padding:32px 0}
+.exs.decks .ex{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px 32px;border-bottom:1px solid var(--rule);padding:32px 0}
 .exs.decks .extxt{margin-top:0}
 .exs.decks .useP,.exs.decks .sstrip{grid-column:1/-1;margin-top:0}
 .exs.decks .ex .plist{grid-template-columns:repeat(8,minmax(0,1fr))}
@@ -1026,6 +1134,25 @@ pre code{display:block;white-space:pre-wrap;word-break:normal;overflow-wrap:anyw
 .foot{border-top:1px solid var(--rule)}
 .footin{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:18px;padding-bottom:28px;font-size:var(--t-xs);color:var(--ink3)}
 .fl{display:flex;gap:16px;flex-wrap:wrap}
+
+/* 차트 사전 */
+.vgroup{margin-top:36px}
+.vgroup .pgrid{margin-top:16px}
+.sh small.ven{display:inline;margin-left:10px;font-size:var(--t-s);font-weight:600;color:var(--ink3);letter-spacing:0}
+.ven{margin:2px 0 0;font-size:var(--t-xs);color:var(--ink3)}
+.vcard.bare{border-top:1px solid var(--rule);padding-top:10px}
+.vcard.bare h3{margin-top:0}
+.disc{display:inline-block;border:1px solid var(--ink);border-radius:999px;padding:0 8px;color:var(--ink);font-size:var(--t-xs);font-weight:700;line-height:1.6}
+.vrows{margin-top:8px}
+.vl{margin:0;padding-left:18px}
+.vl li+li{margin-top:4px}
+.alt{display:inline-block;margin-left:10px;font-size:var(--t-s);color:var(--ink3)}
+.alt a,.tlink{color:var(--accent);font-weight:600}
+.vtags span{border:1px solid var(--rule);border-radius:999px;padding:2px 10px;font-size:var(--t-s);color:var(--ink2)}
+.tbl.vtbl{margin-top:0}
+.vpieces{margin-top:40px}
+.vp{margin-top:16px}
+.vend{height:64px}
 
 @media (max-width:1100px){
   .rgrid,.egrid,.pgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -1189,13 +1316,32 @@ const JS = `/* awesome-ai-infographics 카탈로그 동작: 언어, 맞춰 넣�
     document.addEventListener('keydown',function(e){if(e.key==='/'&&document.activeElement!==$('#q')&&!/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName||'')){e.preventDefault();$('#q').focus()}});
     fromHash();apply();
   }
+
+  // 사전 목록: 이름·다른 이름으로 거름. 조각 격자와 같은 맞춤(공백 빼고 소문자)
+  var vc=$('#vcards');
+  if(vc){
+    var vi=$$('.vcard',vc),vg=$$('.vgroup',vc),vq=$('#vq'),vn=0;
+    var vnorm=function(s){return (s||'').toLowerCase().replace(/\s+/g,'')};
+    window.__count=function(){$('#vcnt').textContent=isEn()?vn+' types':vn+${JSON.stringify(JS_STR.unit)}};
+    var vapply=function(){
+      var q=vnorm(vq.value);vn=0;
+      vi.forEach(function(c){var ok=!q||vnorm(c.dataset.q).indexOf(q)>=0;c.hidden=!ok;if(ok)vn++});
+      vg.forEach(function(g){g.hidden=!$$('.vcard',g).some(function(c){return !c.hidden})});
+      $('#vnone').hidden=vn>0;window.__count();
+    };
+    var vhash=function(){vq.value=new URLSearchParams(location.hash.slice(1)).get('q')||'';vapply()};
+    vq.addEventListener('input',function(){var v=vq.value;history.replaceState(null,'',v?'#q='+encodeURIComponent(v):location.pathname+location.search);vapply()});
+    window.addEventListener('hashchange',function(){if(/^#q=/.test(location.hash))vhash()});
+    document.addEventListener('keydown',function(e){if(e.key==='/'&&document.activeElement!==vq&&!/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName||'')){e.preventDefault();vq.focus()}});
+    if(/^#q=/.test(location.hash))vhash();else vapply();
+  }
 })();
 `;
 
 // ---------- 쓰기 ----------
 if (path.basename(OUT) !== 'site') { console.error(`출력 폴더 이름은 site 여야 함: ${OUT}`); process.exit(1); }
 fs.rmSync(OUT, { recursive: true, force: true });
-for (const d of ['assets', 'piece', 'route']) fs.mkdirSync(path.join(OUT, d), { recursive: true });
+for (const d of ['assets', 'piece', 'route', 'vocab']) fs.mkdirSync(path.join(OUT, d), { recursive: true });
 const written = [];
 const write = (rel, s) => { fs.writeFileSync(path.join(OUT, rel), s); written.push(rel); };
 write('index.html', buildIndex());
@@ -1206,6 +1352,8 @@ write('recipes.html', buildRecipes());
 write('layouts.html', buildLayouts());
 write('examples.html', buildExamples());
 write('for-agents.html', buildAgents());
+write('vocab.html', buildVocab());
+for (const x of vTypes) write(`vocab/${x.id}.html`, buildVocabType(x));
 write('assets/site.css', CSS);
 write('assets/app.js', JS);
 for (const e of examples) {
@@ -1214,4 +1362,4 @@ for (const e of examples) {
 }
 if (COPY_OUT) { fs.mkdirSync(path.dirname(COPY_OUT), { recursive: true }); fs.writeFileSync(COPY_OUT, [...COPY].join('\n') + '\n'); }
 const nHtml = written.filter(f => f.endsWith('.html')).length;
-console.log(`site 생성: ${OUT} · html ${nHtml}개(루트 ${routes.length}, 조각 ${pieces.length}, 조합 ${recipes.length}, 배치 ${layouts.length}, 예시 ${examples.length})`);
+console.log(`site 생성: ${OUT} · html ${nHtml}개(루트 ${routes.length}, 조각 ${pieces.length}, 조합 ${recipes.length}, 배치 ${layouts.length}, 예시 ${examples.length}, 사전 ${1 + vTypes.length})`);

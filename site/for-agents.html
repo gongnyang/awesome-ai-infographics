@@ -9,7 +9,7 @@
 <a class="skip" href="#main"><span lang="ko">본문으로</span><span lang="en">Skip to content</span></a>
 <header class="top"><div class="wrap topin">
 <a class="brand" href="index.html"><span class="gn" aria-label="GNWORKS"><i aria-hidden="true"></i>GNWORKS</span><span class="bname">AWESOME AI INFOGRAPHICS</span></a>
-<nav aria-label="사이트"><a href="pieces.html"><span lang="ko">조각</span><span lang="en">Pieces</span></a><a href="recipes.html"><span lang="ko">조합</span><span lang="en">Recipes</span></a><a href="layouts.html"><span lang="ko">배치</span><span lang="en">Layouts</span></a><a href="examples.html"><span lang="ko">예시</span><span lang="en">Examples</span></a><a href="index.html#routes"><span lang="ko">장표 루트</span><span lang="en">Routes</span></a><a href="for-agents.html" class="on" aria-current="page"><span lang="ko">에이전트용 안내</span><span lang="en">For agents</span></a></nav><button class="lang" type="button" aria-label="언어 전환 / language"></button>
+<nav aria-label="사이트"><a href="pieces.html"><span lang="ko">조각</span><span lang="en">Pieces</span></a><a href="recipes.html"><span lang="ko">조합</span><span lang="en">Recipes</span></a><a href="layouts.html"><span lang="ko">배치</span><span lang="en">Layouts</span></a><a href="examples.html"><span lang="ko">예시</span><span lang="en">Examples</span></a><a href="vocab.html"><span lang="ko">사전</span><span lang="en">Dictionary</span></a><a href="index.html#routes"><span lang="ko">장표 루트</span><span lang="en">Routes</span></a><a href="for-agents.html" class="on" aria-current="page"><span lang="ko">에이전트용 안내</span><span lang="en">For agents</span></a></nav><button class="lang" type="button" aria-label="언어 전환 / language"></button>
 </div></header>
 <main id="main">
 <div class="wrap doc">
@@ -24,7 +24,7 @@
 1. cover: 표지: 덱의 결론 한 문장
    추천 배치 cover-title-visual
    조합 cover-statement-figure (결론 문장 표지, 배치 statement-beside-figure, 조각 bar-columns-period)
-   조각 block-cover-number, kpi-card-hero, number-with-proof-chips, raw-table-row-flag, definition-box, oss-echarts-gauge
+   조각 block-cover-number, kpi-card-hero, number-with-proof-chips, raw-table-row-flag, definition-box, base-progress-bar
 
 2. summary: 요약: 결론 한 문장과 근거 몇 줄
    추천 배치 exec-summary
@@ -43,7 +43,7 @@
    조합 oss-bookings-proof (월간 수주와 계약 구성, 배치 big-number-with-proof, 조각 kpi-card-hero+oss-echarts-bar-horizontal)
    조합 oss-monthly-visits (월별 방문과 유입 경로, 배치 hero-left-stack-right, 조각 oss-echarts-line+oss-echarts-donut+oss-echarts-bar-horizontal)
    조합 kpi-then-trend (지표 요약 뒤 추이, 배치 kpi-row-hero-below, 조각 kpi-tiles-countup+line-annotated-event)
-   조각 kpi-card-hero, kpi-strip-status, spark-table-metrics, sparkline-strip, table-period-summary, oss-echarts-gauge
+   조각 kpi-card-hero, kpi-strip-status, spark-table-metrics, sparkline-strip, table-period-summary, base-progress-bar
 
 5. target-gap: 목표 대비
    추천 배치 없음
@@ -56,24 +56,25 @@
    조합 cause-bridge-then-rank (증감 다리와 큰 원인 순위, 배치 two-compare, 조각 waterfall-bridge+pareto-cumulative)
    조합 where-it-leaks (새는 단계 짚기, 배치 note-left-hero-right, 조각 funnel-stage-drop)
    조합 oss-visit-conversion (방문 경로와 신청 전환, 배치 two-compare, 조각 oss-echarts-sankey+oss-echarts-funnel)
-   조각 block-bridge-steps, block-funnel-slabs, funnel-stage-bars, unit-people-funnel, waterfall-bridge, oss-echarts-funnel
+   조각 block-bridge-steps, block-funnel-slabs, unit-people-funnel, waterfall-bridge, fishbone-causes, oss-echarts-funnel
 
 7. decide: 결정 요청
    추천 배치 closing-ask, three-compare
    조합 decide-two-options (두 안 비교와 권고, 배치 hero-top-three-below, 조각 compare-weighted-scores+compare-numbers-board)
    조합 decide-with-matrix (2x2로 고르고 추천, 배치 note-left-hero-right, 조각 matrix-2x2-position)
-   조각 block-two-option-verdict, compare-pros-cons, block-quadrant-areas, compare-numbers-board, branch-rails-diverge, oss-mermaid-quadrant
+   조각 block-two-option-verdict, compare-pros-cons, compare-numbers-board, block-quadrant-areas, branch-rails-diverge, base-bcg-matrix
 
 다음: --piece &lt;slug&gt; 로 데이터 꼴과 끼우는 주소 확인</code></pre></li><li><p class="cmd"><code>node scripts/find.mjs --slide &lt;slug&gt;</code></p><p><span lang="ko">장 유형 1개의 조합과 조각 후보. 조각마다 이름, 종류와 데이터 꼴, 질문</span><span lang="en">Recipes and piece candidates for one slide type</span></p><p class="k"><span lang="ko">실행</span><span lang="en">Run</span> <code>node scripts/find.mjs --slide target-gap</code></p><pre><code>target-gap: 목표 대비
 쓰는 루트: exec-report(5번째)
 조합 target-gap-with-laggards (목표 대비와 뒤처진 항목, 배치 dash-two-by-two-lead, 조각 bar-progress-to-target+gauge-arc-target+segmented-share-bar)
 조합 gap-to-target (목표까지 남은 거리, 배치 hero-top-three-below, 조각 bullet-target-progress+dumbbell-gap+histogram-median)
 조각 radial-bar-goals               목표 3-6개 달성 고리 | chart/category-value | 편차/단일 수치
-조각 block-target-fill              목표 블록 안에 찬 달성분 | chart/single | 편차/단일 수치
+조각 block-target-fill              달성률 숫자와 목표선이 있는 분기 진행 막대 | chart/single | 단일 수치/편차
 조각 gauge-arc-target               반원 호 채움 + 목표 눈금 | chart/single | 단일 수치/편차
 조각 unit-tally-target              목표 칸 빈 고리 위 채운 점 | chart/category-value | 편차
 조각 table-scorecard-rag            영역 × 지표 성적표 | chart/category-value | 단일 수치/추이
 조각 oss-echarts-gauge              게이지 | chart/- | 단일 수치</code></pre></li><li><p class="cmd"><code>node scripts/find.mjs --piece &lt;slug&gt;</code></p><p><span lang="ko">조각 1개의 데이터 꼴, 데이터 블록 키, 끼우는 주소, 쓰인 조합과 예시</span><span lang="en">Data shape, data keys, embed address, recipes and examples of one piece</span></p><p class="k"><span lang="ko">실행</span><span lang="en">Run</span> <code>node scripts/find.mjs --piece gauge-arc-target</code></p><pre><code>gauge-arc-target: 반원 호 채움 + 목표 눈금
+종류 게이지 차트(gauge)
 갈래 chart | 형태 게이지 | 질문 단일 수치/편차 | 데이터 꼴 single | track base
 한 줄: 가는 반원 트랙에 값까지 찬 호만 조금 두꺼운 강조 선으로 긋고, 값에서 목표까지 남은 틈은 점선 호, 목표 자리에는 호를 가로지르는 눈금과 목표값을 둔 바늘 없는 게이지. 값은 호 안쪽 가운데에 크게, 위에 이름과 목표까지 남은 차이
 쓸 때: 값 하나가 목표에 얼마나 다가갔는지, 특히 목표 바로 앞에서 멈췄다는 것이 결론일 때

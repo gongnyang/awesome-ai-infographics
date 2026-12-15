@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<script>(function(){var l='ko';try{var q=new URLSearchParams(location.search).get('lang');if(q==='ko'||q==='en'){l=q;localStorage.setItem('av-lang',q)}else if(localStorage.getItem('av-lang')==='en')l='en'}catch(e){}document.documentElement.dataset.lang=l;document.documentElement.lang=l})()</script>
+<title>상태도 · Awesome AI Infographics</title><meta name="description" content="대상이 가질 수 있는 상태를 둥근 상자로, 상태 사이 바뀜을 사건 이름이 붙은 화살표로 그린 도해">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/site.css">
+</head><body>
+<a class="skip" href="#main"><span lang="ko">본문으로</span><span lang="en">Skip to content</span></a>
+<header class="top"><div class="wrap topin">
+<a class="brand" href="../index.html"><span class="gn" aria-label="GNWORKS"><i aria-hidden="true"></i>GNWORKS</span><span class="bname">AWESOME AI INFOGRAPHICS</span></a>
+<nav aria-label="사이트"><a href="../pieces.html"><span lang="ko">조각</span><span lang="en">Pieces</span></a><a href="../recipes.html"><span lang="ko">조합</span><span lang="en">Recipes</span></a><a href="../layouts.html"><span lang="ko">배치</span><span lang="en">Layouts</span></a><a href="../examples.html"><span lang="ko">예시</span><span lang="en">Examples</span></a><a href="../vocab.html" class="on" aria-current="page"><span lang="ko">사전</span><span lang="en">Dictionary</span></a><a href="../index.html#routes"><span lang="ko">장표 루트</span><span lang="en">Routes</span></a><a href="../for-agents.html"><span lang="ko">에이전트용 안내</span><span lang="en">For agents</span></a></nav><button class="lang" type="button" aria-label="언어 전환 / language"></button>
+</div></header>
+<main id="main">
+<div class="wrap">
+<p class="crumb"><a href="../vocab.html"><span lang="ko">사전</span><span lang="en">Dictionary</span></a> / <a href="../vocab.html#g-15">과정·구조</a></p>
+<header class="dhead"><h1>상태도</h1><p class="sub"><span>State diagram</span><code>state-diagram</code></p><p class="one-big">대상이 가질 수 있는 상태를 둥근 상자로, 상태 사이 바뀜을 사건 이름이 붙은 화살표로 그린 도해</p></header>
+<section class="rows vrows">
+<div class="r"><div class="k"><span lang="ko">다른 이름</span><span lang="en">Other names</span></div><div><p>상태 다이어그램 · 상태 전이도 · 상태 기계 · 상태 머신 다이어그램 · 상태 기계 다이어그램 · State machine · State machine diagram · Statechart · State transition diagram</p></div></div>
+
+<div class="r"><div class="k"><span lang="ko">전하는 말</span><span lang="en">What it says</span></div><div><p>대상이 어떤 상태들을 거치고 무슨 일이 일어날 때 다른 상태로 넘어가는지</p></div></div>
+<div class="r"><div class="k"><span lang="ko">시각 부호화</span><span lang="en">Encoding</span></div><div><div class="tbl vtbl"><table><thead><tr><th><span lang="ko">시각 채널</span><span lang="en">Channel</span></th><th><span lang="ko">나타내는 것</span><span lang="en">Means</span></th></tr></thead><tbody><tr><td>둥근 상자</td><td>상태 하나</td></tr><tr><td>화살표</td><td>상태 전이</td></tr><tr><td>화살표 이름표</td><td>전이를 일으키는 사건과 조건</td></tr><tr><td>검은 점과 겹원</td><td>시작 상태와 끝 상태</td></tr></tbody></table></div></div></div>
+<div class="r"><div class="k"><span lang="ko">데이터</span><span lang="en">Data</span></div><div><p>상태 3-12개, 전이 5-25개, 전이마다 사건 이름</p></div></div>
+<div class="r"><div class="k"><span lang="ko">쓸 때</span><span lang="en">Use when</span></div><div><ul class="vl"><li>주문이 접수, 결제 완료, 배송 중, 취소로 바뀌는 규칙을 기획서에 정리할 때</li><li>결재 문서의 반려와 재상신 흐름을 개발자에게 넘길 때</li><li>에이전트가 대기, 실행, 승인 대기, 완료 사이를 오가는 조건을 설계할 때</li></ul></div></div>
+<div class="r"><div class="k"><span lang="ko">피할 때와 대안</span><span lang="en">Avoid when</span></div><div><ul class="vl"><li>여러 참여자가 메시지를 주고받는 순서가 핵심일 때<span class="alt"><span lang="ko">대안</span><span lang="en">Instead</span> <a href="../vocab/sequence.html">시퀀스 다이어그램</a></span></li><li>사람이 하는 업무 절차를 보일 때<span class="alt"><span lang="ko">대안</span><span lang="en">Instead</span> <a href="../vocab/flowchart.html">순서도</a></span></li></ul></div></div>
+<div class="r"><div class="k"><span lang="ko">유리한 점</span><span lang="en">Strengths</span></div><div><ul class="vl"><li>그려지지 않은 화살표로 허용되지 않는 전이가 드러나 규칙 누락이 보임</li><li>같은 상태로 돌아오는 경로가 순서도보다 짧게 그려짐</li></ul></div></div>
+<div class="r"><div class="k"><span lang="ko">흔한 잘못</span><span lang="en">Pitfalls</span></div><div><ul class="vl"><li>상태와 행동을 섞어 처리 중 같은 동작을 상태로 적음</li><li>끝 상태를 빼서 대상이 언제 끝나는지 알 수 없음</li></ul></div></div>
+<div class="r"><div class="k"><span lang="ko">표현법</span><span lang="en">Expression</span></div><div><ul class="vl"><li>상태 이름은 상태를 뜻하는 명사형(결제 완료), 전이 이름은 사건(결제 승인)</li><li>시작점을 왼쪽 위에 두고 정상 경로를 한 줄로 곧게</li><li>예외 전이는 아래쪽으로 빼서 정상 경로와 구분</li></ul></div></div>
+<div class="r"><div class="k"><span lang="ko">부위</span><span lang="en">Parts</span></div><div><div class="tags vtags"><span>상태 상자</span><span>전이 화살표</span><span>사건 이름표</span><span>시작점</span><span>끝점</span></div></div></div>
+</section>
+<section class="vpieces" aria-labelledby="h-vp"><h2 class="sh" id="h-vp"><span lang="ko">이 종류의 조각</span><span lang="en">Pieces of this type</span></h2><div class="vp"><p class="k"><span lang="ko">대표 종류</span><span lang="en">Main type</span> 2</p><div class="plist"><a class="pt" href="../piece/oss-mermaid-state.html"><div class="frame sm"><img src="../../pieces/oss-mermaid-state/thumb.png" alt="" loading="lazy" decoding="async"></div><span class="cap">Mermaid 상태도</span><code>oss-mermaid-state</code></a><a class="pt" href="../piece/state-machine-exception.html"><div class="frame sm"><img src="../../pieces/state-machine-exception/thumb.png" alt="" loading="lazy" decoding="async"></div><span class="cap">상태 전이</span><code>state-machine-exception</code></a></div></div></section>
+<div class="vend"></div>
+</div>
+</main>
+<footer class="foot"><div class="wrap footin"><span>awesome-ai-infographics</span><span class="fl"><a href="../../index/lite.json">index/lite.json</a><a href="../../index/routes.json">index/routes.json</a><a href="../../index.json">index.json</a></span></div></footer>
+<script src="../assets/app.js"></script>
+</body></html>

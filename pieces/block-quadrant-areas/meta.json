@@ -1,24 +1,26 @@
 {
   "slug": "block-quadrant-areas",
   "id": "P165",
-  "ko": "칸 넓이 = 항목 수 2×2",
-  "en": "Area-true 2x2 block quadrant",
+  "ko": "결론 숫자와 칸 넓이 = 항목 수인 2×2",
+  "en": "Area-true 2x2 mosaic with a lead count",
   "kind": "사분면(2×2)",
   "answers": [
-    "개념 비교",
-    "구성"
+    "구성",
+    "개념 비교"
   ],
   "expression": [
     "큰 숫자",
-    "한 곳 강조"
+    "한 곳 강조",
+    "채움과 윤곽",
+    "직접 라벨"
   ],
   "shape": "matrix",
   "domain": "project",
-  "focus_device": "노랑 칸",
-  "dataShape": "{title,kicker,note,unit,axes:{x:{name,lo,hi},y:{name,lo,hi}},cells:[{label,x:'lo|hi',y:'lo|hi',value,focus?}] 4개} · 양수 건수",
-  "oneLiner": "두 기준으로 나눈 네 칸의 넓이를 항목 수에 맞추고 한 칸의 수를 크게 강조한다.",
-  "useWhen": "2×2 분류에서 항목 이름보다 칸별 개수가 결론일 때",
-  "avoid": "항목 하나하나의 위치를 보여 줘야 하면 matrix-2x2-position 사용",
+  "focus_device": "왼쪽 단의 강조 칸 항목 수와 오른쪽 2×2 안 채운 칸 하나",
+  "dataShape": "{title,kicker,note,unit,chartTitle?,axes:{x:{name,lo,hi},y:{name,lo,hi}},cells:[{label,x:'lo|hi',y:'lo|hi',value,focus?}] 4개} · 양수 건수. 열 너비는 x 구분별 합, 열 안 높이는 y 비중",
+  "oneLiner": "강조 칸의 항목 수를 숫자로 세우고 옆에 열 너비와 칸 높이로 넓이를 항목 수에 맞춘 2×2와 항목 수 눈금을 붙인다.",
+  "useWhen": "2×2 분류에서 항목 이름보다 칸별 개수와 한 칸의 몫이 결론일 때",
+  "avoid": "항목 하나하나의 위치를 보여 줘야 하면 matrix-2x2-position 사용, 칸이 4개를 넘으면 block-mosaic-two-ratios",
   "track": "block",
   "family": "chart",
   "motion": "none",
@@ -29,6 +31,6 @@
   },
   "license": "MIT",
   "credits": [],
-  "question": "개념 비교,구성",
+  "question": "구성,개념 비교",
   "themes": []
 }

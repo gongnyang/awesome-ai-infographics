@@ -1,23 +1,25 @@
 {
   "slug": "block-mosaic-two-ratios",
   "id": "P082",
-  "ko": "색 면 모자이크",
-  "en": "Two-ratio color block mosaic",
+  "ko": "줄 높이와 칸 폭 두 비율의 모자이크와 절반 기준선",
+  "en": "Editorial two-ratio mosaic with half line",
   "kind": "마리메코",
   "answers": [
     "구성"
   ],
   "expression": [
     "큰 숫자",
+    "한 곳 강조",
+    "기준선",
     "직접 라벨"
   ],
   "shape": "matrix",
   "domain": "strategy",
-  "focus_device": "노랑 칸 하나",
-  "dataShape": "{title,kicker,note,unit,series:[2개],columns:[{label,values:[2개]}] 2~3개,focus?:{column,series}} · 양수 금액",
-  "oneLiner": "열 폭으로 지역 매출 몫, 칸 높이로 지역 안 제품 몫을 함께 나누고 노랑 칸 하나에 결론 몫을 크게 넣는다.",
-  "useWhen": "2~3개 묶음 각각의 크기와 그 안의 두 갈래 몫을 한 장에서 같이 읽힐 때",
-  "avoid": "열이 4개 이상이거나 갈래가 3개 이상이면 marimekko-two-ratios 사용",
+  "focus_device": "위쪽 결론 몫 숫자와 모자이크 안 채운 칸 하나, 절반 점선",
+  "dataShape": "{title,kicker,note,chartTitle?,unit,series:[2개],columns:[{label,values:[2개]}] 2~4개,focus?:{column,series}} · 양수 금액. 줄 높이는 묶음 몫, 칸 폭은 묶음 안 몫",
+  "oneLiner": "결론 몫을 위에 숫자로 세우고 아래 전체 폭에 줄 높이는 지역 몫, 칸 폭은 지역 안 제품 몫인 모자이크와 절반 기준선을 붙인다.",
+  "useWhen": "2~4개 묶음 각각의 크기와 그 안의 두 갈래 몫을 한 장에서 같이 읽히고 한 칸을 결론으로 세울 때",
+  "avoid": "묶음이 5개 이상이거나 갈래가 3개 이상이면 marimekko-two-ratios 사용",
   "track": "block",
   "family": "chart",
   "motion": "none",

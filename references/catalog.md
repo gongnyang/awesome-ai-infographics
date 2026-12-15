@@ -2,30 +2,30 @@
 
 색인에서 `scripts/build-docs.mjs`로 만든 문서다. 손으로 고치지 않는다.
 
-조각 437개를 첫째 질문으로 묶었다. 한 조각이 질문 둘에 답하면 첫째 질문 절에만 싣고 질문 칸에 둘 다 적는다. 갈래는 테마를 바꿔 쓰는 조각 228, 블록 포스터 24, 낱개 표식 25, 덱 인포그래픽 48, 초기 조각 112이다. 갈래 설명은 [README](../README.ko.md#조각-갈래)에 있다.
+조각 476개를 첫째 질문으로 묶었다. 한 조각이 질문 둘에 답하면 첫째 질문 절에만 싣고 질문 칸에 둘 다 적는다. 갈래는 테마를 바꿔 쓰는 조각 228, 블록 포스터 24, 낱개 표식 25, 덱 인포그래픽 48, 초기 조각 151이다. 갈래 설명은 [README](../README.ko.md#조각-갈래)에 있다.
 
 ## 목차
 
-- [비교 · Comparison](#comparison) (44)
-- [순위 · Ranking](#ranking) (11)
+- [비교 · Comparison](#comparison) (49)
+- [순위 · Ranking](#ranking) (12)
 - [편차 · Deviation](#deviation) (21)
-- [추이 · Change over time](#change-over-time) (42)
-- [구성 · Part-to-whole](#part-to-whole) (43)
-- [분포 · Distribution](#distribution) (32)
-- [관계 · Relationship](#relationship) (30)
+- [추이 · Change over time](#change-over-time) (47)
+- [구성 · Part-to-whole](#part-to-whole) (47)
+- [분포 · Distribution](#distribution) (35)
+- [관계 · Relationship](#relationship) (32)
 - [흐름 · Flow](#flow) (35)
-- [연결 · Connection](#connection) (12)
-- [위계 · Hierarchy](#hierarchy) (23)
-- [공간 · Spatial](#spatial) (10)
+- [연결 · Connection](#connection) (14)
+- [위계 · Hierarchy](#hierarchy) (24)
+- [공간 · Spatial](#spatial) (14)
 - [일정 · Schedule](#schedule) (19)
-- [과정·구조 · Process and structure](#process-and-structure) (69)
-- [개념 비교 · Concept comparison](#concept-comparison) (31)
-- [단일 수치 · Single number](#single-number) (15)
+- [과정·구조 · Process and structure](#process-and-structure) (73)
+- [개념 비교 · Concept comparison](#concept-comparison) (37)
+- [단일 수치 · Single number](#single-number) (17)
 - [예시 · Examples](#examples) (15)
 
 <a id="comparison"></a>
 
-## 비교 · Comparison (44)
+## 비교 · Comparison (49)
 
 | 조각 | 이름 | 한 줄 | 데이터 꼴 | 질문 | 갈래 |
 |---|---|---|---|---|---|
@@ -33,10 +33,15 @@
 | [`bar-grouped-series`](../pieces/bar-grouped-series/index.html) | 범주별 계열 2-4개 묶은 막대 | 범주마다 계열 2-4개를 나란히 세우고 결론 묶음만 넓게 벌려 가장 크게 벌어진 두 막대 꼭대기 안에 값을 넣는 묶은 세로 막대 | category-series | 비교 | 테마를 바꿔 쓰는 조각 |
 | [`bar-overlap-prior-period`](../pieces/bar-overlap-prior-period/index.html) | 전기 윤곽 위에 겹친 이번 기 막대 | 항목마다 전기를 같은 길이 점선 윤곽으로 깔고 이번 기 막대를 겹쳐, 윤곽을 넘어선 한 항목만 왼쪽에 크게 세워 막대 끝 안에 증감률을 넣는 겹친 막대 | two-points | 비교, 편차 | 테마를 바꿔 쓰는 조각 |
 | [`bar-single-accent`](../pieces/bar-single-accent/index.html) | 한 막대 강조 가로 막대 | 회색 막대들 속 한 막대만 강조색으로 칠해 제목이 말하는 항목 하나를 가리키는 가로 막대 차트 | - | 비교, 순위 | 테마를 바꿔 쓰는 조각 |
+| [`base-bar-3d`](../pieces/base-bar-3d/index.html) | 3차원 막대 | 같은 바닥면에 세운 입체 기둥의 높이로 분기별 출고량을 비교함 | - | 비교 | 초기 조각 |
+| [`base-highlight-table`](../pieces/base-highlight-table/index.html) | 강조 표 | 접수 건수를 셀에 적고 같은 척도로 명도를 매긴다. | - | 비교 | 초기 조각 |
+| [`base-proportional-symbol`](../pieces/base-proportional-symbol/index.html) | 비례 면적 | 채널별 문의 건수를 원 넓이로 비교한다. | - | 비교 | 초기 조각 |
+| [`base-tally`](../pieces/base-tally/index.html) | 바를 정 자 집계 | 항목별 관찰 횟수를 바를 정 자의 획으로 기록하는 집계표 | - | 비교 | 초기 조각 |
+| [`base-word-cloud`](../pieces/base-word-cloud/index.html) | 독서 모임 후기에서 자주 나온 단어 | 자주 등장하는 단어를 큰 글씨로 배치한 단어 구름 | - | 비교 | 초기 조각 |
 | [`before-after-split`](../pieces/before-after-split/index.html) | 좌우 분할 전후 비교 장면 | 화면을 반으로 나눠 같은 항목 3-5개가 바뀌기 전과 뒤의 값·막대·상태를 나란히 놓고 뒤쪽만 강조색으로 칠하는 장면 | - | 비교, 편차 | 초기 조각 |
-| [`block-bars-bleed`](../pieces/block-bars-bleed/index.html) | 판 끝까지 닿는 가로 블록 막대 | 판 왼쪽 끝에서 가로 막대를 뻗어 가장 큰 항목이 오른쪽 끝까지 닿고 나머지는 같은 비율로 짧아지게 그린다. | category-value | 비교 | 블록 포스터 |
-| [`block-before-after-halves`](../pieces/block-before-after-halves/index.html) | 전·후 반 판 두 숫자 | 비스듬히 나뉜 두 판에 전과 후 값을 하나씩 넣고 노랑 후 판의 값을 판 높이만큼 크게 세운다. | two-points | 비교, 편차 | 블록 포스터 |
-| [`block-grouped-poster`](../pieces/block-grouped-poster/index.html) | 바닥에 닿은 두 계열 열 블록 | 범주마다 두 계열을 파랑 받침 위 열 블록으로 세우고, 노랑 계열이 검정 계열을 가장 크게 앞지른 범주를 넓혀 값을 크게 보인다. | category-series | 비교 | 블록 포스터 |
+| [`block-bars-bleed`](../pieces/block-bars-bleed/index.html) | 결론 비중 숫자와 판 끝까지 닿는 가로 막대 | 1위 항목의 비중을 숫자로 세우고 옆에 판 오른쪽 끝까지 뻗는 가로 막대와 눈금, 나머지 합계 기준선을 붙인다. | category-value | 비교, 순위 | 블록 포스터 |
+| [`block-before-after-halves`](../pieces/block-before-after-halves/index.html) | 좌우 대칭 전후 숫자와 같은 축 위 두 막대 | 전과 후 숫자를 1~6단과 7~12단에 대칭으로 세우고 아래 같은 축 위 두 막대에 차이 치수선과 감소 폭을 표시한다. | two-points | 비교, 편차 | 블록 포스터 |
+| [`block-grouped-poster`](../pieces/block-grouped-poster/index.html) | 뒤집힌 한 범주의 격차를 숫자로 세운 두 계열 가로 막대 면 | 범주마다 두 계열을 0 기준선에서 뻗은 가로 막대 두 줄로 그리고, 둘째 계열이 앞선 범주의 격차를 왼쪽 단 숫자로 세운다. | category-series | 비교 | 블록 포스터 |
 | [`compare-numbers-board`](../pieces/compare-numbers-board/index.html) | 대상 2-3 × 같은 지표, 지표별 막대 | 대상 2-3개를 행, 지표를 열로 놓고 지표마다 눈금을 따로 둔 짧은 막대로 비교해, 지표마다 이긴 막대만 강조 면으로 칠하고 그 끝 안에 값을 넣는 비교판 | options | 비교, 개념 비교 | 테마를 바꿔 쓰는 조각 |
 | [`dumbbell-gap`](../pieces/dumbbell-gap/index.html) | 간격 강조 덤벨 차트 | 한 줄에 두 값을 빈 원과 채운 원으로 찍고 사이를 이어 간격을 선 위에 적으며, 간격이 가장 큰 행만 굵은 강조 띠와 큰 숫자로 짚는 덤벨 차트 | - | 비교, 편차 | 초기 조각 |
 | [`error-bars-ci`](../pieces/error-bars-ci/index.html) | 신뢰구간 오차 막대 | 집단마다 신뢰구간을 가는 캡슐로, 평균을 캡슐을 가로지르는 선과 흰 고리로 그림. 구간이 서로 겹치지 않는 쌍 하나를 골라 평균이 높은 쪽 구간만 강조 줄기로 칠하고, 줄기 위 끝에 붙은 받침 면 안에 두 평균의 차를 넣음. 낮은 쪽 구간 위 끝에서 그은 점선과 작은 글로 두 구간 사이 빈틈을 보이는 차트 | intervals | 비교, 분포 | 테마를 바꿔 쓰는 조각 |
@@ -76,13 +81,14 @@
 
 <a id="ranking"></a>
 
-## 순위 · Ranking (11)
+## 순위 · Ranking (12)
 
 | 조각 | 이름 | 한 줄 | 데이터 꼴 | 질문 | 갈래 |
 |---|---|---|---|---|---|
 | [`bar-print-direct-label`](../pieces/bar-print-direct-label/index.html) | 인쇄물 질감 직접 라벨 막대 | 회청색 종이 바탕과 얇은 괘선 위에 축 눈금 없이 막대마다 이름과 값을 직접 적은 가로 막대 차트 | - | 순위, 비교 | 초기 조각 |
 | [`bar-ranked-top-n`](../pieces/bar-ranked-top-n/index.html) | 상위 n개 순위 가로 막대, 1등 강조 | 지점별 실적을 값이 큰 순서로 배열한 가로 막대. 가는 캡슐 끝에 실적을 붙이고 세로 눈금으로 이전 값을 표시한다. 강조한 지점은 막대 안에 실적을 표시한다. | category-value | 순위, 비교 | 테마를 바꿔 쓰는 조각 |
-| [`block-rank-podium`](../pieces/block-rank-podium/index.html) | 상위 3개 블록 높이 순위 | 항목을 시상대처럼 1위를 가운데에 두고 바깥으로 갈수록 낮은 등수를 세워 블록 높이로 값을 나타낸다. | category-value | 순위, 비교 | 블록 포스터 |
+| [`base-bar-race`](../pieces/base-bar-race/index.html) | 막대 레이스 | 기간별 값이 바뀌면서 가로 막대가 순위에 맞춰 이동하는 차트 | - | 순위 | 초기 조각 |
+| [`block-rank-podium`](../pieces/block-rank-podium/index.html) | 1위 숫자와 순위 가로 막대, 평균 기준선 | 1위 값을 숫자로 세우고 옆에 순위 번호가 붙은 가로 막대와 평균 점선, 눈금 축을 둔다. | category-value | 순위, 비교 | 블록 포스터 |
 | [`bump-rank-change`](../pieces/bump-rank-change/index.html) | 한 줄 강조 순위 변화 범프 차트 | 4-8개 항목의 순위가 여러 시점에 걸쳐 바뀌는 길을 곡선으로 잇고, 한 항목의 길만 강조색으로 따라가게 하는 범프 차트 | - | 순위, 추이 | 초기 조각 |
 | [`feature-importance-ranked`](../pieces/feature-importance-ranked/index.html) | 특성 중요도: 순열 중요도 평균 막대와 섞기 반복 점, 1위 특성 줄 강조, 불순도 감소(MDI) 막대 곁들임 | 특성을 순열 중요도 평균 순으로 위에서 아래로 세우고, 줄마다 0부터 평균까지 가는 캡슐과 섞기 반복마다 남색 점 하나를 찍어 퍼짐을 보이는 중요도 차트. 1위 줄만 0에서 평균까지 가는 강조 줄기와 이름 자리 받침이 한 몸인 표식으로 그려 받침 안에 평균과 이름을 넣음. 오른쪽 좁은 열의 불순도 감소(MDI) 캡슐과 나란히 놓여 두 잣대가 어긋나는 특성이 같은 줄에서 보임 | category-value | 순위, 분포 | 테마를 바꿔 쓰는 조각 |
 | [`lollipop-many-categories`](../pieces/lollipop-many-categories/index.html) | 범주 많은 정렬 롤리팝 | 12-20개 항목을 큰 순 점 줄로 세우고, 강조 항목의 줄기만 오른쪽 빈 자리에 매단 강조 판으로 이어 그 안에 값과 순위를 넣는 롤리팝 차트 | - | 순위, 비교 | 테마를 바꿔 쓰는 조각 |
@@ -101,11 +107,11 @@
 | [`bar-net-change-periods`](../pieces/bar-net-change-periods/index.html) | 기간별 순증감 ± 막대 | 0 기준선 위아래로 기간별 순증감 막대를 세우고 가장 깊게 내려간 음수 막대(또는 지정 기간)만 넓혀 그 끝쪽 안에 부호 값을 넣는 발산 막대. 다른 막대도 끝쪽에 부호 값, 기간 이름은 기준선 건너편이라 바깥 축이 없음 | time-series | 편차, 추이 | 테마를 바꿔 쓰는 조각 |
 | [`bar-progress-to-target`](../pieces/bar-progress-to-target/index.html) | 100% 목표선까지 달성률 막대 | 항목별 달성률을 정렬한 가는 캡슐 막대에 점선 목표선을 세우고, 가장 못 미친 항목만 한 줄 두께의 강조 캡슐로 키워 그 안에 달성률, 캡슐 끝에서 목표선까지 남은 틈은 점선 테 캡슐 안에 모자란 %p를 넣는 막대 차트 | category-value | 편차, 비교 | 테마를 바꿔 쓰는 조각 |
 | [`bar-reference-average`](../pieces/bar-reference-average/index.html) | 평균선 위아래로 갈린 막대 | 항목 값을 가로 막대로 좋은 순(위)에서 나쁜 순(아래)으로 쌓고 데이터에서 낸 평균을 세로 기준선으로 그은 뒤, 가장 나쁜 막대만 맨 아래에 두껍게 키워 평균까지는 옅은 면(안에 평균값), 평균을 넘친 몫은 강조 면(안에 값·이름·배수)으로 칠하는 막대 차트 | category-value | 편차, 비교 | 테마를 바꿔 쓰는 조각 |
+| [`base-spine`](../pieces/base-spine/index.html) | 작업별 목표 달성률 편차 | 공통 목표선을 중심으로 항목별 초과분과 부족분을 양쪽에 표시하는 막대 | - | 편차 | 초기 조각 |
 | [`before-after-steps`](../pieces/before-after-steps/index.html) | 위 줄 전 과정, 아래 줄 후 과정 | 바꾸기 전 단계를 위 줄, 바꾼 뒤 단계를 아래 줄에 화살 마디로 잇고 마디 폭을 걸린 시간에 비례시킨 뒤, 아래 줄에서 단계가 사라져 비어 버린 자리 전체를 키 큰 강조 면으로 세워 그 안에 바꾼 뒤 단계 수와 걸린 시간을 넣는 전후 과정 비교. 위 줄의 없앤 단계는 옅은 칠과 점선 윤곽 | steps | 편차, 과정·구조 | 테마를 바꿔 쓰는 조각 |
-| [`block-bridge-steps`](../pieces/block-bridge-steps/index.html) | 시작·끝 블록 사이 증감 계단 | 시작 금액에서 요인별 증감을 한 줄씩 깎고 더해 끝 금액까지 내려가는 계단을 막대 길이로 보인다. | category-value | 편차 | 블록 포스터 |
-| [`block-diverging-halves`](../pieces/block-diverging-halves/index.html) | 판을 찬반 두 면으로 가른 블록 | 판 가운데 선에서 찬성과 반대를 양쪽으로 밀어 더 멀리 간 쪽의 몫을 크게 세운다. | part-whole | 편차, 구성 | 블록 포스터 |
-| [`block-period-shift`](../pieces/block-period-shift/index.html) | 사건 앞뒤 기간 평균 두 블록 | 사건 앞뒤 기간 평균을 맞붙은 두 블록의 높이로 세우고 계단 모서리에 사건 표지를 얹는다. | two-points | 편차, 추이 | 블록 포스터 |
-| [`block-target-fill`](../pieces/block-target-fill/index.html) | 목표 블록 안에 찬 달성분 | 판 폭 전체를 목표로 두고 실적만큼 노랑으로 채워 달성률과 남은 양을 한 블록에서 읽게 한다. | single | 편차, 단일 수치 | 블록 포스터 |
+| [`block-bridge-steps`](../pieces/block-bridge-steps/index.html) | 가로 브리지와 최대 요인 숫자 | 왼쪽에 시작값에서 요인별 증감을 한 줄씩 이어 끝값까지 가는 가로 브리지를 그리고 오른쪽 단에 가장 큰 요인의 증감을 숫자로 세운다. | category-value | 편차, 단일 수치 | 블록 포스터 |
+| [`block-diverging-halves`](../pieces/block-diverging-halves/index.html) | 찬반 두 숫자를 좌우 대칭으로 세운 발산 막대 면 | 찬성과 반대 몫을 1-6단과 7-12단에 숫자로 마주 세우고, 아래 가운데 0선에서 좌우로 민 막대와 차이 괄호를 같은 축 위에 붙인다. | part-whole | 편차, 구성 | 블록 포스터 |
+| [`block-period-shift`](../pieces/block-period-shift/index.html) | 같은 축 위 사건 전후 월별 막대와 두 기간 평균 | 사건 앞뒤 기간 평균을 좌우 대칭 숫자로 세우고 아래 전체 폭에 같은 축 월별 막대, 두 평균선, 차이 꺾쇠를 붙인다. | two-points | 편차, 추이 | 블록 포스터 |
 | [`bullet-target-progress`](../pieces/bullet-target-progress/index.html) | 목표 대비 달성 불릿 그래프 | 행마다 음영 구간 위에 실제 값 막대와 목표 표시선을 겹쳐 목표에 얼마나 닿았는지 보여 주고, 목표를 넘긴 한 행만 강조색으로 짚는 불릿 그래프 | - | 편차, 단일 수치 | 초기 조각 |
 | [`diverging-bar-baseline`](../pieces/diverging-bar-baseline/index.html) | 기준선 좌우 발산 막대 | 기준선 0을 가운데 세우고 넘친 쪽은 오른쪽 채운 막대, 모자란 쪽은 왼쪽 빈 막대로 뻗어 기준에서 얼마나 벗어났는지 보여 주는 차트 | - | 편차, 비교 | 초기 조각 |
 | [`line-actual-vs-plan`](../pieces/line-actual-vs-plan/index.html) | 누적 실적선과 계획선 사이 격차 | 주차별 누적 계획은 점선, 실적은 실선으로 나타내고 마지막 주차의 두 끝점 사이에서 뻗은 가는 줄기 끝에 격차를 표시하는 선 차트 | - | 편차, 추이 | 테마를 바꿔 쓰는 조각 |
@@ -122,7 +128,7 @@
 
 <a id="change-over-time"></a>
 
-## 추이 · Change over time (42)
+## 추이 · Change over time (47)
 
 | 조각 | 이름 | 한 줄 | 데이터 꼴 | 질문 | 갈래 |
 |---|---|---|---|---|---|
@@ -131,6 +137,11 @@
 | [`bar-columns-period`](../pieces/bar-columns-period/index.html) | 기간별 세로 막대, 마지막 기간 강조 | 기간별 합계를 세로 막대로 세우고 마지막(또는 지정) 기간 막대만 넓혀 그 위쪽 안에 값을 넣는 막대 차트. 다른 막대도 값과 기간 이름을 막대 안에 품어 바깥 축이 없음 | time-series | 추이, 비교 | 테마를 바꿔 쓰는 조각 |
 | [`bar-hatched-forecast`](../pieces/bar-hatched-forecast/index.html) | 빗금 예상치 세로 막대 | 확정 값은 채운 막대, 집계 중이거나 예상인 값은 같은 색 빗금 막대로 나눠 흑백에서도 구분되는 세로 막대 차트 | - | 추이, 비교 | 초기 조각 |
 | [`bar-stacked-periods`](../pieces/bar-stacked-periods/index.html) | 기간별 쌓은 막대 | 기간마다 계열을 쌓은 세로 막대. 강조 계열을 모든 막대 바닥에 깔고 그 층끼리 옅은 띠로 이어 몫이 자라는 길을 보이며, 강조 기간 막대만 넓혀 바닥 층 안에 값을 넣음. 막대 꼭대기 뚜껑 안에 합계, 계열 이름은 강조 막대 층 안(범례 없음) | time-series | 추이, 구성 | 테마를 바꿔 쓰는 조각 |
+| [`base-control-chart`](../pieces/base-control-chart/index.html) | 관리도 | 공정 측정값을 시간순으로 연결하고 중심선과 관리 한계를 함께 표시하는 차트 | - | 추이 | 초기 조각 |
+| [`base-kagi`](../pieces/base-kagi/index.html) | 카기 | 가격이 정한 폭만큼 반전할 때 열을 옮기고 이전 고점과 저점 돌파를 선 굵기로 보인다. | - | 추이 | 초기 조각 |
+| [`base-line-step`](../pieces/base-line-step/index.html) | 계단 선 | 이전 값을 유지하는 수평선과 변경 시각에 선 수직선으로 창구 수를 연결함 | - | 추이 | 초기 조각 |
+| [`base-point-figure`](../pieces/base-point-figure/index.html) | 가격 지수의 상승과 하락 반전 | 한 방향의 가격 움직임을 같은 열에 쌓고 반전 때 열을 바꾸는 가격 도표 | - | 추이 | 초기 조각 |
+| [`base-spiral`](../pieces/base-spiral/index.html) | 나선 그래프 | 월별 건수를 시간 순서대로 나선에 놓아 세 해의 계절 패턴을 비교함 | - | 추이 | 초기 조각 |
 | [`calendar-heatmap-days`](../pieces/calendar-heatmap-days/index.html) | 날짜 칸 색 농도 | 날짜 칸을 분기마다 한 판(주 = 열, 요일 = 행)으로 2×2에 놓아 짙기로 칠하고, 최댓값 날이 든 주 열을 넓혀 그 주의 짙은 날 무리를 강조 면 하나로 묶은 뒤 그 안에 최댓값과 날짜를 넣는 캘린더 히트맵 | time-series | 추이, 분포 | 테마를 바꿔 쓰는 조각 |
 | [`candlestick-ohlc`](../pieces/candlestick-ohlc/index.html) | 시가·고가·저가·종가 | 기간마다 시가·고가·저가·종가를 캔들로 늘어놓고 몸통이 가장 긴 하락 캔들 한 칸을 넓게 펼쳐 고가-저가 폭은 옅은 면, 몸통은 강조 면으로 칠한 뒤 꼬리 끝 자리에 저가를 넣는 캔들스틱 | time-series | 추이, 분포 | 테마를 바꿔 쓰는 조각 |
 | [`cohort-retention-grid`](../pieces/cohort-retention-grid/index.html) | 가입 달 × 경과 달 잔존 삼각 표 | 가입 달 묶음을 줄로, 경과 달을 열로 놓고 잔존률을 짙기와 칸 안 값으로 채운 삼각 표에서 한 묶음 줄을 넓혀 첫 달부터 기준 달까지 한 강조 면으로 잇고 그 끝에 잔존률을 넣는 코호트 표 | matrix | 추이 | 테마를 바꿔 쓰는 조각 |
@@ -171,16 +182,20 @@
 
 <a id="part-to-whole"></a>
 
-## 구성 · Part-to-whole (43)
+## 구성 · Part-to-whole (47)
 
 | 조각 | 이름 | 한 줄 | 데이터 꼴 | 질문 | 갈래 |
 |---|---|---|---|---|---|
 | [`anatomy-value-cross-section`](../pieces/anatomy-value-cross-section/index.html) | 값 분해 단면 | 같은 판매가에서 제작비만 뺀 값과 포장·출고비까지 차감한 잔액을 맞춰 봄 | part-whole | 구성, 비교 | 덱 인포그래픽 |
-| [`block-columns-share`](../pieces/block-columns-share/index.html) | 판 폭을 몫대로 나눈 세로 열 | 접수 경로를 건수 순으로 세우고 각 열의 폭으로 점유율을 나타낸다. | part-whole | 구성, 비교 | 블록 포스터 |
-| [`block-mosaic-two-ratios`](../pieces/block-mosaic-two-ratios/index.html) | 색 면 모자이크 | 열 폭으로 지역 매출 몫, 칸 높이로 지역 안 제품 몫을 함께 나누고 노랑 칸 하나에 결론 몫을 크게 넣는다. | matrix | 구성 | 블록 포스터 |
-| [`block-share-carveout`](../pieces/block-share-carveout/index.html) | 큰 블록 안 파낸 하위 몫 | 부모 블록의 오른쪽 아래를 하위 몫의 넓이만큼 파내 노랑 면으로 두고 그 안에 비율을 새긴다. | tree | 구성, 위계 | 블록 포스터 |
-| [`block-split-two`](../pieces/block-split-two/index.html) | 판을 두 몫으로 가른 블록 | 두 처리 방식의 건수를 판 너비로 나누고 첫 몫을 크게 새긴다. | part-whole | 구성, 단일 수치 | 블록 포스터 |
-| [`block-treemap-slabs`](../pieces/block-treemap-slabs/index.html) | 판을 칸 넓이로 나눈 색 면 | 비용 항목 8개를 금액에 비례한 면으로 판 전체에 나누고 가장 큰 항목을 노랑 면의 큰 몫 숫자로 세운다. | category-value | 구성, 비교 | 블록 포스터 |
+| [`base-pie-of-pie`](../pieces/base-pie-of-pie/index.html) | 원형 대 원형 | 전체 주문에서 기타로 묶은 항목을 옆 원에 풀어 보인다. | - | 구성 | 초기 조각 |
+| [`base-semi-donut`](../pieces/base-semi-donut/index.html) | 분과별 대표 의석 | 전체 의석에서 각 분과가 차지하는 비율만큼 반원 띠를 나눈 도표 | - | 구성 | 초기 조각 |
+| [`base-upset`](../pieces/base-upset/index.html) | 업셋 | 점 행렬로 집합의 조합을 지정하고 열 위의 막대로 해당 조합의 원소 수를 표시하는 차트 | - | 구성 | 초기 조각 |
+| [`block-columns-share`](../pieces/block-columns-share/index.html) | 결론 숫자와 비율 띠, 경로 표를 붙인 구성 면 | 1위 경로의 비중을 숫자로 세우고 옆에 0~100% 축의 비율 띠와 기준선, 경로별 건수 표를 붙인다. | part-whole | 구성, 비교 | 블록 포스터 |
+| [`block-mosaic-two-ratios`](../pieces/block-mosaic-two-ratios/index.html) | 줄 높이와 칸 폭 두 비율의 모자이크와 절반 기준선 | 결론 몫을 위에 숫자로 세우고 아래 전체 폭에 줄 높이는 지역 몫, 칸 폭은 지역 안 제품 몫인 모자이크와 절반 기준선을 붙인다. | matrix | 구성 | 블록 포스터 |
+| [`block-quadrant-areas`](../pieces/block-quadrant-areas/index.html) | 결론 숫자와 칸 넓이 = 항목 수인 2×2 | 강조 칸의 항목 수를 숫자로 세우고 옆에 열 너비와 칸 높이로 넓이를 항목 수에 맞춘 2×2와 항목 수 눈금을 붙인다. | matrix | 구성, 개념 비교 | 블록 포스터 |
+| [`block-share-carveout`](../pieces/block-share-carveout/index.html) | 비율 띠에서 떼어 낸 앞 구간 몫 | 순서 있는 구간을 0~100% 비율 띠에 펼쳐 앞 구간 몫만 채우고 꺾쇠로 묶은 뒤 아래에 그 비중 숫자와 근거 줄을 둔다. | part-whole | 구성, 단일 수치, 위계 | 블록 포스터 |
+| [`block-split-two`](../pieces/block-split-two/index.html) | 두 몫의 비율 띠와 띠 아래 두 숫자 | 0~100% 비율 띠를 판 전체 폭에 두 몫으로 나누고 기준선과의 차이를 치수선으로 표시한 뒤 각 칸 시작선 아래에 두 비중을 숫자로 둔다. | part-whole | 구성, 비교, 단일 수치 | 블록 포스터 |
+| [`block-treemap-slabs`](../pieces/block-treemap-slabs/index.html) | 윤곽 분할 그림과 1위 비중 숫자 | 1위를 한 열로, 나머지를 세 열로 쌓은 윤곽 분할 그림을 누적 비중 축 위에 두고 오른쪽 단에 1위 비중 숫자와 근거 줄을 둔다. | category-value | 구성, 비교 | 블록 포스터 |
 | [`branch-tree-values`](../pieces/branch-tree-values/index.html) | 가지 펼침 | 현장 기록에서 파생한 콘텐츠별 분량과 강조 갈래의 최종 원고를 함께 표시함 | tree | 구성, 연결 | 덱 인포그래픽 |
 | [`checklist-defs`](../pieces/checklist-defs/index.html) | 체크 표시 + 용어 + 정의의 구성 요소 목록, 한 요소 강조 | 머리말과 한 줄 풀이 아래, 전체를 뜻하는 가는 테 그릇 안에 구성 요소를 단으로 담은 목록. 비강조 요소는 상자 없이 체크 고리, 이름, 정의 글만 두고, 강조 요소 하나만 그림자로 떠오른 흰 상자가 되어 머리에 납작한 강조 판(체크 + 이름)을 얹음. 이름 줄과 정의 줄은 단끼리 맞춤. 좁은 판은 단 대신 줄로 쌓고 강조 줄만 떠오른 상자 | part-whole | 구성, 과정·구조 | 테마를 바꿔 쓰는 조각 |
 | [`composition-shift-two`](../pieces/composition-shift-two/index.html) | 두 시점 100% 막대 + 층 잇는 띠 | 두 시점의 구성을 양 끝 100% 기둥으로 세우고 같은 층끼리 띠로 이어, 가장 크게 불어난 층을 앞 칸·띠·뒤 칸 한 덩어리 강조 면으로 칠해 양 끝 칸 안에 전후 몫을 넣는 구성 이동 차트 | category-series | 구성, 편차 | 테마를 바꿔 쓰는 조각 |
@@ -221,10 +236,13 @@
 
 <a id="distribution"></a>
 
-## 분포 · Distribution (32)
+## 분포 · Distribution (35)
 
 | 조각 | 이름 | 한 줄 | 데이터 꼴 | 질문 | 갈래 |
 |---|---|---|---|---|---|
+| [`base-frequency-polygon`](../pieces/base-frequency-polygon/index.html) | 도수분포다각형 | 같은 폭으로 나눈 구간의 중앙값에 도수를 찍고 이웃한 점을 직선으로 연결함 | - | 분포 | 초기 조각 |
+| [`base-raincloud`](../pieces/base-raincloud/index.html) | 레인클라우드 | 같은 대기 시간 표본의 밀도와 사분위 범위, 개별 관측값을 한 축에 겹쳐 읽는다. | - | 분포 | 초기 조각 |
+| [`base-range-bar`](../pieces/base-range-bar/index.html) | 공정별 최소 시간과 최대 시간 | 같은 시간 축 위에 공정별 최솟값에서 최댓값까지 막대를 놓은 범위도 | - | 분포 | 초기 조각 |
 | [`box-plot-groups`](../pieces/box-plot-groups/index.html) | 그룹별 상자 | 그룹마다 최소·사분위·중앙값·최대를 가로 상자 줄로 그리고 사분위 폭이 가장 넓은 그룹의 줄만 두껍게 키워 상자를 강조 면으로 칠함. 중앙값 선 끝 쪽 상자 안에 중앙값을, 다른 그룹은 수염 끝에 중앙값을 붙이고 목표선을 세우는 상자 그림 | sample | 분포, 비교 | 테마를 바꿔 쓰는 조각 |
 | [`boxen-tails`](../pieces/boxen-tails/index.html) | 꼬리 분위 상자 | 중앙값은 비슷해도 복합 검색의 상단 꼬리가 가장 김 | intervals | 분포 | 테마를 바꿔 쓰는 조각 |
 | [`bubble-map-points`](../pieces/bubble-map-points/index.html) | 지점별 관측량 | 섬의 관측소별 수집량과 위치를 함께 비교할 때 | geo-points | 분포 | 테마를 바꿔 쓰는 조각 |
@@ -260,12 +278,14 @@
 
 <a id="relationship"></a>
 
-## 관계 · Relationship (30)
+## 관계 · Relationship (32)
 
 | 조각 | 이름 | 한 줄 | 데이터 꼴 | 질문 | 갈래 |
 |---|---|---|---|---|---|
 | [`anscombe-same-stats`](../pieces/anscombe-same-stats/index.html) | 같은 통계, 다른 모양 | 자료마다 같은 눈금의 작은 산점도 칸에 회귀선과 평균점을 그리고, 네 칸 아래 받침 면 한 장에 네 자료가 같은 상관계수와 같은 평균·기울기를 넣음. 칸마다 평균점에서 받침으로 선을 내려 네 칸이 한 숫자로 묶임. 요약 통계만 보고 판단하면 안 된다는 것을 보이는 데이터 분석 강의용 그림 | xy | 관계, 분포 | 테마를 바꿔 쓰는 조각 |
 | [`attention-heatmap`](../pieces/attention-heatmap/index.html) | 어텐션 히트맵(낱말 × 낱말) | 행은 지금 읽는 낱말, 열은 참조하는 낱말이다. 가중치가 클수록 칸의 남색이 짙다. 강조한 행과 열이 만나는 칸은 높이와 폭을 넓혀 가중치를 크게 표시하고, 값이 없는 칸은 비워 둔다. | matrix | 관계, 연결 | 테마를 바꿔 쓰는 조각 |
+| [`base-quadrant-scatter`](../pieces/base-quadrant-scatter/index.html) | 4분면 산점도 | 두 수치로 정한 좌표에 관측점을 놓고 기준선 두 개로 네 영역을 구분하는 산점도 | - | 관계 | 초기 조각 |
+| [`base-surface-3d`](../pieces/base-surface-3d/index.html) | 3차원 표면 | 온도와 시간을 바닥의 두 축에 놓고 각 조건에서 얻는 수율을 연속 표면의 높이로 표시함 | - | 관계 | 초기 조각 |
 | [`bias-variance-tradeoff`](../pieces/bias-variance-tradeoff/index.html) | 복잡도에 따른 두 오차와 합, 가장 낮은 곳에서 올라온 강조 줄기 | 모델 복잡도 단계마다 편향²(아래 면)과 분산(위 면)을 쌓아 두 면의 윗선이 곧 전체 오차가 되게 그린 머신러닝 입문 도해. 두 면은 옅은 톤과 가는 테, 합 곡선은 단계마다 흰 고리 마디. 편향² 면은 오른쪽으로 얇아지고 분산 면은 두꺼워져 합이 U자를 그리고, 합이 가장 낮은 단계에서만 강조 줄기가 위로 올라와 골짜기 위 작은 받침 면 안에 가장 낮은 전체 오차와 단계를 넣음. 면 이름은 한글 풀이를 면 안에, 편향²·분산 용어는 작은 꼬리표. 아래 줄 양 끝에 덜 맞춤·지나치게 맞춤 | xy | 관계, 구성 | 테마를 바꿔 쓰는 조각 |
 | [`bubble-three-measures`](../pieces/bubble-three-measures/index.html) | 크기까지 세 값 | 항목마다 가로·세로 두 값으로 자리를 잡고 원 크기로 셋째 값을 보여, 큰 원 가운데 자리가 튀는 하나를 강조 면 원으로 칠해 그 안에 이름과 크기 값을 넣는 버블 차트 | xy | 관계, 비교 | 테마를 바꿔 쓰는 조각 |
 | [`calibration-curve`](../pieces/calibration-curve/index.html) | 보정 곡선, 대각선에서 가장 먼 구간 강조 | 왼쪽 판은 예측 확률 구간마다 구간 안 예측 평균과 실제 양성 비율을 찍어 이은 보정 곡선, 예측과 실제가 같은 대각선(점선), 곡선과 대각선 사이 옅은 면. 구간마다 점에서 대각선까지 가는 세로선, 대각선에서 가장 먼 구간은 그 세로선만 그라디언트 강조선. 오른쪽 판은 구간마다 실제 − 예측을 0에서 뻗는 가는 선과 끝 마디(롤리팝)로 놓고 가장 먼 구간은 가는 강조 줄기 끝에 붙은 받침 면 안에 차이(%p), 이름에 구간, 딸린 글에 실제 비율을 넣는 모형 진단 차트. 좁은 판은 오른쪽 막대만 | xy | 관계, 편차 | 테마를 바꿔 쓰는 조각 |
@@ -302,7 +322,7 @@
 | 조각 | 이름 | 한 줄 | 데이터 꼴 | 질문 | 갈래 |
 |---|---|---|---|---|---|
 | [`alluvial-membership-shift`](../pieces/alluvial-membership-shift/index.html) | 3-4시점에 걸쳐 무리 소속이 바뀌는 충적도와 끝까지 옮겨 간 무리 하나 | 시점마다 흰 면 + 가는 테 캡슐에 범주를 위에서부터 쌓고(캡슐 길이 = 그 시점 범주 인원), 같은 소속 경로를 밟은 무리마다 시점 사이를 남색 띠로 이음. 띠 굵기는 무리 크기, 그 구간에서 소속을 옮긴 띠는 진하고 머문 띠는 옅음. 끝까지 한 범주로 옮겨 간 무리 하나는 처음부터 끝까지 한 장의 강조 띠로 따라가고, 띠가 곧게 펴진 구간 안에 그 무리 크기와 경로를 넣음. 첫 시점 왼쪽에 범주 이름, 끝 시점 오른쪽에 범주 이름과 인원(넓을 때) | links | 흐름, 추이 | 테마를 바꿔 쓰는 조각 |
-| [`block-funnel-slabs`](../pieces/block-funnel-slabs/index.html) | 폭이 줄어드는 단계 블록 | 단계마다 남은 건수를 왼쪽 블록 폭으로, 빠진 건수를 바닥까지 떨어진 면으로 그리고 가장 크게 빠진 틈 안에 이탈률을 세운다. | steps | 흐름, 비교 | 블록 포스터 |
+| [`block-funnel-slabs`](../pieces/block-funnel-slabs/index.html) | 단계별 막대와 전환율 위에 최대 이탈률을 붙인 깔때기 면 | 단계별 남은 건수를 축 있는 막대로 그리고 막대 사이에 전환율을 적은 뒤, 가장 크게 빠진 구간의 이탈률을 아래 숫자로 세운다. | steps | 흐름, 비교 | 블록 포스터 |
 | [`chord-exchange`](../pieces/chord-exchange/index.html) | 그룹 간 주고받은 양 | 그룹마다 바깥 고리에 나간 양만큼 호를 두고 그룹 쌍마다 양 끝 폭이 방향별 양인 띠로 잇되, 가장 굵은 쌍을 타원 판의 왼쪽·오른쪽 끝에 마주 놓아 판을 가로지르는 강조 띠 안에 쌍 합계를, 양 끝 호 위에 방향별 값을 넣는 코드 다이어그램 | links | 흐름, 연결 | 테마를 바꿔 쓰는 조각 |
 | [`cone-funnel-select-one`](../pieces/cone-funnel-select-one/index.html) | 선별 원뿔 | 후보 음원이 심사 기준을 거쳐 하나의 안내음으로 좁혀지는 과정 | category-value | 흐름, 분포 | 덱 인포그래픽 |
 | [`container-agent-tools`](../pieces/container-agent-tools/index.html) | 묶음 → 실행자 → 도구 | 음원 묶음을 받은 편집기가 작업에 맞는 도구를 고르는 흐름 | links | 흐름, 연결 | 덱 인포그래픽 |
@@ -339,12 +359,14 @@
 
 <a id="connection"></a>
 
-## 연결 · Connection (12)
+## 연결 · Connection (14)
 
 | 조각 | 이름 | 한 줄 | 데이터 꼴 | 질문 | 갈래 |
 |---|---|---|---|---|---|
 | [`adjacency-matrix`](../pieces/adjacency-matrix/index.html) | 노드 × 노드 칸 | 노드를 같은 영역끼리 이웃하게 정렬해 노드 × 노드 칸을 짙기와 칸 안 값으로 칠하고, 대각선 밖 짙은 칸 덩어리를 강조 면으로 덮은 뒤 옅은 깔때기로 오른쪽 확대 면에 이어 덩어리 칸 값과 합계를 크게 넣는 인접 행렬 | matrix | 연결 | 테마를 바꿔 쓰는 조각 |
 | [`arc-ordered-links`](../pieces/arc-ordered-links/index.html) | 한 줄 노드 위 호 | 순서가 있는 노드를 한 줄에 놓고 의존을 반타원 호로 잇되, 가장 멀리 건너뛴 의존 하나를 속이 찬 큰 돔으로 세워 꼭대기에 값과 두 끝 이름을 넣는 호 다이어그램. 나머지 호는 건너뛴 거리만큼 높고 값만큼 굵음 | links | 연결 | 테마를 바꿔 쓰는 조각 |
+| [`base-edge-bundling`](../pieces/base-edge-bundling/index.html) | 엣지 번들링 | 문서 간 참조선을 업무 분류의 공통 가지를 따라 묶어 그린다. | - | 연결 | 초기 조각 |
+| [`base-hive-plot`](../pieces/base-hive-plot/index.html) | 업무 유형과 처리 단계별 작업 연결 | 작업 유형마다 축을 두고 같은 기준으로 점을 정렬해 유형 사이의 연결을 보이는 도해 | - | 연결 | 초기 조각 |
 | [`bipartite-usage`](../pieces/bipartite-usage/index.html) | 누가 무엇을 쓰나, 위아래 이분 사용 지도 | 위 줄에 쓰는 쪽(사람·팀) 흰 칸, 아래 줄에 쓰이는 쪽(도구) 흰 칸을 두고 그 사이를 쓴 횟수만큼 굵은 띠로 잇는 다대다 사용 지도. 칸 폭은 합계. 가장 많은 쪽이 쓰는 도구 하나만 강조 받침으로 칠하고 그 안에 합계·쓰는 쪽 수·몫. 그리로 들어오는 띠는 옅은 강조 그라디언트로 모든 칸에서 한 곳으로 모이는 모양이 보이고, 나머지 띠는 남색을 아주 옅게 겹침 | links | 연결, 관계 | 테마를 바꿔 쓰는 조각 |
 | [`ego-network-rings`](../pieces/ego-network-rings/index.html) | 중심에서 몇 단계 떨어졌나, 동심 띠 자아 네트워크 | 흰 고리 마디의 크기는 연결 수를, 중심에서 떨어진 띠는 촌수를 나타낸다. 오른쪽 강조 마디에는 연결 수가 표시되고 그 마디로 들어오는 관계 하나가 강조된다. | links | 연결, 관계 | 테마를 바꿔 쓰는 조각 |
 | [`er-diagram`](../pieces/er-diagram/index.html) | 개체 상자 + 관계 차수 | 데이터 표를 머리 띠와 열 목록이 든 상자로, 표 사이 관계를 선으로 잇는 개체 관계도. 강조 표 하나를 판 높이 60% 강조 면으로 가운데 세워 그 안에 열 목록과 행 수를 넣고, 이웃 표는 좌우 열에, 이웃의 이웃은 같은 열에 붙임. 관계선은 맞물린 키 열 줄에서 나가고 선 끝마다 까마귀발 기호와 차수(1·N) 알약. 강조 표에 닿는 선과 알약만 강조색 | links | 연결, 과정·구조 | 테마를 바꿔 쓰는 조각 |
@@ -358,12 +380,13 @@
 
 <a id="hierarchy"></a>
 
-## 위계 · Hierarchy (23)
+## 위계 · Hierarchy (24)
 
 | 조각 | 이름 | 한 줄 | 데이터 꼴 | 질문 | 갈래 |
 |---|---|---|---|---|---|
 | [`arch-dome-environment`](../pieces/arch-dome-environment/index.html) | 아치 안의 두뇌 | 외부 관측망을 연결한 온실 제어실 안에서 생육 제어핵과 도구의 연결을 보여 줌 | blocks | 위계, 과정·구조 | 덱 인포그래픽 |
-| [`block-pyramid-levels`](../pieces/block-pyramid-levels/index.html) | 층 넓이 = 인원인 피라미드 | 위계 단계를 위에서부터 쌓고 층 너비를 인원에 맞춰 조직의 모양과 가장 두꺼운 층을 보여 준다. | category-value | 위계, 구성 | 블록 포스터 |
+| [`base-pyramid`](../pieces/base-pyramid/index.html) | 피라미드 다이어그램 | 삼각형을 가로로 여러 층으로 나누고 층마다 이름을 적어 아래가 넓고 위가 좁은 위계를 보이는 도해 | - | 위계 | 초기 조각 |
+| [`block-pyramid-levels`](../pieces/block-pyramid-levels/index.html) | 직급 순서 가로 막대와 비교 층 기준선 | 위계 단계를 위에서부터 가로 막대로 쌓고 비교 층 기준선을 그어 강조 층이 얼마나 넘는지 보이며, 오른쪽 단에 그 인원을 숫자로 세운다. | category-value | 위계, 순위 | 블록 포스터 |
 | [`circle-packing`](../pieces/circle-packing/index.html) | 원 안 원 | 묶음 원(계열사) 안에 항목 원(사업부)을 값 넓이대로 맞닿게 쌓고, 묶음 원들을 넓은 판에 가로로 맞물려 놓는 원 묶음 그림. 결론 항목 원(기본: 가장 큰 자식 원)만 강조 면으로 칠해 그 안에 이름·근거·값을, 그 원이 든 묶음 원은 옅은 강조 면으로, 묶음 이름은 원 윗변을 따라 휘어 쓰고 나머지 원은 들어갈 때만 이름과 값을 넣음 | tree | 위계, 구성 | 테마를 바꿔 쓰는 조각 |
 | [`cluster-dendrogram`](../pieces/cluster-dendrogram/index.html) | 병합 거리 나무 | 행동 표본이 세 무리로 갈리는 절단 거리 | tree | 위계 | 테마를 바꿔 쓰는 조각 |
 | [`decision-tree-leaves`](../pieces/decision-tree-leaves/index.html) | 건수가 흐르는 결정 나무와 잎 점 무리 | 맨 위 뿌리 질문에서 아래로 예·아니오 갈래가 퍼지는 결정 나무. 질문은 흰 알약 안에 쓰고, 갈래 굵기와 짙기가 그 길을 지난 건수라 양이 어디로 쏠리는지 보이며, 예·아니오는 갈래 가운데 작은 알약. 맨 아래 잎 줄은 결론 이름·건수와 건수만큼의 점 무리. 가장 많은 건이 떨어진 잎 하나만 강조 면으로 칠해 그 안에 건수를 넣고, 뿌리에서 그 잎으로 들어가는 갈래만 강조색 | tree | 위계, 흐름 | 테마를 바꿔 쓰는 조각 |
@@ -388,10 +411,14 @@
 
 <a id="spatial"></a>
 
-## 공간 · Spatial (10)
+## 공간 · Spatial (14)
 
 | 조각 | 이름 | 한 줄 | 데이터 꼴 | 질문 | 갈래 |
 |---|---|---|---|---|---|
+| [`base-contour-map`](../pieces/base-contour-map/index.html) | 두 봉우리 주변의 지형 높이 | 높이가 같은 지점을 닫힌 곡선으로 이어 지형의 높이와 경사를 나타낸 지도 | - | 공간 | 초기 조각 |
+| [`base-dot-density-map`](../pieces/base-dot-density-map/index.html) | 점 밀도 지도 | 구역별 총량을 일정 수량 단위의 점으로 바꾸어 공간 분포를 나타내는 지도 | - | 공간 | 초기 조각 |
+| [`base-flow-map`](../pieces/base-flow-map/index.html) | 흐름 지도 | 가상 구역의 거점 간 운송 방향을 화살표로, 운송 건수를 선 굵기로 나타낸다. | - | 공간 | 초기 조각 |
+| [`base-heat-density-map`](../pieces/base-heat-density-map/index.html) | 밀도 지도 | 요청 위치마다 매끄러운 밀도 함수를 더해 가상 구역 안에서 요청이 모이는 곳을 표시함 | - | 공간 | 초기 조각 |
 | [`cartogram-dorling`](../pieces/cartogram-dorling/index.html) | 지역 위치 원, 크기 = 값 | 지역마다 실제 위치 근처에 넓이가 값인 원을 놓고 겹치지 않게 정해진 횟수만큼 밀어 고정 배치한 뒤, 가장 큰 원을 강조 면으로 칠해 그 안에 이름과 값을 넣는 도링 카토그램. 경계 데이터 없이 위경도 한 점씩만 씀 | geo | 공간, 비교 | 테마를 바꿔 쓰는 조각 |
 | [`choropleth-regions`](../pieces/choropleth-regions/index.html) | 시도 육각 단계 색 지도 | 경계 자료 없이 시도 17곳을 같은 크기 육각 칸으로 대략의 자리에 놓고 값을 보기 좋은 경계의 3-5단계로 나눠 단계마다 같은 짙기로 칠한 단계 색 지도. 옆 구간표가 단계별 범위와 시도 수를 알려 주고, 값이 가장 큰 시도 칸을 키워 강조 면으로 칠해 그 안에 이름과 값을 넣음 | geo | 공간, 분포 | 테마를 바꿔 쓰는 조각 |
 | [`floor-zone-map`](../pieces/floor-zone-map/index.html) | 건물·창고 구역 배치 칸 | 건물·창고 평면의 구역 자리(x y w h)를 데이터로 받아 칸을 깔고 통로는 틈으로 남긴 뒤, 값이 많을수록 진하게 칠하고 가장 많은 구역은 강조 면으로 칠해 그 안에 이름과 값을 넣는 구역 배치 칸. 출입구 자리를 아래 변에 표시 | geo | 공간 | 테마를 바꿔 쓰는 조각 |
@@ -409,9 +436,9 @@
 
 | 조각 | 이름 | 한 줄 | 데이터 꼴 | 질문 | 갈래 |
 |---|---|---|---|---|---|
-| [`block-agenda-steps`](../pieces/block-agenda-steps/index.html) | 시간 배분 블록 목차 | 한 회차 강의를 장마다 배정 시간 폭의 계단 블록으로 세우고 지금 장을 노랑 블록과 큰 분 숫자로 짚는다. | intervals | 일정, 구성 | 블록 포스터 |
-| [`block-phase-timeline`](../pieces/block-phase-timeline/index.html) | 분기 폭 단계 블록 | 단계 블록 폭을 기간에 맞춰 이어 붙이고 지금 단계를 노랑으로 세워 마감까지 남은 주를 블록 안에 보인다. | intervals | 일정 | 블록 포스터 |
-| [`block-progress-cover`](../pieces/block-progress-cover/index.html) | 기간 경과 띠 위 진척 띠 | 판 높이를 사업 기간으로 두고 지난 기간 파랑 위에 더 낮은 노랑 진척 띠를 세워 일정 대비 뒤처진 폭을 보인다. | single | 일정, 편차 | 블록 포스터 |
+| [`block-agenda-steps`](../pieces/block-agenda-steps/index.html) | 목차 표와 시간축 구간 막대를 한 줄씩 맞춘 강의 목차 | 왼쪽 목차 표(순서, 장, 시작, 시간)와 오른쪽 시간축 구간 막대를 같은 줄에 맞추고 지금 장 하나만 채워 짚는다. | intervals | 일정, 구성 | 블록 포스터 |
+| [`block-phase-timeline`](../pieces/block-phase-timeline/index.html) | 월 축 위 단계별 가는 막대와 마감까지 남은 주 | 위 전체 폭에 월 축과 단계별 가는 막대, 오늘 선을 깔고 아래에 지금 단계 마감까지 남은 주와 근거 줄을 둔다. | intervals | 일정 | 블록 포스터 |
+| [`block-progress-cover`](../pieces/block-progress-cover/index.html) | 진척률 숫자와 계획선이 있는 부문별 진행 막대 | 전체 진척률을 숫자로 세우고 옆에 기간 경과 목표선이 있는 전체 막대와 부문별 진척·계획 막대를 0~100 축 위에 붙인다. | single | 일정, 편차 | 블록 포스터 |
 | [`day-axis-automation`](../pieces/day-axis-automation/index.html) | 하루 축 배치 | 온실의 야간 자동 작업과 출근 시각을 하나의 시간 눈금에 놓는다. | intervals | 일정 | 덱 인포그래픽 |
 | [`gantt-lanes`](../pieces/gantt-lanes/index.html) | 레인 간트와 오늘선 | 담당 레인마다 기간 막대를 놓고 오늘선 하나와 마일스톤으로 지금 어떤 일이 겹쳐 진행 중인지 보여 주는 일정 차트 | - | 일정 | 초기 조각 |
 | [`gantt-today-progress`](../pieces/gantt-today-progress/index.html) | 오늘 선 대비 진척 채움 | 과제마다 계획 기간을 점선 윤곽 막대로, 실제 진척을 그 안 채움으로 그리고 오늘 선을 세운 간트. 오늘 기준 계획보다 가장 덜 채워진 과제 하나를 굵은 줄로 키워 채움을 강조 면으로, 오늘 계획까지 모자란 틈을 옅은 강조 면으로 칠하고 채움 끝에 진척률을 넣음. 다른 늦은 과제는 모자란 틈만 옅게 칠함 | intervals | 일정, 편차 | 테마를 바꿔 쓰는 조각 |
@@ -431,7 +458,7 @@
 
 <a id="process-and-structure"></a>
 
-## 과정·구조 · Process and structure (69)
+## 과정·구조 · Process and structure (73)
 
 | 조각 | 이름 | 한 줄 | 데이터 꼴 | 질문 | 갈래 |
 |---|---|---|---|---|---|
@@ -440,8 +467,12 @@
 | [`anatomy-split-pieces`](../pieces/anatomy-split-pieces/index.html) | 단계 해부도 | 요청 문장의 각 구절을 문서 필드에 대응시키고 끝에서 항목 수를 셈 | blocks | 과정·구조, 구성 | 덱 인포그래픽 |
 | [`approval-pin-curve`](../pieces/approval-pin-curve/index.html) | 승인 지점이 있는 길 | 상영 시간과 상영관을 검토한 편성안이 책임자의 승인으로 확정되는 과정을 보여 줌 | steps | 과정·구조, 흐름 | 덱 인포그래픽 |
 | [`architecture-components`](../pieces/architecture-components/index.html) | 구성 요소 상자와 연결 | 시스템 구성 요소를 상자로, 호출을 선으로 잇는 구조도. 연결이 모이는 상자 하나를 판 높이 절반이 넘는 강조 면으로 세워 그 안에 들어오는 호출 합을 넣고, 부르는 쪽은 왼쪽 열·불리는 쪽은 오른쪽 열에 층으로 놓음. 상자 높이는 드나드는 호출 합, 선 굵기와 선 위 숫자는 호출 수, DB는 원통 | blocks | 과정·구조, 연결 | 테마를 바꿔 쓰는 조각 |
-| [`block-arrow-steps`](../pieces/block-arrow-steps/index.html) | 화살 꼴 단계 블록 | 맞물린 화살촉으로 진행 순서를 잇고 강조 단계 안에 소요 시간을 크게 담는다. | steps | 과정·구조 | 블록 포스터 |
-| [`block-layer-stack`](../pieces/block-layer-stack/index.html) | 층 높이 = 몫인 구조 블록 | 서비스 구조를 위에서 아래로 층으로 쌓고 층 높이로 비용 몫을 나눠, 가장 두꺼운 노랑 층에 몫을 크게 넣는다. | blocks | 과정·구조, 구성 | 블록 포스터 |
+| [`base-agenda`](../pieces/base-agenda/index.html) | 목차 장 | 운영 회의의 안건을 논의 순서대로 놓고 각 안건의 시간을 표시한다. | - | 과정·구조 | 초기 조각 |
+| [`base-packet`](../pieces/base-packet/index.html) | 측정 기록 패킷의 48비트 구조 | 비트 위치에 맞춰 필드 경계를 표시한 고정 길이 패킷 도해 | - | 과정·구조 | 초기 조각 |
+| [`base-requirement`](../pieces/base-requirement/index.html) | 요구사항 다이어그램 | 요구사항에 이를 충족하는 구성 요소와 검증하는 시험을 연결한다. | - | 과정·구조 | 초기 조각 |
+| [`base-use-case`](../pieces/base-use-case/index.html) | 유스케이스 다이어그램 | 시스템 바깥의 회원과 경계 안의 기능을 연결해 이용 범위를 표시함 | - | 과정·구조 | 초기 조각 |
+| [`block-arrow-steps`](../pieces/block-arrow-steps/index.html) | 단계 열과 시간축 막대를 잇는 처리 단계 | 단계 열을 판 전체 폭에 늘어놓고 각 단계를 시간축 막대의 해당 구간으로 끌어내린 뒤 아래에 한 단계의 처리 시간을 숫자로 세운다. | steps | 과정·구조, 단일 수치 | 블록 포스터 |
+| [`block-layer-stack`](../pieces/block-layer-stack/index.html) | 층 높이로 비용 몫을 나눈 구조 쌓기와 오른쪽 몫 숫자 | 서비스 구조를 0~100% 눈금이 있는 층 쌓기로 그리고 층마다 구성·금액·비중 줄을 붙인 뒤, 가장 두꺼운 층의 몫을 오른쪽 단 숫자로 세운다. | blocks | 과정·구조, 구성 | 블록 포스터 |
 | [`bus-spine-architecture`](../pieces/bus-spine-architecture/index.html) | 공용 띠(버스) 구성도 | 위쪽 구성 요소와 아래쪽 기간 시스템을 하나의 공용 버스로 잇는다. 상자 폭과 남색 실선의 굵기는 하루 교환 건수를 나타내고, 점선은 예외가 생길 때 쓰는 연결이다. 버스에는 위쪽 구성 요소에서 들어오는 건수의 합을 표시한다. | blocks | 과정·구조, 연결 | 테마를 바꿔 쓰는 조각 |
 | [`callout-takeaway-box`](../pieces/callout-takeaway-box/index.html) | 큰 한 줄과 형광펜 구절이 든 핵심 정리 상자 | 옅은 판 위에 종류 표식(시사점·점검·언제 쓰나)과 머리말을 두고, 그 아래 핵심 한 줄을 판 폭 가득 굵게 흘려 써 위계를 세운 요지 상자. 남길 구절 하나만 형광펜처럼 강조 면을 깔고, 딸린 글은 판 아래 작은 네모 표식과 함께 단(넓은 판) 또는 줄(좁은 판)로 둠. 긴 글은 말줄임 없이 줄을 접고 글자를 줄여 넣음 | single | 과정·구조, 개념 비교 | 테마를 바꿔 쓰는 조각 |
 | [`causal-loop-rings`](../pieces/causal-loop-rings/index.html) | 맞물린 원 위 인과 고리, 강화 고리 하나 강조 | 강화·균형 고리를 맞물린 원으로 그린 인과 고리 그림. 두 고리가 함께 쓰는 변수는 두 원이 만나는 점에 놓고 인과선은 원 둘레를 따라 도는 곡선, 선 끝 +/−로 같은·반대 방향, 이중 빗금으로 늦은 영향. 계속 커지는 강화 고리만 짙은 선이고 그 안의 가는 회전 화살 띠(강조 면)가 한 바퀴마다 커지는 배수를 감쌈. 균형 고리는 옅은 가는 선과 가는 테 회전 화살 | links | 과정·구조, 연결 | 테마를 바꿔 쓰는 조각 |
@@ -507,12 +538,18 @@
 
 <a id="concept-comparison"></a>
 
-## 개념 비교 · Concept comparison (31)
+## 개념 비교 · Concept comparison (37)
 
 | 조각 | 이름 | 한 줄 | 데이터 꼴 | 질문 | 갈래 |
 |---|---|---|---|---|---|
-| [`block-quadrant-areas`](../pieces/block-quadrant-areas/index.html) | 칸 넓이 = 항목 수 2×2 | 두 기준으로 나눈 네 칸의 넓이를 항목 수에 맞추고 한 칸의 수를 크게 강조한다. | matrix | 개념 비교, 구성 | 블록 포스터 |
-| [`block-two-option-verdict`](../pieces/block-two-option-verdict/index.html) | 두 대안 반 판, 고른 쪽 노랑 | 판을 비스듬히 둘로 갈라 고른 대안을 더 넓은 노랑 반 판에 세우고 대안마다 핵심 수치 1개와 차이를 보인다. | options | 개념 비교 | 블록 포스터 |
+| [`base-bcg-matrix`](../pieces/base-bcg-matrix/index.html) | BCG 매트릭스 | 시장 성장률과 상대 시장점유율에 따라 사업을 네 유형으로 나누는 포트폴리오 도해 | - | 개념 비교 | 초기 조각 |
+| [`base-business-model-canvas`](../pieces/base-business-model-canvas/index.html) | 공구 대여점의 사업 모델 | 가치 제안을 중심으로 고객과 운영, 비용과 수익을 아홉 칸에 정리한 사업 모형 | - | 개념 비교 | 초기 조각 |
+| [`base-cynefin`](../pieces/base-cynefin/index.html) | 커네빈 | 인과관계가 드러나는 방식에 따라 의사결정 맥락과 대응 순서를 구분하는 도해 | - | 개념 비교 | 초기 조각 |
+| [`base-five-forces`](../pieces/base-five-forces/index.html) | 5 Forces | 기존 업체 간 경쟁을 중심에 두고 진입자와 대체재의 위협, 공급자와 구매자의 교섭력을 배치한다. | - | 개념 비교 | 초기 조각 |
+| [`base-harvey-ball`](../pieces/base-harvey-ball/index.html) | 하비볼 | 각 보관 방식이 기준을 충족하는 정도를 다섯 단계의 원으로 나타냄 | - | 개념 비교 | 초기 조각 |
+| [`base-risk-matrix`](../pieces/base-risk-matrix/index.html) | 리스크 매트릭스 | 발생 가능성과 영향도가 만나는 칸에 위험 요인을 배치함 | - | 개념 비교 | 초기 조각 |
+| [`base-swot`](../pieces/base-swot/index.html) | SWOT | 공방 운영의 내부 강점과 약점, 외부 기회와 위협을 네 칸에 배치함 | - | 개념 비교 | 초기 조각 |
+| [`block-two-option-verdict`](../pieces/block-two-option-verdict/index.html) | 두 대안 대칭 숫자와 같은 축 누계 막대 | 두 대안의 총액을 1-6단과 7-12단에 대칭으로 세우고 아래 같은 축 위에 기간별로 나눈 두 막대와 차이 칸을 둔다. | options | 개념 비교, 비교 | 블록 포스터 |
 | [`blocked-input-gate`](../pieces/blocked-input-gate/index.html) | 넣지 말 것 차단 | 개인정보가 상담 메모에 닿기 전 같은 차단 막대에서 멈춘다. | options | 개념 비교, 과정·구조 | 덱 인포그래픽 |
 | [`branch-rails-diverge`](../pieces/branch-rails-diverge/index.html) | 갈라지는 두 레일 | 같은 입고 절차가 건조 상태에서 갈라져 서로 다른 보관 시점으로 이어짐 | tree | 개념 비교, 흐름 | 덱 인포그래픽 |
 | [`columnar-vs-row-store`](../pieces/columnar-vs-row-store/index.html) | 같은 표를 행 순서·열 순서로 이어 붙인 띠 두 줄과 한 열 집계가 읽는 칸 | 같은 표를 저장 순서대로 이어 붙인 띠 두 줄(행 저장, 열 저장)을 칸 하나 = 값 하나로 그리고 흰 칸과 가는 테로 그린 저장 구조 도해. 행 저장 띠에서는 집계할 열의 값(옅은 강조 칸)이 띠 곳곳에 흩어져 모든 칸을 읽고, 열 저장 띠에서는 그 열이 한 덩어리라 그 네 칸만 강조 표식으로 칠하고 이어 붙은 받침 면에 읽는 칸 수와 합계를 넣음. 건너뛰는 칸은 점선 테. 넓은 판은 왼쪽에 원래 표 | matrix | 개념 비교, 과정·구조 | 테마를 바꿔 쓰는 조각 |
@@ -545,12 +582,14 @@
 
 <a id="single-number"></a>
 
-## 단일 수치 · Single number (15)
+## 단일 수치 · Single number (17)
 
 | 조각 | 이름 | 한 줄 | 데이터 꼴 | 질문 | 갈래 |
 |---|---|---|---|---|---|
-| [`block-cover-number`](../pieces/block-cover-number/index.html) | 판 밖으로 잘린 거대 숫자 표지 | 연간 실적을 노랑 면 아래로 살짝 잘리는 대형 숫자로 제시한다. | single | 단일 수치 | 블록 포스터 |
-| [`block-kpi-fill`](../pieces/block-kpi-fill/index.html) | 지표 블록 높이를 달성만큼 채움 | 지표마다 칸 높이를 목표로 두고 달성률만큼 채워 덜 찬 지표 하나를 넓은 노랑 칸으로 세운다. | category-value | 단일 수치, 편차 | 블록 포스터 |
+| [`base-progress-bar`](../pieces/base-progress-bar/index.html) | 진행 막대 | 전체 목표 길이 가운데 완료한 비율만큼을 채운 가로 막대 | - | 단일 수치 | 초기 조각 |
+| [`block-cover-number`](../pieces/block-cover-number/index.html) | 결론 문장과 누계 추이를 붙인 표지 숫자 | 결론 문장 아래 연간 실적 숫자를 세우고 옆에 월별 누계 선과 기준선을 축과 함께 붙인다. | single | 단일 수치, 추이 | 블록 포스터 |
+| [`block-kpi-fill`](../pieces/block-kpi-fill/index.html) | 목표선이 있는 진행 막대와 미달 지표 달성률 숫자 | 지표마다 달성률을 목표 100% 점선이 있는 진행 막대와 실적·목표 열로 보이고, 가장 덜 찬 지표의 달성률을 왼쪽 단 숫자로 세운다. | category-value | 단일 수치, 편차 | 블록 포스터 |
+| [`block-target-fill`](../pieces/block-target-fill/index.html) | 달성률 숫자와 목표선이 있는 분기 진행 막대 | 달성률 숫자와 근거 줄을 위에 두고 아래 전체 폭 막대에 기간별 실적을 채워 쌓은 뒤 남은 양을 점선 칸, 목표를 세로선으로 표시한다. | single | 단일 수치, 편차 | 블록 포스터 |
 | [`document-pile-scale`](../pieces/document-pile-scale/index.html) | 문서 더미 규모 | 가상 문서를 부채처럼 펼치고 앞표지 하단에 전체 분량을 표시함 | single | 단일 수치 | 덱 인포그래픽 |
 | [`evidence-capture-highlight`](../pieces/evidence-capture-highlight/index.html) | 원문 캡처 위 강조 상자와 확대 판 | 왼쪽에 원문 쪽(캡처 이미지, 없으면 조각이 그린 가상 논문·문서·도구 화면 모양)을 두고 근거가 적힌 자리에 강조 상자 1개를 침. 원문 쪽은 흰 종이에 가는 잉크 글줄, 근거 자리는 남색 테 상자. 상자 위·아래 끝에서 가는 남색 선 두 줄이 오른쪽 확대 카드(흰 면 상자, 확대한 표 줄)의 근거 줄로 이어지고, 그 줄에 이름과 숫자 면(강조색은 이 면 하나) 하나. 카드 옆에 읽는 법 한 줄 | single | 단일 수치 | 테마를 바꿔 쓰는 조각 |
 | [`gauge-arc-target`](../pieces/gauge-arc-target/index.html) | 반원 호 채움 + 목표 눈금 | 가는 반원 트랙에 값까지 찬 호만 조금 두꺼운 강조 선으로 긋고, 값에서 목표까지 남은 틈은 점선 호, 목표 자리에는 호를 가로지르는 눈금과 목표값을 둔 바늘 없는 게이지. 값은 호 안쪽 가운데에 크게, 위에 이름과 목표까지 남은 차이 | single | 단일 수치, 편차 | 테마를 바꿔 쓰는 조각 |
@@ -571,13 +610,13 @@
 
 | 예시 | 종류 | 루트 | 테마 | 이름 | 한 줄 |
 |---|---|---|---|---|---|
-| [`dashboard-finance-budget`](../examples/dashboard-finance-budget/index.html) | dashboard | [`dashboard`](routes.md#dashboard) | `news` | 제조사 재무팀 월 예산 집행 대시보드 | 가상 자동차 부품 제조사 재무팀의 11월 예산 집행 화면. 결론 제목과 기간·누계·부문 필터 아래 지표 띠 5칸(11월 집행액, 누계 집행액, 누계 집행률, 미달 부서, 남은 예산, 계획 대비 1줄과 스파크)을 두고, 계획 윤곽 위 부서별 누계 실적 막대를 주인공으로 미달이 가장 큰 설비투자를 진분홍 면으로, 부서별 누계 집행률 11개월 흐름 표를 차분 모드 보조로 둔 흰 판 보도 그래픽 화면. |
-| [`dashboard-marketing-channels`](../examples/dashboard-marketing-channels/index.html) | dashboard | [`dashboard`](routes.md#dashboard) | `glow` | 구독 앱 마케팅팀 월간 유입·전환 대시보드 | 가상 구독 앱 마케팅팀의 2026년 11월 화면. 결론 제목과 기간·채널·기기 필터 아래 지표별 세로 열 3개(신규 설치, 유료 전환율, CAC)를 같은 폭으로 세우고, 열마다 머리 숫자와 작년 대비 1줄, 12개월 막대 스파크, 올해·작년 겹침 선, 채널별 롤리팝을 같은 자리에 둠. CAC 열만 빛나는 강조로 세우고, 나머지 칸은 차분 모드로 낮춤. 아래 줄에 11월 전환 단계 세로 단 깔때기와 채널별 월 광고비·예산 대비 표를 둔 발광 다크 화면. |
-| [`dashboard-ops-scorecard`](../examples/dashboard-ops-scorecard/index.html) | dashboard | [`dashboard`](routes.md#dashboard) | `news` | 물류 운영 주간 성적표 대시보드 | 가상 물류 회사 운영팀이 매주 보는 흰 지면 성적표. 입고·보관·출고·배송 4개 영역을 한 줄씩 처리량, 핵심 지표, 품질, 12주 추이로 견주고, 목표에 못 미친 배송 정시율을 일별 관리도와 늦은 배송 원인 파레토로 이어서 짚음. |
-| [`dashboard-people-hr`](../examples/dashboard-people-hr/index.html) | dashboard | [`dashboard`](routes.md#dashboard) | `fintech` | 인사팀 분기 인력 현황 대시보드 | 가상 IT 회사 인사팀의 분기 인력 화면. 왼쪽 세로 지표 띠 5칸(재직, 입사, 퇴사, 연환산 이직률, 채용 소요일, 각 칸 비교 1줄과 8분기 스파크) 옆에 2025년 대비 월별 퇴사 묶은 막대를 주인공으로 두고, 근속 구간 × 부서 퇴사 히트맵, 부서별 8분기 퇴사 표, 부서별 채용 계획 달성률로 개발 부문 1-3년차 이탈을 받침. |
-| [`dashboard-sales-pipeline`](../examples/dashboard-sales-pipeline/index.html) | dashboard | [`dashboard`](routes.md#dashboard) | `fintech` | B2B 소프트웨어 영업팀 분기 대시보드 | 가상 B2B 소프트웨어 회사 영업팀의 3분기 화면. 결론 제목과 기간·부문 필터 아래 지표 띠 4칸(신규 계약액, 계약 건수, 평균 계약액, 성사율, 전년 동기 비교와 6분기 막대)을 두고, 누적 실적 대 연간 계획 선을 주인공으로, 부문별 전년 대비 막대, 영업 단계 세로 단 깔때기, 운영 지표 6분기 표를 차분 모드 보조로 둔 흰 판 핀테크 화면. |
-| [`dashboard-support-queue`](../examples/dashboard-support-queue/index.html) | dashboard | - | - | 고객지원 오늘의 문의 흐름 대시보드 | 가상 구독 서비스 고객지원팀이 매일 보는 어두운 운영 화면. 결론 문장과 KPI 줄 아래 문의 흐름 생키를 주인공으로 두고 분류별 해결률, 첫 응답 시간 분포, 시간대별 접수량을 보조로 둠. |
-| [`dashboard-support-sla`](../examples/dashboard-support-sla/index.html) | dashboard | [`dashboard`](routes.md#dashboard) | `glow` | 쇼핑몰 고객센터 주간 응답 기한 대시보드 | 가상 쇼핑몰 고객센터의 한 주 첫 응답 기한(4시간)을 보는 발광 다크 화면. 결론 제목과 필터 칩, 전주 대비와 8주 스파크가 붙은 지표 띠 5칸 아래 기한선이 그어진 첫 응답 시간 분포를 주인공으로 두고, 요일·시각별 기한 넘김 히트맵, 문의 유형 트리맵, 접수 경로별 준수율 8주 표로 어디서 넘겼는지 따라감. |
+| [`dashboard-finance-budget`](../examples/dashboard-finance-budget/index.html) | dashboard | [`dashboard`](routes.md#dashboard) | `mono` | 제조사 재무팀 월 예산 집행 대시보드 | 가상 자동차 부품 제조사 재무팀의 11월 비용 예산 통제 화면. 머리에 결론 제목, 갱신 시각·원장 마감·예산 버전·통화 단위, 드롭다운 필터 6개를 두고, 당월·누계·연간 숫자 줄(실적·예산·차이·집행률), 월별 실적 채움과 예산 윤곽과 12월 전망 빗금 막대 아래 같은 x축 차이 막대, 계정별 누계 차이 다리 그림, 비용센터 7곳의 당월·누계·연간 실무 표를 흑백으로 놓음. 예산 초과는 검정 채움과 +, 예산 이내는 회색과 −. ?theme=blue 면 당월 실적 막대 1곳만 블루. |
+| [`dashboard-marketing-channels`](../examples/dashboard-marketing-channels/index.html) | dashboard | [`dashboard`](routes.md#dashboard) | `mono` | 구독 앱 마케팅팀 월간 유입·전환 대시보드 | 가상 구독 앱 마케팅팀의 2026년 11월 채널 성과 화면. 머리에 결론 제목, 기준 기간·데이터 기준·갱신 시각·귀속 기준, 드롭다운 필터 6개를 두고, 광고비에서 설치·가입·체험·유료 구독·CAC까지 단계 순 숫자 줄(예산·목표·전월·작년 대비), 전체와 채널 5개의 월 CAC 작은 그림 여러 개(한 축척, 목표 점선, 작년 눈금), 광고비 몫 대 유료 고객 몫 기울기 그림, 채널별 광고비·유입·전환·CAC 실무 표를 흑백으로 놓음. 목표 초과와 몫 손실은 검정·▲, 나머지는 회색. ?theme=blue 면 숏폼 광고 선 1곳만 블루. |
+| [`dashboard-ops-scorecard`](../examples/dashboard-ops-scorecard/index.html) | dashboard | [`dashboard`](routes.md#dashboard) | `fintech` | 물류 운영 주간 성적표 대시보드 | 가상 물류회사 물류운영팀이 매주 보는 흑백 성적표. 머리에 기준 기간·갱신 시각과 드롭다운 필터 6개, OTIF·OT·IF·출고·실패·리드타임 지표 줄, 4주 일별 출고와 OTIF 목표 대비 차이, 운송사별 OTIF, 노선별 실적·목표·차이 표, 실패 사유를 한 화면에 둠. 그림은 조각 대신 파일 안 SVG로 그림. |
+| [`dashboard-people-hr`](../examples/dashboard-people-hr/index.html) | dashboard | [`dashboard`](routes.md#dashboard) | `mono` | 인사팀 분기 인력 현황 대시보드 | 가상 IT 회사 인사팀이 분기마다 보는 흑백 인력 화면. 머리에 결론 제목, 기준 기간·인원 기준·갱신 시각과 드롭다운 필터 6개를 두고, 연환산 이직률·퇴사·1-3년차 퇴사·입사·재직·채용 소요일 지표 줄, 24개월 월별 입사(위)·퇴사(아래) 막대와 같은 x축의 분기 연환산 이직률·목표 점선, 근속 구간별 퇴사 비중 막대와 재직 비중 눈금, 팀 10곳의 인원 변동·이직률 목표 대비 차이·퇴사 근속 표, 팀별 입사 채움 막대와 채용 계획 윤곽을 한 화면에 놓음. 목표 초과와 계획 미달은 검정 채움과 ▲▼. ?theme=blue 면 이직률 지표 칸 1곳만 블루. 그림은 조각 대신 파일 안 SVG. |
+| [`dashboard-sales-pipeline`](../examples/dashboard-sales-pipeline/index.html) | dashboard | [`dashboard`](routes.md#dashboard) | `mono` | B2B 소프트웨어 영업팀 분기 대시보드 | 가상 B2B 소프트웨어 회사 영업본부의 4분기 파이프라인 리뷰 화면, 12월 14일 기준. 머리에 결론 제목, CRM 기준 시각·갱신·남은 일수와 드롭다운 필터 6개를 두고, 분기 목표 대비 계약 완료 채움·확정 예상 빗금·가능 윤곽·목표 눈금 막대와 커버리지·계약 건수·성사율·영업 주기 숫자 줄, 영업팀 5곳의 목표·완료·확정·예측·차이 실무 표(칸 안 같은 막대), 단계별 전환율 대 지난 4개 분기 평균 눈금, 주별 계약 완료와 남은 3주 마감 예정 막대와 목표까지 필요한 주당 금액 점선, 12월 마감 예정 기회 14건 표(연기 횟수·단계 체류일)를 흑백으로 놓음. 미달은 검정 채움·굵은 글씨·▼. ?theme=blue 면 예측 차이 숫자 1곳만 블루. |
+| [`dashboard-support-queue`](../examples/dashboard-support-queue/index.html) | dashboard | [`dashboard`](routes.md#dashboard) | `mono` | 고객지원 일일 대기열과 처리량 대시보드 | 가상 구독 서비스 회사 고객지원팀이 하루 마감에 보는 흑백 대기열 화면. 머리에 결론 제목, 기준 시간·갱신 시각·비교일과 드롭다운 필터 6개, 미결·접수·처리·첫 응답 대기·첫 응답 전 대기·시간당 처리 지표 줄을 두고, 시간대별 접수·처리 막대 아래 같은 x축으로 시간대 끝 미결 막대와 전주 같은 요일 선, 첫 응답 대기 시간 분포(중앙값·P90 기준선, 전주 선), 상담원 12명의 시간당 처리 실적·목표·차이 표, 문의 분류·접수 경로별 이월·접수·처리·미결 표와 미결 경과 시간 막대를 한 화면에 놓음. 미결이 늘어난 시간대와 목표 미달은 검정 채움과 ▼. ?theme=blue 면 미결이 늘어난 시간대 막대만 블루. 그림은 조각 대신 파일 안 SVG. |
+| [`dashboard-support-sla`](../examples/dashboard-support-sla/index.html) | dashboard | [`dashboard`](routes.md#dashboard) | `mono` | 쇼핑몰 고객센터 주간 SLA 대시보드 | 가상 쇼핑몰 고객센터의 한 주 SLA를 보는 흑백 실무 화면. 결론 제목, 기준·갱신 시각, 드롭다운 필터 6개, 첫 응답·해결 준수율과 목표·차이·위반 건 숫자 줄 아래 12주 준수율 추이와 목표선, 접수 요일별 첫 응답 위반, 등급·채널별 준수율 점 그림, 초과 시간 긴 순 위반 건 표를 둠. |
 | [`deck-analysis`](../examples/deck-analysis/index.html) | deck | [`analysis`](routes.md#analysis) | `news` | 분석 보고서 덱: 배달 앱 첫 주문 고객의 재주문 이탈 원인 | 가상 배달 앱의 9월 첫 주문 고객 48,000명을 발견, 분포, 관계, 원인, 묶음 비교, 방법 주석 6장으로 따라가 첫 주문 지연과 배차 대기가 재주문 이탈을 가른다는 결론을 근거와 함께 보이는 보도 그래픽 톤 덱. |
 | [`deck-exec-report`](../examples/deck-exec-report/index.html) | deck | [`exec-report`](routes.md#exec-report) | `fintech` | 임원 실적 보고 덱: 가상 구독 서비스 2026년 3분기 | 가상 구독 서비스의 3분기 실적을 표지, 핵심 지표, 매출, 구독자, 목표 대비, 해지 원인, 결정 요청 7장으로 이은 임원 보고 덱. 모든 장이 같은 판(결론 제목, 지표·단위 부제, 왼쪽 조각 1개, 오른쪽 근거 글, 각주와 쪽 표기)이고 숫자는 데이터 블록 한 곳에서 계산해 장끼리 맞춤. |
 | [`deck-how-it-works`](../examples/deck-how-it-works/index.html) | deck | - | - | 구조와 과정 설명 덱: 도서관 예약 대출 서비스 | 가상 도서관의 예약 대출 서비스를 흐름, 구조, 요청 순서, 담당 넘김, 방식 비교, 도입 일정 순서로 7장에 풀어 처음 듣는 사람이 장마다 한 가지씩 이해하게 한 덱. |

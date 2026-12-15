@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>base-control-chart</title>
+<script>(function(){var q=new URLSearchParams(location.search),h=document.documentElement;['embed','bare','static'].forEach(function(k){if(q.get(k)==='1')h.setAttribute('data-'+k,'');});var t=q.get('theme');if(t)h.setAttribute('data-theme',t);})();</script>
+<style>
+:root{--bg:#F4F4F2;--ink:#111111;--muted:#6B6B6B;--accent:#111111;--surface:#FFFFFF;--hair:#D9D9D9;--line:1px;--font:"Pretendard Variable","Pretendard","Noto Sans CJK KR",system-ui,sans-serif}
+html[data-theme="blue"]{--bg:#F6F9FC;--ink:#0A2540;--muted:#5E6E84;--accent:#1F4FE0;--hair:#D3DCE8}
+*{box-sizing:border-box;margin:0}html,body{height:100%;overflow:hidden;background:var(--bg)}
+body{font-family:var(--font);color:var(--ink)}
+.stage{position:absolute;inset:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:56px 64px 40px;background:var(--bg)}
+html[data-embed] .stage{padding:20px 22px 16px}
+html[data-bare] .head,html[data-bare] .foot{display:none}
+html[data-bare] .stage{grid-template-rows:minmax(0,1fr);padding:14px}
+.kicker{font-size:16px;color:var(--muted)}
+.title{margin-top:8px;font-size:38px;font-weight:600;letter-spacing:-.025em;line-height:1.2}
+html[data-embed] .title{font-size:20px}html[data-embed] .kicker{font-size:12px}
+.head{margin-bottom:28px}html[data-embed] .head{margin-bottom:12px}
+.plot{position:relative;min-height:0;min-width:0}
+.plot>#chart{position:absolute;inset:0}
+.foot{margin-top:18px;font-size:13px;color:var(--muted)}html[data-embed] .foot{margin-top:8px;font-size:11px}
+</style>
+
+<script data-tokens-override>(function(){try{var m=location.hash.match(/data=([^&]+)/);if(!m)return;var o=JSON.parse(decodeURIComponent(m[1]));if(o&&o.tokens)for(var k in o.tokens)document.documentElement.style.setProperty(k,o.tokens[k]);}catch(e){}})();</script>
+</head><body>
+<main class="stage"><header class="head"><p class="kicker" id="k"></p><h1 class="title" id="t"></h1></header><div class="plot"><div id="chart"></div></div><footer class="foot" id="n"></footer></main>
+<script type="application/json" id="data">{"kicker":"충전 공정","title":"14회차 충전량이 관리 상한을 초과","note":"기준 공정 평균 50g, 표준편차 1g에서 정한 3시그마 관리 한계. 예시 데이터","center":50,"upper":53,"lower":47,"values":[49,50,51,50,49,48,50,51,52,50,49,50,52,54,51,50,49,48,50,51]}</script>
+<script>
+window.Piece = (function () {
+  function rgb(css) { var cv = document.createElement('canvas'); cv.width = cv.height = 1; var x = cv.getContext('2d'); x.fillStyle = css; x.fillRect(0, 0, 1, 1); var p = x.getImageData(0, 0, 1, 1).data; return '#' + [p[0], p[1], p[2]].map(function (v) { return v.toString(16).padStart(2, '0'); }).join(''); }
+  function probe(v) { var i = document.createElement('i'); i.style.color = v; document.body.appendChild(i); var c = getComputedStyle(i).color; i.remove(); return rgb(c); }
+  var P = {
+    data: function () { var d = JSON.parse(document.getElementById('data').textContent); try { var m = location.hash.match(/data=([^&]+)/); if (m) { var o = JSON.parse(decodeURIComponent(m[1])); for (var k in o) if (k !== 'tokens') d[k] = o[k]; } } catch (e) {} return d; },
+    /* CSS 변수 색을 #rrggbb 로 */
+    tok: function (name) { return probe('var(' + name + ')'); },
+    /* 토큰 두 개를 섞은 색. pct 는 a 의 비율 */
+    mix: function (a, b, pct) { return probe('color-mix(in srgb, var(' + a + ') ' + pct + '%, var(' + b + '))'); },
+    /* 계열 색 n단: 첫 단은 --accent, 뒤로 갈수록 바탕 쪽으로 옅어지는 회색 */
+    ramp: function (n) { var o = [P.tok('--accent')]; for (var i = 1; i < n; i++) { var pct = Math.round(62 - (i - 1) * (44 / Math.max(1, n - 2 || 1))); o.push(P.mix('--ink', '--bg', Math.max(16, pct))); } return o; },
+    font: function () { return getComputedStyle(document.documentElement).getPropertyValue('--font').trim(); },
+    isStatic: function () { return document.documentElement.hasAttribute('data-static') || matchMedia('(prefers-reduced-motion: reduce)').matches; },
+    isEmbed: function () { return document.documentElement.hasAttribute('data-embed'); },
+    el: function () { return document.getElementById('chart'); },
+    size: function () { var r = P.el().getBoundingClientRect(); return { w: Math.round(r.width), h: Math.round(r.height), narrow: r.width < 520 }; },
+    onResize: function (fn) { var t; addEventListener('resize', function () { clearTimeout(t); t = setTimeout(fn, 120); }); }
+  };
+  return P;
+})();
+</script>
+
+<script>
+(function () {
+  var D = Piece.data();
+  document.getElementById('k').textContent = D.kicker || ''; document.getElementById('t').textContent = D.title || ''; document.getElementById('n').textContent = D.note || '';
+function canvas(title) {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('viewBox', '0 0 360 220');
+  svg.setAttribute('width', '100%');
+  svg.setAttribute('height', '100%');
+  svg.setAttribute('role', 'img');
+  svg.setAttribute('aria-label', title);
+  svg.style.fontFamily = Piece.font();
+  Piece.el().replaceChildren(svg);
+  const ink = 'var(--ink)', muted = 'var(--muted)', hair = 'var(--hair)', accent = 'var(--accent)';
+  function add(tag, attrs) {
+    const el = document.createElementNS(svg.namespaceURI, tag);
+    for (const [key, value] of Object.entries(attrs)) el.setAttribute(key, value);
+    svg.append(el);
+    return el;
+  }
+  function label(x, y, value, anchor = 'start', size = 13, color = ink, weight = 400) {
+    const el = add('text', { x, y, 'text-anchor': anchor, 'font-size': size, fill: color, 'font-weight': weight });
+    el.textContent = value;
+    return el;
+  }
+  function line(x1, y1, x2, y2, stroke = hair, width = 1, dash = '') {
+    return add('line', { x1, y1, x2, y2, stroke, 'stroke-width': width, 'stroke-dasharray': dash });
+  }
+  function dot(cx, cy, r, fill = ink) { return add('circle', { cx, cy, r, fill }); }
+  function rect(x, y, width, height, fill) { return add('rect', { x, y, width, height, fill }); }
+  return { add, label, line, dot, rect, ink, muted, hair, accent };
+}
+function control(d, { label, line, add, dot, ink, accent, muted }) {
+  const values = [...d.values, d.upper, d.lower];
+  const min = Math.min(...values) - 1, max = Math.max(...values) + 1;
+  const x = i => 9 + 264 * i / (d.values.length - 1);
+  const y = v => 176 - 146 * (v - min) / (max - min);
+  label(9, 17, '충전량 (g)');
+  for (const [value, name] of [[d.upper, '상한'], [d.center, '중심'], [d.lower, '하한']]) {
+    line(9, y(value), 279, y(value), muted, 1, value === d.center ? '' : '4 4');
+    label(286, y(value) + 4, name + ' ' + value);
+  }
+  add('polyline', { points: d.values.map((v, i) => [x(i), y(v)].join(',')).join(' '), fill: 'none', stroke: ink, 'stroke-width': 1.5 });
+  d.values.forEach((v, i) => {
+    if (v < d.lower || v > d.upper) {
+      add('circle', { cx: x(i), cy: y(v), r: 6, fill: 'var(--bg)', stroke: accent, 'stroke-width': 2 });
+    }
+    dot(x(i), y(v), 2.4);
+    if (i === 0 || (i + 1) % 5 === 0) label(x(i), 202, i + 1, 'middle', 12, muted);
+  });
+  label(350, 202, '측정 회차', 'end', 12, muted);
+}
+    let cleanup;
+    function redraw() {
+      if (cleanup) cleanup();
+      cleanup = control(D, canvas(D.title));
+    }
+    redraw();
+    Piece.onResize(redraw);
+})();
+</script>
+</body></html>

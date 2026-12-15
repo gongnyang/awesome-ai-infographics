@@ -3,165 +3,186 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>구독 앱 월간 유입·전환 대시보드</title>
+<title>구독 앱 마케팅팀 월간 유입·전환 대시보드</title>
 <style>
-  /* 색: kit/themes/glow.css 변수 값을 그대로 옮김 */
+  /* 흑백 기본. ?theme=blue 는 강조 1곳(광고비 몫 대 유료 고객 몫 그림의 숏폼 광고 선)만 블루 */
   :root {
-    --bg: #010102;
-    --surface: #0F1011;
-    --ink: #F7F8F8;
-    --muted: #8A8F98;
-    --note: #62666D;
-    --label: #D0D6E0;
-    --accent: #A9B1FF;
-    --bad: #FF6B70;
-    --row: rgba(247, 248, 248, .035);
-    --font: "Pretendard Variable", "Pretendard", "Noto Sans CJK KR", system-ui, sans-serif;
+    --bg: #F4F4F2;
+    --paper: #FFFFFF;
+    --ink: #111111;
+    --ink-2: #4D4D4A;
+    --ink-3: #85857F;
+    --mark-past: #8C8C87;
+    --mark-under: #BDBDB7;
+    --rule: #111111;
+    --hair: #D6D6D0;
+    --grid: #E2E2DC;
+    --hl: #111111;
+    --font: "Pretendard", "Pretendard Variable", "Noto Sans CJK KR", system-ui, sans-serif;
   }
+  html[data-theme="blue"] { --hl: #1F4FE0; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { height: 100%; overflow: hidden; background: var(--bg); }
-  body { font-family: var(--font); color: var(--ink); -webkit-font-smoothing: antialiased; }
+  html, body { background: var(--bg); }
+  body { font-family: var(--font); color: var(--ink); font-size: 12px; line-height: 1.35;
+    -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; word-break: keep-all; }
 
-  /* 무대 1280x720, 창에 비율 유지로 맞춤. 12열 격자 */
-  .stage {
-    position: absolute; left: 50%; top: 50%;
-    width: 1280px; height: 720px;
-    transform: translate(-50%, -50%); transform-origin: 50% 50%;
-    background:
-      radial-gradient(circle 420px at 84% 36%, rgba(94, 106, 210, .15), transparent 70%),
-      var(--bg);
-    display: grid;
-    padding: 20px 20px 14px;
-    column-gap: 12px; row-gap: 12px;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    grid-template-rows: 50px minmax(0, 1fr) 196px 16px;
+  .page { height: 100vh; min-height: 720px; display: grid; gap: 0;
+    grid-template-columns: minmax(0, 1fr) 430px;
+    grid-template-rows: auto auto minmax(0, 1fr) auto auto;
+    grid-template-areas: "head head" "kpi kpi" "mult slope" "table table" "foot foot";
+    padding: 16px 28px 10px; }
+  .page > * { min-width: 0; min-height: 0; }
+
+  /* 머리 */
+  .head { grid-area: head; display: flex; justify-content: space-between; align-items: flex-end; gap: 32px;
+    padding-bottom: 10px; border-bottom: 1px solid var(--rule); }
+  .crumb { font-size: 12px; color: var(--ink-2); }
+  h1 { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.25; margin-top: 2px; }
+  .meta { margin-top: 6px; font-size: 11px; color: var(--ink-2); display: flex; flex-wrap: wrap; gap: 0 14px; }
+  .meta b { font-weight: 600; color: var(--ink); }
+  .filters { display: grid; grid-template-columns: repeat(3, 150px); gap: 6px 10px; flex: none; }
+  .filter { display: flex; flex-direction: column; gap: 2px; }
+  .filter span { font-size: 11px; color: var(--ink-2); }
+  .filter div { height: 24px; padding: 0 22px 0 7px; position: relative; background: var(--paper);
+    border: 1px solid #A3A39D; border-radius: 2px; font-size: 12px; line-height: 22px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .filter div::after { content: "▾"; position: absolute; right: 7px; top: 0; color: var(--ink-2); font-size: 11px; }
+
+  /* 숫자 줄: 광고비에서 CAC까지 단계 순 */
+  .kpis { grid-area: kpi; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border-bottom: 1px solid var(--hair); }
+  .k { padding: 9px 12px 10px 16px; border-left: 1px solid var(--hair); }
+  .k:first-child { padding-left: 0; border-left: 0; }
+  .k h3 { font-size: 12px; font-weight: 700; white-space: nowrap; }
+  .k h3 span { font-weight: 400; color: var(--ink-2); margin-left: 6px; }
+  .k b { display: block; margin-top: 3px; font-size: 22px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; white-space: nowrap; }
+  .k b small { font-size: 12px; font-weight: 500; margin-left: 2px; color: var(--ink-2); letter-spacing: 0; }
+  .k p { margin-top: 2px; font-size: 11px; color: var(--ink-2); white-space: nowrap; }
+  .k p em { font-style: normal; font-weight: 700; color: var(--ink); }
+
+  /* 그림 칸 */
+  .cell { display: flex; flex-direction: column; padding-top: 10px; }
+  .mult { grid-area: mult; padding-right: 24px; }
+  .slope { grid-area: slope; padding-left: 24px; border-left: 1px solid var(--hair); }
+  .chead { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .chead h2 { font-size: 13px; font-weight: 700; letter-spacing: -0.01em; }
+  .chead h2 span { font-weight: 400; color: var(--ink-2); margin-left: 6px; }
+  .legend { display: flex; gap: 12px; font-size: 11px; color: var(--ink-2); white-space: nowrap; }
+  .legend i { display: inline-block; width: 10px; height: 10px; margin-right: 4px; vertical-align: -1px; }
+  .legend i.ln { height: 0; width: 14px; vertical-align: 3px; border-top: 2px solid; }
+  .legend i.dash { height: 0; width: 14px; vertical-align: 3px; border-top: 1px dashed var(--ink); }
+  .sw-now { background: var(--ink); }
+  .sw-act { background: var(--mark-past); }
+  .sw-ly { height: 0 !important; width: 12px !important; vertical-align: 3px !important; border-top: 2px solid var(--ink-3); }
+  .legend i.ln-bad { border-color: var(--ink); }
+  .legend i.ln-ok { border-color: var(--mark-under); }
+  .plot { flex: 1; min-height: 0; position: relative; margin-top: 4px; }
+  .plot svg { position: absolute; inset: 0; display: block; overflow: visible; }
+  svg text { font-family: var(--font); font-variant-numeric: tabular-nums; }
+
+  /* 표 */
+  .table { grid-area: table; border-top: 1px solid var(--hair); padding-top: 10px; margin-top: 8px; }
+  .tscroll { overflow-x: auto; margin-top: 6px; }
+  table { width: 100%; border-collapse: collapse; min-width: 1180px; }
+  th, td { padding: 0 8px; height: 22px; text-align: right; white-space: nowrap; }
+  th:first-child, td:first-child { text-align: left; padding-left: 0; }
+  thead tr.grp th { font-size: 11px; font-weight: 700; color: var(--ink); height: 18px; text-align: left; border-bottom: 1px solid var(--ink); }
+  thead tr.grp th + th { padding-left: 12px; }
+  thead tr.col th { font-size: 11px; font-weight: 500; color: var(--ink-2); height: 20px; border-bottom: 1px solid var(--hair); }
+  tbody td { border-bottom: 1px solid var(--grid); }
+  tbody tr.total td { border-top: 1px solid var(--ink); border-bottom: 0; font-weight: 700; }
+  td.gs, th.gs { border-left: 1px solid var(--hair); }
+  td.neg { color: var(--ink-3); }
+  td.pos { font-weight: 600; }
+  td.mute { color: var(--ink-3); }
+  td.bar { width: 130px; padding: 0 8px; }
+  td.bar svg { display: block; }
+
+  .foot { grid-area: foot; display: flex; justify-content: space-between; gap: 24px; padding-top: 6px; font-size: 11px; color: var(--ink-3); }
+  .foot span:first-child { flex: none; }
+  .foot span:last-child { text-align: right; }
+
+  @media (max-width: 1100px) {
+    .page { height: auto; min-height: 0; grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: "head" "kpi" "mult" "slope" "table" "foot"; padding: 14px 14px 12px; }
+    .head { flex-direction: column; align-items: stretch; gap: 12px; }
+    .filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); border-bottom: 0; }
+    .k { padding: 8px 0 10px; border-left: 0; border-bottom: 1px solid var(--hair); }
+    .k:nth-child(even) { padding-left: 14px; border-left: 1px solid var(--hair); }
+    .k b { font-size: 19px; }
+    .legend { flex-wrap: wrap; white-space: normal; }
+    .mult { padding-right: 0; }
+    .mult .plot { height: 440px; flex: none; }
+    .slope .plot { height: 300px; flex: none; }
+    .slope { padding-left: 0; border-left: 0; border-top: 1px solid var(--hair); margin-top: 10px; }
+    .foot { flex-direction: column; gap: 2px; }
+    .foot span:last-child { text-align: left; }
   }
-
-  /* 행A: 결론 제목 c1-8 + 필터 칩 c9-12 */
-  .head { grid-column: 1 / 9; display: flex; flex-direction: column; justify-content: flex-end; gap: 5px; min-width: 0; }
-  .kicker { font-size: 14px; color: var(--muted); }
-  h1 { font-size: 26px; font-weight: 600; letter-spacing: -0.025em; line-height: 1.15; white-space: nowrap; }
-  .filters { grid-column: 9 / 13; display: flex; justify-content: flex-end; align-items: flex-end; gap: 8px; }
-  .chip { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border-radius: 15px;
-    background: rgba(247, 248, 248, .05); box-shadow: inset 0 0 0 1px rgba(247, 248, 248, .12);
-    font-size: 14px; color: var(--label); white-space: nowrap; }
-  .chip span { color: var(--muted); }
-
-  /* 행B-D: 지표별 세로 열 3개. 머리 숫자 → 월별 추이(작년 선) → 채널별 순위 */
-  .col { grid-row: 2; display: grid; row-gap: 4px; padding: 12px 0 8px; border-radius: 10px;
-    background: var(--surface); box-shadow: inset 0 0 0 1px rgba(247, 248, 248, .06); min-width: 0; min-height: 0;
-    grid-template-rows: 74px 16px minmax(0, 1.12fr) 16px minmax(0, 1fr); }
-  .col:nth-of-type(1) { grid-column: 1 / 5; }
-  .col:nth-of-type(2) { grid-column: 5 / 9; }
-  .col:nth-of-type(3) { grid-column: 9 / 13; }
-  .col.is-focus { background: linear-gradient(180deg, #15172E 0%, #0F1011 45%);
-    box-shadow: inset 0 0 0 1px rgba(169, 177, 255, .38), 0 0 44px rgba(94, 106, 210, .22); }
-
-  /* 열 머리: 라벨 / 숫자 + 12개월 막대 스파크 / 비교 1줄 */
-  .metric { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto 1fr auto; column-gap: 12px; padding: 0 16px; }
-  .metric .name { grid-column: 1 / 3; font-size: 15px; font-weight: 600; color: var(--label); white-space: nowrap; }
-  .metric .name small { font-size: 14px; font-weight: 400; color: var(--muted); margin-left: 6px; }
-  .metric .value { grid-column: 1; align-self: center; font-size: 32px; font-weight: 700; letter-spacing: -0.04em; line-height: 1.05;
-    font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .metric .value small { font-size: 16px; font-weight: 600; opacity: .78; margin-left: 3px; letter-spacing: 0; }
-  .metric svg { grid-column: 2; grid-row: 2 / 4; align-self: end; display: block; margin-bottom: 2px; }
-  .metric .cmp { grid-column: 1; font-size: 14px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
-  .metric .cmp b { font-weight: 700; color: var(--label); margin-left: 5px; }
-  .metric .cmp b.is-bad { color: var(--bad); }
-  .col.is-focus .metric .name { color: var(--ink); }
-  .col.is-focus .metric .value { font-size: 38px; color: var(--accent); text-shadow: 0 0 24px rgba(130, 143, 255, .6); }
-
-  .lab { font-size: 14px; line-height: 16px; font-weight: 600; color: var(--label); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 16px; }
-  .lab span { font-weight: 400; color: var(--muted); margin-left: 6px; }
-  iframe { width: 100%; height: 100%; min-height: 0; border: 0; display: block; background: transparent; }
-
-  /* 행E: 전환 단계 c1-5 + 채널별 광고비 표 c6-12 */
-  .panel { grid-row: 3; display: grid; grid-template-rows: 16px minmax(0, 1fr); row-gap: 6px; padding: 12px 14px 10px;
-    border-radius: 10px; background: var(--surface); box-shadow: inset 0 0 0 1px rgba(247, 248, 248, .06); min-width: 0; min-height: 0; }
-  .panel.funnel { grid-column: 1 / 6; padding-left: 0; padding-right: 0; }
-  .panel.spend { grid-column: 6 / 13; }
-  .panel.spend .lab { padding: 0 2px; }
-
-  table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; table-layout: fixed; }
-  th { font-size: 13px; font-weight: 500; color: var(--muted); text-align: right; padding: 0 8px 3px; white-space: nowrap; }
-  td { color: var(--label); text-align: right; padding: 0 8px; height: 21px; white-space: nowrap; }
-  th:first-child, td:first-child { text-align: left; }
-  tbody tr:nth-child(odd) td { background: var(--row); }
-  td:first-child { color: var(--ink); border-radius: 4px 0 0 4px; }
-  td:last-child { border-radius: 0 4px 4px 0; }
-  td.now { color: var(--ink); font-weight: 700; }
-  td.over { color: var(--bad); font-weight: 700; }
-  td svg { display: block; margin-left: auto; }
-  tfoot td { color: var(--ink); font-weight: 700; padding-top: 3px; background: none; }
-  col.c-name { width: 23%; }
-  col.c-spark { width: 15%; }
-
-  .foot { grid-row: 4; grid-column: 1 / 13; font-size: 13px; color: var(--note); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; align-self: end; }
 </style>
 </head>
 <body>
-<main class="stage" data-example="dashboard-marketing-channels">
+<main class="page stage" data-example="dashboard-marketing-channels">
   <header class="head">
-    <p class="kicker" id="kicker"></p>
-    <h1 id="title"></h1>
+    <div>
+      <p class="crumb" id="crumb"></p>
+      <h1 id="title"></h1>
+      <p class="meta" id="meta"></p>
+    </div>
+    <div class="filters" id="filters" aria-label="필터"></div>
   </header>
-  <nav class="filters" id="filters" aria-label="필터"></nav>
 
-  <section class="col" data-col="installs">
-    <div class="metric" data-metric="installs"></div>
-    <p class="lab" data-label="installs-trend"></p>
-    <iframe data-piece="installs-trend" title="월별 신규 설치, 올해와 작년 선" loading="lazy"></iframe>
-    <p class="lab" data-label="installs-channel"></p>
-    <iframe data-piece="installs-channel" title="채널별 신규 설치" loading="lazy"></iframe>
-  </section>
-  <section class="col" data-col="conv">
-    <div class="metric" data-metric="conv"></div>
-    <p class="lab" data-label="conv-trend"></p>
-    <iframe data-piece="conv-trend" title="월별 유료 전환율, 올해와 작년 선" loading="lazy"></iframe>
-    <p class="lab" data-label="conv-channel"></p>
-    <iframe data-piece="conv-channel" title="채널별 유료 전환율" loading="lazy"></iframe>
-  </section>
-  <section class="col is-focus" data-col="cac">
-    <div class="metric" data-metric="cac"></div>
-    <p class="lab" data-label="cac-trend"></p>
-    <iframe data-piece="cac-trend" title="월별 CAC, 올해와 작년 선" loading="lazy"></iframe>
-    <p class="lab" data-label="cac-channel"></p>
-    <iframe data-piece="cac-channel" title="채널별 CAC" loading="lazy"></iframe>
+  <section class="kpis" id="kpis" aria-label="11월 유입·전환 단계별 숫자"></section>
+
+  <section class="cell mult">
+    <div class="chead">
+      <h2 id="h-mult"></h2>
+      <p class="legend"><span><i class="sw-now"></i>11월</span><span><i class="sw-act"></i>이전 달</span><span><i class="sw-ly"></i>작년 같은 달</span><span><i class="dash"></i>목표 CAC</span></p>
+    </div>
+    <div class="plot" id="mult" role="img" aria-label="전체와 채널별 월 CAC, 목표선"></div>
   </section>
 
-  <section class="panel funnel">
-    <p class="lab" data-label="funnel"></p>
-    <iframe data-piece="funnel" title="11월 전환 단계 깔때기" loading="lazy"></iframe>
-  </section>
-  <section class="panel spend">
-    <p class="lab" data-label="spend"></p>
-    <table id="spend">
-      <colgroup><col class="c-name"><col class="c-spark"><col><col><col><col><col></colgroup>
-      <thead><tr id="spend-head"></tr></thead>
-      <tbody id="spend-body"></tbody>
-      <tfoot><tr id="spend-total"></tr></tfoot>
-    </table>
+  <section class="cell slope">
+    <div class="chead">
+      <h2 id="h-slope"></h2>
+      <p class="legend"><span><i class="ln ln-bad"></i>유료 고객 몫이 더 작음</span><span><i class="ln ln-ok"></i>더 큼</span></p>
+    </div>
+    <div class="plot" id="slope" role="img" aria-label="채널별 광고비 몫과 유료 고객 몫"></div>
   </section>
 
-  <footer class="foot" id="foot"></footer>
+  <section class="table">
+    <div class="chead">
+      <h2 id="h-table"></h2>
+    </div>
+    <div class="tscroll"><table id="tbl"></table></div>
+  </section>
+
+  <footer class="foot"><span id="foot-l"></span><span id="foot-r"></span></footer>
 </main>
 
-<!-- 데이터는 이 블록 한 곳. 열 머리 숫자, 표, 조각별 #data= 는 아래 스크립트가 여기서 계산해 만듦 -->
+<!-- 데이터는 이 블록 한 곳. 광고비는 만 원 정수. 화면 숫자(합계, 비율, CAC, 제목 숫자)는 전부 아래 스크립트가 여기서 계산하고 서로 대조함 -->
 <script type="application/json" id="data">
 {
-  "kicker": "가상 구독 앱 마케팅팀, 2026년 11월 월간 유입·전환",
-  "title": "숏폼 광고로 유입은 늘고 고객 획득 비용은 작년보다 오름",
-  "foot": "예시 데이터, 가상 구독 앱. 신규 설치 = 앱 첫 실행, 유료 전환율 = 당월 유료 구독 시작 / 신규 설치, CAC = 광고비 합 / 신규 유료 고객. 작년 = 2025년 같은 달. 숏폼 광고는 2026년 6월 시작.",
-  "filters": [
-    { "key": "기간", "value": "2026년 11월" },
-    { "key": "채널", "value": "전체 5개" },
-    { "key": "기기", "value": "iOS·Android" }
+  "crumb": "가상 구독 앱 마케팅팀 · 퍼포먼스 마케팅 · 월간 유입·전환",
+  "title": "CAC가 목표를 22% 넘고, 광고비 34%를 쓴 숏폼 광고의 유료 고객 몫은 17%",
+  "meta": [
+    ["기준 기간", "2026년 11월 (11.1-11.30)"],
+    ["데이터 기준", "2026.12.01 06:00"],
+    ["갱신", "2026.12.01 06:18"],
+    ["귀속", "마지막 터치, 클릭 후 7일"],
+    ["통화", "KRW"]
   ],
+  "filters": [
+    ["기간", "2026년 11월"], ["비교 기준", "전월"], ["채널", "전체 5개"],
+    ["기기", "iOS·Android"], ["캠페인 유형", "전체"], ["귀속 모델", "마지막 터치"]
+  ],
+  "footL": "가상 구독 앱 마케팅팀 월간 보고 · 사내 한정 · 가상 회사와 예시 데이터",
+  "footR": "CPI = 광고비 ÷ 설치 · 유료 전환율 = 유료 구독 ÷ 설치 · CAC = 광고비 ÷ 신규 유료 고객 · 친구 초대 광고비는 초대 보상 지급액 · 숏폼 광고는 2026년 6월 시작",
+  "targetCac": 22000,
   "months": ["1월", "2월", "3월", "4월", "5월", "6월", "7월", "8월", "9월", "10월", "11월", "12월"],
   "thisYear": {
     "installs":    [124000, 112000, 120000, 118000, 122000, 121000, 135000, 168000, 176000, 182000, 196000],
     "paid":        [5456, 5040, 5160, 5192, 5490, 5324, 5805, 6552, 6688, 7098, 7620],
-    "spendJanMay": [10366, 9778, 10165, 10021, 10760]
+    "spendJanMay": [10366, 9412, 10587, 9874, 10760]
   },
   "lastYear": {
     "installs": [118000, 104000, 112000, 108000, 115000, 110000, 121000, 126000, 119000, 124000, 131000, 142000],
@@ -172,7 +193,8 @@
   "focusChannel": "숏폼 광고",
   "nov": {
     "installs": { "숏폼 광고": 82400, "검색 광고": 38600, "앱스토어 광고": 41200, "제휴·인플루언서": 18800, "친구 초대": 15000 },
-    "paid":     { "숏폼 광고": 1320,  "검색 광고": 2390,  "앱스토어 광고": 2100,  "제휴·인플루언서": 640,   "친구 초대": 1170 }
+    "signup":   { "숏폼 광고": 40870, "검색 광고": 24310, "앱스토어 광고": 25540, "제휴·인플루언서": 9970,  "친구 초대": 11310 },
+    "trial":    { "숏폼 광고": 10630, "검색 광고": 10450, "앱스토어 광고": 9930,  "제휴·인플루언서": 3480,  "친구 초대": 6810 }
   },
   "funnel": [
     { "label": "앱 설치", "value": 196000 },
@@ -180,197 +202,284 @@
     { "label": "무료 체험 시작", "value": 41300 },
     { "label": "유료 구독", "value": 7620 }
   ],
+  "prevFunnel": { "signup": 104300, "trial": 37950 },
   "spend": {
     "months": ["6월", "7월", "8월", "9월", "10월", "11월"],
     "unit": "만 원",
     "budget": { "숏폼 광고": 5000, "검색 광고": 6000, "앱스토어 광고": 4000, "제휴·인플루언서": 3000, "친구 초대": 1500 },
     "rows": {
-      "숏폼 광고":       [350, 1260, 3910, 4600, 5420, 6864],
-      "검색 광고":       [4600, 4700, 5000, 5250, 5500, 5736],
-      "앱스토어 광고":   [3000, 3050, 3250, 3450, 3620, 3780],
-      "제휴·인플루언서": [1700, 1780, 1950, 2150, 2400, 2624],
-      "친구 초대":       [1000, 1050, 1120, 1230, 1320, 1404]
+      "숏폼 광고":       [412, 1268, 3954, 4537, 5481, 6864],
+      "검색 광고":       [4615, 4580, 5122, 5390, 5207, 5736],
+      "앱스토어 광고":   [3088, 2941, 3306, 3512, 3455, 3780],
+      "제휴·인플루언서": [1690, 2210, 1840, 1975, 2468, 2624],
+      "친구 초대":       [1004, 1062, 1095, 1287, 1251, 1404]
+    },
+    "paid": {
+      "숏폼 광고":       [118, 392, 1031, 1052, 1149, 1318],
+      "검색 광고":       [2010, 2096, 2188, 2271, 2289, 2403],
+      "앱스토어 광고":   [1702, 1677, 1825, 1853, 1958, 2087],
+      "제휴·인플루언서": [516, 604, 521, 535, 603, 651],
+      "친구 초대":       [978, 1036, 987, 977, 1099, 1161]
     }
-  },
-  "tokens": {
-    "focus":   { "--bg": "rgba(0, 0, 0, 0)", "--stage-deco": "none" },
-    "support": { "--bg": "rgba(0, 0, 0, 0)", "--stage-deco": "none" }
   }
 }
 </script>
 <script>
-  (() => {
-    const D = JSON.parse(document.getElementById('data').textContent);
-    const sum = (a) => a.reduce((s, v) => s + v, 0);
-    const fmt = (n, d) => n.toLocaleString('ko-KR', { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 });
-    const r1 = (v) => Math.round(v * 10) / 10;
-    const T = D.thisYear, L = D.lastYear, ch = D.channels, sp = D.spend;
-    const cur = T.installs.length - 1; // 11월
-    const last = (a) => a[a.length - 1];
-    const make = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+(() => {
+  const D = JSON.parse(document.getElementById('data').textContent);
+  const q = new URLSearchParams(location.search);
+  if (q.get('theme') === 'blue') document.documentElement.setAttribute('data-theme', 'blue');
 
-    // 월 광고비(만 원): 1-5월은 합계, 6-11월은 채널 합. 전환율·CAC는 여기서 계산
-    const spendMonth = T.spendJanMay.concat(sp.months.map((_, i) => sum(ch.map((c) => sp.rows[c][i]))));
-    const conv = T.installs.map((v, i) => T.paid[i] / v * 100);
-    const cac = T.paid.map((p, i) => spendMonth[i] * 10000 / p);
-    const budget = sum(ch.map((c) => sp.budget[c]));
+  // ---------- 숫자 ----------
+  const MINUS = '−';
+  const sum = (a) => a.reduce((s, v) => s + v, 0);
+  const f0 = (v) => Math.round(v).toLocaleString('ko-KR');
+  const f1 = (v) => (Math.round(v * 10) / 10).toFixed(1);
+  const sgn = (v, d, unit) => { const r = Number(v.toFixed(d)); return (r > 0 ? '+' : r < 0 ? MINUS : '') + Math.abs(r).toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d }) + (unit || ''); };
+  const pct = (a, b) => a / b * 100;
+  const chg = (a, b) => (a / b - 1) * 100;
 
-    // 숫자 맞춤: 11월 채널 합 = 월 합, 깔때기 처음·끝 = 설치·유료, 월 수
-    [
-      ['11월 채널별 설치 합', sum(ch.map((c) => D.nov.installs[c])), T.installs[cur]],
-      ['11월 채널별 유료 합', sum(ch.map((c) => D.nov.paid[c])), T.paid[cur]],
-      ['깔때기 첫 단계', D.funnel[0].value, T.installs[cur]],
-      ['깔때기 끝 단계', last(D.funnel).value, T.paid[cur]],
-      ['광고비 월 수', spendMonth.length, T.installs.length],
-    ].forEach(([n, a, b]) => { if (a !== b) console.error('데이터 불일치: ' + n + ' ' + a + ' != ' + b); });
+  const T = D.thisYear, LY = D.lastYear, CH = D.channels, SP = D.spend, NV = D.nov;
+  const cur = T.installs.length - 1;               // 11월
+  const k0 = cur + 1 - SP.months.length;           // 채널 자료가 시작하는 달 = 6월(5)
+  const last = (a) => a[a.length - 1];
+  const spendM = T.spendJanMay.concat(SP.months.map((_, i) => sum(CH.map((c) => SP.rows[c][i]))));   // 만 원
+  const cacM = spendM.map((s, i) => s * 10000 / T.paid[i]);                                         // 원
+  const budget = sum(CH.map((c) => SP.budget[c]));
 
-    // 제목 줄
-    document.getElementById('kicker').textContent = D.kicker;
-    document.getElementById('title').textContent = D.title;
-    document.getElementById('foot').textContent = D.foot;
-    const nav = document.getElementById('filters');
-    D.filters.forEach((f) => {
-      const c = make('span', 'chip');
-      c.append(make('span', '', f.key), document.createTextNode(f.value)); nav.appendChild(c);
-    });
+  // 채널 행
+  const rows = CH.map((c) => {
+    const sp = SP.rows[c], pd = SP.paid[c];
+    const spend = last(sp), paid = last(pd), ins = NV.installs[c];
+    return {
+      name: c, spend, budget: SP.budget[c], ins, signup: NV.signup[c], trial: NV.trial[c], paid,
+      cpi: spend * 10000 / ins, cac: spend * 10000 / paid, cacPrev: sp[sp.length - 2] * 10000 / pd[pd.length - 2],
+      cacM: sp.map((s, i) => s * 10000 / pd[i]),
+    };
+  });
+  const tot = {
+    name: '합계', spend: spendM[cur], budget, ins: T.installs[cur], signup: D.funnel[1].value, trial: D.funnel[2].value, paid: T.paid[cur],
+  };
+  tot.cpi = tot.spend * 10000 / tot.ins; tot.cac = cacM[cur]; tot.cacPrev = cacM[cur - 1];
+  const focus = rows.find((r) => r.name === D.focusChannel);
+  const spendShare = (r) => pct(r.spend, tot.spend), paidShare = (r) => pct(r.paid, tot.paid);
 
-    // 작은 그림: 막대 스파크(이번 달만 색), 선 스파크(끝 점만 색)
-    const SVG = 'http://www.w3.org/2000/svg';
-    const svgEl = (tag, attrs) => { const e = document.createElementNS(SVG, tag); Object.entries(attrs).forEach(([k, v]) => e.setAttribute(k, v)); return e; };
-    function barSpark(values, color) {
-      const w = 84, h = 28, n = values.length, gap = 2, bw = (w - gap * (n - 1)) / n;
-      const lo = Math.min(...values) * 0.85, hi = Math.max(...values);
-      const s = svgEl('svg', { width: w, height: h, viewBox: '0 0 ' + w + ' ' + h, 'aria-hidden': 'true' });
-      values.forEach((v, i) => {
-        const bh = Math.max(3, (v - lo) / (hi - lo) * h);
-        s.appendChild(svgEl('rect', { x: (i * (bw + gap)).toFixed(1), y: (h - bh).toFixed(1), width: bw.toFixed(1), height: bh.toFixed(1), rx: 1.5,
-          fill: i === n - 1 ? color : 'rgba(247, 248, 248, .16)' }));
+  // ---------- 합 맞춤: 어긋나면 console.error ----------
+  const checks = [
+    ['11월 채널 설치 합 = 월 설치', sum(rows.map((r) => r.ins)), T.installs[cur]],
+    ['11월 채널 가입 합 = 깔때기 가입', sum(rows.map((r) => r.signup)), D.funnel[1].value],
+    ['11월 채널 체험 합 = 깔때기 체험', sum(rows.map((r) => r.trial)), D.funnel[2].value],
+    ['깔때기 첫 단계 = 월 설치', D.funnel[0].value, T.installs[cur]],
+    ['깔때기 끝 단계 = 월 유료', last(D.funnel).value, T.paid[cur]],
+    ['광고비 월 수 = 설치 월 수', spendM.length, T.installs.length],
+  ];
+  SP.months.forEach((m, i) => checks.push([m + ' 채널 유료 합 = 월 유료', sum(CH.map((c) => SP.paid[c][i])), T.paid[k0 + i]]));
+  rows.forEach((r) => { if (!(r.paid <= r.trial && r.trial <= r.signup && r.signup <= r.ins)) checks.push([r.name + ' 단계 순서', 0, 1]); });
+  const titleNums = [Math.round(chg(tot.cac, D.targetCac)) + '%', Math.round(spendShare(focus)) + '%', Math.round(paidShare(focus)) + '%', focus.name];
+  titleNums.forEach((s) => { if (!D.title.includes(s)) checks.push(['제목 숫자 ' + s, 0, 1]); });
+  checks.forEach(([n, a, b]) => { if (a !== b) console.error('데이터 불일치: ' + n + ' ' + a + ' != ' + b); });
+
+  // ---------- 머리 ----------
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+  $('crumb').textContent = D.crumb;
+  $('title').textContent = D.title;
+  D.meta.forEach(([k, v]) => { const s = el('span'); s.append(k + ' '); s.appendChild(el('b', '', v)); $('meta').appendChild(s); });
+  D.filters.forEach(([k, v]) => { const f = el('label', 'filter'); f.append(el('span', '', k), el('div', '', v)); $('filters').appendChild(f); });
+  $('foot-l').textContent = D.footL;
+  $('foot-r').textContent = D.footR;
+
+  // ---------- 숫자 줄 ----------
+  // 줄 조각: 문자열은 그대로, [글, true] 는 굵게(나쁨)
+  const prev = { spend: spendM[cur - 1], ins: T.installs[cur - 1], signup: D.prevFunnel.signup, trial: D.prevFunnel.trial, paid: T.paid[cur - 1] };
+  const kpi = (label, sub, val, unit, lines) => {
+    const k = el('div', 'k');
+    const h = el('h3', '', label); if (sub) h.appendChild(el('span', '', sub)); k.appendChild(h);
+    const b = el('b', '', val); b.appendChild(el('small', '', unit)); k.appendChild(b);
+    lines.forEach((ln) => { const p = el('p'); ln.forEach((part) => p.append(typeof part === 'string' ? part : el('em', '', part[0]))); k.appendChild(p); });
+    $('kpis').appendChild(k);
+  };
+  const vsPrev = (a, b) => '전월 ' + sgn(chg(a, b), 1, '%');
+  const overB = chg(tot.spend, budget);
+  kpi('광고비', '11월', (tot.spend / 10000).toFixed(2), '억 원',
+    [['예산 ' + (budget / 10000).toFixed(2) + '억  ', [(overB > 0 ? '▲ ' : '') + sgn(overB, 1, '%'), overB > 0]], [vsPrev(tot.spend, prev.spend)]]);
+  kpi('신규 설치', '앱 첫 실행', f0(tot.ins), '건',
+    [['CPI ' + f0(tot.cpi) + '원  ' + vsPrev(tot.ins, prev.ins)], ['작년 ' + f0(LY.installs[cur]) + '  ' + sgn(chg(tot.ins, LY.installs[cur]), 1, '%')]]);
+  kpi('회원 가입', '', f0(tot.signup), '명',
+    [['설치 대비 ' + f1(pct(tot.signup, tot.ins)) + '%'], [vsPrev(tot.signup, prev.signup) + '  (10월 ' + f1(pct(prev.signup, prev.ins)) + '%)']]);
+  kpi('무료 체험 시작', '', f0(tot.trial), '명',
+    [['가입 대비 ' + f1(pct(tot.trial, tot.signup)) + '%'], [vsPrev(tot.trial, prev.trial) + '  (10월 ' + f1(pct(prev.trial, prev.signup)) + '%)']]);
+  kpi('유료 구독', '신규', f0(tot.paid), '명',
+    [['체험 대비 ' + f1(pct(tot.paid, tot.trial)) + '%  설치 대비 ' + f1(pct(tot.paid, tot.ins)) + '%'], [vsPrev(tot.paid, prev.paid) + '  (10월 ' + f1(pct(prev.paid, prev.trial)) + '%)']]);
+  const overT = chg(tot.cac, D.targetCac);
+  kpi('CAC', '유료 고객 1명 획득 비용', f0(tot.cac), '원',
+    [['목표 ' + f0(D.targetCac) + '  ', [(overT > 0 ? '▲ ' : '') + sgn(overT, 1, '%'), overT > 0]], ['작년 ' + f0(LY.cac[cur]) + '  ' + sgn(chg(tot.cac, LY.cac[cur]), 1, '%') + '  ' + vsPrev(tot.cac, tot.cacPrev)]]);
+
+  const setHead = (id, main, sub) => { const h = $(id); h.textContent = main; h.appendChild(el('span', '', sub)); };
+  setHead('h-mult', '월 CAC · 전체와 채널별 (천 원)', '전체 1-11월, 채널 6-11월, 11월 CAC 높은 순');
+  setHead('h-slope', '광고비 몫 대 유료 고객 몫 (%)', '11월, 채널별');
+  setHead('h-table', '채널별 11월 성과', CH.length + '개 채널, 광고비 큰 순');
+
+  // ---------- SVG 도구 ----------
+  const NS = 'http://www.w3.org/2000/svg';
+  const S = (tag, attrs, parent, text) => {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (text !== undefined) e.textContent = text;
+    if (parent) parent.appendChild(e);
+    return e;
+  };
+  const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  const niceStep = (span, count) => {
+    const raw = span / count, p = Math.pow(10, Math.floor(Math.log10(raw)));
+    const m = raw / p;
+    return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10) * p;
+  };
+  const fresh = (host) => { host.textContent = ''; const r = host.getBoundingClientRect(); const svg = S('svg', { width: r.width, height: r.height, viewBox: '0 0 ' + r.width + ' ' + r.height }); host.appendChild(svg); return [svg, r.width, r.height]; };
+
+  // ---------- 그림 1: 월 CAC 작은 그림 여러 개(한 축척) ----------
+  function drawMult() {
+    const [svg, W, H] = fresh($('mult'));
+    const ink = css('--ink'), ink2 = css('--ink-2'), ink3 = css('--ink-3'), grid = css('--grid'), past = css('--mark-past');
+    const panels = [{ name: '전체 채널', months: D.months.slice(0, cur + 1), vals: cacM, ly: LY.cac.slice(0, cur + 1), total: true }]
+      .concat(rows.slice().sort((a, b) => b.cac - a.cac).map((r) => ({ name: r.name, months: SP.months, vals: r.cacM, ly: null, total: false })));
+    const narrow = W < 640;
+    const layout = narrow ? [[panels[0]], panels.slice(1, 4), panels.slice(4)] : [panels];
+    const vmax = Math.max(...panels.flatMap((p) => p.vals.concat(p.ly || [])), D.targetCac);
+    const step = niceStep(vmax, 3), top = Math.ceil(vmax / step) * step;
+    const L = 30, gapP = narrow ? 12 : 18, headH = 30, B = 18;
+    const rowH = H / layout.length;
+    layout.forEach((row, ri) => {
+      const y0 = ri * rowH, pTop = y0 + headH, pBot = y0 + rowH - B - (narrow && ri < layout.length - 1 ? 8 : 0);
+      const ph = pBot - pTop;
+      const y = (v) => pBot - v / top * ph;
+      const slotW = Math.min(...layout.map((rw) => (W - L - gapP * (rw.length - 1)) / sum(rw.map((p) => p.vals.length))));
+      // y축 눈금(줄 왼쪽에 한 번)
+      for (let v = 0; v <= top + 1e-9; v += step) S('text', { x: L - 6, y: y(v) + 4, 'font-size': 11, fill: ink3, 'text-anchor': 'end' }, svg, String(v / 1000));
+      let x = L;
+      row.forEach((p) => {
+        const pw = slotW * p.vals.length, n = p.vals.length;
+        const bw = Math.max(3, Math.min(16, slotW * 0.5));
+        for (let v = 0; v <= top + 1e-9; v += step) S('line', { x1: x, x2: x + pw, y1: y(v), y2: y(v), stroke: v === 0 ? ink : grid, 'stroke-width': 1 }, svg);
+        // 머리: 이름, 11월 값
+        const v11 = last(p.vals), over = v11 > D.targetCac;
+        S('text', { x: x, y: y0 + 11, 'font-size': 11, fill: ink, 'font-weight': 700 }, svg, p.name);
+        const t = S('text', { x: x, y: y0 + 24, 'font-size': 11, fill: ink2 }, svg);
+        S('tspan', {}, t, '11월 ');
+        S('tspan', { fill: ink, 'font-weight': over ? 700 : 400 }, t, f1(v11 / 1000) + (over ? ' ▲' : ''));
+        if (p.total) S('tspan', { fill: ink3 }, t, '  작년 ' + f1(last(p.ly) / 1000));
+        p.vals.forEach((v, i) => {
+          const cx = x + slotW * (i + 0.5), isNow = i === n - 1;
+          S('rect', { x: cx - bw / 2, y: y(v), width: bw, height: y(0) - y(v), fill: isNow ? ink : past }, svg);
+          if (p.ly) S('line', { x1: cx - bw / 2 - 2, x2: cx + bw / 2 + 2, y1: y(p.ly[i]), y2: y(p.ly[i]), stroke: ink3, 'stroke-width': 2 }, svg);
+          const show = slotW >= 30 || i === 0 || isNow || (p.total && i % 2 === 0);
+          if (show) S('text', { x: cx, y: pBot + 13, 'font-size': 11, 'text-anchor': 'middle', fill: isNow ? ink : ink3, 'font-weight': isNow ? 700 : 400 }, svg, slotW >= 30 || isNow || i === 0 ? p.months[i] : p.months[i].replace('월', ''));
+        });
+        // 목표선
+        S('line', { x1: x, x2: x + pw, y1: y(D.targetCac), y2: y(D.targetCac), stroke: ink, 'stroke-width': 1, 'stroke-dasharray': '3 3' }, svg);
+        x += pw + gapP;
       });
-      return s;
+    });
+    // 목표 이름표: 첫 그림 왼쪽 끝, 선 위(앞쪽 달 막대가 목표 아래라 겹치지 않음)
+    const pBot0 = rowH - B - (narrow ? 8 : 0);
+    S('text', { x: L + 2, y: pBot0 - D.targetCac / top * (pBot0 - headH) - 4, 'font-size': 11, fill: ink }, svg, '목표 ' + f1(D.targetCac / 1000));
+  }
+
+  // ---------- 그림 2: 광고비 몫 대 유료 고객 몫 기울기 그림 ----------
+  function drawSlope() {
+    const [svg, W, H] = fresh($('slope'));
+    const ink = css('--ink'), ink2 = css('--ink-2'), ink3 = css('--ink-3'), grid = css('--grid'), ok = css('--mark-under'), hl = css('--hl');
+    const pts = rows.map((r) => ({ name: r.name, a: spendShare(r), b: paidShare(r) }));
+    const vmax = Math.max(...pts.flatMap((p) => [p.a, p.b]));
+    const step = 10, top = Math.ceil(vmax / step) * step;
+    const T0 = 24, B0 = 10, axW = 22;
+    const x0 = Math.min(150, W * 0.36), x1 = W - Math.min(118, W * 0.3);
+    const y = (v) => H - B0 - v / top * (H - T0 - B0);
+    S('text', { x: x0, y: 11, 'font-size': 11, fill: ink2, 'text-anchor': 'middle', 'font-weight': 600 }, svg, '광고비');
+    S('text', { x: x1, y: 11, 'font-size': 11, fill: ink2, 'text-anchor': 'middle', 'font-weight': 600 }, svg, '유료 고객');
+    for (let v = 0; v <= top; v += step) {
+      S('line', { x1: axW, x2: W, y1: y(v), y2: y(v), stroke: v === 0 ? ink : grid, 'stroke-width': 1 }, svg);
+      S('text', { x: 0, y: y(v) + 4, 'font-size': 11, fill: ink3 }, svg, String(v));
     }
-    function lineSpark(values, ref, color) {
-      const w = 84, h = 16, n = values.length, all = values.concat(ref);
-      const lo = Math.min(...all), hi = Math.max(...all);
-      const X = (i) => 2 + i * (w - 4) / (n - 1), Y = (v) => h - 2 - (v - lo) / (hi - lo || 1) * (h - 4);
-      const s = svgEl('svg', { width: w, height: h, viewBox: '0 0 ' + w + ' ' + h, 'aria-hidden': 'true' });
-      s.appendChild(svgEl('line', { x1: 0, x2: w, y1: Y(ref), y2: Y(ref), stroke: 'rgba(247, 248, 248, .28)', 'stroke-dasharray': '2 3' }));
-      s.appendChild(svgEl('polyline', { points: values.map((v, i) => X(i) + ',' + Y(v)).join(' '), fill: 'none', stroke: 'rgba(247, 248, 248, .45)', 'stroke-width': 1.5 }));
-      s.appendChild(svgEl('circle', { cx: X(n - 1), cy: Y(last(values)), r: 2.6, fill: color }));
-      return s;
-    }
-
-    // 열 머리
-    const last12 = (thisArr, prevArr) => [last(prevArr)].concat(thisArr); // 작년 12월 + 올해 1-11월
-    const pct = (a, b) => (a / b - 1) * 100;
-    const sign = (v, d, unit) => (v >= 0 ? '▲' : '▼') + fmt(Math.abs(v), d) + unit;
-    const metrics = {
-      installs: {
-        name: '신규 설치', note: '앱 첫 실행',
-        value: fmt(T.installs[cur]), unit: '건',
-        prevText: '작년 ' + fmt(L.installs[cur]) + '건 대비',
-        delta: sign(pct(T.installs[cur], L.installs[cur]), 1, '%'), bad: false,
-        spark: barSpark(last12(T.installs, L.installs), '#D0D6E0'),
-      },
-      conv: {
-        name: '유료 전환율', note: '설치 당월 구독 시작',
-        value: fmt(conv[cur], 1), unit: '%',
-        prevText: '작년 ' + fmt(L.conv[cur], 1) + '% 대비',
-        delta: sign(r1(conv[cur]) - L.conv[cur], 1, '%p'), bad: r1(conv[cur]) < L.conv[cur],
-        spark: barSpark(last12(conv, L.conv), '#D0D6E0'),
-      },
-      cac: {
-        name: 'CAC', note: '유료 고객 1명 획득 비용',
-        value: fmt(Math.round(cac[cur])), unit: '원',
-        prevText: '작년 ' + fmt(L.cac[cur]) + '원 대비',
-        delta: sign(pct(cac[cur], L.cac[cur]), 1, '%'), bad: cac[cur] > L.cac[cur],
-        spark: barSpark(last12(cac, L.cac), '#A9B1FF'),
-      },
+    [x0, x1].forEach((xx) => S('line', { x1: xx, x2: xx, y1: T0 - 6, y2: y(0), stroke: css('--hair'), 'stroke-width': 1 }, svg));
+    // 이름표 겹침 풀기: 위에서부터 최소 간격 13px
+    const spread = (list, key) => {
+      const s = list.map((p) => ({ p, y: y(p[key]) + 4 })).sort((a, b) => a.y - b.y);
+      for (let i = 1; i < s.length; i++) if (s[i].y - s[i - 1].y < 13) s[i].y = s[i - 1].y + 13;
+      const m = new Map(); s.forEach((o) => m.set(o.p, o.y)); return m;
     };
-    Object.entries(metrics).forEach(([k, m]) => {
-      const box = document.querySelector('[data-metric="' + k + '"]');
-      const nm = make('p', 'name', m.name); nm.appendChild(make('small', '', m.note));
-      const val = make('p', 'value', m.value); val.appendChild(make('small', '', m.unit));
-      const cmp = make('p', 'cmp', m.prevText);
-      cmp.appendChild(make('b', m.bad ? 'is-bad' : '', m.delta));
-      box.append(nm, val, m.spark, cmp);
+    const ya = spread(pts, 'a'), yb = spread(pts, 'b');
+    pts.sort((p, r) => (p.b < p.a) - (r.b < r.a));     // 나쁜 선을 위에 그림
+    pts.forEach((p) => {
+      const bad = p.b < p.a, isF = p.name === D.focusChannel;
+      const col = isF ? hl : bad ? ink : ok;
+      const tcol = isF ? hl : bad ? ink : ink3;
+      S('line', { x1: x0, y1: y(p.a), x2: x1, y2: y(p.b), stroke: col, 'stroke-width': bad ? 2 : 1.5 }, svg);
+      S('circle', { cx: x0, cy: y(p.a), r: 3, fill: col }, svg);
+      S('circle', { cx: x1, cy: y(p.b), r: 3, fill: col }, svg);
+      const lt = S('text', { x: x0 - 8, y: ya.get(p), 'font-size': 11, 'text-anchor': 'end', fill: tcol }, svg);
+      S('tspan', { 'font-weight': bad ? 700 : 400 }, lt, p.name);
+      S('tspan', { fill: bad ? tcol : ink3 }, lt, '  ' + f1(p.a));
+      const rt = S('text', { x: x1 + 8, y: yb.get(p), 'font-size': 11, fill: tcol }, svg);
+      S('tspan', { 'font-weight': bad ? 700 : 400 }, rt, f1(p.b));
+      S('tspan', { fill: bad ? tcol : ink3, 'font-weight': bad ? 600 : 400 }, rt, '  ' + sgn(p.b - p.a, 1, '%p'));
     });
+  }
 
-    // 칸 라벨
-    const labels = {
-      'installs-trend': ['월별 추이', '천 건, 올해와 작년'],
-      'installs-channel': ['채널별', '11월, 건'],
-      'conv-trend': ['월별 추이', '%, 올해와 작년'],
-      'conv-channel': ['채널별', '11월, %'],
-      'cac-trend': ['월별 추이', '원, 올해와 작년'],
-      'cac-channel': ['채널별', '11월, 원'],
-      'funnel': ['11월 전환 단계', '명'],
-      'spend': ['채널별 월 광고비', '만 원, 점선은 월 예산'],
-    };
-    Object.entries(labels).forEach(([k, [a, b]]) => {
-      const el = document.querySelector('[data-label="' + k + '"]');
-      el.textContent = a; el.appendChild(make('span', '', b));
+  // ---------- 표: 광고비 · 유입 · 전환 · CAC ----------
+  function buildTable() {
+    const list = rows.slice().sort((a, b) => b.spend - a.spend);
+    const sums = ['spend', 'budget', 'ins', 'signup', 'trial', 'paid'].map((k) => sum(list.map((r) => r[k])) === tot[k]);
+    if (sums.includes(false)) console.error('데이터 불일치: 표 합계');
+    const dmax = Math.max(...list.concat(tot).map((r) => Math.abs(chg(r.cac, D.targetCac))));
+    const tbl = $('tbl');
+    const thead = el('thead');
+    const g = el('tr', 'grp');
+    [['채널', 1, ''], ['광고비 · 11월 (만 원)', 4, 'gs'], ['유입', 3, 'gs'], ['전환', 4, 'gs'], ['CAC (원)', 5, 'gs']].forEach(([t, span, cls]) => {
+      const th = el('th', cls, t); th.colSpan = span; g.appendChild(th);
     });
-
-    // 광고비 표: 채널 × (6-11월 흐름, 9-11월, 월 예산, 예산 대비)
-    const shown = [3, 4, 5]; // 9월, 10월, 11월
-    const head = document.getElementById('spend-head');
-    ['채널', '6-11월'].concat(shown.map((i) => sp.months[i]), ['월 예산', '예산 대비']).forEach((t) => head.appendChild(make('th', '', t)));
-    const body = document.getElementById('spend-body');
-    const ratio = (a, b) => fmt(a / b * 100, 1) + '%';
-    ch.forEach((c) => {
-      const v = sp.rows[c], b = sp.budget[c], over = last(v) > b;
-      const tr = make('tr');
-      tr.appendChild(make('td', '', c));
-      const sc = make('td'); sc.appendChild(lineSpark(v, b, over ? '#FF6B70' : '#D0D6E0')); tr.appendChild(sc);
-      shown.forEach((i) => tr.appendChild(make('td', i === v.length - 1 ? (over ? 'now over' : 'now') : '', fmt(v[i]))));
-      tr.appendChild(make('td', '', fmt(b)));
-      tr.appendChild(make('td', over ? 'over' : '', ratio(last(v), b)));
-      body.appendChild(tr);
+    const h = el('tr', 'col');
+    const heads = ['', '실적', '예산', '차이', '집행률', '설치 (건)', 'CPI (원)', '가입률', '체험률', '유료 (명)', '체험→유료', '유료 전환율', '10월', '11월', '목표', '목표 대비', ''];
+    heads.forEach((t, k) => h.appendChild(el('th', [1, 5, 8, 12].includes(k) ? 'gs' : '', t)));
+    h.children[16].textContent = '목표 대비 (' + MINUS + ' 이내 | + 초과)';
+    h.children[16].style.textAlign = 'center';
+    thead.append(g, h); tbl.appendChild(thead);
+    const tb = el('tbody');
+    const ink = css('--ink');
+    list.concat(tot).forEach((r) => {
+      const tr = el('tr', r === tot ? 'total' : '');
+      const dB = r.spend - r.budget, dT = chg(r.cac, D.targetCac);
+      const cls = (v) => (v > 0 ? 'pos' : v < 0 ? 'neg' : '');
+      const cells = [
+        [r.name, ''],
+        [f0(r.spend), 'gs'], [f0(r.budget), 'mute'], [sgn(dB, 0), cls(dB)], [f1(pct(r.spend, r.budget)) + '%', dB > 0 ? 'pos' : ''],
+        [f0(r.ins), 'gs'], [f0(r.cpi), ''], [f1(pct(r.signup, r.ins)) + '%', ''],
+        [f1(pct(r.trial, r.signup)) + '%', 'gs'], [f0(r.paid), ''], [f1(pct(r.paid, r.trial)) + '%', ''], [f1(pct(r.paid, r.ins)) + '%', ''],
+        [f0(r.cacPrev), 'gs mute'], [(dT > 0 ? '▲ ' : '') + f0(r.cac), dT > 0 ? 'pos' : ''], [f0(D.targetCac), 'mute'], [sgn(dT, 1, '%'), cls(dT)], [null, 'bar'],
+      ];
+      cells.forEach(([v, c]) => {
+        const td = el('td', c);
+        if (v === null) {
+          const w = 114, hgt = 12, mid = w / 2, len = Math.abs(dT) / dmax * (mid - 2);
+          const svg = S('svg', { width: w, height: hgt, viewBox: '0 0 ' + w + ' ' + hgt });
+          S('line', { x1: mid, x2: mid, y1: 0, y2: hgt, stroke: ink, 'stroke-width': 1 }, svg);
+          S('rect', { x: dT > 0 ? mid : mid - len, y: 2, width: len, height: hgt - 4, fill: dT > 0 ? ink : css('--mark-under') }, svg);
+          td.appendChild(svg);
+        } else td.textContent = v;
+        tr.appendChild(td);
+      });
+      tb.appendChild(tr);
     });
-    const tot = document.getElementById('spend-total');
-    tot.append(make('td', '', '합계'), make('td'));
-    shown.forEach((i) => tot.appendChild(make('td', '', fmt(spendMonth[5 + i]))));
-    tot.append(make('td', '', fmt(budget)), make('td', spendMonth[cur] > budget ? 'over' : '', ratio(spendMonth[cur], budget)));
+    tbl.appendChild(tb);
+  }
 
-    // 조각별 데이터
-    const yoyRows = (thisArr, prevArr, f) => D.months.map((m, i) => ({
-      label: m, value: i < thisArr.length ? f(thisArr[i]) : null, prev: f(prevArr[i]),
-    }));
-    const byCh = (f) => ch.map((c) => ({ label: c, value: f(c) }));
-    const pieces = {
-      'installs-trend': ['line-yoy-overlay', 'support', { unit: '천 건', thisLabel: '2026', prevLabel: '2025',
-        rows: yoyRows(T.installs, L.installs, (v) => v / 1000) }],
-      'conv-trend': ['line-yoy-overlay', 'support', { unit: '%', format: 'compact', thisLabel: '2026', prevLabel: '2025',
-        rows: yoyRows(conv, L.conv, r1) }],
-      'cac-trend': ['line-yoy-overlay', 'focus', { unit: '원', thisLabel: '2026', prevLabel: '2025',
-        rows: yoyRows(cac, L.cac, Math.round) }],
-      'installs-channel': ['lollipop-many-categories', 'support', { unit: '건', focus: D.focusChannel,
-        rows: byCh((c) => D.nov.installs[c]) }],
-      'conv-channel': ['lollipop-many-categories', 'support', { unit: '%', format: 'compact', focus: D.focusChannel,
-        rows: byCh((c) => r1(D.nov.paid[c] / D.nov.installs[c] * 100)) }],
-      'cac-channel': ['lollipop-many-categories', 'focus', { unit: '원', focus: D.focusChannel,
-        rows: byCh((c) => Math.round(last(sp.rows[c]) * 10000 / D.nov.paid[c])) }],
-      'funnel': ['funnel-stage-bars', 'support', { unit: '명', stages: D.funnel }],
-    };
-
-    const still = new URLSearchParams(location.search).get('static') === '1';
-    Object.entries(pieces).forEach(([slot, [slug, tone, body]]) => {
-      const data = Object.assign({ tokens: D.tokens[tone] }, body);
-      // 보조 칸은 calm=1(회색 단색 면, 빛 번짐 없음, 큰 숫자 60%). 빛나는 강조는 CAC 열 한 곳
-      const q = 'embed=1&bare=1&theme=glow' + (tone === 'support' ? '&calm=1' : '') + (still ? '&static=1' : '');
-      document.querySelector('[data-piece="' + slot + '"]').src =
-        '../../pieces/' + slug + '/index.html?' + q + '#data=' + encodeURIComponent(JSON.stringify(data));
-    });
-
-    // 무대 1280x720을 창에 맞춰 비율 유지로 늘림
-    const stage = document.querySelector('.stage');
-    function fit() {
-      const s = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
-      stage.style.transform = 'translate(-50%, -50%) scale(' + s + ')';
-    }
-    window.addEventListener('resize', fit);
-    fit();
-  })();
+  buildTable();
+  const draw = () => { drawMult(); drawSlope(); };
+  draw();
+  let raf = 0;
+  new ResizeObserver(() => { cancelAnimationFrame(raf); raf = requestAnimationFrame(draw); }).observe(document.querySelector('.page'));
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+})();
 </script>
 </body>
 </html>

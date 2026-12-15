@@ -1,0 +1,35 @@
+{
+  "slug": "base-contour-map",
+  "type": "contour-map",
+  "kind": "등치선도",
+  "family": "chart",
+  "ko": "두 봉우리 주변의 지형 높이",
+  "en": "Contour map",
+  "aliases": [
+    "등고선 지도",
+    "지형도",
+    "Contour map"
+  ],
+  "oneLiner": "높이가 같은 지점을 닫힌 곡선으로 이어 지형의 높이와 경사를 나타낸 지도",
+  "answers": [
+    "공간"
+  ],
+  "expression": [
+    "동일 높이 곡선",
+    "일정한 등고 간격"
+  ],
+  "dataShape": "boundary: 가상 경계 SVG 경로, hills: [중심 가로, 중심 세로, 가로 반경, 세로 반경, 정상 높이] 배열, interval: 등고 간격",
+  "useWhen": "연속적인 지표면의 봉우리와 경사를 파악할 때",
+  "avoid": "구역별 집계값만 있으면 단계 구분도 사용",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": "SVG 기본형 직접 구현"
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "engine": "svg",
+  "themes": []
+}

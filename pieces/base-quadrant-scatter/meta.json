@@ -1,0 +1,35 @@
+{
+  "slug": "base-quadrant-scatter",
+  "type": "quadrant-scatter",
+  "family": "chart",
+  "kind": "4분면 산점도",
+  "ko": "4분면 산점도",
+  "en": "Four-quadrant scatter",
+  "aliases": [
+    "사분면 산점도",
+    "포지셔닝 맵",
+    "Four-quadrant scatter"
+  ],
+  "oneLiner": "두 수치로 정한 좌표에 관측점을 놓고 기준선 두 개로 네 영역을 구분하는 산점도",
+  "answers": [
+    "관계"
+  ],
+  "expression": [
+    "관측값 좌표",
+    "두 기준선"
+  ],
+  "dataShape": "points: [이용률, 만족도][] (각 0~100), cutX, cutY: 분할 기준",
+  "useWhen": "두 지표의 기준을 동시에 충족하는 관측값을 찾을 때",
+  "avoid": "분할 기준이 없고 두 변수의 관계만 살피려면 산점도를 사용",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": "4분면 산점도 기본형"
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "engine": "svg",
+  "themes": []
+}

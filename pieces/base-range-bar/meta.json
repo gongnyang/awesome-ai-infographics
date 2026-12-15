@@ -1,0 +1,35 @@
+{
+  "slug": "base-range-bar",
+  "type": "range-bar",
+  "kind": "범위 막대",
+  "family": "chart",
+  "ko": "공정별 최소 시간과 최대 시간",
+  "en": "Span chart",
+  "aliases": [
+    "구간 막대",
+    "최소-최대 막대",
+    "Span chart"
+  ],
+  "oneLiner": "같은 시간 축 위에 공정별 최솟값에서 최댓값까지 막대를 놓은 범위도",
+  "answers": [
+    "분포"
+  ],
+  "expression": [
+    "최소와 최대 사이의 막대",
+    "양 끝 눈금"
+  ],
+  "dataShape": "rows: [공정명, 최소 소요 시간, 최대 소요 시간] 배열",
+  "useWhen": "공정마다 걸리는 시간의 범위와 겹침을 볼 때",
+  "avoid": "중앙값이나 사분위까지 비교하려면 상자 그림 사용",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": "SVG 기본형 직접 구현"
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "engine": "svg",
+  "themes": []
+}

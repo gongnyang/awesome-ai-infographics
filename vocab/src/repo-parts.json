@@ -1,0 +1,316 @@
+[
+  {
+    "id": "piece",
+    "ko": "조각",
+    "en": "Piece",
+    "definition": "빌드 없이 열리고 주소 끝 #data= 로 데이터를 받아 그리는 그림 1개짜리 HTML 파일.",
+    "holds": "index.html(데이터 블록과 그리기 코드), meta.json(이름, 갈래, 형태, 질문, 표현, 데이터 꼴, 쓸 때와 피할 때), thumb.png",
+    "usedFor": "그림 1개가 필요할 때 고르고, 조합이나 덱 칸에 iframe 으로 끼울 때 씀",
+    "path": "pieces/<slug>/",
+    "notes": []
+  },
+  {
+    "id": "recipe",
+    "ko": "조합",
+    "en": "Recipe",
+    "definition": "배치 1개의 칸마다 조각을 끼워 만든 16:9 장표 한 장의 본보기.",
+    "holds": "recipe.json(하려는 말, 배치, 칸별 조각과 역할, 대안 조각, 맞는 장 유형과 루트, 테마)과 index.html",
+    "usedFor": "덱의 장 하나를 만들 때 끼우는 방식을 그대로 따르고 데이터만 바꿀 때 씀",
+    "path": "recipes/<slug>/",
+    "notes": [
+      "recipe.json 의 theme 값(news, fintech, glow, plain, block)은 루트의 권장 테마 이름(a-glow, b-fintech 등)과 꼴이 다름"
+    ]
+  },
+  {
+    "id": "layout",
+    "ko": "배치",
+    "en": "Layout",
+    "definition": "16:9 한 장을 칸으로 나누고 칸마다 역할, 비율, 자리, 담을 것을 정한 틀.",
+    "holds": "layout.json(slots 칸 목록, 맞는 갈래 fitsFamilies, 추천 장 유형과 루트)과 index.html",
+    "usedFor": "조합이 없는 장을 새로 짤 때 칸 나누기를 가져다 씀",
+    "path": "layouts/<slug>/",
+    "notes": [
+      "ontology.json layoutSlides 에 이어지지 않은 보류 배치(held)는 루트 장 후보에 붙지 않음"
+    ]
+  },
+  {
+    "id": "slot",
+    "ko": "칸",
+    "en": "Slot",
+    "definition": "배치 안에서 조각이나 글 하나가 들어가는 이름 붙은 자리.",
+    "holds": "name, role, ratio, place, holds, 추천 pieces",
+    "usedFor": "조합의 steps[].slot 이 어느 자리에 어떤 조각을 끼울지 가리킬 때 씀",
+    "path": "layouts/<slug>/layout.json slots[], recipes/<slug>/recipe.json steps[].slot",
+    "notes": []
+  },
+  {
+    "id": "role",
+    "ko": "칸 역할",
+    "en": "Slot role",
+    "definition": "칸이나 조각이 장 안에서 맡는 비중.",
+    "holds": "ontology 값 hero, support, kpi, strip 과 배치·조합에 실제로 적힌 값 주인공, 보조, 글",
+    "usedFor": "주인공 칸 하나만 강조하고 보조 칸은 가라앉힐 때 기준으로 씀",
+    "path": "ontology.json axes.role, layouts/<slug>/layout.json slots[].role, recipes/<slug>/recipe.json steps[].role",
+    "notes": [
+      "ontology.json axes.role 은 영어 id(hero, support, kpi, strip)인데 layout.json 과 recipe.json 은 한글 값(주인공, 보조, 글)을 쓰고, 글 값은 ontology 에 없음",
+      "ontology 는 조각 roles 칸을 두지만 실측 시점에 roles 를 적은 meta.json 은 3개이고 index.json 조각 칸에는 실리지 않음"
+    ]
+  },
+  {
+    "id": "example",
+    "ko": "예시",
+    "en": "Example",
+    "definition": "조각과 조합으로 짠 완성 대시보드나 완성 덱 한 편.",
+    "holds": "example.json(kind, route, theme, 쓴 조각·조합·배치 uses)과 index.html, thumb.png",
+    "usedFor": "대시보드 화면 짜임이나 덱 전체 흐름의 본보기가 필요할 때 엶",
+    "path": "examples/<slug>/",
+    "notes": [
+      "example.json 의 kind 는 dashboard, deck 두 값이라 조각 meta.json 의 kind(형태)와 같은 칸 이름이 다른 뜻임",
+      "example.json 의 theme 값에 mono, d-block 이 섞여 있어 테마 이름 체계가 셋으로 갈림"
+    ]
+  },
+  {
+    "id": "route",
+    "ko": "장표 루트",
+    "en": "Deck route",
+    "definition": "덱 용도 하나에 대해 독자, 권장 테마, 장 유형 순서를 정한 입구.",
+    "holds": "route.json(slug, slides 장마다 조합·조각·배치·예시 후보, examples)과 ontology.json axes.route 의 독자와 권장 테마",
+    "usedFor": "덱을 만들 때 가장 먼저 골라 장 순서와 장마다 조합을 받음",
+    "path": "routes/<slug>/route.json, ontology.json axes.route",
+    "notes": [
+      "SKILL.md 와 문서는 루트, build-docs.mjs 표는 장표 루트라 부름"
+    ]
+  },
+  {
+    "id": "slide",
+    "ko": "장 유형",
+    "en": "Slide type",
+    "definition": "루트 안의 한 장이 하려는 말의 종류.",
+    "holds": "cover, summary, kpi-trend 같은 id 와 한 줄 설명",
+    "usedFor": "루트의 장마다 또는 --slide 로 조합과 배치 후보를 찾을 때 씀",
+    "path": "ontology.json axes.slide",
+    "notes": []
+  },
+  {
+    "id": "theme",
+    "ko": "테마",
+    "en": "Theme",
+    "definition": "색 토큰과 꾸밈 변수를 정해 조각의 겉모습을 바꾸는 CSS 파일.",
+    "holds": "--bg, --ink, --muted, --accent, --font 토큰 값과 그림자, 질감, 글꼴 같은 꾸밈",
+    "usedFor": "조각 주소에 theme=<이름> 을 붙이거나 덱 전체 색을 맞출 때 씀",
+    "path": "kit/themes/<이름>.css",
+    "notes": [
+      "같은 테마를 세 이름으로 부름: 파일과 주소는 glow, fintech, news, plain, blue, 루트 권장 테마는 a-glow, b-fintech, c-news, d-block, e-unit, 예시는 mono, d-block 도 씀",
+      "d-block, e-unit 은 테마 파일이 없고 블록 포스터와 낱개 표식 트랙 조각으로 채우라는 뜻임",
+      "blue.css 는 파일이 있으나 index.json 조각 themes 값에는 blue 가 없음"
+    ]
+  },
+  {
+    "id": "kit",
+    "ko": "킷",
+    "en": "Kit",
+    "definition": "모든 조각이 함께 쓰는 공통 CSS 와 런타임 스크립트 묶음.",
+    "holds": "base.css(색 토큰 기본값, 틀 배치), runtime.js(전역 VIZ, 데이터 읽기와 검증, 제목·각주 틀, 칸 맞춤, 눈금·주석 도구, 등장 움직임), themes/",
+    "usedFor": "새 조각을 만들 때 VIZ.define 으로 그리기 함수를 등록하고 embed, bare, static, calm 플래그를 받을 때 씀",
+    "path": "kit/",
+    "notes": []
+  },
+  {
+    "id": "data-block",
+    "ko": "데이터 블록",
+    "en": "Data block",
+    "definition": "조각 HTML 안에 든 예시 데이터 JSON 으로 #data= 객체가 같은 키를 덮어씀.",
+    "holds": "kicker, title, note, unit, rows 같은 키와 지어낸 예시 값",
+    "usedFor": "조각에 자기 데이터를 넘기기 전에 어떤 키를 채울지 확인할 때 봄",
+    "path": "pieces/<slug>/index.html 의 <script type=application/json id=data>",
+    "notes": []
+  },
+  {
+    "id": "item-type",
+    "ko": "품목 종류",
+    "en": "Item type",
+    "definition": "레포 맨 위 폴더로 갈리는 품목의 종류인 조각, 조합, 배치, 예시, 루트.",
+    "holds": "pieces, recipes, layouts, examples, routes 폴더와 폴더마다 정해진 메타 파일 이름",
+    "usedFor": "검사기와 문서가 품목을 폴더별로 셀 때 씀",
+    "path": "scripts/validate.mjs KINDS, scripts/build-docs.mjs 품목 표",
+    "notes": [
+      "종류라는 낱말이 세 뜻으로 쓰임: build-docs.mjs 표의 종류(Kind)는 품목 종류, build-site.mjs 거르기 줄의 종류(Family)는 갈래, 예시 표의 종류는 example.json kind(dashboard, deck)",
+      "validate.mjs 는 이 품목 종류 목록을 KINDS 라는 이름으로 둬서 조각 meta.json 의 kind(형태)와 이름이 겹침"
+    ]
+  },
+  {
+    "id": "family",
+    "ko": "갈래",
+    "en": "Family",
+    "definition": "조각을 차트, 도해, 장면, 모션 넷으로 크게 가른 축.",
+    "holds": "meta.json family 값 chart, infographic, scene, motion",
+    "usedFor": "find.mjs --family 로 조각 후보를 크게 거를 때 씀",
+    "path": "pieces/<slug>/meta.json family, ontology.json axes.family",
+    "notes": [
+      "SKILL.md 와 find.mjs 는 갈래, 사이트 조각 거르기 줄과 배치 상세의 맞는 종류는 같은 칸을 종류로 부름",
+      "family 값 scene(장면)과 ontology.json axes.scene(보고 장면)이 같은 낱말로 다른 것을 가리킴",
+      "motion 값을 쓴 조각이 실측 시점에 0개인데 검사기와 ontology 는 값으로 둠"
+    ]
+  },
+  {
+    "id": "kind",
+    "ko": "형태",
+    "en": "Kind",
+    "definition": "조각이 어떤 차트나 도해 꼴인지 적은 자유 글 이름.",
+    "holds": "meta.json kind 값, 예 선, 막대(세로·가로), 생키, 구조도(블록·아키텍처·C4)",
+    "usedFor": "find.mjs --piece 출력의 형태 줄과 사이트 형태 묶음을 정할 때 씀",
+    "path": "pieces/<slug>/meta.json kind",
+    "notes": [
+      "정해진 어휘가 없어 실측 시점 조각 475개에 서로 다른 값이 332개이고 막대와 막대(세로·가로)처럼 같은 꼴이 여러 이름임",
+      "사이트 거르기 줄의 형태(Form)는 kind 값이 아니라 build-site.mjs formOf 가 kind 낱말과 shape 로 묶은 15개 묶음임",
+      "ontology.json relations 는 형태(kind)를 데이터 꼴과 질문이 정한다고 적지만 kind 칸은 검사기가 대조하지 않음"
+    ]
+  },
+  {
+    "id": "form",
+    "ko": "형태 묶음",
+    "en": "Form",
+    "definition": "사이트가 조각을 막대, 선·추이, 구성·비율 같은 15개 묶음으로 가른 진열용 분류.",
+    "holds": "bar, line, part, dist, xy, matrix, table, network, flow, tree, map, timeline, kpi, diagram, explainer",
+    "usedFor": "사이트 조각 격자의 형태 거르기와 첫 화면 형태 수 세기에 씀",
+    "path": "scripts/build-site.mjs FORMS, formOf",
+    "notes": [
+      "파일에 저장되지 않고 빌드 때 kind 와 shape 로 계산되며, 화면에는 kind 와 같은 이름인 형태로 나옴"
+    ]
+  },
+  {
+    "id": "answers",
+    "ko": "질문",
+    "en": "Answers",
+    "definition": "조각이 답하는 물음을 비교, 추이, 구성 같은 15개 낱말에서 1-2개 고른 칸.",
+    "holds": "meta.json answers 배열, 값은 ontology.json axes.question",
+    "usedFor": "find.mjs --question 으로 조각을 거를 때 씀",
+    "path": "pieces/<slug>/meta.json answers, ontology.json axes.question",
+    "notes": [
+      "ontology 축 이름은 question, 메타 칸 이름은 answers, 화면 이름은 질문 또는 답하는 질문으로 셋이 다름",
+      "meta.json 에 answers 말고 question 칸이 따로 있어 문자열, a,b, a/b, 배열 꼴이 섞이고 일부 조각은 비어 있음. find.mjs 가 둘을 합쳐 씀",
+      "검사기가 대조하는 분류 칸은 answers 와 family 뿐임"
+    ]
+  },
+  {
+    "id": "expression",
+    "ko": "표현",
+    "en": "Expression",
+    "definition": "조각이 그리는 방식을 한 곳 강조, 직접 라벨 같은 낱말로 0-4개 적은 칸.",
+    "holds": "meta.json expression 배열, 표준 어휘는 vocab/src/expressions.json",
+    "usedFor": "find.mjs --text 나 사이트 검색으로 그리는 방식이 같은 조각을 찾을 때 씀",
+    "path": "pieces/<slug>/meta.json expression, ontology.json axes.expression",
+    "notes": [
+      "ontology.json note 는 검사기가 대조한다고 적지만 validate.mjs 는 expression 을 대조하지 않아 어휘 18개 밖의 서로 다른 값이 실측 시점에 510개 쓰임",
+      "ontology 는 0-4개라 하지만 5-6개를 쓴 조각이 있음",
+      "등장 낱말(그리며 등장, 차례 등장, 카운트업, 흐르는 등장)이 motion 칸과 겹침"
+    ]
+  },
+  {
+    "id": "shape",
+    "ko": "데이터 꼴",
+    "en": "Data shape",
+    "definition": "조각이 받는 데이터의 구조를 category-value, time-series 같은 16개 값에서 1개 고른 칸.",
+    "holds": "meta.json shape 값, 값은 ontology.json axes.shape",
+    "usedFor": "가진 데이터로 조각을 먼저 거를 때 find.mjs --shape 로 씀",
+    "path": "pieces/<slug>/meta.json shape, ontology.json axes.shape",
+    "notes": [
+      "find.mjs --piece 출력과 안내 글은 dataShape 칸도 데이터 꼴이라 불러 shape 와 dataShape 가 한 이름을 나눔",
+      "flow, line, timeline 같은 어휘 밖 값과 한글 설명 문장이 들어간 조각, 칸이 빈 조각이 있음. 검사기는 대조하지 않음"
+    ]
+  },
+  {
+    "id": "dataShape",
+    "ko": "데이터 블록 꼴",
+    "en": "Data block shape",
+    "definition": "조각 데이터 블록의 키, 개수 범위, 잘림 규칙을 자유 글로 적은 칸.",
+    "holds": "meta.json dataShape 글, 예 {kicker, title, rows: [{label, value}]} 2-6행",
+    "usedFor": "#data= 로 넘길 객체를 짤 때와 데이터가 범위를 벗어나는지 볼 때 씀",
+    "path": "pieces/<slug>/meta.json dataShape",
+    "notes": [
+      "이름은 shape 와 닮았지만 분류 값이 아니라 입력 규격 설명임"
+    ]
+  },
+  {
+    "id": "track",
+    "ko": "트랙",
+    "en": "Track",
+    "definition": "조각이 어느 제작 줄기에서 만들어졌는지 가른 칸.",
+    "holds": "base(테마를 바꿔 쓰는 조각), deck(덱 인포그래픽), block(블록 포스터), unit(낱개 표식), legacy(초기 조각)",
+    "usedFor": "find.mjs --track 으로 거르거나 테마를 받는 조각만 고를 때 씀",
+    "path": "pieces/<slug>/meta.json track",
+    "notes": [
+      "SKILL.md 는 트랙, 사이트는 만든 꼴(Made as)이라 부름",
+      "ontology.json 에 축이 없고 검사기 PIECE_KEYS 에도 없음. track 이 빈 조각이 1개 있음"
+    ]
+  },
+  {
+    "id": "motion",
+    "ko": "움직임",
+    "en": "Motion",
+    "definition": "조각이 열릴 때 등장 움직임이 있는지 적은 칸.",
+    "holds": "meta.json motion 값 등장, none, 없음, 카운트업, 선 그리기 등",
+    "usedFor": "정지 화면이 필요할 때 static=1 과 함께 움직임 없는 조각을 고를 때 씀",
+    "path": "pieces/<slug>/meta.json motion",
+    "notes": [
+      "움직임 없음을 none 과 없음 두 값으로 적음",
+      "family 값 motion(모션 갈래)과 이름이 겹침"
+    ]
+  },
+  {
+    "id": "domain",
+    "ko": "경영 영역",
+    "en": "Domain",
+    "definition": "조각 예시 데이터와 조합, 예시가 속한 업무 영역.",
+    "holds": "strategy, finance, sales 같은 12개 값과 영역별 대표 지표",
+    "usedFor": "같은 업무 영역의 예시와 조합을 찾을 때 씀",
+    "path": "ontology.json axes.domain",
+    "notes": []
+  },
+  {
+    "id": "scene",
+    "ko": "보고 장면",
+    "en": "Reporting scene",
+    "definition": "조합이나 예시가 쓰이는 보고 상황.",
+    "holds": "result, target, cause, compare, decide, explain, plan, monitor 와 상황마다 하려는 말",
+    "usedFor": "예시를 찾거나 조합이 어느 보고에 맞는지 가를 때 씀",
+    "path": "ontology.json axes.scene",
+    "notes": [
+      "갈래 값 scene(장면)과 낱말이 같음"
+    ]
+  },
+  {
+    "id": "alternates",
+    "ko": "대안 조각",
+    "en": "Alternates",
+    "definition": "조합의 칸마다 기본 조각 대신 끼울 수 있는 조각 목록.",
+    "holds": "recipe.json alternates {칸 이름: [조각 slug]}",
+    "usedFor": "기본 조각이 데이터에 안 맞을 때 같은 칸에 바꿔 끼울 조각을 고를 때 씀",
+    "path": "recipes/<slug>/recipe.json alternates",
+    "notes": []
+  },
+  {
+    "id": "ontology",
+    "ko": "분류 정본",
+    "en": "Ontology",
+    "definition": "영역, 장면, 질문, 데이터 꼴, 갈래, 역할, 표현, 루트, 장 유형 축의 값을 모은 파일.",
+    "holds": "axes, relations, lookup, layoutSlides",
+    "usedFor": "메타 파일에 분류 값을 적기 전에 허용 낱말을 확인할 때 봄",
+    "path": "ontology.json",
+    "notes": [
+      "검사기가 실제로 대조하는 축은 루트와 장 유형(조합·루트 파일)뿐이고 갈래와 질문은 validate.mjs 안의 복사 목록으로 대조함"
+    ]
+  },
+  {
+    "id": "index",
+    "ko": "색인",
+    "en": "Index",
+    "definition": "조각, 조합, 배치, 예시, 루트의 메타를 빌드가 한 파일로 모은 목록.",
+    "holds": "counts, answers, pieces[], recipes[], layouts[], examples[], routes[]",
+    "usedFor": "find.mjs 와 사이트가 품목을 찾고 셀 때 읽음",
+    "path": "index.json",
+    "notes": [
+      "생성 파일이라 직접 고치지 않고 meta.json 을 고친 뒤 빌드로 다시 만듦"
+    ]
+  }
+]

@@ -1,0 +1,37 @@
+{
+  "slug": "base-flow-map",
+  "type": "flow-map",
+  "family": "chart",
+  "kind": "흐름 지도",
+  "ko": "흐름 지도",
+  "en": "Flow map",
+  "aliases": [
+    "이동 지도",
+    "연결 지도",
+    "OD 지도",
+    "Flow map"
+  ],
+  "oneLiner": "가상 구역의 거점 간 운송 방향을 화살표로, 운송 건수를 선 굵기로 나타낸다.",
+  "answers": [
+    "공간"
+  ],
+  "expression": [
+    "가상 구역",
+    "화살표 방향",
+    "물량에 비례한 선 굵기"
+  ],
+  "dataShape": "kicker, title, note, regions: SVG 경로[], places: {거점: [x,y,라벨 세로 간격]}, routes: [출발,도착,건수,세로 굴곡][], unitsPerWidth: 굵기 단위당 건수",
+  "useWhen": "출발지와 도착지 사이의 물량을 위치와 함께 볼 때",
+  "avoid": "노선이 과도하게 겹치면 출발지와 도착지를 교차한 행렬 사용",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": "SVG 직접 작성"
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "engine": "svg",
+  "themes": []
+}

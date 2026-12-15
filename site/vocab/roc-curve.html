@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<script>(function(){var l='ko';try{var q=new URLSearchParams(location.search).get('lang');if(q==='ko'||q==='en'){l=q;localStorage.setItem('av-lang',q)}else if(localStorage.getItem('av-lang')==='en')l='en'}catch(e){}document.documentElement.dataset.lang=l;document.documentElement.lang=l})()</script>
+<title>ROC·PR 곡선 · Awesome AI Infographics</title><meta name="description" content="분류 기준점을 바꿔 가며 두 성능 지표 쌍(거짓 양성률과 참 양성률, 또는 재현율과 정밀도)을 가로와 세로 위치로 찍어 이은 곡선 차트">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/site.css">
+</head><body>
+<a class="skip" href="#main"><span lang="ko">본문으로</span><span lang="en">Skip to content</span></a>
+<header class="top"><div class="wrap topin">
+<a class="brand" href="../index.html"><span class="gn" aria-label="GNWORKS"><i aria-hidden="true"></i>GNWORKS</span><span class="bname">AWESOME AI INFOGRAPHICS</span></a>
+<nav aria-label="사이트"><a href="../pieces.html"><span lang="ko">조각</span><span lang="en">Pieces</span></a><a href="../recipes.html"><span lang="ko">조합</span><span lang="en">Recipes</span></a><a href="../layouts.html"><span lang="ko">배치</span><span lang="en">Layouts</span></a><a href="../examples.html"><span lang="ko">예시</span><span lang="en">Examples</span></a><a href="../vocab.html" class="on" aria-current="page"><span lang="ko">사전</span><span lang="en">Dictionary</span></a><a href="../index.html#routes"><span lang="ko">장표 루트</span><span lang="en">Routes</span></a><a href="../for-agents.html"><span lang="ko">에이전트용 안내</span><span lang="en">For agents</span></a></nav><button class="lang" type="button" aria-label="언어 전환 / language"></button>
+</div></header>
+<main id="main">
+<div class="wrap">
+<p class="crumb"><a href="../vocab.html"><span lang="ko">사전</span><span lang="en">Dictionary</span></a> / <a href="../vocab.html#g-4">관계</a></p>
+<header class="dhead"><h1>ROC·PR 곡선</h1><p class="sub"><span>ROC curve</span><code>roc-curve</code></p><p class="one-big">분류 기준점을 바꿔 가며 두 성능 지표 쌍(거짓 양성률과 참 양성률, 또는 재현율과 정밀도)을 가로와 세로 위치로 찍어 이은 곡선 차트</p></header>
+<section class="rows vrows">
+<div class="r"><div class="k"><span lang="ko">다른 이름</span><span lang="en">Other names</span></div><div><p>ROC 곡선 · ROC 커브 · 수신자 조작 특성 곡선 · PR 곡선 · 정밀도-재현율 곡선 · PR curve · Precision-recall curve · Receiver operating characteristic curve</p></div></div>
+
+<div class="r"><div class="k"><span lang="ko">전하는 말</span><span lang="en">What it says</span></div><div><p>분류 모델이 양성을 놓치지 않는 능력과 잘못 잡는 비용 사이에서 기준점마다 어떤 균형을 이루는지, 어느 모델이 나은지</p></div></div>
+<div class="r"><div class="k"><span lang="ko">시각 부호화</span><span lang="en">Encoding</span></div><div><div class="tbl vtbl"><table><thead><tr><th><span lang="ko">시각 채널</span><span lang="en">Channel</span></th><th><span lang="ko">나타내는 것</span><span lang="en">Means</span></th></tr></thead><tbody><tr><td>곡선 위의 점</td><td>기준점 하나에서의 성능 쌍</td></tr><tr><td>곡선 아래 넓이(AUC)</td><td>기준점 전체에 걸친 성능</td></tr><tr><td>대각선(ROC)</td><td>무작위로 찍을 때의 기준</td></tr><tr><td>곡선 색</td><td>모델 구분</td></tr></tbody></table></div></div></div>
+<div class="r"><div class="k"><span lang="ko">데이터</span><span lang="en">Data</span></div><div><p>실제 정답 라벨과 모델 예측 점수. 표본 수백 개 이상</p></div></div>
+<div class="r"><div class="k"><span lang="ko">쓸 때</span><span lang="en">Use when</span></div><div><ul class="vl"><li>사기 탐지 모델 후보 2-4개의 성능을 비교할 때</li><li>운영에 쓸 분류 기준점을 고를 때</li><li>양성이 드문 데이터에서 PR 곡선으로 성능을 볼 때</li></ul></div></div>
+<div class="r"><div class="k"><span lang="ko">피할 때와 대안</span><span lang="en">Avoid when</span></div><div><ul class="vl"><li>기준점 하나에서의 오분류 내역을 볼 때<span class="alt"><span lang="ko">대안</span><span lang="en">Instead</span> <a href="../vocab/confusion-matrix.html">혼동 행렬</a></span></li><li>비전문 독자에게 모델 성능을 보일 때<span class="alt"><span lang="ko">대안</span><span lang="en">Instead</span> <a href="../vocab/bar-horizontal.html">가로 막대 그래프</a></span></li></ul></div></div>
+<div class="r"><div class="k"><span lang="ko">유리한 점</span><span lang="en">Strengths</span></div><div><ul class="vl"><li>기준점 하나에 묶이지 않고 모델을 비교함</li><li>AUC 숫자 하나로 성능이 요약됨</li></ul></div></div>
+<div class="r"><div class="k"><span lang="ko">흔한 잘못</span><span lang="en">Pitfalls</span></div><div><ul class="vl"><li>양성이 아주 드문데 ROC만 보여 성능이 좋아 보이게 함</li><li>축 이름을 FPR, TPR 같은 약어로만 적음</li></ul></div></div>
+<div class="r"><div class="k"><span lang="ko">표현법</span><span lang="en">Expression</span></div><div><ul class="vl"><li>범례에 모델 이름과 AUC 값을 함께 적음</li><li>무작위 기준 대각선을 점선으로</li><li>가로세로 모두 0-1 범위의 정사각 비율</li></ul></div></div>
+<div class="r"><div class="k"><span lang="ko">부위</span><span lang="en">Parts</span></div><div><div class="tags vtags"><span>곡선</span><span>무작위 기준선</span><span>AUC 값</span><span>기준점 표식</span><span>가로축</span><span>세로축</span></div></div></div>
+</section>
+<section class="vpieces" aria-labelledby="h-vp"><h2 class="sh" id="h-vp"><span lang="ko">이 종류의 조각</span><span lang="en">Pieces of this type</span></h2><div class="vp"><p class="k"><span lang="ko">대표 종류</span><span lang="en">Main type</span> 1</p><div class="plist"><a class="pt" href="../piece/roc-pr-curves.html"><div class="frame sm"><img src="../../pieces/roc-pr-curves/thumb.png" alt="" loading="lazy" decoding="async"></div><span class="cap">ROC·PR 곡선 한 쌍, 고른 기준점 강조</span><code>roc-pr-curves</code></a></div></div></section>
+<div class="vend"></div>
+</div>
+</main>
+<footer class="foot"><div class="wrap footin"><span>awesome-ai-infographics</span><span class="fl"><a href="../../index/lite.json">index/lite.json</a><a href="../../index/routes.json">index/routes.json</a><a href="../../index.json">index.json</a></span></div></footer>
+<script src="../assets/app.js"></script>
+</body></html>

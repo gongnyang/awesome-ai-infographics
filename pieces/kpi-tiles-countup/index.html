@@ -9,18 +9,20 @@
   (function () {
     var q = new URLSearchParams(location.search), h = document.documentElement;
     ['embed', 'bare', 'static'].forEach(function (k) { if (q.get(k) === '1') h.setAttribute('data-' + k, ''); });
+    var t = q.get('theme'); if (t) h.setAttribute('data-theme', t);
   })();
 </script>
 <style>
   :root {
-    --bg: #f6f7f9;
+    --bg: #F4F4F2;
     --surface: color-mix(in srgb, var(--ink) 4%, var(--bg));
-    --ink: #1c2635;
-    --muted: #66717f;
-    --accent: #2563b8;
+    --ink: #111111;
+    --muted: #6B6B6B;
+    --accent: #111111;
     --line: 1px;
     --font: "Pretendard", "Pretendard Variable", system-ui, sans-serif;
   }
+  html[data-theme="blue"] { --bg: #F6F9FC; --ink: #0A2540; --muted: #5E6E84; --accent: #1F4FE0; }
   html, body { margin: 0; height: 100%; background: var(--bg); overflow: hidden; }
   .stage {
     position: absolute; left: 50%; top: 50%;
@@ -38,7 +40,7 @@
   }
   .head { padding: 0 10px; min-width: 0; }
   .kicker {
-    margin: 0; font-size: 16px; font-weight: 600; letter-spacing: 0.24em; color: var(--accent);
+    margin: 0; font-size: 16px; font-weight: 600; letter-spacing: 0.24em; color: var(--muted);
   }
   .title {
     margin: 10px 0 0; font-size: 46px; font-weight: 800; line-height: 1.18; letter-spacing: -0.02em;
@@ -53,7 +55,7 @@
   .tile {
     background: var(--surface);
     border: var(--line) solid var(--edge);
-    border-top: calc(var(--line) * 3.5) solid var(--accent);
+    border-top: calc(var(--line) * 3.5) solid var(--ink);
     box-shadow: 0 12px 27px var(--shadow);
     box-sizing: border-box; padding: 32px 24px 30px; min-width: 0;
     display: flex; flex-direction: column;

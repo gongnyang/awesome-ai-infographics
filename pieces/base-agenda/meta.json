@@ -1,0 +1,35 @@
+{
+  "slug": "base-agenda",
+  "type": "agenda",
+  "family": "infographic",
+  "kind": "목차 장",
+  "ko": "목차 장",
+  "en": "Agenda",
+  "aliases": [
+    "안건",
+    "목차",
+    "Agenda"
+  ],
+  "oneLiner": "운영 회의의 안건을 논의 순서대로 놓고 각 안건의 시간을 표시한다.",
+  "answers": [
+    "과정·구조"
+  ],
+  "expression": [
+    "순번을 붙인 안건 목록",
+    "안건별 배정 시간"
+  ],
+  "dataShape": "kicker, title, note, items: [안건, 배정 시간(분)][]",
+  "useWhen": "발표나 회의 시작에 안건과 논의 순서를 공유할 때",
+  "avoid": "여러 세션의 시작 시각과 동시 진행을 보일 때는 일정표 사용",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": "SVG 직접 작성"
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "engine": "svg",
+  "themes": []
+}

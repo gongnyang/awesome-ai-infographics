@@ -5,281 +5,505 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>인사팀 분기 인력 현황 대시보드</title>
 <style>
-  /* 색은 kit/themes/fintech.css 값 그대로 */
+  /* 흑백 기본. ?theme=blue 면 --hi 한 곳만 파랑(연환산 이직률 지표 칸) */
   :root {
-    --bg: #F6F9FC;
-    --panel: #FFFFFF;
-    --ink: #0A2540;
-    --muted: #5E6E84;
-    --label: #425466;
-    --accent: #111111;
-    --focus-1: #111111; --focus-3: #222222; --focus-5: #333333;
-    --spark: #98ABC7;
-    --chip: #EEF2F7;
-    --good: #0E8A5F;
-    --bad: #DF1B41;
-    --panel-shadow: 0 14px 32px -18px rgba(50, 50, 93, .22), 0 0 0 1px rgba(10, 37, 64, .05);
-    --font: "Pretendard Variable", "Pretendard", "Noto Sans CJK KR", system-ui, sans-serif;
+    --bg: #FFFFFF;
+    --ink: #111111;
+    --ink-2: #3D3D3D;
+    --muted: #6B6B6B;
+    --hair: #D4D4D4;
+    --grid: #EAEAEA;
+    --past: #A9A9A9;
+    --met: #C4C4C4;
+    --hi: #111111;
+    --font: "Pretendard", "Pretendard Variable", "Noto Sans CJK KR", system-ui, sans-serif;
+    --fs-xs: 11px;   /* 축, 표 보조 */
+    --fs-s: 12px;    /* 표, 칸 라벨 */
+    --fs-h: 13px;    /* 칸 제목 */
+    --fs-kpi: 26px;  /* 지표 값 */
+    --fs-t: 22px;    /* 화면 제목 */
   }
+  html[data-theme="blue"] { --hi: #1F4FE0; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { height: 100%; overflow: hidden; background: var(--bg); }
-  body { font-family: var(--font); color: var(--ink); -webkit-font-smoothing: antialiased; }
+  html, body { background: var(--bg); }
+  body { font-family: var(--font); color: var(--ink); font-size: var(--fs-s); -webkit-font-smoothing: antialiased; word-break: keep-all; }
+  .num, td.n, th.n { font-variant-numeric: tabular-nums; }
 
-  /* 무대 1280x720, 창에 비율 유지로 맞춤. 세 단: 지표 띠 | 주 단 | 보조 단(조각 글자 12px 이상이 나오는 폭) */
-  .stage {
-    position: absolute; left: 50%; top: 50%;
-    width: 1280px; height: 720px;
-    transform: translate(-50%, -50%); transform-origin: 50% 50%;
-    background: var(--bg);
-    display: grid; padding: 22px 28px 14px; column-gap: 14px; row-gap: 14px;
-    grid-template-columns: 180px minmax(0, 1fr) 452px;
-    grid-template-rows: 52px minmax(0, 1fr) minmax(0, 1fr) 14px;
+  .dash {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 384px;
+    grid-template-rows: auto auto minmax(0, 1fr) minmax(0, 1fr) auto;
+    grid-template-areas: "top top" "kpi kpi" "flow tenure" "table hire" "foot foot";
+    column-gap: 32px; row-gap: 14px;
+    height: 100vh; min-height: 820px;
+    padding: 16px 24px 10px;
   }
-  .stage > * { min-width: 0; min-height: 0; }
+  .dash > * { min-width: 0; min-height: 0; }
 
-  /* 행 A: 결론 제목 c1-8 + 필터 c9-12 */
-  .head { grid-column: 1 / 3; grid-row: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; }
-  .kicker { font-size: 13px; font-weight: 500; color: var(--muted); }
-  h1 { font-size: 26px; line-height: 1.2; letter-spacing: -0.025em; font-weight: 300; color: var(--muted); white-space: nowrap; }
-  h1 b { font-weight: 600; color: var(--ink); }
-  .filters { grid-column: 3; grid-row: 1; display: flex; justify-content: flex-end; align-items: flex-end; gap: 8px; }
-  .chip { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border-radius: 15px;
-    background: var(--panel); box-shadow: 0 0 0 1px rgba(10, 37, 64, .10); font-size: 13px; color: var(--label); white-space: nowrap; }
-  .chip b { font-weight: 600; color: var(--ink); }
-  .chip svg { width: 10px; height: 10px; }
-  .chip.on { background: var(--ink); box-shadow: none; color: rgba(255,255,255,.72); }
-  .chip.on b { color: #FFFFFF; }
+  /* 머리 */
+  .top { grid-area: top; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; padding-bottom: 12px; border-bottom: 1px solid var(--hair); }
+  .crumb { font-size: var(--fs-s); color: var(--muted); }
+  h1 { margin-top: 4px; font-size: var(--fs-t); font-weight: 700; letter-spacing: -0.02em; line-height: 1.3; }
+  .meta { margin-top: 6px; font-size: var(--fs-xs); color: var(--muted); display: flex; flex-wrap: wrap; column-gap: 14px; row-gap: 2px; }
+  .meta b { color: var(--ink-2); font-weight: 600; margin-right: 4px; }
+  .filters { display: grid; grid-template-columns: repeat(3, 136px); gap: 6px 10px; flex: none; }
+  .flt label { display: block; font-size: var(--fs-xs); color: var(--muted); margin-bottom: 2px; }
+  .flt .box { display: flex; justify-content: space-between; align-items: center; height: 26px; padding: 0 8px; border: 1px solid #B5B5B5; background: #FFFFFF; font-size: var(--fs-s); white-space: nowrap; overflow: hidden; }
+  .flt .box::after { content: "\25BE"; color: var(--muted); font-size: 11px; margin-left: 6px; }
 
-  /* 지표 띠: 왼쪽 세로 한 판에 5칸, 여백으로만 나눔 */
-  .kpis { grid-column: 1; grid-row: 2 / 4; display: grid; grid-template-rows: repeat(5, minmax(0, 1fr));
-    background: var(--panel); border-radius: 8px; box-shadow: var(--panel-shadow); padding: 8px 0; }
-  .kpi { display: grid; grid-template-columns: minmax(0, 1fr) 58px; grid-template-rows: auto auto auto; align-content: center;
-    column-gap: 6px; padding: 0 16px; }
-  .kpi dt { grid-column: 1 / 3; font-size: 13px; font-weight: 500; color: var(--label); white-space: nowrap; }
-  .kpi dd.v { grid-column: 1; grid-row: 2; align-self: end; margin-top: 6px; font-size: 30px; font-weight: 300; letter-spacing: -0.04em; line-height: 1;
-    font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .kpi dd.v small { font-size: 14px; font-weight: 400; letter-spacing: 0; margin-left: 2px; color: var(--label); }
-  .kpi dd.s { grid-column: 2; grid-row: 2; align-self: end; }
-  .kpi dd.s svg { display: block; width: 58px; height: 26px; overflow: visible; }
-  .kpi dd.c { grid-column: 1 / 3; margin-top: 7px; font-size: 12px; color: var(--muted); white-space: nowrap; }
-  .kpi dd.c .up, .kpi dd.c .dn { font-weight: 600; margin-right: 4px; }
-  .kpi dd.c .bad { color: var(--bad); }
-  .kpi dd.c .good { color: var(--good); }
+  /* 지표 줄 */
+  .kpis { grid-area: kpi; display: grid; grid-template-columns: 1.25fr repeat(5, minmax(0, 1fr)); border-bottom: 1px solid var(--hair); }
+  .kpi { padding: 2px 16px 10px; border-left: 1px solid var(--hair); }
+  .kpi:first-child { border-left: 0; padding-left: 0; }
+  .kpi .lb { font-size: var(--fs-s); font-weight: 700; color: var(--ink-2); white-space: nowrap; }
+  .kpi .lb span { font-weight: 400; color: var(--muted); margin-left: 4px; }
+  .kpi .v { margin-top: 2px; font-size: var(--fs-kpi); font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .kpi .v small { font-size: 14px; font-weight: 500; margin-left: 2px; letter-spacing: 0; }
+  .kpi .c { margin-top: 2px; font-size: var(--fs-xs); color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .kpi .c .bad { color: var(--ink); font-weight: 700; }
+  .kpi.hi .v, .kpi.hi .c .bad { color: var(--hi); }
 
-  /* 칸: 흰 판 + 칸 제목 + 조각 */
-  .cell { background: var(--panel); border-radius: 8px; box-shadow: var(--panel-shadow);
-    display: flex; flex-direction: column; padding: 12px 6px 4px; }
-  .cell h2 { padding: 0 12px; font-size: 13px; font-weight: 400; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .cell h2 b { font-size: 14px; font-weight: 600; color: var(--ink); margin-right: 6px; }
-  .cell iframe { flex: 1; width: 100%; min-height: 0; border: 0; display: block; background: transparent; }
-  .hero { grid-column: 2; grid-row: 2; }
-  .hero h2 b { font-size: 15px; }
-  .heat { grid-column: 3; grid-row: 2; }
-  .table { grid-column: 2; grid-row: 3; }
-  .hire { grid-column: 3; grid-row: 3; }
+  /* 칸 */
+  .p { display: flex; flex-direction: column; }
+  .p-flow { grid-area: flow; } .p-tenure { grid-area: tenure; } .p-table { grid-area: table; } .p-hire { grid-area: hire; }
+  .ph { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-top: 6px; border-top: 1px solid var(--ink); margin-bottom: 6px; }
+  .ph h2 { font-size: var(--fs-h); font-weight: 700; white-space: nowrap; }
+  .ph h2 span { font-weight: 400; color: var(--muted); margin-left: 6px; }
+  .lg { display: flex; gap: 12px; font-size: var(--fs-xs); color: var(--muted); white-space: nowrap; }
+  .lg i { display: inline-block; width: 10px; height: 10px; margin-right: 4px; vertical-align: -1px; }
+  .lg .k-now { background: var(--ink); }
+  .lg .k-past { background: var(--past); }
+  .lg .k-in { background: #D4D4D4; }
+  .lg .k-met { background: var(--met); }
+  .lg .k-plan { border: 1px solid var(--ink); background: #FFFFFF; }
+  .lg .k-tick { width: 2px; background: var(--ink); margin-left: 4px; margin-right: 6px; }
+  .plot { flex: 1; min-height: 0; position: relative; }
+  .plot svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; }
+  svg text { font-family: var(--font); font-variant-numeric: tabular-nums; }
 
-  .foot { grid-column: 1 / 4; grid-row: 4; font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; }
+  /* 팀 표 */
+  .tbl-wrap { flex: 1; min-height: 0; overflow: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: var(--fs-s); }
+  th, td { padding: 0 6px; height: 22px; white-space: nowrap; text-align: left; }
+  th { font-size: var(--fs-xs); font-weight: 600; color: var(--muted); vertical-align: bottom; padding-bottom: 4px; height: auto; }
+  thead tr.grp th { padding-bottom: 2px; color: var(--ink-2); }
+  thead tr.grp th.g { border-bottom: 1px solid var(--hair); text-align: center; }
+  thead tr:last-child th { border-bottom: 1px solid var(--ink); }
+  tbody td { border-bottom: 1px solid var(--grid); }
+  .n { text-align: right; }
+  td.mute { color: var(--muted); }
+  td.bad { font-weight: 700; }
+  td.gap { width: 112px; }
+  .gapcell { display: flex; align-items: center; justify-content: flex-end; gap: 6px; }
+  .gapcell svg { flex: none; }
+  tfoot td { border-top: 1px solid var(--ink); font-weight: 700; }
+  td.team { font-weight: 600; }
+  td.team .dv { color: var(--muted); font-weight: 400; margin-right: 5px; }
+
+  .foot { grid-area: foot; font-size: var(--fs-xs); color: var(--muted); display: flex; justify-content: space-between; gap: 16px; }
+  .foot span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .foot span:last-child { flex: none; }
+
+  /* 좁은 화면: 한 줄로 쌓고 세로 스크롤 */
+  @media (max-width: 1000px) {
+    .dash { display: block; height: auto; min-height: 0; padding: 14px 16px 16px; }
+    .dash > * + * { margin-top: 18px; }
+    .top { flex-direction: column; align-items: stretch; gap: 12px; }
+    h1 { font-size: 19px; }
+    .filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); border-bottom: 0; }
+    .kpi { border-left: 0; padding: 8px 0 10px; border-bottom: 1px solid var(--hair); }
+    .kpi:nth-child(even) { padding-left: 14px; border-left: 1px solid var(--hair); }
+    .kpi .c { white-space: normal; }
+    .ph { flex-wrap: wrap; }
+    .ph h2 { white-space: normal; }
+    .lg { flex-wrap: wrap; white-space: normal; width: 100%; }
+    .p-flow .plot { height: 320px; flex: none; }
+    .p-tenure .plot { height: 230px; flex: none; }
+    .p-hire .plot { height: 340px; flex: none; }
+    .tbl-wrap { overflow-x: auto; }
+    table { min-width: 900px; }
+    .foot { flex-direction: column; }
+    .foot span:first-child { white-space: normal; }
+  }
 </style>
 </head>
 <body>
-<main class="stage" data-example="dashboard-people-hr">
-  <header class="head">
-    <p class="kicker" id="kicker"></p>
-    <h1 id="title"></h1>
+<main class="dash stage" data-example="dashboard-people-hr">
+  <header class="top">
+    <div>
+      <p class="crumb" id="crumb"></p>
+      <h1 id="title"></h1>
+      <p class="meta" id="meta"></p>
+    </div>
+    <div class="filters" id="filters" aria-label="보기 조건"></div>
   </header>
-  <nav class="filters" id="filters" aria-label="필터"></nav>
-  <dl class="kpis" id="kpis"></dl>
-  <section class="cell hero"><h2 data-label="hero"></h2><iframe data-piece="hero" title="월별 퇴사 인원, 2025년과 2026년"></iframe></section>
-  <section class="cell heat"><h2 data-label="heat"></h2><iframe data-piece="heat" title="근속 구간과 부서별 퇴사 인원"></iframe></section>
-  <section class="cell table"><h2 data-label="table"></h2><iframe data-piece="table" title="부서별 분기 퇴사 표"></iframe></section>
-  <section class="cell hire"><h2 data-label="hire"></h2><iframe data-piece="hire" title="부서별 채용 계획 달성률"></iframe></section>
-  <footer class="foot" id="foot"></footer>
+
+  <section class="kpis" id="kpis" aria-label="분기 핵심 지표"></section>
+
+  <section class="p p-flow">
+    <div class="ph"><h2>월별 입사·퇴사와 분기 이직률<span id="flowSub"></span></h2>
+      <div class="lg"><span><i class="k-now"></i>3분기 퇴사</span><span><i class="k-past"></i>이전 퇴사</span><span><i class="k-in"></i>입사</span></div></div>
+    <div class="plot" id="flow"></div>
+  </section>
+
+  <section class="p p-tenure">
+    <div class="ph"><h2>근속 구간별 퇴사 비중<span>3분기 (%)</span></h2>
+      <div class="lg"><span><i class="k-now"></i>재직 비중 초과</span><span><i class="k-tick"></i>재직 비중</span></div></div>
+    <div class="plot" id="tenure"></div>
+  </section>
+
+  <section class="p p-table">
+    <div class="ph"><h2>팀별 인원 변동과 이직률<span>3분기, 목표 대비 차이 큰 순</span></h2>
+      <div class="lg"><span>굵은 글씨와 검은 막대는 목표 초과</span></div></div>
+    <div class="tbl-wrap"><table id="teams"></table></div>
+  </section>
+
+  <section class="p p-hire">
+    <div class="ph"><h2>팀별 입사 대 채용 계획<span>3분기 (명)</span></h2>
+      <div class="lg"><span><i class="k-now"></i>미달</span><span><i class="k-met"></i>달성</span><span><i class="k-plan"></i>계획</span></div></div>
+    <div class="plot" id="hire"></div>
+  </section>
+
+  <footer class="foot"><span id="foot"></span><span id="footR"></span></footer>
 </main>
 
-<!-- 데이터는 이 블록 한 곳. 지표 띠와 조각별 #data= 는 아래 스크립트가 여기서 계산해 만듦 -->
+<!-- 데이터는 이 블록 한 곳. 분기 값, 지표, 근속 구간 합, 표 합계는 아래 스크립트가 월별 값과 팀 행에서 계산함 -->
 <script type="application/json" id="data">
 {
-  "kicker": "가상 IT 회사 인사팀, 2026년 3분기 인력 현황",
-  "title": ["3분기 퇴사 증가가 ", "개발 부문 1-3년차에 몰림"],
-  "foot": "예시 데이터, 가상 회사. 정규직 기준. 연환산 이직률 = 분기 퇴사 ÷ 분기 평균 인원 × 4. 근속 구간은 퇴사일 기준. 채용 계획 달성률 = 분기 입사 ÷ 분기 채용 계획.",
-  "filters": [["기간", "2026년 3분기", true], ["부문", "전체"], ["고용 형태", "정규직"]],
-  "quarters": ["24.4Q", "25.1Q", "25.2Q", "25.3Q", "25.4Q", "26.1Q", "26.2Q", "26.3Q"],
+  "crumb": "가상 IT 회사 인사팀 · 분기 인력 현황",
+  "title": "연환산 이직률 24.7%로 목표 18% 초과, 퇴사 24명 중 9명이 개발 부문 1-3년차",
+  "meta": [
+    ["기준 기간", "2026년 3분기 (7.1-9.30)"],
+    ["인원 기준", "9.30 재직 정규직"],
+    ["데이터 기준", "인사 시스템 2026.10.02 06:00"],
+    ["갱신", "2026.10.02 06:15"],
+    ["비교", "전년 동기 2025년 3분기"]
+  ],
+  "filters": [
+    ["기간", "2026년 3분기"], ["비교 기준", "전년 동기"], ["부문", "전체 5개"],
+    ["고용 형태", "정규직"], ["근무지", "전체"], ["직급", "전체"]
+  ],
+  "foot": "예시 데이터, 가상 IT 회사. 정규직 기준. 연환산 이직률 = 분기 퇴사 ÷ 분기 평균 인원(분기 초와 분기 말 평균) × 4. 근속은 퇴사일 기준. 채용 소요일은 공고 게시부터 입사 확정까지 평균 일수. 미충원은 분기 말 열린 채용 공고 수.",
+  "footR": "인사팀 분기 보고 · 사내 한정",
+  "target": { "turnover": 18 },
   "startHeadcount": 308,
-  "hires": [20, 24, 23, 27, 21, 23, 26, 31],
-  "daysToHire": [41, 39, 37, 42, 40, 38, 36, 34],
-  "turnoverTarget": 18,
-  "depts": ["개발", "제품", "영업", "CS", "경영지원"],
-  "deptHeadcount": { "개발": 168, "제품": 68, "영업": 64, "CS": 58, "경영지원": 34 },
-  "deptLeavers": {
-    "개발":     [4, 4, 5, 5, 5, 6, 7, 13],
-    "제품":     [2, 2, 2, 3, 2, 3, 3, 3],
-    "영업":     [2, 3, 2, 3, 2, 2, 2, 4],
-    "CS":       [1, 1, 2, 1, 2, 2, 2, 3],
-    "경영지원": [1, 1, 1, 1, 1, 1, 1, 1]
-  },
-  "deptHires":    { "개발": 15, "제품": 5, "영업": 5, "CS": 4, "경영지원": 2 },
-  "deptHirePlan": { "개발": 20, "제품": 6, "영업": 4, "CS": 4, "경영지원": 2 },
+  "startMonth": [2024, 10],
+  "quarters": ["2024 4분기", "2025 1분기", "2025 2분기", "2025 3분기", "2025 4분기", "2026 1분기", "2026 2분기", "2026 3분기"],
+  "quartersShort": ["24.4Q", "25.1Q", "25.2Q", "25.3Q", "25.4Q", "26.1Q", "26.2Q", "26.3Q"],
+  "monthlyHires":   [8, 7, 5, 11, 6, 9, 7, 6, 6, 12, 9, 8, 7, 6, 5, 10, 6, 8, 9, 8, 12, 12, 9, 10],
+  "monthlyLeavers": [3, 4, 3, 5, 3, 4, 4, 3, 4, 4, 5, 4, 4, 3, 7, 6, 3, 4, 5, 4, 6, 6, 11, 7],
+  "prevDaysToHire": 36.5,
   "tenureBands": ["1년 미만", "1-3년", "3-5년", "5년 이상"],
-  "leaversByTenure": {
-    "개발":     [2, 9, 1, 1],
-    "제품":     [0, 2, 1, 0],
-    "영업":     [2, 1, 1, 0],
-    "CS":       [1, 1, 1, 0],
-    "경영지원": [0, 0, 0, 1]
-  },
-  "months": ["1월", "2월", "3월", "4월", "5월", "6월", "7월", "8월", "9월", "10월", "11월", "12월"],
-  "monthlyLeavers2026": [5, 4, 5, 5, 6, 4, 6, 11, 7],
-  "monthlyLeavers2025": [4, 3, 4, 4, 4, 4, 4, 5, 4, 4, 4, 4],
-  "monthlyHires2026": [8, 7, 8, 9, 9, 8, 12, 9, 10],
-  "tokens": {
-    "main":    { "--bg": "#FFFFFF", "--surface": "#FFFFFF", "--panel": "#FFFFFF", "--panel-shadow": "none" },
-    "support": { "--bg": "#FFFFFF", "--surface": "#FFFFFF", "--panel": "#FFFFFF", "--panel-shadow": "none",
-                 "--focus-style": "solid", "--accent": "#5E6E84", "--mark-focus": "#5E6E84", "--focus-shadow": "none",
-                 "--focus-1": "#5E6E84", "--focus-2": "#5E6E84", "--focus-3": "#5E6E84", "--focus-4": "#5E6E84", "--focus-5": "#5E6E84",
-                 "--focus-o1": "transparent", "--focus-o2": "transparent", "--focus-soft": "#E3E8EF", "--line-focus": "#5E6E84" }
-  }
+  "bandHeadcount": [96, 142, 88, 66],
+  "focusDiv": "개발",
+  "teams": [
+    {"div":"개발","team":"서비스개발팀","start":63,"hires":6,"plan":8,"vol":7,"invol":0,"tenure":[1,5,1,0],"prevYear":2,"days":44,"open":5},
+    {"div":"개발","team":"플랫폼개발팀","start":48,"hires":4,"plan":6,"vol":3,"invol":1,"tenure":[1,3,0,0],"prevYear":2,"days":46,"open":4},
+    {"div":"개발","team":"데이터팀","start":28,"hires":3,"plan":4,"vol":1,"invol":0,"tenure":[0,1,0,0],"prevYear":1,"days":38,"open":1},
+    {"div":"개발","team":"QA팀","start":27,"hires":2,"plan":2,"vol":1,"invol":0,"tenure":[0,0,0,1],"prevYear":0,"days":29,"open":0},
+    {"div":"제품","team":"기획팀","start":37,"hires":3,"plan":3,"vol":2,"invol":0,"tenure":[0,1,1,0],"prevYear":1,"days":31,"open":0},
+    {"div":"제품","team":"디자인팀","start":29,"hires":2,"plan":3,"vol":1,"invol":0,"tenure":[0,1,0,0],"prevYear":1,"days":35,"open":1},
+    {"div":"영업","team":"국내영업팀","start":40,"hires":3,"plan":2,"vol":1,"invol":2,"tenure":[2,0,1,0],"prevYear":3,"days":24,"open":0},
+    {"div":"영업","team":"파트너영업팀","start":23,"hires":2,"plan":2,"vol":1,"invol":0,"tenure":[0,1,0,0],"prevYear":1,"days":29,"open":1},
+    {"div":"CS","team":"고객지원팀","start":57,"hires":4,"plan":4,"vol":2,"invol":1,"tenure":[1,1,1,0],"prevYear":1,"days":22,"open":2},
+    {"div":"경영지원","team":"경영지원팀","start":33,"hires":2,"plan":2,"vol":1,"invol":0,"tenure":[0,0,0,1],"prevYear":1,"days":30,"open":0}
+  ]
 }
 </script>
 <script>
-  (() => {
-    const D = JSON.parse(document.getElementById('data').textContent);
-    const sum = (a) => a.reduce((s, v) => s + v, 0);
-    const fmt = (n) => n.toLocaleString('ko-KR');
-    const r1 = (v) => Math.round(v * 10) / 10;
-    const NQ = D.quarters.length;
-    const LAST = NQ - 1;
+(() => {
+  const D = JSON.parse(document.getElementById('data').textContent);
+  const q = new URLSearchParams(location.search);
+  if (q.get('theme') === 'blue') document.documentElement.setAttribute('data-theme', 'blue');
 
-    // 분기 퇴사 = 부서 합, 분기 말 인원 = 앞 분기 + 입사 - 퇴사
-    const leavers = D.quarters.map((_, i) => sum(D.depts.map((d) => D.deptLeavers[d][i])));
-    const head = [];
-    D.hires.forEach((h, i) => head.push((i ? head[i - 1] : D.startHeadcount) + h - leavers[i]));
-    const turnover = head.map((h, i) => r1(leavers[i] / (((i ? head[i - 1] : D.startHeadcount) + h) / 2) * 4 * 100));
+  const sum = (a) => a.reduce((s, v) => s + v, 0);
+  const pct = (a, b) => a / b * 100;
+  const f0 = (n) => Math.round(n).toLocaleString('ko-KR');
+  const f1 = (n) => (Math.round(n * 10) / 10).toFixed(1);
+  const sgn = (n, d) => { const r = Number(n.toFixed(d)); return (r > 0 ? '+' : r < 0 ? '−' : '') + Math.abs(r).toFixed(d); };
+  const mk = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; };
+  const NS = 'http://www.w3.org/2000/svg';
+  const sv = (tag, a, p) => { const n = document.createElementNS(NS, tag); for (const k in a) n.setAttribute(k, a[k]); if (p) p.appendChild(n); return n; };
+  const tx = (p, x, y, s, a) => { const t = sv('text', Object.assign({ x, y, 'font-size': 11, fill: '#6B6B6B' }, a || {}), p); t.textContent = s; return t; };
 
-    // 숫자 맞춤 점검: 부서 인원 합 = 분기 말 인원, 근속 구간 합 = 부서 퇴사, 월 합 = 분기 합
-    const checks = [];
-    checks.push(['부서 인원 합', sum(Object.values(D.deptHeadcount)), head[LAST]]);
-    D.depts.forEach((d) => checks.push([d + ' 근속 구간 합', sum(D.leaversByTenure[d]), D.deptLeavers[d][LAST]]));
-    [[5, 0], [6, 3], [7, 6]].forEach(([qi, m]) => {
-      checks.push([D.quarters[qi] + ' 월별 퇴사 합', sum(D.monthlyLeavers2026.slice(m, m + 3)), leavers[qi]]);
-      checks.push([D.quarters[qi] + ' 월별 입사 합', sum(D.monthlyHires2026.slice(m, m + 3)), D.hires[qi]]);
-    });
-    [[1, 0], [2, 3], [3, 6], [4, 9]].forEach(([qi, m]) => checks.push([D.quarters[qi] + ' 작년 월별 퇴사 합', sum(D.monthlyLeavers2025.slice(m, m + 3)), leavers[qi]]));
-    const hirePlan = sum(Object.values(D.deptHirePlan));
-    checks.push(['부서 입사 합', sum(Object.values(D.deptHires)), D.hires[LAST]]);
-    checks.forEach(([name, a, b]) => { if (a !== b) console.error('데이터 불일치: ' + name + ' ' + a + ' != ' + b); });
+  /* ---------- 집계 ---------- */
+  const TG = D.target.turnover;
+  const NQ = D.quarters.length, LAST = NQ - 1, PY = LAST - 4;
+  const months = D.monthlyHires.map((h, i) => {
+    const dt = new Date(D.startMonth[0], D.startMonth[1] - 1 + i, 1);
+    return { y: dt.getFullYear(), m: dt.getMonth() + 1, qi: Math.floor(i / 3), hires: h, leavers: D.monthlyLeavers[i] };
+  });
+  const Q = D.quarters.map((name, qi) => {
+    const ms = months.filter((m) => m.qi === qi);
+    return { name, short: D.quartersShort[qi], hires: sum(ms.map((m) => m.hires)), leavers: sum(ms.map((m) => m.leavers)) };
+  });
+  Q.forEach((x, i) => {
+    x.start = i ? Q[i - 1].end : D.startHeadcount;
+    x.end = x.start + x.hires - x.leavers;
+    x.rate = x.leavers / ((x.start + x.end) / 2) * 4 * 100;
+  });
+  const cur = Q[LAST], prevQ = Q[LAST - 1], prevY = Q[PY];
 
-    // 제목·각주·필터
-    document.getElementById('kicker').textContent = D.kicker;
-    const h1 = document.getElementById('title');
-    h1.append(document.createTextNode(D.title[0]));
-    const em = document.createElement('b'); em.textContent = D.title[1]; h1.appendChild(em);
-    document.getElementById('foot').textContent = D.foot;
-    const nav = document.getElementById('filters');
-    D.filters.forEach(([k, v, on]) => {
-      const c = document.createElement('span'); c.className = 'chip' + (on ? ' on' : '');
-      c.append(document.createTextNode(k + ' '));
-      const b = document.createElement('b'); b.textContent = v; c.appendChild(b);
-      const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 10 10');
-      const p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); p.setAttribute('d', 'M2 3.5 5 6.5 8 3.5');
-      p.setAttribute('fill', 'none'); p.setAttribute('stroke', 'currentColor'); p.setAttribute('stroke-width', '1.4');
-      s.appendChild(p); c.appendChild(s); nav.appendChild(c);
-    });
+  const T = D.teams.map((t) => {
+    const leavers = t.vol + t.invol;
+    const end = t.start + t.hires - leavers;
+    const rate = leavers / ((t.start + end) / 2) * 4 * 100;
+    return Object.assign({}, t, { leavers, end, net: end - t.start, rate, gap: rate - TG, hireP: pct(t.hires, t.plan) });
+  });
+  const tot = {};
+  ['start', 'hires', 'plan', 'vol', 'invol', 'leavers', 'end', 'prevYear', 'open'].forEach((k) => { tot[k] = sum(T.map((t) => t[k])); });
+  tot.tenure = D.tenureBands.map((_, j) => sum(T.map((t) => t.tenure[j])));
+  tot.rate = tot.leavers / ((tot.start + tot.end) / 2) * 4 * 100;
+  tot.days = sum(T.map((t) => t.days * t.hires)) / tot.hires;
+  const focusBand = D.tenureBands.map((_, j) => sum(T.filter((t) => t.div === D.focusDiv).map((t) => t.tenure[j])));
+  const bands = D.tenureBands.map((b, j) => ({ name: b, n: tot.tenure[j], focus: focusBand[j], share: pct(tot.tenure[j], tot.leavers), base: pct(D.bandHeadcount[j], tot.end) }));
+  const topBand = bands.slice().sort((a, b) => (b.share - b.base) - (a.share - a.base))[0];
 
-    // 지표 띠: 라벨 + 숫자 + 비교 1줄 + 8분기 스파크라인(이번 분기 점)
-    const prevYear = LAST - 4;
-    const kpis = [
-      { label: '재직 인원', value: fmt(head[LAST]), unit: '명', series: head,
-        cmp: [['up', '+' + (head[LAST] - head[LAST - 1]) + '명', 'good'], '전분기 ' + fmt(head[LAST - 1]) + '명'] },
-      { label: '분기 입사', value: fmt(D.hires[LAST]), unit: '명', series: D.hires,
-        cmp: [['', Math.round(D.hires[LAST] / hirePlan * 100) + '%', 'bad'], '채용 계획 ' + hirePlan + '명 대비'] },
-      { label: '분기 퇴사', value: fmt(leavers[LAST]), unit: '명', series: leavers,
-        cmp: [['up', '+' + (leavers[LAST] - leavers[prevYear]) + '명', 'bad'], '전년 동기 ' + leavers[prevYear] + '명'] },
-      { label: '연환산 이직률', value: String(turnover[LAST]), unit: '%', series: turnover, target: D.turnoverTarget,
-        cmp: [['up', '+' + r1(turnover[LAST] - D.turnoverTarget) + '%p', 'bad'], '목표 ' + D.turnoverTarget + '% 초과'] },
-      { label: '평균 채용 소요일', value: String(D.daysToHire[LAST]), unit: '일', series: D.daysToHire,
-        cmp: [['dn', (D.daysToHire[LAST] - D.daysToHire[LAST - 1]) + '일', 'good'], '전분기 ' + D.daysToHire[LAST - 1] + '일'] },
-    ];
-    const NS = 'http://www.w3.org/2000/svg';
-    const mk = (tag, attrs) => { const n = document.createElementNS(NS, tag); Object.entries(attrs).forEach(([k, v]) => n.setAttribute(k, v)); return n; };
-    function spark(series, target) {
-      const W = 58, H = 26, pad = 3;
-      const vals = target === undefined ? series : series.concat([target]);
-      const lo = Math.min(...vals), hi = Math.max(...vals), span = hi - lo || 1;
-      const x = (i) => pad + (W - pad * 2) * i / (series.length - 1);
-      const y = (v) => H - pad - (H - pad * 2) * (v - lo) / span;
-      const svg = mk('svg', { viewBox: '0 0 ' + W + ' ' + H, 'aria-hidden': 'true' });
-      if (target !== undefined) svg.appendChild(mk('line', { x1: 0, x2: W, y1: y(target), y2: y(target), stroke: '#B1C0D6', 'stroke-width': 1, 'stroke-dasharray': '2 2' }));
-      const d = series.map((v, i) => (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(v).toFixed(1)).join(' ');
-      svg.appendChild(mk('path', { d: d + ' L' + x(series.length - 1) + ' ' + H + ' L' + x(0) + ' ' + H + ' Z', fill: '#EEF2F7' }));
-      svg.appendChild(mk('path', { d, fill: 'none', stroke: '#7F95B8', 'stroke-width': 1.5, 'stroke-linejoin': 'round' }));
-      svg.appendChild(mk('circle', { cx: x(series.length - 1), cy: y(series[series.length - 1]), r: 3, fill: '#0A2540' }));
-      return svg;
+  /* 숫자 맞춤 확인 */
+  const checks = [
+    ['월별 입사 칸 수 = 월별 퇴사 칸 수', D.monthlyHires.length, D.monthlyLeavers.length],
+    ['월 수 = 분기 수 × 3', months.length, NQ * 3],
+    ['3분기 월별 입사 합 = 팀 입사 합', cur.hires, tot.hires],
+    ['3분기 월별 퇴사 합 = 팀 퇴사 합', cur.leavers, tot.leavers],
+    ['분기 초 인원 = 팀 분기 초 합', cur.start, tot.start],
+    ['분기 말 인원 = 팀 분기 말 합', cur.end, tot.end],
+    ['전년 동기 퇴사 = 팀 전년 동기 합', prevY.leavers, tot.prevYear],
+    ['근속 구간 퇴사 합 = 퇴사 합', sum(tot.tenure), tot.leavers],
+    ['근속 구간 재직 합 = 분기 말 인원', sum(D.bandHeadcount), tot.end],
+  ];
+  T.forEach((t) => checks.push([t.team + ' 근속 구간 합', sum(t.tenure), t.leavers]));
+  [f1(cur.rate) + '%', '목표 ' + TG + '%', '퇴사 ' + tot.leavers + '명', focusBand[1] + '명이 ' + D.focusDiv + ' 부문 ' + D.tenureBands[1]]
+    .forEach((s) => { if (!D.title.includes(s)) checks.push(['제목 숫자 ' + s, 0, 1]); });
+  if (topBand.name !== D.tenureBands[1]) checks.push(['제목 근속 구간 ' + topBand.name, 0, 1]);
+  checks.forEach(([n, a, b]) => { if (a !== b) console.error('데이터 불일치: ' + n + ' ' + a + ' != ' + b); });
+
+  /* ---------- 머리 ---------- */
+  document.getElementById('crumb').textContent = D.crumb;
+  document.getElementById('title').textContent = D.title;
+  const meta = document.getElementById('meta');
+  D.meta.forEach(([k, v]) => { const s = mk('span'); s.append(mk('b', '', k), v); meta.appendChild(s); });
+  const fl = document.getElementById('filters');
+  D.filters.forEach(([k, v]) => { const d = mk('div', 'flt'); d.append(mk('label', '', k), mk('div', 'box', v)); fl.appendChild(d); });
+  document.getElementById('foot').textContent = D.foot;
+  document.getElementById('footR').textContent = D.footR;
+  document.getElementById('flowSub').textContent = Q[0].short + '-' + cur.short + ' (명, %)';
+
+  /* ---------- 지표 줄 ---------- */
+  const kpis = document.getElementById('kpis');
+  const kpi = (cls, label, sub, val, unit, lines) => {
+    const k = mk('div', 'kpi' + (cls ? ' ' + cls : ''));
+    const lb = mk('div', 'lb', label); if (sub) lb.append(mk('span', '', sub));
+    const v = mk('div', 'v', val); v.append(mk('small', '', unit));
+    k.append(lb, v);
+    lines.forEach((ln) => { const c = mk('div', 'c'); ln.forEach((part) => c.append(typeof part === 'string' ? part : mk('span', part[1], part[0]))); k.appendChild(c); });
+    kpis.appendChild(k);
+  };
+  const rg = cur.rate - TG;
+  kpi('hi', '연환산 이직률', '정규직', f1(cur.rate), '%', [
+    ['목표 ' + f1(TG) + '%  '].concat(rg > 0 ? [['▲ ' + sgn(rg, 1) + '%p', 'bad']] : [sgn(rg, 1) + '%p']),
+    ['전년 동기 ' + f1(prevY.rate) + '%  ' + sgn(cur.rate - prevY.rate, 1) + '%p'],
+  ]);
+  kpi('', '분기 퇴사', '', f0(tot.leavers), '명', [
+    ['자발 ' + tot.vol + ' · 비자발 ' + tot.invol],
+    ['전년 동기 ' + prevY.leavers + '명  ', ['▲ ' + sgn(pct(tot.leavers - prevY.leavers, prevY.leavers), 1) + '%', 'bad']],
+  ]);
+  const b13 = bands[1];
+  kpi('', D.tenureBands[1] + '차 퇴사', '', f0(b13.n), '명', [
+    ['퇴사의 ' + f1(b13.share) + '% · 재직 비중 ' + f1(b13.base) + '%'],
+    [D.focusDiv + ' 부문 ' + b13.focus + '명'],
+  ]);
+  kpi('', '분기 입사', '', f0(tot.hires), '명', [
+    ['계획 ' + tot.plan + '명  '].concat(tot.hires < tot.plan ? [['▼ ' + f1(pct(tot.hires, tot.plan)) + '%', 'bad']] : [f1(pct(tot.hires, tot.plan)) + '%']),
+    ['전분기 ' + prevQ.hires + '명'],
+  ]);
+  kpi('', '분기 말 재직', '', f0(cur.end), '명', [
+    ['분기 초 ' + f0(cur.start) + '명  ' + sgn(cur.end - cur.start, 0) + '명'],
+    ['전년 동기 ' + f0(prevY.end) + '명  ' + sgn(pct(cur.end - prevY.end, prevY.end), 1) + '%'],
+  ]);
+  kpi('', '평균 채용 소요일', '', f1(tot.days), '일', [
+    ['전분기 ' + f1(D.prevDaysToHire) + '일  ' + sgn(tot.days - D.prevDaysToHire, 1) + '일'],
+    ['미충원 ' + tot.open + '건'],
+  ]);
+
+  /* ---------- 팀 표 ---------- */
+  const tbl = document.getElementById('teams');
+  const gapScale = 30; // %p, 차이 막대 반폭
+  const gapBar = (g) => {
+    const w = 52, h = 10, cx = w / 2;
+    const s = sv('svg', { width: w, height: h, viewBox: '0 0 ' + w + ' ' + h, 'aria-hidden': 'true' });
+    const len = Math.min(Math.abs(g) / gapScale, 1) * (cx - 1);
+    if (g > 0) sv('rect', { x: cx, y: 1, width: len, height: h - 2, fill: '#111111' }, s);
+    else sv('rect', { x: cx - len, y: 1, width: len, height: h - 2, fill: '#C4C4C4' }, s);
+    sv('line', { x1: cx, x2: cx, y1: 0, y2: h, stroke: '#6B6B6B', 'stroke-width': 1 }, s);
+    return s;
+  };
+  tbl.innerHTML =
+    '<thead><tr class="grp"><th></th><th class="g" colspan="6">인원 (명)</th><th class="g" colspan="3">연환산 이직률 (%)</th><th class="g" colspan="3">퇴사 근속 (명)</th><th></th></tr>' +
+    '<tr><th>부문 · 팀</th><th class="n">분기 초</th><th class="n">입사</th><th class="n">퇴사</th><th class="n">자발</th><th class="n">분기 말</th><th class="n">순증</th>' +
+    '<th class="n">실적</th><th class="n">목표</th><th class="n">차이 (%p)</th>' +
+    '<th class="n">' + D.tenureBands[0] + '</th><th class="n">' + D.tenureBands[1] + '</th><th class="n">3년 이상</th><th class="n">전년 동기 퇴사</th></tr></thead>';
+  const row = (t, isTot) => {
+    const tr = mk('tr');
+    const over = t.rate > TG;
+    let first;
+    if (isTot) first = mk('td', '', '전체 ' + T.length + '개 팀');
+    else { first = mk('td', 'team'); first.append(mk('span', 'dv', t.div), t.team); }
+    const gapTd = mk('td', 'n gap' + (isTot ? '' : over ? ' bad' : ' mute'));
+    const gc = mk('div', 'gapcell'); gc.append(mk('span', '', (over ? '▲ ' : '') + sgn(t.rate - TG, 1)), gapBar(t.rate - TG)); gapTd.appendChild(gc);
+    const b = isTot ? '' : ' bad';
+    tr.append(
+      first, mk('td', 'n', f0(t.start)), mk('td', 'n', f0(t.hires)), mk('td', 'n' + (over ? b : ''), f0(t.leavers)), mk('td', 'n mute', f0(t.vol)),
+      mk('td', 'n', f0(t.end)), mk('td', 'n' + (t.end - t.start < 0 && !isTot ? ' bad' : ' mute'), sgn(t.end - t.start, 0) || '0'),
+      mk('td', 'n' + (over ? b : ''), f1(t.rate)), mk('td', 'n mute', f1(TG)), gapTd,
+      mk('td', 'n mute', String(t.tenure[0])), mk('td', 'n' + (t.tenure[1] >= 3 ? b : ''), String(t.tenure[1])), mk('td', 'n mute', String(t.tenure[2] + t.tenure[3])),
+      mk('td', 'n mute', String(t.prevYear))
+    );
+    return tr;
+  };
+  const tb = mk('tbody');
+  T.slice().sort((a, b) => b.gap - a.gap).forEach((t) => tb.appendChild(row(t, false)));
+  tbl.appendChild(tb);
+  const tf = mk('tfoot'); tf.appendChild(row(tot, true)); tbl.appendChild(tf);
+
+  /* ---------- 그림 ---------- */
+  const niceStep = (max, n) => { const raw = max / n, p = Math.pow(10, Math.floor(Math.log10(raw))); const m = raw / p; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10) * p; };
+  const box = (id) => { const el = document.getElementById(id); el.innerHTML = ''; const w = el.clientWidth, h = el.clientHeight; if (w < 200 || h < 120) return null; const s = sv('svg', { viewBox: '0 0 ' + w + ' ' + h, role: 'img' }, el); return { s, w, h }; };
+
+  // 위: 월별 입사(위로)·퇴사(아래로). 아래: 분기 연환산 이직률과 목표선. x축 공유
+  function drawFlow() {
+    const b0 = box('flow'); if (!b0) return; const { s, w, h } = b0;
+    s.setAttribute('aria-label', '월별 입사와 퇴사 인원, 분기별 연환산 이직률과 목표');
+    const ml = 46, mr = 6, n = months.length;
+    const xAx = 34, gapMid = 12, subH = 22;
+    const avail = h - xAx - gapMid - subH * 2;
+    const hTop = Math.round(avail * 0.6), hBot = avail - hTop;
+    const yT0 = subH, yT1 = yT0 + hTop;
+    const yB0 = yT1 + gapMid + subH, yB1 = yB0 + hBot;
+    const band = (w - ml - mr) / n, bw = Math.max(band * 0.62, 2);
+    const X = (i) => ml + band * i + band / 2;
+    const isCur = (m) => m.qi === LAST;
+
+    // 분기 구분선
+    for (let k = 1; k < NQ; k++) { const x = ml + band * 3 * k; sv('line', { x1: x, x2: x, y1: yT0 - 10, y2: yB1 + 30, stroke: '#D4D4D4', 'stroke-width': 1 }, s); }
+
+    // 위: 입사·퇴사
+    const maxV = Math.max.apply(null, months.map((m) => Math.max(m.hires, m.leavers)));
+    const st = niceStep(maxV, 3), M = Math.ceil(maxV / st) * st;
+    const mid = (yT0 + yT1) / 2, half = hTop / 2;
+    const YT = (v) => mid - v / M * half;
+    for (let v = -M; v <= M + 0.01; v += st) {
+      sv('line', { x1: ml, x2: w - mr, y1: YT(v), y2: YT(v), stroke: v === 0 ? '#111111' : '#EAEAEA', 'stroke-width': 1 }, s);
+      tx(s, ml - 6, YT(v) + 4, f0(Math.abs(v)), { 'text-anchor': 'end' });
     }
-    const dl = document.getElementById('kpis');
-    kpis.forEach((k) => {
-      const box = document.createElement('div'); box.className = 'kpi';
-      const dt = document.createElement('dt'); dt.textContent = k.label;
-      const v = document.createElement('dd'); v.className = 'v'; v.textContent = k.value;
-      const u = document.createElement('small'); u.textContent = k.unit; v.appendChild(u);
-      const s = document.createElement('dd'); s.className = 's'; s.appendChild(spark(k.series, k.target));
-      const c = document.createElement('dd'); c.className = 'c';
-      const [arrow, txt, tone] = k.cmp[0];
-      const m = document.createElement('span'); m.className = (arrow || 'up') + ' ' + tone;
-      m.textContent = (arrow === 'up' ? '▲ ' : arrow === 'dn' ? '▼ ' : '') + txt;
-      c.append(m, document.createTextNode(k.cmp[1]));
-      box.append(dt, v, s, c); dl.appendChild(box);
+    tx(s, 0, yT0 - 10, '입사 · 퇴사 (명)', { fill: '#3D3D3D', 'font-weight': 600 });
+    tx(s, 0, YT(M / 2) + 4, '입사', { fill: '#3D3D3D' });
+    tx(s, 0, YT(-M / 2) + 4, '퇴사', { fill: '#3D3D3D' });
+    const showAll = band >= 22;
+    months.forEach((m, i) => {
+      const c = isCur(m);
+      sv('rect', { x: X(i) - bw / 2, y: YT(m.hires), width: bw, height: YT(0) - YT(m.hires), fill: '#D4D4D4' }, s);
+      sv('rect', { x: X(i) - bw / 2, y: YT(0), width: bw, height: YT(-m.leavers) - YT(0), fill: c ? '#111111' : '#A9A9A9' }, s);
+      if (showAll) tx(s, X(i), YT(m.hires) - 3, String(m.hires), { 'text-anchor': 'middle', 'font-size': 10.5 });
+      if (showAll || c) tx(s, X(i), YT(-m.leavers) + 11, String(m.leavers), { 'text-anchor': 'middle', 'font-size': c ? 11 : 10.5, fill: c ? '#111111' : '#6B6B6B', 'font-weight': c ? 700 : 400 });
     });
 
-    // 칸 제목: 굵은 명사구 + 기준·단위
-    const labels = {
-      hero: ['월별 퇴사 인원', '연한 막대 2025년, 진한 막대 2026년, 단위 명'],
-      heat: ['근속 구간 × 부서 퇴사', '3분기, 단위 명'],
-      table: ['부서별 분기 퇴사', '24년 4분기부터 8분기, 끝 칸 3분기, 단위 명'],
-      hire: ['부서별 채용 계획 달성률', '3분기 입사 ÷ 채용 계획'],
-    };
-    Object.entries(labels).forEach(([k, [b, rest]]) => {
-      const h = document.querySelector('[data-label="' + k + '"]');
-      const t = document.createElement('b'); t.textContent = b; h.append(t, document.createTextNode(rest));
-    });
-
-    // 조각별 데이터
-    const NM = D.monthlyLeavers2026.length;
-    const pieces = {
-      hero: ['bar-grouped-series', {
-        series: ['2025년', '2026년'], focus: '8월',
-        rows: D.months.slice(0, NM).map((m, i) => ({ label: m, values: [D.monthlyLeavers2025[i], D.monthlyLeavers2026[i]] })),
-      }],
-      heat: ['heatmap-category-matrix', {
-        unit: '명', cols: D.depts,
-        rows: D.tenureBands.map((b, j) => ({ label: b, values: D.depts.map((d) => D.leaversByTenure[d][j]) })),
-      }],
-      table: ['spark-table-metrics', {
-        span: '최근 8분기 흐름', lastLabel: '3분기',
-        rows: D.depts.map((d) => ({ label: d, values: D.deptLeavers[d], better: 'down', unit: '명', digits: 0 })),
-      }],
-      hire: ['bar-progress-to-target', {
-        target: 100, targetText: '계획까지',
-        rows: D.depts.map((d) => ({ label: d, value: Math.round(D.deptHires[d] / D.deptHirePlan[d] * 100) })),
-        sub: '입사 ' + D.deptHires['개발'] + '명, 계획 ' + D.deptHirePlan['개발'] + '명',
-      }],
-    };
-
-    const still = new URLSearchParams(location.search).get('static') === '1';
-    Object.entries(pieces).forEach(([slot, [slug, body]]) => {
-      const data = Object.assign({ tokens: D.tokens[slot === 'hero' ? 'main' : 'support'] }, body);
-      const q = 'embed=1&bare=1&theme=fintech' + (still ? '&static=1' : '');
-      document.querySelector('[data-piece="' + slot + '"]').src =
-        '../../pieces/' + slug + '/index.html?' + q + '#data=' + encodeURIComponent(JSON.stringify(data));
-    });
-
-    const stage = document.querySelector('.stage');
-    function fit() {
-      const s = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
-      stage.style.transform = 'translate(-50%, -50%) scale(' + s + ')';
+    // 아래: 분기 연환산 이직률
+    const maxR = Math.max.apply(null, Q.map((x) => x.rate).concat([TG]));
+    const rs = niceStep(maxR, 3), RM = Math.ceil(maxR / rs) * rs;
+    const YB = (v) => yB1 - v / RM * hBot;
+    for (let v = 0; v <= RM + 0.01; v += rs) {
+      sv('line', { x1: ml, x2: w - mr, y1: YB(v), y2: YB(v), stroke: v === 0 ? '#111111' : '#EAEAEA', 'stroke-width': 1 }, s);
+      tx(s, ml - 6, YB(v) + 4, f0(v), { 'text-anchor': 'end' });
     }
-    window.addEventListener('resize', fit);
-    fit();
-  })();
+    tx(s, 0, yB0 - 10, '연환산 이직률 (%)', { fill: '#3D3D3D', 'font-weight': 600 });
+    const qw = Math.min(band * 3 * 0.4, 44);
+    Q.forEach((x, k) => {
+      const cx = ml + band * (3 * k + 1.5), over = x.rate > TG, c = k === LAST;
+      sv('rect', { x: cx - qw / 2, y: YB(x.rate), width: qw, height: YB(0) - YB(x.rate), fill: over ? (c ? '#111111' : '#A9A9A9') : (c ? '#C4C4C4' : '#DEDEDE') }, s);
+      const inside = !over && YB(0) - YB(x.rate) > 18;
+      tx(s, cx, inside ? YB(x.rate) + 13 : YB(x.rate) - 4, f1(x.rate), { 'text-anchor': 'middle', fill: over ? '#111111' : '#3D3D3D', 'font-weight': over ? 700 : 400 });
+    });
+    sv('line', { x1: ml, x2: w - mr, y1: YB(TG), y2: YB(TG), stroke: '#111111', 'stroke-width': 1, 'stroke-dasharray': '3 3' }, s);
+    tx(s, ml + 4, YB(TG) - 4, '목표 ' + f1(TG), { fill: '#111111' });
+
+    // x축: 월, 분기
+    months.forEach((m, i) => {
+      if (!showAll && i % 3) return;
+      const c = isCur(m);
+      tx(s, X(i), yB1 + 14, String(m.m), { 'text-anchor': 'middle', fill: c ? '#111111' : '#6B6B6B', 'font-size': 10.5 });
+    });
+    Q.forEach((x, k) => {
+      const last = k === LAST;
+      tx(s, ml + band * (3 * k + 1.5), yB1 + 29, band * 3 > 74 ? x.name : x.short, { 'text-anchor': 'middle', fill: last ? '#111111' : '#6B6B6B', 'font-weight': last ? 700 : 400, 'font-size': band * 3 > 74 ? 11 : 9.5 });
+    });
+  }
+
+  // 근속 구간별: 퇴사 비중(채움) 대 재직 비중(세로 눈금)
+  function drawTenure() {
+    const b0 = box('tenure'); if (!b0) return; const { s, w, h } = b0;
+    s.setAttribute('aria-label', '근속 구간별 퇴사 비중과 재직 비중');
+    const lw = 112, cw = 46, top = 18, bot = 20;
+    const x0 = lw, x1 = w - cw * 2 - 8;
+    const max = Math.max.apply(null, bands.map((b) => Math.max(b.share, b.base)));
+    const st = niceStep(max, 3), xm = Math.ceil(max / st) * st;
+    const X = (v) => x0 + v / xm * (x1 - x0);
+    const rh = Math.min(48, (h - top - bot) / bands.length), bh = Math.min(16, rh * 0.42);
+    const yEnd = top + rh * bands.length;
+    for (let v = 0; v <= xm + 0.01; v += st) {
+      sv('line', { x1: X(v), x2: X(v), y1: top - 4, y2: yEnd, stroke: v === 0 ? '#111111' : '#EAEAEA', 'stroke-width': 1 }, s);
+      tx(s, X(v), yEnd + 14, f0(v), { 'text-anchor': v === 0 ? 'start' : 'middle' });
+    }
+    tx(s, w - cw, 10, '퇴사 비중', { 'text-anchor': 'end', 'font-weight': 600, fill: '#3D3D3D' });
+    tx(s, w, 10, '재직', { 'text-anchor': 'end', 'font-weight': 600, fill: '#3D3D3D' });
+    bands.forEach((b, i) => {
+      const cy = top + rh * i + rh / 2, over = b.share > b.base;
+      tx(s, 0, cy - 2, b.name, { fill: '#111111', 'font-size': 12, 'font-weight': over ? 700 : 400 });
+      tx(s, 0, cy + 12, '퇴사 ' + b.n + '명 · ' + D.focusDiv + ' ' + b.focus + '명', { 'font-size': 10.5 });
+      sv('rect', { x: X(0), y: cy - bh / 2, width: X(b.share) - X(0), height: bh, fill: over ? '#111111' : '#C4C4C4' }, s);
+      sv('line', { x1: X(b.base), x2: X(b.base), y1: cy - bh / 2 - 4, y2: cy + bh / 2 + 4, stroke: '#111111', 'stroke-width': 2 }, s);
+      tx(s, w - cw, cy + 4, (over ? '▲ ' : '') + f1(b.share), { 'text-anchor': 'end', fill: over ? '#111111' : '#6B6B6B', 'font-size': 12, 'font-weight': over ? 700 : 400 });
+      tx(s, w, cy + 4, f1(b.base), { 'text-anchor': 'end', 'font-size': 12 });
+    });
+  }
+
+  // 팀별 입사(채움) 대 채용 계획(윤곽)
+  function drawHire() {
+    const b0 = box('hire'); if (!b0) return; const { s, w, h } = b0;
+    s.setAttribute('aria-label', '팀별 3분기 입사 인원과 채용 계획');
+    const rows = T.slice().sort((a, b) => a.hireP - b.hireP || b.plan - a.plan);
+    const lw = 92, cw = 38, cols = ['입사', '계획', '미충원', '소요일'], top = 18, bot = 20;
+    const x0 = lw, x1 = w - cw * cols.length - 6;
+    const max = Math.max.apply(null, rows.map((r) => Math.max(r.plan, r.hires)));
+    const st = niceStep(max, 4), xm = Math.ceil(max / st) * st;
+    const X = (v) => x0 + v / xm * (x1 - x0);
+    const rh = Math.min(30, (h - top - bot) / rows.length), bh = Math.min(10, rh * 0.36);
+    const yEnd = top + rh * rows.length;
+    for (let v = 0; v <= xm + 0.01; v += st) {
+      sv('line', { x1: X(v), x2: X(v), y1: top - 4, y2: yEnd, stroke: v === 0 ? '#111111' : '#EAEAEA', 'stroke-width': 1 }, s);
+      tx(s, X(v), yEnd + 14, f0(v), { 'text-anchor': v === 0 ? 'start' : 'middle' });
+    }
+    tx(s, 0, 10, '달성률 낮은 순', { fill: '#6B6B6B' });
+    cols.forEach((c, j) => tx(s, w - cw * (cols.length - 1 - j), 10, c, { 'text-anchor': 'end', 'font-weight': 600, fill: '#3D3D3D' }));
+    rows.forEach((r, i) => {
+      const cy = top + rh * i + rh / 2, miss = r.hires < r.plan;
+      tx(s, 0, cy + 4, r.team, { fill: '#111111', 'font-size': 12, 'font-weight': miss ? 700 : 400 });
+      const ph = bh + 8;
+      sv('rect', { x: X(0) + 0.5, y: cy - ph / 2, width: X(r.plan) - X(0) - 0.5, height: ph, fill: '#FFFFFF', stroke: '#111111', 'stroke-width': 1 }, s);
+      sv('rect', { x: X(0), y: cy - bh / 2, width: X(r.hires) - X(0), height: bh, fill: miss ? '#111111' : '#C4C4C4' }, s);
+      [String(r.hires), String(r.plan), String(r.open), String(r.days)].forEach((v, j) => {
+        tx(s, w - cw * (cols.length - 1 - j), cy + 4, v, { 'text-anchor': 'end', 'font-size': 12, fill: j === 0 && miss ? '#111111' : '#6B6B6B', 'font-weight': j === 0 && miss ? 700 : 400 });
+      });
+    });
+    tx(s, x1, yEnd + 14, '명', { 'text-anchor': 'start', dx: 6 });
+  }
+
+  let raf = 0;
+  const draw = () => { drawFlow(); drawTenure(); drawHire(); };
+  window.addEventListener('resize', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(draw); });
+  draw();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+})();
 </script>
 </body>
 </html>

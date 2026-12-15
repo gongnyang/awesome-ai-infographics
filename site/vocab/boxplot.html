@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<script>(function(){var l='ko';try{var q=new URLSearchParams(location.search).get('lang');if(q==='ko'||q==='en'){l=q;localStorage.setItem('av-lang',q)}else if(localStorage.getItem('av-lang')==='en')l='en'}catch(e){}document.documentElement.dataset.lang=l;document.documentElement.lang=l})()</script>
+<title>박스 플롯 · Awesome AI Infographics</title><meta name="description" content="사분위 범위를 상자로, 중앙값을 상자 안 선으로, 나머지 범위를 양쪽 수염으로, 벗어난 값을 점으로 그린 요약 분포 차트">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/site.css">
+</head><body>
+<a class="skip" href="#main"><span lang="ko">본문으로</span><span lang="en">Skip to content</span></a>
+<header class="top"><div class="wrap topin">
+<a class="brand" href="../index.html"><span class="gn" aria-label="GNWORKS"><i aria-hidden="true"></i>GNWORKS</span><span class="bname">AWESOME AI INFOGRAPHICS</span></a>
+<nav aria-label="사이트"><a href="../pieces.html"><span lang="ko">조각</span><span lang="en">Pieces</span></a><a href="../recipes.html"><span lang="ko">조합</span><span lang="en">Recipes</span></a><a href="../layouts.html"><span lang="ko">배치</span><span lang="en">Layouts</span></a><a href="../examples.html"><span lang="ko">예시</span><span lang="en">Examples</span></a><a href="../vocab.html" class="on" aria-current="page"><span lang="ko">사전</span><span lang="en">Dictionary</span></a><a href="../index.html#routes"><span lang="ko">장표 루트</span><span lang="en">Routes</span></a><a href="../for-agents.html"><span lang="ko">에이전트용 안내</span><span lang="en">For agents</span></a></nav><button class="lang" type="button" aria-label="언어 전환 / language"></button>
+</div></header>
+<main id="main">
+<div class="wrap">
+<p class="crumb"><a href="../vocab.html"><span lang="ko">사전</span><span lang="en">Dictionary</span></a> / <a href="../vocab.html#g-8">분포</a></p>
+<header class="dhead"><h1>박스 플롯</h1><p class="sub"><span>Box plot</span><code>boxplot</code></p><p class="one-big">사분위 범위를 상자로, 중앙값을 상자 안 선으로, 나머지 범위를 양쪽 수염으로, 벗어난 값을 점으로 그린 요약 분포 차트</p></header>
+<section class="rows vrows">
+<div class="r"><div class="k"><span lang="ko">다른 이름</span><span lang="en">Other names</span></div><div><p>상자 수염 차트 · 상자 그림 · 상자 수염 그림 · 박스 앤 위스커 · Box and whisker · Box and whisker plot</p></div></div>
+
+<div class="r"><div class="k"><span lang="ko">전하는 말</span><span lang="en">What it says</span></div><div><p>집단마다 값의 가운데, 퍼진 폭, 치우친 방향, 튀는 값이 어떻게 다른지</p></div></div>
+<div class="r"><div class="k"><span lang="ko">시각 부호화</span><span lang="en">Encoding</span></div><div><div class="tbl vtbl"><table><thead><tr><th><span lang="ko">시각 채널</span><span lang="en">Channel</span></th><th><span lang="ko">나타내는 것</span><span lang="en">Means</span></th></tr></thead><tbody><tr><td>상자 위치와 길이</td><td>1사분위수부터 3사분위수까지, 가운데 50% 범위</td></tr><tr><td>상자 안 선의 위치</td><td>중앙값</td></tr><tr><td>수염 끝 위치</td><td>이상점을 뺀 최솟값과 최댓값(보통 상자에서 1.5 IQR 안)</td></tr><tr><td>따로 찍힌 점</td><td>이상점</td></tr></tbody></table></div></div></div>
+<div class="r"><div class="k"><span lang="ko">데이터</span><span lang="en">Data</span></div><div><p>수치 변수 1개와 범주 변수 0-1개. 집단 2-15개, 집단마다 관측 20개 이상</p></div></div>
+<div class="r"><div class="k"><span lang="ko">쓸 때</span><span lang="en">Use when</span></div><div><ul class="vl"><li>지점별 배송 소요 시간의 퍼짐을 나란히 비교할 때</li><li>월별 응답 시간 분포가 어떻게 바뀌는지 이어 볼 때</li><li>직급별 연봉 분포를 비교하며 튀는 연봉을 찾을 때</li></ul></div></div>
+<div class="r"><div class="k"><span lang="ko">피할 때와 대안</span><span lang="en">Avoid when</span></div><div><ul class="vl"><li>분포가 봉우리 둘로 갈릴 수 있을 때<span class="alt"><span lang="ko">대안</span><span lang="en">Instead</span> <a href="../vocab/violin.html">바이올린 플롯</a></span></li><li>집단마다 관측이 20개 미만일 때<span class="alt"><span lang="ko">대안</span><span lang="en">Instead</span> <a href="../vocab/strip-plot.html">스트립 플롯</a></span></li><li>통계 용어를 모르는 독자에게 집단 하나의 분포를 보일 때<span class="alt"><span lang="ko">대안</span><span lang="en">Instead</span> <a href="../vocab/histogram.html">히스토그램</a></span></li></ul></div></div>
+<div class="r"><div class="k"><span lang="ko">유리한 점</span><span lang="en">Strengths</span></div><div><ul class="vl"><li>많은 집단의 분포를 좁은 폭에 나란히 비교함</li><li>이상점이 따로 찍혀 눈에 띔</li></ul></div></div>
+<div class="r"><div class="k"><span lang="ko">흔한 잘못</span><span lang="en">Pitfalls</span></div><div><ul class="vl"><li>봉우리가 둘인 분포도 상자 하나로 같아 보임</li><li>수염 끝 기준을 밝히지 않음</li><li>관측 수가 적은 집단도 같은 모양 상자로 그려 믿을 만한 정도가 같아 보임</li></ul></div></div>
+<div class="r"><div class="k"><span lang="ko">표현법</span><span lang="en">Expression</span></div><div><ul class="vl"><li>집단을 중앙값 순으로 정렬</li><li>관측 점을 옅게 겹쳐 찍어 표본 크기를 드러냄</li><li>수염 기준을 각주에 적음</li></ul></div></div>
+<div class="r"><div class="k"><span lang="ko">부위</span><span lang="en">Parts</span></div><div><div class="tags vtags"><span>상자</span><span>중앙값 선</span><span>수염</span><span>이상점</span><span>사분위수</span><span>평균 표식</span></div></div></div>
+</section>
+<section class="vpieces" aria-labelledby="h-vp"><h2 class="sh" id="h-vp"><span lang="ko">이 종류의 조각</span><span lang="en">Pieces of this type</span></h2><div class="vp"><p class="k"><span lang="ko">대표 종류</span><span lang="en">Main type</span> 4</p><div class="plist"><a class="pt" href="../piece/box-plot-groups.html"><div class="frame sm"><img src="../../pieces/box-plot-groups/thumb.png" alt="" loading="lazy" decoding="async"></div><span class="cap">그룹별 상자</span><code>box-plot-groups</code></a><a class="pt" href="../piece/oss-plot-box.html"><div class="frame sm"><img src="../../pieces/oss-plot-box/thumb.png" alt="" loading="lazy" decoding="async"></div><span class="cap">가로 상자 수염 그림</span><code>oss-plot-box</code></a><a class="pt" href="../piece/boxen-tails.html"><div class="frame sm"><img src="../../pieces/boxen-tails/thumb.png" alt="" loading="lazy" decoding="async"></div><span class="cap">꼬리 분위 상자</span><code>boxen-tails</code></a><a class="pt" href="../piece/oss-echarts-boxplot.html"><div class="frame sm"><img src="../../pieces/oss-echarts-boxplot/thumb.png" alt="" loading="lazy" decoding="async"></div><span class="cap">박스플롯</span><code>oss-echarts-boxplot</code></a></div></div></section>
+<div class="vend"></div>
+</div>
+</main>
+<footer class="foot"><div class="wrap footin"><span>awesome-ai-infographics</span><span class="fl"><a href="../../index/lite.json">index/lite.json</a><a href="../../index/routes.json">index/routes.json</a><a href="../../index.json">index.json</a></span></div></footer>
+<script src="../assets/app.js"></script>
+</body></html>

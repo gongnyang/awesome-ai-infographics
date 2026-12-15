@@ -1,25 +1,25 @@
 {
   "slug": "block-diverging-halves",
   "id": "P025",
-  "ko": "판을 찬반 두 면으로 가른 블록",
-  "en": "Diverging block halves",
+  "ko": "찬반 두 숫자를 좌우 대칭으로 세운 발산 막대 면",
+  "en": "Editorial diverging halves with two mirrored figures",
   "kind": "발산 막대",
   "answers": [
     "편차",
     "구성"
   ],
   "expression": [
-    "한 곳 강조",
     "큰 숫자",
-    "기준선"
+    "기준선",
+    "직접 라벨"
   ],
   "shape": "part-whole",
   "domain": "people",
-  "focus_device": "판 가운데 선에서 더 멀리 민 쪽 블록",
-  "dataShape": "{title,kicker,note,question,total,unitCount,against:{label,count},favor:{label,count},neutral:{label,count}(선택)}",
-  "oneLiner": "판 가운데 선에서 찬성과 반대를 양쪽으로 밀어 더 멀리 간 쪽의 몫을 크게 세운다.",
-  "useWhen": "질문 하나에 대한 찬반(유보 포함 2~3범주) 응답을 비교할 때",
-  "avoid": "문항이 여럿이면 diverging-likert-stacked 사용",
+  "focus_device": "7-12단의 앞선 쪽 숫자와 가운데 0선 오른쪽 채운 막대, 뒤진 쪽 길이를 겹친 점선과 차이 괄호",
+  "dataShape": "{title,kicker,note,chartTitle?,total,unitCount,against:{label,count},favor:{label,count},neutral?:{label,count}} · 응답 수. 찬반 몫을 숫자 2개로, 유보는 가운데 회색 칸으로 따로",
+  "oneLiner": "찬성과 반대 몫을 1-6단과 7-12단에 숫자로 마주 세우고, 아래 가운데 0선에서 좌우로 민 막대와 차이 괄호를 같은 축 위에 붙인다.",
+  "useWhen": "질문 하나에 대한 찬반(유보 포함 2~3범주) 응답에서 두 몫을 나란히 결론으로 세우고 그 차이까지 한 면에 보일 때",
+  "avoid": "문항이 여럿이면 diverging-likert-stacked 사용, 찬반 차이가 몇 %p 안 되는 박빙일 때",
   "track": "block",
   "family": "chart",
   "motion": "none",

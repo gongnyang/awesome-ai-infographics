@@ -22,7 +22,7 @@
         "number-with-proof-chips",
         "raw-table-row-flag",
         "definition-box",
-        "oss-echarts-gauge"
+        "base-progress-bar"
       ],
       "examples": []
     },
@@ -39,7 +39,7 @@
         "journey-map",
         "document-stations-five",
         "token-autoregressive-stair",
-        "oss-mermaid-journey"
+        "base-agenda"
       ],
       "examples": []
     },
@@ -53,8 +53,8 @@
         "quote-attribution"
       ],
       "pieces": [
+        "block-period-shift",
         "gauge-arc-target",
-        "unit-dots-before-after",
         "balance-scale-equal",
         "document-pile-scale",
         "oss-plot-arrow",
@@ -73,10 +73,10 @@
       "pieces": [
         "block-before-after-halves",
         "illustrated-price-stack",
-        "block-period-shift",
         "oss-plot-arrow",
         "balance-scale-equal",
-        "bar-overlap-prior-period"
+        "bar-overlap-prior-period",
+        "before-after-split"
       ],
       "examples": []
     },
@@ -151,10 +151,10 @@
       "pieces": [
         "block-two-option-verdict",
         "compare-pros-cons",
-        "block-quadrant-areas",
         "compare-numbers-board",
+        "block-quadrant-areas",
         "branch-rails-diverge",
-        "oss-mermaid-quadrant"
+        "base-bcg-matrix"
       ],
       "examples": []
     }

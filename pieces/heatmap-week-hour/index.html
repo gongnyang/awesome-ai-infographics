@@ -9,19 +9,21 @@
   (function () {
     var q = new URLSearchParams(location.search), h = document.documentElement;
     ['embed', 'bare', 'static'].forEach(function (k) { if (q.get(k) === '1') h.setAttribute('data-' + k, ''); });
+    var t = q.get('theme'); if (t) h.setAttribute('data-theme', t);
   })();
 </script>
 <style>
   :root {
-    --bg: #111417;
-    --ink: #ECEFF2;
-    --muted: #7E868F;
-    --accent: #FFB020;
-    --accent-2: #FFB020;
+    --bg: #F4F4F2;
+    --ink: #111111;
+    --muted: #6B6B6B;
+    --accent: #111111;
+    --accent-2: var(--accent);
     --surface: color-mix(in srgb, var(--ink) 7%, var(--bg));
     --line: 1px;
     --font: "Pretendard", "Pretendard Variable", system-ui, sans-serif;
   }
+  html[data-theme="blue"] { --bg: #F6F9FC; --ink: #0A2540; --muted: #5E6E84; --accent: #1F4FE0; }
   * { box-sizing: border-box; margin: 0; }
   html, body { height: 100%; overflow: hidden; background: var(--bg); }
   body { font-family: var(--font); color: var(--ink); -webkit-font-smoothing: antialiased; }
@@ -237,12 +239,12 @@
     const gap = clamp(Math.min(cw, ch) * 0.08, 1.5, 4);
     const rad = Math.min(4, Math.min(cw, ch) * 0.15);
 
-    // 칸: --bg에서 --accent로 가는 농도. 4%-100%
+    // 칸: --bg에서 --ink로 가는 농도. 4%-100%. 가장 진한 칸만 --accent
     d.values.forEach((r, i) => r.forEach((v, j) => {
       const x = L + j * cw, y = T + i * ch;
       const p = v == null ? 0 : (hi > lo ? (v - lo) / (hi - lo) : 1);
       const rc = el('rect', { x: x + gap / 2, y: y + gap / 2, width: Math.max(0, cw - gap), height: Math.max(0, ch - gap), rx: rad });
-      rc.style.fill = v == null ? 'var(--surface)' : 'color-mix(in srgb, var(--accent) ' + Math.round(6 + p * 94) + '%, var(--bg))';
+      rc.style.fill = v == null ? 'var(--surface)' : (i === pr && j === pc ? 'var(--accent)' : 'color-mix(in srgb, var(--ink) ' + Math.round(6 + p * 94) + '%, var(--bg))');
     }));
 
     // 요일

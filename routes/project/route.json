@@ -20,7 +20,7 @@
         "journey-map",
         "document-stations-five",
         "token-autoregressive-stair",
-        "oss-mermaid-journey"
+        "base-agenda"
       ],
       "examples": []
     },
@@ -35,12 +35,12 @@
         "agenda-tracker"
       ],
       "pieces": [
-        "block-share-carveout",
         "unit-org-people",
         "folder-tree-indent",
         "oss-echarts-treemap",
         "tree-dendrogram",
-        "nest-concentric-scope"
+        "nest-concentric-scope",
+        "oss-d3-tree-radial"
       ],
       "examples": [
         {
@@ -132,8 +132,8 @@
         "attention-heatmap",
         "heatmap-category-matrix",
         "unit-matrix-dots",
-        "block-quadrant-areas",
         "permission-barrier-lanes",
+        "block-quadrant-areas",
         "oss-mermaid-quadrant"
       ],
       "examples": [
@@ -157,10 +157,10 @@
       "pieces": [
         "block-two-option-verdict",
         "compare-pros-cons",
-        "block-quadrant-areas",
         "compare-numbers-board",
+        "block-quadrant-areas",
         "branch-rails-diverge",
-        "oss-mermaid-quadrant"
+        "base-bcg-matrix"
       ],
       "examples": [
         {

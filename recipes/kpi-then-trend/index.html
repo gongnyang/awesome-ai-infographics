@@ -4,17 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>지표 요약 뒤 추이 · kpi-then-trend</title>
+<script>(function(){var q=new URLSearchParams(location.search),h=document.documentElement;['embed','bare','static'].forEach(function(k){if(q.get(k)==='1')h.setAttribute('data-'+k,'');});var t=q.get('theme');if(t)h.setAttribute('data-theme',t);})();</script>
 <style>
   :root {
-    --bg: #FFFFFF;
-    --ink: #12161D;
-    --muted: #6B7480;
-    --accent: #2448F5;
+    --bg: #F4F4F2;
+    --ink: #111111;
+    --muted: #6B6B6B;
+    --accent: #111111;
     --line: 1px;
     --font: "Pretendard", "Pretendard Variable", system-ui, sans-serif;
     --pad: 48px;
     --gap: 24px;
+    --hair: #D9D9D9;
   }
+  html[data-theme="blue"] { --bg: #F6F9FC; --ink: #0A2540; --muted: #5E6E84; --hair: #D3DCE8; --accent: #1F4FE0; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { height: 100%; overflow: hidden; background: var(--bg); }
   body { font-family: var(--font); color: var(--ink); -webkit-font-smoothing: antialiased; }
@@ -53,11 +56,11 @@
   .frame .cap { flex: none; font-size: 14px; line-height: 18px; font-weight: 600; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .frame iframe { display: block; flex: 1 1 auto; min-height: 0; width: 100%; height: 100%; border: 0; border-radius: 8px; background: var(--bg); }
   .note { display: flex; flex-direction: column; justify-content: center; gap: 22px; padding: 0 8px; }
-  .note .note-head { font-size: 14px; font-weight: 700; letter-spacing: 0.08em; color: var(--accent); }
+  .note .note-head { font-size: 14px; font-weight: 700; letter-spacing: 0.08em; color: var(--ink); }
   .note .lead { font-size: 24px; line-height: 1.42; font-weight: 700; letter-spacing: -0.01em; word-break: keep-all; }
   .note ol { list-style: none; display: flex; flex-direction: column; gap: 0; border-top: var(--line) solid color-mix(in srgb, var(--muted) 45%, var(--bg)); }
   .note li { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 12px; padding: 14px 0; border-bottom: var(--line) solid color-mix(in srgb, var(--muted) 45%, var(--bg)); font-size: 17px; line-height: 1.45; word-break: keep-all; }
-  .note li b { font-weight: 700; color: var(--accent); }
+  .note li b { font-weight: 700; color: var(--ink); }
   .note li span { color: color-mix(in srgb, var(--ink) 86%, var(--bg)); }
 </style>
 </head>
@@ -71,11 +74,11 @@
 <script type="application/json" id="data">
 {
   "tokens": {
-    "--bg": "#FFFFFF",
-    "--ink": "#12161D",
-    "--muted": "#6B7480",
-    "--accent": "#2448F5",
-    "--accent-2": "#2448F5"
+    "--bg": "#F4F4F2",
+    "--ink": "#111111",
+    "--muted": "#6B6B6B",
+    "--accent": "#111111",
+    "--accent-2": "#3A3A3A"
   },
   "slots": {
     "kpi-band": {
@@ -191,6 +194,24 @@
 }
 </script>
 <script>
+function pieceURL(slug, query, data, primary) {
+  const palette = getComputedStyle(document.documentElement);
+  const color = name => palette.getPropertyValue(name).trim();
+  const focus = primary ? color('--accent') : '#6B6B6B';
+  const tokens = { ...data.tokens, '--bg': color('--bg'), '--ink': color('--ink'),
+    '--muted': color('--muted'), '--hair': color('--hair'), '--accent': focus,
+    '--accent-2': '#3A3A3A', '--mark-focus': focus, '--line-focus': focus,
+    '--focus-style': 'solid', '--on-focus': '#FFFFFF', '--on-focus-hi': '#FFFFFF',
+    '--good': '#3A3A3A', '--bad': '#6B6B6B',
+    '--mark-fill': '#A3A3A3', '--mark-s1': '#3A3A3A', '--mark-s2': '#6B6B6B',
+    '--mark-s3': '#A3A3A3', '--mark-s4': '#D9D9D9', '--mark-s5': '#ECECEA',
+    '--on-s1': '#FFFFFF', '--on-s2': '#FFFFFF', '--on-s3': '#111111' };
+  const params = new URLSearchParams(query);
+  params.set('theme', primary && document.documentElement.dataset.theme === 'blue' ? 'blue' : 'fintech');
+  return '../../pieces/' + slug + '/index.html?' + params + '#data=' +
+    encodeURIComponent(JSON.stringify({ ...data, tokens }));
+}
+
   (() => {
     // 칸마다 조각 주소를 데이터 블록에서 만듦: embed + bare(+ static) + #data=<JSON>. 장의 tokens를 모든 조각에 같이 넘김
     const still = new URLSearchParams(location.search).get('static') === '1';
@@ -201,7 +222,7 @@
       const s = cfg.slots[slot];
       if (!s) return;
       const q = 'embed=1&bare=1' + (still ? '&static=1' : '');
-      f.src = '../../pieces/' + s.piece + '/index.html?' + q + '#data=' + encodeURIComponent(JSON.stringify(Object.assign({ tokens: cfg.tokens }, s.data)));
+      f.src = pieceURL(s.piece, q, Object.assign({ tokens: cfg.tokens }, s.data), slot === 'hero');
     });
     // 무대 1280x720을 창에 맞춰 비율 유지로 늘림
     const stage = document.querySelector('.stage');

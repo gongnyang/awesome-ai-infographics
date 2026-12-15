@@ -1,23 +1,25 @@
 {
   "slug": "block-cover-number",
   "id": "P147",
-  "ko": "판 밖으로 잘린 거대 숫자 표지",
-  "en": "Oversized acquisition cover",
+  "ko": "결론 문장과 누계 추이를 붙인 표지 숫자",
+  "en": "Editorial cover figure with cumulative trend",
   "kind": "큰 숫자 카드(KPI 카드)",
   "answers": [
-    "단일 수치"
+    "단일 수치",
+    "추이"
   ],
   "expression": [
     "큰 숫자",
-    "한 곳 강조"
+    "한 곳 강조",
+    "직접 라벨"
   ],
   "shape": "single",
   "domain": "marketing",
-  "focus_device": "노랑 면 위 판 밖으로 잘린 숫자",
-  "dataShape": "{title,kicker,note,label,period,value,unit} · 표지 수치 1개",
-  "oneLiner": "연간 실적을 노랑 면 아래로 살짝 잘리는 대형 숫자로 제시한다.",
-  "useWhen": "덱 표지나 장 구분에서 한 실적에 시선을 모을 때",
-  "avoid": "같은 덱에서 세 장 이상 연속으로 사용할 때",
+  "focus_device": "왼쪽 단의 숫자 하나와 오른쪽 단의 누계 선, 기준선 돌파 지점",
+  "dataShape": "{title,kicker,note,label,period,value,unit,mark?,chartTitle?,months?,series?:[{label,values}] 1~2개} · 표지 수치 1개와 그 근거 추이. series를 빼면 숫자만 그림",
+  "oneLiner": "결론 문장 아래 연간 실적 숫자를 세우고 옆에 월별 누계 선과 기준선을 축과 함께 붙인다.",
+  "useWhen": "덱 표지나 장 구분에서 한 실적을 결론으로 세우고 그 근거 추이까지 한 면에 보일 때",
+  "avoid": "같은 덱에서 세 장 이상 연속으로 사용할 때, 근거 추이 없이 숫자만 크게 보일 때",
   "track": "block",
   "family": "infographic",
   "motion": "none",

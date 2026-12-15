@@ -1,0 +1,35 @@
+{
+  "slug": "base-bcg-matrix",
+  "type": "bcg-matrix",
+  "family": "infographic",
+  "kind": "BCG 매트릭스",
+  "ko": "BCG 매트릭스",
+  "en": "BCG matrix",
+  "aliases": [
+    "성장-점유율 매트릭스",
+    "포트폴리오 매트릭스",
+    "BCG matrix"
+  ],
+  "oneLiner": "시장 성장률과 상대 시장점유율에 따라 사업을 네 유형으로 나누는 포트폴리오 도해",
+  "answers": [
+    "개념 비교"
+  ],
+  "expression": [
+    "왼쪽으로 증가하는 상대 점유율",
+    "성장률 10%와 점유율 1배 기준"
+  ],
+  "dataShape": "products: [사업명, 상대 점유율(0.5~2배), 성장률(0~20%)][]",
+  "useWhen": "시장 성장이 빠른 사업과 경쟁 지위가 강한 사업을 구분할 때",
+  "avoid": "실제 투자 수익과 자금 흐름을 판단할 때는 현금흐름표를 사용",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": "BCG 매트릭스 기본형"
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "engine": "svg",
+  "themes": []
+}

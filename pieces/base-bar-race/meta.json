@@ -1,0 +1,35 @@
+{
+  "slug": "base-bar-race",
+  "type": "bar-race",
+  "family": "chart",
+  "kind": "막대 레이스",
+  "ko": "막대 레이스",
+  "en": "Bar chart race",
+  "aliases": [
+    "막대 경주",
+    "순위 애니메이션",
+    "Bar chart race"
+  ],
+  "oneLiner": "기간별 값이 바뀌면서 가로 막대가 순위에 맞춰 이동하는 차트",
+  "answers": [
+    "순위"
+  ],
+  "expression": [
+    "막대 길이로 주문량 표시",
+    "기간 사이 순위 이동"
+  ],
+  "dataShape": "names: 품목명[], months: [{name, values: 품목 순서의 누적 건수[]}]",
+  "useWhen": "같은 품목들의 순위가 기간마다 뒤바뀌는 과정을 볼 때",
+  "avoid": "여러 기간의 수치를 한 번에 대조하려면 다중 선 차트를 사용",
+  "motion": "순위 이동",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": "막대 레이스 기본형"
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "engine": "svg",
+  "themes": []
+}

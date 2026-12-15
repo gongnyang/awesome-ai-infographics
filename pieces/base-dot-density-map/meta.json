@@ -1,0 +1,35 @@
+{
+  "slug": "base-dot-density-map",
+  "type": "dot-density-map",
+  "family": "chart",
+  "kind": "점 밀도 지도",
+  "ko": "점 밀도 지도",
+  "en": "Dot density map",
+  "aliases": [
+    "점묘도",
+    "도트 맵",
+    "Dot density map"
+  ],
+  "oneLiner": "구역별 총량을 일정 수량 단위의 점으로 바꾸어 공간 분포를 나타내는 지도",
+  "answers": [
+    "공간"
+  ],
+  "expression": [
+    "점당 일정 가구 수",
+    "가상 구역 안에 분산 배치"
+  ],
+  "dataShape": "unit: 점당 가구 수, zones: [{corners: 볼록 사각형의 순환 좌표, households: unit의 배수}]",
+  "useWhen": "구역별 총량이 공간에 얼마나 조밀하게 분포하는지 보여 줄 때",
+  "avoid": "관측한 개별 위치가 중요하면 실제 좌표를 쓰는 점 지도를 사용",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": "점 밀도 지도 기본형"
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "engine": "svg",
+  "themes": []
+}

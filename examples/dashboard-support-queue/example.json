@@ -1,12 +1,14 @@
 {
   "slug": "dashboard-support-queue",
   "kind": "dashboard",
-  "ko": "고객지원 오늘의 문의 흐름 대시보드",
+  "route": "dashboard",
+  "ko": "고객지원 일일 대기열과 처리량 대시보드",
   "en": "Support queue daily dashboard",
-  "oneLiner": "가상 구독 서비스 고객지원팀이 매일 보는 어두운 운영 화면. 결론 문장과 KPI 줄 아래 문의 흐름 생키를 주인공으로 두고 분류별 해결률, 첫 응답 시간 분포, 시간대별 접수량을 보조로 둠.",
+  "oneLiner": "가상 구독 서비스 회사 고객지원팀이 하루 마감에 보는 흑백 대기열 화면. 머리에 결론 제목, 기준 시간·갱신 시각·비교일과 드롭다운 필터 6개, 미결·접수·처리·첫 응답 대기·첫 응답 전 대기·시간당 처리 지표 줄을 두고, 시간대별 접수·처리 막대 아래 같은 x축으로 시간대 끝 미결 막대와 전주 같은 요일 선, 첫 응답 대기 시간 분포(중앙값·P90 기준선, 전주 선), 상담원 12명의 시간당 처리 실적·목표·차이 표, 문의 분류·접수 경로별 이월·접수·처리·미결 표와 미결 경과 시간 막대를 한 화면에 놓음. 미결이 늘어난 시간대와 목표 미달은 검정 채움과 ▼. ?theme=blue 면 미결이 늘어난 시간대 막대만 블루. 그림은 조각 대신 파일 안 SVG.",
+  "theme": "mono",
   "uses": {
-    "pieces": ["sankey-three-stage", "bullet-target-progress", "histogram-median", "line-annotated-event"],
+    "pieces": [],
     "recipes": [],
-    "layouts": ["dash-two-by-two-lead"]
+    "layouts": []
   }
 }

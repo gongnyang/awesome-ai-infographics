@@ -6,12 +6,13 @@
  *
  * 길: route → slides(장 유형 순서) → 장마다 recipes(조합) + pieces(직접 고를 조각 상위 6개).
  * - 조합의 장 연결은 recipes/<slug>/recipe.json 의 slides·routes 칸. 그 칸이 없는 옛 조합은 LEGACY_RECIPE_SLIDES 표로 붙임(recipe.json 은 고치지 않음)
- * - 조각 후보는 SLIDE_HINTS(장 유형 → 질문·데이터 꼴·형태 낱말)로 조각 meta 의 answers·question·shape·kind 를 점수 매겨 고름. track legacy 는 뒤로 밀림
+ * - 조각 후보는 SLIDE_HINTS(장 유형 → 질문·데이터 꼴·형태 낱말)로 조각 meta 의 answers·question·shape·form(없으면 kind, 옛 형태 낱말) 을 점수 매겨 고름. track legacy 는 뒤로 밀림
  * - 예시는 examples/<slug>/example.json 의 route 가 같은 것. example.slides 에 장별 조각이 적혀 있으면 그 조각을 그 장 후보 앞에 둠
  * - 배치 후보는 ontology.json layoutSlides(배치 → 장 유형·루트). routes 칸이 있으면 그 루트의 장에만 붙음. held 는 잇지 않음. layouts/<slug>/layout.json 이 없으면 건너뜀
  *   그 장에 붙은 배치의 칸(slots[].pieces)에 적힌 조각은 조각 후보 점수를 더 받음
  * - meta 파일이 없는 폴더(다른 작업이 만드는 중)는 건너뛰고 수만 셈
  * - gaps = 조합도 조각 후보도 없는 장 유형
+ * - README 는 조각을 사전 종류 이름(slug) 꼴로, 장 유형은 한글 이름과 하려는 말을 나눠 적음. 이름은 vocab/ 에서 읽고 route.json 에는 넣지 않음
  */
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
@@ -170,6 +171,11 @@ export function recipeSlides(r) {
   return { slides: [], source: 'none' };
 }
 
+/** 조각의 옛 형태 낱말. 색인(index.json)은 form 칸, 조각 meta 는 kind 칸. 사전 이름(typeKo)으로 점수가 바뀌지 않게 이것만 읽음 */
+export function formOfPiece(p) {
+  return p.form ?? p.kind;
+}
+
 function scorePiece(p, hint, slideSlug, exampleBoost) {
   const qs = pieceQuestions(p);
   let s = 0;
@@ -178,7 +184,7 @@ function scorePiece(p, hint, slideSlug, exampleBoost) {
     else if (qs.includes(q)) s += 4 - i;
   });
   if (p.shape && hint.shapes.includes(p.shape)) s += 3 - Math.min(2, hint.shapes.indexOf(p.shape));
-  const kind = `${p.kind ?? ''} ${(p.en ?? '').toLowerCase()}`;
+  const kind = `${formOfPiece(p) ?? ''} ${(p.en ?? '').toLowerCase()}`;
   if (hint.kinds.some((k) => kind.includes(k.toLowerCase()))) s += 7;
   // 예시가 이 장에 실제로 쓴 조각은 단서와 안 맞아도 후보에 넣음
   if (exampleBoost.has(p.slug)) s += 5;
@@ -202,11 +208,11 @@ export function pickPieces(pieces, slideSlug, exampleBoost = new Set(), limit = 
   const perKind = new Map();
   if (reserved) {
     chosen.add(reserved.p.slug);
-    perKind.set(reserved.p.kind ?? reserved.p.slug, 1);
+    perKind.set(formOfPiece(reserved.p) ?? reserved.p.slug, 1);
   }
   for (const { p } of scored) {
     if (chosen.size >= limit) break;
-    const kind = p.kind ?? p.slug;
+    const kind = formOfPiece(p) ?? p.slug;
     const count = perKind.get(kind) ?? 0;
     if (chosen.has(p.slug) || count >= 2) continue;
     chosen.add(p.slug);
@@ -337,7 +343,30 @@ function esc(s) {
   return String(s ?? '').replace(/\|/g, '\\|');
 }
 
-function readme(route, exampleMeta) {
+/** README 표기용 조각 slug → 사전 종류 이름(typeKo). vocab/piece-types.json + vocab/vocab.json. 없으면 빈 Map(slug 만 표기). route.json 에는 안 들어감 */
+export function readPieceTypeNames(root) {
+  const vp = path.join(root, 'vocab', 'vocab.json');
+  const pp = path.join(root, 'vocab', 'piece-types.json');
+  const out = new Map();
+  if (!existsSync(vp) || !existsSync(pp)) return out;
+  try {
+    const ko = new Map((JSON.parse(readFileSync(vp, 'utf8')).types ?? []).map((t) => [t.id, t.ko]));
+    for (const [slug, v] of Object.entries(JSON.parse(readFileSync(pp, 'utf8')))) if (ko.has(v?.type)) out.set(slug, ko.get(v.type));
+  } catch {
+    return new Map();
+  }
+  return out;
+}
+
+/** 장 유형 한글 값 "표지: 덱의 결론 한 문장" → 이름 "표지", 하려는 말 "덱의 결론 한 문장" */
+export function splitSlideKo(ko) {
+  const s = String(ko ?? '');
+  const i = s.indexOf(':');
+  return i < 0 ? { name: s, says: '' } : { name: s.slice(0, i).trim(), says: s.slice(i + 1).trim() };
+}
+
+function readme(route, exampleMeta, typeNames = new Map()) {
+  const pieceLabel = (p) => (typeNames.has(p) ? `${typeNames.get(p)}(${p})` : p);
   const lines = [];
   lines.push(`# ${route.ko} (\`${route.slug}\`)`);
   lines.push('');
@@ -349,15 +378,18 @@ function readme(route, exampleMeta) {
     lines.push(`- 예시: ${route.examples.map((e) => `[${exampleMeta[e]?.ko ?? e}](../../examples/${e}/index.html)`).join(', ')}`);
   } else lines.push('- 예시: 없음');
   lines.push('');
-  lines.push('| 순서 | 장 유형 | 조합 | 배치 | 대안 조각 | 예시 |');
-  lines.push('|---|---|---|---|---|---|');
+  lines.push('| 순서 | 장 유형 | 하려는 말 | 조합 | 배치 | 대안 조각 | 예시 |');
+  lines.push('|---|---|---|---|---|---|---|');
   route.slides.forEach((s, i) => {
+    const { name, says } = splitSlideKo(s.ko ?? s.slide);
     const rc = s.recipes.map((r) => `[${r}](../../recipes/${r}/index.html)`).join('<br>') || '-';
     const lc = (s.layouts ?? []).map((l) => `[${l}](../../layouts/${l}/index.html)`).join('<br>') || '-';
-    const pc = s.pieces.map((p) => `[${p}](../../pieces/${p}/index.html)`).join('<br>') || '-';
+    const pc = s.pieces.map((p) => `[${esc(pieceLabel(p))}](../../pieces/${p}/index.html)`).join('<br>') || '-';
     const ex = s.examples.map((e) => `[${e.slug}](../../${e.href})`).join('<br>') || '-';
-    lines.push(`| ${i + 1} | ${esc(s.ko ?? s.slide)} \`${s.slide}\` | ${rc} | ${lc} | ${pc} | ${ex} |`);
+    lines.push(`| ${i + 1} | ${esc(name || s.slide)} \`${s.slide}\` | ${esc(says) || '-'} | ${rc} | ${lc} | ${pc} | ${ex} |`);
   });
+  lines.push('');
+  lines.push('대안 조각은 사전 종류 이름(조각 slug) 꼴. 종류 정의는 [차트 사전](../../references/vocabulary.md).');
   lines.push('');
   lines.push(`찾기: \`node scripts/find.mjs --route ${route.slug}\``);
   lines.push('');
@@ -368,11 +400,12 @@ export function writeRoutes(root, built) {
   if (!built.routes.length) return;
   const dir = path.join(root, 'routes');
   mkdirSync(dir, { recursive: true });
+  const typeNames = readPieceTypeNames(root);
   for (const r of built.routes) {
     const rd = path.join(dir, r.slug);
     mkdirSync(rd, { recursive: true });
     writeFileSync(path.join(rd, 'route.json'), `${JSON.stringify(r, null, 2)}\n`);
-    writeFileSync(path.join(rd, 'README.md'), readme(r, built.examplesBySlug));
+    writeFileSync(path.join(rd, 'README.md'), readme(r, built.examplesBySlug, typeNames));
   }
 }
 

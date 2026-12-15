@@ -8,19 +8,21 @@
   (function () {
     var p = new URLSearchParams(location.search), h = document.documentElement;
     ['embed', 'bare', 'static'].forEach(function (k) { if (p.get(k) === '1') h.setAttribute('data-' + k, '1'); });
+    var t = p.get('theme'); if (t) h.setAttribute('data-theme', t);
   })();
 </script>
 <style>
   :root {
-    --bg: #FFFFFF;
-    --ink: #0E1B2C;
-    --muted: #6C7787;
-    --accent: #0F9D6E;
+    --bg: #F4F4F2;
+    --ink: #111111;
+    --muted: #6B6B6B;
+    --accent: #111111;
     --accent-2: var(--accent);
     --surface: color-mix(in srgb, var(--bg) 94%, var(--ink));
     --line: 1.5px;
     --font: "Pretendard", "Pretendard Variable", system-ui, sans-serif;
   }
+  html[data-theme="blue"] { --bg: #F6F9FC; --ink: #0A2540; --muted: #5E6E84; --accent: #1F4FE0; }
   * { box-sizing: border-box; margin: 0; }
   html, body { height: 100%; overflow: hidden; background: var(--bg); }
   body { font-family: var(--font); color: var(--ink); -webkit-font-smoothing: antialiased; }
@@ -56,7 +58,7 @@
   }
 
   svg text { font-family: var(--font); font-variant-numeric: tabular-nums; }
-  .total { fill: var(--ink); }
+  .total { fill: var(--muted); }
   .total.is-end { fill: var(--accent); }
   .up { fill: color-mix(in srgb, var(--muted) 62%, var(--bg)); }
   .down { fill: url(#hatch); stroke: color-mix(in srgb, var(--muted) 85%, var(--bg)); stroke-width: var(--line); }

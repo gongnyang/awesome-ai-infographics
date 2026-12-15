@@ -8,7 +8,7 @@
 
 <p align="center">Claude Code, Codex 같은 AI 에이전트가 HTML 덱과 대시보드를 만들 때 가져다 쓰는 시각화 조각 모음이다.</p>
 
-<p align="center"><b>조각 437 · 조합 48 · 배치 35 · 예시 15 · 장표 루트 10</b></p>
+<p align="center"><b>조각 476 · 조합 48 · 배치 35 · 예시 15 · 장표 루트 10</b></p>
 
 <p align="center">
 <a href="README.md">English</a> · <a href="#30초-만에-써-보기">써 보기</a> · <a href="SKILL.md">에이전트용 안내</a> · <a href="references/catalog.md">조각 전체</a> · <a href="references/routes.md">장표 루트</a>
@@ -58,7 +58,7 @@ pieces/<slug>/index.html?embed=1&bare=1&static=1&theme=blue#data=<encodeURICompo
 
 | 종류 | 개수 | 무엇인가 | 폴더 |
 |---|---|---|---|
-| 조각 | 437 | 그림 1개. 단독 HTML, `meta.json`, 썸네일로 되어 있다. | [`pieces/`](pieces/) |
+| 조각 | 476 | 그림 1개. 단독 HTML, `meta.json`, 썸네일로 되어 있다. | [`pieces/`](pieces/) |
 | 조합 | 48 | 배치 1개에 조각 여러 개를 끼운 16:9 한 장이다. | [`recipes/`](recipes/) |
 | 배치 | 35 | 16:9 한 장의 칸 나누기다. | [`layouts/`](layouts/) |
 | 예시 | 15 | 조각으로 짠 완성 대시보드와 덱이다. | [`examples/`](examples/) |
@@ -73,7 +73,7 @@ pieces/<slug>/index.html?embed=1&bare=1&static=1&theme=blue#data=<encodeURICompo
 <table>
 <tr>
 <td align="center" width="33%"><a href="examples/dashboard-finance-budget/index.html"><img src="examples/dashboard-finance-budget/thumb.png" alt="제조사 재무팀 월 예산 집행 대시보드" width="100%"></a><br><sub>제조사 재무팀 월 예산 집행 대시보드</sub></td>
-<td align="center" width="33%"><a href="examples/dashboard-support-sla/index.html"><img src="examples/dashboard-support-sla/thumb.png" alt="쇼핑몰 고객센터 주간 응답 기한 대시보드" width="100%"></a><br><sub>쇼핑몰 고객센터 주간 응답 기한 대시보드</sub></td>
+<td align="center" width="33%"><a href="examples/dashboard-support-sla/index.html"><img src="examples/dashboard-support-sla/thumb.png" alt="쇼핑몰 고객센터 주간 SLA 대시보드" width="100%"></a><br><sub>쇼핑몰 고객센터 주간 SLA 대시보드</sub></td>
 <td align="center" width="33%"><a href="examples/dashboard-sales-pipeline/index.html"><img src="examples/dashboard-sales-pipeline/thumb.png" alt="B2B 소프트웨어 영업팀 분기 대시보드" width="100%"></a><br><sub>B2B 소프트웨어 영업팀 분기 대시보드</sub></td>
 </tr>
 <tr>
@@ -94,7 +94,7 @@ pieces/<slug>/index.html?embed=1&bare=1&static=1&theme=blue#data=<encodeURICompo
 |---|---|---|---|
 | [`analysis`](routes/analysis/README.md)<br>분석 보고서 장표 | 실무자와 검토자. 근거를 따라감 | summary → finding → distribution → relation → cause → segment-compare → method-note | [`deck-analysis`](examples/deck-analysis/index.html) |
 | [`chart-report`](routes/chart-report/README.md)<br>기본 차트 보고서 | 운영 지표의 변화와 분포를 검토하는 분석 담당자 | kpi-trend → breakdown → distribution → relation → flow → finding | - |
-| [`dashboard`](routes/dashboard/README.md)<br>운영 대시보드 화면 | 매일 보는 담당자 | kpi-row → main-trend → breakdown → flow → detail-table | [`dashboard-finance-budget`](examples/dashboard-finance-budget/index.html) [`dashboard-marketing-channels`](examples/dashboard-marketing-channels/index.html) [`dashboard-ops-scorecard`](examples/dashboard-ops-scorecard/index.html) [`dashboard-people-hr`](examples/dashboard-people-hr/index.html) [`dashboard-sales-pipeline`](examples/dashboard-sales-pipeline/index.html) [`dashboard-support-sla`](examples/dashboard-support-sla/index.html) |
+| [`dashboard`](routes/dashboard/README.md)<br>운영 대시보드 화면 | 매일 보는 담당자 | kpi-row → main-trend → breakdown → flow → detail-table | [`dashboard-finance-budget`](examples/dashboard-finance-budget/index.html) [`dashboard-marketing-channels`](examples/dashboard-marketing-channels/index.html) [`dashboard-ops-scorecard`](examples/dashboard-ops-scorecard/index.html) [`dashboard-people-hr`](examples/dashboard-people-hr/index.html) [`dashboard-sales-pipeline`](examples/dashboard-sales-pipeline/index.html) [`dashboard-support-queue`](examples/dashboard-support-queue/index.html) [`dashboard-support-sla`](examples/dashboard-support-sla/index.html) |
 | [`exec-report`](routes/exec-report/README.md)<br>임원 실적 보고 덱 | 임원. 3초에 결론 | cover → summary → one-number → kpi-trend → target-gap → cause → decide | [`deck-exec-report`](examples/deck-exec-report/index.html) |
 | [`keynote`](routes/keynote/README.md)<br>행사·키노트 장표 | 객석. 멀리서 봄 | cover → statement → one-number → before-after → quote → big-statement-proof → closing | [`deck-keynote`](examples/deck-keynote/index.html) |
 | [`lecture`](routes/lecture/README.md)<br>강의·교육 덱 | 처음 배우는 사람 | question → agenda → concept-structure → process → compare → example-walk → recap-structure | [`deck-lecture`](examples/deck-lecture/index.html) |

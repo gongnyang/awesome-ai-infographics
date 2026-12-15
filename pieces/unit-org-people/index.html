@@ -1,8 +1,10 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>빈 자리가 가장 많은 팀은 플랫폼개발팀</title>
+<script>(function(){var q=new URLSearchParams(location.search),h=document.documentElement;['embed','bare','static'].forEach(function(k){if(q.get(k)==='1')h.setAttribute('data-'+k,'');});var t=q.get('theme');if(t)h.setAttribute('data-theme',t);})();</script>
 <style>
-:root{--bg:#F1F2F4;--ink:#121316;--muted:#5F636C;--accent:#EE3F22;--accent-2:#2448F5;--surface:color-mix(in srgb,var(--ink) 18%,var(--bg));--line:2px;--font:"Pretendard","Pretendard Variable","Noto Sans CJK KR",sans-serif}
+:root{--bg:#F4F4F2;--ink:#111111;--muted:#6B6B6B;--accent:#111111;--accent-2:#6B6B6B;--surface:#D9D9D9;--line:2px;--font:"Pretendard","Pretendard Variable","Noto Sans CJK KR",sans-serif}
+html[data-theme="blue"]{--bg:#F6F9FC;--ink:#0A2540;--muted:#5E6E84;--accent:#1F4FE0;--surface:#D3DCE8}
 *{box-sizing:border-box}body{margin:0;display:grid;place-items:center;height:100dvh;background:var(--bg);font-family:var(--font)}
 .stage{width:min(100vw,177.77778dvh);aspect-ratio:16/9} [data-embed] .stage{width:100vw;height:100dvh;aspect-ratio:auto}
 svg{display:block;width:100%;height:100%;font-family:var(--font);letter-spacing:-.04em}
@@ -55,7 +57,7 @@ svg{display:block;width:100%;height:100%;font-family:var(--font);letter-spacing:
   const staffFill='color-mix(in srgb,var(--ink) 62%,var(--bg))';
   const openStroke='color-mix(in srgb,var(--ink) 40%,var(--bg))';
   const wire='color-mix(in srgb,var(--ink) 26%,var(--bg))';
-  const focusStaff='color-mix(in srgb,var(--ink) 38%,var(--accent))';
+  const focusStaff='color-mix(in srgb,var(--bg) 82%,var(--accent))';
   function element(tag,attrs,container=svg){
     const node=document.createElementNS('http://www.w3.org/2000/svg',tag);
     for(const [key,value] of Object.entries(attrs)) node.setAttribute(key,value);
@@ -157,9 +159,9 @@ svg{display:block;width:100%;height:100%;font-family:var(--font);letter-spacing:
         const numText=team.staff+'/'+team.cap;
         if(isFocus){
           const numSize=narrow?24:34;
-          const num=label(bx+boxW-inner,y+hh*.5+numSize*.36,numText,numSize,900,ink,'end',boxW*.5,g);
+          const num=label(bx+boxW-inner,y+hh*.5+numSize*.36,numText,numSize,900,'#FFFFFF','end',boxW*.5,g);
           const room=boxW-2*inner-num.getComputedTextLength()-10;
-          label(bx+inner,y+hh*.5+nameSize*.36,team.label,nameSize,850,ink,'start',room,g);
+          label(bx+inner,y+hh*.5+nameSize*.36,team.label,nameSize,850,'#FFFFFF','start',room,g);
         } else {
           const showNum=!narrow;
           let room=boxW-2*inner;

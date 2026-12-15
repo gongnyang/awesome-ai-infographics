@@ -63,7 +63,7 @@
           "histogram-threshold-tail",
           "unit-dot-histogram",
           "violin-groups",
-          "oss-echarts-boxplot"
+          "base-frequency-polygon"
         ],
         "examples": []
       },
@@ -81,7 +81,7 @@
           "connected-scatter-path",
           "embedding-space-map",
           "hexbin-density",
-          "oss-chartjs-bubble"
+          "base-quadrant-scatter"
         ],
         "examples": []
       },
@@ -97,9 +97,9 @@
         "pieces": [
           "block-bridge-steps",
           "block-funnel-slabs",
-          "funnel-stage-bars",
           "unit-people-funnel",
           "waterfall-bridge",
+          "fishbone-causes",
           "oss-echarts-funnel"
         ],
         "examples": []
@@ -190,8 +190,8 @@
         "layouts": [],
         "pieces": [
           "oss-echarts-donut",
-          "block-share-carveout",
           "composition-shift-two",
+          "base-semi-donut",
           "block-treemap-slabs",
           "donut-one-slice",
           "oss-echarts-bar-stacked"
@@ -247,8 +247,8 @@
           "oss-echarts-sankey",
           "oss-d3-chord",
           "sankey-two-column-shift",
-          "block-funnel-slabs",
-          "unit-people-funnel"
+          "unit-people-funnel",
+          "container-agent-tools"
         ],
         "examples": []
       },
@@ -303,7 +303,7 @@
           "block-cover-number",
           "gauge-arc-target",
           "oss-echarts-gauge",
-          "document-pile-scale"
+          "block-target-fill"
         ],
         "examples": []
       },
@@ -325,11 +325,11 @@
         ],
         "pieces": [
           "line-short-points",
+          "line-step-change",
           "loss-curve-epochs",
           "bar-columns-period",
           "surplus-deficit-fill",
-          "learning-curve-gap",
-          "oss-chartist-line"
+          "base-line-step"
         ],
         "examples": []
       },
@@ -350,8 +350,8 @@
         ],
         "pieces": [
           "donut-one-slice",
-          "block-share-carveout",
           "composition-shift-two",
+          "base-semi-donut",
           "block-treemap-slabs",
           "oss-chartjs-doughnut",
           "oss-echarts-bar-stacked"
@@ -374,8 +374,8 @@
           "oss-d3-chord",
           "sankey-two-column-shift",
           "unit-tokens-routing",
-          "block-funnel-slabs",
-          "unit-people-funnel"
+          "unit-people-funnel",
+          "funnel-stage-bars"
         ],
         "examples": []
       },
@@ -407,6 +407,7 @@
       "dashboard-ops-scorecard",
       "dashboard-people-hr",
       "dashboard-sales-pipeline",
+      "dashboard-support-queue",
       "dashboard-support-sla"
     ]
   },
@@ -434,7 +435,7 @@
           "number-with-proof-chips",
           "raw-table-row-flag",
           "definition-box",
-          "oss-echarts-gauge"
+          "base-progress-bar"
         ],
         "examples": []
       },
@@ -494,7 +495,7 @@
           "spark-table-metrics",
           "sparkline-strip",
           "table-period-summary",
-          "oss-echarts-gauge"
+          "base-progress-bar"
         ],
         "examples": []
       },
@@ -528,9 +529,9 @@
         "pieces": [
           "block-bridge-steps",
           "block-funnel-slabs",
-          "funnel-stage-bars",
           "unit-people-funnel",
           "waterfall-bridge",
+          "fishbone-causes",
           "oss-echarts-funnel"
         ],
         "examples": []
@@ -549,10 +550,10 @@
         "pieces": [
           "block-two-option-verdict",
           "compare-pros-cons",
-          "block-quadrant-areas",
           "compare-numbers-board",
+          "block-quadrant-areas",
           "branch-rails-diverge",
-          "oss-mermaid-quadrant"
+          "base-bcg-matrix"
         ],
         "examples": []
       }
@@ -585,7 +586,7 @@
           "number-with-proof-chips",
           "raw-table-row-flag",
           "definition-box",
-          "oss-echarts-gauge"
+          "base-progress-bar"
         ],
         "examples": []
       },
@@ -602,7 +603,7 @@
           "scale-contrast-small-vs-large",
           "block-cover-number",
           "document-pile-scale",
-          "oss-echarts-gauge"
+          "base-progress-bar"
         ],
         "examples": []
       },
@@ -637,10 +638,10 @@
         "pieces": [
           "block-before-after-halves",
           "illustrated-price-stack",
-          "block-period-shift",
           "oss-plot-arrow",
           "balance-scale-equal",
-          "bar-overlap-prior-period"
+          "bar-overlap-prior-period",
+          "before-after-split"
         ],
         "examples": []
       },
@@ -679,7 +680,7 @@
           "scale-contrast-small-vs-large",
           "block-cover-number",
           "document-pile-scale",
-          "oss-echarts-gauge"
+          "base-progress-bar"
         ],
         "examples": []
       },
@@ -696,7 +697,7 @@
           "block-cover-number",
           "kpi-card-hero",
           "gantt-today-progress",
-          "oss-echarts-gauge"
+          "base-progress-bar"
         ],
         "examples": []
       }
@@ -729,7 +730,7 @@
           "source-vs-rendered-pair",
           "same-input-three-runs",
           "scale-contrast-small-vs-large",
-          "oss-echarts-gauge"
+          "base-bcg-matrix"
         ],
         "examples": []
       },
@@ -746,7 +747,7 @@
           "journey-map",
           "document-stations-five",
           "token-autoregressive-stair",
-          "oss-mermaid-journey"
+          "base-agenda"
         ],
         "examples": []
       },
@@ -801,9 +802,9 @@
           "three-compare"
         ],
         "pieces": [
+          "block-two-option-verdict",
           "compare-numbers-board",
           "compare-two-conditions-score",
-          "block-two-option-verdict",
           "compare-pros-cons",
           "same-input-three-runs",
           "oss-mermaid-quadrant"
@@ -874,7 +875,7 @@
           "number-with-proof-chips",
           "raw-table-row-flag",
           "definition-box",
-          "oss-echarts-gauge"
+          "base-progress-bar"
         ],
         "examples": [
           {
@@ -896,7 +897,7 @@
           "scale-contrast-small-vs-large",
           "block-cover-number",
           "document-pile-scale",
-          "oss-echarts-gauge"
+          "base-progress-bar"
         ],
         "examples": []
       },
@@ -934,11 +935,11 @@
         "layouts": [],
         "pieces": [
           "marimekko-two-ratios",
-          "block-share-carveout",
           "block-mosaic-two-ratios",
           "block-treemap-slabs",
           "circle-packing",
-          "oss-echarts-treemap"
+          "oss-echarts-treemap",
+          "sunburst-levels"
         ],
         "examples": [
           {
@@ -983,9 +984,9 @@
           "bar-columns-period",
           "bar-stacked-periods",
           "line-short-points",
+          "line-step-change",
           "loss-curve-epochs",
-          "unit-retention-dots",
-          "oss-chartist-line"
+          "base-line-step"
         ],
         "examples": [
           {
@@ -1029,10 +1030,10 @@
         ],
         "pieces": [
           "pie-few-parts",
+          "block-share-carveout",
           "block-split-two",
           "block-cover-number",
           "kpi-card-hero",
-          "block-columns-share",
           "oss-chartist-pie"
         ],
         "examples": [
@@ -1069,7 +1070,7 @@
           "journey-map",
           "document-stations-five",
           "token-autoregressive-stair",
-          "oss-mermaid-journey"
+          "base-agenda"
         ],
         "examples": []
       },
@@ -1084,12 +1085,12 @@
           "agenda-tracker"
         ],
         "pieces": [
-          "block-share-carveout",
           "unit-org-people",
           "folder-tree-indent",
           "oss-echarts-treemap",
           "tree-dendrogram",
-          "nest-concentric-scope"
+          "nest-concentric-scope",
+          "oss-d3-tree-radial"
         ],
         "examples": [
           {
@@ -1181,8 +1182,8 @@
           "attention-heatmap",
           "heatmap-category-matrix",
           "unit-matrix-dots",
-          "block-quadrant-areas",
           "permission-barrier-lanes",
+          "block-quadrant-areas",
           "oss-mermaid-quadrant"
         ],
         "examples": [
@@ -1206,10 +1207,10 @@
         "pieces": [
           "block-two-option-verdict",
           "compare-pros-cons",
-          "block-quadrant-areas",
           "compare-numbers-board",
+          "block-quadrant-areas",
           "branch-rails-diverge",
-          "oss-mermaid-quadrant"
+          "base-bcg-matrix"
         ],
         "examples": [
           {
@@ -1247,7 +1248,7 @@
           "number-with-proof-chips",
           "raw-table-row-flag",
           "definition-box",
-          "oss-echarts-gauge"
+          "base-progress-bar"
         ],
         "examples": []
       },
@@ -1264,7 +1265,7 @@
           "journey-map",
           "document-stations-five",
           "token-autoregressive-stair",
-          "oss-mermaid-journey"
+          "base-agenda"
         ],
         "examples": []
       },
@@ -1278,8 +1279,8 @@
           "quote-attribution"
         ],
         "pieces": [
+          "block-period-shift",
           "gauge-arc-target",
-          "unit-dots-before-after",
           "balance-scale-equal",
           "document-pile-scale",
           "oss-plot-arrow",
@@ -1298,10 +1299,10 @@
         "pieces": [
           "block-before-after-halves",
           "illustrated-price-stack",
-          "block-period-shift",
           "oss-plot-arrow",
           "balance-scale-equal",
-          "bar-overlap-prior-period"
+          "bar-overlap-prior-period",
+          "before-after-split"
         ],
         "examples": []
       },
@@ -1376,10 +1377,10 @@
         "pieces": [
           "block-two-option-verdict",
           "compare-pros-cons",
-          "block-quadrant-areas",
           "compare-numbers-board",
+          "block-quadrant-areas",
           "branch-rails-diverge",
-          "oss-mermaid-quadrant"
+          "base-bcg-matrix"
         ],
         "examples": []
       }

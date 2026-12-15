@@ -1,8 +1,8 @@
 {
   "slug": "block-kpi-fill",
   "id": "P158",
-  "ko": "지표 블록 높이를 달성만큼 채움",
-  "en": "KPI fill blocks",
+  "ko": "목표선이 있는 진행 막대와 미달 지표 달성률 숫자",
+  "en": "Editorial KPI progress bars with target line",
   "kind": "큰 숫자 카드(KPI 카드)",
   "answers": [
     "단일 수치",
@@ -10,15 +10,17 @@
   ],
   "expression": [
     "큰 숫자",
-    "한 곳 강조"
+    "한 곳 강조",
+    "기준선",
+    "실제값표"
   ],
   "shape": "category-value",
   "domain": "finance",
-  "focus_device": "덜 찬 노랑 블록",
-  "dataShape": "{title,kicker,note,unit,rows:[{label,target,actual}] 3~4개} · 양수 금액",
-  "oneLiner": "지표마다 칸 높이를 목표로 두고 달성률만큼 채워 덜 찬 지표 하나를 넓은 노랑 칸으로 세운다.",
-  "useWhen": "목표가 있는 지표 3~4개 가운데 미달 하나를 짚을 때",
-  "avoid": "지표가 5개 이상이면 kpi-strip-status 사용",
+  "focus_device": "왼쪽 단의 미달 지표 달성률 숫자와 목표 100% 점선에 못 미친 채운 막대",
+  "dataShape": "{title,kicker,note,chartTitle?,unit,rows:[{label,target,actual}] 3~5개} · 양수 금액. 달성률이 가장 낮은 지표를 숫자로",
+  "oneLiner": "지표마다 달성률을 목표 100% 점선이 있는 진행 막대와 실적·목표 열로 보이고, 가장 덜 찬 지표의 달성률을 왼쪽 단 숫자로 세운다.",
+  "useWhen": "목표가 있는 지표 3~5개 가운데 미달 하나를 결론으로 세우고 나머지 달성 현황까지 한 면에 보일 때",
+  "avoid": "지표가 6개 이상이면 kpi-strip-status 사용, 목표 없는 지표일 때",
   "track": "block",
   "family": "chart",
   "motion": "none",

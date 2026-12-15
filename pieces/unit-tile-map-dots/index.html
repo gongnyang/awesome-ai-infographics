@@ -1,8 +1,10 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>사고가 가장 많이 난 곳은 경남 사업장</title>
+<script>(function(){var q=new URLSearchParams(location.search),h=document.documentElement;['embed','bare','static'].forEach(function(k){if(q.get(k)==='1')h.setAttribute('data-'+k,'');});var t=q.get('theme');if(t)h.setAttribute('data-theme',t);})();</script>
 <style>
-:root{--bg:#F1F2F4;--ink:#121316;--muted:#5F636C;--accent:#EE3F22;--surface:color-mix(in srgb,var(--ink) 18%,var(--bg));--line:2px;--font:"Pretendard","Pretendard Variable","Noto Sans CJK KR",sans-serif}
+:root{--bg:#F4F4F2;--ink:#111111;--muted:#6B6B6B;--accent:#111111;--surface:#D9D9D9;--line:2px;--font:"Pretendard","Pretendard Variable","Noto Sans CJK KR",sans-serif}
+html[data-theme="blue"]{--bg:#F6F9FC;--ink:#0A2540;--muted:#5E6E84;--accent:#1F4FE0;--surface:#D3DCE8}
 *{box-sizing:border-box}body{margin:0;display:grid;place-items:center;height:100dvh;background:var(--bg);font-family:var(--font)}
 .stage{width:min(100vw,177.77778dvh);aspect-ratio:16/9} [data-embed] .stage{width:100vw;height:100dvh;aspect-ratio:auto}
 svg{display:block;width:100%;height:100%;font-family:var(--font);letter-spacing:-.045em}
@@ -146,7 +148,7 @@ svg{display:block;width:100%;height:100%;font-family:var(--font);letter-spacing:
       if(r.value===0){tile.style.fill='none'; tile.setAttribute('stroke','var(--surface)'); tile.setAttribute('stroke-width',2); tile.setAttribute('stroke-dasharray','6 5');}
       const ip=Math.max(8,tw*.08);
       const nameSize=narrow?18:Math.max(18,Math.min(24,th*.19));
-      label(x+ip,y+ip+nameSize*.8,r.label,nameSize,isFocus?850:700,isFocus?ink:(r.value?ink:muted),'start',tw-2*ip);
+      label(x+ip,y+ip+nameSize*.8,r.label,nameSize,isFocus?850:700,isFocus && r.value?'#FFFFFF':(r.value?ink:muted),'start',tw-2*ip);
       // 점: 5열 3줄, 왼쪽 위부터
       const dotTop=y+ip+nameSize*1.1, dotBottom=y+th-ip;
       // 점 칸: 5열 3줄과 8열 2줄 중 점이 더 커지는 쪽
@@ -170,8 +172,8 @@ svg{display:block;width:100%;height:100%;font-family:var(--font);letter-spacing:
       // 칸 오른쪽 아래의 수
       if(isFocus){
         const size=Math.max(narrow?24:30,Math.min(th*.42,tw*.36));
-        const t=label(x+tw-ip*.8,y+th-ip*.75,String(r.value),size,900,ink,'end',tw*.5);
-        halo(t,accent,Math.max(4,pitch*.5));
+        const t=label(x+tw-ip*.8,y+th-ip*.75,String(r.value),size,900,r.value?'#FFFFFF':ink,'end',tw*.5);
+        halo(t,r.value?accent:bg,Math.max(4,pitch*.5));
       } else if(!narrow || th>70){
         const t=label(x+tw-ip,y+th-ip*.9,String(r.value),narrow?18:Math.max(18,Math.min(22,th*.18)),750,muted,'end');
         

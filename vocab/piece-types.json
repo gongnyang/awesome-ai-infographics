@@ -1,0 +1,1960 @@
+{
+  "adjacency-matrix": {
+    "type": "adjacency-matrix",
+    "subtypes": []
+  },
+  "agent-tool-loop-spiral": {
+    "type": "cycle",
+    "subtypes": []
+  },
+  "agent-trace-spans": {
+    "type": "gantt",
+    "subtypes": [
+      "tree-view"
+    ]
+  },
+  "alluvial-membership-shift": {
+    "type": "alluvial",
+    "subtypes": []
+  },
+  "anatomy-split-pieces": {
+    "type": "exploded-view",
+    "subtypes": []
+  },
+  "anatomy-value-cross-section": {
+    "type": "waterfall",
+    "subtypes": []
+  },
+  "anscombe-same-stats": {
+    "type": "small-multiples",
+    "subtypes": [
+      "scatter"
+    ]
+  },
+  "approval-pin-curve": {
+    "type": "stage-gate",
+    "subtypes": []
+  },
+  "arc-ordered-links": {
+    "type": "arc-diagram",
+    "subtypes": []
+  },
+  "arch-dome-environment": {
+    "type": "architecture",
+    "subtypes": []
+  },
+  "architecture-components": {
+    "type": "architecture",
+    "subtypes": []
+  },
+  "area-stacked-share": {
+    "type": "area-stacked",
+    "subtypes": []
+  },
+  "area-stacked-total": {
+    "type": "area-stacked",
+    "subtypes": []
+  },
+  "attention-heatmap": {
+    "type": "heatmap",
+    "subtypes": []
+  },
+  "balance-scale-equal": {
+    "type": "balance-scale",
+    "subtypes": []
+  },
+  "bar-columns-period": {
+    "type": "bar-vertical",
+    "subtypes": []
+  },
+  "bar-grouped-series": {
+    "type": "bar-grouped",
+    "subtypes": []
+  },
+  "bar-hatched-forecast": {
+    "type": "bar-vertical",
+    "subtypes": []
+  },
+  "bar-net-change-periods": {
+    "type": "diverging-bar",
+    "subtypes": []
+  },
+  "bar-overlap-prior-period": {
+    "type": "bar-grouped",
+    "subtypes": []
+  },
+  "bar-print-direct-label": {
+    "type": "bar-vertical",
+    "subtypes": [
+      "bar-horizontal"
+    ]
+  },
+  "bar-progress-to-target": {
+    "type": "bar-vertical",
+    "subtypes": []
+  },
+  "bar-ranked-top-n": {
+    "type": "bar-vertical",
+    "subtypes": []
+  },
+  "bar-reference-average": {
+    "type": "bar-horizontal",
+    "subtypes": []
+  },
+  "bar-single-accent": {
+    "type": "bar-vertical",
+    "subtypes": []
+  },
+  "bar-stacked-periods": {
+    "type": "bar-vertical",
+    "subtypes": []
+  },
+  "base-agenda": {
+    "type": "agenda",
+    "subtypes": []
+  },
+  "base-bar-3d": {
+    "type": "bar-3d",
+    "subtypes": []
+  },
+  "base-bar-race": {
+    "type": "bar-race",
+    "subtypes": []
+  },
+  "base-bcg-matrix": {
+    "type": "bcg-matrix",
+    "subtypes": []
+  },
+  "base-business-model-canvas": {
+    "type": "business-model-canvas",
+    "subtypes": []
+  },
+  "base-contour-map": {
+    "type": "contour-map",
+    "subtypes": []
+  },
+  "base-control-chart": {
+    "type": "control-chart",
+    "subtypes": []
+  },
+  "base-cynefin": {
+    "type": "cynefin",
+    "subtypes": []
+  },
+  "base-dot-density-map": {
+    "type": "dot-density-map",
+    "subtypes": []
+  },
+  "base-edge-bundling": {
+    "type": "edge-bundling",
+    "subtypes": []
+  },
+  "base-five-forces": {
+    "type": "five-forces",
+    "subtypes": []
+  },
+  "base-flow-map": {
+    "type": "flow-map",
+    "subtypes": []
+  },
+  "base-frequency-polygon": {
+    "type": "frequency-polygon",
+    "subtypes": []
+  },
+  "base-harvey-ball": {
+    "type": "harvey-ball",
+    "subtypes": []
+  },
+  "base-heat-density-map": {
+    "type": "heat-density-map",
+    "subtypes": []
+  },
+  "base-highlight-table": {
+    "type": "highlight-table",
+    "subtypes": []
+  },
+  "base-hive-plot": {
+    "type": "hive-plot",
+    "subtypes": []
+  },
+  "base-kagi": {
+    "type": "kagi",
+    "subtypes": []
+  },
+  "base-line-step": {
+    "type": "line-step",
+    "subtypes": []
+  },
+  "base-packet": {
+    "type": "packet",
+    "subtypes": []
+  },
+  "base-pie-of-pie": {
+    "type": "pie-of-pie",
+    "subtypes": []
+  },
+  "base-point-figure": {
+    "type": "point-figure",
+    "subtypes": []
+  },
+  "base-progress-bar": {
+    "type": "progress-bar",
+    "subtypes": []
+  },
+  "base-proportional-symbol": {
+    "type": "proportional-symbol",
+    "subtypes": []
+  },
+  "base-pyramid": {
+    "type": "pyramid",
+    "subtypes": []
+  },
+  "base-quadrant-scatter": {
+    "type": "quadrant-scatter",
+    "subtypes": []
+  },
+  "base-raincloud": {
+    "type": "raincloud",
+    "subtypes": []
+  },
+  "base-range-bar": {
+    "type": "range-bar",
+    "subtypes": []
+  },
+  "base-requirement": {
+    "type": "requirement",
+    "subtypes": []
+  },
+  "base-risk-matrix": {
+    "type": "risk-matrix",
+    "subtypes": []
+  },
+  "base-semi-donut": {
+    "type": "semi-donut",
+    "subtypes": []
+  },
+  "base-spine": {
+    "type": "spine",
+    "subtypes": []
+  },
+  "base-spiral": {
+    "type": "spiral",
+    "subtypes": []
+  },
+  "base-surface-3d": {
+    "type": "surface-3d",
+    "subtypes": []
+  },
+  "base-swot": {
+    "type": "swot",
+    "subtypes": []
+  },
+  "base-tally": {
+    "type": "tally",
+    "subtypes": []
+  },
+  "base-upset": {
+    "type": "upset",
+    "subtypes": []
+  },
+  "base-use-case": {
+    "type": "use-case",
+    "subtypes": []
+  },
+  "base-word-cloud": {
+    "type": "word-cloud",
+    "subtypes": []
+  },
+  "before-after-split": {
+    "type": "before-after",
+    "subtypes": []
+  },
+  "before-after-steps": {
+    "type": "before-after",
+    "subtypes": []
+  },
+  "bias-variance-tradeoff": {
+    "type": "learning-curve",
+    "subtypes": []
+  },
+  "bipartite-usage": {
+    "type": "bipartite",
+    "subtypes": []
+  },
+  "block-agenda-steps": {
+    "type": "timeline-range",
+    "subtypes": [
+      "table"
+    ]
+  },
+  "block-arrow-steps": {
+    "type": "process-linear",
+    "subtypes": []
+  },
+  "block-bars-bleed": {
+    "type": "bar-vertical",
+    "subtypes": [
+      "bar-horizontal"
+    ]
+  },
+  "block-before-after-halves": {
+    "type": "before-after",
+    "subtypes": []
+  },
+  "block-bridge-steps": {
+    "type": "waterfall",
+    "subtypes": []
+  },
+  "block-columns-share": {
+    "type": "bar-100-single",
+    "subtypes": [
+      "table"
+    ]
+  },
+  "block-cover-number": {
+    "type": "kpi-card",
+    "subtypes": [
+      "line"
+    ]
+  },
+  "block-diverging-halves": {
+    "type": "diverging-bar",
+    "subtypes": []
+  },
+  "block-funnel-slabs": {
+    "type": "funnel",
+    "subtypes": []
+  },
+  "block-grouped-poster": {
+    "type": "bar-grouped",
+    "subtypes": []
+  },
+  "block-kpi-fill": {
+    "type": "kpi-card",
+    "subtypes": [
+      "bullet"
+    ]
+  },
+  "block-layer-stack": {
+    "type": "architecture",
+    "subtypes": []
+  },
+  "block-mosaic-two-ratios": {
+    "type": "marimekko",
+    "subtypes": []
+  },
+  "block-period-shift": {
+    "type": "before-after",
+    "subtypes": []
+  },
+  "block-phase-timeline": {
+    "type": "timeline-range",
+    "subtypes": []
+  },
+  "block-progress-cover": {
+    "type": "bullet",
+    "subtypes": []
+  },
+  "block-pyramid-levels": {
+    "type": "bar-vertical",
+    "subtypes": [
+      "bar-horizontal"
+    ]
+  },
+  "block-quadrant-areas": {
+    "type": "matrix-2x2",
+    "subtypes": []
+  },
+  "block-rank-podium": {
+    "type": "bar-sorted",
+    "subtypes": []
+  },
+  "block-share-carveout": {
+    "type": "bar-100-single",
+    "subtypes": []
+  },
+  "block-split-two": {
+    "type": "bar-100-single",
+    "subtypes": []
+  },
+  "block-target-fill": {
+    "type": "bullet",
+    "subtypes": []
+  },
+  "block-treemap-slabs": {
+    "type": "treemap",
+    "subtypes": []
+  },
+  "block-two-option-verdict": {
+    "type": "comparison-table",
+    "subtypes": []
+  },
+  "blocked-input-gate": {
+    "type": "barrier-lanes",
+    "subtypes": []
+  },
+  "box-plot-groups": {
+    "type": "boxplot",
+    "subtypes": []
+  },
+  "boxen-tails": {
+    "type": "boxplot",
+    "subtypes": []
+  },
+  "branch-rails-diverge": {
+    "type": "branch-merge",
+    "subtypes": []
+  },
+  "branch-tree-values": {
+    "type": "decomposition-tree",
+    "subtypes": []
+  },
+  "bubble-map-points": {
+    "type": "symbol-map",
+    "subtypes": []
+  },
+  "bubble-three-measures": {
+    "type": "bubble",
+    "subtypes": []
+  },
+  "bullet-target-progress": {
+    "type": "bullet",
+    "subtypes": []
+  },
+  "bump-rank-change": {
+    "type": "bump",
+    "subtypes": []
+  },
+  "bus-spine-architecture": {
+    "type": "architecture",
+    "subtypes": []
+  },
+  "calendar-heatmap-days": {
+    "type": "calendar-heatmap",
+    "subtypes": []
+  },
+  "calibration-curve": {
+    "type": "calibration-curve",
+    "subtypes": [
+      "lollipop"
+    ]
+  },
+  "callout-takeaway-box": {
+    "type": "takeaway-box",
+    "subtypes": []
+  },
+  "candlestick-ohlc": {
+    "type": "candlestick",
+    "subtypes": []
+  },
+  "cartogram-dorling": {
+    "type": "cartogram",
+    "subtypes": []
+  },
+  "causal-loop-rings": {
+    "type": "causal-loop",
+    "subtypes": []
+  },
+  "chapter-takeaways-list": {
+    "type": "list",
+    "subtypes": []
+  },
+  "checklist-defs": {
+    "type": "list",
+    "subtypes": []
+  },
+  "chord-exchange": {
+    "type": "chord",
+    "subtypes": []
+  },
+  "choropleth-regions": {
+    "type": "choropleth",
+    "subtypes": []
+  },
+  "ci-forest-rows": {
+    "type": "forest-plot",
+    "subtypes": []
+  },
+  "circle-packing": {
+    "type": "circle-packing",
+    "subtypes": []
+  },
+  "cluster-dendrogram": {
+    "type": "dendrogram",
+    "subtypes": []
+  },
+  "clustermap-reordered": {
+    "type": "heatmap",
+    "subtypes": []
+  },
+  "cohort-retention-grid": {
+    "type": "cohort",
+    "subtypes": []
+  },
+  "columnar-vs-row-store": {
+    "type": "storage-layout",
+    "subtypes": []
+  },
+  "compare-numbers-board": {
+    "type": "comparison-table",
+    "subtypes": []
+  },
+  "compare-pros-cons": {
+    "type": "comparison-table",
+    "subtypes": []
+  },
+  "compare-two-columns": {
+    "type": "comparison-table",
+    "subtypes": []
+  },
+  "compare-two-conditions-score": {
+    "type": "before-after",
+    "subtypes": []
+  },
+  "compare-weighted-scores": {
+    "type": "comparison-table",
+    "subtypes": []
+  },
+  "composition-shift-two": {
+    "type": "bar-stacked-100",
+    "subtypes": []
+  },
+  "concat-axis-union": {
+    "type": "join-diagram",
+    "subtypes": []
+  },
+  "concept-map-links": {
+    "type": "concept-map",
+    "subtypes": []
+  },
+  "cone-funnel-select-one": {
+    "type": "funnel",
+    "subtypes": []
+  },
+  "confusion-matrix-counts": {
+    "type": "confusion-matrix",
+    "subtypes": []
+  },
+  "connected-scatter-path": {
+    "type": "connected-scatter",
+    "subtypes": []
+  },
+  "container-agent-tools": {
+    "type": "agent-flow",
+    "subtypes": []
+  },
+  "contour-levels": {
+    "type": "contour-2d",
+    "subtypes": []
+  },
+  "correlogram-matrix": {
+    "type": "correlogram",
+    "subtypes": []
+  },
+  "dag-critical-path": {
+    "type": "pert",
+    "subtypes": []
+  },
+  "data-leakage-split": {
+    "type": "data-split",
+    "subtypes": []
+  },
+  "day-axis-automation": {
+    "type": "timeline",
+    "subtypes": []
+  },
+  "decision-boundary-2d": {
+    "type": "decision-boundary",
+    "subtypes": []
+  },
+  "decision-diamond-flow": {
+    "type": "flowchart",
+    "subtypes": []
+  },
+  "decision-tree-leaves": {
+    "type": "decision-tree",
+    "subtypes": []
+  },
+  "decision-tree-splits": {
+    "type": "decision-tree",
+    "subtypes": []
+  },
+  "definition-box": {
+    "type": "definition-box",
+    "subtypes": []
+  },
+  "dfd-boundary-flow": {
+    "type": "dfd",
+    "subtypes": []
+  },
+  "diverging-bar-baseline": {
+    "type": "diverging-bar",
+    "subtypes": []
+  },
+  "diverging-likert-stacked": {
+    "type": "diverging-bar",
+    "subtypes": []
+  },
+  "doc-shape-icon-set": {
+    "type": "list",
+    "subtypes": []
+  },
+  "document-pile-scale": {
+    "type": "mockup",
+    "subtypes": []
+  },
+  "document-stations-five": {
+    "type": "process-linear",
+    "subtypes": []
+  },
+  "donut-one-slice": {
+    "type": "donut",
+    "subtypes": []
+  },
+  "dot-strip-distribution": {
+    "type": "beeswarm",
+    "subtypes": []
+  },
+  "dual-axis-bar-line": {
+    "type": "combo",
+    "subtypes": [
+      "bar-vertical",
+      "line"
+    ]
+  },
+  "dumbbell-gap": {
+    "type": "dumbbell",
+    "subtypes": []
+  },
+  "ecdf-cumulative": {
+    "type": "cumulative-curve",
+    "subtypes": []
+  },
+  "ego-network-rings": {
+    "type": "network",
+    "subtypes": []
+  },
+  "embedding-space-map": {
+    "type": "scatter",
+    "subtypes": []
+  },
+  "er-diagram": {
+    "type": "er-diagram",
+    "subtypes": []
+  },
+  "error-bars-ci": {
+    "type": "error-bar",
+    "subtypes": []
+  },
+  "estimator-choice-map": {
+    "type": "decision-tree",
+    "subtypes": []
+  },
+  "etl-pipeline-stages": {
+    "type": "process-linear",
+    "subtypes": []
+  },
+  "evidence-capture-highlight": {
+    "type": "zoom-callout",
+    "subtypes": []
+  },
+  "fanout-return-ledger": {
+    "type": "sankey",
+    "subtypes": []
+  },
+  "feature-importance-ranked": {
+    "type": "bar-sorted",
+    "subtypes": []
+  },
+  "fishbone-causes": {
+    "type": "fishbone",
+    "subtypes": []
+  },
+  "floor-zone-map": {
+    "type": "tile-grid-map",
+    "subtypes": []
+  },
+  "flow-steps-loop": {
+    "type": "cycle",
+    "subtypes": []
+  },
+  "folder-anatomy-three": {
+    "type": "tree-view",
+    "subtypes": []
+  },
+  "folder-tree-indent": {
+    "type": "org-chart",
+    "subtypes": []
+  },
+  "forecast-fan-band": {
+    "type": "fan-chart",
+    "subtypes": []
+  },
+  "formula-term-levers": {
+    "type": "decomposition-tree",
+    "subtypes": []
+  },
+  "funnel-stage-bars": {
+    "type": "funnel",
+    "subtypes": []
+  },
+  "funnel-stage-drop": {
+    "type": "funnel",
+    "subtypes": []
+  },
+  "gantt-lanes": {
+    "type": "gantt",
+    "subtypes": []
+  },
+  "gantt-today-progress": {
+    "type": "gantt",
+    "subtypes": []
+  },
+  "gate-pipeline-stages": {
+    "type": "stage-gate",
+    "subtypes": []
+  },
+  "gauge-arc-target": {
+    "type": "gauge",
+    "subtypes": []
+  },
+  "git-branch-rails": {
+    "type": "git-graph",
+    "subtypes": []
+  },
+  "gradient-descent-contour": {
+    "type": "contour-2d",
+    "subtypes": []
+  },
+  "groupby-agg-vs-transform": {
+    "type": "split-apply-combine",
+    "subtypes": []
+  },
+  "groupby-split-apply-combine": {
+    "type": "split-apply-combine",
+    "subtypes": []
+  },
+  "heatmap-category-matrix": {
+    "type": "heatmap",
+    "subtypes": []
+  },
+  "heatmap-week-hour": {
+    "type": "heatmap",
+    "subtypes": []
+  },
+  "hexbin-density": {
+    "type": "hexbin",
+    "subtypes": []
+  },
+  "hinton-matrix": {
+    "type": "heatmap",
+    "subtypes": []
+  },
+  "histogram-median": {
+    "type": "histogram",
+    "subtypes": []
+  },
+  "histogram-threshold-tail": {
+    "type": "histogram",
+    "subtypes": []
+  },
+  "horizon-many-series": {
+    "type": "horizon",
+    "subtypes": []
+  },
+  "hub-ring-roles": {
+    "type": "hub-spoke",
+    "subtypes": []
+  },
+  "icicle-levels": {
+    "type": "icicle",
+    "subtypes": []
+  },
+  "icon-mapping-left-right": {
+    "type": "bipartite",
+    "subtypes": []
+  },
+  "illustrated-price-stack": {
+    "type": "before-after",
+    "subtypes": []
+  },
+  "index-alignment-nan": {
+    "type": "join-diagram",
+    "subtypes": []
+  },
+  "input-agent-checklist": {
+    "type": "agent-flow",
+    "subtypes": []
+  },
+  "join-row-explosion": {
+    "type": "join-diagram",
+    "subtypes": []
+  },
+  "join-semi-anti-asof": {
+    "type": "join-diagram",
+    "subtypes": []
+  },
+  "join-types-four": {
+    "type": "join-diagram",
+    "subtypes": []
+  },
+  "joint-scatter-marginals": {
+    "type": "scatter",
+    "subtypes": [
+      "histogram"
+    ]
+  },
+  "journey-map": {
+    "type": "journey-map",
+    "subtypes": []
+  },
+  "kanban-board": {
+    "type": "kanban",
+    "subtypes": []
+  },
+  "kde-overlap-groups": {
+    "type": "density",
+    "subtypes": []
+  },
+  "kfold-cv-grid": {
+    "type": "data-split",
+    "subtypes": []
+  },
+  "kpi-card-hero": {
+    "type": "kpi-card",
+    "subtypes": []
+  },
+  "kpi-strip-status": {
+    "type": "kpi-card",
+    "subtypes": [
+      "sparkline"
+    ]
+  },
+  "kpi-tiles-countup": {
+    "type": "kpi-card",
+    "subtypes": []
+  },
+  "layered-architecture": {
+    "type": "layer-diagram",
+    "subtypes": []
+  },
+  "lazy-query-plan": {
+    "type": "query-plan",
+    "subtypes": []
+  },
+  "learning-curve-gap": {
+    "type": "learning-curve",
+    "subtypes": []
+  },
+  "level-stair-you-are-here": {
+    "type": "maturity-stairs",
+    "subtypes": []
+  },
+  "line-actual-vs-plan": {
+    "type": "line",
+    "subtypes": []
+  },
+  "line-annotated-event": {
+    "type": "line",
+    "subtypes": []
+  },
+  "line-control-band": {
+    "type": "line",
+    "subtypes": []
+  },
+  "line-index-rebased": {
+    "type": "line",
+    "subtypes": []
+  },
+  "line-many-one-highlight": {
+    "type": "line",
+    "subtypes": []
+  },
+  "line-short-points": {
+    "type": "line",
+    "subtypes": []
+  },
+  "line-step-change": {
+    "type": "line",
+    "subtypes": []
+  },
+  "line-yoy-overlay": {
+    "type": "line",
+    "subtypes": []
+  },
+  "locator-minimap-grid": {
+    "type": "locator-map",
+    "subtypes": []
+  },
+  "log-scale-compare": {
+    "type": "line",
+    "subtypes": []
+  },
+  "lollipop-many-categories": {
+    "type": "lollipop",
+    "subtypes": []
+  },
+  "loop-reject-retry": {
+    "type": "flowchart",
+    "subtypes": []
+  },
+  "loss-curve-epochs": {
+    "type": "learning-curve",
+    "subtypes": []
+  },
+  "marimekko-two-ratios": {
+    "type": "marimekko",
+    "subtypes": []
+  },
+  "matrix-2x2-position": {
+    "type": "matrix-2x2",
+    "subtypes": []
+  },
+  "mcp-host-servers": {
+    "type": "architecture",
+    "subtypes": []
+  },
+  "memory-read-write": {
+    "type": "timeline-range",
+    "subtypes": []
+  },
+  "mermaid-diagram-adapter": {
+    "type": "flowchart",
+    "subtypes": []
+  },
+  "metro-concept-lines": {
+    "type": "transit-map",
+    "subtypes": []
+  },
+  "mindmap-branches": {
+    "type": "mind-map",
+    "subtypes": []
+  },
+  "mirror-tree-compare": {
+    "type": "butterfly",
+    "subtypes": [
+      "lollipop"
+    ]
+  },
+  "missing-value-handling": {
+    "type": "line",
+    "subtypes": []
+  },
+  "model-lineage-tree": {
+    "type": "dendrogram",
+    "subtypes": []
+  },
+  "mountain-steps": {
+    "type": "maturity-stairs",
+    "subtypes": []
+  },
+  "nest-concentric-scope": {
+    "type": "concentric",
+    "subtypes": []
+  },
+  "network-clusters": {
+    "type": "network",
+    "subtypes": []
+  },
+  "network-hub": {
+    "type": "network",
+    "subtypes": []
+  },
+  "neural-net-layers": {
+    "type": "neural-net-diagram",
+    "subtypes": []
+  },
+  "neuron-weighted-sum": {
+    "type": "neuron-diagram",
+    "subtypes": []
+  },
+  "number-with-proof-chips": {
+    "type": "kpi-card",
+    "subtypes": []
+  },
+  "numpy-broadcasting": {
+    "type": "array-diagram",
+    "subtypes": []
+  },
+  "numpy-shape-axes": {
+    "type": "array-diagram",
+    "subtypes": []
+  },
+  "numpy-slicing-view": {
+    "type": "array-diagram",
+    "subtypes": []
+  },
+  "numpy-vectorize-loop": {
+    "type": "array-diagram",
+    "subtypes": []
+  },
+  "object-pipeline-fail-step": {
+    "type": "process-linear",
+    "subtypes": []
+  },
+  "orchestrator-fanout-return": {
+    "type": "agent-flow",
+    "subtypes": []
+  },
+  "orchestrator-three-lines": {
+    "type": "agent-flow",
+    "subtypes": []
+  },
+  "org-reporting-tree": {
+    "type": "org-chart",
+    "subtypes": []
+  },
+  "oss-chartist-bar": {
+    "type": "bar-grouped",
+    "subtypes": []
+  },
+  "oss-chartist-line": {
+    "type": "line",
+    "subtypes": []
+  },
+  "oss-chartist-pie": {
+    "type": "pie",
+    "subtypes": []
+  },
+  "oss-chartjs-bar": {
+    "type": "bar-vertical",
+    "subtypes": []
+  },
+  "oss-chartjs-bubble": {
+    "type": "bubble",
+    "subtypes": []
+  },
+  "oss-chartjs-doughnut": {
+    "type": "donut",
+    "subtypes": []
+  },
+  "oss-chartjs-line": {
+    "type": "line",
+    "subtypes": []
+  },
+  "oss-chartjs-pie": {
+    "type": "pie",
+    "subtypes": []
+  },
+  "oss-chartjs-polar": {
+    "type": "polar-area",
+    "subtypes": []
+  },
+  "oss-chartjs-radar": {
+    "type": "radar",
+    "subtypes": []
+  },
+  "oss-chartjs-scatter": {
+    "type": "scatter",
+    "subtypes": []
+  },
+  "oss-d3-chord": {
+    "type": "chord",
+    "subtypes": []
+  },
+  "oss-d3-pack": {
+    "type": "circle-packing",
+    "subtypes": []
+  },
+  "oss-d3-streamgraph": {
+    "type": "streamgraph",
+    "subtypes": []
+  },
+  "oss-d3-tree-radial": {
+    "type": "dendrogram",
+    "subtypes": []
+  },
+  "oss-dagre-flow": {
+    "type": "flowchart",
+    "subtypes": []
+  },
+  "oss-echarts-area": {
+    "type": "area",
+    "subtypes": []
+  },
+  "oss-echarts-area-stacked": {
+    "type": "area-stacked",
+    "subtypes": []
+  },
+  "oss-echarts-bar": {
+    "type": "bar-vertical",
+    "subtypes": []
+  },
+  "oss-echarts-bar-grouped": {
+    "type": "bar-grouped",
+    "subtypes": []
+  },
+  "oss-echarts-bar-horizontal": {
+    "type": "bar-horizontal",
+    "subtypes": []
+  },
+  "oss-echarts-bar-stacked": {
+    "type": "bar-stacked",
+    "subtypes": []
+  },
+  "oss-echarts-boxplot": {
+    "type": "boxplot",
+    "subtypes": []
+  },
+  "oss-echarts-bubble": {
+    "type": "bubble",
+    "subtypes": []
+  },
+  "oss-echarts-calendar": {
+    "type": "calendar-heatmap",
+    "subtypes": []
+  },
+  "oss-echarts-candlestick": {
+    "type": "candlestick",
+    "subtypes": []
+  },
+  "oss-echarts-donut": {
+    "type": "donut",
+    "subtypes": []
+  },
+  "oss-echarts-funnel": {
+    "type": "funnel",
+    "subtypes": []
+  },
+  "oss-echarts-gauge": {
+    "type": "gauge",
+    "subtypes": []
+  },
+  "oss-echarts-graph": {
+    "type": "network",
+    "subtypes": []
+  },
+  "oss-echarts-heatmap": {
+    "type": "heatmap",
+    "subtypes": []
+  },
+  "oss-echarts-line": {
+    "type": "line",
+    "subtypes": []
+  },
+  "oss-echarts-line-multi": {
+    "type": "line",
+    "subtypes": []
+  },
+  "oss-echarts-parallel": {
+    "type": "parallel-coordinates",
+    "subtypes": []
+  },
+  "oss-echarts-pie": {
+    "type": "pie",
+    "subtypes": []
+  },
+  "oss-echarts-radar": {
+    "type": "radar",
+    "subtypes": []
+  },
+  "oss-echarts-sankey": {
+    "type": "sankey",
+    "subtypes": []
+  },
+  "oss-echarts-scatter": {
+    "type": "scatter",
+    "subtypes": []
+  },
+  "oss-echarts-sunburst": {
+    "type": "sunburst",
+    "subtypes": []
+  },
+  "oss-echarts-themeriver": {
+    "type": "streamgraph",
+    "subtypes": []
+  },
+  "oss-echarts-tree": {
+    "type": "dendrogram",
+    "subtypes": []
+  },
+  "oss-echarts-treemap": {
+    "type": "treemap",
+    "subtypes": []
+  },
+  "oss-frappe-heatmap": {
+    "type": "calendar-heatmap",
+    "subtypes": []
+  },
+  "oss-frappe-mixed": {
+    "type": "combo",
+    "subtypes": [
+      "bar-vertical",
+      "line"
+    ]
+  },
+  "oss-frappe-percentage": {
+    "type": "bar-100-single",
+    "subtypes": []
+  },
+  "oss-mermaid-block": {
+    "type": "architecture",
+    "subtypes": []
+  },
+  "oss-mermaid-class": {
+    "type": "class-diagram",
+    "subtypes": []
+  },
+  "oss-mermaid-er": {
+    "type": "er-diagram",
+    "subtypes": []
+  },
+  "oss-mermaid-flowchart": {
+    "type": "flowchart",
+    "subtypes": []
+  },
+  "oss-mermaid-gantt": {
+    "type": "gantt",
+    "subtypes": []
+  },
+  "oss-mermaid-gitgraph": {
+    "type": "git-graph",
+    "subtypes": []
+  },
+  "oss-mermaid-journey": {
+    "type": "journey-map",
+    "subtypes": []
+  },
+  "oss-mermaid-kanban": {
+    "type": "kanban",
+    "subtypes": []
+  },
+  "oss-mermaid-mindmap": {
+    "type": "mind-map",
+    "subtypes": []
+  },
+  "oss-mermaid-pie": {
+    "type": "pie",
+    "subtypes": []
+  },
+  "oss-mermaid-quadrant": {
+    "type": "matrix-2x2",
+    "subtypes": []
+  },
+  "oss-mermaid-sankey": {
+    "type": "sankey",
+    "subtypes": []
+  },
+  "oss-mermaid-sequence": {
+    "type": "sequence",
+    "subtypes": []
+  },
+  "oss-mermaid-state": {
+    "type": "state-diagram",
+    "subtypes": []
+  },
+  "oss-mermaid-timeline": {
+    "type": "timeline",
+    "subtypes": []
+  },
+  "oss-plot-arrow": {
+    "type": "before-after",
+    "subtypes": []
+  },
+  "oss-plot-beeswarm": {
+    "type": "beeswarm",
+    "subtypes": []
+  },
+  "oss-plot-box": {
+    "type": "boxplot",
+    "subtypes": []
+  },
+  "oss-plot-cell": {
+    "type": "heatmap",
+    "subtypes": []
+  },
+  "oss-plot-density": {
+    "type": "contour-2d",
+    "subtypes": []
+  },
+  "oss-plot-difference": {
+    "type": "surplus-deficit-line",
+    "subtypes": []
+  },
+  "oss-plot-facet": {
+    "type": "small-multiples",
+    "subtypes": [
+      "line"
+    ]
+  },
+  "oss-plot-hexbin": {
+    "type": "hexbin",
+    "subtypes": []
+  },
+  "oss-plot-histogram": {
+    "type": "histogram",
+    "subtypes": []
+  },
+  "oss-plot-regression": {
+    "type": "trendline",
+    "subtypes": []
+  },
+  "oss-plot-stack-normalize": {
+    "type": "area-stacked",
+    "subtypes": []
+  },
+  "oss-plot-tick": {
+    "type": "strip-plot",
+    "subtypes": []
+  },
+  "oss-plot-vector": {
+    "type": "vector-field",
+    "subtypes": []
+  },
+  "oss-plot-voronoi": {
+    "type": "voronoi",
+    "subtypes": []
+  },
+  "oss-plot-waffle": {
+    "type": "waffle",
+    "subtypes": []
+  },
+  "oss-rough-bar": {
+    "type": "bar-vertical",
+    "subtypes": []
+  },
+  "oss-rough-flow": {
+    "type": "process-linear",
+    "subtypes": []
+  },
+  "oss-uplot-band": {
+    "type": "fan-chart",
+    "subtypes": []
+  },
+  "oss-uplot-dense-line": {
+    "type": "line",
+    "subtypes": []
+  },
+  "oss-xkcd-bar": {
+    "type": "bar-vertical",
+    "subtypes": []
+  },
+  "oss-xkcd-line": {
+    "type": "line",
+    "subtypes": []
+  },
+  "oss-xkcd-pie": {
+    "type": "pie",
+    "subtypes": []
+  },
+  "oss-xkcd-radar": {
+    "type": "radar",
+    "subtypes": []
+  },
+  "overfit-underfit-three": {
+    "type": "small-multiples",
+    "subtypes": [
+      "scatter"
+    ]
+  },
+  "pairplot-matrix": {
+    "type": "splom",
+    "subtypes": []
+  },
+  "parallel-categories": {
+    "type": "alluvial",
+    "subtypes": []
+  },
+  "parallel-coordinates": {
+    "type": "parallel-coordinates",
+    "subtypes": []
+  },
+  "pareto-cumulative": {
+    "type": "pareto",
+    "subtypes": []
+  },
+  "partial-dependence-ice": {
+    "type": "partial-dependence",
+    "subtypes": []
+  },
+  "payoff-matrix-2x2": {
+    "type": "matrix-2x2",
+    "subtypes": []
+  },
+  "permission-barrier-lanes": {
+    "type": "barrier-lanes",
+    "subtypes": []
+  },
+  "permission-matrix-ramp": {
+    "type": "heatmap",
+    "subtypes": []
+  },
+  "photo-pair-verdict": {
+    "type": "before-after",
+    "subtypes": []
+  },
+  "pie-few-parts": {
+    "type": "pie",
+    "subtypes": []
+  },
+  "polar-wind-rose": {
+    "type": "polar-area",
+    "subtypes": []
+  },
+  "population-pyramid": {
+    "type": "population-pyramid",
+    "subtypes": []
+  },
+  "prediction-error-diagonal": {
+    "type": "residual-plot",
+    "subtypes": []
+  },
+  "process-one-manual": {
+    "type": "process-linear",
+    "subtypes": []
+  },
+  "process-steps-linear": {
+    "type": "process-linear",
+    "subtypes": []
+  },
+  "prompt-chain-handoff": {
+    "type": "process-linear",
+    "subtypes": []
+  },
+  "prompt-template-card": {
+    "type": "prompt-template",
+    "subtypes": []
+  },
+  "qq-plot-normal": {
+    "type": "qq-plot",
+    "subtypes": []
+  },
+  "query-plan-tree": {
+    "type": "tree-view",
+    "subtypes": []
+  },
+  "radar-two-profiles": {
+    "type": "radar",
+    "subtypes": []
+  },
+  "radial-bar-goals": {
+    "type": "radial-bar",
+    "subtypes": []
+  },
+  "radial-tree-taxonomy": {
+    "type": "dendrogram",
+    "subtypes": []
+  },
+  "rag-retrieve-attach": {
+    "type": "illustration-diagram",
+    "subtypes": []
+  },
+  "raw-table-row-flag": {
+    "type": "table",
+    "subtypes": []
+  },
+  "regression-ci-band": {
+    "type": "trendline",
+    "subtypes": []
+  },
+  "reshape-stack-unstack": {
+    "type": "reshape-diagram",
+    "subtypes": []
+  },
+  "reshape-wide-long": {
+    "type": "reshape-diagram",
+    "subtypes": []
+  },
+  "residual-plot": {
+    "type": "residual-plot",
+    "subtypes": []
+  },
+  "retrieval-two-lanes-merge": {
+    "type": "branch-merge",
+    "subtypes": []
+  },
+  "ridgeline-groups": {
+    "type": "ridgeline",
+    "subtypes": []
+  },
+  "rising-path-agenda": {
+    "type": "roadmap",
+    "subtypes": []
+  },
+  "roadmap-quarter-lanes": {
+    "type": "timeline-range",
+    "subtypes": []
+  },
+  "roc-pr-curves": {
+    "type": "roc-curve",
+    "subtypes": []
+  },
+  "rubric-score-levels": {
+    "type": "table",
+    "subtypes": []
+  },
+  "same-input-three-runs": {
+    "type": "before-after",
+    "subtypes": []
+  },
+  "sankey-three-stage": {
+    "type": "sankey",
+    "subtypes": []
+  },
+  "sankey-two-column-shift": {
+    "type": "sankey",
+    "subtypes": []
+  },
+  "scale-contrast-small-vs-large": {
+    "type": "isotype",
+    "subtypes": []
+  },
+  "scale-ladder-five": {
+    "type": "maturity-stairs",
+    "subtypes": []
+  },
+  "scatter-quadrant": {
+    "type": "scatter",
+    "subtypes": []
+  },
+  "scatter-trend-outliers": {
+    "type": "scatter",
+    "subtypes": []
+  },
+  "segmented-share-bar": {
+    "type": "bar-100-single",
+    "subtypes": []
+  },
+  "sequence-multi-party": {
+    "type": "sequence",
+    "subtypes": []
+  },
+  "sequence-two-lifelines": {
+    "type": "sequence",
+    "subtypes": []
+  },
+  "showcase-three-devices": {
+    "type": "mockup",
+    "subtypes": []
+  },
+  "silhouette-clusters": {
+    "type": "silhouette-plot",
+    "subtypes": []
+  },
+  "sklearn-pipeline-flow": {
+    "type": "process-linear",
+    "subtypes": []
+  },
+  "slope-before-after": {
+    "type": "slope",
+    "subtypes": []
+  },
+  "small-multiples-lines": {
+    "type": "small-multiples",
+    "subtypes": [
+      "line"
+    ]
+  },
+  "snake-steps": {
+    "type": "process-linear",
+    "subtypes": []
+  },
+  "source-vs-rendered-pair": {
+    "type": "before-after",
+    "subtypes": []
+  },
+  "spark-table-metrics": {
+    "type": "spark-table",
+    "subtypes": []
+  },
+  "sparkline-strip": {
+    "type": "sparkline",
+    "subtypes": []
+  },
+  "stacked-bar-100": {
+    "type": "bar-stacked-100",
+    "subtypes": []
+  },
+  "stacked-bar-totals": {
+    "type": "bar-vertical",
+    "subtypes": [
+      "bar-stacked"
+    ]
+  },
+  "state-machine-exception": {
+    "type": "state-diagram",
+    "subtypes": []
+  },
+  "stem-and-leaf": {
+    "type": "stem-leaf",
+    "subtypes": []
+  },
+  "streamgraph-many": {
+    "type": "streamgraph",
+    "subtypes": []
+  },
+  "sunburst-levels": {
+    "type": "sunburst",
+    "subtypes": []
+  },
+  "surplus-deficit-fill": {
+    "type": "surplus-deficit-line",
+    "subtypes": []
+  },
+  "swimlane-handoff": {
+    "type": "swimlane",
+    "subtypes": []
+  },
+  "swot-four-lists": {
+    "type": "comparison-table",
+    "subtypes": []
+  },
+  "table-band-header-options": {
+    "type": "comparison-table",
+    "subtypes": []
+  },
+  "table-base-numeric": {
+    "type": "table",
+    "subtypes": []
+  },
+  "table-before-after": {
+    "type": "dumbbell",
+    "subtypes": [
+      "table"
+    ]
+  },
+  "table-benchmark-matrix": {
+    "type": "dot-plot",
+    "subtypes": [
+      "table"
+    ]
+  },
+  "table-booktabs-text": {
+    "type": "table",
+    "subtypes": []
+  },
+  "table-calendar-month": {
+    "type": "calendar-heatmap",
+    "subtypes": []
+  },
+  "table-changelog": {
+    "type": "table",
+    "subtypes": []
+  },
+  "table-checklist-status": {
+    "type": "table",
+    "subtypes": []
+  },
+  "table-delta-arrows": {
+    "type": "table",
+    "subtypes": []
+  },
+  "table-feature-check": {
+    "type": "comparison-table",
+    "subtypes": []
+  },
+  "table-financial-subtotals": {
+    "type": "table",
+    "subtypes": []
+  },
+  "table-funnel-steps": {
+    "type": "funnel",
+    "subtypes": [
+      "table"
+    ]
+  },
+  "table-gantt-grid": {
+    "type": "gantt",
+    "subtypes": []
+  },
+  "table-glossary": {
+    "type": "table",
+    "subtypes": []
+  },
+  "table-period-summary": {
+    "type": "table",
+    "subtypes": []
+  },
+  "table-pivot-totals": {
+    "type": "pivot-table",
+    "subtypes": []
+  },
+  "table-pricing-plans": {
+    "type": "comparison-table",
+    "subtypes": []
+  },
+  "table-quote-invoice": {
+    "type": "table",
+    "subtypes": []
+  },
+  "table-raci": {
+    "type": "raci",
+    "subtypes": []
+  },
+  "table-risk-register": {
+    "type": "table",
+    "subtypes": []
+  },
+  "table-scoreboard": {
+    "type": "table",
+    "subtypes": []
+  },
+  "table-scorecard-rag": {
+    "type": "scorecard",
+    "subtypes": []
+  },
+  "table-sources": {
+    "type": "table",
+    "subtypes": []
+  },
+  "table-spec-sheet": {
+    "type": "comparison-table",
+    "subtypes": []
+  },
+  "table-survey-distribution": {
+    "type": "diverging-stacked-bar",
+    "subtypes": [
+      "table"
+    ]
+  },
+  "table-timetable": {
+    "type": "timetable",
+    "subtypes": []
+  },
+  "table-top-n-detail": {
+    "type": "table",
+    "subtypes": []
+  },
+  "table-tree-rollup": {
+    "type": "pivot-table",
+    "subtypes": []
+  },
+  "tensor-shape-pipeline": {
+    "type": "tensor-shape-flow",
+    "subtypes": []
+  },
+  "ternary-shares": {
+    "type": "ternary",
+    "subtypes": []
+  },
+  "three-trees-scope": {
+    "type": "scope-diagram",
+    "subtypes": []
+  },
+  "tile-grid-map": {
+    "type": "tile-grid-map",
+    "subtypes": []
+  },
+  "tile-grid-repeat-trials": {
+    "type": "waffle",
+    "subtypes": []
+  },
+  "tile-map-sparklines": {
+    "type": "tile-grid-map",
+    "subtypes": [
+      "sparkline"
+    ]
+  },
+  "timeline-intervals": {
+    "type": "timeline-range",
+    "subtypes": []
+  },
+  "timeline-milestones": {
+    "type": "timeline",
+    "subtypes": []
+  },
+  "timeline-vertical-roadmap": {
+    "type": "roadmap",
+    "subtypes": []
+  },
+  "token-autoregressive-stair": {
+    "type": "token-chips",
+    "subtypes": []
+  },
+  "token-split-chips": {
+    "type": "token-chips",
+    "subtypes": []
+  },
+  "train-val-test-split": {
+    "type": "bar-100-single",
+    "subtypes": []
+  },
+  "tree-dendrogram": {
+    "type": "dendrogram",
+    "subtypes": []
+  },
+  "treemap-change-color": {
+    "type": "treemap",
+    "subtypes": []
+  },
+  "treemap-flat": {
+    "type": "treemap",
+    "subtypes": []
+  },
+  "treemap-nested": {
+    "type": "treemap",
+    "subtypes": []
+  },
+  "trust-zone-topology": {
+    "type": "architecture",
+    "subtypes": []
+  },
+  "unit-blocks-two-languages": {
+    "type": "isotype",
+    "subtypes": []
+  },
+  "unit-calendar-dots": {
+    "type": "calendar-heatmap",
+    "subtypes": []
+  },
+  "unit-checklist-progress": {
+    "type": "kanban",
+    "subtypes": []
+  },
+  "unit-columns-over-time": {
+    "type": "isotype",
+    "subtypes": []
+  },
+  "unit-dot-histogram": {
+    "type": "histogram",
+    "subtypes": []
+  },
+  "unit-dots-before-after": {
+    "type": "before-after",
+    "subtypes": []
+  },
+  "unit-dots-people-share": {
+    "type": "waffle",
+    "subtypes": []
+  },
+  "unit-dots-two-groups": {
+    "type": "waffle",
+    "subtypes": []
+  },
+  "unit-icon-stack-groups": {
+    "type": "isotype",
+    "subtypes": []
+  },
+  "unit-incident-dots": {
+    "type": "timeline",
+    "subtypes": []
+  },
+  "unit-isotype-bars": {
+    "type": "isotype",
+    "subtypes": []
+  },
+  "unit-matrix-dots": {
+    "type": "heatmap",
+    "subtypes": []
+  },
+  "unit-org-people": {
+    "type": "org-chart",
+    "subtypes": []
+  },
+  "unit-parliament-seats": {
+    "type": "waffle",
+    "subtypes": []
+  },
+  "unit-people-funnel": {
+    "type": "funnel",
+    "subtypes": []
+  },
+  "unit-people-network": {
+    "type": "network",
+    "subtypes": []
+  },
+  "unit-people-pyramid": {
+    "type": "population-pyramid",
+    "subtypes": []
+  },
+  "unit-pictograph-one-in-n": {
+    "type": "isotype",
+    "subtypes": []
+  },
+  "unit-queue-dots": {
+    "type": "process-linear",
+    "subtypes": []
+  },
+  "unit-retention-dots": {
+    "type": "cohort",
+    "subtypes": []
+  },
+  "unit-seat-map": {
+    "type": "tile-grid-map",
+    "subtypes": []
+  },
+  "unit-tally-target": {
+    "type": "bullet",
+    "subtypes": []
+  },
+  "unit-tile-map-dots": {
+    "type": "tile-grid-map",
+    "subtypes": []
+  },
+  "unit-tokens-routing": {
+    "type": "sankey",
+    "subtypes": []
+  },
+  "unit-venn-dots": {
+    "type": "venn",
+    "subtypes": []
+  },
+  "unit-waffle-multiples": {
+    "type": "small-multiples",
+    "subtypes": [
+      "waffle"
+    ]
+  },
+  "validation-curve-sweet": {
+    "type": "learning-curve",
+    "subtypes": []
+  },
+  "value-chain-chevrons": {
+    "type": "value-chain",
+    "subtypes": []
+  },
+  "vector-angle-cosine": {
+    "type": "vector-angle",
+    "subtypes": []
+  },
+  "vector-field": {
+    "type": "vector-field",
+    "subtypes": []
+  },
+  "venn-concept": {
+    "type": "venn",
+    "subtypes": []
+  },
+  "venn-sets-overlap": {
+    "type": "venn",
+    "subtypes": []
+  },
+  "violin-groups": {
+    "type": "violin",
+    "subtypes": []
+  },
+  "waffle-percent": {
+    "type": "waffle",
+    "subtypes": []
+  },
+  "wardley-map": {
+    "type": "wardley",
+    "subtypes": []
+  },
+  "waterfall-bridge": {
+    "type": "waterfall",
+    "subtypes": []
+  },
+  "waveform-to-document": {
+    "type": "process-linear",
+    "subtypes": []
+  },
+  "window-boundary-in-out": {
+    "type": "scope-diagram",
+    "subtypes": []
+  },
+  "window-rolling-mean": {
+    "type": "line",
+    "subtypes": [
+      "bar-vertical"
+    ]
+  },
+  "wiring-input-model-output": {
+    "type": "process-linear",
+    "subtypes": []
+  },
+  "wiring-orthogonal-board": {
+    "type": "architecture",
+    "subtypes": []
+  }
+}

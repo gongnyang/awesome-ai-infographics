@@ -166,7 +166,6 @@
 - 안 쓸 때: 옆 보조 칸이 주인공만큼 중요하면 쓰지 않고 화면을 나눔.
 - 파일: [layouts/dash-kpi-main-side/index.html](../layouts/dash-kpi-main-side/index.html)
 - 쓰는 조합: [`kpi-strip-main-trend`](recipes.md#kpi-strip-main-trend) [`status-progress-risk`](recipes.md#status-progress-risk)
-- 쓰는 예시: [`dashboard-sales-pipeline`](../examples/dashboard-sales-pipeline/index.html)
 
 <a id="dash-kpi-rail-left"></a>
 
@@ -399,7 +398,6 @@
 - 안 쓸 때: 네 지표의 무게가 같아 주인공을 못 고르면 쓰지 않음.
 - 파일: [layouts/dash-two-by-two-lead/index.html](../layouts/dash-two-by-two-lead/index.html)
 - 쓰는 조합: [`distribution-with-threshold`](recipes.md#distribution-with-threshold) [`target-gap-with-laggards`](recipes.md#target-gap-with-laggards)
-- 쓰는 예시: [`dashboard-support-queue`](../examples/dashboard-support-queue/index.html)
 
 <a id="exec-summary"></a>
 

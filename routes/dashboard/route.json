@@ -26,7 +26,7 @@
         "block-cover-number",
         "gauge-arc-target",
         "oss-echarts-gauge",
-        "document-pile-scale"
+        "block-target-fill"
       ],
       "examples": []
     },
@@ -48,11 +48,11 @@
       ],
       "pieces": [
         "line-short-points",
+        "line-step-change",
         "loss-curve-epochs",
         "bar-columns-period",
         "surplus-deficit-fill",
-        "learning-curve-gap",
-        "oss-chartist-line"
+        "base-line-step"
       ],
       "examples": []
     },
@@ -73,8 +73,8 @@
       ],
       "pieces": [
         "donut-one-slice",
-        "block-share-carveout",
         "composition-shift-two",
+        "base-semi-donut",
         "block-treemap-slabs",
         "oss-chartjs-doughnut",
         "oss-echarts-bar-stacked"
@@ -97,8 +97,8 @@
         "oss-d3-chord",
         "sankey-two-column-shift",
         "unit-tokens-routing",
-        "block-funnel-slabs",
-        "unit-people-funnel"
+        "unit-people-funnel",
+        "funnel-stage-bars"
       ],
       "examples": []
     },
@@ -130,6 +130,7 @@
     "dashboard-ops-scorecard",
     "dashboard-people-hr",
     "dashboard-sales-pipeline",
+    "dashboard-support-queue",
     "dashboard-support-sla"
   ]
 }

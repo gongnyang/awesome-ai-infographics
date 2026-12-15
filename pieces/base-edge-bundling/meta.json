@@ -1,0 +1,40 @@
+{
+  "slug": "base-edge-bundling",
+  "type": "edge-bundling",
+  "family": "chart",
+  "kind": "엣지 번들링",
+  "ko": "엣지 번들링",
+  "en": "Edge bundling",
+  "aliases": [
+    "묶음 연결도",
+    "Edge bundling"
+  ],
+  "oneLiner": "문서 간 참조선을 업무 분류의 공통 가지를 따라 묶어 그린다.",
+  "answers": [
+    "연결"
+  ],
+  "expression": [
+    "계층 경로를 따르는 곡선 묶음",
+    "원 둘레의 말단 항목"
+  ],
+  "dataShape": "kicker, title, note, tree: {name, children} 계층, links: [출발 잎 이름, 도착 잎 이름][]",
+  "useWhen": "계층으로 분류된 항목 사이에서 연결이 모이는 방향을 볼 때",
+  "avoid": "개별 연결의 유무를 빠짐없이 찾아야 할 때는 인접 행렬 사용",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": "D3 기본 예제 꼴"
+  },
+  "license": "MIT",
+  "credits": [
+    {
+      "title": "D3 7.9.2",
+      "url": "https://github.com/d3/d3",
+      "license": "ISC"
+    }
+  ],
+  "track": "base",
+  "engine": "d3",
+  "themes": []
+}

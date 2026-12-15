@@ -1,0 +1,36 @@
+{
+  "slug": "base-risk-matrix",
+  "type": "risk-matrix",
+  "aliases": [
+    "위험 매트릭스",
+    "확률-영향 매트릭스",
+    "Risk matrix"
+  ],
+  "family": "infographic",
+  "kind": "리스크 매트릭스",
+  "ko": "리스크 매트릭스",
+  "en": "Risk matrix",
+  "oneLiner": "발생 가능성과 영향도가 만나는 칸에 위험 요인을 배치함",
+  "answers": [
+    "개념 비교"
+  ],
+  "expression": [
+    "발생 가능성 축",
+    "영향도 축",
+    "등급별 회색 격자"
+  ],
+  "dataShape": "{kicker, title, note, levels: [낮음, 보통, 높음], events: [[위험, 가능성 단계 1~3, 영향 단계 1~3]]}",
+  "useWhen": "같은 척도로 평가한 위험을 비교해 대응 순서를 논의할 때",
+  "avoid": "정확한 기대 손실이 필요할 때는 발생 확률과 손실액을 담은 수치 표를 사용",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": "SVG 기본형 직접 작도"
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "engine": "svg",
+  "themes": []
+}

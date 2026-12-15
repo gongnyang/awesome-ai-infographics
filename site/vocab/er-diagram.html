@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<script>(function(){var l='ko';try{var q=new URLSearchParams(location.search).get('lang');if(q==='ko'||q==='en'){l=q;localStorage.setItem('av-lang',q)}else if(localStorage.getItem('av-lang')==='en')l='en'}catch(e){}document.documentElement.dataset.lang=l;document.documentElement.lang=l})()</script>
+<title>ERD · Awesome AI Infographics</title><meta name="description" content="데이터베이스의 표를 개체 상자로 그려 속성을 나열하고 개체 사이 관계를 선 끝 기호로 몇 대 몇인지 표시한 도해">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/site.css">
+</head><body>
+<a class="skip" href="#main"><span lang="ko">본문으로</span><span lang="en">Skip to content</span></a>
+<header class="top"><div class="wrap topin">
+<a class="brand" href="../index.html"><span class="gn" aria-label="GNWORKS"><i aria-hidden="true"></i>GNWORKS</span><span class="bname">AWESOME AI INFOGRAPHICS</span></a>
+<nav aria-label="사이트"><a href="../pieces.html"><span lang="ko">조각</span><span lang="en">Pieces</span></a><a href="../recipes.html"><span lang="ko">조합</span><span lang="en">Recipes</span></a><a href="../layouts.html"><span lang="ko">배치</span><span lang="en">Layouts</span></a><a href="../examples.html"><span lang="ko">예시</span><span lang="en">Examples</span></a><a href="../vocab.html" class="on" aria-current="page"><span lang="ko">사전</span><span lang="en">Dictionary</span></a><a href="../index.html#routes"><span lang="ko">장표 루트</span><span lang="en">Routes</span></a><a href="../for-agents.html"><span lang="ko">에이전트용 안내</span><span lang="en">For agents</span></a></nav><button class="lang" type="button" aria-label="언어 전환 / language"></button>
+</div></header>
+<main id="main">
+<div class="wrap">
+<p class="crumb"><a href="../vocab.html"><span lang="ko">사전</span><span lang="en">Dictionary</span></a> / <a href="../vocab.html#g-10">연결</a></p>
+<header class="dhead"><h1>ERD</h1><p class="sub"><span>Entity relationship diagram</span><code>er-diagram</code></p><p class="one-big">데이터베이스의 표를 개체 상자로 그려 속성을 나열하고 개체 사이 관계를 선 끝 기호로 몇 대 몇인지 표시한 도해</p></header>
+<section class="rows vrows">
+<div class="r"><div class="k"><span lang="ko">다른 이름</span><span lang="en">Other names</span></div><div><p>개체 관계도 · ER 다이어그램 · E-R 다이어그램 · 개체-관계 다이어그램 · ER diagram · ERD · Entity-relationship model</p></div></div>
+
+<div class="r"><div class="k"><span lang="ko">전하는 말</span><span lang="en">What it says</span></div><div><p>어떤 데이터가 어느 표에 저장되고 표끼리 어떤 키로 몇 대 몇으로 이어지는지</p></div></div>
+<div class="r"><div class="k"><span lang="ko">시각 부호화</span><span lang="en">Encoding</span></div><div><div class="tbl vtbl"><table><thead><tr><th><span lang="ko">시각 채널</span><span lang="en">Channel</span></th><th><span lang="ko">나타내는 것</span><span lang="en">Means</span></th></tr></thead><tbody><tr><td>상자</td><td>개체(표) 하나</td></tr><tr><td>상자 안 줄</td><td>속성과 키 구분</td></tr><tr><td>상자 사이 선</td><td>개체 사이 관계</td></tr><tr><td>선 끝 까마귀발 기호</td><td>관계의 수(하나, 여럿, 없을 수도 있음)</td></tr></tbody></table></div></div></div>
+<div class="r"><div class="k"><span lang="ko">데이터</span><span lang="en">Data</span></div><div><p>개체 3-20개, 개체마다 속성과 기본키, 관계마다 양쪽 다중성</p></div></div>
+<div class="r"><div class="k"><span lang="ko">쓸 때</span><span lang="en">Use when</span></div><div><ul class="vl"><li>새 서비스의 데이터베이스 설계를 개발팀과 검토할 때</li><li>분석가가 데이터 웨어하우스 표 사이 조인 키를 찾을 때</li><li>외주 개발 산출물로 데이터 구조를 인수할 때</li></ul></div></div>
+<div class="r"><div class="k"><span lang="ko">피할 때와 대안</span><span lang="en">Avoid when</span></div><div><ul class="vl"><li>데이터가 처리 단계를 거쳐 흘러가는 경로를 보일 때<span class="alt"><span lang="ko">대안</span><span lang="en">Instead</span> <a href="../vocab/dfd.html">데이터 흐름도</a></span></li><li>코드의 클래스 구조를 보일 때<span class="alt"><span lang="ko">대안</span><span lang="en">Instead</span> <a href="../vocab/class-diagram.html">클래스 다이어그램</a></span></li></ul></div></div>
+<div class="r"><div class="k"><span lang="ko">유리한 점</span><span lang="en">Strengths</span></div><div><ul class="vl"><li>조인 키와 관계 수가 적혀 있어 집계 때 중복 행 오류를 미리 잡음</li><li>표가 늘어나도 주제 영역별로 나눠 보기 쉬움</li></ul></div></div>
+<div class="r"><div class="k"><span lang="ko">흔한 잘못</span><span lang="en">Pitfalls</span></div><div><ul class="vl"><li>표 수십 개를 한 장에 다 넣어 선이 얽힘</li><li>까마귀발과 숫자 표기법을 한 그림 안에서 섞음</li></ul></div></div>
+<div class="r"><div class="k"><span lang="ko">표현법</span><span lang="en">Expression</span></div><div><ul class="vl"><li>기본키와 외래키를 PK, FK 표시로 구분</li><li>주제 영역별로 개체를 묶어 배치하고 영역마다 그림을 나눔</li><li>관계 표기법은 까마귀발 하나로 통일</li></ul></div></div>
+<div class="r"><div class="k"><span lang="ko">부위</span><span lang="en">Parts</span></div><div><div class="tags vtags"><span>개체 상자</span><span>속성 줄</span><span>기본키 표시</span><span>관계선</span><span>까마귀발 기호</span><span>관계 이름</span></div></div></div>
+</section>
+<section class="vpieces" aria-labelledby="h-vp"><h2 class="sh" id="h-vp"><span lang="ko">이 종류의 조각</span><span lang="en">Pieces of this type</span></h2><div class="vp"><p class="k"><span lang="ko">대표 종류</span><span lang="en">Main type</span> 2</p><div class="plist"><a class="pt" href="../piece/oss-mermaid-er.html"><div class="frame sm"><img src="../../pieces/oss-mermaid-er/thumb.png" alt="" loading="lazy" decoding="async"></div><span class="cap">Mermaid 개체 관계도</span><code>oss-mermaid-er</code></a><a class="pt" href="../piece/er-diagram.html"><div class="frame sm"><img src="../../pieces/er-diagram/thumb.png" alt="" loading="lazy" decoding="async"></div><span class="cap">개체 상자 + 관계 차수</span><code>er-diagram</code></a></div></div></section>
+<div class="vend"></div>
+</div>
+</main>
+<footer class="foot"><div class="wrap footin"><span>awesome-ai-infographics</span><span class="fl"><a href="../../index/lite.json">index/lite.json</a><a href="../../index/routes.json">index/routes.json</a><a href="../../index.json">index.json</a></span></div></footer>
+<script src="../assets/app.js"></script>
+</body></html>

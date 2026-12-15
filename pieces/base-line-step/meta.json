@@ -1,0 +1,35 @@
+{
+  "slug": "base-line-step",
+  "type": "line-step",
+  "aliases": [
+    "계단형 꺾은선",
+    "계단 영역",
+    "Step line chart"
+  ],
+  "family": "chart",
+  "kind": "계단 선",
+  "ko": "계단 선",
+  "en": "Step line chart",
+  "oneLiner": "이전 값을 유지하는 수평선과 변경 시각에 선 수직선으로 창구 수를 연결함",
+  "answers": [
+    "추이"
+  ],
+  "expression": [
+    "수평 유지 구간",
+    "변경 시각의 수직선"
+  ],
+  "dataShape": "{kicker, title, note, rows: [[변경 시각, 창구 수]], axis, unit, ceiling}",
+  "useWhen": "요금이나 인력처럼 특정 시점에만 값이 바뀔 때",
+  "avoid": "값이 연속적으로 변하는 측정 기록에는 일반 꺾은선을 사용",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": "SVG 기본형 직접 작도"
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "engine": "svg",
+  "themes": []
+}

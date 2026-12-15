@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<script>(function(){var l='ko';try{var q=new URLSearchParams(location.search).get('lang');if(q==='ko'||q==='en'){l=q;localStorage.setItem('av-lang',q)}else if(localStorage.getItem('av-lang')==='en')l='en'}catch(e){}document.documentElement.dataset.lang=l;document.documentElement.lang=l})()</script>
+<title>데이터 흐름도 · Awesome AI Infographics</title><meta name="description" content="외부 개체, 처리, 데이터 저장소를 정해진 기호로 놓고 그 사이를 흐르는 데이터를 이름 붙은 화살표로 이은 도해">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/site.css">
+</head><body>
+<a class="skip" href="#main"><span lang="ko">본문으로</span><span lang="en">Skip to content</span></a>
+<header class="top"><div class="wrap topin">
+<a class="brand" href="../index.html"><span class="gn" aria-label="GNWORKS"><i aria-hidden="true"></i>GNWORKS</span><span class="bname">AWESOME AI INFOGRAPHICS</span></a>
+<nav aria-label="사이트"><a href="../pieces.html"><span lang="ko">조각</span><span lang="en">Pieces</span></a><a href="../recipes.html"><span lang="ko">조합</span><span lang="en">Recipes</span></a><a href="../layouts.html"><span lang="ko">배치</span><span lang="en">Layouts</span></a><a href="../examples.html"><span lang="ko">예시</span><span lang="en">Examples</span></a><a href="../vocab.html" class="on" aria-current="page"><span lang="ko">사전</span><span lang="en">Dictionary</span></a><a href="../index.html#routes"><span lang="ko">장표 루트</span><span lang="en">Routes</span></a><a href="../for-agents.html"><span lang="ko">에이전트용 안내</span><span lang="en">For agents</span></a></nav><button class="lang" type="button" aria-label="언어 전환 / language"></button>
+</div></header>
+<main id="main">
+<div class="wrap">
+<p class="crumb"><a href="../vocab.html"><span lang="ko">사전</span><span lang="en">Dictionary</span></a> / <a href="../vocab.html#g-9">흐름</a></p>
+<header class="dhead"><h1>데이터 흐름도</h1><p class="sub"><span>Data flow diagram</span><code>dfd</code></p><p class="one-big">외부 개체, 처리, 데이터 저장소를 정해진 기호로 놓고 그 사이를 흐르는 데이터를 이름 붙은 화살표로 이은 도해</p></header>
+<section class="rows vrows">
+<div class="r"><div class="k"><span lang="ko">다른 이름</span><span lang="en">Other names</span></div><div><p>DFD · 자료 흐름도 · 데이터 흐름 다이어그램 · DFD</p></div></div>
+
+<div class="r"><div class="k"><span lang="ko">전하는 말</span><span lang="en">What it says</span></div><div><p>데이터가 어디서 들어와 어떤 처리를 거치고 어디에 저장되어 어디로 나가는지</p></div></div>
+<div class="r"><div class="k"><span lang="ko">시각 부호화</span><span lang="en">Encoding</span></div><div><div class="tbl vtbl"><table><thead><tr><th><span lang="ko">시각 채널</span><span lang="en">Channel</span></th><th><span lang="ko">나타내는 것</span><span lang="en">Means</span></th></tr></thead><tbody><tr><td>사각형</td><td>외부 개체(고객, 외부 기관)</td></tr><tr><td>원이나 둥근 상자</td><td>데이터를 바꾸는 처리</td></tr><tr><td>양쪽이 열린 평행선</td><td>데이터 저장소</td></tr><tr><td>화살표와 그 이름</td><td>흐르는 데이터 항목과 방향</td></tr></tbody></table></div></div></div>
+<div class="r"><div class="k"><span lang="ko">데이터</span><span lang="en">Data</span></div><div><p>처리 3-10개, 저장소 1-6개, 외부 개체 1-5개, 화살표마다 데이터 이름</p></div></div>
+<div class="r"><div class="k"><span lang="ko">쓸 때</span><span lang="en">Use when</span></div><div><ul class="vl"><li>개인정보 영향평가에서 개인정보가 수집부터 파기까지 어디를 거치는지 보일 때</li><li>정보시스템 분석 단계에서 현행 업무의 데이터 이동을 정리할 때</li><li>분석 파이프라인의 원천과 적재 위치를 데이터팀에 인계할 때</li></ul></div></div>
+<div class="r"><div class="k"><span lang="ko">피할 때와 대안</span><span lang="en">Avoid when</span></div><div><ul class="vl"><li>처리 순서와 판단 분기가 핵심일 때<span class="alt"><span lang="ko">대안</span><span lang="en">Instead</span> <a href="../vocab/flowchart.html">순서도</a></span></li><li>데이터 구조와 표 사이 관계를 보일 때<span class="alt"><span lang="ko">대안</span><span lang="en">Instead</span> <a href="../vocab/er-diagram.html">ERD</a></span></li></ul></div></div>
+<div class="r"><div class="k"><span lang="ko">유리한 점</span><span lang="en">Strengths</span></div><div><ul class="vl"><li>순서와 조건을 빼고 데이터 이동만 남겨 유출 경로와 저장 위치가 분명해짐</li><li>상위 그림의 처리 하나를 하위 그림으로 쪼개 내려갈 수 있음</li></ul></div></div>
+<div class="r"><div class="k"><span lang="ko">흔한 잘못</span><span lang="en">Pitfalls</span></div><div><ul class="vl"><li>화살표에 데이터 이름 대신 동작을 적어 순서도처럼 읽힘</li><li>처리를 거치지 않고 저장소에서 저장소로 데이터가 바로 흐르게 그림</li></ul></div></div>
+<div class="r"><div class="k"><span lang="ko">표현법</span><span lang="en">Expression</span></div><div><ul class="vl"><li>화살표마다 데이터 이름(주문 정보)을 명사로 적음</li><li>처리에 번호를 붙여 하위 그림과 번호로 이음</li><li>외부 개체는 그림 가장자리에 배치</li></ul></div></div>
+<div class="r"><div class="k"><span lang="ko">부위</span><span lang="en">Parts</span></div><div><div class="tags vtags"><span>외부 개체</span><span>처리</span><span>데이터 저장소</span><span>데이터 흐름 화살표</span><span>처리 번호</span></div></div></div>
+</section>
+<section class="vpieces" aria-labelledby="h-vp"><h2 class="sh" id="h-vp"><span lang="ko">이 종류의 조각</span><span lang="en">Pieces of this type</span></h2><div class="vp"><p class="k"><span lang="ko">대표 종류</span><span lang="en">Main type</span> 1</p><div class="plist"><a class="pt" href="../piece/dfd-boundary-flow.html"><div class="frame sm"><img src="../../pieces/dfd-boundary-flow/thumb.png" alt="" loading="lazy" decoding="async"></div><span class="cap">데이터 흐름도와 경계 밖으로 나가는 개인정보</span><code>dfd-boundary-flow</code></a></div></div></section>
+<div class="vend"></div>
+</div>
+</main>
+<footer class="foot"><div class="wrap footin"><span>awesome-ai-infographics</span><span class="fl"><a href="../../index/lite.json">index/lite.json</a><a href="../../index/routes.json">index/routes.json</a><a href="../../index.json">index.json</a></span></div></footer>
+<script src="../assets/app.js"></script>
+</body></html>

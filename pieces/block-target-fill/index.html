@@ -4,19 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>영업팀 연 수주, 목표까지 4분의 1 남짓 남음</title>
+<script>(function(){var q=new URLSearchParams(location.search),h=document.documentElement;['embed','bare','static'].forEach(function(k){if(q.get(k)==='1')h.setAttribute('data-'+k,'');});var t=q.get('theme');if(t)h.setAttribute('data-theme',t);})();</script>
 <style>
 :root {
-  --bg:#FFFFFF; --ink:#0D0D0F; --accent:#FFD60A; --accent-2:#1F4FD8;
-  --muted:#59595d; --surface:color-mix(in srgb,var(--ink) 7%,var(--bg)); --line:1px;
+  --bg:#FAFAFA; --ink:#111111; --accent:#111111; --muted:#6B6B6B; --hair:#D9D9D9; --on-accent:#FFFFFF;
   --font:Pretendard,"Pretendard Variable","Noto Sans CJK KR",system-ui,sans-serif;
 }
+html[data-theme="blue"]{--bg:#F6F9FC;--ink:#0A2540;--muted:#5E6E84;--accent:#1F4FE0;--hair:#D3DCE8}
 * { box-sizing:border-box }
 html, body { margin:0; height:100%; background:var(--bg); color:var(--ink); overflow:hidden }
 body { display:grid; place-items:center; font-family:var(--font) }
 .stage { width:min(100vw,177.77778vh); aspect-ratio:16/9 }
 [data-embed] .stage { width:100vw; height:100vh; aspect-ratio:auto }
 svg { display:block; width:100%; height:100%; overflow:hidden }
-text { font-family:var(--font); letter-spacing:-.035em; font-variant-numeric:lining-nums }
+text { font-family:var(--font); letter-spacing:-.02em; font-variant-numeric:tabular-nums lining-nums }
 </style>
 <script data-tokens-override>
 /* #data= 안의 tokens 객체({"--accent":"#..."})를 :root에 덮어씀. 조합·예시가 조각 색을 한 체계로 맞출 때 씀 */
@@ -27,13 +28,20 @@ text { font-family:var(--font); letter-spacing:-.035em; font-variant-numeric:lin
 <main class="stage"><svg role="img" aria-labelledby="heading summary"><title id="heading"></title><desc id="summary"></desc><g id="art"></g></svg></main>
 <script type="application/json" id="data">
 {
-  "kicker": "영업  /  연 수주 목표 대비 실적",
+  "kicker": "영업 / 연 수주 목표 대비 실적",
   "title": "영업팀 연 수주, 목표까지 4분의 1 남짓 남음",
-  "note": "단위 억 원 · 노랑 면의 폭은 목표 대비 수주 비율 · 가상 영업팀 예시 데이터",
+  "note": "3분기 말 누계 기준. 가상 영업팀 예시 데이터",
+  "label": "목표 달성률",
+  "period": "3분기 말 누계",
+  "chartTitle": "분기별 누계 수주",
   "unit": "억 원",
-  "target": { "label": "연 수주 목표", "value": 200 },
-  "actual": { "label": "수주", "value": 146 },
-  "remainLabel": "목표까지 남은 양"
+  "target": {"label": "연 목표", "value": 200},
+  "steps": [
+    {"label": "1분기", "value": 44},
+    {"label": "2분기", "value": 51},
+    {"label": "3분기", "value": 51}
+  ],
+  "remainLabel": "남은 양"
 }
 </script>
 <script>
@@ -44,99 +52,226 @@ text { font-family:var(--font); letter-spacing:-.035em; font-variant-numeric:lin
   const svg = document.querySelector('svg');
   const art = document.querySelector('#art');
   const defaults = JSON.parse(document.querySelector('#data').textContent);
+  const fmt = (v, d = 0) => (+v).toLocaleString('ko-KR', {minimumFractionDigits:d, maximumFractionDigits:d});
+  const pctText = v => (Math.abs(v - Math.round(v)) < .05 ? fmt(Math.round(v)) : fmt(v, 1));
+
   function element(tag, attrs, container = art) {
     const node = document.createElementNS(svg.namespaceURI, tag);
     for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
     container.append(node);
     return node;
   }
-  function box(x, y, width, height, fill) {
-    return element('rect', {x, y, width:Math.max(0,width), height:Math.max(0,height), fill});
+  function line(x1, y1, x2, y2, color, width = 1, dash) {
+    const a = {x1, y1, x2, y2, stroke:'var(--' + color + ')', 'stroke-width':width, 'shape-rendering':'crispEdges'};
+    if (dash) a['stroke-dasharray'] = dash;
+    return element('line', a);
   }
-  /* 글자를 놓고, 폭(maxWidth)과 숫자 높이(maxCap)를 넘으면 줄임 */
-  function lettering(x, y, content, size, weight, fill, maxWidth, maxCap, anchor) {
-    const node = element('text', {x, y, 'font-size':size, 'font-weight':weight, fill});
-    if (anchor) node.setAttribute('text-anchor', anchor);
+  function text(x, y, content, size, weight, color, opt = {}) {
+    const node = element('text', {x, y, 'font-size':size, 'font-weight':weight, fill:'var(--' + color + ')'});
+    if (opt.anchor) node.setAttribute('text-anchor', opt.anchor);
+    if (opt.spacing) node.style.letterSpacing = opt.spacing;
     node.textContent = content;
-    let fitted = size;
-    const measured = node.getComputedTextLength();
-    if (maxWidth && measured > maxWidth) fitted = size * maxWidth / measured;
-    if (maxCap && fitted * .74 > maxCap) fitted = maxCap / .74;
-    if (fitted !== size) node.setAttribute('font-size', fitted);
+    if (opt.max) {
+      const measured = node.getComputedTextLength();
+      if (measured > opt.max) node.setAttribute('font-size', size * opt.max / measured);
+    }
     return node;
   }
-  function amount(v) { return Number(v).toLocaleString('ko-KR'); }
+  function measure(content, size, weight) {
+    const node = text(0, -999, content, size, weight, 'ink');
+    const width = node.getComputedTextLength();
+    node.remove();
+    return width;
+  }
+  function box(x, y, width, height, fill, stroke, dash) {
+    const a = {x, y, width:Math.max(0, width), height:Math.max(0, height), fill:fill ? 'var(--' + fill + ')' : 'none', 'shape-rendering':'crispEdges'};
+    if (stroke) { a.stroke = 'var(--' + stroke + ')'; a['stroke-width'] = 1; }
+    if (dash) a['stroke-dasharray'] = dash;
+    return element('rect', a);
+  }
+  // 어절 단위 줄바꿈, 마지막 줄 고아 어절 방지
+  function wrap(content, size, weight, max) {
+    const words = String(content).split(/\s+/).filter(Boolean);
+    const lines = [];
+    let current = '';
+    for (const word of words) {
+      const next = current ? current + ' ' + word : word;
+      if (current && measure(next, size, weight) > max) { lines.push(current); current = word; }
+      else current = next;
+    }
+    if (current) lines.push(current);
+    if (lines.length > 1 && lines[lines.length - 1].split(' ').length === 1) {
+      const prev = lines[lines.length - 2].split(' ');
+      if (prev.length > 1) { lines[lines.length - 1] = prev.pop() + ' ' + lines[lines.length - 1]; lines[lines.length - 2] = prev.join(' '); }
+    }
+    return lines;
+  }
+  // 눈금 간격: 1, 2, 2.5, 5 단위
+  function niceStep(max, count) {
+    const raw = max / count, p = Math.pow(10, Math.floor(Math.log10(raw))), m = raw / p;
+    return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10) * p;
+  }
+  // 큰 숫자: 판 높이 비율로 정하고 폭이 모자라면 줄임
+  function fitNum(value, unit, D, maxW, H2) {
+    const unitW = unit ? measure(unit, H2, 400) + H2 * .2 : 0;
+    const valW = measure(value, D, 800) * .97;
+    return valW + unitW > maxW ? D * (maxW - unitW) / valW : D;
+  }
+  function drawNum(x, y, value, unit, D, H2, color = 'ink') {
+    const num = text(x - D * .04, y, value, D, 800, color, {spacing:'-.04em'});
+    let end = x - D * .04 + num.getComputedTextLength();
+    if (unit) end += H2 * .2 + text(end + H2 * .2, y, unit, H2, 400, color).getComputedTextLength();
+    return end;
+  }
+
+  function frame(data) {
+    const embed = root.hasAttribute('data-embed');
+    const bare = root.hasAttribute('data-bare');
+    const w = embed ? Math.min(1280, Math.max(640, innerWidth)) : 1280;
+    const h = embed ? innerHeight * w / innerWidth : 720;
+    const small = w < 900;
+    svg.setAttribute('viewBox', [0, 0, w, h].join(' '));
+    art.replaceChildren();
+    document.title = document.querySelector('#heading').textContent = data.title;
+
+    // 12단 격자
+    const M = small ? 32 : 64, G = small ? 16 : 24;
+    const colW = (w - 2 * M - 11 * G) / 12;
+    const colX = i => M + i * (colW + G);
+    const span = (a, b) => colX(b) + colW - colX(a);
+    // 글자 크기 3단: 숫자, 제목, 본문
+    const T = small ? 19 : 15;
+    const H2 = small ? 32 : 40;
+
+    let by0, by1;
+    if (!bare) {
+      line(M, small ? 22 : 36, w - M, small ? 22 : 36, 'ink', 2);
+      const kickerY = (small ? 22 : 36) + (small ? 32 : 30);
+      text(M, kickerY, String(data.kicker || '').replace(/\s+/g, ' '), T, 400, 'muted');
+      const lines = wrap(data.title, H2, 800, span(0, small ? 11 : 8));
+      let y = kickerY + (small ? 12 : 14) + H2 * .9;
+      lines.forEach((ln, i) => { text(M, y + i * H2 * 1.28, ln, H2, 800, 'ink', {spacing:'-.03em', max:w - 2 * M}); });
+      y += (lines.length - 1) * H2 * 1.28;
+      by0 = y + (small ? 40 : 58);
+      const footY = h - (small ? 46 : 58);
+      line(M, footY, w - M, footY, 'hair', 1);
+      text(M, footY + (small ? 28 : 30), data.note, T, 400, 'muted', {max:w - 2 * M});
+      by1 = footY - (small ? 24 : 34);
+    } else {
+      by0 = small ? 24 : 40;
+      by1 = h - (small ? 20 : 32);
+    }
+    return {w, h, small, M, G, colW, colX, span, T, H2, by0, by1};
+  }
+
   function draw() {
     const data = {...defaults};
     try {
       const encoded = location.hash.match(/(?:^#|&)data=([^&]*)/);
       if (encoded) Object.assign(data, JSON.parse(decodeURIComponent(encoded[1])));
     } catch {}
-    const embed = root.hasAttribute('data-embed');
-    const bare = root.hasAttribute('data-bare');
-    const w = embed ? Math.min(1280, Math.max(640, innerWidth)) : 1280;
-    const h = embed ? innerHeight * w / innerWidth : 720;
-    const small = w < 900;
-    const inset = small ? 24 : 44;
-    const y0 = bare ? 0 : small ? 100 : 139;
-    const end = bare ? h : h - (small ? 38 : 45);
-    svg.setAttribute('viewBox', [0, 0, w, h].join(' '));
-    art.replaceChildren();
-    document.title = document.querySelector('#heading').textContent = data.title;
-    if (!bare) {
-      lettering(inset, small ? 31 : 43, data.kicker, small ? 18 : 19, 650, 'var(--muted)', w-2*inset);
-      lettering(inset, small ? 79 : 105, data.title, small ? 35 : 53, 850, 'var(--ink)', w-2*inset);
-    }
-
-    const goal = Math.max(1e-9, +data.target.value);
-    const got = Math.max(0, +data.actual.value);
-    const share = Math.min(1, got / goal);
-    const over = got > goal;
-    const rest = Math.max(0, goal - got);
-
-    /* 목표 블록: 판 폭 전체를 차지하는 검정 그릇. 머리띠에 목표, 안쪽에 노랑 달성분 */
-    const rim = small ? 12 : 16;
-    const band = small ? 58 : 76;
-    box(0, y0, w, end - y0, 'var(--ink)');
-    const ix = rim, iy = y0 + band, iw = w - 2*rim, ih = end - y0 - band - rim;
-    const pad = small ? 20 : 30;
-    lettering(ix + pad, y0 + band*.64, data.target.label, small ? 22 : 27, 750, 'var(--bg)', iw*.5);
-    lettering(w - ix - pad, y0 + band*.66, amount(goal) + data.unit, small ? 30 : 38, 850, 'var(--bg)', iw*.45, null, 'end');
-
-    /* 빈 면(남은 몫)은 바탕색, 찬 면은 노랑 */
-    box(ix, iy, iw, ih, 'var(--bg)');
-    const fw = iw * share;
-    box(ix, iy, fw, ih, 'var(--accent)');
-    /* 찬 면 오른쪽 끝의 물마루: 같은 노랑을 조금 진하게 한 띠로 경계를 세움 */
-    if (share > 0 && share < 1) box(ix + fw - (small ? 8 : 12), iy, small ? 8 : 12, ih, 'color-mix(in srgb,var(--accent) 78%,var(--ink))');
-
-    const fx = ix + pad, fRoom = fw - 2*pad;
-    if (fw > 140) {
-      lettering(fx, iy + (small ? 44 : 60), data.actual.label + ' ' + amount(got) + data.unit, small ? 26 : 35, 800, 'var(--ink)', fRoom);
-      const pct = Math.round(100 * got / goal) + '%';
-      lettering(fx - (small ? 4 : 8), iy + ih - pad*.9, pct, Math.min(ih * 1.05, 400), 900, 'var(--ink)', fRoom, ih - (small ? 70 : 104));
-    }
-
-    const ex = ix + fw + pad, eRoom = iw - fw - 2*pad - (small ? 8 : 12);
-    if (!over && eRoom > 90) {
-      lettering(ex + (small ? 8 : 12), iy + (small ? 40 : 54), data.remainLabel, small ? 18 : 23, 700, 'var(--muted)', eRoom);
-      /* 남은 양: 숫자 뒤에 단위를 같은 밑선으로 붙이고, 둘을 합친 폭이 빈 면 안에 들게 줄임 */
-      const rx = ex + (small ? 8 : 12), ry = iy + ih - pad*.9;
-      const unitSize = small ? 20 : 26;
-      const unitNode = lettering(0, ry, data.unit, unitSize, 800, 'var(--accent-2)');
-      const unitW = unitNode.getComputedTextLength() + (small ? 6 : 10);
-      const restNode = lettering(rx, ry, amount(rest), small ? 120 : 180, 900, 'var(--accent-2)', Math.max(40, eRoom - unitW), (ih - (small ? 80 : 120)) * .8);
-      unitNode.setAttribute('x', rx + restNode.getComputedTextLength() + (small ? 6 : 10));
-    }
-    if (!bare) {
-      box(0, end, w, h - end, 'var(--bg)');
-      lettering(inset, h - 14, data.note, small ? 18 : 15, 500, 'var(--muted)', w - 2*inset);
-    }
+    const f = frame(data);
+    render(data, f);
     document.querySelector('#summary').textContent = [...art.querySelectorAll('text')].map(el => el.textContent).join(' · ');
   }
+
+  // 배치: 위에 달성률 숫자와 근거 줄, 아래 전체 폭 진행 막대와 목표선
+  function render(data, f) {
+    const {w, h, small, M, colX, span, T, H2, by0, by1} = f;
+    const steps = (data.steps || []).filter(s => +s.value > 0);
+    const target = data.target || {label:'목표', value:1};
+    const unit = data.unit || '';
+    const done = steps.reduce((s, r) => s + +r.value, 0);
+    const remain = Math.max(0, target.value - done);
+    const pct = 100 * done / target.value;
+
+    // 위: 숫자
+    const leftEnd = small ? 4 : 3;
+    const leftW = span(0, leftEnd);
+    const labelY = by0 + T * .8;
+    text(M, labelY, [data.label, data.period].filter(Boolean).join(', '), T, 400, 'muted', {max:leftW});
+    const D = fitNum(pctText(pct), '%', Math.min(h * (small ? .22 : .27), 200), leftW, H2);
+    const numY = labelY + (small ? 12 : 18) + D * .74;
+    drawNum(M, numY, pctText(pct), '%', D, H2);
+
+    // 숫자 오른쪽 근거 줄: 숫자 기준선에 맞춤
+    const avg = steps.length ? done / steps.length : 0;
+    const subs = [[target.label + ' ' + fmt(target.value) + unit + ' 중 ' + fmt(done) + unit + ' 수주', 'ink']];
+    if (!small && steps.length) subs.push([steps.length + '개 분기 평균 ' + fmt(avg, 1) + unit, 'muted']);
+    if (avg) subs.push([(data.remainLabel || '남은 양') + ' ' + fmt(remain) + unit + ', 분기 평균의 ' + fmt(remain / avg, 1) + '배', 'muted']);
+    const sx0 = colX(leftEnd + 1), sW = w - M - sx0;
+    subs.forEach(([s, c], i) => text(sx0, numY - (subs.length - 1 - i) * T * 1.6, s, T, 400, c, {max:sW}));
+
+    // 아래: 진행 막대. 축 끝은 목표의 1.1배라 목표선이 막대 끝과 떨어져 보임
+    const x0 = M, x1 = w - M;
+    const xMax = target.value * 1.1;
+    const sx = v => x0 + v / xMax * (x1 - x0);
+    const tickY = by1;
+    const bandBot = tickY - (small ? 24 : 26);
+    const bandH = small ? 44 : 76;
+    const bandTop = bandBot - bandH;
+    const pad = small ? 8 : 12;
+    if (!small) {
+      const head = text(x0, bandTop - 60, data.chartTitle || '', T, 800, 'ink');
+      text(x0 + head.getComputedTextLength() + T * .5, bandTop - 60, '단위 ' + unit, T, 400, 'muted');
+    }
+
+    let acc = 0;
+    steps.forEach((s, i) => {
+      const x = sx(acc), wd = sx(acc + +s.value) - x;
+      box(x, bandTop, wd, bandH, 'accent');
+      if (i) line(x, bandTop, x, bandBot, 'bg', 2);
+      const nw = measure(s.label, T, 800), vw = measure(fmt(s.value), T, 400);
+      if (!small && Math.max(nw, vw) + 2 * pad <= wd) {
+        text(x + pad, bandTop + pad + T * .8, s.label, T, 800, 'on-accent');
+        text(x + pad, bandBot - pad, fmt(s.value), T, 400, 'on-accent');
+      } else if (nw + vw + T * .4 + 2 * pad <= wd) {
+        text(x + pad, bandTop + bandH / 2 + T * .35, s.label, T, 800, 'on-accent');
+        text(x + pad + nw + T * .4, bandTop + bandH / 2 + T * .35, fmt(s.value), T, 400, 'on-accent');
+      }
+      acc += +s.value;
+    });
+    // 남은 양: 윤곽 칸
+    if (remain > 0) {
+      const x = sx(done), wd = sx(target.value) - x;
+      box(x + .5, bandTop + .5, wd - 1, bandH - 1, null, 'ink', '4 3');
+      const rl = data.remainLabel || '남은 양';
+      const nw = measure(rl, T, 400), vw = measure(fmt(remain), T, 800);
+      if (!small && Math.max(nw, vw) + 2 * pad <= wd) {
+        text(x + pad, bandTop + pad + T * .8, rl, T, 400, 'ink');
+        text(x + pad, bandBot - pad, fmt(remain), T, 800, 'ink');
+      } else if (nw + vw + T * .4 + 2 * pad <= wd) {
+        text(x + pad, bandTop + bandH / 2 + T * .35, rl, T, 400, 'ink');
+        text(x + pad + nw + T * .4, bandTop + bandH / 2 + T * .35, fmt(remain), T, 800, 'ink');
+      }
+    }
+    // 목표선
+    const tx = sx(target.value);
+    line(tx, bandTop - (small ? 20 : 26), tx, bandBot + 6, 'ink', 2);
+    const tl = target.label + ' ' + fmt(target.value) + (small ? unit : '');
+    const tw = measure(tl, T, 800);
+    text(Math.min(x1, tx + tw / 2), bandTop - (small ? 26 : 34), tl, T, 800, 'ink', {anchor:'end'});
+
+    // 축: 일정 눈금, 누계 지점은 굵게
+    const step = niceStep(target.value, small ? 2 : 4);
+    const doneX = sx(done);
+    const doneLab = fmt(done);
+    const dw = measure(doneLab, T, 800);
+    line(x0, bandBot, x1, bandBot, 'ink', 1);
+    for (let v = 0; v <= target.value + 1e-9; v += step) {
+      const x = sx(v), lab = fmt(v), lw = measure(lab, T, 400);
+      if (Math.abs(x - doneX) < (lw + dw) / 2 + T * .6) continue;
+      line(x, bandBot, x, bandBot + 5, 'ink', 1);
+      text(x, tickY, lab, T, 400, 'muted', {anchor:v === 0 ? 'start' : 'middle'});
+    }
+    line(doneX, bandBot, doneX, bandBot + 5, 'ink', 1);
+    text(doneX, tickY, doneLab, T, 800, 'ink', {anchor:'middle'});
+  }
+
   addEventListener('resize', draw);
   addEventListener('hashchange', draw);
   draw();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
 })();
 </script>
 </body>

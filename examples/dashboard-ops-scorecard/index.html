@@ -5,315 +5,459 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>물류 운영 주간 성적표 대시보드</title>
 <style>
-  /* 색은 kit/themes/news.css 변수 값 그대로 */
+  /* 흑백 기본. ?theme=blue 면 --hi 한 곳만 파랑(OTIF 지표 칸) */
   :root {
     --bg: #FFFFFF;
-    --ink: #0D2B33;
-    --muted: #5A6E74;
-    --label-ink: #3E575F;
-    --accent: #C81E5B;
-    --focus-soft: #F7D9E3;
-    --row-fill: #EEF4F5;
-    --axis-ink: #AFC0C4;
-    --s1: #1C5563; --s2: #4F8592; --s3: #8FB2BA; --s4: #BCD2D6; --s5: #DCE8EA;
+    --ink: #111111;
+    --ink-2: #3D3D3D;
+    --muted: #6B6B6B;
+    --hair: #D4D4D4;
+    --grid: #EAEAEA;
+    --past: #A9A9A9;
+    --met: #C4C4C4;
+    --hi: #111111;
     --font: "Pretendard", "Pretendard Variable", "Noto Sans CJK KR", system-ui, sans-serif;
-    --serif: "Noto Serif KR", "Noto Serif CJK KR", serif;
+    --fs-xs: 11px;   /* 축, 표 보조 */
+    --fs-s: 12px;    /* 표, 칸 라벨 */
+    --fs-h: 13px;    /* 칸 제목 */
+    --fs-kpi: 26px;  /* 지표 값 */
+    --fs-t: 22px;    /* 화면 제목 */
   }
+  html[data-theme="blue"] { --hi: #1F4FE0; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { height: 100%; overflow: hidden; background: var(--bg); }
-  body { font-family: var(--font); color: var(--ink); -webkit-font-smoothing: antialiased; }
+  html, body { background: var(--bg); }
+  body { font-family: var(--font); color: var(--ink); font-size: var(--fs-s); -webkit-font-smoothing: antialiased; }
+  .num, td.n, th.n { font-variant-numeric: tabular-nums; }
 
-  /* 무대 1280x720, 창에 비율 유지로 맞춤 */
-  .stage {
-    position: absolute; left: 50%; top: 50%;
-    width: 1280px; height: 720px;
-    transform: translate(-50%, -50%); transform-origin: 50% 50%;
-    background: var(--bg);
-    display: grid; padding: 22px 32px;
-    /* 영역 이름 | 지표 3칸 | 12주 추이. 아래 행도 같은 세로선에 맞춤 */
-    grid-template-columns: 136px repeat(3, minmax(0, 1fr)) 300px;
-    column-gap: 16px;
-    grid-template-rows: 74px 298px 252px 16px;
-    row-gap: 12px;
+  .dash {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 372px;
+    grid-template-rows: auto auto minmax(0, 0.92fr) minmax(0, 1.08fr) auto;
+    grid-template-areas: "top top" "kpi kpi" "daily carrier" "table cause" "foot foot";
+    column-gap: 32px; row-gap: 14px;
+    height: 100vh; min-height: 820px;
+    padding: 16px 24px 10px;
   }
-  .stage > * { min-width: 0; min-height: 0; }
+  .dash > * { min-width: 0; min-height: 0; }
 
-  /* 행A: 결론 제목 + 오른쪽 필터 */
-  .head { grid-column: 1 / 5; display: flex; flex-direction: column; justify-content: flex-end; }
-  .head::before { content: ""; display: block; width: 40px; height: 5px; background: var(--ink); margin-bottom: 10px; }
-  h1 { font-family: var(--serif); font-size: 26px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.25; white-space: nowrap; }
-  .kicker { margin-top: 5px; font-size: 14px; color: var(--label-ink); }
-  .filters { grid-column: 5 / 6; display: flex; justify-content: flex-end; align-items: flex-end; gap: 8px; padding-bottom: 2px; }
-  .chip { display: flex; align-items: baseline; gap: 6px; height: 32px; padding: 0 12px; line-height: 30px;
-    border: 1px solid var(--axis-ink); font-size: 13px; white-space: nowrap; }
-  .chip span { color: var(--muted); }
-  .chip b { font-weight: 700; }
-  .chip.on { border-color: var(--ink); }
+  /* 머리 */
+  .top { grid-area: top; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; padding-bottom: 12px; border-bottom: 1px solid var(--hair); }
+  .crumb { font-size: var(--fs-s); color: var(--muted); }
+  h1 { margin-top: 4px; font-size: var(--fs-t); font-weight: 700; letter-spacing: -0.02em; line-height: 1.3; }
+  .meta { margin-top: 6px; font-size: var(--fs-xs); color: var(--muted); display: flex; flex-wrap: wrap; column-gap: 14px; row-gap: 2px; }
+  .meta b { color: var(--ink-2); font-weight: 600; margin-right: 4px; }
+  .filters { display: grid; grid-template-columns: repeat(3, 136px); gap: 6px 10px; flex: none; }
+  .flt label { display: block; font-size: var(--fs-xs); color: var(--muted); margin-bottom: 2px; }
+  .flt .box { display: flex; justify-content: space-between; align-items: center; height: 26px; padding: 0 8px; border: 1px solid #B5B5B5; background: #FFFFFF; font-size: var(--fs-s); white-space: nowrap; overflow: hidden; }
+  .flt .box::after { content: "\25BE"; color: var(--muted); font-size: 11px; margin-left: 6px; }
 
-  /* 행B: 영역별 성적표 */
-  .card { grid-column: 1 / 6; display: grid;
-    grid-template-columns: subgrid;
-    grid-template-rows: 18px repeat(4, minmax(0, 1fr)); row-gap: 4px; }
-  .card .colhead { font-size: 13px; color: var(--muted); align-self: end; white-space: nowrap; }
-  .card .colhead b { color: var(--label-ink); font-weight: 600; }
-  .c-name { grid-column: 1; }
-  .c-m1 { grid-column: 2; }
-  .c-m2 { grid-column: 3; }
-  .c-m3 { grid-column: 4; }
-  .c-spark { grid-column: 5; }
-  .cell { background: var(--row-fill); padding: 9px 14px; display: flex; flex-direction: column; justify-content: center; }
-  .card .c-name { padding-left: 14px; }
-  .name { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
-  .meet { margin-top: 3px; font-size: 13px; color: var(--muted); }
-  .meet.miss { color: var(--accent); font-weight: 700; }
-  .m-label { font-size: 13px; color: var(--label-ink); white-space: nowrap; }
-  .m-line { margin-top: 2px; display: flex; align-items: baseline; justify-content: space-between; gap: 10px; white-space: nowrap; }
-  .m-val { font-size: 25px; font-weight: 800; letter-spacing: -0.035em; font-variant-numeric: tabular-nums; line-height: 1.15; }
-  .m-val small { font-size: 15px; font-weight: 700; margin-left: 2px; letter-spacing: 0; }
-  .m-cmp { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
-  .cell.bad { background: var(--focus-soft); }
-  .cell.bad .m-val, .cell.bad .m-cmp { color: var(--accent); }
-  .cell.bad .m-cmp { font-weight: 700; }
-  .c-spark.cell { padding: 6px 14px 6px 10px; flex-direction: row; align-items: center; gap: 12px; }
-  .c-spark svg { flex: 1; min-width: 0; height: 100%; display: block; overflow: visible; }
-  .c-spark .sp-end { width: 68px; text-align: right; font-size: 13px; color: var(--muted); line-height: 1.35; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .c-spark .sp-end b { display: block; font-size: 15px; color: var(--ink); font-weight: 700; }
-  .c-spark.bad .sp-end b { color: var(--accent); }
+  /* 지표 줄 */
+  .kpis { grid-area: kpi; display: grid; grid-template-columns: 1.25fr repeat(5, minmax(0, 1fr)); border-bottom: 1px solid var(--hair); }
+  .kpi { padding: 2px 16px 10px; border-left: 1px solid var(--hair); }
+  .kpi:first-child { border-left: 0; padding-left: 0; }
+  .kpi .lb { font-size: var(--fs-s); font-weight: 700; color: var(--ink-2); white-space: nowrap; }
+  .kpi .lb span { font-weight: 400; color: var(--muted); margin-left: 4px; }
+  .kpi .v { margin-top: 2px; font-size: var(--fs-kpi); font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .kpi .v small { font-size: 14px; font-weight: 500; margin-left: 2px; letter-spacing: 0; }
+  .kpi .c { margin-top: 2px; font-size: var(--fs-xs); color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .kpi .c .bad { color: var(--ink); font-weight: 700; }
+  .kpi.hi .v, .kpi.hi .c .bad { color: var(--hi); }
 
-  /* 행C: 관리도(이름~핵심 지표 열) / 파레토(품질~추이 열) */
-  .panel { display: flex; flex-direction: column; gap: 4px; }
-  .p-main { grid-column: 1 / 4; }
-  .p-side { grid-column: 4 / 6; }
-  .panel h2 { font-size: 14px; font-weight: 500; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .panel h2 b { color: var(--ink); font-weight: 700; margin-right: 6px; }
-  .panel iframe { flex: 1; width: 100%; min-height: 0; border: 0; display: block; background: var(--bg); }
+  /* 칸 */
+  .p { display: flex; flex-direction: column; }
+  .p-daily { grid-area: daily; } .p-carrier { grid-area: carrier; } .p-table { grid-area: table; } .p-cause { grid-area: cause; }
+  .ph { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-top: 6px; border-top: 1px solid var(--ink); margin-bottom: 6px; }
+  .ph h2 { font-size: var(--fs-h); font-weight: 700; white-space: nowrap; }
+  .ph h2 span { font-weight: 400; color: var(--muted); margin-left: 6px; }
+  .lg { display: flex; gap: 12px; font-size: var(--fs-xs); color: var(--muted); white-space: nowrap; }
+  .lg i { display: inline-block; width: 10px; height: 10px; margin-right: 4px; vertical-align: -1px; }
+  .lg .k-now { background: var(--ink); }
+  .lg .k-past { background: var(--past); }
+  .lg .k-met { background: var(--met); }
+  .plot { flex: 1; min-height: 0; position: relative; }
+  .plot svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; }
+  svg text { font-family: var(--font); font-variant-numeric: tabular-nums; }
 
-  .foot { grid-column: 1 / 6; font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  /* 노선 표 */
+  .tbl-wrap { flex: 1; min-height: 0; overflow: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: var(--fs-s); }
+  th, td { padding: 0 6px; height: 25px; white-space: nowrap; text-align: left; }
+  th { font-size: var(--fs-xs); font-weight: 600; color: var(--muted); vertical-align: bottom; padding-bottom: 4px; height: auto; }
+  thead tr.grp th { padding-bottom: 2px; color: var(--ink-2); }
+  thead tr.grp th.g { border-bottom: 1px solid var(--hair); text-align: center; }
+  thead tr:last-child th { border-bottom: 1px solid var(--ink); }
+  tbody td { border-bottom: 1px solid var(--grid); }
+  .n { text-align: right; }
+  td.mute { color: var(--muted); }
+  td.bad { font-weight: 700; }
+  td.gap { width: 116px; }
+  .gapcell { display: flex; align-items: center; justify-content: flex-end; gap: 6px; }
+  .gapcell svg { flex: none; }
+  tfoot td { border-top: 1px solid var(--ink); font-weight: 700; }
+  td.route { font-weight: 600; }
+  td.route .ar { color: var(--muted); font-weight: 400; margin: 0 3px; }
+
+  .foot { grid-area: foot; font-size: var(--fs-xs); color: var(--muted); display: flex; justify-content: space-between; gap: 16px; }
+  .foot span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .foot span:last-child { flex: none; }
+
+  /* 좁은 화면: 한 줄로 쌓고 세로 스크롤 */
+  @media (max-width: 1000px) {
+    .dash { display: block; height: auto; min-height: 0; padding: 14px 16px 16px; }
+    .dash > * + * { margin-top: 18px; }
+    .top { flex-direction: column; align-items: stretch; gap: 12px; }
+    h1 { font-size: 19px; }
+    .filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); border-bottom: 0; }
+    .kpi { border-left: 0; padding: 8px 0 10px; border-bottom: 1px solid var(--hair); }
+    .kpi:nth-child(even) { padding-left: 14px; border-left: 1px solid var(--hair); }
+    .ph { flex-wrap: wrap; }
+    .lg { flex-wrap: wrap; white-space: normal; }
+    .p-daily .plot { height: 300px; flex: none; }
+    .p-carrier .plot { height: 230px; flex: none; }
+    .p-cause .plot { height: 270px; flex: none; }
+    .tbl-wrap { overflow-x: auto; }
+    table { min-width: 880px; }
+    .foot { flex-direction: column; }
+    .foot span:first-child { white-space: normal; }
+  }
 </style>
 </head>
 <body>
-<main class="stage" data-example="dashboard-ops-scorecard">
-  <header class="head">
-    <h1 id="title"></h1>
-    <p class="kicker" id="kicker"></p>
+<main class="dash stage" data-example="dashboard-ops-scorecard">
+  <header class="top">
+    <div>
+      <p class="crumb" id="crumb"></p>
+      <h1 id="title"></h1>
+      <p class="meta" id="meta"></p>
+    </div>
+    <div class="filters" id="filters" aria-label="보기 조건"></div>
   </header>
-  <nav class="filters" id="filters" aria-label="보기 조건"></nav>
 
-  <section class="card" id="card" aria-label="영역별 주간 성적표"></section>
+  <section class="kpis" id="kpis" aria-label="주간 핵심 지표"></section>
 
-  <section class="panel p-main"><h2 data-label="main"></h2><iframe data-piece="main" title="일별 정시 배송률 관리도" loading="lazy"></iframe></section>
-  <section class="panel p-side"><h2 data-label="side"></h2><iframe data-piece="side" title="늦은 배송 원인 파레토" loading="lazy"></iframe></section>
+  <section class="p p-daily">
+    <div class="ph"><h2>일별 출고와 OTIF 목표 대비<span>47-50주차</span></h2>
+      <div class="lg"><span><i class="k-now"></i>50주차</span><span><i class="k-past"></i>이전 주</span><span><i class="k-met"></i>목표 이상</span></div></div>
+    <div class="plot" id="daily"></div>
+  </section>
 
-  <footer class="foot" id="foot"></footer>
+  <section class="p p-carrier">
+    <div class="ph"><h2>운송사별 OTIF<span>50주차, 낮은 순 (%)</span></h2>
+      <div class="lg"><span><i class="k-now"></i>목표 미달</span><span><i class="k-met"></i>목표 이상</span></div></div>
+    <div class="plot" id="carrier"></div>
+  </section>
+
+  <section class="p p-table">
+    <div class="ph"><h2>노선별 실적<span>50주차, OTIF 차이 작은 순</span></h2>
+      <div class="lg"><span>굵은 글씨와 검은 막대는 목표 미달</span></div></div>
+    <div class="tbl-wrap"><table id="routes"></table></div>
+  </section>
+
+  <section class="p p-cause">
+    <div class="ph"><h2>OTIF 실패 사유<span id="causeSub"></span></h2></div>
+    <div class="plot" id="cause"></div>
+  </section>
+
+  <footer class="foot"><span id="foot"></span><span id="footR"></span></footer>
 </main>
 
-<!-- 데이터는 이 블록 한 곳. 성적표 숫자와 조각별 #data= 는 아래 스크립트가 여기서 계산해 만듦 -->
+<!-- 데이터는 이 블록 한 곳. 지표, 운송사, 사유, 합계는 아래 스크립트가 노선 행과 일별 값에서 계산함 -->
 <script type="application/json" id="data">
 {
-  "title": "배송 정시율만 목표 아래, 늦은 배송은 간선 출발과 상차 마감에 몰림",
-  "kicker": "가상 물류 회사 운영팀 주간 성적표, 2026년 50주차(12월 7일-13일)",
-  "foot": "예시 데이터, 가상 물류 회사. 정시 배송률 = 약속 시간 안 배송 / 배송 건수. 관리 범위 94-99%는 운영팀 기준, 목표는 연간 계획 값. 추이는 39-50주차.",
+  "crumb": "가상 물류회사 물류운영팀 · 주간 운영 성과",
+  "title": "OTIF 94.5%로 목표 미달, 실패의 30%가 출고 12%인 운송사 F 두 노선에 몰림",
+  "meta": [
+    ["기준 기간", "2026년 50주차 (12.7 월-12.13 일)"],
+    ["데이터 기준", "2026.12.14 06:00"],
+    ["갱신", "2026.12.14 06:12"],
+    ["비교", "전주 49주차"]
+  ],
   "filters": [
-    { "label": "기간", "value": "50주차", "on": true },
-    { "label": "센터", "value": "전체 3곳" },
-    { "label": "비교", "value": "전주·목표" }
+    ["기간", "2026년 50주차"], ["비교 기준", "전주"], ["출고 거점", "전체 3곳"],
+    ["운송사", "전체"], ["노선", "전체"], ["고객군", "전체"]
   ],
-  "weeks": ["39주", "40주", "41주", "42주", "43주", "44주", "45주", "46주", "47주", "48주", "49주", "50주"],
-  "areas": [
-    {
-      "name": "입고",
-      "volume": { "label": "입고 팔레트", "unit": "개", "now": 4280, "prev": 4105 },
-      "kpi": { "label": "하차 대기 평균", "unit": "분", "target": 45, "better": "down", "digits": 0,
-               "series": [44, 47, 43, 42, 45, 41, 40, 42, 39, 41, 41, 38] },
-      "quality": { "label": "검수 오류율", "unit": "%", "now": 0.42, "prev": 0.45, "target": 0.50, "better": "down", "digits": 2 }
-    },
-    {
-      "name": "보관·피킹",
-      "volume": { "label": "피킹 라인", "unit": "줄", "now": 61400, "prev": 57870 },
-      "kpi": { "label": "인시당 피킹", "unit": "줄", "target": 135, "better": "up", "digits": 0,
-               "series": [128, 131, 133, 130, 134, 136, 138, 137, 139, 140, 138, 142] },
-      "quality": { "label": "피킹 오류율", "unit": "%", "now": 0.08, "prev": 0.09, "target": 0.10, "better": "down", "digits": 2 }
-    },
-    {
-      "name": "출고",
-      "volume": { "label": "출고 박스", "unit": "개", "now": 38950, "prev": 37020 },
-      "kpi": { "label": "당일 출고율", "unit": "%", "target": 98.0, "better": "up", "digits": 1,
-               "series": [98.2, 98.4, 97.9, 98.3, 98.5, 98.1, 98.6, 98.4, 98.7, 98.3, 98.5, 98.6] },
-      "quality": { "label": "오출고율", "unit": "%", "now": 0.05, "prev": 0.06, "target": 0.08, "better": "down", "digits": 2 }
-    },
-    {
-      "name": "배송",
-      "volume": { "label": "배송 건수", "unit": "건", "from": "daily" },
-      "kpi": { "label": "정시 배송률", "unit": "%", "target": 96.5, "better": "up", "digits": 1,
-               "series": [97.1, 96.9, 97.3, 97.0, 96.8, 97.2, 96.9, 96.7], "from": "daily" },
-      "quality": { "label": "파손·분실", "unit": "건", "now": 11, "prev": 12, "target": 20, "better": "down", "digits": 0 }
-    }
+  "foot": "예시 데이터, 가상 물류회사. OTIF = 약속일 안에 주문 수량을 전부 납품한 건 / 출고 건수. OT는 약속일 준수, IF는 수량 충족. 실패 사유는 건마다 주 사유 1개. 리드타임은 주문 접수부터 배송 완료까지 평균 일수.",
+  "footR": "물류운영팀 주간 보고 · 사내 한정",
+  "target": { "otif": 95.0, "ot": 96.0, "inFull": 98.0 },
+  "prev": { "ot": 96.6, "inFull": 98.6, "lead": 1.4 },
+  "routes": [
+    {"hub":"중부1","region":"수도권","carrier":"A","ship":9846,"ot":9620,"inFull":9728,"otif":9521,"lead":1.1,"leadTarget":1.0,"fail":{"간선 출발 지연":20,"상차 마감 넘김":61,"허브 분류 적체":41,"결품·수량 부족":81,"주소 오류":41,"수령인 부재":61,"기타":20}},
+    {"hub":"중부1","region":"충청권","carrier":"A","ship":3127,"ot":3061,"inFull":3083,"otif":3021,"lead":1.2,"leadTarget":1.5,"fail":{"간선 출발 지연":10,"상차 마감 넘김":19,"허브 분류 적체":10,"결품·수량 부족":29,"주소 오류":10,"수령인 부재":19,"기타":9}},
+    {"hub":"중부1","region":"강원권","carrier":"B","ship":1463,"ot":1402,"inFull":1437,"otif":1380,"lead":2.3,"leadTarget":2.0,"fail":{"간선 출발 지연":20,"상차 마감 넘김":14,"허브 분류 적체":7,"결품·수량 부족":14,"주소 오류":7,"수령인 부재":14,"기타":7}},
+    {"hub":"중부2","region":"수도권","carrier":"C","ship":6214,"ot":6040,"inFull":6121,"otif":5959,"lead":1.2,"leadTarget":1.0,"fail":{"간선 출발 지연":17,"상차 마감 넘김":68,"허브 분류 적체":34,"결품·수량 부족":51,"주소 오류":34,"수령인 부재":34,"기타":17}},
+    {"hub":"중부2","region":"충청권","carrier":"C","ship":2381,"ot":2336,"inFull":2355,"otif":2312,"lead":1.1,"leadTarget":1.5,"fail":{"간선 출발 지연":6,"상차 마감 넘김":13,"허브 분류 적체":6,"결품·수량 부족":19,"주소 오류":6,"수령인 부재":13,"기타":6}},
+    {"hub":"중부2","region":"호남권","carrier":"D","ship":3052,"ot":2805,"inFull":2991,"otif":2750,"lead":2.4,"leadTarget":2.0,"fail":{"간선 출발 지연":121,"상차 마감 넘김":45,"허브 분류 적체":61,"결품·수량 부족":30,"주소 오류":15,"수령인 부재":15,"기타":15}},
+    {"hub":"남부","region":"영남권","carrier":"E","ship":5238,"ot":5102,"inFull":5170,"otif":5039,"lead":1.3,"leadTarget":1.5,"fail":{"간선 출발 지연":15,"상차 마감 넘김":31,"허브 분류 적체":15,"결품·수량 부족":46,"주소 오류":31,"수령인 부재":46,"기타":15}},
+    {"hub":"남부","region":"호남권","carrier":"D","ship":1874,"ot":1773,"inFull":1844,"otif":1743,"lead":1.9,"leadTarget":2.0,"fail":{"간선 출발 지연":38,"상차 마감 넘김":28,"허브 분류 적체":19,"결품·수량 부족":19,"주소 오류":9,"수령인 부재":9,"기타":9}},
+    {"hub":"남부","region":"수도권","carrier":"F","ship":4118,"ot":3649,"inFull":4040,"otif":3579,"lead":2.6,"leadTarget":2.0,"fail":{"간선 출발 지연":259,"상차 마감 넘김":108,"허브 분류 적체":65,"결품·수량 부족":43,"주소 오류":22,"수령인 부재":21,"기타":21}},
+    {"hub":"남부","region":"제주권","carrier":"F","ship":559,"ot":491,"inFull":542,"otif":475,"lead":3.6,"leadTarget":3.0,"fail":{"간선 출발 지연":10,"상차 마감 넘김":5,"허브 분류 적체":5,"결품·수량 부족":5,"주소 오류":5,"수령인 부재":5,"선적 대기":44,"기타":5}}
   ],
-  "daily": {
-    "control": { "upper": 99, "lower": 94 },
-    "weeks": [
-      { "week": "47주", "start": [11, 16], "delivered": [5410, 5300, 5220, 5180, 5350, 4520, 3450], "late": [150, 160, 140, 170, 190, 110, 70] },
-      { "week": "48주", "start": [11, 23], "delivered": [5520, 5390, 5300, 5260, 5480, 4610, 3520], "late": [170, 150, 180, 160, 210, 120, 80] },
-      { "week": "49주", "start": [11, 30], "delivered": [5600, 5470, 5380, 5330, 5560, 4690, 3560], "late": [200, 190, 210, 240, 260, 140, 90] },
-      { "week": "50주", "start": [12, 7],  "delivered": [5820, 5640, 5510, 5480, 5690, 4860, 3720], "late": [270, 290, 610, 520, 330, 160, 96] }
-    ]
-  },
-  "causes": {
-    "groupText": "간선 출발·상차 마감",
-    "rows": [
-      { "label": "간선 출발 지연", "value": 1180 },
-      { "label": "상차 마감 넘김", "value": 450 },
-      { "label": "주소 오류", "value": 230 },
-      { "label": "수령인 부재", "value": 180 },
-      { "label": "차량 고장", "value": 156 },
-      { "label": "기타", "value": 80 }
-    ]
-  },
-  "tokens": {
-    "side": { "--accent": "#1C5563", "--mark-focus": "#1C5563", "--line-focus": "#1C5563", "--focus-soft": "#DCE8EA" }
-  }
+  "daily": [
+    {"week":"47주","start":[11,16],"shipped":[5686,5221,5281,5075,5479,4763,3705],"otif":[5481,5007,5112,4877,5216,4615,3605]},
+    {"week":"48주","start":[11,23],"shipped":[5777,5634,5367,5155,5850,4698,3999],"otif":[5534,5442,5104,4964,5552,4519,3879]},
+    {"week":"49주","start":[11,30],"shipped":[5943,5460,5251,5360,5671,4882,3875],"otif":[5682,5187,5036,5076,5404,4706,3751]},
+    {"week":"50주","start":[12,7],"shipped":[6062,5795,5742,5465,5782,4830,4196],"otif":[5801,5511,5174,5067,5504,4656,4066]}
+  ]
 }
 </script>
 <script>
-  (() => {
-    const D = JSON.parse(document.getElementById('data').textContent);
-    const sum = (a) => a.reduce((s, v) => s + v, 0);
-    const fmtN = (n, d) => n.toLocaleString('ko-KR', { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 });
-    const r1 = (n) => Math.round(n * 10) / 10;
-    const mk = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; };
+(() => {
+  const D = JSON.parse(document.getElementById('data').textContent);
+  const q = new URLSearchParams(location.search);
+  if (q.get('theme') === 'blue') document.documentElement.setAttribute('data-theme', 'blue');
 
-    // 일별 배송: 주별 합과 정시율
-    const dayNames = ['월', '화', '수', '목', '금', '토', '일'];
-    const days = [];
-    const weekly = D.daily.weeks.map((w) => {
-      const del = sum(w.delivered), late = sum(w.late);
-      w.delivered.forEach((v, i) => {
-        const dt = new Date(2026, w.start[0] - 1, w.start[1] + i);
-        days.push({ label: (dt.getMonth() + 1) + '/' + dt.getDate() + ' ' + dayNames[i], value: r1((v - w.late[i]) / v * 100) });
-      });
-      return { week: w.week, delivered: del, late, rate: r1((del - late) / del * 100) };
+  const sum = (a) => a.reduce((s, v) => s + v, 0);
+  const pct = (a, b) => a / b * 100;
+  const f0 = (n) => Math.round(n).toLocaleString('ko-KR');
+  const f1 = (n) => (Math.round(n * 10) / 10).toFixed(1);
+  const sgn = (n, d) => { const r = Number(n.toFixed(d)); return (r > 0 ? '+' : r < 0 ? '−' : '') + Math.abs(r).toFixed(d); };
+  const mk = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; };
+  const NS = 'http://www.w3.org/2000/svg';
+  const sv = (tag, a, p) => { const n = document.createElementNS(NS, tag); for (const k in a) n.setAttribute(k, a[k]); if (p) p.appendChild(n); return n; };
+  const tx = (p, x, y, s, a) => { const t = sv('text', Object.assign({ x, y, 'font-size': 11, fill: '#6B6B6B' }, a || {}), p); t.textContent = s; return t; };
+  const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+
+  /* ---------- 집계 ---------- */
+  const T = D.target;
+  const R = D.routes.map((r) => {
+    const failN = r.ship - r.otif;
+    const causes = Object.entries(r.fail).sort((a, b) => b[1] - a[1]);
+    return Object.assign({}, r, {
+      name: r.hub + '→' + r.region, failN,
+      otP: pct(r.ot, r.ship), ifP: pct(r.inFull, r.ship), otifP: pct(r.otif, r.ship),
+      gap: pct(r.otif, r.ship) - T.otif, top: causes[0][0],
     });
-    const nowW = weekly[weekly.length - 1], prevW = weekly[weekly.length - 2];
+  });
+  const tot = { ship: sum(R.map((r) => r.ship)), ot: sum(R.map((r) => r.ot)), inFull: sum(R.map((r) => r.inFull)), otif: sum(R.map((r) => r.otif)) };
+  tot.fail = tot.ship - tot.otif;
+  tot.otP = pct(tot.ot, tot.ship); tot.ifP = pct(tot.inFull, tot.ship); tot.otifP = pct(tot.otif, tot.ship);
+  tot.lead = sum(R.map((r) => r.lead * r.ship)) / tot.ship;
+  tot.leadT = sum(R.map((r) => r.leadTarget * r.ship)) / tot.ship;
 
-    // 배송 행은 일별 데이터에서 채움
-    const ship = D.areas.find((a) => a.volume.from === 'daily');
-    ship.volume.now = nowW.delivered; ship.volume.prev = prevW.delivered;
-    ship.kpi.series = ship.kpi.series.concat(weekly.map((w) => w.rate));
+  const days = [];
+  const dn = ['월', '화', '수', '목', '금', '토', '일'];
+  D.daily.forEach((w, wi) => w.shipped.forEach((s, i) => {
+    const dt = new Date(2026, w.start[0] - 1, w.start[1] + i);
+    days.push({ wi, week: w.week, m: dt.getMonth() + 1, d: dt.getDate(), dow: dn[i], ship: s, otif: w.otif[i], gap: pct(w.otif[i], s) - T.otif });
+  }));
+  const wk = D.daily.map((w) => ({ week: w.week, ship: sum(w.shipped), otif: sum(w.otif) }));
+  const now = wk[wk.length - 1], prev = wk[wk.length - 2];
 
-    // 숫자 맞춤 확인: 원인 합 = 늦은 배송 수, 주 수 = 추이 칸 수, 일별 주 이름 = 추이 주 이름
-    const checks = [
-      ['원인 합', sum(D.causes.rows.map((r) => r.value)), nowW.late],
-    ];
-    D.areas.forEach((a) => checks.push([a.name + ' 추이 칸 수', a.kpi.series.length, D.weeks.length]));
-    weekly.forEach((w, i) => checks.push([w.week + ' 위치', D.weeks.indexOf(w.week), D.weeks.length - weekly.length + i]));
-    checks.forEach(([name, a, b]) => { if (a !== b) console.error('데이터 불일치: ' + name + ' ' + a + ' != ' + b); });
+  const carriers = {};
+  R.forEach((r) => { const c = carriers[r.carrier] || (carriers[r.carrier] = { name: '운송사 ' + r.carrier, ship: 0, otif: 0, routes: 0 }); c.ship += r.ship; c.otif += r.otif; c.routes += 1; });
+  const C = Object.values(carriers).map((c) => Object.assign(c, { p: pct(c.otif, c.ship) })).sort((a, b) => a.p - b.p);
 
-    const ok = (m, v) => (m.better === 'down' ? v <= m.target : v >= m.target);
+  const causeTot = {};
+  R.forEach((r) => Object.entries(r.fail).forEach(([k, v]) => { causeTot[k] = (causeTot[k] || 0) + v; }));
+  const K = Object.entries(causeTot).map(([k, v]) => ({ k, v })).sort((a, b) => (a.k === '기타') - (b.k === '기타') || b.v - a.v);
 
-    // 제목 줄
-    document.getElementById('title').textContent = D.title;
-    document.getElementById('kicker').textContent = D.kicker;
-    document.getElementById('foot').textContent = D.foot;
-    const nav = document.getElementById('filters');
-    D.filters.forEach((f) => { const c = mk('div', 'chip' + (f.on ? ' on' : '')); c.append(mk('span', '', f.label), mk('b', '', f.value)); nav.appendChild(c); });
+  const worst2 = R.slice().sort((a, b) => a.gap - b.gap).slice(0, 2);
+  const w2fail = pct(sum(worst2.map((r) => r.failN)), tot.fail);
+  const w2ship = pct(sum(worst2.map((r) => r.ship)), tot.ship);
 
-    // 성적표
-    const card = document.getElementById('card');
-    const heads = [
-      ['c-name', '영역', ''], ['c-m1', '처리량', '전주 대비'], ['c-m2', '핵심 지표', '목표 대비'],
-      ['c-m3', '품질', '목표 대비'], ['c-spark', '핵심 지표 12주', '점선은 목표'],
-    ];
-    heads.forEach(([cls, b, rest]) => { const h = mk('div', 'colhead ' + cls); h.append(mk('b', '', b)); if (rest) h.append(' · ' + rest); card.appendChild(h); });
+  /* 숫자 맞춤 확인 */
+  const checks = [
+    ['50주 일별 출고 합 = 노선 출고 합', now.ship, tot.ship],
+    ['50주 일별 OTIF 합 = 노선 OTIF 합', now.otif, tot.otif],
+    ['사유 합 = 실패 건수', sum(K.map((k) => k.v)), tot.fail],
+  ];
+  R.forEach((r) => {
+    checks.push([r.name + ' 사유 합', sum(Object.values(r.fail)), r.failN]);
+    if (r.otif > Math.min(r.ot, r.inFull)) checks.push([r.name + ' OTIF <= OT, IF', r.otif, Math.min(r.ot, r.inFull)]);
+  });
+  [f1(tot.otifP) + '%', Math.round(w2fail) + '%', Math.round(w2ship) + '%'].concat(worst2.map((r) => '운송사 ' + r.carrier)).forEach((s) => { if (!D.title.includes(s)) checks.push(['제목 숫자 ' + s, 0, 1]); });
+  checks.forEach(([n, a, b]) => { if (a !== b) console.error('데이터 불일치: ' + n + ' ' + a + ' != ' + b); });
 
-    const valueNode = (num, unit) => { const v = mk('span', 'm-val', num); v.append(mk('small', '', unit)); return v; };
-    const metricCell = (cls, label, num, unit, cmp, bad) => {
-      const c = mk('div', 'cell ' + cls + (bad ? ' bad' : ''));
-      const line = mk('div', 'm-line');
-      line.append(valueNode(num, unit), mk('span', 'm-cmp', cmp));
-      c.append(mk('div', 'm-label', label), line);
-      return c;
-    };
+  /* ---------- 머리 ---------- */
+  document.getElementById('crumb').textContent = D.crumb;
+  document.getElementById('title').textContent = D.title;
+  const meta = document.getElementById('meta');
+  D.meta.forEach(([k, v]) => { const s = mk('span'); s.append(mk('b', '', k), v); meta.appendChild(s); });
+  const fl = document.getElementById('filters');
+  D.filters.forEach(([k, v]) => { const d = mk('div', 'flt'); d.append(mk('label', '', k), mk('div', 'box', v)); fl.appendChild(d); });
+  document.getElementById('foot').textContent = D.foot;
+  document.getElementById('footR').textContent = D.footR;
 
-    D.areas.forEach((a) => {
-      const vol = a.volume, kpi = a.kpi, q = a.quality;
-      const kNow = kpi.series[kpi.series.length - 1], kPrev = kpi.series[kpi.series.length - 2];
-      const kOk = ok(kpi, kNow), qOk = ok(q, q.now);
-      const met = [kOk, qOk].filter(Boolean).length;
+  /* ---------- 지표 줄 ---------- */
+  const kpis = document.getElementById('kpis');
+  const kpi = (cls, label, sub, val, unit, lines) => {
+    const k = mk('div', 'kpi' + (cls ? ' ' + cls : ''));
+    const lb = mk('div', 'lb', label); if (sub) lb.append(mk('span', '', sub));
+    const v = mk('div', 'v', val); v.append(mk('small', '', unit));
+    k.append(lb, v);
+    lines.forEach((ln) => { const c = mk('div', 'c'); ln.forEach((part) => c.append(typeof part === 'string' ? part : mk('span', part[1], part[0]))); k.appendChild(c); });
+    kpis.appendChild(k);
+  };
+  const vsT = (val, tg) => { const g = val - tg; return g < 0 ? [['▼ ' + sgn(g, 1) + '%p', 'bad']] : [sgn(g, 1) + '%p']; };
+  const prevOtifP = pct(prev.otif, prev.ship);
+  kpi('hi', 'OTIF', '정시·완납', f1(tot.otifP), '%', [['목표 ' + f1(T.otif) + '%  '].concat(vsT(tot.otifP, T.otif)), ['전주 ' + f1(prevOtifP) + '%  ' + sgn(tot.otifP - prevOtifP, 1) + '%p']]);
+  kpi('', '정시율 OT', '', f1(tot.otP), '%', [['목표 ' + f1(T.ot) + '%  '].concat(vsT(tot.otP, T.ot)), ['전주 ' + f1(D.prev.ot) + '%']]);
+  kpi('', '완납률 IF', '', f1(tot.ifP), '%', [['목표 ' + f1(T.inFull) + '%  '].concat(vsT(tot.ifP, T.inFull)), ['전주 ' + f1(D.prev.inFull) + '%']]);
+  kpi('', '출고 건수', '', f0(tot.ship), '건', [['전주 ' + f0(prev.ship) + '  ' + sgn(pct(tot.ship - prev.ship, prev.ship), 1) + '%'], ['일 평균 ' + f0(tot.ship / 7)]]);
+  kpi('', 'OTIF 실패', '', f0(tot.fail), '건', [['전주 ' + f0(prev.ship - prev.otif) + '  ', ['▲ ' + sgn(pct(tot.fail - (prev.ship - prev.otif), prev.ship - prev.otif), 1) + '%', 'bad']], ['출고 대비 ' + f1(pct(tot.fail, tot.ship)) + '%']]);
+  kpi('', '평균 리드타임', '', f1(tot.lead), '일', [['노선 목표 가중 ' + f1(tot.leadT) + '일'], ['전주 ' + f1(D.prev.lead) + '일  ' + sgn(tot.lead - D.prev.lead, 1) + '일']]);
 
-      const name = mk('div', 'cell c-name');
-      name.append(mk('div', 'name', a.name), mk('div', 'meet' + (met < 2 ? ' miss' : ''), '목표 ' + met + '/2 달성'));
+  /* ---------- 노선 표 ---------- */
+  const tbl = document.getElementById('routes');
+  const gapScale = 10; // %p, 차이 막대 반폭
+  const gapBar = (g) => {
+    const w = 56, h = 10, cx = w / 2;
+    const s = sv('svg', { width: w, height: h, viewBox: '0 0 ' + w + ' ' + h, 'aria-hidden': 'true' });
+    const len = Math.min(Math.abs(g) / gapScale, 1) * (cx - 1);
+    if (g < 0) sv('rect', { x: cx - len, y: 1, width: len, height: h - 2, fill: '#111111' }, s);
+    else sv('rect', { x: cx, y: 1, width: len, height: h - 2, fill: '#C4C4C4' }, s);
+    sv('line', { x1: cx, x2: cx, y1: 0, y2: h, stroke: '#6B6B6B', 'stroke-width': 1 }, s);
+    return s;
+  };
+  tbl.innerHTML =
+    '<thead><tr class="grp"><th colspan="3"></th><th class="g" colspan="5">정시·완납 (%)</th><th class="g" colspan="2">리드타임 (일)</th><th colspan="2"></th></tr>' +
+    '<tr><th>노선 (거점→권역)</th><th>운송사</th><th class="n">출고 (건)</th><th class="n">OT</th><th class="n">IF</th><th class="n">OTIF</th><th class="n">목표</th><th class="n">차이 (%p)</th>' +
+    '<th class="n">실적</th><th class="n">목표</th><th class="n">실패 (건)</th><th>주 사유</th></tr></thead>';
+  const tb = mk('tbody');
+  R.slice().sort((a, b) => a.gap - b.gap).forEach((r) => {
+    const tr = mk('tr');
+    const rt = mk('td', 'route'); rt.append(r.hub, mk('span', 'ar', '→'), r.region);
+    const miss = r.gap < 0;
+    const gapTd = mk('td', 'n gap' + (miss ? ' bad' : ' mute'));
+    const gc = mk('div', 'gapcell'); gc.append(mk('span', '', (miss ? '▼ ' : '') + sgn(r.gap, 1)), gapBar(r.gap)); gapTd.appendChild(gc);
+    const leadBad = r.lead > r.leadTarget;
+    tr.append(
+      rt, mk('td', '', '운송사 ' + r.carrier), mk('td', 'n', f0(r.ship)),
+      mk('td', 'n' + (r.otP < T.ot ? ' bad' : ''), f1(r.otP)), mk('td', 'n' + (r.ifP < T.inFull ? ' bad' : ''), f1(r.ifP)),
+      mk('td', 'n' + (miss ? ' bad' : ''), f1(r.otifP)), mk('td', 'n mute', f1(T.otif)), gapTd,
+      mk('td', 'n' + (leadBad ? ' bad' : ''), (leadBad ? '▲ ' : '') + f1(r.lead)), mk('td', 'n mute', f1(r.leadTarget)),
+      mk('td', 'n' + (miss ? ' bad' : ''), f0(r.failN)), mk('td', miss ? '' : 'mute', r.top)
+    );
+    tb.appendChild(tr);
+  });
+  tbl.appendChild(tb);
+  const tf = mk('tfoot'); const ftr = mk('tr');
+  const tg = tot.otifP - T.otif;
+  const tGap = mk('td', 'n gap'); const tgc = mk('div', 'gapcell'); tgc.append(mk('span', '', (tg < 0 ? '▼ ' : '') + sgn(tg, 1)), gapBar(tg)); tGap.appendChild(tgc);
+  ftr.append(mk('td', '', '전체 ' + R.length + '개 노선'), mk('td', '', C.length + '곳'), mk('td', 'n', f0(tot.ship)), mk('td', 'n', f1(tot.otP)), mk('td', 'n', f1(tot.ifP)),
+    mk('td', 'n', f1(tot.otifP)), mk('td', 'n', f1(T.otif)), tGap, mk('td', 'n', f1(tot.lead)), mk('td', 'n', f1(tot.leadT)), mk('td', 'n', f0(tot.fail)), mk('td', '', K[0].k));
+  tf.appendChild(ftr); tbl.appendChild(tf);
 
-      const volPct = r1((vol.now - vol.prev) / vol.prev * 100);
-      const m1 = metricCell('c-m1', vol.label, fmtN(vol.now), vol.unit,
-        '전주 대비 ' + (volPct >= 0 ? '▲' : '▼') + fmtN(Math.abs(volPct), 1) + '%', false);
+  document.getElementById('causeSub').textContent = '50주차 ' + f0(tot.fail) + '건, 건당 주 사유 1개 (건)';
 
-      const tgt = (m) => '목표 ' + fmtN(m.target, m.digits) + m.unit + (m.better === 'down' ? ' 이하' : '');
-      const gap = r1(kNow - kpi.target);
-      const gapUnit = kpi.unit === '%' ? '%p' : kpi.unit;
-      const kCmp = kOk ? tgt(kpi) : tgt(kpi) + ', ' + fmtN(Math.abs(gap), 1) + gapUnit + ' 미달';
-      const m2 = metricCell('c-m2', kpi.label, fmtN(kNow, kpi.digits), kpi.unit, kCmp, !kOk);
+  /* ---------- 그림 ---------- */
+  const niceStep = (max, n) => { const raw = max / n, p = Math.pow(10, Math.floor(Math.log10(raw))); const m = raw / p; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10) * p; };
+  const box = (id) => { const el = document.getElementById(id); el.innerHTML = ''; const w = el.clientWidth, h = el.clientHeight; const s = sv('svg', { viewBox: '0 0 ' + w + ' ' + h, role: 'img' }, el); return { s, w, h }; };
 
-      const m3 = metricCell('c-m3', q.label, fmtN(q.now, q.digits), q.unit, tgt(q), !qOk);
+  function drawDaily() {
+    const { s, w, h } = box('daily');
+    s.setAttribute('aria-label', '47-50주차 일별 출고 건수와 OTIF 목표 대비 차이');
+    const ml = 46, mr = 6, n = days.length;
+    const xAx = 34, gapMid = 12, subH = 24;
+    const avail = h - xAx - gapMid - subH * 2;
+    const hTop = Math.round(avail * 0.58), hBot = avail - hTop;
+    const yT0 = subH, yT1 = yT0 + hTop;           // 위 그림 범위
+    const yB0 = yT1 + gapMid + subH, yB1 = yB0 + hBot; // 아래 그림 범위
+    const band = (w - ml - mr) / n, bw = Math.max(band * 0.64, 2);
+    const X = (i) => ml + band * i + band / 2;
 
-      // 12주 추이: 선 + 목표 점선, 이번 주 점
-      const sp = mk('div', 'cell c-spark' + (kOk ? '' : ' bad'));
-      const NS = 'http://www.w3.org/2000/svg';
-      const svg = document.createElementNS(NS, 'svg');
-      svg.setAttribute('viewBox', '0 0 300 52');
-      svg.setAttribute('preserveAspectRatio', 'none');
-      svg.setAttribute('aria-label', a.name + ' ' + kpi.label + ' 12주 추이');
-      const vals = kpi.series.concat([kpi.target]);
-      let lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
-      const padV = (hi - lo) * 0.18 || 1; lo -= padV; hi += padV;
-      const X = (i) => 4 + i * (292 / (kpi.series.length - 1));
-      const Y = (v) => 50 - (v - lo) / (hi - lo) * 48;
-      const add = (tag, attrs) => { const n = document.createElementNS(NS, tag); Object.entries(attrs).forEach(([k, v]) => n.setAttribute(k, v)); svg.appendChild(n); return n; };
-      const pts = kpi.series.map((v, i) => X(i).toFixed(1) + ',' + Y(v).toFixed(1));
-      add('path', { d: 'M' + pts.join(' L') + ' L' + X(kpi.series.length - 1) + ',52 L' + X(0) + ',52 Z', fill: kOk ? '#DCE8EA' : '#F7D9E3', stroke: 'none' });
-      add('line', { x1: 0, x2: 300, y1: Y(kpi.target), y2: Y(kpi.target), stroke: '#4F8592', 'stroke-width': 1.25, 'stroke-dasharray': '3 3', 'vector-effect': 'non-scaling-stroke' });
-      add('polyline', { points: pts.join(' '), fill: 'none', stroke: kOk ? '#1C5563' : '#C81E5B', 'stroke-width': 2, 'stroke-linejoin': 'round', 'vector-effect': 'non-scaling-stroke' });
-      const end = mk('div', 'sp-end');
-      const dK = r1(kNow - kPrev);
-      const dUnit = kpi.unit === '%' ? '%p' : kpi.unit;
-      end.append(mk('b', '', (dK > 0 ? '▲' : dK < 0 ? '▼' : '') + fmtN(Math.abs(dK), kpi.digits) + dUnit), '전주 ' + fmtN(kPrev, kpi.digits) + kpi.unit);
-      sp.append(svg, end);
+    // 주 구분선
+    for (let k = 1; k < D.daily.length; k++) { const x = ml + band * 7 * k; sv('line', { x1: x, x2: x, y1: yT0 - 12, y2: yB1 + 30, stroke: '#D4D4D4', 'stroke-width': 1 }, s); }
 
-      card.append(name, m1, m2, m3, sp);
-    });
-
-    // 칸 머리
-    const setHead = (key, b, rest) => { const h = document.querySelector('[data-label="' + key + '"]'); h.append(mk('b', '', b), rest); };
-    setHead('main', '일별 정시 배송률', '47-50주차 · 띠는 관리 범위 ' + D.daily.control.lower + '-' + D.daily.control.upper + '%');
-    setHead('side', '늦은 배송 원인', '50주차 ' + fmtN(nowW.late) + '건, 큰 순 · 선은 누적 비중');
-
-    // 조각
-    const pieces = {
-      main: ['line-control-band', {
-        unit: '%', upper: D.daily.control.upper, lower: D.daily.control.lower,
-        upperText: '관리 상한', lowerText: '관리 하한', valueText: '정시 배송률',
-        rows: days,
-      }],
-      side: ['pareto-cumulative', {
-        unit: '건', cut: 80, groupText: D.causes.groupText, rows: D.causes.rows,
-        tokens: D.tokens.side,
-      }],
-    };
-    const still = new URLSearchParams(location.search).get('static') === '1';
-    Object.entries(pieces).forEach(([slot, [slug, body]]) => {
-      const q = 'embed=1&bare=1&theme=news' + (still ? '&static=1' : '');
-      document.querySelector('[data-piece="' + slot + '"]').src =
-        '../../pieces/' + slug + '/index.html?' + q + '#data=' + encodeURIComponent(JSON.stringify(body));
-    });
-
-    // 무대 1280x720을 창에 맞춰 비율 유지로 늘림
-    const stage = document.querySelector('.stage');
-    function fit() {
-      const s = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
-      stage.style.transform = 'translate(-50%, -50%) scale(' + s + ')';
+    // 위: 출고 건수
+    const maxS = Math.max.apply(null, days.map((d) => d.ship));
+    const st = niceStep(maxS, 4), top = Math.ceil(maxS / st) * st;
+    const YT = (v) => yT1 - v / top * hTop;
+    for (let v = 0; v <= top + 0.1; v += st) {
+      sv('line', { x1: ml, x2: w - mr, y1: YT(v), y2: YT(v), stroke: v === 0 ? '#111111' : '#EAEAEA', 'stroke-width': 1 }, s);
+      tx(s, ml - 6, YT(v) + 4, f0(v), { 'text-anchor': 'end' });
     }
-    window.addEventListener('resize', fit);
-    fit();
-  })();
+    tx(s, 0, yT0 - 12, '출고 건수 (건)', { fill: '#3D3D3D', 'font-weight': 600 });
+    days.forEach((d, i) => {
+      const cur = d.wi === D.daily.length - 1;
+      sv('rect', { x: X(i) - bw / 2, y: YT(d.ship), width: bw, height: YT(0) - YT(d.ship), fill: cur ? '#111111' : '#A9A9A9' }, s);
+    });
+
+    // 아래: OTIF 목표 대비 차이
+    const lo = Math.min(-3, Math.floor(Math.min.apply(null, days.map((d) => d.gap)) / 3) * 3);
+    const hi = Math.max(3, Math.ceil(Math.max.apply(null, days.map((d) => d.gap)) / 3) * 3);
+    const YB = (v) => yB0 + (hi - v) / (hi - lo) * hBot;
+    for (let v = lo; v <= hi; v += 3) {
+      sv('line', { x1: ml, x2: w - mr, y1: YB(v), y2: YB(v), stroke: v === 0 ? '#111111' : '#EAEAEA', 'stroke-width': 1 }, s);
+      tx(s, ml - 6, YB(v) + 4, v === 0 ? '0' : sgn(v, 0), { 'text-anchor': 'end' });
+    }
+    tx(s, 0, yB0 - 12, 'OTIF − 목표 ' + f1(T.otif) + '% (%p)', { fill: '#3D3D3D', 'font-weight': 600 });
+    days.forEach((d, i) => {
+      const cur = d.wi === D.daily.length - 1;
+      const y0 = YB(0), y1 = YB(d.gap);
+      if (d.gap < 0) sv('rect', { x: X(i) - bw / 2, y: y0, width: bw, height: y1 - y0, fill: cur ? '#111111' : '#A9A9A9' }, s);
+      else sv('rect', { x: X(i) - bw / 2, y: y1, width: bw, height: y0 - y1, fill: cur ? '#C4C4C4' : '#DEDEDE' }, s);
+      if (cur && d.gap <= -2) tx(s, X(i) + bw / 2 + 4, y1 - 1, sgn(d.gap, 1), { fill: '#111111', 'font-weight': 700 });
+    });
+
+    // x축: 날짜, 주
+    const every = band >= 22 ? 1 : 7;
+    days.forEach((d, i) => {
+      if (i % every) return;
+      const cur = d.wi === D.daily.length - 1;
+      tx(s, X(i), yB1 + 14, every === 1 ? String(d.d) : d.m + '/' + d.d, { 'text-anchor': every === 1 ? 'middle' : 'start', fill: cur ? '#111111' : '#6B6B6B', 'font-size': 10.5 });
+    });
+    D.daily.forEach((wd, k) => {
+      const x0 = ml + band * 7 * k, last = k === D.daily.length - 1;
+      const f = days[k * 7], l = days[k * 7 + 6];
+      const lab = wd.week + '차' + (band * 7 > 120 ? '  ' + f.m + '.' + f.d + '-' + l.m + '.' + l.d : '');
+      tx(s, x0 + band * 3.5, yB1 + 29, lab, { 'text-anchor': 'middle', fill: last ? '#111111' : '#6B6B6B', 'font-weight': last ? 700 : 400 });
+    });
+  }
+
+  function drawCarrier() {
+    const { s, w, h } = box('carrier');
+    s.setAttribute('aria-label', '운송사별 OTIF, 낮은 순');
+    const lw = 108, vw = 52, top = 16, bot = 20;
+    const x0 = lw, x1 = w - vw;
+    const X = (v) => x0 + v / 100 * (x1 - x0);
+    const rh = Math.min(34, (h - top - bot) / C.length), bh = Math.min(16, rh * 0.52);
+    [0, 25, 50, 75, 100].forEach((v) => {
+      sv('line', { x1: X(v), x2: X(v), y1: top - 4, y2: top + rh * C.length, stroke: v === 0 ? '#111111' : '#EAEAEA', 'stroke-width': 1 }, s);
+      tx(s, X(v), top + rh * C.length + 14, String(v), { 'text-anchor': v === 0 ? 'start' : v === 100 ? 'end' : 'middle' });
+    });
+    tx(s, w, 10, 'OTIF', { 'text-anchor': 'end', 'font-weight': 600, fill: '#3D3D3D' });
+    C.forEach((c, i) => {
+      const cy = top + rh * i + rh / 2, miss = c.p < T.otif;
+      tx(s, 0, cy + (rh >= 30 ? -2 : 4), c.name, { fill: '#111111', 'font-size': 12, 'font-weight': miss ? 700 : 400 });
+      if (rh >= 30) tx(s, 0, cy + 11, '출고 ' + f0(c.ship) + ' · 노선 ' + c.routes, { 'font-size': 10.5 });
+      sv('rect', { x: X(0), y: cy - bh / 2, width: X(c.p) - X(0), height: bh, fill: miss ? '#111111' : '#C4C4C4' }, s);
+      tx(s, w, cy + 4, (miss ? '▼ ' : '') + f1(c.p), { 'text-anchor': 'end', fill: miss ? '#111111' : '#6B6B6B', 'font-size': 12, 'font-weight': miss ? 700 : 400 });
+    });
+    const xt = X(T.otif);
+    sv('line', { x1: xt, x2: xt, y1: top - 6, y2: top + rh * C.length + 2, stroke: '#111111', 'stroke-width': 1, 'stroke-dasharray': '3 3' }, s);
+    tx(s, xt - 4, top - 6, '목표 ' + f1(T.otif), { 'text-anchor': 'end', fill: '#111111' });
+  }
+
+  function drawCause() {
+    const { s, w, h } = box('cause');
+    s.setAttribute('aria-label', 'OTIF 실패 사유별 건수');
+    const lw = 96, vw = 78, top = 4, bot = 20;
+    const max = Math.max.apply(null, K.map((k) => k.v));
+    const st = niceStep(max, 3), xm = Math.ceil(max / st) * st;
+    const x0 = lw, x1 = w - vw;
+    const X = (v) => x0 + v / xm * (x1 - x0);
+    const rh = Math.min(28, (h - top - bot) / K.length), bh = Math.min(13, rh * 0.5);
+    for (let v = 0; v <= xm + 0.1; v += st) {
+      sv('line', { x1: X(v), x2: X(v), y1: top, y2: top + rh * K.length, stroke: v === 0 ? '#111111' : '#EAEAEA', 'stroke-width': 1 }, s);
+      tx(s, X(v), top + rh * K.length + 14, f0(v), { 'text-anchor': v === 0 ? 'start' : 'middle' });
+    }
+    tx(s, w, top + rh * K.length + 14, '건', { 'text-anchor': 'end' });
+    K.forEach((k, i) => {
+      const cy = top + rh * i + rh / 2;
+      tx(s, 0, cy + 4, k.k, { fill: '#111111', 'font-size': 12 });
+      sv('rect', { x: X(0), y: cy - bh / 2, width: X(k.v) - X(0), height: bh, fill: '#7A7A7A' }, s);
+      tx(s, x1 + 8, cy + 4, f0(k.v), { fill: '#111111', 'font-size': 12 });
+      tx(s, w, cy + 4, f1(pct(k.v, tot.fail)) + '%', { 'text-anchor': 'end', 'font-size': 11 });
+    });
+  }
+
+  let raf = 0;
+  const draw = () => { drawDaily(); drawCarrier(); drawCause(); };
+  window.addEventListener('resize', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(draw); });
+  draw();
+})();
 </script>
 </body>
 </html>

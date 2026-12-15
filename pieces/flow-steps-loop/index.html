@@ -1,5 +1,8 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>flow-steps-loop</title><style>
-:root{--bg:#101b1c;--ink:#eef4ed;--muted:#acbcb7;--accent:#83ebae;--accent-2:var(--accent);--surface:color-mix(in srgb,var(--bg) 90%,var(--ink));--line:1px;--font:"Pretendard","Pretendard Variable",system-ui,sans-serif}
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>flow-steps-loop</title><script>(function(){var q=new URLSearchParams(location.search),h=document.documentElement;['embed','bare','static'].forEach(function(k){if(q.get(k)==='1')h.setAttribute('data-'+k,'');});var t=q.get('theme');if(t)h.setAttribute('data-theme',t);})();</script>
+<style>
+:root{--bg:#F4F4F2;--ink:#111111;--muted:#6B6B6B;--accent:#111111;--accent-2:var(--accent);--surface:color-mix(in srgb,var(--bg) 90%,var(--ink));--line:1px;--font:"Pretendard","Pretendard Variable",system-ui,sans-serif; --hair:#D9D9D9;
+}
+html[data-theme="blue"]{--bg:#F6F9FC;--ink:#0A2540;--muted:#5E6E84;--accent:#1F4FE0;--hair:#D3DCE8}
 *{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--font)}.stage{position:absolute;left:50%;top:50%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:46px 62px 29px;gap:22px}.kicker{font-size:16px;font-weight:650;color:var(--muted);margin:0 0 7px}h1{margin:0;line-height:1.25;letter-spacing:-.047em;white-space:nowrap}.plot{position:relative;min-height:0}.plot svg{position:absolute;width:100%;height:100%;font-family:var(--font);font-variant-numeric:tabular-nums}footer{font-size:14px;color:var(--muted)}[data-embed] .stage{padding:14px 20px;gap:8px}[data-bare] .stage{padding:10px 14px;grid-template-rows:1fr}[data-bare] header,[data-bare] footer{display:none}text{letter-spacing:-.025em}
 </style>
 <script data-tokens-override>
@@ -61,7 +64,7 @@ function draw(d,W,H,narrow){
       const inSeg=[t,t+tau,t-tau].some(v=>v>=fa&&v<=fe);
       if(inSeg) fx=cx+Math.sqrt(R*R-dy*dy)-R*.12;
     }
-    el('rect',{x:fx,y:fy+3,width:W-fx,height:fh-6,rx:Math.min(16,fh*.2),fill:mix(accent,bg,15)});
+    el('rect',{x:fx,y:fy+3,width:W-fx,height:fh-6,rx:Math.min(16,fh*.2),fill:surface});
   }
   let a=a0;
   steps.forEach((s,i)=>{
@@ -72,15 +75,15 @@ function draw(d,W,H,narrow){
     const shape='M'+xy(outer,a)+' A'+[outer,outer,0,big,1, ...xy(outer,end-tip)]+' L'+xy((inner+outer)/2,end)+' L'+xy(inner,end-tip)+' A'+[inner,inner,0,big,0,...xy(inner,a)]+' L'+xy((inner+outer)/2,a+tip*.76)+' Z';
     path(shape,'none',0,active?accent:mix(muted,bg,50+24*i/steps.length));
     const p=xy((inner+outer)/2,mid);
-    if(active&&Number.isFinite(count)) label(...p,fmt(count),Math.min(R*.39,R*thickness*.79),bg,800,'middle',R*.7);
-    else label(...p,s.name,Math.min(fs,Math.max(14,R*.11)),active?bg:ink,700,'middle',R*.62);
+    if(active&&Number.isFinite(count)) label(...p,fmt(count),Math.min(R*.39,R*thickness*.79),'#FFFFFF',800,'middle',R*.7);
+    else label(...p,s.name,Math.min(fs,Math.max(14,R*.11)),active?'#FFFFFF':ink,700,'middle',R*.62);
     a+=angle;
   });
   label(cx-R*.09,cy,d.center||'',Math.min(narrow?19:24,R*.16),ink,680,'middle',R*1.14);
   steps.forEach((s,i)=>{
-    const y=start+row*(i+.5),active=i===focus,color=active?accent:ink;
+    const y=start+row*(i+.5),active=i===focus;
     const tx=x,detail=s.desc&&row>=47;
-    label(tx,y-(detail?row*.17:0),s.name,Math.min(narrow?24:32,row*.51),color,700,'start',W-tx-4);
+    label(tx,y-(detail?row*.17:0),s.name,Math.min(narrow?24:32,row*.51),ink,700,'start',W-tx-4);
     if(detail)label(tx,y+row*.23,s.desc,fs,active?ink:muted,450,'start',W-tx-4);
   });
 }

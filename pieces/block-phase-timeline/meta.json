@@ -1,22 +1,24 @@
 {
   "slug": "block-phase-timeline",
   "id": "P132",
-  "ko": "분기 폭 단계 블록",
-  "en": "Phase blocks on a month-scaled timeline",
+  "ko": "월 축 위 단계별 가는 막대와 마감까지 남은 주",
+  "en": "Phase bars on a month axis with weeks to the current deadline",
   "kind": "타임라인(구간 막대)",
   "answers": [
     "일정"
   ],
   "expression": [
+    "큰 숫자",
     "한 곳 강조",
-    "직접 라벨"
+    "직접 라벨",
+    "기준선"
   ],
   "shape": "intervals",
   "domain": "project",
-  "focus_device": "지금 단계 노랑 블록",
-  "dataShape": "{title,kicker,note,startMonth,current,remainWeeks,phases:[{label,months}] 3~5개} · 개월 수 정수, current는 0부터 센 지금 단계 순번",
-  "oneLiner": "단계 블록 폭을 기간에 맞춰 이어 붙이고 지금 단계를 노랑으로 세워 마감까지 남은 주를 블록 안에 보인다.",
-  "useWhen": "3~5단계 달력 일정에서 지금 어느 단계이고 마감까지 얼마 남았는지 한 장에 보일 때",
+  "focus_device": "지금 단계 막대의 채운 구간과 오늘 선, 아래 남은 주 숫자",
+  "dataShape": "{title,kicker,note,chartTitle?,startMonth,current,remainWeeks,phases:[{label,months}] 3~6개} · 개월 수 정수, current는 0부터 센 지금 단계 순번. 오늘 위치는 지금 단계 마감에서 remainWeeks를 뺀 곳",
+  "oneLiner": "위 전체 폭에 월 축과 단계별 가는 막대, 오늘 선을 깔고 아래에 지금 단계 마감까지 남은 주와 근거 줄을 둔다.",
+  "useWhen": "3~6단계 달력 일정에서 지금 어느 단계이고 그 단계 마감까지 얼마 남았는지 한 장에 보일 때",
   "avoid": "단계가 6개를 넘거나 단계끼리 기간이 겹치면 간트형 조각을 쓴다",
   "track": "block",
   "family": "chart",

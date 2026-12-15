@@ -1,0 +1,36 @@
+{
+  "slug": "base-swot",
+  "type": "swot",
+  "aliases": [
+    "SWOT 분석",
+    "스왓",
+    "SWOT analysis"
+  ],
+  "family": "infographic",
+  "kind": "SWOT",
+  "ko": "SWOT",
+  "en": "SWOT analysis",
+  "oneLiner": "공방 운영의 내부 강점과 약점, 외부 기회와 위협을 네 칸에 배치함",
+  "answers": [
+    "개념 비교"
+  ],
+  "expression": [
+    "내부와 외부 요인",
+    "긍정과 부정 요인",
+    "네 칸 분류"
+  ],
+  "dataShape": "{kicker, title, note, cells: [[요인 이름, 관찰 1, 관찰 2]] 강점·약점·기회·위협 순서}",
+  "useWhen": "전략 논의에 앞서 조직 안팎의 조건을 구분할 때",
+  "avoid": "대안별 우선순위를 정할 때는 가중 평가표를 사용",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": "SVG 기본형 직접 작도"
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "engine": "svg",
+  "themes": []
+}

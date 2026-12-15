@@ -1,8 +1,8 @@
 {
   "slug": "block-columns-share",
   "id": "P063",
-  "ko": "판 폭을 몫대로 나눈 세로 열",
-  "en": "Proportional channel columns",
+  "ko": "결론 숫자와 비율 띠, 경로 표를 붙인 구성 면",
+  "en": "Editorial share figure with proportion band and table",
   "kind": "비율 막대(한 줄)",
   "answers": [
     "구성",
@@ -10,15 +10,16 @@
   ],
   "expression": [
     "큰 숫자",
-    "직접 라벨"
+    "직접 라벨",
+    "기준선"
   ],
   "shape": "part-whole",
   "domain": "customer",
-  "focus_device": "가장 넓은 노랑 열",
-  "dataShape": "{title,kicker,note,unit,rows:[{label,value}] 3~6개} · 양수 건수",
-  "oneLiner": "접수 경로를 건수 순으로 세우고 각 열의 폭으로 점유율을 나타낸다.",
-  "useWhen": "3~6개 경로의 구성과 순위를 함께 읽을 때",
-  "avoid": "더 많은 항목을 두 방향으로 나누려면 block-treemap-slabs 사용",
+  "focus_device": "왼쪽 단의 1위 비중 숫자와 비율 띠 안 채운 칸, 절반 기준선",
+  "dataShape": "{title,kicker,note,label?,period?,chartTitle?,unit,mark?,markLabel?,rows:[{label,value}] 3~6개} · 양수 건수. 1위 비중을 숫자로 세우고 나머지는 윤곽 칸과 표로",
+  "oneLiner": "1위 경로의 비중을 숫자로 세우고 옆에 0~100% 축의 비율 띠와 기준선, 경로별 건수 표를 붙인다.",
+  "useWhen": "3~6개 경로의 구성에서 1위 하나의 몫을 결론으로 세우고 나머지 구성까지 한 면에 보일 때",
+  "avoid": "더 많은 항목을 두 방향으로 나누려면 block-treemap-slabs 사용, 1위가 두드러지지 않는 고른 구성일 때",
   "track": "block",
   "family": "chart",
   "motion": "none",

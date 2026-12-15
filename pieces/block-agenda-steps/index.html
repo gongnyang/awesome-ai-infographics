@@ -4,19 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>강의 시간의 절반 가까이를 실습에 배정</title>
+<script>(function(){var q=new URLSearchParams(location.search),h=document.documentElement;['embed','bare','static'].forEach(function(k){if(q.get(k)==='1')h.setAttribute('data-'+k,'');});var t=q.get('theme');if(t)h.setAttribute('data-theme',t);})();</script>
 <style>
 :root {
-  --bg:#FFFFFF; --ink:#0D0D0F; --accent:#FFD60A; --accent-2:#1F4FD8;
-  --muted:#59595d; --surface:color-mix(in srgb,var(--ink) 7%,var(--bg)); --line:1px;
+  --bg:#FAFAFA; --ink:#111111; --accent:#111111; --muted:#6B6B6B; --hair:#D9D9D9; --on-accent:#FFFFFF;
   --font:Pretendard,"Pretendard Variable","Noto Sans CJK KR",system-ui,sans-serif;
 }
+html[data-theme="blue"]{--bg:#F6F9FC;--ink:#0A2540;--muted:#5E6E84;--accent:#1F4FE0;--hair:#D3DCE8}
 * { box-sizing:border-box }
 html, body { margin:0; height:100%; background:var(--bg); color:var(--ink); overflow:hidden }
 body { display:grid; place-items:center; font-family:var(--font) }
 .stage { width:min(100vw,177.77778vh); aspect-ratio:16/9 }
 [data-embed] .stage { width:100vw; height:100vh; aspect-ratio:auto }
 svg { display:block; width:100%; height:100%; overflow:hidden }
-text { font-family:var(--font); letter-spacing:-.035em; font-variant-numeric:lining-nums }
+text { font-family:var(--font); letter-spacing:-.02em; font-variant-numeric:tabular-nums lining-nums }
 </style>
 <script data-tokens-override>
 /* #data= 안의 tokens 객체({"--accent":"#..."})를 :root에 덮어씀. 조합·예시가 조각 색을 한 체계로 맞출 때 씀 */
@@ -27,18 +28,19 @@ text { font-family:var(--font); letter-spacing:-.035em; font-variant-numeric:lin
 <main class="stage"><svg role="img" aria-labelledby="heading summary"><title id="heading"></title><desc id="summary"></desc><g id="art"></g></svg></main>
 <script type="application/json" id="data">
 {
-  "kicker": "교육  /  90분 강의 목차",
+  "kicker": "교육 / 90분 강의 목차",
   "title": "강의 시간의 절반 가까이를 실습에 배정",
-  "note": "한 회차 90분 기준 · 블록 폭은 배정 시간에 비례, 높이는 진행 순서 · 가상 강의 예시 데이터",
+  "note": "한 회차 90분 기준. 가상 강의 예시 데이터",
+  "chartTitle": "장별 배정 시간",
   "unit": "분",
   "now": 3,
   "nowLabel": "지금",
   "chapters": [
-    { "label": "도입", "minutes": 10 },
-    { "label": "개념", "minutes": 15 },
-    { "label": "실습", "minutes": 40 },
-    { "label": "공유", "minutes": 15 },
-    { "label": "정리", "minutes": 10 }
+    {"label": "도입", "minutes": 10},
+    {"label": "개념", "minutes": 15},
+    {"label": "실습", "minutes": 40},
+    {"label": "공유", "minutes": 15},
+    {"label": "정리", "minutes": 10}
   ]
 }
 </script>
@@ -50,6 +52,9 @@ text { font-family:var(--font); letter-spacing:-.035em; font-variant-numeric:lin
   const svg = document.querySelector('svg');
   const art = document.querySelector('#art');
   const defaults = JSON.parse(document.querySelector('#data').textContent);
+  const fmt = (v, d = 0) => (+v).toLocaleString('ko-KR', {minimumFractionDigits:d, maximumFractionDigits:d});
+  const num = v => fmt(v, Number.isInteger(+v) ? 0 : 1);
+  const pctText = v => (Math.abs(v - Math.round(v)) < .05 ? fmt(Math.round(v)) : fmt(v, 1));
 
   function element(tag, attrs, container = art) {
     const node = document.createElementNS(svg.namespaceURI, tag);
@@ -57,22 +62,68 @@ text { font-family:var(--font); letter-spacing:-.035em; font-variant-numeric:lin
     container.append(node);
     return node;
   }
-  function box(x, y, width, height, paint) {
-    return element('rect', {x, y, width:Math.max(0,width), height:Math.max(0,height), fill:paint});
+  function line(x1, y1, x2, y2, color, width = 1, dash) {
+    const a = {x1, y1, x2, y2, stroke:'var(--' + color + ')', 'stroke-width':width, 'shape-rendering':'crispEdges'};
+    if (dash) a['stroke-dasharray'] = dash;
+    return element('line', a);
   }
-  function lettering(x, y, content, size, weight, paint, maxWidth) {
-    const node = element('text', {x, y, 'font-size':size, 'font-weight':weight, fill:paint});
+  // 채움 막대(fill 색) 또는 윤곽 막대(fill 없음, ink 1px)
+  function bar(x, y, wd, ht, fill) {
+    if (wd <= 0) return null;
+    if (fill) return element('rect', {x, y, width:wd, height:ht, fill:'var(--' + fill + ')', 'shape-rendering':'crispEdges'});
+    return element('rect', {x:x + .5, y:y + .5, width:Math.max(0, wd - 1), height:ht - 1, fill:'none', stroke:'var(--ink)', 'stroke-width':1, 'shape-rendering':'crispEdges'});
+  }
+  function text(x, y, content, size, weight, color, opt = {}) {
+    const node = element('text', {x, y, 'font-size':size, 'font-weight':weight, fill:'var(--' + color + ')'});
+    if (opt.anchor) node.setAttribute('text-anchor', opt.anchor);
+    if (opt.spacing) node.style.letterSpacing = opt.spacing;
     node.textContent = content;
-    const measured = node.getComputedTextLength();
-    if (maxWidth && measured > maxWidth) node.setAttribute('font-size', size * maxWidth / measured);
+    if (opt.max) {
+      const measured = node.getComputedTextLength();
+      if (measured > opt.max) node.setAttribute('font-size', size * opt.max / measured);
+    }
     return node;
   }
-  function perEm(content, weight) {
-    const probe = lettering(0, -999, content, 100, weight, 'none');
-    const width = probe.getComputedTextLength() / 100;
-    probe.remove();
+  function measure(content, size, weight) {
+    const node = text(0, -999, content, size, weight, 'ink');
+    const width = node.getComputedTextLength();
+    node.remove();
     return width;
   }
+  // 어절 단위 줄바꿈, 마지막 줄 고아 어절 방지
+  function wrap(content, size, weight, max) {
+    const words = String(content).split(/\s+/).filter(Boolean);
+    const lines = [];
+    let current = '';
+    for (const word of words) {
+      const next = current ? current + ' ' + word : word;
+      if (current && measure(next, size, weight) > max) { lines.push(current); current = word; }
+      else current = next;
+    }
+    if (current) lines.push(current);
+    if (lines.length > 1 && lines[lines.length - 1].split(' ').length === 1) {
+      const prev = lines[lines.length - 2].split(' ');
+      if (prev.length > 1) { lines[lines.length - 1] = prev.pop() + ' ' + lines[lines.length - 1]; lines[lines.length - 2] = prev.join(' '); }
+    }
+    return lines;
+  }
+  // 축 눈금 간격: max를 count칸 안쪽으로 나누는 1·1.5·2·2.5·3·4·5 × 10^n 중 가장 작은 값
+  function niceStep(max, count = 5) {
+    const raw = max / count, p = Math.pow(10, Math.floor(Math.log10(raw)));
+    for (const m of [1, 1.5, 2, 2.5, 3, 4, 5, 10]) if (raw <= m * p + 1e-9) return m * p;
+    return 10 * p;
+  }
+  // 큰 숫자: 판 높이의 비율 D로 그리고 폭이 넘치면 줄임. 숫자 끝 x를 돌려줌
+  function bigNumber(x, y, valueText, unit, D, maxW, color = 'ink') {
+    const unitW = unit ? measure(unit, H2now, 400) + H2now * .2 : 0;
+    const valW = measure(valueText, D, 800) * .97;
+    if (valW + unitW > maxW) D = D * (maxW - unitW) / valW;
+    const node = text(x - D * .04, y, valueText, D, 800, color, {spacing:'-.04em'});
+    const end = x - D * .04 + node.getComputedTextLength();
+    if (unit) text(end + H2now * .2, y, unit, H2now, 400, color);
+    return {D, end};
+  }
+  let H2now = 40;
 
   function draw() {
     const data = {...defaults};
@@ -85,71 +136,108 @@ text { font-family:var(--font); letter-spacing:-.035em; font-variant-numeric:lin
     const w = embed ? Math.min(1280, Math.max(640, innerWidth)) : 1280;
     const h = embed ? innerHeight * w / innerWidth : 720;
     const small = w < 900;
-    const inset = small ? 24 : 44;
-    const y0 = bare ? 0 : small ? 100 : 139;
-    const end = bare ? h : h - (small ? 38 : 45);
-    const minText = small ? 18 : 15;
     svg.setAttribute('viewBox', [0, 0, w, h].join(' '));
     art.replaceChildren();
     document.title = document.querySelector('#heading').textContent = data.title;
+
+    // 12단 격자
+    const M = small ? 32 : 64, G = small ? 16 : 24;
+    const colW = (w - 2 * M - 11 * G) / 12;
+    const colX = i => M + i * (colW + G);
+    const span = (a, b) => colX(b) + colW - colX(a);
+    // 글자 크기 3단: 숫자, 제목, 본문
+    const T = small ? 19 : 15;
+    const H2 = small ? 32 : 40;
+    H2now = H2;
+
+    let by0, by1;
     if (!bare) {
-      lettering(inset, small ? 31 : 43, data.kicker, small ? 18 : 19, 650, 'var(--muted)', w - 2 * inset);
-      lettering(inset, small ? 79 : 105, data.title, small ? 35 : 53, 850, 'var(--ink)', w - 2 * inset);
+      line(M, small ? 22 : 36, w - M, small ? 22 : 36, 'ink', 2);
+      const kickerY = (small ? 22 : 36) + (small ? 32 : 30);
+      text(M, kickerY, String(data.kicker || '').replace(/\s+/g, ' '), T, 400, 'muted');
+      const lines = wrap(data.title, H2, 800, span(0, small ? 11 : 8));
+      let y = kickerY + (small ? 12 : 14) + H2 * .9;
+      lines.forEach((ln, i) => { text(M, y + i * H2 * 1.28, ln, H2, 800, 'ink', {spacing:'-.03em', max:w - 2 * M}); });
+      y += (lines.length - 1) * H2 * 1.28;
+      by0 = y + (small ? 40 : 58);
+      const footY = h - (small ? 46 : 58);
+      line(M, footY, w - M, footY, 'hair', 1);
+      text(M, footY + (small ? 28 : 30), data.note, T, 400, 'muted', {max:w - 2 * M});
+      by1 = footY - (small ? 24 : 34);
+    } else {
+      by0 = small ? 24 : 40;
+      by1 = h - (small ? 20 : 32);
     }
 
-    const chapters = data.chapters.filter(c => c.minutes > 0);
-    const n = chapters.length;
-    const total = chapters.reduce((s, c) => s + c.minutes, 0);
-    const nowIndex = Math.min(n, Math.max(1, data.now)) - 1;
-    const gap = small ? 3 : 4;
-    const full = end - y0;
-    const unit = data.unit;
+    // 배치: 큰 숫자 없음. 왼쪽 목차 표와 오른쪽 시간축 구간 막대가 같은 줄을 씀
+    const chs = (data.chapters || []).filter(c => c && +c.minutes > 0);
+    const n = chs.length;
+    const unit = data.unit || '분';
+    const nowI = Math.round(+data.now || 0) - 1;
+    const total = chs.reduce((s, c) => s + +c.minutes, 0) || 1;
+    const clock = m => Math.floor(m / 60) + ':' + String(Math.round(m % 60)).padStart(2, '0');
 
-    /* 계단: 폭은 배정 시간, 높이는 진행 순서. 지난 장 검정, 지금 장 노랑, 남은 장 파랑 */
-    let start = 0;
-    chapters.forEach((c, i) => {
-      const x = w * start / total + (i ? gap / 2 : 0);
-      const right = w * (start + c.minutes) / total - (i < n - 1 ? gap / 2 : 0);
-      const bw = right - x;
-      const bh = full * (.62 + .38 * (i + 1) / n);
-      const y = end - bh;
-      const isNow = i === nowIndex;
-      const fill = isNow ? 'var(--accent)' : i < nowIndex ? 'var(--ink)' : 'var(--accent-2)';
-      const ink = isNow ? 'var(--ink)' : 'var(--bg)';
-      box(x, y, bw, bh, fill);
+    const labelY = by0 + T * .8;
+    const head = text(M, labelY, data.chartTitle || '', T, 800, 'ink');
+    text(M + head.getComputedTextLength() + T * .5, labelY, '단위 ' + unit, T, 400, 'muted');
 
-      const pad = Math.max(10, Math.min(bw * .1, small ? 18 : 28));
-      const room = bw - 2 * pad;
-      const tag = (i + 1) + '장' + (isNow && data.nowLabel ? ' · ' + data.nowLabel : '');
-      const tagSize = small ? 18 : isNow ? 22 : 18;
-      const t = lettering(x + pad, y + pad + tagSize * .8, tag, tagSize, 700, ink, room);
-      if (+t.getAttribute('font-size') < minText) { t.textContent = (i + 1) + '장'; t.setAttribute('font-size', minText); }
-      const nameSize = isNow ? (small ? 32 : 46) : Math.max(minText + 2, Math.min(small ? 24 : 32, room / perEm(c.label, 850)));
-      const nameY = y + pad + tagSize + nameSize * .95;
-      lettering(x + pad, nameY, c.label, nameSize, 850, ink, room);
-      const span = start + '분 → ' + (start + c.minutes) + '분';
-      const spanSize = small ? 18 : isNow ? 20 : 16;
-      if (room / perEm(span, 550) >= spanSize) lettering(x + pad, nameY + spanSize * 1.6, span, spanSize, 550, ink);
-      const top = nameY + spanSize * 2.2 - y;
-      if (isNow) {
-        const size = Math.min((bh - top - pad) / .74, room / (perEm(String(c.minutes), 900) + .5 * perEm(unit, 850) + .03));
-        const nx = x + pad - size * .04;
-        const num = lettering(nx, end - pad * .8, String(c.minutes), size, 900, ink);
-        lettering(nx + num.getComputedTextLength() + size * .03, end - pad * .8, unit, size * .3, 850, ink);
-      } else {
-        const label = c.minutes + unit;
-        const size = Math.max(minText + 6, Math.min((bh - top - pad) / .74, room / perEm(label, 850), small ? 44 : 76));
-        lettering(x + pad, end - pad, label, size, 850, ink, room);
+    // 표 열
+    const ordX = colX(0), labX = colX(1);
+    const startR = small ? null : colX(2) + colW;
+    const minR = colX(small ? 4 : 3) + colW;
+    const gx0 = colX(5), gx1 = w - M;
+    const tStep = niceStep(total, small ? 3 : 6);
+    const axMax = Math.ceil(total / tStep) * tStep;
+    const gx = m => gx0 + m / axMax * (gx1 - gx0);
+
+    const Lh = labelY + (small ? 40 : 56);
+    const rowH = Math.min(small ? 44 : 64, (by1 - Lh) / (n + 1));
+    const hdY = Lh - rowH * .35;
+    text(ordX, hdY, '순서', T, 400, 'muted');
+    text(labX, hdY, '장', T, 400, 'muted');
+    if (startR) text(startR, hdY, '시작', T, 400, 'muted', {anchor:'end'});
+    text(minR, hdY, '시간', T, 400, 'muted', {anchor:'end'});
+    for (let v = 0; v <= axMax + 1e-9; v += tStep) {
+      const last = v + tStep > axMax + 1e-9;
+      text(gx(v), hdY, fmt(v) + (last ? unit : ''), T, 400, 'muted', {anchor:v === 0 ? 'start' : last ? 'end' : 'middle'});
+      line(gx(v), Lh, gx(v), Lh + n * rowH, 'hair', 1);
+    }
+    line(M, Lh, w - M, Lh, 'ink', 1);
+
+    // 장마다 한 줄: 지난 장 회색 채움, 지금 장 강조 채움, 남은 장 윤곽
+    let acc = 0;
+    const barH = small ? 12 : 14;
+    chs.forEach((c, i) => {
+      const top = Lh + i * rowH, base = top + rowH * .66;
+      const now = i === nowI;
+      text(ordX, base, String(i + 1).padStart(2, '0'), T, 400, 'muted');
+      const lw = text(labX, base, c.label, T, now ? 800 : 400, 'ink', {max:minR - labX - T * 4}).getComputedTextLength();
+      if (now && data.nowLabel) text(labX + lw + T * .5, base, data.nowLabel, T, 400, 'muted');
+      if (startR) text(startR, base, clock(acc), T, 400, 'ink', {anchor:'end'});
+      text(minR, base, fmt(c.minutes) + unit, T, now ? 800 : 400, 'ink', {anchor:'end'});
+      const bx = gx(acc), bw = gx(acc + +c.minutes) - bx, by = top + rowH / 2 - barH / 2;
+      bar(bx, by, bw, barH, now ? 'accent' : i < nowI ? 'hair' : null);
+      if (now) {
+        const note = '전체의 ' + pctText(100 * c.minutes / total) + '%';
+        const nw = measure(note, T, 400);
+        if (bx + bw + T * .6 + nw <= gx1) text(bx + bw + T * .6, base, note, T, 400, 'ink');
+        else if (bx - T * .6 - nw >= gx0) text(bx - T * .6, base, note, T, 400, 'ink', {anchor:'end'});
       }
-      start += c.minutes;
+      if (i < n - 1) line(M, top + rowH, w - M, top + rowH, 'hair', 1);
+      acc += +c.minutes;
     });
+    const endY = Lh + n * rowH;
+    line(M, endY, w - M, endY, 'ink', 1);
+    const totY = endY + rowH * .66;
+    text(labX, totY, '합계', T, 800, 'ink');
+    text(minR, totY, fmt(total) + unit, T, 800, 'ink', {anchor:'end'});
 
-    if (!bare) lettering(inset, h - 14, data.note, small ? 18 : 15, 500, 'var(--muted)', w - 2 * inset);
     document.querySelector('#summary').textContent = [...art.querySelectorAll('text')].map(el => el.textContent).join(' · ');
   }
   addEventListener('resize', draw);
   addEventListener('hashchange', draw);
   draw();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
 })();
 </script>
 </body>

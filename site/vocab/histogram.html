@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<script>(function(){var l='ko';try{var q=new URLSearchParams(location.search).get('lang');if(q==='ko'||q==='en'){l=q;localStorage.setItem('av-lang',q)}else if(localStorage.getItem('av-lang')==='en')l='en'}catch(e){}document.documentElement.dataset.lang=l;document.documentElement.lang=l})()</script>
+<title>히스토그램 · Awesome AI Infographics</title><meta name="description" content="연속 값의 범위를 같은 폭 구간으로 나누고 구간마다 속한 개수를 서로 붙은 막대로 세운 차트">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/site.css">
+</head><body>
+<a class="skip" href="#main"><span lang="ko">본문으로</span><span lang="en">Skip to content</span></a>
+<header class="top"><div class="wrap topin">
+<a class="brand" href="../index.html"><span class="gn" aria-label="GNWORKS"><i aria-hidden="true"></i>GNWORKS</span><span class="bname">AWESOME AI INFOGRAPHICS</span></a>
+<nav aria-label="사이트"><a href="../pieces.html"><span lang="ko">조각</span><span lang="en">Pieces</span></a><a href="../recipes.html"><span lang="ko">조합</span><span lang="en">Recipes</span></a><a href="../layouts.html"><span lang="ko">배치</span><span lang="en">Layouts</span></a><a href="../examples.html"><span lang="ko">예시</span><span lang="en">Examples</span></a><a href="../vocab.html" class="on" aria-current="page"><span lang="ko">사전</span><span lang="en">Dictionary</span></a><a href="../index.html#routes"><span lang="ko">장표 루트</span><span lang="en">Routes</span></a><a href="../for-agents.html"><span lang="ko">에이전트용 안내</span><span lang="en">For agents</span></a></nav><button class="lang" type="button" aria-label="언어 전환 / language"></button>
+</div></header>
+<main id="main">
+<div class="wrap">
+<p class="crumb"><a href="../vocab.html"><span lang="ko">사전</span><span lang="en">Dictionary</span></a> / <a href="../vocab.html#g-8">분포</a></p>
+<header class="dhead"><h1>히스토그램</h1><p class="sub"><span>Histogram</span><code>histogram</code></p><p class="one-big">연속 값의 범위를 같은 폭 구간으로 나누고 구간마다 속한 개수를 서로 붙은 막대로 세운 차트</p></header>
+<section class="rows vrows">
+<div class="r"><div class="k"><span lang="ko">다른 이름</span><span lang="en">Other names</span></div><div><p>도수분포 막대 · 도수분포도 · Column histogram · Line histogram · Frequency histogram</p></div></div>
+
+<div class="r"><div class="k"><span lang="ko">전하는 말</span><span lang="en">What it says</span></div><div><p>값들이 어느 범위에 몰리고 어디까지 퍼지며 꼬리가 어느 쪽으로 긴지</p></div></div>
+<div class="r"><div class="k"><span lang="ko">시각 부호화</span><span lang="en">Encoding</span></div><div><div class="tbl vtbl"><table><thead><tr><th><span lang="ko">시각 채널</span><span lang="en">Channel</span></th><th><span lang="ko">나타내는 것</span><span lang="en">Means</span></th></tr></thead><tbody><tr><td>막대 가로 위치와 폭</td><td>값 구간</td></tr><tr><td>막대 높이</td><td>그 구간에 든 개수나 비율</td></tr><tr><td>막대 사이 붙음</td><td>구간이 끊김 없이 이어진 연속 값</td></tr></tbody></table></div></div></div>
+<div class="r"><div class="k"><span lang="ko">데이터</span><span lang="en">Data</span></div><div><p>수치 변수 1개, 관측 50개 이상이 좋음. 구간 10-30개</p></div></div>
+<div class="r"><div class="k"><span lang="ko">쓸 때</span><span lang="en">Use when</span></div><div><ul class="vl"><li>고객 1회 주문 금액이 어느 금액대에 몰리는지 보일 때</li><li>콜센터 응대 시간 분포에서 오래 걸리는 꼬리 구간을 보일 때</li><li>모델 예측 점수 분포가 봉우리 둘로 갈리는지 확인할 때</li></ul></div></div>
+<div class="r"><div class="k"><span lang="ko">피할 때와 대안</span><span lang="en">Avoid when</span></div><div><ul class="vl"><li>여러 집단의 분포를 나란히 비교할 때<span class="alt"><span lang="ko">대안</span><span lang="en">Instead</span> <a href="../vocab/boxplot.html">박스 플롯</a></span></li><li>관측이 20개 안팎일 때<span class="alt"><span lang="ko">대안</span><span lang="en">Instead</span> <a href="../vocab/strip-plot.html">스트립 플롯</a></span></li><li>값이 수치가 아니라 범주일 때<span class="alt"><span lang="ko">대안</span><span lang="en">Instead</span> <a href="../vocab/bar-vertical.html">세로 막대 그래프</a></span></li></ul></div></div>
+<div class="r"><div class="k"><span lang="ko">유리한 점</span><span lang="en">Strengths</span></div><div><ul class="vl"><li>봉우리 수, 치우침, 비어 있는 구간 같은 분포 모양이 그대로 보임</li><li>개수 막대라 통계를 모르는 독자도 읽음</li></ul></div></div>
+<div class="r"><div class="k"><span lang="ko">흔한 잘못</span><span lang="en">Pitfalls</span></div><div><ul class="vl"><li>구간 폭에 따라 모양이 크게 바뀌는데 한 가지 폭만 보고 결론 냄</li><li>막대 사이를 띄워 범주 막대 그래프처럼 그림</li><li>세로축을 0이 아닌 값에서 시작함</li></ul></div></div>
+<div class="r"><div class="k"><span lang="ko">표현법</span><span lang="en">Expression</span></div><div><ul class="vl"><li>막대 사이 간격 없이 붙여 그림</li><li>구간 경계 값을 가로축 눈금에 적음</li><li>평균이나 중앙값을 세로 기준선 하나로 표시</li><li>구간 폭을 각주에 밝힘</li></ul></div></div>
+<div class="r"><div class="k"><span lang="ko">부위</span><span lang="en">Parts</span></div><div><div class="tags vtags"><span>구간(계급)</span><span>도수 막대</span><span>가로축(값)</span><span>세로축(도수)</span><span>기준선</span></div></div></div>
+</section>
+<section class="vpieces" aria-labelledby="h-vp"><h2 class="sh" id="h-vp"><span lang="ko">이 종류의 조각</span><span lang="en">Pieces of this type</span></h2><div class="vp"><p class="k"><span lang="ko">대표 종류</span><span lang="en">Main type</span> 4</p><div class="plist"><a class="pt" href="../piece/histogram-threshold-tail.html"><div class="frame sm"><img src="../../pieces/histogram-threshold-tail/thumb.png" alt="" loading="lazy" decoding="async"></div><span class="cap">기준선 넘은 꼬리 구간 강조</span><code>histogram-threshold-tail</code></a><a class="pt" href="../piece/oss-plot-histogram.html"><div class="frame sm"><img src="../../pieces/oss-plot-histogram/thumb.png" alt="" loading="lazy" decoding="async"></div><span class="cap">구간 나눔 히스토그램</span><code>oss-plot-histogram</code></a><a class="pt" href="../piece/unit-dot-histogram.html"><div class="frame sm"><img src="../../pieces/unit-dot-histogram/thumb.png" alt="" loading="lazy" decoding="async"></div><span class="cap">점 쌓은 히스토그램</span><code>unit-dot-histogram</code></a><a class="pt" href="../piece/histogram-median.html"><div class="frame sm"><img src="../../pieces/histogram-median/thumb.png" alt="" loading="lazy" decoding="async"></div><span class="cap">중앙값 구간 강조 히스토그램</span><code>histogram-median</code></a></div></div><div class="vp"><p class="k"><span lang="ko">부 종류</span><span lang="en">Secondary type</span> 1</p><div class="plist"><a class="pt" href="../piece/joint-scatter-marginals.html"><div class="frame sm"><img src="../../pieces/joint-scatter-marginals/thumb.png" alt="" loading="lazy" decoding="async"></div><span class="cap">산점도와 위·옆 분포</span><code>joint-scatter-marginals</code></a></div></div></section>
+<div class="vend"></div>
+</div>
+</main>
+<footer class="foot"><div class="wrap footin"><span>awesome-ai-infographics</span><span class="fl"><a href="../../index/lite.json">index/lite.json</a><a href="../../index/routes.json">index/routes.json</a><a href="../../index.json">index.json</a></span></div></footer>
+<script src="../assets/app.js"></script>
+</body></html>

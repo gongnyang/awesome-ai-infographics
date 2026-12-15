@@ -1,0 +1,35 @@
+{
+  "slug": "base-five-forces",
+  "type": "five-forces",
+  "family": "infographic",
+  "kind": "5 Forces",
+  "ko": "5 Forces",
+  "en": "Porter five forces",
+  "aliases": [
+    "5 포스",
+    "산업 구조 분석",
+    "Porter five forces"
+  ],
+  "oneLiner": "기존 업체 간 경쟁을 중심에 두고 진입자와 대체재의 위협, 공급자와 구매자의 교섭력을 배치한다.",
+  "answers": [
+    "개념 비교"
+  ],
+  "expression": [
+    "중앙의 기존 경쟁",
+    "주변의 네 경쟁 요인"
+  ],
+  "dataShape": "kicker, title, note, rows: [요인, 사례] 다섯 행(진입, 공급, 구매, 대체, 기존 경쟁)",
+  "useWhen": "한 산업의 수익성에 영향을 주는 경쟁 요인을 살필 때",
+  "avoid": "개별 기업의 내부 역량과 외부 환경을 나눌 때는 SWOT 분석 사용",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": "SVG 직접 작성"
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "engine": "svg",
+  "themes": []
+}

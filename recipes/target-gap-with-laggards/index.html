@@ -4,22 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>목표 대비와 뒤처진 항목 · target-gap-with-laggards</title>
+<script>(function(){var q=new URLSearchParams(location.search),h=document.documentElement;['embed','bare','static'].forEach(function(k){if(q.get(k)==='1')h.setAttribute('data-'+k,'');});var t=q.get('theme');if(t)h.setAttribute('data-theme',t);})();</script>
 <style>
-  /* 색은 kit/themes/fintech.css 변수 값을 옮겨 씀 */
   :root {
-    --bg: #F6F9FC;
+    --bg: #F4F4F2;
     --panel: #FFFFFF;
-    --ink: #0A2540;
-    --muted: #5E6E84;
-    --label: #425466;
-    --mark: #C9D4E3;
-    --good: #0E8A5F;
-    --bad: #DF1B41;
-    --panel-shadow: 0 12px 28px -14px rgba(50, 50, 93, .18), 0 0 0 1px rgba(10, 37, 64, .06);
+    --ink: #111111;
+    --muted: #6B6B6B;
+    --label: #3A3A3A;
+    --mark: #D9D9D9;
+    --good: #3A3A3A;
+    --bad: #6B6B6B;
+    --panel-shadow: 0 12px 28px -14px rgba(0, 0, 0, .18), 0 0 0 1px rgba(0, 0, 0, .06);
     --title-weight: 300;
     --em-weight: 500;
     --font: "Pretendard Variable", "Pretendard", "Noto Sans CJK KR", system-ui, sans-serif;
+    --accent: #111111;
+    --hair: #D9D9D9;
   }
+  html[data-theme="blue"] { --bg: #F6F9FC; --ink: #0A2540; --muted: #5E6E84; --hair: #D3DCE8; --accent: #1F4FE0; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { height: 100%; overflow: hidden; background: var(--bg); }
   body { font-family: var(--font); color: var(--ink); -webkit-font-smoothing: antialiased; }
@@ -76,30 +79,30 @@
   "theme": "fintech",
   "tokens": {
     "main": {
-      "--bg": "#FFFFFF"
+      "--bg": "#F4F4F2"
     },
     "support": {
-      "--bg": "#FFFFFF",
+      "--bg": "#F4F4F2",
       "--focus-style": "solid",
-      "--mark-focus": "#5E6E84",
+      "--mark-focus": "#6B6B6B",
       "--focus-shadow": "none",
-      "--focus-1": "#5E6E84",
-      "--focus-2": "#5E6E84",
-      "--focus-3": "#5E6E84",
-      "--focus-4": "#5E6E84",
-      "--focus-5": "#5E6E84",
+      "--focus-1": "#6B6B6B",
+      "--focus-2": "#6B6B6B",
+      "--focus-3": "#6B6B6B",
+      "--focus-4": "#6B6B6B",
+      "--focus-5": "#6B6B6B",
       "--focus-o1": "transparent",
       "--focus-o2": "transparent",
-      "--focus-soft": "#E3E9F1",
+      "--focus-soft": "#ECECEC",
       "--panel-shadow": "none",
-      "--accent": "#5E6E84"
+      "--accent": "#111111"
     },
     "legacy": {
-      "--bg": "#FFFFFF",
-      "--ink": "#0A2540",
-      "--muted": "#5E6E84",
-      "--accent": "#5E6E84",
-      "--accent-2": "#5E6E84"
+      "--bg": "#F4F4F2",
+      "--ink": "#111111",
+      "--muted": "#6B6B6B",
+      "--accent": "#111111",
+      "--accent-2": "#3A3A3A"
     }
   },
   "slots": {
@@ -224,6 +227,24 @@
 }
 </script>
 <script>
+function pieceURL(slug, query, data, primary) {
+  const palette = getComputedStyle(document.documentElement);
+  const color = name => palette.getPropertyValue(name).trim();
+  const focus = primary ? color('--accent') : '#6B6B6B';
+  const tokens = { ...data.tokens, '--bg': color('--bg'), '--ink': color('--ink'),
+    '--muted': color('--muted'), '--hair': color('--hair'), '--accent': focus,
+    '--accent-2': '#3A3A3A', '--mark-focus': focus, '--line-focus': focus,
+    '--focus-style': 'solid', '--on-focus': '#FFFFFF', '--on-focus-hi': '#FFFFFF',
+    '--good': '#3A3A3A', '--bad': '#6B6B6B',
+    '--mark-fill': '#A3A3A3', '--mark-s1': '#3A3A3A', '--mark-s2': '#6B6B6B',
+    '--mark-s3': '#A3A3A3', '--mark-s4': '#D9D9D9', '--mark-s5': '#ECECEA',
+    '--on-s1': '#FFFFFF', '--on-s2': '#FFFFFF', '--on-s3': '#111111' };
+  const params = new URLSearchParams(query);
+  params.set('theme', primary && document.documentElement.dataset.theme === 'blue' ? 'blue' : 'fintech');
+  return '../../pieces/' + slug + '/index.html?' + params + '#data=' +
+    encodeURIComponent(JSON.stringify({ ...data, tokens }));
+}
+
   // 권역 합 = 전사 누적, 모자란 몫 합 = 띠 합
   (() => {
     const D = JSON.parse(document.getElementById('data').textContent);
@@ -246,7 +267,7 @@
       const s = D.slots[slot];
       if (!s) return;
       const data = Object.assign({ tokens: D.tokens[s.tone] }, s.data);
-      f.src = '../../pieces/' + s.piece + '/index.html?embed=1&bare=1&static=1&theme=' + D.theme + '#data=' + encodeURIComponent(JSON.stringify(data));
+      f.src = pieceURL(s.piece, 'embed=1&bare=1&static=1', data, slot === 'hero');
     });
     // 무대 1280x720을 창에 맞춰 비율 유지로 늘림
     const stage = document.querySelector('.stage');

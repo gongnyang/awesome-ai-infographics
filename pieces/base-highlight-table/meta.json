@@ -1,0 +1,35 @@
+{
+  "slug": "base-highlight-table",
+  "type": "highlight-table",
+  "family": "chart",
+  "kind": "강조 표",
+  "ko": "강조 표",
+  "en": "Highlight table",
+  "aliases": [
+    "조건부 서식 표",
+    "색칠 표",
+    "Highlight table"
+  ],
+  "oneLiner": "접수 건수를 셀에 적고 같은 척도로 명도를 매긴다.",
+  "answers": [
+    "비교"
+  ],
+  "expression": [
+    "값에 따른 셀 명도",
+    "셀 안의 수치"
+  ],
+  "dataShape": "kicker, title, note, columns: 요일[], rows: [창구, 요일별 건수...][]",
+  "useWhen": "행과 열에서 값이 몰리는 곳과 정확한 수치를 함께 읽을 때",
+  "avoid": "한 항목의 연속된 변화를 볼 때는 선 차트 사용",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": "SVG 직접 작성"
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "engine": "svg",
+  "themes": []
+}

@@ -5,13 +5,10 @@
     "route": "dashboard",
     "ko": "제조사 재무팀 월 예산 집행 대시보드",
     "en": "Manufacturer finance team monthly budget execution dashboard",
-    "oneLiner": "가상 자동차 부품 제조사 재무팀의 11월 예산 집행 화면. 결론 제목과 기간·누계·부문 필터 아래 지표 띠 5칸(11월 집행액, 누계 집행액, 누계 집행률, 미달 부서, 남은 예산, 계획 대비 1줄과 스파크)을 두고, 계획 윤곽 위 부서별 누계 실적 막대를 주인공으로 미달이 가장 큰 설비투자를 진분홍 면으로, 부서별 누계 집행률 11개월 흐름 표를 차분 모드 보조로 둔 흰 판 보도 그래픽 화면.",
-    "theme": "news",
+    "oneLiner": "가상 자동차 부품 제조사 재무팀의 11월 비용 예산 통제 화면. 머리에 결론 제목, 갱신 시각·원장 마감·예산 버전·통화 단위, 드롭다운 필터 6개를 두고, 당월·누계·연간 숫자 줄(실적·예산·차이·집행률), 월별 실적 채움과 예산 윤곽과 12월 전망 빗금 막대 아래 같은 x축 차이 막대, 계정별 누계 차이 다리 그림, 비용센터 7곳의 당월·누계·연간 실무 표를 흑백으로 놓음. 예산 초과는 검정 채움과 +, 예산 이내는 회색과 −. ?theme=blue 면 당월 실적 막대 1곳만 블루.",
+    "theme": "mono",
     "uses": {
-      "pieces": [
-        "bar-overlap-prior-period",
-        "spark-table-metrics"
-      ],
+      "pieces": [],
       "layouts": [],
       "recipes": []
     },
@@ -26,14 +23,10 @@
     "route": "dashboard",
     "ko": "구독 앱 마케팅팀 월간 유입·전환 대시보드",
     "en": "Subscription app marketing monthly acquisition dashboard",
-    "oneLiner": "가상 구독 앱 마케팅팀의 2026년 11월 화면. 결론 제목과 기간·채널·기기 필터 아래 지표별 세로 열 3개(신규 설치, 유료 전환율, CAC)를 같은 폭으로 세우고, 열마다 머리 숫자와 작년 대비 1줄, 12개월 막대 스파크, 올해·작년 겹침 선, 채널별 롤리팝을 같은 자리에 둠. CAC 열만 빛나는 강조로 세우고, 나머지 칸은 차분 모드로 낮춤. 아래 줄에 11월 전환 단계 세로 단 깔때기와 채널별 월 광고비·예산 대비 표를 둔 발광 다크 화면.",
-    "theme": "glow",
+    "oneLiner": "가상 구독 앱 마케팅팀의 2026년 11월 채널 성과 화면. 머리에 결론 제목, 기준 기간·데이터 기준·갱신 시각·귀속 기준, 드롭다운 필터 6개를 두고, 광고비에서 설치·가입·체험·유료 구독·CAC까지 단계 순 숫자 줄(예산·목표·전월·작년 대비), 전체와 채널 5개의 월 CAC 작은 그림 여러 개(한 축척, 목표 점선, 작년 눈금), 광고비 몫 대 유료 고객 몫 기울기 그림, 채널별 광고비·유입·전환·CAC 실무 표를 흑백으로 놓음. 목표 초과와 몫 손실은 검정·▲, 나머지는 회색. ?theme=blue 면 숏폼 광고 선 1곳만 블루.",
+    "theme": "mono",
     "uses": {
-      "pieces": [
-        "line-yoy-overlay",
-        "lollipop-many-categories",
-        "funnel-stage-bars"
-      ],
+      "pieces": [],
       "layouts": [],
       "recipes": []
     },
@@ -48,13 +41,10 @@
     "route": "dashboard",
     "ko": "물류 운영 주간 성적표 대시보드",
     "en": "Logistics operations weekly scorecard dashboard",
-    "oneLiner": "가상 물류 회사 운영팀이 매주 보는 흰 지면 성적표. 입고·보관·출고·배송 4개 영역을 한 줄씩 처리량, 핵심 지표, 품질, 12주 추이로 견주고, 목표에 못 미친 배송 정시율을 일별 관리도와 늦은 배송 원인 파레토로 이어서 짚음.",
-    "theme": "news",
+    "oneLiner": "가상 물류회사 물류운영팀이 매주 보는 흑백 성적표. 머리에 기준 기간·갱신 시각과 드롭다운 필터 6개, OTIF·OT·IF·출고·실패·리드타임 지표 줄, 4주 일별 출고와 OTIF 목표 대비 차이, 운송사별 OTIF, 노선별 실적·목표·차이 표, 실패 사유를 한 화면에 둠. 그림은 조각 대신 파일 안 SVG로 그림.",
+    "theme": "fintech",
     "uses": {
-      "pieces": [
-        "line-control-band",
-        "pareto-cumulative"
-      ],
+      "pieces": [],
       "layouts": [],
       "recipes": []
     },
@@ -69,15 +59,10 @@
     "route": "dashboard",
     "ko": "인사팀 분기 인력 현황 대시보드",
     "en": "People team quarterly workforce dashboard",
-    "oneLiner": "가상 IT 회사 인사팀의 분기 인력 화면. 왼쪽 세로 지표 띠 5칸(재직, 입사, 퇴사, 연환산 이직률, 채용 소요일, 각 칸 비교 1줄과 8분기 스파크) 옆에 2025년 대비 월별 퇴사 묶은 막대를 주인공으로 두고, 근속 구간 × 부서 퇴사 히트맵, 부서별 8분기 퇴사 표, 부서별 채용 계획 달성률로 개발 부문 1-3년차 이탈을 받침.",
-    "theme": "fintech",
+    "oneLiner": "가상 IT 회사 인사팀이 분기마다 보는 흑백 인력 화면. 머리에 결론 제목, 기준 기간·인원 기준·갱신 시각과 드롭다운 필터 6개를 두고, 연환산 이직률·퇴사·1-3년차 퇴사·입사·재직·채용 소요일 지표 줄, 24개월 월별 입사(위)·퇴사(아래) 막대와 같은 x축의 분기 연환산 이직률·목표 점선, 근속 구간별 퇴사 비중 막대와 재직 비중 눈금, 팀 10곳의 인원 변동·이직률 목표 대비 차이·퇴사 근속 표, 팀별 입사 채움 막대와 채용 계획 윤곽을 한 화면에 놓음. 목표 초과와 계획 미달은 검정 채움과 ▲▼. ?theme=blue 면 이직률 지표 칸 1곳만 블루. 그림은 조각 대신 파일 안 SVG.",
+    "theme": "mono",
     "uses": {
-      "pieces": [
-        "bar-grouped-series",
-        "heatmap-category-matrix",
-        "spark-table-metrics",
-        "bar-progress-to-target"
-      ],
+      "pieces": [],
       "layouts": [],
       "recipes": []
     },
@@ -92,18 +77,11 @@
     "route": "dashboard",
     "ko": "B2B 소프트웨어 영업팀 분기 대시보드",
     "en": "B2B software sales team quarterly dashboard",
-    "oneLiner": "가상 B2B 소프트웨어 회사 영업팀의 3분기 화면. 결론 제목과 기간·부문 필터 아래 지표 띠 4칸(신규 계약액, 계약 건수, 평균 계약액, 성사율, 전년 동기 비교와 6분기 막대)을 두고, 누적 실적 대 연간 계획 선을 주인공으로, 부문별 전년 대비 막대, 영업 단계 세로 단 깔때기, 운영 지표 6분기 표를 차분 모드 보조로 둔 흰 판 핀테크 화면.",
-    "theme": "fintech",
+    "oneLiner": "가상 B2B 소프트웨어 회사 영업본부의 4분기 파이프라인 리뷰 화면, 12월 14일 기준. 머리에 결론 제목, CRM 기준 시각·갱신·남은 일수와 드롭다운 필터 6개를 두고, 분기 목표 대비 계약 완료 채움·확정 예상 빗금·가능 윤곽·목표 눈금 막대와 커버리지·계약 건수·성사율·영업 주기 숫자 줄, 영업팀 5곳의 목표·완료·확정·예측·차이 실무 표(칸 안 같은 막대), 단계별 전환율 대 지난 4개 분기 평균 눈금, 주별 계약 완료와 남은 3주 마감 예정 막대와 목표까지 필요한 주당 금액 점선, 12월 마감 예정 기회 14건 표(연기 횟수·단계 체류일)를 흑백으로 놓음. 미달은 검정 채움·굵은 글씨·▼. ?theme=blue 면 예측 차이 숫자 1곳만 블루.",
+    "theme": "mono",
     "uses": {
-      "pieces": [
-        "line-actual-vs-plan",
-        "bar-overlap-prior-period",
-        "funnel-stage-bars",
-        "spark-table-metrics"
-      ],
-      "layouts": [
-        "dash-kpi-main-side"
-      ],
+      "pieces": [],
+      "layouts": [],
       "recipes": []
     },
     "files": {
@@ -114,20 +92,15 @@
   {
     "slug": "dashboard-support-queue",
     "kind": "dashboard",
-    "ko": "고객지원 오늘의 문의 흐름 대시보드",
+    "route": "dashboard",
+    "ko": "고객지원 일일 대기열과 처리량 대시보드",
     "en": "Support queue daily dashboard",
-    "oneLiner": "가상 구독 서비스 고객지원팀이 매일 보는 어두운 운영 화면. 결론 문장과 KPI 줄 아래 문의 흐름 생키를 주인공으로 두고 분류별 해결률, 첫 응답 시간 분포, 시간대별 접수량을 보조로 둠.",
+    "oneLiner": "가상 구독 서비스 회사 고객지원팀이 하루 마감에 보는 흑백 대기열 화면. 머리에 결론 제목, 기준 시간·갱신 시각·비교일과 드롭다운 필터 6개, 미결·접수·처리·첫 응답 대기·첫 응답 전 대기·시간당 처리 지표 줄을 두고, 시간대별 접수·처리 막대 아래 같은 x축으로 시간대 끝 미결 막대와 전주 같은 요일 선, 첫 응답 대기 시간 분포(중앙값·P90 기준선, 전주 선), 상담원 12명의 시간당 처리 실적·목표·차이 표, 문의 분류·접수 경로별 이월·접수·처리·미결 표와 미결 경과 시간 막대를 한 화면에 놓음. 미결이 늘어난 시간대와 목표 미달은 검정 채움과 ▼. ?theme=blue 면 미결이 늘어난 시간대 막대만 블루. 그림은 조각 대신 파일 안 SVG.",
+    "theme": "mono",
     "uses": {
-      "pieces": [
-        "sankey-three-stage",
-        "bullet-target-progress",
-        "histogram-median",
-        "line-annotated-event"
-      ],
+      "pieces": [],
       "recipes": [],
-      "layouts": [
-        "dash-two-by-two-lead"
-      ]
+      "layouts": []
     },
     "files": {
       "html": "examples/dashboard-support-queue/index.html",
@@ -138,17 +111,12 @@
     "slug": "dashboard-support-sla",
     "kind": "dashboard",
     "route": "dashboard",
-    "ko": "쇼핑몰 고객센터 주간 응답 기한 대시보드",
+    "ko": "쇼핑몰 고객센터 주간 SLA 대시보드",
     "en": "E-commerce support weekly SLA dashboard",
-    "oneLiner": "가상 쇼핑몰 고객센터의 한 주 첫 응답 기한(4시간)을 보는 발광 다크 화면. 결론 제목과 필터 칩, 전주 대비와 8주 스파크가 붙은 지표 띠 5칸 아래 기한선이 그어진 첫 응답 시간 분포를 주인공으로 두고, 요일·시각별 기한 넘김 히트맵, 문의 유형 트리맵, 접수 경로별 준수율 8주 표로 어디서 넘겼는지 따라감.",
-    "theme": "glow",
+    "oneLiner": "가상 쇼핑몰 고객센터의 한 주 SLA를 보는 흑백 실무 화면. 결론 제목, 기준·갱신 시각, 드롭다운 필터 6개, 첫 응답·해결 준수율과 목표·차이·위반 건 숫자 줄 아래 12주 준수율 추이와 목표선, 접수 요일별 첫 응답 위반, 등급·채널별 준수율 점 그림, 초과 시간 긴 순 위반 건 표를 둠.",
+    "theme": "mono",
     "uses": {
-      "pieces": [
-        "histogram-threshold-tail",
-        "heatmap-category-matrix",
-        "treemap-flat",
-        "spark-table-metrics"
-      ],
+      "pieces": [],
       "layouts": [],
       "recipes": []
     },

@@ -1,0 +1,35 @@
+{
+  "slug": "base-word-cloud",
+  "type": "word-cloud",
+  "kind": "워드 클라우드",
+  "family": "chart",
+  "ko": "독서 모임 후기에서 자주 나온 단어",
+  "en": "Word cloud",
+  "aliases": [
+    "단어 구름",
+    "태그 클라우드",
+    "Word cloud"
+  ],
+  "oneLiner": "자주 등장하는 단어를 큰 글씨로 배치한 단어 구름",
+  "answers": [
+    "비교"
+  ],
+  "expression": [
+    "빈도별 글자 크기",
+    "단어 밀집 배치"
+  ],
+  "dataShape": "words: [단어, 언급 횟수, 가로 위치, 기준선 높이] 배열",
+  "useWhen": "후기에 반복해서 등장하는 주제를 훑어볼 때",
+  "avoid": "횟수 차이와 순위가 중요하면 정렬 막대 사용",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": "SVG 기본형 직접 구현"
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "engine": "svg",
+  "themes": []
+}

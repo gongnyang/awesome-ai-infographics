@@ -1,24 +1,26 @@
 {
   "slug": "block-split-two",
   "id": "P062",
-  "ko": "판을 두 몫으로 가른 블록",
-  "en": "Two-way share poster",
+  "ko": "두 몫의 비율 띠와 띠 아래 두 숫자",
+  "en": "Two-way share band with paired figures",
   "kind": "비율 막대(한 줄)",
   "answers": [
     "구성",
-    "단일 수치"
+    "비교"
   ],
   "expression": [
     "큰 숫자",
-    "한 곳 강조"
+    "기준선",
+    "채움과 윤곽",
+    "직접 라벨"
   ],
   "shape": "part-whole",
   "domain": "it",
-  "focus_device": "노랑 블록의 넓이",
-  "dataShape": "{title,kicker,note,unit,rows:[{label,value}] 2개} · 양수 건수, 첫 항목 강조",
-  "oneLiner": "두 처리 방식의 건수를 판 너비로 나누고 첫 몫을 크게 새긴다.",
-  "useWhen": "두 경로 중 한쪽이 차지하는 비율이 결론일 때",
-  "avoid": "항목이 3~6개면 block-columns-share 사용",
+  "focus_device": "비율 띠의 채운 칸과 절반 기준선에서 칸 끝까지의 치수선, 칸 시작선 아래 두 숫자",
+  "dataShape": "{title,kicker,note,chartTitle?,period?,unit,mark?,markLabel?,rows:[{label,value}] 2개} · 양수 건수, 첫 항목 강조. mark는 % 기준선",
+  "oneLiner": "0~100% 비율 띠를 판 전체 폭에 두 몫으로 나누고 기준선과의 차이를 치수선으로 표시한 뒤 각 칸 시작선 아래에 두 비중을 숫자로 둔다.",
+  "useWhen": "두 경로 중 한쪽이 절반 같은 기준을 넘었다는 것이 결론일 때",
+  "avoid": "항목이 3~6개면 block-columns-share 사용, 두 값이 비율이 아니라 전후 값이면 block-before-after-halves 사용",
   "track": "block",
   "family": "chart",
   "motion": "none",

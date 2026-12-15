@@ -1,21 +1,24 @@
 {
   "slug": "block-bridge-steps",
   "id": "P024",
-  "ko": "시작·끝 블록 사이 증감 계단",
-  "en": "Block bridge steps",
+  "ko": "가로 브리지와 최대 요인 숫자",
+  "en": "Editorial horizontal bridge with the largest driver",
   "kind": "폭포",
   "answers": [
-    "편차"
+    "편차",
+    "단일 수치"
   ],
   "expression": [
     "큰 숫자",
-    "직접 라벨"
+    "한 곳 강조",
+    "직접 라벨",
+    "채움과 윤곽"
   ],
   "shape": "category-value",
   "domain": "finance",
-  "focus_device": "가장 크게 깎아낸 검정 블록",
-  "dataShape": "{title,kicker,note,unit,start:{label,value},steps:[{label,value}] 2~4개,end:{label}} · 끝값은 계산",
-  "oneLiner": "시작 금액에서 요인별 증감을 한 줄씩 깎고 더해 끝 금액까지 내려가는 계단을 막대 길이로 보인다.",
+  "focus_device": "브리지에서 채운 최대 요인 한 칸과 오른쪽 단의 그 증감 숫자",
+  "dataShape": "{title,kicker,note,chartTitle?,unit,start:{label,value},steps:[{label,value}] 2~4개,end:{label}} · 증감은 부호 있는 수, 끝값은 계산. 절댓값이 가장 큰 요인을 강조",
+  "oneLiner": "왼쪽에 시작값에서 요인별 증감을 한 줄씩 이어 끝값까지 가는 가로 브리지를 그리고 오른쪽 단에 가장 큰 요인의 증감을 숫자로 세운다.",
   "useWhen": "시작과 끝 사이를 2~4개 요인으로 나눠 가장 큰 요인을 짚을 때",
   "avoid": "요인이 5개 이상이면 waterfall-bridge 사용",
   "track": "block",

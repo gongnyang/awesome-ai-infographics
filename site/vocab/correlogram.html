@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<script>(function(){var l='ko';try{var q=new URLSearchParams(location.search).get('lang');if(q==='ko'||q==='en'){l=q;localStorage.setItem('av-lang',q)}else if(localStorage.getItem('av-lang')==='en')l='en'}catch(e){}document.documentElement.dataset.lang=l;document.documentElement.lang=l})()</script>
+<title>상관 행렬 · Awesome AI Infographics</title><meta name="description" content="변수 여러 개의 쌍마다 상관계수를 칸 색이나 원 크기로 나타내 정사각 행렬로 늘어놓은 차트">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/site.css">
+</head><body>
+<a class="skip" href="#main"><span lang="ko">본문으로</span><span lang="en">Skip to content</span></a>
+<header class="top"><div class="wrap topin">
+<a class="brand" href="../index.html"><span class="gn" aria-label="GNWORKS"><i aria-hidden="true"></i>GNWORKS</span><span class="bname">AWESOME AI INFOGRAPHICS</span></a>
+<nav aria-label="사이트"><a href="../pieces.html"><span lang="ko">조각</span><span lang="en">Pieces</span></a><a href="../recipes.html"><span lang="ko">조합</span><span lang="en">Recipes</span></a><a href="../layouts.html"><span lang="ko">배치</span><span lang="en">Layouts</span></a><a href="../examples.html"><span lang="ko">예시</span><span lang="en">Examples</span></a><a href="../vocab.html" class="on" aria-current="page"><span lang="ko">사전</span><span lang="en">Dictionary</span></a><a href="../index.html#routes"><span lang="ko">장표 루트</span><span lang="en">Routes</span></a><a href="../for-agents.html"><span lang="ko">에이전트용 안내</span><span lang="en">For agents</span></a></nav><button class="lang" type="button" aria-label="언어 전환 / language"></button>
+</div></header>
+<main id="main">
+<div class="wrap">
+<p class="crumb"><a href="../vocab.html"><span lang="ko">사전</span><span lang="en">Dictionary</span></a> / <a href="../vocab.html#g-4">관계</a></p>
+<header class="dhead"><h1>상관 행렬</h1><p class="sub"><span>Correlogram</span><code>correlogram</code></p><p class="one-big">변수 여러 개의 쌍마다 상관계수를 칸 색이나 원 크기로 나타내 정사각 행렬로 늘어놓은 차트</p></header>
+<section class="rows vrows">
+<div class="r"><div class="k"><span lang="ko">다른 이름</span><span lang="en">Other names</span></div><div><p>상관 행렬도 · 상관 히트맵 · 상관계수 히트맵 · 상관관계 행렬 · 상관관계 히트맵 · Correlation matrix · Correlation heatmap · Correlation plot</p></div></div>
+
+<div class="r"><div class="k"><span lang="ko">전하는 말</span><span lang="en">What it says</span></div><div><p>여러 변수 가운데 어떤 쌍이 함께 움직이고 어떤 쌍이 반대로 움직이는지</p></div></div>
+<div class="r"><div class="k"><span lang="ko">시각 부호화</span><span lang="en">Encoding</span></div><div><div class="tbl vtbl"><table><thead><tr><th><span lang="ko">시각 채널</span><span lang="en">Channel</span></th><th><span lang="ko">나타내는 것</span><span lang="en">Means</span></th></tr></thead><tbody><tr><td>칸 위치</td><td>두 변수의 쌍</td></tr><tr><td>색상</td><td>상관 방향(양과 음)</td></tr><tr><td>색 명도나 원 크기</td><td>상관의 세기</td></tr><tr><td>대각선 칸</td><td>자기 자신과의 상관(항상 1)</td></tr></tbody></table></div></div></div>
+<div class="r"><div class="k"><span lang="ko">데이터</span><span lang="en">Data</span></div><div><p>수치 변수 4-30개, 관측 30개 이상</p></div></div>
+<div class="r"><div class="k"><span lang="ko">쓸 때</span><span lang="en">Use when</span></div><div><ul class="vl"><li>모델에 넣을 특성끼리 너무 강하게 얽힌 쌍을 찾을 때</li><li>설문 문항 사이 연관을 보고 묶을 문항을 고를 때</li><li>주식 종목들의 수익률 상관으로 분산 투자 정도를 보일 때</li></ul></div></div>
+<div class="r"><div class="k"><span lang="ko">피할 때와 대안</span><span lang="en">Avoid when</span></div><div><ul class="vl"><li>관계가 곡선인지 군집인지 모양까지 봐야 할 때<span class="alt"><span lang="ko">대안</span><span lang="en">Instead</span> <a href="../vocab/splom.html">산점도 행렬</a></span></li><li>변수 쌍 하나만 볼 때<span class="alt"><span lang="ko">대안</span><span lang="en">Instead</span> <a href="../vocab/scatter.html">산점도</a></span></li></ul></div></div>
+<div class="r"><div class="k"><span lang="ko">유리한 점</span><span lang="en">Strengths</span></div><div><ul class="vl"><li>변수 수십 개의 쌍 관계를 판 하나에 담음</li><li>강하게 얽힌 변수 덩어리가 정렬 뒤 블록으로 보임</li></ul></div></div>
+<div class="r"><div class="k"><span lang="ko">흔한 잘못</span><span lang="en">Pitfalls</span></div><div><ul class="vl"><li>상관계수는 직선 관계만 재서 곡선 관계를 0에 가깝게 보이게 함</li><li>대칭 행렬의 위아래 같은 값을 두 번 그려 판이 붐빔</li></ul></div></div>
+<div class="r"><div class="k"><span lang="ko">표현법</span><span lang="en">Expression</span></div><div><ul class="vl"><li>아래 삼각형만 그림</li><li>0을 가운데로 한 양쪽 두 색 단계</li><li>변수를 군집 순으로 정렬</li><li>칸 안에 계수를 소수 둘째 자리까지 적음</li></ul></div></div>
+<div class="r"><div class="k"><span lang="ko">부위</span><span lang="en">Parts</span></div><div><div class="tags vtags"><span>상관 칸</span><span>대각선</span><span>변수 라벨</span><span>색 범례</span><span>계수 값</span></div></div></div>
+</section>
+<section class="vpieces" aria-labelledby="h-vp"><h2 class="sh" id="h-vp"><span lang="ko">이 종류의 조각</span><span lang="en">Pieces of this type</span></h2><div class="vp"><p class="k"><span lang="ko">대표 종류</span><span lang="en">Main type</span> 1</p><div class="plist"><a class="pt" href="../piece/correlogram-matrix.html"><div class="frame sm"><img src="../../pieces/correlogram-matrix/thumb.png" alt="" loading="lazy" decoding="async"></div><span class="cap">지표 쌍 상관 칸</span><code>correlogram-matrix</code></a></div></div></section>
+<div class="vend"></div>
+</div>
+</main>
+<footer class="foot"><div class="wrap footin"><span>awesome-ai-infographics</span><span class="fl"><a href="../../index/lite.json">index/lite.json</a><a href="../../index/routes.json">index/routes.json</a><a href="../../index.json">index.json</a></span></div></footer>
+<script src="../assets/app.js"></script>
+</body></html>

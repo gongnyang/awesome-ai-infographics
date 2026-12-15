@@ -1,0 +1,35 @@
+{
+  "slug": "base-tally",
+  "type": "tally",
+  "family": "chart",
+  "kind": "바를 정 자 집계",
+  "ko": "바를 정 자 집계",
+  "en": "Tally chart",
+  "aliases": [
+    "정(正) 자 세기",
+    "집계 표시",
+    "Tally chart"
+  ],
+  "oneLiner": "항목별 관찰 횟수를 바를 정 자의 획으로 기록하는 집계표",
+  "answers": [
+    "비교"
+  ],
+  "expression": [
+    "한 획당 한 건",
+    "다섯 획씩 묶기"
+  ],
+  "dataShape": "rows: [경로, 음이 아닌 정수 건수][]",
+  "useWhen": "적은 수의 사건을 한 건씩 기록하며 항목별로 비교할 때",
+  "avoid": "건수가 많아 획을 세기 어려우면 가로 막대를 사용",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": "바를 정 자 집계 기본형"
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "engine": "svg",
+  "themes": []
+}
