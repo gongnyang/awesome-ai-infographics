@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 649 140" width="649" height="140" role="img" aria-labelledby="t1i">
+  <title id="t1i">GNWORKS 주식회사 지엔웍스</title>
+  <!-- 시안 1 네이비·먹. 엔진 패널의 좌측 6px 강조선(--edge-strong)을 마크로 승격한 형태.
+       세로 막대 1개가 장당 강조 1개 규칙을 그대로 따른다. 자간은 -0.015em 타이트.
+       치수는 Chromium 실측(Pretendard Variable 120px w800, 폭 606.02, 캡높이 87). -->
+  <rect x="0" y="0" width="12" height="87" fill="#FFFFFF"/>
+  <text x="42" y="87" font-family="Pretendard Variable, Pretendard, sans-serif" font-weight="800"
+        font-size="120" letter-spacing="-1.8" fill="#FFFFFF">GNWORKS</text>
+  <text x="42" y="131" font-family="Pretendard Variable, Pretendard, sans-serif" font-weight="600"
+        font-size="26" letter-spacing="4.81" fill="#FFFFFF">주식회사 지엔웍스</text>
+</svg>
