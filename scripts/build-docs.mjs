@@ -22,11 +22,11 @@ const SIBLING_URL = 'https://github.com/gongnyang/awesome-ai-motion';
 const ZTD_URL = 'https://github.com/Junhan2/ztd-charts';
 const SKILL_NAME = 'awesome-ai-viz';
 
-// README 썸네일: 대시보드 3, 덱 3. 없는 slug는 건너뜀
-const FEATURED = {
-  dashboard: ['dashboard-finance-budget', 'dashboard-support-sla', 'dashboard-sales-pipeline'],
-  deck: ['deck-exec-report', 'deck-keynote', 'deck-pitch'],
-};
+// README 머리 썸네일: 흑백 조각 8개, 종류가 서로 다름. 4개씩 2줄. 없는 slug는 건너뜀
+const README_THUMBS = [
+  'funnel-stage-bars', 'sankey-two-column-shift', 'histogram-threshold-tail', 'scatter-trend-outliers',
+  'heatmap-category-matrix', 'treemap-flat', 'network-clusters', 'gantt-today-progress',
+];
 
 // SKILL.md와 embedding.md에 싣는 실제 실행 예
 const DEMO_ROUTE = 'exec-report';
@@ -422,175 +422,68 @@ function skill() {
 // ---------- README ----------
 const REPO_URL = 'https://github.com/gongnyang/awesome-ai-infographics';
 const README_TITLE = 'AWESOME AI INFOGRAPHICS';
+const SITE_URL = 'https://awesome-ai-viz.vercel.app';
+const SITE_VOCAB_URL = `${SITE_URL}/site/vocab.html`;
+// 찾기 출력 예: 별칭과 영어 이름이 같은 종류에 걸리는 것을 보임
+const README_FIND = { ko: ['--type', '폭포차트'], en: ['--type', 'waterfall'] };
 
-// README 머리 훅. 후보는 보고에 남기고 1개만 씀
-const README_HOOK = {
-  ko: 'AI가 만든 장표가 밋밋한 이유는 재료다.',
-  en: 'AI-made slides look flat because the agent has nothing good to build with.',
-};
-
-// vendor/ 라이브러리: 조각 meta의 engine 값 → 표에 쓰는 이름
-const README_LIBS = {
-  echarts: 'Apache ECharts',
-  d3: 'D3',
-  plot: 'Observable Plot',
-  chartjs: 'Chart.js',
-  mermaid: 'Mermaid',
-  uplot: 'uPlot',
-  frappe: 'Frappe Charts',
-  chartxkcd: 'chart.xkcd',
-  chartist: 'Chartist',
-  roughjs: 'Rough.js',
-  dagre: 'dagre',
-};
-
-// README 수치 줄: 조각을 앞에 둠
+// README 수치 줄: 조각을 앞에 두고 사전 종류 수를 끝에
 function readmeCounts(lang) {
   const ko = lang === 'ko';
   const parts = [
     [counts.pieces, '조각', 'pieces'],
     [counts.recipes, '조합', 'recipes'],
     [counts.layouts, '배치', 'layouts'],
-    [counts.examples, '예시', 'examples'],
     [counts.routes, '장표 루트', 'deck routes'],
+    [counts.examples, '예시', 'examples'],
   ].filter(([n]) => n > 0);
-  return parts.map(([n, k, e]) => (ko ? `${k} ${n}` : `${n} ${e}`)).join(' · ');
+  const out = parts.map(([n, k, e]) => (ko ? `${k} ${n}` : `${n} ${e}`));
+  if (vTypes.length) out.push(ko ? `차트 사전 ${vTypes.length}종` : `${vTypes.length} chart types`);
+  return out.join(' · ');
 }
 
 function readme(lang) {
   const ko = lang === 'ko';
+  const L = (k, e) => (ko ? k : e);
   const ossPieces = pieces.filter((p) => p.slug.startsWith('oss-'));
   const demoRoute = routes.find((r) => r.slug === DEMO_ROUTE);
-  const demoPiece = pieceMap.get(DEMO_PIECE);
+  const std = vTypes.filter((t) => t.origin !== 'own').length;
+  const usedSources = VOCAB_SOURCES.filter(([a]) => vSourceCount(a) > 0);
+  const bad = vTypes.filter((t) => t.discouraged).map((t) => (ko ? t.ko : t.en));
 
-  // 머리: 워드마크 → 제목 → 훅 → 수치 → 링크 → 대표 그림
+  // 1. 머리: 워드마크, 제목, 한 줄 정의, 숫자, 사이트 링크, 썸네일
   const out = [GEN, ''];
   out.push(
     '<p align="center"><img src="assets/brand/gnworks.png" alt="GNWORKS" width="200"></p>',
     '',
     `<h1 align="center">${README_TITLE}</h1>`,
     '',
-    `<h3 align="center">${ko ? README_HOOK.ko : README_HOOK.en}</h3>`,
-    '',
-    ko
-      ? '<p align="center">Claude Code, Codex 같은 AI 에이전트가 HTML 덱과 대시보드를 만들 때 가져다 쓰는 시각화 조각 모음이다.</p>'
-      : '<p align="center">A library of visualization pieces that AI agents such as Claude Code and Codex pull into HTML decks and dashboards.</p>',
+    L(
+      '<p align="center">HTML 덱과 대시보드를 만들기 전에 AI 에이전트가 찾아 쓰는 인포그래픽 시각화 모음이다. 에이전트 스킬로 설치해 쓴다.</p>',
+      '<p align="center">A collection of infographic visualizations that AI agents look up before building an HTML deck or dashboard. It installs as an agent skill.</p>',
+    ),
     '',
     `<p align="center"><b>${readmeCounts(lang)}</b></p>`,
     '',
   );
   const nav = [
+    `<a href="${SITE_URL}">${L('웹사이트에서 둘러보기', 'Browse the website')}</a>`,
+    `<a href="${SITE_VOCAB_URL}">${L('차트 사전', 'Chart vocabulary')}</a>`,
+    `<a href="SKILL.md">${L('에이전트용 안내', 'Agent guide')}</a>`,
     ko ? '<a href="README.md">English</a>' : '<a href="README.ko.md">한국어</a>',
-    `<a href="#${ko ? '30초-만에-써-보기' : 'try-it-in-30-seconds'}">${ko ? '써 보기' : 'Try it'}</a>`,
-    `<a href="SKILL.md">${ko ? '에이전트용 안내' : 'Agent guide'}</a>`,
-    `<a href="references/catalog.md">${ko ? '조각 전체' : 'All pieces'}</a>`,
-    `<a href="references/routes.md">${ko ? '장표 루트' : 'Deck routes'}</a>`,
   ];
   out.push('<p align="center">', nav.join(' · '), '</p>', '');
-  if (existsSync(path.join(OUT, 'assets', 'readme', 'hero.png'))) {
-    out.push(
-      `<p align="center"><a href="references/catalog.md"><img src="assets/readme/hero.png" alt="${ko ? '조각 썸네일 모음' : 'A grid of piece thumbnails'}" width="100%"></a></p>`,
-      '',
-    );
-  }
 
-  out.push(
-    ko
-      ? '조각 1개는 빌드 없이 열리는 HTML 파일 1개다. 파일 안 데이터 블록만 바꾸면 내 숫자로 그린다. 덱 용도(장표 루트)를 고르면 장 순서가 나오고, 장마다 쓸 조합과 추천 조각이 달려 있다. 에이전트는 [SKILL.md](SKILL.md)와 색인 [index.json](index.json)을 읽고 이 순서대로 조각을 고른다.'
-      : 'Each piece is one HTML file that opens without a build. Swap its data block and it draws your numbers. Pick a deck purpose (a route) and you get the slide order, with a recipe and suggested pieces for every slide. Agents read [SKILL.md](SKILL.md) and the [index.json](index.json) index and pick pieces in that order.',
-    '',
-  );
-
-  // 30초 써 보기
-  out.push(ko ? '## 30초 만에 써 보기' : '## Try it in 30 seconds', '');
-  out.push(ko ? '### 에이전트에게 맡기기' : '### Hand it to your agent', '');
-  out.push(ko ? '레포를 받는다.' : 'Clone the repository.', '', '```bash', `git clone ${REPO_URL}`, `cd ${REPO_URL.split('/').pop()}`, '```', '');
-  const routeKo = demoRoute?.ko ?? '덱';
-  const routeEn = (ROUTE_EN[DEMO_ROUTE]?.[0] ?? 'deck').toLowerCase();
-  out.push(
-    ko
-      ? '받은 폴더에서 Claude Code나 Codex를 열고, 아래 문장 뒤에 내 데이터를 붙여 보낸다.'
-      : 'Open Claude Code or Codex in that folder and send this line with your data pasted after it.',
-    '',
-    '```text',
-    ko
-      ? `이 폴더의 SKILL.md를 먼저 읽고, ${DEMO_ROUTE} 루트의 장 순서대로 조각을 골라 아래 데이터로 ${routeKo}을 HTML로 만들어 줘.`
-      : `Read SKILL.md in this folder first, then follow the ${DEMO_ROUTE} route, pick pieces for each slide and build an HTML ${routeEn} from the data below.`,
-    '```',
-    '',
-    ko
-      ? 'Claude Code에서 어느 폴더에서나 스킬로 쓰려면 레포를 스킬 폴더에 연결한다.'
-      : 'To use it as a Claude Code skill from any folder, link the repository into the skills folder.',
-    '',
-    '```bash',
-    'mkdir -p ~/.claude/skills',
-    `ln -s "$PWD" ~/.claude/skills/${SKILL_NAME}`,
-    '```',
-    '',
-  );
-  out.push(ko ? '### 조각 1개 직접 열기' : '### Open one piece yourself', '');
-  const demoHref = demoPiece ? `${dirOf(demoPiece.files)}/index.html` : 'pieces/';
-  out.push(
-    ko
-      ? `1. 브라우저로 [\`${demoHref}\`](${demoHref})을 연다. 설치할 것은 없다.`
-      : `1. Open [\`${demoHref}\`](${demoHref}) in a browser. Nothing to install.`,
-    ko
-      ? '2. 주소 끝에 `?theme=blue`를 붙인다. 흑백 기본 테마가 파랑 강조로 바뀐다.'
-      : '2. Add `?theme=blue` to the URL. The default black-and-white theme switches to a blue highlight.',
-    ko
-      ? '3. 파일 안 `<script type="application/json" id="data">` 블록의 숫자를 바꾸고 새로 고친다.'
-      : '3. Edit the numbers in the `<script type="application/json" id="data">` block and reload.',
-    '',
-    ko
-      ? `덱에 끼울 때는 iframe 주소를 아래 꼴로 쓰고 데이터는 \`#data=\`로 넘긴다. 옵션은 [references/embedding.md](references/embedding.md)에 있다.`
-      : `To embed a piece in a deck, use an iframe URL like the one below and pass your data in \`#data=\`. Options are in [references/embedding.md](references/embedding.md).`,
-    '',
-    '```text',
-    'pieces/<slug>/index.html?embed=1&bare=1&static=1&theme=blue#data=<encodeURIComponent(JSON)>',
-    '```',
-    '',
-  );
-
-  // 무엇이 들어 있나
-  out.push(ko ? '## 무엇이 들어 있나' : "## What's inside", '');
-  const kinds = [
-    [counts.pieces, '조각', 'Pieces', 'pieces/', '그림 1개. 단독 HTML, `meta.json`, 썸네일로 되어 있다.', 'One figure: a standalone HTML file, `meta.json` and a thumbnail.'],
-    [counts.recipes, '조합', 'Recipes', 'recipes/', '배치 1개에 조각 여러 개를 끼운 16:9 한 장이다.', 'One 16:9 slide: a layout filled with several pieces.'],
-    [counts.layouts, '배치', 'Layouts', 'layouts/', '16:9 한 장의 칸 나누기다.', 'Slot layouts for a 16:9 slide.'],
-    [counts.examples, '예시', 'Examples', 'examples/', '조각으로 짠 완성 대시보드와 덱이다.', 'Finished dashboards and decks built from the pieces.'],
-    [counts.routes, '장표 루트', 'Deck routes', 'routes/', '덱 용도별 장 순서다. 장마다 조합과 추천 조각이 달려 있다.', 'Slide order for one deck purpose, with a recipe and suggested pieces per slide.'],
-  ].filter(([n]) => n > 0);
-  out.push(ko ? '| 종류 | 개수 | 무엇인가 | 폴더 |' : '| Kind | Count | What it is | Folder |', '|---|---|---|---|');
-  for (const [n, k, e, dir, dk, de] of kinds) {
-    out.push(`| ${ko ? k : e} | ${n} | ${ko ? dk : de} | [\`${dir}\`](${dir}) |`);
-  }
-  out.push('');
-  const accent = groupCount('theme');
-  out.push(
-    ko
-      ? `조각 가운데 ${accent}개는 결론 한 곳에 강조를 세우고 테마를 받는 강조형 조각이고, ${ossPieces.length}개는 오픈소스 라이브러리의 기본 차트다. 기본 테마는 흑백이고 \`?theme=blue\`로 파랑 강조를 쓴다.`
-      : `Of the pieces, ${accent} put a single highlight on the key point and accept themes, and ${ossPieces.length} are stock charts from open-source libraries. The default theme is black and white; \`?theme=blue\` switches to a blue highlight.`,
-    '',
-  );
-
-  // 예시 썸네일
-  const pick = (list) => list.map((s) => exampleMap.get(s)).filter((e) => e?.files?.thumb);
-  const rowsOf = [pick(FEATURED.dashboard), pick(FEATURED.deck)].filter((r) => r.length);
-  if (rowsOf.length) {
-    out.push(ko ? '## 예시' : '## Examples', '');
-    out.push(
-      ko
-        ? `그림을 누르면 예시 파일이 열린다. 예시 ${counts.examples}개 전체는 [\`examples/\`](examples/)에 있다.`
-        : `Click an image to open the example file. All ${counts.examples} examples are in [\`examples/\`](examples/).`,
-      '',
-    );
+  const thumbs = README_THUMBS.map((s) => pieceMap.get(s)).filter((p) => p?.files?.thumb && p?.files?.html);
+  if (thumbs.length) {
     out.push('<table>');
-    for (const row of rowsOf) {
+    for (let i = 0; i < thumbs.length; i += 4) {
       out.push('<tr>');
-      for (const e of row) {
-        const name = ko ? e.ko : e.en || e.ko;
+      for (const p of thumbs.slice(i, i + 4)) {
+        const t = vTypeById.get(pieceTypeOf(p).type);
+        const name = t ? (ko ? t.ko : t.en) : p.slug;
         out.push(
-          `<td align="center" width="33%"><a href="${e.files.html}"><img src="${e.files.thumb}" alt="${cell(name)}" width="100%"></a><br><sub>${cell(name)}</sub></td>`,
+          `<td align="center" width="25%"><a href="${p.files.html}"><img src="${p.files.thumb}" alt="${cell(name)}" width="100%"></a><br><sub>${cell(name)}</sub></td>`,
         );
       }
       out.push('</tr>');
@@ -598,18 +491,112 @@ function readme(lang) {
     out.push('</table>', '');
   }
 
-  // 장표 루트 표(접기)
-  out.push(ko ? '## 장표 루트' : '## Deck routes', '');
+  // 2. 스킬로 쓰기
+  out.push(L('## 스킬로 쓰기', '## Use it as a skill'), '');
   out.push(
-    ko
-      ? '장표 루트는 덱 용도마다 정한 장 순서다. 장마다 조합(배치 1개와 조각 여러 개)과 대안 조각이 달려 있다. `node scripts/find.mjs --routes`로도 볼 수 있다.'
-      : 'A route is the slide order for one deck purpose. Each slide comes with recipes (one layout plus several pieces) and alternative pieces. `node scripts/find.mjs --routes` prints the same list.',
+    L(
+      `이 레포는 AI 에이전트용 스킬이다. 루트의 [SKILL.md](SKILL.md)에 스킬 이름(\`${SKILL_NAME}\`), 설명, 맨 위 사용 규칙이 있다. 에이전트는 이 파일과 색인 [index.json](index.json)을 읽고 조각을 고른다. 찾기 명령은 Node.js로 돌리고 설치할 의존성은 없다.`,
+      `This repository is an agent skill. [SKILL.md](SKILL.md) at the root holds the skill name \`${SKILL_NAME}\`, its description and the usage rules at the top. The agent reads that file and the [index.json](index.json) index to pick pieces. The lookup commands run on Node.js with no dependencies to install.`,
+    ),
     '',
-    '<details>',
-    `<summary>${ko ? `장표 루트 ${routes.length}개와 장 순서 보기` : `Show all ${routes.length} routes and their slide order`}</summary>`,
+    '```bash',
+    `git clone ${REPO_URL}`,
+    `cd ${REPO_URL.split('/').pop()}`,
+    '```',
+    '',
+    L(
+      'Claude Code에서는 레포를 스킬 폴더에 연결하면 어느 폴더에서나 스킬로 쓴다.',
+      'In Claude Code, link the repository into the skills folder to use it from any folder.',
+    ),
+    '',
+    '```bash',
+    'mkdir -p ~/.claude/skills',
+    `ln -s "$PWD" ~/.claude/skills/${SKILL_NAME}`,
+    '```',
+    '',
+    L(
+      '다른 에이전트에게는 받은 폴더의 경로를 알려 주고 SKILL.md를 먼저 읽게 한다. 에이전트에게 시키는 말은 아래처럼 쓴다.',
+      'For other agents, give them the path to the cloned folder and have them read SKILL.md first. Requests look like these.',
+    ),
     '',
   );
-  out.push(ko ? '| 루트 | 독자 | 장 순서 | 예시 |' : '| Route | Reader | Slide order | Example |', '|---|---|---|---|');
+  const routeKo = demoRoute?.ko ?? '덱';
+  const routeEn = (ROUTE_EN[DEMO_ROUTE]?.[0] ?? 'deck').toLowerCase();
+  const waterfall = vTypeById.get('waterfall');
+  const asks = ko
+    ? [
+        `${SKILL_NAME} 스킬로 ${DEMO_ROUTE} 루트의 장 순서를 따라 아래 데이터로 ${routeKo}을 HTML로 만들어 줘.`,
+        `${SKILL_NAME} 스킬의 dashboard 루트와 예시 대시보드를 본보기로 삼아 아래 표로 운영 대시보드를 HTML로 만들어 줘.`,
+        `${SKILL_NAME} 스킬에서 ${waterfall?.ko ?? '워터폴 차트'} 조각을 찾아 이 덱의 3번 장에 iframe으로 끼우고 아래 숫자를 #data=로 넘겨 줘.`,
+      ]
+    : [
+        `Use the ${SKILL_NAME} skill: follow the ${DEMO_ROUTE} route and build an HTML ${routeEn} from the data below.`,
+        `Use the ${SKILL_NAME} skill: take the dashboard route and the example dashboards as models and build an HTML operations dashboard from the table below.`,
+        `Use the ${SKILL_NAME} skill: find a ${(waterfall?.en ?? 'waterfall chart').toLowerCase()} piece, embed it in slide 3 of this deck with an iframe and pass the numbers below through #data=.`,
+      ];
+  out.push('```text', ...asks.flatMap((a, i) => (i ? ['', a] : [a])), '```', '');
+
+  // 3. 구조
+  out.push(L('## 구조', '## Structure'), '');
+  out.push(
+    L(
+      '다섯 부분으로 되어 있다. 덱은 루트에서 시작하고, 그림 하나는 조각에서 시작한다.',
+      'The repository has five parts. A deck starts from a route; a single figure starts from a piece.',
+    ),
+    '',
+  );
+  const parts = [
+    [counts.pieces, '조각', 'Pieces', 'pieces/',
+      '그림 1개짜리 단독 HTML. 주소 끝 `#data=`로 데이터를 받는다.', 'A standalone HTML file with one figure. It takes data through `#data=` at the end of the URL.',
+      '그림 하나가 필요할 때 iframe으로 끼운다.', 'Embed with an iframe when you need one figure.'],
+    [counts.recipes, '조합', 'Recipes', 'recipes/',
+      '배치 1개의 칸마다 조각을 끼운 16:9 장 한 장.', 'One 16:9 slide: a layout with a piece in each slot.',
+      '한 장에 조각이 여럿일 때 본보기로 삼고 데이터만 바꾼다.', 'Use as the model when a slide holds several pieces; change only the data.'],
+    [counts.layouts, '배치', 'Layouts', 'layouts/',
+      '16:9 한 장의 칸 나누기.', 'Slot layouts for a 16:9 slide.',
+      '맞는 조합이 없는 장을 새로 짤 때 쓴다.', 'Use when no recipe fits the slide you need.'],
+    [counts.routes, '루트', 'Routes', 'routes/',
+      '덱 용도마다 독자, 권장 테마, 장 유형 순서를 정한 입구.', 'The entry point for one deck purpose: reader, suggested theme and slide order.',
+      '덱을 만들 때 가장 먼저 고른다.', 'Pick one first when building a deck.'],
+    [counts.examples, '예시', 'Examples', 'examples/',
+      `완성 대시보드 ${dashboards.length}개와 완성 덱 ${decks.length}개.`, `${dashboards.length} finished dashboards and ${decks.length} finished decks.`,
+      '화면 짜임과 덱 흐름의 본보기로 삼는다.', 'Use as models for screen layout and deck flow.'],
+  ].filter(([n]) => n > 0);
+  out.push(L('| 부분 | 수 | 무엇인가 | 폴더 | 쓸 때 |', '| Part | Count | What it is | Folder | When to use |'), '|---|---|---|---|---|');
+  for (const [n, k, e, dir, dk, de, wk, we] of parts) {
+    out.push(`| ${L(k, e)} | ${n} | ${L(dk, de)} | [\`${dir}\`](${dir}) | ${L(wk, we)} |`);
+  }
+  out.push('');
+
+  const tree = [
+    ['pieces/', '조각. index.html, meta.json, thumb.png', 'Pieces: index.html, meta.json, thumb.png'],
+    ['recipes/', '조합. 16:9 한 장', 'Recipes: one 16:9 slide each'],
+    ['layouts/', '배치. 16:9 한 장의 칸 나누기', 'Layouts: slot grids for a 16:9 slide'],
+    ['routes/', '루트. 장 순서(README.md, route.json)', 'Routes: slide order (README.md, route.json)'],
+    ['examples/', '완성 대시보드와 덱', 'Finished dashboards and decks'],
+    ['vocab/', '차트 사전 원본(vocab.json)과 조각별 종류(piece-types.json)', 'Chart vocabulary source (vocab.json) and the type of each piece (piece-types.json)'],
+    ['references/', '생성 문서. 차트 사전, 루트, 조합, 배치, 조각 표, 끼우는 법', 'Generated docs: chart vocabulary, routes, recipes, layouts, piece tables, embedding'],
+    ['scripts/', '찾기(find.mjs), 검사(validate.mjs), 색인과 문서 생성', 'Lookup (find.mjs), validation (validate.mjs), index and doc builds'],
+    ['site/', '웹사이트 페이지. 갤러리, 차트 사전, 에이전트용 안내', 'Website pages: gallery, chart vocabulary, agent guide'],
+    ['index.json', '전체 색인. 가벼운 색인은 index/lite.json', 'Full index; the light one is index/lite.json'],
+  ];
+  const w = Math.max(...tree.map(([a]) => a.length)) + 2;
+  out.push('```text', ...tree.map(([a, k, e]) => a.padEnd(w) + L(k, e)), '```', '');
+  out.push(
+    L(
+      '색인과 문서는 `node scripts/validate.mjs`, `node scripts/build.mjs`, `node scripts/build-docs.mjs` 순서로 다시 만든다.',
+      'Rebuild the index and docs with `node scripts/validate.mjs`, `node scripts/build.mjs` and `node scripts/build-docs.mjs`, in that order.',
+    ),
+    '',
+  );
+
+  // 루트 표(접기)
+  out.push(
+    '<details>',
+    `<summary>${L(`장표 루트 ${routes.length}개와 장 순서`, `All ${routes.length} routes and their slide order`)}</summary>`,
+    '',
+  );
+  out.push(L('| 루트 | 독자 | 장 순서 | 예시 |', '| Route | Reader | Slide order | Example |'), '|---|---|---|---|');
   for (const r of routes) {
     const en = ROUTE_EN[r.slug];
     const name = ko ? r.ko : en?.[0] ?? r.ko;
@@ -620,99 +607,106 @@ function readme(lang) {
   }
   out.push('', '</details>', '');
 
-  // 오픈소스 기본 차트
-  if (ossPieces.length) {
-    out.push(ko ? '## 오픈소스 기본 차트' : '## Open-source stock charts', '');
-    out.push(
-      ko
-        ? `\`oss-\`로 시작하는 조각 ${ossPieces.length}개는 아래 라이브러리의 기본 차트를 같은 데이터 블록 방식으로 감쌌다.`
-        : `The ${ossPieces.length} pieces whose slug starts with \`oss-\` wrap the stock charts of these libraries in the same data-block format.`,
-      '',
-    );
-    const byLib = new Map();
-    for (const p of ossPieces) {
-      const k = p.engine ?? p.slug.split('-')[1];
-      if (!byLib.has(k)) byLib.set(k, []);
-      byLib.get(k).push(p.slug);
-    }
-    const libRows = [...byLib.entries()].sort((a, b) => b[1].length - a[1].length || (a[0] < b[0] ? -1 : 1));
-    out.push(ko ? '| 라이브러리 | 조각 수 | 예 |' : '| Library | Pieces | Example |', '|---|---|---|');
-    for (const [k, slugs] of libRows) {
-      out.push(`| ${README_LIBS[k] ?? k} | ${slugs.length} | ${pieceLink(slugs[0], '')} |`);
-    }
-    out.push(
-      '',
-      ko
-        ? '`oss-` 조각은 `vendor/`의 라이브러리 파일을 불러 쓴다. 조각을 다른 곳으로 옮길 때는 `vendor/`의 해당 파일과 라이선스 파일을 같이 옮긴다.'
-        : 'These pieces load library files from `vendor/`. When you copy a piece elsewhere, copy the matching `vendor/` file and its license file with it.',
-      '',
-    );
-  }
-
-  // 폴더 구조(접기)
-  out.push(ko ? '## 폴더 구조' : '## Repository layout', '');
-  const tree = ko
-    ? [
-        ['SKILL.md', '에이전트가 먼저 읽는 안내'],
-        ['routes/<slug>/', '루트별 장 순서(README.md, route.json)'],
-        ['examples/<slug>/', '완성 대시보드와 덱'],
-        ['recipes/<slug>/', '배치 1개에 조각 여러 개를 끼운 한 장'],
-        ['layouts/<slug>/', '16:9 한 장의 칸 배치'],
-        ['pieces/<slug>/', '조각. index.html, meta.json, thumb.png'],
-        ['src/<slug>/', '테마를 받는 조각의 원본(draw.js, data.json, meta.json)'],
-        ['kit/', '테마를 받는 조각의 공용 틀과 테마 CSS'],
-        ['vendor/', 'oss- 조각이 부르는 라이브러리 파일과 라이선스'],
-        ['index.json', '전체 색인'],
-        ['index/', '나눈 색인. lite.json이 가장 가벼움'],
-        ['ontology.json', '분류 낱말(질문, 데이터 꼴, 장 유형, 루트)'],
-        ['references/', '생성 문서(루트, 조합, 배치, 조각 표, 끼우는 법)'],
-        ['scripts/', '찾기(find.mjs), 검사, 색인과 문서 생성'],
-      ]
-    : [
-        ['SKILL.md', 'What the agent reads first'],
-        ['routes/<slug>/', 'Slide order for each route (README.md, route.json)'],
-        ['examples/<slug>/', 'Finished dashboards and decks'],
-        ['recipes/<slug>/', 'One slide: a layout filled with several pieces'],
-        ['layouts/<slug>/', 'Slot layouts for a 16:9 slide'],
-        ['pieces/<slug>/', 'Pieces: index.html, meta.json, thumb.png'],
-        ['src/<slug>/', 'Sources of the themeable pieces (draw.js, data.json, meta.json)'],
-        ['kit/', 'Shared runtime and theme CSS for the themeable pieces'],
-        ['vendor/', 'Library files and licenses loaded by the oss- pieces'],
-        ['index.json', 'Full index'],
-        ['index/', 'Split indexes; lite.json is the lightest'],
-        ['ontology.json', 'Vocabulary: questions, data shapes, slide types, routes'],
-        ['references/', 'Generated docs: routes, recipes, layouts, piece tables, embedding'],
-        ['scripts/', 'Lookup (find.mjs), validation, index and doc builds'],
-      ];
-  const w = Math.max(...tree.map(([a]) => a.length)) + 2;
+  // 4. 찾기
+  out.push(L('## 찾기', '## Finding pieces'), '');
+  out.push(L('명령은 레포 루트에서 돌린다.', 'Run the commands from the repository root.'), '');
+  out.push(L('| 명령 | 하는 일 |', '| Command | What it does |'), '|---|---|');
+  const cmds = [
+    ['node scripts/find.mjs --type <이름>', 'node scripts/find.mjs --type <name>',
+      '차트 종류 이름으로 조각을 찾는다. 대표 조각이 먼저, 부 종류로 걸린 조각이 다음에 나온다.', 'Finds pieces by chart type name. Pieces whose main type matches come first, then pieces that list it as a secondary type.'],
+    ['node scripts/find.mjs --text <낱말>', 'node scripts/find.mjs --text <word>',
+      '조각 설명과 종류 이름, 별칭에서 낱말을 찾는다.', 'Searches piece descriptions, type names and aliases for a word.'],
+    ['node scripts/find.mjs --route <slug>', 'node scripts/find.mjs --route <slug>',
+      '루트의 장 순서와 장마다 조합, 조각 후보, 권장 테마, 예시를 보인다.', 'Shows a route\'s slide order with recipes, candidate pieces, suggested theme and example per slide.'],
+    ['node scripts/find.mjs --types', 'node scripts/find.mjs --types',
+      `사전 종류 ${vTypes.length}개의 id, 이름, 대표 조각 수를 보인다.`, `Lists all ${vTypes.length} vocabulary types with id, name and main piece count.`],
+  ];
+  for (const [ck, ce, dk, de] of cmds) out.push(`| \`${L(ck, ce)}\` | ${L(dk, de)} |`);
+  out.push('');
+  const findArgs = ko ? README_FIND.ko : README_FIND.en;
+  const findOut = runFind(findArgs);
   out.push(
-    '<details>',
-    `<summary>${ko ? '폴더 구조와 색인 다시 만들기' : 'Folder layout and rebuilding the index'}</summary>`,
-    '',
-    '```text',
-    ...tree.map(([a, b]) => a.padEnd(w) + b),
-    '```',
-    '',
-    ko ? '색인과 문서는 아래 순서로 다시 만든다.' : 'Rebuild the index and docs in this order.',
-    '',
-    '```bash',
-    'node scripts/validate.mjs',
-    'node scripts/build.mjs',
-    'node scripts/build-docs.mjs',
-    '```',
-    '',
-    '</details>',
+    L(
+      `종류 이름은 대표 이름, 실무 별칭, 영어 이름 가운데 어느 것으로 찾아도 같은 종류에 걸린다. 아래는 별칭 ${findArgs[1]}로 찾은 실제 출력이다.`,
+      `A type matches by its main name, a common alias or its English name. Below is real output for \`${findArgs[1]}\`. Piece descriptions in the index are written in Korean.`,
+    ),
     '',
   );
+  if (findOut) out.push('```text', `$ node scripts/find.mjs ${findArgs.join(' ')}`, findOut, '```', '');
 
-  // 라이선스와 출처
-  out.push(ko ? '## 라이선스와 출처' : '## License and sources', '');
+  // 5. 차트 사전
+  if (vTypes.length) {
+    out.push(L('## 차트 사전', '## Chart vocabulary'), '');
+    out.push(
+      L(
+        `차트 사전은 차트와 도해 종류 ${vTypes.length}개(표준 ${std}, 고유 ${vTypes.length - std})를 갈래 ${vGroups.length}개로 나눈 이름 사전이다. 표준 종류는 Financial Times Visual Vocabulary, Data Viz Project 등 조사한 분류 체계 ${usedSources.length}곳에 나오는 종류이고, 고유 종류는 그 밖에서 이 레포가 더한 종류다. 체계 목록은 [ATTRIBUTIONS.md](ATTRIBUTIONS.md)에 있다.`,
+        `The chart vocabulary names ${vTypes.length} chart and diagram types (${std} standard, ${vTypes.length - std} added here) in ${vGroups.length} groups. Standard types appear in the ${usedSources.length} surveyed taxonomies, such as the Financial Times Visual Vocabulary and the Data Viz Project; the others were added by this repository. The taxonomy list is in [ATTRIBUTIONS.md](ATTRIBUTIONS.md).`,
+      ),
+      '',
+      L(
+        `종류마다 한국어와 영어 이름, 다른 이름, 정의, 전하는 말, 데이터, 시각 부호화, 쓸 때, 피할 때와 대안, 유리한 점, 흔한 잘못, 표현법, 부위, 대표 조각이 적혀 있다.${bad.length ? ` 비권장 종류 ${bad.length}개(${bad.join(', ')})에는 이유와 대안이 있다.` : ''}`,
+        `Each type lists its Korean and English names, aliases, definition, the message it carries, data, visual encoding, when to use it, when to avoid it and what to use instead, strengths, common mistakes, styling, parts and main pieces.${bad.length ? ` The ${bad.length} discouraged types (${bad.join(', ')}) state why and what to use instead.` : ''}`,
+      ),
+      '',
+      L(
+        `문서는 [references/vocabulary.md](references/vocabulary.md), 웹사이트는 [차트 사전](${SITE_VOCAB_URL})에 있다.`,
+        `Read it in [references/vocabulary.md](references/vocabulary.md) or on the [website](${SITE_VOCAB_URL}).`,
+      ),
+      '',
+    );
+    out.push(L('| 갈래 | 영어 | 종류 수 | 문서 |', '| Group | Korean | Types | Doc |'), '|---|---|---|---|');
+    for (const g of vGroups) {
+      const file = g.types.length ? `[${g.slug}.md](references/vocabulary/${g.slug}.md)` : '-';
+      out.push(`| ${cell(ko ? g.ko : g.en)} | ${cell(ko ? g.en : g.ko)} | ${g.types.length} | ${file} |`);
+    }
+    out.push('');
+  }
+
+  // 6. 끼우는 법과 색
+  out.push(L('## 끼우는 법', '## Embedding'), '');
   out.push(
-    ko
-      ? `[${licenseName || 'LICENSE'}](LICENSE). 같이 실은 라이브러리와 참고한 출처는 [ATTRIBUTIONS.md](ATTRIBUTIONS.md)에 있다. 예시 데이터와 회사는 전부 가상이다. 등장 움직임 기법은 형제 레포 [awesome-ai-motion](${SIBLING_URL})에 있다.`
-      : `[${licenseName || 'LICENSE'}](LICENSE). Bundled libraries and referenced sources are listed in [ATTRIBUTIONS.md](ATTRIBUTIONS.md). All sample data and companies are fictional. Entrance motion techniques live in the sibling repository [awesome-ai-motion](${SIBLING_URL}).`,
+    L(
+      '조각은 복사하지 않고 iframe으로 끼운다. 데이터는 주소 끝 `#data=`에 JSON으로 넘기고, 넘긴 키가 조각의 데이터 블록을 덮는다. 조각마다 데이터 키는 `node scripts/find.mjs --piece <slug>`가 알려 준다.',
+      'Embed pieces with an iframe instead of copying them. Pass data as JSON in `#data=` at the end of the URL; the keys you pass replace the same keys in the piece\'s data block. `node scripts/find.mjs --piece <slug>` prints the data keys of a piece.',
+    ),
     '',
-    ko ? '<p align="center"><sub>GNWORKS가 만들었다.</sub></p>' : '<p align="center"><sub>Made by GNWORKS.</sub></p>',
+    '```html',
+    '<iframe id="fig" width="960" height="540"></iframe>',
+    '<script>',
+    `  const data = { /* ${L('--piece 가 알려 준 키', 'keys from --piece')} */ };`,
+    "  document.getElementById('fig').src =",
+    `    'pieces/${DEMO_PIECE}/index.html?embed=1&bare=1&static=1&theme=blue#data=' +`,
+    '    encodeURIComponent(JSON.stringify(data));',
+    '</script>',
+    '```',
+    '',
+  );
+  const rules = ko
+    ? [
+        '`embed=1`은 창에 맞추고, `bare=1`은 조각의 제목과 각주를 숨기고, `static=1`은 움직임 없이 끝 상태로 그린다.',
+        '색은 흑백이 기본이다. `?theme=blue`는 파랑 강조를 주고, 강조는 한 장에 1곳만 둔다. 테마를 받는 조각의 보조 칸은 `calm=1`로 강조를 가라앉힌다.',
+        `테마를 받는 조각은 ${groupCount('theme')}개다. 나머지 조각은 \`theme=\`을 무시하므로 \`#data=\`의 \`tokens\`로 색을 맞춘다.`,
+        ...(ossPieces.length ? [`\`oss-\` 조각 ${ossPieces.length}개는 \`vendor/\`의 라이브러리 파일을 불러 쓴다. 다른 곳으로 옮길 때는 해당 파일과 라이선스 파일을 같이 옮긴다.`] : []),
+        '옵션 전체는 [references/embedding.md](references/embedding.md)에 있다.',
+      ]
+    : [
+        '`embed=1` fits the frame, `bare=1` hides the piece\'s title and footnote, and `static=1` draws the final state without motion.',
+        'Black and white is the default. `?theme=blue` adds a blue highlight; keep one highlight per slide. In themeable pieces, quiet supporting slots with `calm=1`.',
+        `${groupCount('theme')} pieces accept themes. The rest ignore \`theme=\`; match their colors with \`tokens\` in \`#data=\`.`,
+        ...(ossPieces.length ? [`The ${ossPieces.length} \`oss-\` pieces load library files from \`vendor/\`. When you copy one elsewhere, copy the matching file and its license with it.`] : []),
+        'All options are in [references/embedding.md](references/embedding.md).',
+      ];
+  out.push(...rules.map((r) => `- ${r}`), '');
+
+  // 7. 라이선스와 출처
+  out.push(L('## 라이선스와 출처', '## License and sources'), '');
+  out.push(
+    L(
+      `[${licenseName || 'LICENSE'}](LICENSE). 같이 실은 라이브러리, 차트 사전의 분류 체계, 참고한 출처는 [ATTRIBUTIONS.md](ATTRIBUTIONS.md)에 있다. 예시 데이터와 회사는 전부 가상이다. 등장 움직임 기법은 형제 레포 [awesome-ai-motion](${SIBLING_URL})에 있다.`,
+      `[${licenseName || 'LICENSE'}](LICENSE). Bundled libraries, the taxonomies behind the chart vocabulary and other sources are listed in [ATTRIBUTIONS.md](ATTRIBUTIONS.md). All sample data and companies are fictional. Entrance motion techniques live in the sibling repository [awesome-ai-motion](${SIBLING_URL}).`,
+    ),
+    '',
+    L('<p align="center"><sub>GNWORKS가 만들었다.</sub></p>', '<p align="center"><sub>Made by GNWORKS.</sub></p>'),
     '',
   );
   return out;

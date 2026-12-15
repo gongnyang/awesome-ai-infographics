@@ -4,91 +4,84 @@
 
 <h1 align="center">AWESOME AI INFOGRAPHICS</h1>
 
-<h3 align="center">AI가 만든 장표가 밋밋한 이유는 재료다.</h3>
+<p align="center">HTML 덱과 대시보드를 만들기 전에 AI 에이전트가 찾아 쓰는 인포그래픽 시각화 모음이다. 에이전트 스킬로 설치해 쓴다.</p>
 
-<p align="center">Claude Code, Codex 같은 AI 에이전트가 HTML 덱과 대시보드를 만들 때 가져다 쓰는 시각화 조각 모음이다.</p>
-
-<p align="center"><b>조각 476 · 조합 48 · 배치 35 · 예시 15 · 장표 루트 10</b></p>
+<p align="center"><b>조각 476 · 조합 48 · 배치 35 · 장표 루트 10 · 예시 15 · 차트 사전 201종</b></p>
 
 <p align="center">
-<a href="README.md">English</a> · <a href="#30초-만에-써-보기">써 보기</a> · <a href="SKILL.md">에이전트용 안내</a> · <a href="references/catalog.md">조각 전체</a> · <a href="references/routes.md">장표 루트</a>
+<a href="https://awesome-ai-viz.vercel.app">웹사이트에서 둘러보기</a> · <a href="https://awesome-ai-viz.vercel.app/site/vocab.html">차트 사전</a> · <a href="SKILL.md">에이전트용 안내</a> · <a href="README.md">English</a>
 </p>
 
-<p align="center"><a href="references/catalog.md"><img src="assets/readme/hero.png" alt="조각 썸네일 모음" width="100%"></a></p>
+<table>
+<tr>
+<td align="center" width="25%"><a href="pieces/funnel-stage-bars/index.html"><img src="pieces/funnel-stage-bars/thumb.png" alt="퍼널 차트" width="100%"></a><br><sub>퍼널 차트</sub></td>
+<td align="center" width="25%"><a href="pieces/sankey-two-column-shift/index.html"><img src="pieces/sankey-two-column-shift/thumb.png" alt="생키 다이어그램" width="100%"></a><br><sub>생키 다이어그램</sub></td>
+<td align="center" width="25%"><a href="pieces/histogram-threshold-tail/index.html"><img src="pieces/histogram-threshold-tail/thumb.png" alt="히스토그램" width="100%"></a><br><sub>히스토그램</sub></td>
+<td align="center" width="25%"><a href="pieces/scatter-trend-outliers/index.html"><img src="pieces/scatter-trend-outliers/thumb.png" alt="산점도" width="100%"></a><br><sub>산점도</sub></td>
+</tr>
+<tr>
+<td align="center" width="25%"><a href="pieces/heatmap-category-matrix/index.html"><img src="pieces/heatmap-category-matrix/thumb.png" alt="히트맵" width="100%"></a><br><sub>히트맵</sub></td>
+<td align="center" width="25%"><a href="pieces/treemap-flat/index.html"><img src="pieces/treemap-flat/thumb.png" alt="트리맵" width="100%"></a><br><sub>트리맵</sub></td>
+<td align="center" width="25%"><a href="pieces/network-clusters/index.html"><img src="pieces/network-clusters/thumb.png" alt="네트워크 다이어그램" width="100%"></a><br><sub>네트워크 다이어그램</sub></td>
+<td align="center" width="25%"><a href="pieces/gantt-today-progress/index.html"><img src="pieces/gantt-today-progress/thumb.png" alt="간트 차트" width="100%"></a><br><sub>간트 차트</sub></td>
+</tr>
+</table>
 
-조각 1개는 빌드 없이 열리는 HTML 파일 1개다. 파일 안 데이터 블록만 바꾸면 내 숫자로 그린다. 덱 용도(장표 루트)를 고르면 장 순서가 나오고, 장마다 쓸 조합과 추천 조각이 달려 있다. 에이전트는 [SKILL.md](SKILL.md)와 색인 [index.json](index.json)을 읽고 이 순서대로 조각을 고른다.
+## 스킬로 쓰기
 
-## 30초 만에 써 보기
-
-### 에이전트에게 맡기기
-
-레포를 받는다.
+이 레포는 AI 에이전트용 스킬이다. 루트의 [SKILL.md](SKILL.md)에 스킬 이름(`awesome-ai-viz`), 설명, 맨 위 사용 규칙이 있다. 에이전트는 이 파일과 색인 [index.json](index.json)을 읽고 조각을 고른다. 찾기 명령은 Node.js로 돌리고 설치할 의존성은 없다.
 
 ```bash
 git clone https://github.com/gongnyang/awesome-ai-infographics
 cd awesome-ai-infographics
 ```
 
-받은 폴더에서 Claude Code나 Codex를 열고, 아래 문장 뒤에 내 데이터를 붙여 보낸다.
-
-```text
-이 폴더의 SKILL.md를 먼저 읽고, exec-report 루트의 장 순서대로 조각을 골라 아래 데이터로 임원 실적 보고 덱을 HTML로 만들어 줘.
-```
-
-Claude Code에서 어느 폴더에서나 스킬로 쓰려면 레포를 스킬 폴더에 연결한다.
+Claude Code에서는 레포를 스킬 폴더에 연결하면 어느 폴더에서나 스킬로 쓴다.
 
 ```bash
 mkdir -p ~/.claude/skills
 ln -s "$PWD" ~/.claude/skills/awesome-ai-viz
 ```
 
-### 조각 1개 직접 열기
-
-1. 브라우저로 [`pieces/histogram-threshold-tail/index.html`](pieces/histogram-threshold-tail/index.html)을 연다. 설치할 것은 없다.
-2. 주소 끝에 `?theme=blue`를 붙인다. 흑백 기본 테마가 파랑 강조로 바뀐다.
-3. 파일 안 `<script type="application/json" id="data">` 블록의 숫자를 바꾸고 새로 고친다.
-
-덱에 끼울 때는 iframe 주소를 아래 꼴로 쓰고 데이터는 `#data=`로 넘긴다. 옵션은 [references/embedding.md](references/embedding.md)에 있다.
+다른 에이전트에게는 받은 폴더의 경로를 알려 주고 SKILL.md를 먼저 읽게 한다. 에이전트에게 시키는 말은 아래처럼 쓴다.
 
 ```text
-pieces/<slug>/index.html?embed=1&bare=1&static=1&theme=blue#data=<encodeURIComponent(JSON)>
+awesome-ai-viz 스킬로 exec-report 루트의 장 순서를 따라 아래 데이터로 임원 실적 보고 덱을 HTML로 만들어 줘.
+
+awesome-ai-viz 스킬의 dashboard 루트와 예시 대시보드를 본보기로 삼아 아래 표로 운영 대시보드를 HTML로 만들어 줘.
+
+awesome-ai-viz 스킬에서 워터폴 차트 조각을 찾아 이 덱의 3번 장에 iframe으로 끼우고 아래 숫자를 #data=로 넘겨 줘.
 ```
 
-## 무엇이 들어 있나
+## 구조
 
-| 종류 | 개수 | 무엇인가 | 폴더 |
-|---|---|---|---|
-| 조각 | 476 | 그림 1개. 단독 HTML, `meta.json`, 썸네일로 되어 있다. | [`pieces/`](pieces/) |
-| 조합 | 48 | 배치 1개에 조각 여러 개를 끼운 16:9 한 장이다. | [`recipes/`](recipes/) |
-| 배치 | 35 | 16:9 한 장의 칸 나누기다. | [`layouts/`](layouts/) |
-| 예시 | 15 | 조각으로 짠 완성 대시보드와 덱이다. | [`examples/`](examples/) |
-| 장표 루트 | 10 | 덱 용도별 장 순서다. 장마다 조합과 추천 조각이 달려 있다. | [`routes/`](routes/) |
+다섯 부분으로 되어 있다. 덱은 루트에서 시작하고, 그림 하나는 조각에서 시작한다.
 
-조각 가운데 228개는 결론 한 곳에 강조를 세우고 테마를 받는 강조형 조각이고, 83개는 오픈소스 라이브러리의 기본 차트다. 기본 테마는 흑백이고 `?theme=blue`로 파랑 강조를 쓴다.
+| 부분 | 수 | 무엇인가 | 폴더 | 쓸 때 |
+|---|---|---|---|---|
+| 조각 | 476 | 그림 1개짜리 단독 HTML. 주소 끝 `#data=`로 데이터를 받는다. | [`pieces/`](pieces/) | 그림 하나가 필요할 때 iframe으로 끼운다. |
+| 조합 | 48 | 배치 1개의 칸마다 조각을 끼운 16:9 장 한 장. | [`recipes/`](recipes/) | 한 장에 조각이 여럿일 때 본보기로 삼고 데이터만 바꾼다. |
+| 배치 | 35 | 16:9 한 장의 칸 나누기. | [`layouts/`](layouts/) | 맞는 조합이 없는 장을 새로 짤 때 쓴다. |
+| 루트 | 10 | 덱 용도마다 독자, 권장 테마, 장 유형 순서를 정한 입구. | [`routes/`](routes/) | 덱을 만들 때 가장 먼저 고른다. |
+| 예시 | 15 | 완성 대시보드 7개와 완성 덱 8개. | [`examples/`](examples/) | 화면 짜임과 덱 흐름의 본보기로 삼는다. |
 
-## 예시
+```text
+pieces/      조각. index.html, meta.json, thumb.png
+recipes/     조합. 16:9 한 장
+layouts/     배치. 16:9 한 장의 칸 나누기
+routes/      루트. 장 순서(README.md, route.json)
+examples/    완성 대시보드와 덱
+vocab/       차트 사전 원본(vocab.json)과 조각별 종류(piece-types.json)
+references/  생성 문서. 차트 사전, 루트, 조합, 배치, 조각 표, 끼우는 법
+scripts/     찾기(find.mjs), 검사(validate.mjs), 색인과 문서 생성
+site/        웹사이트 페이지. 갤러리, 차트 사전, 에이전트용 안내
+index.json   전체 색인. 가벼운 색인은 index/lite.json
+```
 
-그림을 누르면 예시 파일이 열린다. 예시 15개 전체는 [`examples/`](examples/)에 있다.
-
-<table>
-<tr>
-<td align="center" width="33%"><a href="examples/dashboard-finance-budget/index.html"><img src="examples/dashboard-finance-budget/thumb.png" alt="제조사 재무팀 월 예산 집행 대시보드" width="100%"></a><br><sub>제조사 재무팀 월 예산 집행 대시보드</sub></td>
-<td align="center" width="33%"><a href="examples/dashboard-support-sla/index.html"><img src="examples/dashboard-support-sla/thumb.png" alt="쇼핑몰 고객센터 주간 SLA 대시보드" width="100%"></a><br><sub>쇼핑몰 고객센터 주간 SLA 대시보드</sub></td>
-<td align="center" width="33%"><a href="examples/dashboard-sales-pipeline/index.html"><img src="examples/dashboard-sales-pipeline/thumb.png" alt="B2B 소프트웨어 영업팀 분기 대시보드" width="100%"></a><br><sub>B2B 소프트웨어 영업팀 분기 대시보드</sub></td>
-</tr>
-<tr>
-<td align="center" width="33%"><a href="examples/deck-exec-report/index.html"><img src="examples/deck-exec-report/thumb.png" alt="임원 실적 보고 덱: 가상 구독 서비스 2026년 3분기" width="100%"></a><br><sub>임원 실적 보고 덱: 가상 구독 서비스 2026년 3분기</sub></td>
-<td align="center" width="33%"><a href="examples/deck-keynote/index.html"><img src="examples/deck-keynote/thumb.png" alt="연례 행사 기조 발표 덱: 온라인 교육 회사의 한 해" width="100%"></a><br><sub>연례 행사 기조 발표 덱: 온라인 교육 회사의 한 해</sub></td>
-<td align="center" width="33%"><a href="examples/deck-pitch/index.html"><img src="examples/deck-pitch/thumb.png" alt="사업 소개 덱: 물류 최적화 스타트업 시리즈 A" width="100%"></a><br><sub>사업 소개 덱: 물류 최적화 스타트업 시리즈 A</sub></td>
-</tr>
-</table>
-
-## 장표 루트
-
-장표 루트는 덱 용도마다 정한 장 순서다. 장마다 조합(배치 1개와 조각 여러 개)과 대안 조각이 달려 있다. `node scripts/find.mjs --routes`로도 볼 수 있다.
+색인과 문서는 `node scripts/validate.mjs`, `node scripts/build.mjs`, `node scripts/build-docs.mjs` 순서로 다시 만든다.
 
 <details>
-<summary>장표 루트 10개와 장 순서 보기</summary>
+<summary>장표 루트 10개와 장 순서</summary>
 
 | 루트 | 독자 | 장 순서 | 예시 |
 |---|---|---|---|
@@ -105,60 +98,80 @@ pieces/<slug>/index.html?embed=1&bare=1&static=1&theme=blue#data=<encodeURICompo
 
 </details>
 
-## 오픈소스 기본 차트
+## 찾기
 
-`oss-`로 시작하는 조각 83개는 아래 라이브러리의 기본 차트를 같은 데이터 블록 방식으로 감쌌다.
+명령은 레포 루트에서 돌린다.
 
-| 라이브러리 | 조각 수 | 예 |
-|---|---|---|
-| Apache ECharts | 26 | [`oss-echarts-area`](pieces/oss-echarts-area/index.html) |
-| Mermaid | 15 | [`oss-mermaid-block`](pieces/oss-mermaid-block/index.html) |
-| Observable Plot | 15 | [`oss-plot-arrow`](pieces/oss-plot-arrow/index.html) |
-| Chart.js | 8 | [`oss-chartjs-bar`](pieces/oss-chartjs-bar/index.html) |
-| chart.xkcd | 4 | [`oss-xkcd-bar`](pieces/oss-xkcd-bar/index.html) |
-| D3 | 4 | [`oss-d3-chord`](pieces/oss-d3-chord/index.html) |
-| Chartist | 3 | [`oss-chartist-bar`](pieces/oss-chartist-bar/index.html) |
-| Frappe Charts | 3 | [`oss-frappe-heatmap`](pieces/oss-frappe-heatmap/index.html) |
-| Rough.js | 2 | [`oss-rough-bar`](pieces/oss-rough-bar/index.html) |
-| uPlot | 2 | [`oss-uplot-band`](pieces/oss-uplot-band/index.html) |
-| dagre | 1 | [`oss-dagre-flow`](pieces/oss-dagre-flow/index.html) |
+| 명령 | 하는 일 |
+|---|---|
+| `node scripts/find.mjs --type <이름>` | 차트 종류 이름으로 조각을 찾는다. 대표 조각이 먼저, 부 종류로 걸린 조각이 다음에 나온다. |
+| `node scripts/find.mjs --text <낱말>` | 조각 설명과 종류 이름, 별칭에서 낱말을 찾는다. |
+| `node scripts/find.mjs --route <slug>` | 루트의 장 순서와 장마다 조합, 조각 후보, 권장 테마, 예시를 보인다. |
+| `node scripts/find.mjs --types` | 사전 종류 201개의 id, 이름, 대표 조각 수를 보인다. |
 
-`oss-` 조각은 `vendor/`의 라이브러리 파일을 불러 쓴다. 조각을 다른 곳으로 옮길 때는 `vendor/`의 해당 파일과 라이선스 파일을 같이 옮긴다.
-
-## 폴더 구조
-
-<details>
-<summary>폴더 구조와 색인 다시 만들기</summary>
+종류 이름은 대표 이름, 실무 별칭, 영어 이름 가운데 어느 것으로 찾아도 같은 종류에 걸린다. 아래는 별칭 폭포차트로 찾은 실제 출력이다.
 
 ```text
-SKILL.md          에이전트가 먼저 읽는 안내
-routes/<slug>/    루트별 장 순서(README.md, route.json)
-examples/<slug>/  완성 대시보드와 덱
-recipes/<slug>/   배치 1개에 조각 여러 개를 끼운 한 장
-layouts/<slug>/   16:9 한 장의 칸 배치
-pieces/<slug>/    조각. index.html, meta.json, thumb.png
-src/<slug>/       테마를 받는 조각의 원본(draw.js, data.json, meta.json)
-kit/              테마를 받는 조각의 공용 틀과 테마 CSS
-vendor/           oss- 조각이 부르는 라이브러리 파일과 라이선스
-index.json        전체 색인
-index/            나눈 색인. lite.json이 가장 가벼움
-ontology.json     분류 낱말(질문, 데이터 꼴, 장 유형, 루트)
-references/       생성 문서(루트, 조합, 배치, 조각 표, 끼우는 법)
-scripts/          찾기(find.mjs), 검사, 색인과 문서 생성
+$ node scripts/find.mjs --type 폭포차트
+조각 3개 중 3개 (type=폭포차트)
+맞은 종류: waterfall(워터폴 차트)
+anatomy-value-cross-section    값 분해 단면 | 워터폴 차트 | infographic/part-whole | 구성/비교
+block-bridge-steps             가로 브리지와 최대 요인 숫자 | 워터폴 차트 | chart/category-value | 편차/단일 수치
+waterfall-bridge               끝값 강조 폭포 차트 | 워터폴 차트 | chart/- | 구성/편차 | legacy
 ```
 
-색인과 문서는 아래 순서로 다시 만든다.
+## 차트 사전
 
-```bash
-node scripts/validate.mjs
-node scripts/build.mjs
-node scripts/build-docs.mjs
+차트 사전은 차트와 도해 종류 201개(표준 177, 고유 24)를 갈래 19개로 나눈 이름 사전이다. 표준 종류는 Financial Times Visual Vocabulary, Data Viz Project 등 조사한 분류 체계 20곳에 나오는 종류이고, 고유 종류는 그 밖에서 이 레포가 더한 종류다. 체계 목록은 [ATTRIBUTIONS.md](ATTRIBUTIONS.md)에 있다.
+
+종류마다 한국어와 영어 이름, 다른 이름, 정의, 전하는 말, 데이터, 시각 부호화, 쓸 때, 피할 때와 대안, 유리한 점, 흔한 잘못, 표현법, 부위, 대표 조각이 적혀 있다. 비권장 종류 2개(3D 막대 그래프, 3차원 표면 차트)에는 이유와 대안이 있다.
+
+문서는 [references/vocabulary.md](references/vocabulary.md), 웹사이트는 [차트 사전](https://awesome-ai-viz.vercel.app/site/vocab.html)에 있다.
+
+| 갈래 | 영어 | 종류 수 | 문서 |
+|---|---|---|---|
+| 비교 | Comparison | 13 | [comparison.md](references/vocabulary/comparison.md) |
+| 구성 | Part-to-whole | 14 | [part-to-whole.md](references/vocabulary/part-to-whole.md) |
+| 순위 | Ranking | 6 | [ranking.md](references/vocabulary/ranking.md) |
+| 편차 | Deviation | 9 | [deviation.md](references/vocabulary/deviation.md) |
+| 관계 | Correlation | 20 | [correlation.md](references/vocabulary/correlation.md) |
+| 개념 비교 | Concept comparison | 14 | [concept-comparison.md](references/vocabulary/concept-comparison.md) |
+| 표 | Table | 7 | [table.md](references/vocabulary/table.md) |
+| 추이 | Change over time | 15 | [change-over-time.md](references/vocabulary/change-over-time.md) |
+| 분포 | Distribution | 17 | [distribution.md](references/vocabulary/distribution.md) |
+| 흐름 | Flow | 6 | [flow.md](references/vocabulary/flow.md) |
+| 연결 | Network | 10 | [network.md](references/vocabulary/network.md) |
+| 위계 | Hierarchy | 11 | [hierarchy.md](references/vocabulary/hierarchy.md) |
+| 공간 | Spatial | 10 | [spatial.md](references/vocabulary/spatial.md) |
+| 일정 | Schedule | 7 | [schedule.md](references/vocabulary/schedule.md) |
+| 단일 수치 | Single value | 5 | [single-value.md](references/vocabulary/single-value.md) |
+| 과정·구조 | Process and structure | 22 | [process-and-structure.md](references/vocabulary/process-and-structure.md) |
+| 글 상자·주석 | Text box and annotation | 3 | [text-box.md](references/vocabulary/text-box.md) |
+| 데이터 처리 동작 | Data processing | 7 | [data-processing.md](references/vocabulary/data-processing.md) |
+| 모델 구조·ML 진단 | Model structure and ML diagnostics | 5 | [model-structure.md](references/vocabulary/model-structure.md) |
+
+## 끼우는 법
+
+조각은 복사하지 않고 iframe으로 끼운다. 데이터는 주소 끝 `#data=`에 JSON으로 넘기고, 넘긴 키가 조각의 데이터 블록을 덮는다. 조각마다 데이터 키는 `node scripts/find.mjs --piece <slug>`가 알려 준다.
+
+```html
+<iframe id="fig" width="960" height="540"></iframe>
+<script>
+  const data = { /* --piece 가 알려 준 키 */ };
+  document.getElementById('fig').src =
+    'pieces/histogram-threshold-tail/index.html?embed=1&bare=1&static=1&theme=blue#data=' +
+    encodeURIComponent(JSON.stringify(data));
+</script>
 ```
 
-</details>
+- `embed=1`은 창에 맞추고, `bare=1`은 조각의 제목과 각주를 숨기고, `static=1`은 움직임 없이 끝 상태로 그린다.
+- 색은 흑백이 기본이다. `?theme=blue`는 파랑 강조를 주고, 강조는 한 장에 1곳만 둔다. 테마를 받는 조각의 보조 칸은 `calm=1`로 강조를 가라앉힌다.
+- 테마를 받는 조각은 228개다. 나머지 조각은 `theme=`을 무시하므로 `#data=`의 `tokens`로 색을 맞춘다.
+- `oss-` 조각 83개는 `vendor/`의 라이브러리 파일을 불러 쓴다. 다른 곳으로 옮길 때는 해당 파일과 라이선스 파일을 같이 옮긴다.
+- 옵션 전체는 [references/embedding.md](references/embedding.md)에 있다.
 
 ## 라이선스와 출처
 
-[MIT](LICENSE). 같이 실은 라이브러리와 참고한 출처는 [ATTRIBUTIONS.md](ATTRIBUTIONS.md)에 있다. 예시 데이터와 회사는 전부 가상이다. 등장 움직임 기법은 형제 레포 [awesome-ai-motion](https://github.com/gongnyang/awesome-ai-motion)에 있다.
+[MIT](LICENSE). 같이 실은 라이브러리, 차트 사전의 분류 체계, 참고한 출처는 [ATTRIBUTIONS.md](ATTRIBUTIONS.md)에 있다. 예시 데이터와 회사는 전부 가상이다. 등장 움직임 기법은 형제 레포 [awesome-ai-motion](https://github.com/gongnyang/awesome-ai-motion)에 있다.
 
 <p align="center"><sub>GNWORKS가 만들었다.</sub></p>

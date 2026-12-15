@@ -4,91 +4,84 @@
 
 <h1 align="center">AWESOME AI INFOGRAPHICS</h1>
 
-<h3 align="center">AI-made slides look flat because the agent has nothing good to build with.</h3>
+<p align="center">A collection of infographic visualizations that AI agents look up before building an HTML deck or dashboard. It installs as an agent skill.</p>
 
-<p align="center">A library of visualization pieces that AI agents such as Claude Code and Codex pull into HTML decks and dashboards.</p>
-
-<p align="center"><b>476 pieces · 48 recipes · 35 layouts · 15 examples · 10 deck routes</b></p>
+<p align="center"><b>476 pieces · 48 recipes · 35 layouts · 10 deck routes · 15 examples · 201 chart types</b></p>
 
 <p align="center">
-<a href="README.ko.md">한국어</a> · <a href="#try-it-in-30-seconds">Try it</a> · <a href="SKILL.md">Agent guide</a> · <a href="references/catalog.md">All pieces</a> · <a href="references/routes.md">Deck routes</a>
+<a href="https://awesome-ai-viz.vercel.app">Browse the website</a> · <a href="https://awesome-ai-viz.vercel.app/site/vocab.html">Chart vocabulary</a> · <a href="SKILL.md">Agent guide</a> · <a href="README.ko.md">한국어</a>
 </p>
 
-<p align="center"><a href="references/catalog.md"><img src="assets/readme/hero.png" alt="A grid of piece thumbnails" width="100%"></a></p>
+<table>
+<tr>
+<td align="center" width="25%"><a href="pieces/funnel-stage-bars/index.html"><img src="pieces/funnel-stage-bars/thumb.png" alt="Funnel chart" width="100%"></a><br><sub>Funnel chart</sub></td>
+<td align="center" width="25%"><a href="pieces/sankey-two-column-shift/index.html"><img src="pieces/sankey-two-column-shift/thumb.png" alt="Sankey diagram" width="100%"></a><br><sub>Sankey diagram</sub></td>
+<td align="center" width="25%"><a href="pieces/histogram-threshold-tail/index.html"><img src="pieces/histogram-threshold-tail/thumb.png" alt="Histogram" width="100%"></a><br><sub>Histogram</sub></td>
+<td align="center" width="25%"><a href="pieces/scatter-trend-outliers/index.html"><img src="pieces/scatter-trend-outliers/thumb.png" alt="Scatter plot" width="100%"></a><br><sub>Scatter plot</sub></td>
+</tr>
+<tr>
+<td align="center" width="25%"><a href="pieces/heatmap-category-matrix/index.html"><img src="pieces/heatmap-category-matrix/thumb.png" alt="Heatmap" width="100%"></a><br><sub>Heatmap</sub></td>
+<td align="center" width="25%"><a href="pieces/treemap-flat/index.html"><img src="pieces/treemap-flat/thumb.png" alt="Treemap" width="100%"></a><br><sub>Treemap</sub></td>
+<td align="center" width="25%"><a href="pieces/network-clusters/index.html"><img src="pieces/network-clusters/thumb.png" alt="Network diagram" width="100%"></a><br><sub>Network diagram</sub></td>
+<td align="center" width="25%"><a href="pieces/gantt-today-progress/index.html"><img src="pieces/gantt-today-progress/thumb.png" alt="Gantt chart" width="100%"></a><br><sub>Gantt chart</sub></td>
+</tr>
+</table>
 
-Each piece is one HTML file that opens without a build. Swap its data block and it draws your numbers. Pick a deck purpose (a route) and you get the slide order, with a recipe and suggested pieces for every slide. Agents read [SKILL.md](SKILL.md) and the [index.json](index.json) index and pick pieces in that order.
+## Use it as a skill
 
-## Try it in 30 seconds
-
-### Hand it to your agent
-
-Clone the repository.
+This repository is an agent skill. [SKILL.md](SKILL.md) at the root holds the skill name `awesome-ai-viz`, its description and the usage rules at the top. The agent reads that file and the [index.json](index.json) index to pick pieces. The lookup commands run on Node.js with no dependencies to install.
 
 ```bash
 git clone https://github.com/gongnyang/awesome-ai-infographics
 cd awesome-ai-infographics
 ```
 
-Open Claude Code or Codex in that folder and send this line with your data pasted after it.
-
-```text
-Read SKILL.md in this folder first, then follow the exec-report route, pick pieces for each slide and build an HTML executive results deck from the data below.
-```
-
-To use it as a Claude Code skill from any folder, link the repository into the skills folder.
+In Claude Code, link the repository into the skills folder to use it from any folder.
 
 ```bash
 mkdir -p ~/.claude/skills
 ln -s "$PWD" ~/.claude/skills/awesome-ai-viz
 ```
 
-### Open one piece yourself
-
-1. Open [`pieces/histogram-threshold-tail/index.html`](pieces/histogram-threshold-tail/index.html) in a browser. Nothing to install.
-2. Add `?theme=blue` to the URL. The default black-and-white theme switches to a blue highlight.
-3. Edit the numbers in the `<script type="application/json" id="data">` block and reload.
-
-To embed a piece in a deck, use an iframe URL like the one below and pass your data in `#data=`. Options are in [references/embedding.md](references/embedding.md).
+For other agents, give them the path to the cloned folder and have them read SKILL.md first. Requests look like these.
 
 ```text
-pieces/<slug>/index.html?embed=1&bare=1&static=1&theme=blue#data=<encodeURIComponent(JSON)>
+Use the awesome-ai-viz skill: follow the exec-report route and build an HTML executive results deck from the data below.
+
+Use the awesome-ai-viz skill: take the dashboard route and the example dashboards as models and build an HTML operations dashboard from the table below.
+
+Use the awesome-ai-viz skill: find a waterfall chart piece, embed it in slide 3 of this deck with an iframe and pass the numbers below through #data=.
 ```
 
-## What's inside
+## Structure
 
-| Kind | Count | What it is | Folder |
-|---|---|---|---|
-| Pieces | 476 | One figure: a standalone HTML file, `meta.json` and a thumbnail. | [`pieces/`](pieces/) |
-| Recipes | 48 | One 16:9 slide: a layout filled with several pieces. | [`recipes/`](recipes/) |
-| Layouts | 35 | Slot layouts for a 16:9 slide. | [`layouts/`](layouts/) |
-| Examples | 15 | Finished dashboards and decks built from the pieces. | [`examples/`](examples/) |
-| Deck routes | 10 | Slide order for one deck purpose, with a recipe and suggested pieces per slide. | [`routes/`](routes/) |
+The repository has five parts. A deck starts from a route; a single figure starts from a piece.
 
-Of the pieces, 228 put a single highlight on the key point and accept themes, and 83 are stock charts from open-source libraries. The default theme is black and white; `?theme=blue` switches to a blue highlight.
+| Part | Count | What it is | Folder | When to use |
+|---|---|---|---|---|
+| Pieces | 476 | A standalone HTML file with one figure. It takes data through `#data=` at the end of the URL. | [`pieces/`](pieces/) | Embed with an iframe when you need one figure. |
+| Recipes | 48 | One 16:9 slide: a layout with a piece in each slot. | [`recipes/`](recipes/) | Use as the model when a slide holds several pieces; change only the data. |
+| Layouts | 35 | Slot layouts for a 16:9 slide. | [`layouts/`](layouts/) | Use when no recipe fits the slide you need. |
+| Routes | 10 | The entry point for one deck purpose: reader, suggested theme and slide order. | [`routes/`](routes/) | Pick one first when building a deck. |
+| Examples | 15 | 7 finished dashboards and 8 finished decks. | [`examples/`](examples/) | Use as models for screen layout and deck flow. |
 
-## Examples
+```text
+pieces/      Pieces: index.html, meta.json, thumb.png
+recipes/     Recipes: one 16:9 slide each
+layouts/     Layouts: slot grids for a 16:9 slide
+routes/      Routes: slide order (README.md, route.json)
+examples/    Finished dashboards and decks
+vocab/       Chart vocabulary source (vocab.json) and the type of each piece (piece-types.json)
+references/  Generated docs: chart vocabulary, routes, recipes, layouts, piece tables, embedding
+scripts/     Lookup (find.mjs), validation (validate.mjs), index and doc builds
+site/        Website pages: gallery, chart vocabulary, agent guide
+index.json   Full index; the light one is index/lite.json
+```
 
-Click an image to open the example file. All 15 examples are in [`examples/`](examples/).
-
-<table>
-<tr>
-<td align="center" width="33%"><a href="examples/dashboard-finance-budget/index.html"><img src="examples/dashboard-finance-budget/thumb.png" alt="Manufacturer finance team monthly budget execution dashboard" width="100%"></a><br><sub>Manufacturer finance team monthly budget execution dashboard</sub></td>
-<td align="center" width="33%"><a href="examples/dashboard-support-sla/index.html"><img src="examples/dashboard-support-sla/thumb.png" alt="E-commerce support weekly SLA dashboard" width="100%"></a><br><sub>E-commerce support weekly SLA dashboard</sub></td>
-<td align="center" width="33%"><a href="examples/dashboard-sales-pipeline/index.html"><img src="examples/dashboard-sales-pipeline/thumb.png" alt="B2B software sales team quarterly dashboard" width="100%"></a><br><sub>B2B software sales team quarterly dashboard</sub></td>
-</tr>
-<tr>
-<td align="center" width="33%"><a href="examples/deck-exec-report/index.html"><img src="examples/deck-exec-report/thumb.png" alt="Executive results deck: subscription service Q3" width="100%"></a><br><sub>Executive results deck: subscription service Q3</sub></td>
-<td align="center" width="33%"><a href="examples/deck-keynote/index.html"><img src="examples/deck-keynote/thumb.png" alt="Keynote deck: an online education company's annual event" width="100%"></a><br><sub>Keynote deck: an online education company's annual event</sub></td>
-<td align="center" width="33%"><a href="examples/deck-pitch/index.html"><img src="examples/deck-pitch/thumb.png" alt="Pitch deck: logistics optimization startup, Series A" width="100%"></a><br><sub>Pitch deck: logistics optimization startup, Series A</sub></td>
-</tr>
-</table>
-
-## Deck routes
-
-A route is the slide order for one deck purpose. Each slide comes with recipes (one layout plus several pieces) and alternative pieces. `node scripts/find.mjs --routes` prints the same list.
+Rebuild the index and docs with `node scripts/validate.mjs`, `node scripts/build.mjs` and `node scripts/build-docs.mjs`, in that order.
 
 <details>
-<summary>Show all 10 routes and their slide order</summary>
+<summary>All 10 routes and their slide order</summary>
 
 | Route | Reader | Slide order | Example |
 |---|---|---|---|
@@ -105,60 +98,80 @@ A route is the slide order for one deck purpose. Each slide comes with recipes (
 
 </details>
 
-## Open-source stock charts
+## Finding pieces
 
-The 83 pieces whose slug starts with `oss-` wrap the stock charts of these libraries in the same data-block format.
+Run the commands from the repository root.
 
-| Library | Pieces | Example |
-|---|---|---|
-| Apache ECharts | 26 | [`oss-echarts-area`](pieces/oss-echarts-area/index.html) |
-| Mermaid | 15 | [`oss-mermaid-block`](pieces/oss-mermaid-block/index.html) |
-| Observable Plot | 15 | [`oss-plot-arrow`](pieces/oss-plot-arrow/index.html) |
-| Chart.js | 8 | [`oss-chartjs-bar`](pieces/oss-chartjs-bar/index.html) |
-| chart.xkcd | 4 | [`oss-xkcd-bar`](pieces/oss-xkcd-bar/index.html) |
-| D3 | 4 | [`oss-d3-chord`](pieces/oss-d3-chord/index.html) |
-| Chartist | 3 | [`oss-chartist-bar`](pieces/oss-chartist-bar/index.html) |
-| Frappe Charts | 3 | [`oss-frappe-heatmap`](pieces/oss-frappe-heatmap/index.html) |
-| Rough.js | 2 | [`oss-rough-bar`](pieces/oss-rough-bar/index.html) |
-| uPlot | 2 | [`oss-uplot-band`](pieces/oss-uplot-band/index.html) |
-| dagre | 1 | [`oss-dagre-flow`](pieces/oss-dagre-flow/index.html) |
+| Command | What it does |
+|---|---|
+| `node scripts/find.mjs --type <name>` | Finds pieces by chart type name. Pieces whose main type matches come first, then pieces that list it as a secondary type. |
+| `node scripts/find.mjs --text <word>` | Searches piece descriptions, type names and aliases for a word. |
+| `node scripts/find.mjs --route <slug>` | Shows a route's slide order with recipes, candidate pieces, suggested theme and example per slide. |
+| `node scripts/find.mjs --types` | Lists all 201 vocabulary types with id, name and main piece count. |
 
-These pieces load library files from `vendor/`. When you copy a piece elsewhere, copy the matching `vendor/` file and its license file with it.
-
-## Repository layout
-
-<details>
-<summary>Folder layout and rebuilding the index</summary>
+A type matches by its main name, a common alias or its English name. Below is real output for `waterfall`. Piece descriptions in the index are written in Korean.
 
 ```text
-SKILL.md          What the agent reads first
-routes/<slug>/    Slide order for each route (README.md, route.json)
-examples/<slug>/  Finished dashboards and decks
-recipes/<slug>/   One slide: a layout filled with several pieces
-layouts/<slug>/   Slot layouts for a 16:9 slide
-pieces/<slug>/    Pieces: index.html, meta.json, thumb.png
-src/<slug>/       Sources of the themeable pieces (draw.js, data.json, meta.json)
-kit/              Shared runtime and theme CSS for the themeable pieces
-vendor/           Library files and licenses loaded by the oss- pieces
-index.json        Full index
-index/            Split indexes; lite.json is the lightest
-ontology.json     Vocabulary: questions, data shapes, slide types, routes
-references/       Generated docs: routes, recipes, layouts, piece tables, embedding
-scripts/          Lookup (find.mjs), validation, index and doc builds
+$ node scripts/find.mjs --type waterfall
+조각 3개 중 3개 (type=waterfall)
+맞은 종류: waterfall(워터폴 차트)
+anatomy-value-cross-section    값 분해 단면 | 워터폴 차트 | infographic/part-whole | 구성/비교
+block-bridge-steps             가로 브리지와 최대 요인 숫자 | 워터폴 차트 | chart/category-value | 편차/단일 수치
+waterfall-bridge               끝값 강조 폭포 차트 | 워터폴 차트 | chart/- | 구성/편차 | legacy
 ```
 
-Rebuild the index and docs in this order.
+## Chart vocabulary
 
-```bash
-node scripts/validate.mjs
-node scripts/build.mjs
-node scripts/build-docs.mjs
+The chart vocabulary names 201 chart and diagram types (177 standard, 24 added here) in 19 groups. Standard types appear in the 20 surveyed taxonomies, such as the Financial Times Visual Vocabulary and the Data Viz Project; the others were added by this repository. The taxonomy list is in [ATTRIBUTIONS.md](ATTRIBUTIONS.md).
+
+Each type lists its Korean and English names, aliases, definition, the message it carries, data, visual encoding, when to use it, when to avoid it and what to use instead, strengths, common mistakes, styling, parts and main pieces. The 2 discouraged types (3-D column chart, 3-D surface) state why and what to use instead.
+
+Read it in [references/vocabulary.md](references/vocabulary.md) or on the [website](https://awesome-ai-viz.vercel.app/site/vocab.html).
+
+| Group | Korean | Types | Doc |
+|---|---|---|---|
+| Comparison | 비교 | 13 | [comparison.md](references/vocabulary/comparison.md) |
+| Part-to-whole | 구성 | 14 | [part-to-whole.md](references/vocabulary/part-to-whole.md) |
+| Ranking | 순위 | 6 | [ranking.md](references/vocabulary/ranking.md) |
+| Deviation | 편차 | 9 | [deviation.md](references/vocabulary/deviation.md) |
+| Correlation | 관계 | 20 | [correlation.md](references/vocabulary/correlation.md) |
+| Concept comparison | 개념 비교 | 14 | [concept-comparison.md](references/vocabulary/concept-comparison.md) |
+| Table | 표 | 7 | [table.md](references/vocabulary/table.md) |
+| Change over time | 추이 | 15 | [change-over-time.md](references/vocabulary/change-over-time.md) |
+| Distribution | 분포 | 17 | [distribution.md](references/vocabulary/distribution.md) |
+| Flow | 흐름 | 6 | [flow.md](references/vocabulary/flow.md) |
+| Network | 연결 | 10 | [network.md](references/vocabulary/network.md) |
+| Hierarchy | 위계 | 11 | [hierarchy.md](references/vocabulary/hierarchy.md) |
+| Spatial | 공간 | 10 | [spatial.md](references/vocabulary/spatial.md) |
+| Schedule | 일정 | 7 | [schedule.md](references/vocabulary/schedule.md) |
+| Single value | 단일 수치 | 5 | [single-value.md](references/vocabulary/single-value.md) |
+| Process and structure | 과정·구조 | 22 | [process-and-structure.md](references/vocabulary/process-and-structure.md) |
+| Text box and annotation | 글 상자·주석 | 3 | [text-box.md](references/vocabulary/text-box.md) |
+| Data processing | 데이터 처리 동작 | 7 | [data-processing.md](references/vocabulary/data-processing.md) |
+| Model structure and ML diagnostics | 모델 구조·ML 진단 | 5 | [model-structure.md](references/vocabulary/model-structure.md) |
+
+## Embedding
+
+Embed pieces with an iframe instead of copying them. Pass data as JSON in `#data=` at the end of the URL; the keys you pass replace the same keys in the piece's data block. `node scripts/find.mjs --piece <slug>` prints the data keys of a piece.
+
+```html
+<iframe id="fig" width="960" height="540"></iframe>
+<script>
+  const data = { /* keys from --piece */ };
+  document.getElementById('fig').src =
+    'pieces/histogram-threshold-tail/index.html?embed=1&bare=1&static=1&theme=blue#data=' +
+    encodeURIComponent(JSON.stringify(data));
+</script>
 ```
 
-</details>
+- `embed=1` fits the frame, `bare=1` hides the piece's title and footnote, and `static=1` draws the final state without motion.
+- Black and white is the default. `?theme=blue` adds a blue highlight; keep one highlight per slide. In themeable pieces, quiet supporting slots with `calm=1`.
+- 228 pieces accept themes. The rest ignore `theme=`; match their colors with `tokens` in `#data=`.
+- The 83 `oss-` pieces load library files from `vendor/`. When you copy one elsewhere, copy the matching file and its license with it.
+- All options are in [references/embedding.md](references/embedding.md).
 
 ## License and sources
 
-[MIT](LICENSE). Bundled libraries and referenced sources are listed in [ATTRIBUTIONS.md](ATTRIBUTIONS.md). All sample data and companies are fictional. Entrance motion techniques live in the sibling repository [awesome-ai-motion](https://github.com/gongnyang/awesome-ai-motion).
+[MIT](LICENSE). Bundled libraries, the taxonomies behind the chart vocabulary and other sources are listed in [ATTRIBUTIONS.md](ATTRIBUTIONS.md). All sample data and companies are fictional. Entrance motion techniques live in the sibling repository [awesome-ai-motion](https://github.com/gongnyang/awesome-ai-motion).
 
 <p align="center"><sub>Made by GNWORKS.</sub></p>
