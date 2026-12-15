@@ -1,0 +1,35 @@
+{
+  "slug": "validation-curve-sweet",
+  "family": "chart",
+  "kind": "검증 곡선",
+  "ko": "결정 나무 깊이별 정확도",
+  "en": "Validation curve",
+  "oneLiner": "나무가 깊어질수록 학습 정확도는 오르지만 검증 정확도는 중간 깊이에서 정점",
+  "question": "추이",
+  "shape": "line",
+  "answers": [
+    "추이"
+  ],
+  "useWhen": "모델 깊이를 선택할 때",
+  "avoid": "모델마다 검증 표본이 다를 때",
+  "dataShape": "depth, train, valid",
+  "motion": "등장",
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "expression": [
+    "한 곳 강조",
+    "직접 라벨"
+  ],
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ],
+  "motionRef": []
+}

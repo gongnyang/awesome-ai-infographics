@@ -1,0 +1,20 @@
+{
+  "slug": "diverging-likert-stacked",
+  "family": "chart",
+  "kind": "발산 막대",
+  "ko": "순서 있는 응답 발산 누적",
+  "en": "Diverging stacked Likert bar with one widened item",
+  "oneLiner": "문항마다 척도 응답을 이어 붙이고 보통 칸의 한가운데를 기준선에 맞춰 부정은 왼쪽, 긍정은 오른쪽으로 뻗게 한 뒤, 부정 쪽으로 가장 길게 나간 문항 한 줄만 두껍게 키워 부정 칸을 강조 면으로 칠하고 왼쪽 끝 안에 부정 합 몫, 오른쪽 끝 안에 긍정 합을 넣는 발산 누적 막대",
+  "question": ["분포", "편차"],
+  "shape": "category-series",
+  "answers": ["분포", "편차"],
+  "expression": ["기준선", "직접 라벨", "범례 없음", "한 곳 강조"],
+  "dataShape": "{kicker, title, titleEm, note, focus, order, sub, scale: [척도 이름 4-7개, 부정에서 긍정 순], rows: [{label, values: [척도 순서대로 응답 수나 몫]}]} 1-8행(9행부터 잘림). 값은 행 합계로 나눠 몫으로 그림, 음수·빈 값은 0. 홀수 척도는 가운데가 보통 칸. 기본은 부정 합이 큰 순으로 정렬(order: 'data'면 넣은 순서). focus는 문항 이름|0부터 번호(정렬 뒤), 없으면 부정 합이 가장 큰 문항. sub: 강조 숫자 위 근거 글(없으면 부정 칸별 몫)",
+  "useWhen": "같은 척도로 물은 문항 여러 개의 응답 분포를 견주고 부정이 가장 큰 한 문항이 결론일 때",
+  "avoid": "문항마다 순점수 하나만 있으면 diverging-bar-baseline, 척도가 순서 없는 선택지일 때, 문항이 9개 이상일 때",
+  "motion": "등장",
+  "motionRef": ["bar-grow"],
+  "origin": { "type": "original", "from": "" },
+  "license": "MIT",
+  "credits": []
+}

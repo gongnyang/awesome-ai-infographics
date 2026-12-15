@@ -1,0 +1,37 @@
+{
+  "slug": "silhouette-clusters",
+  "family": "chart",
+  "kind": "군집별 실루엣 분포",
+  "ko": "군집별 실루엣 분포",
+  "en": "Silhouette plot",
+  "oneLiner": "혼합형 표본 전체가 평균 아래",
+  "shape": "distribution",
+  "question": [
+    "분포"
+  ],
+  "answers": [
+    "분포"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "직접 라벨"
+  ],
+  "useWhen": "어느 군집의 표본 분리가 약한지 볼 때",
+  "avoid": "군집 크기만 비교할 때",
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "dataShape": "kicker, title, titleEm, note, rows[{label,scores}], focus, focusLabel, axisLabel, axisTag, negLabel",
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ],
+  "motion": "none",
+  "motionRef": []
+}

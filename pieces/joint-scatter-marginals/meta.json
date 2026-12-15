@@ -1,0 +1,42 @@
+{
+  "slug": "joint-scatter-marginals",
+  "family": "chart",
+  "kind": "산점도 + 가장자리 분포(joint plot)",
+  "ko": "산점도와 위·옆 분포",
+  "en": "Scatter plot with marginal histograms and one dense zone accented",
+  "oneLiner": "산점도 위의 막대는 가로축 값의 분포를, 오른쪽 막대는 세로축 값의 분포를 나타낸다. 테두리 안의 남색 점이 강조 구역에 속하며, 왼쪽 위 모서리에 점의 개수와 전체에서 차지하는 비율이 표시된다. 두 분포에서 이 구역에 해당하는 막대는 짙은 색이다.",
+  "question": [
+    "관계",
+    "분포"
+  ],
+  "shape": "xy",
+  "answers": [
+    "관계",
+    "분포"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "표식 안 숫자",
+    "직접 라벨"
+  ],
+  "dataShape": "{kicker, title, titleEm, note, unit(숫자 단위, 예 명), xLabel, yLabel, focusLabel(숫자 위 이름, 기본 「몰린 구역」), sub(숫자 위 딸린 글, 없으면 「전체 n 가운데 k%」), zone: {x: [시작, 끝], y: [시작, 끝]}(없으면 가로·세로 폭 30% 사각 가운데 점이 가장 많이 드는 자리), bins(위 분포 막대 수, 기본 판 폭에 맞춤), points: [{x, y}] 2-3,000점(3,001번째부터 잘림). 숫자가 아닌 점은 뺌}",
+  "useWhen": "두 값의 관계와 각 값의 분포를 한 번에 보이고, 두 분포가 겹치는 한 구역에 점이 몰린다는 것이 결론일 때",
+  "avoid": "점이 1천 개 이상이라 뭉개지면 hexbin-density, 직선 추세와 벗어난 점이 결론이면 scatter-trend-outliers, 한 값의 분포만 보면 histogram-threshold-tail",
+  "motion": "등장",
+  "motionRef": [
+    "bar-grow"
+  ],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ]
+}

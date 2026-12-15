@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>서부 센터 출고량은 동부의 두 배</title>
+<style>
+:root{--bg:#F1F2F4;--ink:#121316;--muted:#5F636C;--accent:#EE3F22;--surface:color-mix(in srgb,var(--ink) 18%,var(--bg));--line:2px;--font:"Pretendard","Pretendard Variable","Noto Sans CJK KR",sans-serif}
+*{box-sizing:border-box}body{margin:0;display:grid;place-items:center;height:100dvh;background:var(--bg);font-family:var(--font)}
+.stage{width:min(100vw,177.77778dvh);aspect-ratio:16/9} [data-embed] .stage{width:100vw;height:100dvh;aspect-ratio:auto}
+.stage>svg{display:block;width:100%;height:100%;font-family:var(--font);letter-spacing:-.045em}
+@media(prefers-reduced-motion:no-preference){html:not([data-static]) .arrive{animation:appear .34s both;animation-delay:var(--delay)}}
+@keyframes appear{from{opacity:0}to{opacity:1}}
+</style>
+<script data-tokens-override>
+/* #data= 안의 tokens 객체({"--accent":"#..."})를 :root에 덮어씀. 조합·예시가 조각 색을 한 체계로 맞출 때 씀 */
+(function(){function apply(){try{var m=location.hash.match(/(?:^#|&)data=([^&]*)/);if(!m)return;var d=JSON.parse(decodeURIComponent(m[1]));var t=d&&d.tokens;if(!t||typeof t!=="object")return;var s=document.documentElement.style;Object.keys(t).forEach(function(k){if(/^--[a-z0-9-]+$/.test(k))s.setProperty(k,String(t[k]));});}catch(e){}}apply();addEventListener("hashchange",apply);})();
+</script>
+</head><body><main class="stage"><svg role="img"></svg></main>
+<script type="application/json" id="data">
+{
+  "kicker": "물류   /   센터별 일 출고량",
+  "title": "서부 센터 출고량은 동부의 두 배",
+  "note": "가상 물류센터 · 같은 영업일에 출고한 상자 기준",
+  "legend": "상자 표식 하나",
+  "unit": "상자",
+  "perIcon": 1000,
+  "rows": [
+    {
+      "label": "서부 센터",
+      "value": 7500
+    },
+    {
+      "label": "중부 센터",
+      "value": 5250
+    },
+    {
+      "label": "동부 센터",
+      "value": 3750
+    }
+  ]
+}
+</script>
+<script>
+(() => {
+  const root = document.documentElement;
+  const query = new URLSearchParams(location.search);
+  for (const key of ['embed','bare','static']) root.toggleAttribute('data-'+key, query.get(key)==='1');
+  const svg = document.querySelector('svg');
+  const defaults = JSON.parse(document.querySelector('#data').textContent);
+  const ink='var(--ink)', muted='var(--muted)', accent='var(--accent)', grey='var(--surface)', bg='var(--bg)';
+  function element(tag,attrs,container=svg){
+    const node=document.createElementNS('http://www.w3.org/2000/svg',tag);
+    for(const [key,value] of Object.entries(attrs)) node.setAttribute(key,value);
+    container.append(node);
+    return node;
+  }
+  function label(x,y,value,size,weight=600,color=ink,anchor='start',maxWidth=Infinity){
+    const node=element('text',{x,y,'font-size':size,'font-weight':weight,fill:color,'text-anchor':anchor});
+    node.textContent=value;
+    if(node.getComputedTextLength()>maxWidth){
+      node.setAttribute('textLength',maxWidth);
+      node.setAttribute('lengthAdjust','spacingAndGlyphs');
+    }
+    return node;
+  }
+  function draw(){
+    let d=defaults;
+    try { const encoded=location.hash.match(/(?:^#|&)data=([^&]*)/);
+      if(encoded) d={...defaults,...JSON.parse(decodeURIComponent(encoded[1]))};
+    } catch {}
+    const embed=root.hasAttribute('data-embed'), bare=root.hasAttribute('data-bare');
+    const w=embed?Math.min(1280,Math.max(innerWidth,640)):1280;
+    const h=embed?innerHeight*w/innerWidth:720;
+    const narrow=w<900, pad=narrow?26:56;
+    const yStart=bare?pad:(narrow?94:146), bottom=h-(bare?pad:narrow?44:68);
+    const height=bottom-yStart, width=w-2*pad;
+    svg.replaceChildren(); svg.setAttribute('viewBox',[0,0,w,h].join(' '));
+    svg.setAttribute('aria-label',d.title);
+    document.title=d.title;
+    if(!bare){
+      label(pad,narrow?28:44,d.kicker,narrow?18:16,650,muted,'start',width);
+      label(pad,narrow?72:110,d.title,narrow?32:50,850,ink,'start',width);
+      label(pad,h-(narrow?12:21),d.note,narrow?18:14,500,muted,'start',width);
+    }
+    
+    const peak=Math.max(...d.rows.map(r=>r.value)), leader=d.rows.findIndex(r=>r.value===peak);
+    label(pad,yStart+20,d.legend+' = '+d.perIcon.toLocaleString('ko-KR')+d.unit,narrow?18:20,600,muted);
+    const band=(height-36)/d.rows.length;
+    const slots=Math.max(1,Math.ceil(peak/d.perIcon));
+    const pitch=width/slots, size=pitch*.96;
+    const boxHeight=Math.min(band-(narrow?27:34),size*1.15);
+    d.rows.forEach((row,i)=>{
+      const group=element('g',{class:'arrive'});
+      group.style.setProperty('--delay',i*.105+'s');
+      const filled=row.value/d.perIcon, focus=i===leader;
+      const baseline=yStart+36+(i+1)*band-2;
+      label(pad,baseline-boxHeight-6,row.label,narrow?18:22,720,ink,'start',width);
+      for(let j=0;j<Math.ceil(filled);j++){
+        const fraction=Math.min(1,filled-j);
+        const box=element('svg',{x:pad+j*pitch,y:baseline-boxHeight,width:size*fraction,height:boxHeight,
+          viewBox:'0 0 '+100*fraction+' 100',preserveAspectRatio:'none',overflow:'hidden'},group);
+        const fill=focus?accent:muted;
+        element('path',{d:'M0 22 17 2H100L83 22Z M0 25H82V100H0Z M85 24 100 6V80L85 98Z',fill},box);
+        element('path',{d:'M36 22 53 2H62L45 22Z',fill:bg},box);
+      }
+      const faceWidth=size*.82*Math.min(1,filled);
+      const amount=row.value.toLocaleString('ko-KR');
+      const valueSize=Math.min(boxHeight*(focus?.64:.37),faceWidth*(focus?.38:.28));
+      if(faceWidth>0){
+        const value=label(pad+faceWidth/2,baseline-boxHeight*.375,amount,valueSize,focus?900:680,bg,'middle',faceWidth*.93);
+        value.setAttribute('dy','.33em');
+        group.append(value);
+      } else {
+        label(pad,baseline,amount,narrow?18:22,680,ink);
+      }
+    });
+  }
+  draw();
+  addEventListener('resize',draw); addEventListener('hashchange',draw);
+})();
+</script></body></html>

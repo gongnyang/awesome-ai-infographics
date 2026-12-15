@@ -1,0 +1,35 @@
+{
+  "slug": "big-number-with-proof",
+  "ko": "큰 숫자와 근거",
+  "en": "Big number with proof",
+  "oneLiner": "왼쪽에 큰 숫자 1개 칸, 오른쪽에 그 숫자를 받치는 조각을 두는 배치.",
+  "slots": [
+    {
+      "name": "title",
+      "role": "글",
+      "ratio": "1184:56"
+    },
+    {
+      "name": "number",
+      "role": "주인공",
+      "ratio": "480:500"
+    },
+    {
+      "name": "proof",
+      "role": "보조",
+      "ratio": "680:500"
+    },
+    {
+      "name": "foot",
+      "role": "글",
+      "ratio": "1184:20"
+    }
+  ],
+  "useWhen": "한 장의 결론이 숫자 하나이고 그 숫자가 어디서 나왔는지 같이 보일 때 고름.",
+  "avoid": "같은 무게의 숫자가 둘 이상이면 쓰지 않고 kpi-row-hero-below를 씀.",
+  "fitsFamilies": [
+    "chart",
+    "infographic",
+    "scene"
+  ]
+}

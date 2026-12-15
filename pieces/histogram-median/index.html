@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>histogram-median</title>
+<script>
+  (function () {
+    var p = new URLSearchParams(location.search), h = document.documentElement;
+    ['embed', 'bare', 'static'].forEach(function (k) { if (p.get(k) === '1') h.setAttribute('data-' + k, '1'); });
+  })();
+</script>
+<style>
+  :root {
+    --bg: #151517;
+    --ink: #ECECEE;
+    --muted: #6E6E76;
+    --accent: #C6EE3A;
+    --accent-2: var(--accent);
+    --surface: color-mix(in srgb, var(--bg) 88%, var(--ink));
+    --line: 1px;
+    --font: "Pretendard", "Pretendard Variable", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; overflow: hidden; background: var(--bg); }
+  body { font-family: var(--font); color: var(--ink); -webkit-font-smoothing: antialiased; }
+
+  .stage {
+    position: absolute; left: 50%; top: 50%;
+    width: 1280px; height: 720px;
+    transform: translate(-50%, -50%);
+    background: var(--bg);
+    display: grid; grid-template-rows: auto minmax(0, 1fr) auto; grid-template-columns: minmax(0, 1fr);
+    padding: 60px 84px 40px;
+    overflow: hidden;
+  }
+  [data-embed] .stage { padding: 26px 32px 18px; }
+  [data-bare] .head, [data-bare] .foot { display: none; }
+  [data-bare] .stage { padding: 28px 40px; grid-template-rows: minmax(0, 1fr); }
+  [data-embed][data-bare] .stage { padding: 12px; }
+
+  .kicker { font-size: 17px; font-weight: 500; color: color-mix(in srgb, var(--ink) 55%, var(--bg)); }
+  .title {
+    margin-top: 10px;
+    font-size: 40px; font-weight: 700; line-height: 1.25; letter-spacing: -0.025em;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .plot { position: relative; min-height: 0; margin-top: 30px; }
+  [data-bare] .plot { margin-top: 0; }
+  .plot svg { position: absolute; inset: 0; display: block; overflow: visible; }
+  .foot {
+    margin-top: 18px; padding-top: 12px;
+    border-top: var(--line) solid color-mix(in srgb, var(--ink) 14%, var(--bg));
+    font-size: 14px; color: color-mix(in srgb, var(--ink) 50%, var(--bg));
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+
+  svg text { font-family: var(--font); font-variant-numeric: tabular-nums; }
+  .bin { fill: color-mix(in srgb, var(--muted) 70%, var(--bg)); }
+  .bin.is-focus { fill: var(--accent); }
+  .grid { stroke: color-mix(in srgb, var(--ink) 9%, var(--bg)); stroke-width: var(--line); }
+  .axis { stroke: color-mix(in srgb, var(--ink) 55%, var(--bg)); stroke-width: var(--line); }
+  .tick-lab { fill: color-mix(in srgb, var(--ink) 55%, var(--bg)); font-weight: 500; }
+  .y-lab { fill: color-mix(in srgb, var(--ink) 40%, var(--bg)); font-weight: 500; }
+  .med { stroke: var(--ink); stroke-width: 2px; }
+  .med-lab { fill: var(--ink); font-weight: 700; letter-spacing: -0.01em; }
+  .med-cap { fill: color-mix(in srgb, var(--ink) 60%, var(--bg)); font-weight: 500; }
+</style>
+<script data-tokens-override>
+/* #data= 안의 tokens 객체({"--accent":"#..."})를 :root에 덮어씀. 조합·예시가 조각 색을 한 체계로 맞출 때 씀 */
+(function(){function apply(){try{var m=location.hash.match(/(?:^#|&)data=([^&]*)/);if(!m)return;var d=JSON.parse(decodeURIComponent(m[1]));var t=d&&d.tokens;if(!t||typeof t!=="object")return;var s=document.documentElement.style;Object.keys(t).forEach(function(k){if(/^--[a-z0-9-]+$/.test(k))s.setProperty(k,String(t[k]));});}catch(e){}}apply();addEventListener("hashchange",apply);})();
+</script>
+</head>
+<body>
+<main class="stage">
+  <header class="head">
+    <p class="kicker" id="kicker"></p>
+    <h1 class="title" id="title"></h1>
+  </header>
+  <div class="plot" id="plot"><svg id="chart" role="img"></svg></div>
+  <footer class="foot" id="note"></footer>
+</main>
+
+<script type="application/json" id="data">
+{
+  "kicker": "우리 학교 학생 통학 시간, 5분 단위 구간별 학생 수",
+  "title": "학생 절반은 25분 안에 학교에 도착함",
+  "note": "가로: 통학 시간(분), 세로: 학생 수(명). 전교생 640명. 중앙값은 구간 안 고르게 퍼졌다고 보고 계산. 예시 데이터(지어낸 수치)",
+  "unit": "분",
+  "medianLabel": "중앙값",
+  "medianNote": "이 값 양쪽에 학생이 절반씩",
+  "countUnit": "명",
+  "binStart": 0,
+  "binWidth": 5,
+  "counts": [12, 38, 71, 96, 104, 88, 66, 49, 35, 24, 18, 12, 9, 6, 4, 3, 2, 3]
+}
+</script>
+<!--
+  데이터 꼴
+  binStart, binWidth  첫 구간 시작값과 구간 폭
+  counts              구간마다 개수 10-24개
+  median              선택. 없으면 counts에서 구간 안 선형 보간으로 계산
+  unit, countUnit     가로 값 단위, 개수 단위(선택)
+  medianLabel         중앙값 라벨 앞말(기본 "중앙값"), medianNote 라벨 아래 한 줄(선택)
+  highlight           선택. false면 중앙값 구간도 회색으로 그림(선과 라벨만 남음). 기본 true
+-->
+<script>
+(() => {
+  const stage = document.querySelector('.stage');
+  const plot = document.getElementById('plot');
+  const svg = document.getElementById('chart');
+  const NS = svg.namespaceURI;
+  const params = new URLSearchParams(location.search);
+  const EMBED = params.get('embed') === '1';
+  const root = document.documentElement;
+
+  let narrow = false;
+  function fit() {
+    const iw = window.innerWidth, ih = window.innerHeight;
+    let w = 1280, h = 720, s;
+    if (root.hasAttribute('data-embed')) {
+      w = Math.max(640, Math.min(1280, iw)); s = iw / w; h = ih / s;
+    } else {
+      s = Math.min(iw / 1280, ih / 720);
+    }
+    stage.style.width = w + 'px';
+    stage.style.height = h + 'px';
+    stage.style.transform = 'translate(-50%, -50%) scale(' + s + ')';
+    narrow = root.hasAttribute('data-embed') && w < 900;
+    if (narrow) root.setAttribute('data-narrow', '1'); else root.removeAttribute('data-narrow');
+  }
+
+  // 데이터 블록 위에 #data=<JSON> 을 얕게 덮어씀. 파싱 실패면 무시
+  function rawData() {
+    let raw;
+    try { raw = JSON.parse(document.getElementById('data').textContent); } catch (e) { raw = {}; }
+    if (raw == null || typeof raw !== 'object') raw = {};
+    const m = /^#data=(.*)$/.exec(location.hash);
+    if (m) {
+      try {
+        const o = JSON.parse(decodeURIComponent(m[1]));
+        if (o && typeof o === 'object' && !Array.isArray(o)) raw = Object.assign(Array.isArray(raw) ? {} : raw, o);
+      } catch (e) { /* 무시 */ }
+    }
+    return raw;
+  }
+
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  const fmt = (v, dp) => Number(v).toLocaleString('ko-KR', { maximumFractionDigits: dp == null ? 1 : dp });
+
+  function readData() {
+    const raw = rawData();
+    const d = Array.isArray(raw) ? {} : raw;
+    d.counts = (Array.isArray(d.counts) ? d.counts : []).map((c) => Math.max(0, Number(c) || 0)).slice(0, 24);
+    d.binStart = Number(d.binStart) || 0;
+    d.binWidth = Number(d.binWidth) > 0 ? Number(d.binWidth) : 1;
+    d.unit = d.unit ? String(d.unit) : '';
+    d.countUnit = d.countUnit ? String(d.countUnit) : '';
+    return d;
+  }
+
+  // 구간 자료의 중앙값: 누적 개수가 절반이 되는 구간 안에서 선형 보간
+  function groupedMedian(d) {
+    const total = d.counts.reduce((a, b) => a + b, 0);
+    if (!total) return d.binStart;
+    const half = total / 2;
+    let cum = 0;
+    for (let i = 0; i < d.counts.length; i++) {
+      const c = d.counts[i];
+      if (cum + c >= half && c > 0) return d.binStart + d.binWidth * (i + (half - cum) / c);
+      cum += c;
+    }
+    return d.binStart + d.binWidth * d.counts.length;
+  }
+
+  function el(name, attrs, parent) {
+    const e = document.createElementNS(NS, name);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function measure(text, cls, size) {
+    const t = el('text', { class: cls, x: 0, y: -9999 }, svg);
+    t.style.fontSize = size + 'px';
+    t.textContent = text;
+    const w = t.getComputedTextLength();
+    svg.removeChild(t);
+    return w;
+  }
+  function setText(id, text) {
+    const node = document.getElementById(id);
+    node.textContent = text || '';
+    node.style.display = text ? '' : 'none';
+  }
+  function fitTitle(node, max, min) {
+    let size = max;
+    node.style.fontSize = size + 'px';
+    while (node.scrollWidth > node.clientWidth && size > min) { size -= 1; node.style.fontSize = size + 'px'; }
+  }
+  function niceStep(max, want) {
+    const raw = max / Math.max(1, want);
+    const p = Math.pow(10, Math.floor(Math.log10(raw || 1)));
+    const m = raw / p;
+    return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 5 ? 5 : 10) * p;
+  }
+
+  function render() {
+    const d = readData();
+    setText('kicker', d.kicker);
+    setText('title', d.title);
+    setText('note', d.note);
+    fitTitle(document.getElementById('title'), EMBED ? 32 : 40, 18);
+
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    const W = plot.clientWidth, H = plot.clientHeight;
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    svg.setAttribute('width', W);
+    svg.setAttribute('height', H);
+    svg.setAttribute('aria-label', d.title || '');
+    const n = d.counts.length;
+    if (!n || W < 60 || H < 60) return;
+
+    const med = isFinite(Number(d.median)) && d.median !== null && d.median !== '' ? Number(d.median) : groupedMedian(d);
+    // highlight: false 면 중앙값 구간도 회색. 중앙값 선과 라벨은 그대로(보조 칸에 끼울 때 한 장의 강조를 한 곳으로)
+    const hl = d.highlight !== false;
+    let fi = Math.floor((med - d.binStart) / d.binWidth);
+    fi = clamp(fi, 0, n - 1);
+
+    // 좁은 판: 글자 18px 이상, 눈금은 양 끝만, 중앙값 보조 줄은 숨김
+    const fs = narrow ? 18 : clamp(Math.min(W, H * 1.8) * 0.016, 12, 17);
+    const mfs = narrow ? clamp(H * 0.07, 20, 26) : clamp(H * 0.055, 15, 26);
+    const maxC = Math.max.apply(null, d.counts) || 1;
+    const yStep = niceStep(maxC, 4);
+    const yMax = Math.ceil(maxC / yStep) * yStep;
+
+    // 세로 눈금 글자 폭만큼 왼쪽을 비움
+    const yLabW = measure(fmt(yMax, 0) + (d.countUnit || ''), 'y-lab', fs);
+    const x0 = yLabW + 12;
+    const topH = narrow ? mfs * 1.6 : mfs * 2.6;
+    const botH = fs * 2.2;
+    const pw = W - x0, ph = H - topH - botH;
+    const yAxis = topH + ph;
+    const bw = pw / n;
+    const Y = (c) => yAxis - c / yMax * ph;
+    const vmin = d.binStart, vmax = d.binStart + d.binWidth * n;
+    const X = (v) => x0 + (v - vmin) / (vmax - vmin) * pw;
+
+    const g = el('g', {}, svg);
+    for (let c = yStep; c <= yMax + 1e-9; c += yStep) {
+      el('line', { class: 'grid', x1: x0, x2: W, y1: Y(c), y2: Y(c) }, g);
+      if (narrow && c + yStep <= yMax + 1e-9) continue;
+      const t = el('text', { class: 'y-lab', x: x0 - 10, y: Y(c), 'text-anchor': 'end', 'dominant-baseline': 'central' }, g);
+      t.style.fontSize = fs + 'px';
+      t.textContent = fmt(c, 0) + (c + yStep > yMax + 1e-9 && d.countUnit ? d.countUnit : '');
+    }
+
+    const gap = Math.min(3, bw * 0.12);
+    d.counts.forEach((c, i) => {
+      const y = Y(c);
+      el('rect', { class: 'bin' + (i === fi && hl ? ' is-focus' : ''), x: x0 + bw * i + gap / 2, y: y, width: Math.max(1, bw - gap), height: yAxis - y }, g);
+    });
+    el('line', { class: 'axis', x1: x0, x2: W, y1: yAxis + 0.5, y2: yAxis + 0.5 }, g);
+
+    // 가로 눈금: 글자가 겹치지 않는 간격(구간 수의 약수 우선)
+    const edges = [];
+    for (let i = 0; i <= n; i++) edges.push(d.binStart + d.binWidth * i);
+    const lw = Math.max.apply(null, edges.map((v) => measure(fmt(v) + d.unit, 'tick-lab', fs)));
+    let every = 1;
+    while (every * bw < lw + 14) every++;
+    edges.forEach((v, i) => {
+      if (narrow ? (i !== 0 && i !== n) : i % every) return;
+      const last = narrow ? i === n : i + every > n;
+      const t = el('text', { class: 'tick-lab', x: X(v), y: yAxis + fs * 1.5, 'text-anchor': i === 0 ? 'start' : (last && X(v) + lw / 2 > W ? 'end' : 'middle') }, g);
+      t.style.fontSize = fs + 'px';
+      t.textContent = fmt(v) + (last ? d.unit : '');
+    });
+
+    // 중앙값 선과 라벨(선 오른쪽, 넘치면 왼쪽)
+    const mx = X(med);
+    const yTop = topH * 0.12;
+    el('line', { class: 'med', x1: mx, x2: mx, y1: yTop + mfs * 0.15, y2: yAxis }, g);
+    const lab = (d.medianLabel == null ? '중앙값' : String(d.medianLabel)) + ' ' + fmt(med, 1) + d.unit;
+    const labW = measure(lab, 'med-lab', mfs);
+    const right = mx + 10 + labW <= W;
+    const t = el('text', { class: 'med-lab', x: right ? mx + 10 : mx - 10, y: yTop + mfs * 0.9, 'text-anchor': right ? 'start' : 'end' }, g);
+    t.style.fontSize = mfs + 'px';
+    t.textContent = lab;
+    const cap = el('text', { class: 'med-cap', x: right ? mx + 10 : mx - 10, y: yTop + mfs * 0.9 + fs * 1.45, 'text-anchor': right ? 'start' : 'end' }, g);
+    cap.style.fontSize = fs + 'px';
+    cap.textContent = d.medianNote && !narrow ? String(d.medianNote) : '';
+  }
+
+  function boot() { fit(); render(); }
+  window.addEventListener('resize', () => { fit(); render(); });
+  window.addEventListener('hashchange', render);
+  const ready = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+  ready.then(boot, boot);
+})();
+</script>
+</body>
+</html>

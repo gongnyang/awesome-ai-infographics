@@ -1,0 +1,33 @@
+{
+  "slug": "fanout-return-ledger",
+  "family": "infographic",
+  "kind": "fan-out and return",
+  "ko": "쪼개고 되돌리기",
+  "en": "Ledger split with a return path",
+  "oneLiner": "접수 원장을 처리 결과별 수량 띠로 펼치고 재접수할 갈래를 원장으로 연결함",
+  "answers": [
+    "흐름",
+    "구성"
+  ],
+  "expression": [
+    "수량 비례 띠",
+    "원장 책등",
+    "되돌림 선"
+  ],
+  "dataShape": "{kicker, title, titleAccent?, note, ledger:{label,value}, unit, branches:[{label,value}] 2–4개, retry:되돌릴 갈래 인덱스, returnLabel}",
+  "useWhen": "전체 접수량의 분기와 보완분의 재유입을 한 판에서 볼 때",
+  "avoid": "되돌아온 항목을 새 접수량에 더한 누적 합계를 구할 때",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "question": "흐름/구성",
+  "shape": "links",
+  "focus_device": "갈래 막대 중 가장 큰 것",
+  "track": "deck",
+  "themes": []
+}

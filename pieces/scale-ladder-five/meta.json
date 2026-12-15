@@ -1,0 +1,32 @@
+{
+  "slug": "scale-ladder-five",
+  "family": "infographic",
+  "kind": "level ladder",
+  "ko": "다섯 칸 척도",
+  "en": "Five-level scale ladder",
+  "oneLiner": "검사 범위가 넓어지는 계단에서 초판에 권하는 교정 수준을 짚음",
+  "answers": [
+    "순위",
+    "위계"
+  ],
+  "expression": [
+    "입체 계단",
+    "추천 칸 강조"
+  ],
+  "dataShape": "levels:[[등급, 검사 내용]] 3–6개, recommended:추천 인덱스, badge:추천 문구",
+  "useWhen": "연속된 등급 중 적정 수준 하나를 제시할 때",
+  "avoid": "등급 사이의 정량 차이를 비교할 때",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "question": "순위/위계",
+  "shape": "steps",
+  "focus_device": "추천 칸",
+  "track": "deck",
+  "themes": []
+}

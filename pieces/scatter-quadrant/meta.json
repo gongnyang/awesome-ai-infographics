@@ -1,0 +1,31 @@
+{
+  "slug": "scatter-quadrant",
+  "family": "chart",
+  "kind": "산점도",
+  "ko": "사분면 강조 산점도",
+  "en": "Quadrant scatter with one highlighted quadrant",
+  "oneLiner": "두 기준선으로 점들을 네 칸에 나누고 한 사분면의 점만 강조색으로 칠해 그 무리를 가리키는 산점도",
+  "answers": [
+    "관계",
+    "분포"
+  ],
+  "expression": [
+    "사분면 강조",
+    "점선 기준선",
+    "고른 점만 직접 라벨",
+    "종이 결 바탕"
+  ],
+  "dataShape": "{kicker, title, note, x:{label, unit, split, min?, max?}, y:{같은 꼴}, focus: tl|tr|bl|br, quadrants:{tl,tr,bl,br}, points:[{label, x, y, tag?}]} 12-40점. tag는 강조 사분면 안 최대 3개",
+  "useWhen": "두 지표를 함께 놓고 기준을 넘는 무리 하나가 결론일 때. 예: 규모는 작지만 효율이 높은 항목들",
+  "avoid": "점이 40개를 넘거나 개별 점 이름을 모두 읽어야 할 때, 시간 흐름이 요점일 때",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "legacy",
+  "themes": []
+}

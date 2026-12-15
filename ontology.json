@@ -1,0 +1,686 @@
+{
+  "version": 1,
+  "note": "분류의 정본. meta.json, recipe.json, example.json의 분류 값은 여기 낱말만 씀. 검사기가 대조함.",
+  "axes": {
+    "domain": {
+      "ko": "경영 영역",
+      "use": "조각의 예시 데이터 장면, 조합·대시보드·덱의 소속. 조각 자체는 영역에 묶이지 않고 domains에 예시가 속한 영역 1개를 적음",
+      "values": {
+        "strategy": {
+          "ko": "전략·경영기획",
+          "metrics": [
+            "시장 점유율",
+            "성장률",
+            "사업 포트폴리오",
+            "과제 우선순위"
+          ]
+        },
+        "finance": {
+          "ko": "재무·회계",
+          "metrics": [
+            "매출",
+            "영업이익",
+            "비용 구성",
+            "예산 대비 집행",
+            "현금 흐름"
+          ]
+        },
+        "sales": {
+          "ko": "영업·매출",
+          "metrics": [
+            "수주",
+            "파이프라인 단계",
+            "지점·담당별 실적",
+            "목표 달성률"
+          ]
+        },
+        "marketing": {
+          "ko": "마케팅·고객 획득",
+          "metrics": [
+            "채널별 유입",
+            "전환율",
+            "가입당 비용",
+            "캠페인 성과"
+          ]
+        },
+        "customer": {
+          "ko": "고객·서비스",
+          "metrics": [
+            "문의 건수",
+            "첫 응답 시간",
+            "해결률",
+            "만족도",
+            "이탈률"
+          ]
+        },
+        "product": {
+          "ko": "제품·서비스 운영",
+          "metrics": [
+            "사용량",
+            "잔존율",
+            "기능별 이용",
+            "장애·오류"
+          ]
+        },
+        "operations": {
+          "ko": "생산·물류·공급망",
+          "metrics": [
+            "처리량",
+            "리드타임",
+            "재고",
+            "불량률",
+            "납기 준수"
+          ]
+        },
+        "people": {
+          "ko": "인사·조직",
+          "metrics": [
+            "인원 구성",
+            "채용 단계",
+            "퇴사율",
+            "교육 이수",
+            "조직 구조"
+          ]
+        },
+        "it": {
+          "ko": "IT·데이터·AI",
+          "metrics": [
+            "시스템 구조",
+            "요청 흐름",
+            "응답 시간",
+            "비용·토큰 사용",
+            "자동화 비율"
+          ]
+        },
+        "risk": {
+          "ko": "리스크·규정·ESG",
+          "metrics": [
+            "위험 등급",
+            "사고 건수",
+            "점검 이행",
+            "배출량"
+          ]
+        },
+        "project": {
+          "ko": "프로젝트·일정",
+          "metrics": [
+            "일정",
+            "진척",
+            "담당 넘김",
+            "의존 관계"
+          ]
+        },
+        "education": {
+          "ko": "교육·강의",
+          "metrics": [
+            "수강·완강",
+            "이해도",
+            "과정 구성",
+            "학습 순서"
+          ]
+        }
+      }
+    },
+    "scene": {
+      "ko": "보고 장면",
+      "use": "조합·예시가 쓰이는 상황. 조합 1개에 1개",
+      "values": {
+        "result": {
+          "ko": "실적 보고",
+          "says": "이번 기간에 이만큼 했고 이유는 이것임"
+        },
+        "target": {
+          "ko": "목표 대비 점검",
+          "says": "목표에 이만큼 못 미쳤고 어디가 문제임"
+        },
+        "cause": {
+          "ko": "원인 분석",
+          "says": "어디서 새는지, 무엇이 끌어내렸는지"
+        },
+        "compare": {
+          "ko": "대안·전후 비교",
+          "says": "무엇이 더 낫고 어떻게 달라졌는지"
+        },
+        "decide": {
+          "ko": "결정 요청",
+          "says": "이것을 고르고 이것을 승인해 달라"
+        },
+        "explain": {
+          "ko": "구조·과정 설명",
+          "says": "이렇게 돌아간다"
+        },
+        "plan": {
+          "ko": "계획·일정",
+          "says": "언제 무엇을 하고 지금 어디까지 왔는지"
+        },
+        "monitor": {
+          "ko": "현황 모니터링",
+          "says": "지금 상태가 이렇고 볼 곳은 여기임"
+        }
+      }
+    },
+    "question": {
+      "ko": "답하는 질문",
+      "use": "조각 answers. 1-2개",
+      "values": [
+        "비교",
+        "순위",
+        "편차",
+        "추이",
+        "구성",
+        "분포",
+        "관계",
+        "흐름",
+        "연결",
+        "위계",
+        "공간",
+        "일정",
+        "과정·구조",
+        "개념 비교",
+        "단일 수치"
+      ]
+    },
+    "shape": {
+      "ko": "데이터 꼴",
+      "use": "조각 shape. 1개. 에이전트가 가진 데이터로 먼저 거르는 축",
+      "values": {
+        "category-value": {
+          "ko": "범주 + 값"
+        },
+        "category-series": {
+          "ko": "범주 + 계열 여럿"
+        },
+        "two-points": {
+          "ko": "항목 + 두 시점·두 값"
+        },
+        "time-series": {
+          "ko": "시간 + 값(계열)"
+        },
+        "part-whole": {
+          "ko": "부분과 전체"
+        },
+        "sample": {
+          "ko": "표본 값 다수"
+        },
+        "xy": {
+          "ko": "항목 + 수치 둘 이상"
+        },
+        "matrix": {
+          "ko": "범주 × 범주 + 값"
+        },
+        "links": {
+          "ko": "출발 + 도착(+ 양)"
+        },
+        "tree": {
+          "ko": "부모와 자식"
+        },
+        "intervals": {
+          "ko": "항목 + 시작 + 끝"
+        },
+        "steps": {
+          "ko": "순서 있는 단계"
+        },
+        "blocks": {
+          "ko": "구성 요소와 포함 관계"
+        },
+        "options": {
+          "ko": "대안 × 기준"
+        },
+        "single": {
+          "ko": "값 1개(+ 기준)"
+        },
+        "geo": {
+          "ko": "지역 + 값"
+        }
+      }
+    },
+    "family": {
+      "ko": "갈래",
+      "values": {
+        "chart": "차트",
+        "infographic": "도해",
+        "scene": "장면",
+        "motion": "모션"
+      }
+    },
+    "role": {
+      "ko": "칸 역할",
+      "use": "조각 roles. 그 조각이 잘 서는 자리",
+      "values": {
+        "hero": "주인공",
+        "support": "보조",
+        "kpi": "숫자 띠",
+        "strip": "가로 띠"
+      }
+    },
+    "expression": {
+      "ko": "표현",
+      "use": "조각 expression. 0-4개. 여기 낱말만 씀",
+      "values": [
+        "한 곳 강조",
+        "직접 라벨",
+        "범례 없음",
+        "기준선",
+        "목표선",
+        "주석",
+        "정렬",
+        "채움과 윤곽",
+        "빗금",
+        "끝점 라벨",
+        "큰 숫자",
+        "어두운 바탕",
+        "종이 질감",
+        "작은 그림 여러 장",
+        "그리며 등장",
+        "차례 등장",
+        "카운트업",
+        "흐르는 등장"
+      ]
+    },
+    "route": {
+      "ko": "루트(장표 제작 용도)",
+      "use": "에이전트가 가장 먼저 고르는 입구. 루트 1개 = 독자 + 권장 테마 + 장 유형 순서. 장 유형마다 조합·배치·조각 후보가 달림",
+      "values": {
+        "exec-report": {
+          "ko": "임원 실적 보고 덱",
+          "reader": "임원. 3초에 결론",
+          "themes": [
+            "b-fintech",
+            "a-glow"
+          ],
+          "slides": [
+            "cover",
+            "summary",
+            "one-number",
+            "kpi-trend",
+            "target-gap",
+            "cause",
+            "decide"
+          ]
+        },
+        "proposal": {
+          "ko": "제안·영업 덱",
+          "reader": "발주처 담당자와 결재자",
+          "themes": [
+            "b-fintech",
+            "d-block"
+          ],
+          "slides": [
+            "cover",
+            "agenda",
+            "problem",
+            "before-after",
+            "how-it-works",
+            "plan",
+            "proof",
+            "decide"
+          ]
+        },
+        "lecture": {
+          "ko": "강의·교육 덱",
+          "reader": "처음 배우는 사람",
+          "themes": [
+            "c-news",
+            "e-unit"
+          ],
+          "slides": [
+            "question",
+            "agenda",
+            "concept-structure",
+            "process",
+            "compare",
+            "example-walk",
+            "recap-structure"
+          ]
+        },
+        "analysis": {
+          "ko": "분석 보고서 장표",
+          "reader": "실무자와 검토자. 근거를 따라감",
+          "themes": [
+            "c-news",
+            "b-fintech"
+          ],
+          "slides": [
+            "summary",
+            "finding",
+            "distribution",
+            "relation",
+            "cause",
+            "segment-compare",
+            "method-note"
+          ]
+        },
+        "pitch": {
+          "ko": "사업·서비스 소개 덱",
+          "reader": "투자자, 파트너",
+          "themes": [
+            "a-glow",
+            "d-block"
+          ],
+          "slides": [
+            "cover",
+            "statement",
+            "one-number",
+            "market",
+            "how-it-works",
+            "traction",
+            "plan",
+            "ask"
+          ]
+        },
+        "project": {
+          "ko": "프로젝트 착수·진행 보고",
+          "reader": "프로젝트 관계자",
+          "themes": [
+            "b-fintech",
+            "c-news"
+          ],
+          "slides": [
+            "agenda",
+            "scope-structure",
+            "plan",
+            "handoff",
+            "status",
+            "risk",
+            "decide"
+          ]
+        },
+        "dashboard": {
+          "ko": "운영 대시보드 화면",
+          "reader": "매일 보는 담당자",
+          "themes": [
+            "a-glow",
+            "b-fintech"
+          ],
+          "slides": [
+            "kpi-row",
+            "main-trend",
+            "breakdown",
+            "flow",
+            "detail-table"
+          ]
+        },
+        "keynote": {
+          "ko": "행사·키노트 장표",
+          "reader": "객석. 멀리서 봄",
+          "themes": [
+            "d-block",
+            "a-glow"
+          ],
+          "slides": [
+            "cover",
+            "statement",
+            "one-number",
+            "before-after",
+            "quote",
+            "big-statement-proof",
+            "closing"
+          ]
+        },
+        "chart-report": {
+          "ko": "기본 차트 보고서",
+          "reader": "운영 지표의 변화와 분포를 검토하는 분석 담당자",
+          "themes": [
+            "c-news",
+            "b-fintech"
+          ],
+          "slides": [
+            "kpi-trend",
+            "breakdown",
+            "distribution",
+            "relation",
+            "flow",
+            "finding"
+          ]
+        },
+        "technical-guide": {
+          "ko": "기술 문서 도해",
+          "reader": "자료 구조와 처리 절차를 구현하는 개발자와 운영자",
+          "themes": [
+            "c-news"
+          ],
+          "slides": [
+            "concept-structure",
+            "how-it-works",
+            "plan",
+            "process",
+            "handoff"
+          ]
+        }
+      }
+    },
+    "slide": {
+      "ko": "장 유형",
+      "use": "루트 안의 한 장. 장 유형 1개 = 하려는 말 + 배치 + 조합 후보. 조합이 없으면 질문·데이터 꼴로 조각을 직접 고름",
+      "values": {
+        "cover": "표지: 덱의 결론 한 문장",
+        "question": "오늘의 질문 장면",
+        "one-number": "한 숫자와 근거",
+        "kpi-trend": "지표 띠와 추이",
+        "kpi-row": "지표 띠",
+        "target-gap": "목표 대비",
+        "cause": "원인: 어디서 새는지",
+        "finding": "발견 한 가지",
+        "distribution": "분포",
+        "relation": "관계",
+        "segment-compare": "묶음 비교",
+        "problem": "문제 제기",
+        "before-after": "전후 비교",
+        "compare": "대안 비교",
+        "how-it-works": "작동 방식",
+        "process": "과정",
+        "concept-structure": "개념 정의와 부분 구조",
+        "example-walk": "사례 1건 따라가기",
+        "recap-structure": "정리 구조도",
+        "plan": "일정",
+        "handoff": "담당 넘김",
+        "status": "진척 현황",
+        "risk": "위험",
+        "scope-structure": "범위 구조",
+        "market": "시장 규모",
+        "traction": "성장 추이",
+        "proof": "근거·사례",
+        "decide": "결정 요청",
+        "ask": "요청",
+        "main-trend": "주 추이",
+        "breakdown": "구성 분해",
+        "flow": "흐름",
+        "detail-table": "상세 표",
+        "method-note": "방법 주석",
+        "big-statement-proof": "큰 문장과 근거",
+        "agenda": "목차: 덱 지도와 지금 위치, 오늘 답할 질문",
+        "summary": "요약: 결론 한 문장과 근거 몇 줄",
+        "closing": "마무리: 맺음 요청 한 문장과 다음 단계",
+        "quote": "인용: 현장 한 마디와 받치는 숫자",
+        "statement": "한 문장: 큰 문장 하나와 근거 띠"
+      }
+    }
+  },
+  "relations": [
+    "영역은 지표를 가짐 → 지표는 데이터 꼴을 가짐 → 데이터 꼴과 하려는 말(질문)이 형태(kind)를 정함 → 형태마다 표현을 달리한 조각이 1-3개",
+    "보고 장면은 질문 2-3개의 묶음임 → 조합은 장면 1개 + 배치 1개 + 조각 1-4개",
+    "예시(대시보드, 덱)는 영역 1개 + 장면 여럿 + 조합·조각",
+    "루트는 장 유형의 순서임 → 장 유형은 조합(배치 + 조각) 후보를 가짐 → 조각은 킷 부품(숫자 넣기, 주석, 축, 등장)으로 그려짐",
+    "배치는 장 유형 여럿에 추천됨(layoutSlides) → 루트의 장마다 조합·배치·조각 후보가 달림"
+  ],
+  "lookup": "덱을 만들 때는 route → slide → 조합. 그림 한 장만 필요하면 shape → question → kind. 영역과 장면은 예시를 찾을 때 씀",
+  "layoutSlides": {
+    "ko": "배치 → 장 유형",
+    "use": "배치(layouts/<slug>)가 추천되는 장 유형과 우선 루트. build-routes 가 routes/<route>/route.json 의 장마다 layouts 후보로 붙임. routes 칸에 적힌 루트의 장에만 붙음. held 는 보류 배치라 잇지 않음",
+    "values": {
+      "cover-title-visual": {
+        "slides": [
+          "cover"
+        ],
+        "routes": [
+          "exec-report",
+          "proposal",
+          "pitch",
+          "keynote"
+        ]
+      },
+      "agenda-tracker": {
+        "slides": [
+          "agenda",
+          "question",
+          "scope-structure"
+        ],
+        "routes": [
+          "lecture",
+          "project",
+          "proposal"
+        ]
+      },
+      "exec-summary": {
+        "slides": [
+          "summary",
+          "finding",
+          "big-statement-proof"
+        ],
+        "routes": [
+          "analysis",
+          "keynote",
+          "exec-report"
+        ]
+      },
+      "table-one-wide": {
+        "slides": [
+          "detail-table",
+          "one-number",
+          "segment-compare"
+        ],
+        "routes": [
+          "exec-report",
+          "analysis",
+          "dashboard"
+        ]
+      },
+      "three-compare": {
+        "slides": [
+          "compare",
+          "segment-compare",
+          "decide"
+        ],
+        "routes": [
+          "proposal",
+          "lecture",
+          "analysis",
+          "exec-report",
+          "project"
+        ]
+      },
+      "closing-ask": {
+        "slides": [
+          "closing",
+          "decide",
+          "ask"
+        ],
+        "routes": [
+          "exec-report",
+          "proposal",
+          "pitch",
+          "project",
+          "keynote"
+        ]
+      },
+      "statement-only": {
+        "slides": [
+          "statement",
+          "big-statement-proof",
+          "finding",
+          "one-number"
+        ],
+        "routes": [
+          "keynote",
+          "pitch",
+          "exec-report"
+        ]
+      },
+      "quote-attribution": {
+        "slides": [
+          "quote",
+          "proof",
+          "problem",
+          "finding"
+        ],
+        "routes": [
+          "keynote",
+          "lecture",
+          "proposal",
+          "exec-report"
+        ]
+      },
+      "dash-small-multiples": {
+        "slides": [
+          "segment-compare",
+          "compare",
+          "breakdown"
+        ],
+        "routes": [
+          "dashboard"
+        ]
+      },
+      "dash-map-focus": {
+        "slides": [
+          "segment-compare",
+          "main-trend",
+          "breakdown"
+        ],
+        "routes": [
+          "dashboard"
+        ]
+      },
+      "dash-kpi-three-cols-table": {
+        "slides": [
+          "kpi-row",
+          "main-trend",
+          "flow",
+          "breakdown",
+          "detail-table"
+        ],
+        "routes": [
+          "dashboard"
+        ]
+      },
+      "dash-metric-columns": {
+        "slides": [
+          "kpi-row",
+          "main-trend",
+          "breakdown"
+        ],
+        "routes": [
+          "dashboard"
+        ]
+      },
+      "dash-scorecard-rows": {
+        "slides": [
+          "kpi-row",
+          "status",
+          "target-gap",
+          "cause"
+        ],
+        "routes": [
+          "dashboard"
+        ]
+      },
+      "dash-kpi-rail-left": {
+        "slides": [
+          "kpi-row",
+          "detail-table",
+          "main-trend",
+          "cause",
+          "flow"
+        ],
+        "routes": [
+          "dashboard"
+        ]
+      }
+    },
+    "held": [
+      "section-tracker",
+      "grid-four-equal",
+      "dash-table-first",
+      "dash-target-subunits"
+    ]
+  }
+}

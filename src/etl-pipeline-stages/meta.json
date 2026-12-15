@@ -1,0 +1,32 @@
+{
+  "slug": "etl-pipeline-stages",
+  "family": "infographic",
+  "kind": "추출·변환·적재 단계(ETL pipeline)",
+  "ko": "추출·변환·적재 단계마다 걸린 시간과 지나간 줄 수, 막힌 단계",
+  "en": "ETL pipeline stages: stage width carries elapsed time, the flow below carries rows, filtered rows peel off, the blocking stage highlighted",
+  "oneLiner": "위에는 단계 상자가 걸린 시간만큼의 폭으로 이어 붙고, 아래에는 줄 수만큼 굵은 남색 흐름이 지나가는 ETL 도해. 왼쪽 원천 줄기들이 모여 추출로 들어가고, 줄 수가 주는 단계에서는 걸러 낸 줄이 아래로 갈라져 나가며, 적재 끝에서 대상별로 갈라짐. 가장 오래 걸린(막힌) 단계 하나만 강조 면으로 칠해 걸린 시간과 전체 대비 몫을 넣고, 나머지 단계는 흰 상자. 영어 이름(extract·transform·load)은 고정폭 작은 꼬리표",
+  "question": "과정·구조",
+  "shape": "steps",
+  "answers": [
+    "과정·구조",
+    "흐름"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "표식 안 숫자",
+    "폭 = 시간",
+    "굵기 = 줄 수",
+    "한글 풀이 + 영어 꼬리표"
+  ],
+  "dataShape": "{kicker, title, titleEm, note, unit(줄 수 단위, 기본 없음), timeUnit(기본 분), focus(단계 이름|max, 기본 가장 오래 걸린 단계), sub(강조 면 딸린 글, 기본 「꼬리표 · 전체 시간의 n%」), sources: [{label, rows}] 1-4, stages: [{label, tag, minutes, rows}] 2-5(rows는 그 단계가 내보낸 줄 수), targets: [{label, tag, rows}] 1-3}. 첫 단계에 들어온 줄 수는 sources 합. 단계 칸이 좁으면 이름이 들어갈 최소 폭을 지키고 나머지를 시간 비례로 나눔. 대상 띠 합이 마지막 단계보다 굵으면 줄여 맞춤",
+  "useWhen": "데이터 엔지니어링·분석 입문 강의에서 ETL 파이프라인의 단계마다 줄 수가 어떻게 바뀌고 어느 단계가 시간을 붙잡는지 한 장으로 보일 때",
+  "avoid": "단계 순서가 바뀌는 최적화가 결론이면 lazy-query-plan, 계획이 갈래 나무면 query-plan-tree, 단계가 6개 이상일 때",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": []
+}

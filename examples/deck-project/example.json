@@ -1,0 +1,23 @@
+{
+  "slug": "deck-project",
+  "kind": "deck",
+  "route": "project",
+  "ko": "프로젝트 중간 보고 덱: 사내 통합 데이터 플랫폼 1단계",
+  "en": "Project status deck: in-house data platform, phase 1 midpoint",
+  "oneLiner": "가상 핀테크 회사의 통합 데이터 플랫폼 1단계 15주차 중간 보고를 요약, 범위, 일정, 담당 넘김, 진척, 위험, 결정 요청 7장으로 풀어 늦은 과제 하나에서 대안 승인 요청까지 한 줄로 잇는 덱. 판 1벌(왼쪽 그림 판, 오른쪽 근거 3줄)에 장마다 조각 1개가 주인공이고, 모든 수치는 데이터 블록 한 곳에서 계산해 장끼리 맞춤.",
+  "theme": "fintech",
+  "slides": ["cover", "scope-structure", "plan", "handoff", "status", "risk", "decide"],
+  "uses": {
+    "pieces": [
+      "line-actual-vs-plan",
+      "sunburst-levels",
+      "timeline-intervals",
+      "kanban-board",
+      "gantt-today-progress",
+      "heatmap-category-matrix",
+      "compare-weighted-scores"
+    ],
+    "layouts": ["hero-left-note-right"],
+    "recipes": []
+  }
+}

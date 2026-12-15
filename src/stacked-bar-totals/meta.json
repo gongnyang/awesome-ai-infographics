@@ -1,0 +1,20 @@
+{
+  "slug": "stacked-bar-totals",
+  "family": "chart",
+  "kind": "막대(세로·가로)",
+  "ko": "범주별 쌓은 막대, 합계 정렬",
+  "en": "Stacked columns sorted by total with one accented layer",
+  "oneLiner": "범주를 합계 큰 순서로 쌓은 세로 막대로 세우고 결론 범주의 기둥만 넓게 벌려 바닥의 강조 층 안에 값을, 같은 층은 다른 기둥에도 옅게 깔아 견주고 합계는 기둥 끝에 두는 쌓은 막대",
+  "question": ["구성", "비교"],
+  "shape": "category-series",
+  "answers": ["구성", "비교"],
+  "expression": ["정렬", "직접 라벨", "한 곳 강조", "범례 없음"],
+  "dataShape": "{kicker, title, titleEm, note, unit, focus, focusSeries, sort, max, sub, series: [층 이름 1-5개], rows: [{label, values: [층 순서대로 수]}]} 1-8행(9행부터 잘림). 음수·빈 값은 0. 기둥은 합계 큰 순서(sort: asc 작은 순서, none 주어진 순서). focus는 범주 이름|0부터 번호, 없으면 합계 최대. focusSeries는 층 이름|번호, 없으면 강조 기둥의 가장 큰 층. 강조 층은 모든 기둥 바닥에 깔림. sub: 강조 숫자 위 근거 글(없으면 그 범주 합계 대비 %)",
+  "useWhen": "범주별 총량과 그 구성을 함께 보이되 가장 큰 범주 안의 한 층이 결론일 때",
+  "avoid": "구성 비율만 견주면 stacked-bar-100, 층이 6개 이상이거나 범주가 9개 이상일 때, 시간 흐름",
+  "motion": "등장",
+  "motionRef": ["bar-grow"],
+  "origin": { "type": "original", "from": "" },
+  "license": "MIT",
+  "credits": []
+}

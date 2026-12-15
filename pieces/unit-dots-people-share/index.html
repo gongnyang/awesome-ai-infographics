@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>마지막 강의까지 들은 수강생은 셋 중 한 명꼴</title>
+<style>
+:root{--bg:#F1F2F4;--ink:#121316;--muted:#5F636C;--accent:#EE3F22;--surface:color-mix(in srgb,var(--ink) 18%,var(--bg));--line:2px;--font:"Pretendard","Pretendard Variable","Noto Sans CJK KR",sans-serif}
+*{box-sizing:border-box}body{margin:0;display:grid;place-items:center;height:100dvh;background:var(--bg);font-family:var(--font)}
+.stage{width:min(100vw,177.77778dvh);aspect-ratio:16/9} [data-embed] .stage{width:100vw;height:100dvh;aspect-ratio:auto}
+svg{display:block;width:100%;height:100%;font-family:var(--font);letter-spacing:-.045em}
+@media(prefers-reduced-motion:no-preference){html:not([data-static]) .arrive{animation:appear .34s both;animation-delay:var(--delay)}}
+@keyframes appear{from{opacity:0}to{opacity:1}}
+</style>
+<script data-tokens-override>
+/* #data= 안의 tokens 객체({"--accent":"#..."})를 :root에 덮어씀. 조합·예시가 조각 색을 한 체계로 맞출 때 씀 */
+(function(){function apply(){try{var m=location.hash.match(/(?:^#|&)data=([^&]*)/);if(!m)return;var d=JSON.parse(decodeURIComponent(m[1]));var t=d&&d.tokens;if(!t||typeof t!=="object")return;var s=document.documentElement.style;Object.keys(t).forEach(function(k){if(/^--[a-z0-9-]+$/.test(k))s.setProperty(k,String(t[k]));});}catch(e){}}apply();addEventListener("hashchange",apply);})();
+</script>
+</head><body><main class="stage"><svg role="img"></svg></main>
+<script type="application/json" id="data">
+{
+  "kicker": "교육   /   한 기수의 완강 현황",
+  "title": "마지막 강의까지 들은 수강생은 셋 중 한 명꼴",
+  "note": "가상 온라인 과정 · 한 기수 등록 기준",
+  "total": 400,
+  "value": 124,
+  "focusLabel": "완강",
+  "unit": "명",
+  "key": "점 하나 = 1명"
+}
+</script>
+<script>
+(() => {
+  const root = document.documentElement;
+  const query = new URLSearchParams(location.search);
+  for (const key of ['embed','bare','static']) root.toggleAttribute('data-'+key, query.get(key)==='1');
+  const svg = document.querySelector('svg');
+  const defaults = JSON.parse(document.querySelector('#data').textContent);
+  const ink='var(--ink)', muted='var(--muted)', accent='var(--accent)', grey='var(--surface)', bg='var(--bg)';
+  function element(tag,attrs,container=svg){
+    const node=document.createElementNS('http://www.w3.org/2000/svg',tag);
+    for(const [key,value] of Object.entries(attrs)) node.setAttribute(key,value);
+    container.append(node);
+    return node;
+  }
+  function label(x,y,value,size,weight=600,color=ink,anchor='start',maxWidth=Infinity){
+    const node=element('text',{x,y,'font-size':size,'font-weight':weight,fill:color,'text-anchor':anchor});
+    node.textContent=value;
+    if(node.getComputedTextLength()>maxWidth){
+      node.setAttribute('textLength',maxWidth);
+      node.setAttribute('lengthAdjust','spacingAndGlyphs');
+    }
+    return node;
+  }
+  function draw(){
+    let d=defaults;
+    try { const encoded=location.hash.match(/(?:^#|&)data=([^&]*)/);
+      if(encoded) d={...defaults,...JSON.parse(decodeURIComponent(encoded[1]))};
+    } catch {}
+    const embed=root.hasAttribute('data-embed'), bare=root.hasAttribute('data-bare');
+    const w=embed?Math.min(1280,Math.max(innerWidth,640)):1280;
+    const h=embed?innerHeight*w/innerWidth:720;
+    const narrow=w<900, pad=narrow?26:56;
+    const yStart=bare?pad:(narrow?94:146), bottom=h-(bare?pad:narrow?44:68);
+    const height=bottom-yStart, width=w-2*pad;
+    svg.replaceChildren(); svg.setAttribute('viewBox',[0,0,w,h].join(' '));
+    svg.setAttribute('aria-label',d.title);
+    document.title=d.title;
+    if(!bare){
+      label(pad,narrow?28:44,d.kicker,narrow?18:16,650,muted,'start',width);
+      label(pad,narrow?72:110,d.title,narrow?32:50,850,ink,'start',width);
+      label(pad,h-(narrow?12:21),d.note,narrow?18:14,500,muted,'start',width);
+    }
+    
+    const count=d.total, active=d.value;
+    const gridTop=yStart+(narrow?34:42), gridHeight=bottom-gridTop;
+    const rows=Math.max(1,Math.round(Math.sqrt(count*gridHeight/width)));
+    const cols=Math.max(1,Math.ceil(count/rows));
+    const pitch=Math.min(width/cols,gridHeight/rows);
+    const left=(w-cols*pitch)/2, topEdge=bottom-rows*pitch;
+    for(let i=0;i<count;i++){
+      const column=Math.floor(i/rows);
+      const dot=element('circle',{cx:left+(column+.5)*pitch,cy:topEdge+(i%rows+.5)*pitch,
+        r:pitch*(i<active?.495:.435),fill:i<active?accent:grey});
+      if(i<active){dot.classList.add('arrive');dot.style.setProperty('--delay',column*.022+'s')}
+    }
+    if(active>0){
+      const span=Math.max(1,Math.floor(Math.min(active,count)/rows))*pitch;
+      const center=left+span/2, mid=topEdge+Math.min(active,rows)*pitch/2;
+      const size=Math.min(span*.43,gridHeight*.34,Math.min(active,rows)*pitch*.63);
+      const captionSize=Math.min(size*.34,32);
+      const number=label(center,mid+size*.21,active+d.unit,size,900,ink,'middle',span*.90);
+      const caption=label(center,mid+size*.21+captionSize*1.35,d.focusLabel,captionSize,800,ink,'middle',span*.9);
+      for(const node of [number,caption]){
+        node.setAttribute('paint-order','stroke');
+        node.setAttribute('stroke',accent);
+        node.setAttribute('stroke-width',Math.max(2,pitch*.19));
+        node.setAttribute('stroke-linejoin','round');
+      }
+    }
+    label(w-pad,yStart+16,d.key+'   /   '+count+d.unit,narrow?18:19,600,muted,'end');
+  }
+  draw();
+  addEventListener('resize',draw); addEventListener('hashchange',draw);
+})();
+</script></body></html>

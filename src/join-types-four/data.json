@@ -1,0 +1,28 @@
+{
+  "kicker": "주문 표와 회원 표를 고객 키로 합치는 네 방식(merge)",
+  "title": "왼쪽 기준으로 합치면 회원 표에 없는 고객 2명은 지역 칸이 NaN으로 남음",
+  "titleEm": "지역 칸이 NaN으로 남음",
+  "note": "가상 쇼핑몰의 주문·회원 표. 예시 데이터(지어낸 값). 같은 고객은 모든 표에서 같은 높이에 맞춤",
+  "keyName": "고객",
+  "leftName": "주문",
+  "leftCol": "수량",
+  "rightName": "회원",
+  "rightCol": "지역",
+  "focus": "left",
+  "missingNote": "짝 없음",
+  "labels": { "inner": "겹치는 키만", "left": "왼쪽 키 전부", "right": "오른쪽 키 전부", "outer": "모든 키" },
+  "left": [
+    { "key": "지우", "value": 2 },
+    { "key": "민준", "value": 5 },
+    { "key": "서연", "value": 1 },
+    { "key": "하윤", "value": 3 },
+    { "key": "도윤", "value": 4 }
+  ],
+  "right": [
+    { "key": "서연", "value": "서울" },
+    { "key": "하윤", "value": "부산" },
+    { "key": "도윤", "value": "대구" },
+    { "key": "예준", "value": "광주" },
+    { "key": "수아", "value": "인천" }
+  ]
+}

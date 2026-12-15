@@ -1,0 +1,37 @@
+{
+  "slug": "callout-takeaway-box",
+  "family": "infographic",
+  "kind": "핵심 정리 상자(요지 상자)",
+  "ko": "큰 한 줄과 형광펜 구절이 든 핵심 정리 상자",
+  "en": "Takeaway callout box: kind badge and heading, one large lead sentence with a single highlighted phrase, supporting lines below",
+  "oneLiner": "옅은 판 위에 종류 표식(시사점·점검·언제 쓰나)과 머리말을 두고, 그 아래 핵심 한 줄을 판 폭 가득 굵게 흘려 써 위계를 세운 요지 상자. 남길 구절 하나만 형광펜처럼 강조 면을 깔고, 딸린 글은 판 아래 작은 네모 표식과 함께 단(넓은 판) 또는 줄(좁은 판)로 둠. 긴 글은 말줄임 없이 줄을 접고 글자를 줄여 넣음",
+  "question": "과정·구조",
+  "shape": "single",
+  "answers": [
+    "과정·구조",
+    "개념 비교"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "형광펜 구절",
+    "큰 한 줄 + 딸린 글"
+  ],
+  "dataShape": "{kicker, title, titleEm, note, kind: 'insight'|'check'|'when'(표식 모양, 기본 insight), label: 머리말(선택, 기본 시사점·점검·언제 쓰나), lead: 핵심 한 줄, em: lead 안에서 강조할 구절(선택, 없거나 lead에 없으면 뒤쪽 어절 약 30%), body: [딸린 글 한 줄씩] 또는 글 하나(선택)} 넓은 판은 딸린 글 3단까지, 좁은 판은 줄로 쌓음. 자리가 모자라면 딸린 글 글자를 줄이고 그래도 안 되면 뒤에서부터 빼고 머리에 외 n개",
+  "useWhen": "장 끝·절 끝에서 「시사점」, 「요컨대」, 「판단의 순서」를 한 줄로 남길 때. 덱에 끼울 때는 결론 한 줄과 근거 2-3줄을 한 판에 보일 때",
+  "avoid": "인용·핵심 한 문장만 있을 때(callout-left-bar-quote), 주의 사항(callout-warning), 요점이 4개 이상 나란히 놓일 때(chapter-takeaways-list), 용어 풀이(definition-box)",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": "GNWORKS 자체 제작"
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ]
+}

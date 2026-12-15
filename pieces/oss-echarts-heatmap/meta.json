@@ -1,0 +1,37 @@
+{
+  "slug": "oss-echarts-heatmap",
+  "family": "chart",
+  "kind": "히트맵",
+  "ko": "히트맵",
+  "en": "Heatmap",
+  "oneLiner": "두 범주 축이 만나는 칸을 명도로 칠해 값의 높낮이 무늬를 보이는 기본 히트맵",
+  "answers": [
+    "분포",
+    "비교"
+  ],
+  "expression": [
+    "칸 명도",
+    "연속 범례",
+    "툴팁"
+  ],
+  "dataShape": "{kicker, title, note, xLabels: [범주], yLabels: [범주], cells: [[x번호, y번호, 값]]}",
+  "useWhen": "요일×시간처럼 두 범주가 만나는 칸의 무늬를 볼 때",
+  "avoid": "칸 값을 정확히 읽어야 할 때",
+  "motion": "등장",
+  "origin": {
+    "type": "original",
+    "from": "Apache ECharts 기본 예제 꼴"
+  },
+  "license": "MIT",
+  "credits": [
+    {
+      "title": "Apache ECharts 6.1.0",
+      "url": "https://github.com/apache/echarts",
+      "license": "Apache-2.0"
+    }
+  ],
+  "track": "base",
+  "engine": "echarts",
+  "themes": [],
+  "motionRef": []
+}

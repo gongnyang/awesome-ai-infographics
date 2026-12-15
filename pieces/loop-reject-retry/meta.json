@@ -1,0 +1,33 @@
+{
+  "slug": "loop-reject-retry",
+  "family": "infographic",
+  "kind": "reject-retry loop",
+  "ko": "반려·재시도 순환",
+  "en": "Approval route with a revision loop",
+  "oneLiner": "결재선을 따라가다가 반려되면 보완 대상 단계로 되돌아가는 경로를 보여 줌",
+  "answers": [
+    "과정·구조",
+    "흐름"
+  ],
+  "expression": [
+    "결재선",
+    "판정 마름모",
+    "역방향 리본"
+  ],
+  "dataShape": "{kicker, title, titleAccent?, note, stages:[{label,owner}] 5–7개, decision:판정 단계 인덱스, returns:[{to,label}] 1–2개(앞 단계 인덱스, 횟수를 포함한 라벨), output, pass}",
+  "useWhen": "판정 이후 보완을 맡을 사람과 통과 후 남는 산출물을 함께 설명할 때",
+  "avoid": "동시에 여러 곳에서 독립적으로 판정할 때",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "question": "과정·구조/흐름",
+  "shape": "steps",
+  "focus_device": "되돌림 경로(강조색)",
+  "track": "deck",
+  "themes": []
+}

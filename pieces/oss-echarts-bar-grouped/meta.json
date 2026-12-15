@@ -1,0 +1,37 @@
+{
+  "slug": "oss-echarts-bar-grouped",
+  "family": "chart",
+  "kind": "묶은 막대",
+  "ko": "묶음 막대",
+  "en": "Grouped bar",
+  "oneLiner": "범주마다 계열 막대를 나란히 세워 계열끼리 견주는 기본 묶음 막대 차트",
+  "answers": [
+    "비교"
+  ],
+  "expression": [
+    "계열 나란히",
+    "회색 단계 계열",
+    "범례",
+    "툴팁"
+  ],
+  "dataShape": "{kicker, title, note, labels: [범주], series: [{name, values: [수]}]} 계열 2-4개, 범주 2-8개",
+  "useWhen": "범주 안에서 계열끼리 크기를 바로 견줄 때",
+  "avoid": "계열이 5개를 넘거나 합계가 핵심일 때",
+  "motion": "등장",
+  "origin": {
+    "type": "original",
+    "from": "Apache ECharts 기본 예제 꼴"
+  },
+  "license": "MIT",
+  "credits": [
+    {
+      "title": "Apache ECharts 6.1.0",
+      "url": "https://github.com/apache/echarts",
+      "license": "Apache-2.0"
+    }
+  ],
+  "track": "base",
+  "engine": "echarts",
+  "themes": [],
+  "motionRef": []
+}

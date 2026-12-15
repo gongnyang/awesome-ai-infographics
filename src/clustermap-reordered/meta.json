@@ -1,0 +1,26 @@
+{
+  "slug": "clustermap-reordered",
+  "family": "chart",
+  "kind": "군집 재정렬 열지도",
+  "ko": "군집 재정렬 열지도",
+  "en": "Clustered heatmap",
+  "oneLiner": "비교형 집단에서 함께 높은 조회·비교·저장",
+  "shape": "matrix",
+  "question": "관계",
+  "answers": [
+    "관계"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "직접 라벨"
+  ],
+  "useWhen": "여러 집단에서 함께 나타나는 행동을 찾을 때",
+  "avoid": "시간 순서를 유지해야 할 때",
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "dataShape": "kicker, title, titleEm, note, rows[{label,values}], focus, columns[8], focusColumn, groups[{name,rows,cols}], focusLabel, legendLabel"
+}

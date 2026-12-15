@@ -1,0 +1,37 @@
+{
+  "slug": "oss-echarts-boxplot",
+  "family": "chart",
+  "kind": "박스 플롯",
+  "ko": "박스플롯",
+  "en": "Box plot",
+  "oneLiner": "최솟값·사분위·중앙값·최댓값을 상자와 수염으로 그려 묶음별 분포를 견주는 기본 박스플롯",
+  "answers": [
+    "분포",
+    "비교"
+  ],
+  "expression": [
+    "상자와 수염",
+    "중앙값 선",
+    "툴팁"
+  ],
+  "dataShape": "{kicker, title, note, labels: [묶음], rows: [[최소, 1사분위, 중앙, 3사분위, 최대]]} 2-10묶음",
+  "useWhen": "여러 묶음의 분포 폭과 가운데를 견줄 때",
+  "avoid": "표본이 적어 사분위가 뜻이 없을 때",
+  "motion": "등장",
+  "origin": {
+    "type": "original",
+    "from": "Apache ECharts 기본 예제 꼴"
+  },
+  "license": "MIT",
+  "credits": [
+    {
+      "title": "Apache ECharts 6.1.0",
+      "url": "https://github.com/apache/echarts",
+      "license": "Apache-2.0"
+    }
+  ],
+  "track": "base",
+  "engine": "echarts",
+  "themes": [],
+  "motionRef": []
+}

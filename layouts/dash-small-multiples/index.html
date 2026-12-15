@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dash-small-multiples</title>
+<style>
+  /* 색: kit/themes/fintech.css 값 그대로 */
+  :root {
+    --bg: #F6F9FC;
+    --panel: #FFFFFF;
+    --ink: #0A2540;
+    --muted: #5E6E84;
+    --label: #425466;
+    --accent: #111111;
+    --accent-2: #111111;
+    --line: 1px;
+    --panel-shadow: 0 14px 32px -18px rgba(50, 50, 93, .22), 0 0 0 1px rgba(10, 37, 64, .05);
+    --font: "Pretendard Variable", "Pretendard", "Noto Sans CJK KR", system-ui, sans-serif;
+    --pad: 20px;
+    --gap: 12px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; overflow: hidden; background: var(--bg); }
+  body { font-family: var(--font); color: var(--ink); -webkit-font-smoothing: antialiased; }
+
+  /* stage: 1280x720 무대, 창에 비율 유지로 맞춤 */
+  .stage {
+    position: absolute; left: 50%; top: 50%;
+    width: 1280px; height: 720px;
+    transform: translate(-50%, -50%); transform-origin: 50% 50%;
+    background: var(--bg);
+  }
+
+  /* layout: 조합이 그대로 가져다 쓰는 grid 정의. 같은 크기 칸 3x3, 칸마다 같은 조각·같은 가로 눈금, 강조는 1칸 */
+  .stage {
+    display: grid; padding: var(--pad) 20px 14px; gap: var(--gap);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: 52px repeat(3, minmax(0, 1fr)) 16px;
+    grid-template-areas:
+      "title title filter"
+      "m-1 m-2 m-3"
+      "m-4 m-5 m-6"
+      "m-7 m-8 m-9"
+      "foot foot foot";
+  }
+  [data-slot] { min-width: 0; min-height: 0; }
+  [data-slot="title"] { grid-area: title; }
+  [data-slot="filter"] { grid-area: filter; }
+  [data-slot="m-1"] { grid-area: m-1; } [data-slot="m-2"] { grid-area: m-2; } [data-slot="m-3"] { grid-area: m-3; }
+  [data-slot="m-4"] { grid-area: m-4; } [data-slot="m-5"] { grid-area: m-5; } [data-slot="m-6"] { grid-area: m-6; }
+  [data-slot="m-7"] { grid-area: m-7; } [data-slot="m-8"] { grid-area: m-8; } [data-slot="m-9"] { grid-area: m-9; }
+  [data-slot="foot"] { grid-area: foot; }
+
+  /* 제목 줄: 결론 문장 + 필터 칩 */
+  [data-slot="title"] { display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; }
+  .kicker { font-size: 13px; font-weight: 500; color: var(--muted); }
+  h1 { font-size: 25px; line-height: 1.2; letter-spacing: -0.025em; font-weight: 600; white-space: nowrap; }
+  [data-slot="filter"] { display: flex; justify-content: flex-end; align-items: flex-end; gap: 8px; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border-radius: 15px;
+    background: var(--panel); box-shadow: 0 0 0 1px rgba(10, 37, 64, .10); font-size: 13px; color: var(--label); white-space: nowrap; }
+  .chip b { font-weight: 600; color: var(--ink); }
+  .chip.on { background: var(--ink); box-shadow: none; color: rgba(255, 255, 255, .72); }
+  .chip.on b { color: #FFFFFF; }
+
+  /* 칸: 흰 판 + 칸 제목(지점 이름, 합계) + 조각 */
+  .cell { background: var(--panel); border-radius: 8px; box-shadow: var(--panel-shadow);
+    display: flex; flex-direction: column; padding: 10px 6px 2px; }
+  .cell h2 { display: flex; align-items: baseline; gap: 6px; padding: 0 12px; font-size: 13px; font-weight: 400; color: var(--muted); white-space: nowrap; overflow: hidden; }
+  .cell h2 b { font-size: 14px; font-weight: 600; color: var(--ink); }
+  .cell h2 i { margin-left: auto; font-style: normal; font-variant-numeric: tabular-nums; color: var(--label); }
+  .cell[data-role="주인공"] { box-shadow: 0 18px 36px -18px rgba(17, 17, 17, .35), 0 0 0 1.5px rgba(17, 17, 17, .55); }
+  .cell[data-role="주인공"] h2 b { color: var(--accent); font-size: 15px; }
+  iframe { flex: 1; width: 100%; min-height: 0; border: 0; display: block; background: transparent; }
+
+  [data-slot="foot"] { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+</style>
+</head>
+<body>
+<main class="stage" data-layout="dash-small-multiples">
+  <header data-slot="title" data-role="글">
+    <p class="kicker" id="kicker"></p>
+    <h1 id="title"></h1>
+  </header>
+  <nav data-slot="filter" data-role="글" id="filters" aria-label="필터"></nav>
+  <section data-slot="m-1" class="cell"><h2></h2><iframe></iframe></section>
+  <section data-slot="m-2" class="cell"><h2></h2><iframe></iframe></section>
+  <section data-slot="m-3" class="cell"><h2></h2><iframe></iframe></section>
+  <section data-slot="m-4" class="cell"><h2></h2><iframe></iframe></section>
+  <section data-slot="m-5" class="cell"><h2></h2><iframe></iframe></section>
+  <section data-slot="m-6" class="cell"><h2></h2><iframe></iframe></section>
+  <section data-slot="m-7" class="cell"><h2></h2><iframe></iframe></section>
+  <section data-slot="m-8" class="cell"><h2></h2><iframe></iframe></section>
+  <section data-slot="m-9" class="cell"><h2></h2><iframe></iframe></section>
+  <footer data-slot="foot" data-role="글" id="foot"></footer>
+</main>
+
+<!-- 데이터는 이 블록 한 곳. 칸 순서, 칸 제목, 조각별 #data= 는 아래 스크립트가 여기서 계산해 만듦 -->
+<script type="application/json" id="data">
+{
+  "theme": "fintech",
+  "kicker": "가상 베이커리 카페 체인 영업팀, 2026년 11월 지점별 상품군 매출",
+  "title": "9개 지점 중 판교점만 케이크 매출이 빵을 앞섬, 10월의 2배",
+  "foot": "예시 데이터, 가상 베이커리 카페 체인. 9칸 모두 가로 눈금 0-2,500만 원으로 같음. 막대 위 세로 표시 = 10월 매출. 칸 순서는 11월 매출 합계 순.",
+  "filters": [["기간", "2026년 11월", true], ["지점", "전체 9곳"], ["단위", "만 원"]],
+  "unit": "만 원",
+  "max": 2500,
+  "groups": ["빵", "음료", "케이크", "샌드위치", "구움과자"],
+  "branches": {
+    "강남점":   { "nov": [2240, 1510, 980, 720, 410],  "oct": [2180, 1560, 910, 700, 390] },
+    "여의도점": { "nov": [2010, 1630, 740, 960, 320],  "oct": [1950, 1600, 710, 990, 300] },
+    "판교점":   { "nov": [1420, 1250, 1860, 610, 380], "oct": [1600, 1280, 940, 630, 360] },
+    "성수점":   { "nov": [1870, 1790, 820, 540, 560],  "oct": [1810, 1720, 790, 520, 510] },
+    "잠실점":   { "nov": [1980, 1340, 1060, 680, 440], "oct": [2020, 1310, 1010, 650, 420] },
+    "마포점":   { "nov": [1650, 1480, 690, 590, 370],  "oct": [1620, 1510, 660, 570, 350] },
+    "분당점":   { "nov": [1730, 1160, 990, 620, 480],  "oct": [1700, 1120, 950, 640, 460] },
+    "송도점":   { "nov": [1540, 1090, 870, 510, 330],  "oct": [1510, 1050, 830, 500, 310] },
+    "광교점":   { "nov": [1690, 1220, 910, 600, 400],  "oct": [1660, 1200, 880, 580, 390] }
+  },
+  "focusBranch": "판교점",
+  "focusGroup": "케이크",
+  "tokens": { "--bg": "#FFFFFF", "--surface": "#FFFFFF", "--panel": "#FFFFFF", "--panel-shadow": "none" }
+}
+</script>
+<script>
+  (() => {
+    const D = JSON.parse(document.getElementById('data').textContent);
+    const sum = (a) => a.reduce((s, v) => s + v, 0);
+        const B = Object.entries(D.branches)
+      .map(([label, b]) => ({ label, nov: b.nov, oct: b.oct, total: sum(b.nov) }))
+      .sort((a, b) => b.total - a.total);
+    const lead = (arr) => D.groups[arr.indexOf(Math.max(...arr))];
+    const fb = B.find((b) => b.label === D.focusBranch);
+    const gi = D.groups.indexOf(D.focusGroup);
+
+    // 숫자 맞춤: 칸 9개, 같은 눈금 안에 모든 값, 강조 지점만 1위가 케이크, 나머지는 모두 빵, 케이크 11월 ÷ 10월 = 2배
+    const allVals = B.flatMap((b) => b.nov.concat(b.oct));
+    [
+      ['칸 수', B.length, 9],
+      ['눈금 안', Math.max(...allVals) <= D.max, true],
+      ['강조 지점 1위', lead(fb.nov), D.focusGroup],
+      ['다른 지점 1위가 빵인 곳', B.filter((b) => b !== fb && lead(b.nov) === '빵').length, B.length - 1],
+      ['케이크 10월 대비 배수', Math.round(fb.nov[gi] / fb.oct[gi]), 2],
+    ].forEach(([n, a, b]) => { if (a !== b) console.error('데이터 불일치: ' + n + ' ' + a + ' != ' + b); });
+
+    // 제목 줄
+    document.getElementById('kicker').textContent = D.kicker;
+    document.getElementById('title').textContent = D.title;
+    document.getElementById('foot').textContent = D.foot;
+    const nav = document.getElementById('filters');
+    D.filters.forEach(([k, v, on]) => {
+      const c = document.createElement('span'); c.className = 'chip' + (on ? ' on' : '');
+      const b = document.createElement('b'); b.textContent = v;
+      c.append(document.createTextNode(k), b); nav.appendChild(c);
+    });
+
+    // 칸: 매출 합계 순으로 m-1..m-9에 채움. 강조 지점 칸만 주인공(calm 없음)
+    B.forEach((b, i) => {
+      const cell = document.querySelector('[data-slot="m-' + (i + 1) + '"]');
+      const hero = b === fb;
+      cell.dataset.role = hero ? '주인공' : '보조';
+      const h = cell.querySelector('h2');
+      const nm = document.createElement('b'); nm.textContent = b.label;
+      const tot = document.createElement('i'); tot.textContent = '합계 ' + b.total.toLocaleString('ko-KR');
+      h.append(nm, document.createTextNode('11월, ' + D.unit), tot);
+      const body = {
+        tokens: D.tokens, unit: D.unit, max: D.max, focus: hero ? D.focusGroup : 'none', compareLabel: '10월',
+        rows: D.groups.map((label, j) => ({ label, value: b.nov[j], compare: b.oct[j] })),
+      };
+      const q = 'embed=1&bare=1&static=1&theme=' + D.theme + (hero ? '' : '&calm=1');
+      const f = cell.querySelector('iframe');
+      f.title = b.label + ' 상품군별 11월 매출';
+      f.src = '../../pieces/bar-ranked-top-n/index.html?' + q + '#data=' + encodeURIComponent(JSON.stringify(body));
+    });
+
+    // 무대 1280x720을 창에 맞춰 비율 유지로 늘림
+    const stage = document.querySelector('.stage');
+    function fit() {
+      const s = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+      stage.style.transform = 'translate(-50%, -50%) scale(' + s + ')';
+    }
+    window.addEventListener('resize', fit);
+    fit();
+  })();
+</script>
+</body>
+</html>

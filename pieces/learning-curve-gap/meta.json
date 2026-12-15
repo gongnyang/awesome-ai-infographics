@@ -1,0 +1,39 @@
+{
+  "slug": "learning-curve-gap",
+  "family": "chart",
+  "kind": "학습 곡선(learning curve)",
+  "ko": "학습 점수와 검증 점수 사이 틈을 짚은 학습 곡선",
+  "en": "Learning curve with the train-validation gap at one sample size drawn as an accent stem",
+  "oneLiner": "학습에 쓴 표본 수를 가로축에 두고 학습 점수와 검증 점수 두 곡선을 ±1 표준편차 띠와 함께 그린 뒤, 표본 수마다 두 점을 가는 선으로 이어 틈의 크기를 보이는 학습 곡선. 고른 표본 수(기본 마지막)의 틈만 강조 줄기로 칠하고 그 아래 이어 붙은 받침 면에 남은 틈을 큰 숫자로 넣음. 곡선 이름은 오른쪽 끝에 붙이고 train score·validation score는 작은 꼬리표. 바탕 모눈 없음",
+  "question": "추이",
+  "shape": "xy",
+  "answers": [
+    "추이",
+    "편차"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "표식 안 숫자",
+    "직접 라벨",
+    "범례 없음",
+    "영어 꼬리표"
+  ],
+  "dataShape": "{kicker, title, titleEm, note, unit(기본 %, 틈 단위는 %p), xName, trainName, trainTag, valName, valTag, gapName(기본 남은 틈), at: 숫자를 넣을 표본 수(선택, 기본 마지막), rows: [{n: 표본 수, train, val, trainSd, valSd(선택, 없으면 띠 없음)}]} 2-10행. 표본 수 순으로 정렬하고 같은 표본 수는 앞 행만 씀. 틈 = train − val, 0 이하면 숫자를 넣지 않음",
+  "useWhen": "머신러닝 입문 강의에서 표본을 늘릴 때 학습 점수와 검증 점수가 어떻게 가까워지는지, 남은 틈이 과적합 신호라는 것을 보일 때",
+  "avoid": "에폭에 따른 손실과 조기 종료가 결론이면 손실 곡선, 매개변수에 따른 점수 최고점이 결론이면 검증 곡선, 곡선이 3개 이상일 때",
+  "motion": "선 그리기",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ]
+}

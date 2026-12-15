@@ -1,0 +1,31 @@
+{
+  "slug": "bar-single-accent",
+  "family": "chart",
+  "kind": "막대",
+  "ko": "한 막대 강조 가로 막대",
+  "en": "Single-accent horizontal bar",
+  "oneLiner": "회색 막대들 속 한 막대만 강조색으로 칠해 제목이 말하는 항목 하나를 가리키는 가로 막대 차트",
+  "answers": [
+    "비교",
+    "순위"
+  ],
+  "expression": [
+    "한 색 강조",
+    "직접 라벨",
+    "범례 없음",
+    "차례 등장"
+  ],
+  "dataShape": "{kicker, title, note, source, unit, format, focus, max, sort, rows: [{label, value}]} 1-20행(21행부터 잘림). focus는 이름|0부터 번호|max|min|none, 없으면 최댓값. max: 축 최댓값 고정(두 장을 같은 축척으로). sort: desc|asc",
+  "useWhen": "여러 항목 가운데 한 항목이 결론일 때. 제목이 그 한 항목을 말할 때",
+  "avoid": "강조할 항목이 둘 이상이거나 음수 값이 있을 때, 시간 흐름을 보일 때",
+  "motion": "등장",
+  "motionRef": [
+    "bar-grow"
+  ],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": []
+}

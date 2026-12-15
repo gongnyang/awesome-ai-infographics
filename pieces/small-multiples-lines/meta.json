@@ -1,0 +1,37 @@
+{
+  "slug": "small-multiples-lines",
+  "family": "chart",
+  "kind": "작은 그림 여러 장(small multiples)",
+  "ko": "같은 눈금 선 패널 여럿",
+  "en": "Small multiples of lines on a shared scale, one panel enlarged",
+  "oneLiner": "계열마다 같은 눈금의 작은 선 패널을 깔고 다르게 꺾인 한 계열만 왼쪽 큰 패널로 키워(세로 눈금은 그 계열 값 범위로 늘리고 이름 옆에 확대 표시) 기준 달 높이 아래로 잃은 몫을 강조 면으로 칠하고 그 안에 증감률을 넣는 작은 그림 여러 장",
+  "question": "추이,비교",
+  "shape": "time-series",
+  "answers": [
+    "추이",
+    "비교"
+  ],
+  "expression": [
+    "작은 그림 여러 장",
+    "한 곳 강조",
+    "끝점 라벨"
+  ],
+  "dataShape": "{kicker, title, titleEm, note, unit, focus: 강조 계열 label, from: 기준 달(cols 값 또는 0부터 번호), cols: [달 이름], rows: [{label, values: [달 순서대로 값]}]} 계열 2-16(권장 6-16), 달 2-36. focus가 없으면 최고점 대비 끝 값이 가장 많이 빠진 계열, from이 없으면 그 계열의 최고점",
+  "useWhen": "여러 계열 가운데 한 계열만 흐름이 다르게 꺾였다는 것이 결론일 때(같은 눈금으로 나란히 비교)",
+  "avoid": "한 선만 강조하고 나머지는 배경이면 line-many-one-highlight, 계열이 16개를 넘을 때, 계열마다 눈금을 따로 써야 할 만큼 크기가 다를 때",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ]
+}

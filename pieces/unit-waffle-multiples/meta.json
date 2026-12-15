@@ -1,0 +1,34 @@
+{
+  "id": "P076",
+  "slug": "unit-waffle-multiples",
+  "track": "unit",
+  "family": "chart",
+  "kind": "작은 그림 여러 장(small multiples)",
+  "ko": "그룹별 10×10 격자 나란히",
+  "en": "Waffle small multiples",
+  "oneLiner": "그룹마다 100칸 격자를 아래부터 칠해 나란히 두고, 칠한 칸이 가장 적은 격자를 크게 키워 % 를 칠한 무리 안에 넣는다.",
+  "answers": [
+    "구성",
+    "비교"
+  ],
+  "expression": [
+    "작은 그림 여러 장",
+    "한 곳 강조"
+  ],
+  "dataShape": "{title, kicker, note, key, doneLabel, leftLabel, unit, sites:[{label, value(0-100 %)}] 3-8행}",
+  "useWhen": "여러 그룹의 이행률·달성률이 % 로 있고 한 그룹만 크게 뒤처질 때",
+  "avoid": "값이 % 가 아니라 사람 수일 때(unit-dots-two-groups), 그룹이 9개 이상일 때",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "question": "구성,비교",
+  "shape": "category-value",
+  "focus_device": "칠한 칸이 가장 적은 격자",
+  "domain": "risk",
+  "themes": []
+}

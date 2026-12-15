@@ -1,0 +1,32 @@
+{
+  "slug": "oss-reading-week",
+  "ko": "독서량과 누적 진도",
+  "en": "Daily and cumulative reading",
+  "oneLiner": "요일마다 새로 읽은 쪽수를 표시한다. 당일까지 읽은 쪽수를 누적한다.",
+  "says": "금요일까지 읽은 분량은 80쪽이다",
+  "layout": "two-compare",
+  "steps": [
+    {
+      "slot": "side-a",
+      "piece": "oss-xkcd-bar",
+      "role": "주인공",
+      "note": "요일마다 새로 읽은 쪽수를 표시한다."
+    },
+    {
+      "slot": "side-b",
+      "piece": "oss-xkcd-line",
+      "role": "보조",
+      "note": "당일까지 읽은 쪽수를 누적한다."
+    }
+  ],
+  "useWhen": "하루치와 누적량의 차이를 설명할 때.",
+  "avoid": "서로 다른 책의 진도율을 비교할 때.",
+  "slides": [
+    "example-walk",
+    "main-trend"
+  ],
+  "routes": [
+    "lecture",
+    "dashboard"
+  ]
+}

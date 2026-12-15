@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>kpi-tiles-countup</title>
+<script>
+  // ?embed=1 ?bare=1 ?static=1 → <html data-embed data-bare data-static>
+  (function () {
+    var q = new URLSearchParams(location.search), h = document.documentElement;
+    ['embed', 'bare', 'static'].forEach(function (k) { if (q.get(k) === '1') h.setAttribute('data-' + k, ''); });
+  })();
+</script>
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --surface: color-mix(in srgb, var(--ink) 4%, var(--bg));
+    --ink: #1c2635;
+    --muted: #66717f;
+    --accent: #2563b8;
+    --line: 1px;
+    --font: "Pretendard", "Pretendard Variable", system-ui, sans-serif;
+  }
+  html, body { margin: 0; height: 100%; background: var(--bg); overflow: hidden; }
+  .stage {
+    position: absolute; left: 50%; top: 50%;
+    width: 1280px; height: 720px; overflow: hidden;
+    transform: translate(-50%, -50%) scale(var(--s, 1));
+    box-sizing: border-box; padding: 54px 70px 34px;
+    display: grid; grid-template-rows: auto 1fr auto;
+    background: var(--bg); color: var(--ink); font-family: var(--font);
+    /* 토큰에서 끌어낸 값 */
+    --edge: color-mix(in srgb, var(--muted) 22%, var(--bg));
+    --shadow: color-mix(in srgb, var(--ink) 12%, transparent);
+    --glow: color-mix(in srgb, var(--accent) 35%, transparent);
+    /* 강조 띠 위 글자색: 스크립트가 --ink와 --bg 중 강조색과 대비가 큰 쪽으로 고름 */
+    --on-accent: var(--bg);
+  }
+  .head { padding: 0 10px; min-width: 0; }
+  .kicker {
+    margin: 0; font-size: 16px; font-weight: 600; letter-spacing: 0.24em; color: var(--accent);
+  }
+  .title {
+    margin: 10px 0 0; font-size: 46px; font-weight: 800; line-height: 1.18; letter-spacing: -0.02em;
+  }
+  /* 판: 남는 높이 가운데에 타일 줄과 띠를 세움. 타일 높이는 내용이 정함 */
+  .board {
+    min-height: 0; padding: 30px 0 26px;
+    display: flex; flex-direction: column; justify-content: center; gap: 36px;
+  }
+  .row { display: grid; gap: 19px; flex: 0 0 auto; }
+  .bands { display: flex; flex-direction: column; gap: 14px; flex: 0 0 auto; }
+  .tile {
+    background: var(--surface);
+    border: var(--line) solid var(--edge);
+    border-top: calc(var(--line) * 3.5) solid var(--accent);
+    box-shadow: 0 12px 27px var(--shadow);
+    box-sizing: border-box; padding: 32px 24px 30px; min-width: 0;
+    display: flex; flex-direction: column;
+  }
+  /* 숫자 크기가 칸마다 달라도 라벨은 타일 아래 선에 맞춤 */
+  .tile .label { margin-top: auto; padding-top: 16px; }
+  .row.solo .tile { padding: 46px 28px 44px; }
+  .numrow { white-space: nowrap; overflow: hidden; line-height: 1; font-size: 70px; padding-bottom: 2px; }
+  .num { font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .unit { font-size: 0.32em; font-weight: 700; color: var(--muted); margin-left: 0.18em; letter-spacing: 0; }
+  .label { margin-top: 16px; font-size: 19px; font-weight: 700; line-height: 1.35; word-break: keep-all; }
+  .band-wrap { position: relative; }
+  .band {
+    box-sizing: border-box; height: 113px; padding: 0 46px;
+    display: flex; align-items: center; gap: 26px;
+    background: var(--surface); border: var(--line) solid var(--edge);
+    box-shadow: 0 12px 27px var(--shadow);
+  }
+  .bands.two .band { height: 92px; }
+  .band .numrow { font-size: 64px; flex: none; overflow: visible; }
+  .band .label { margin: 0; font-size: 36px; font-weight: 800; letter-spacing: -0.01em; }
+  .band.hero { background: var(--accent); border-color: var(--accent); box-shadow: 0 15px 32px var(--glow); color: var(--on-accent); }
+  .band.hero .numrow { font-size: 79px; }
+  .band.hero .label { font-size: 49px; }
+  .band.hero .unit { color: color-mix(in srgb, var(--on-accent) 82%, transparent); }
+  .ring {
+    position: absolute; inset: -8px; pointer-events: none; opacity: 0;
+    border: calc(var(--line) * 3) solid color-mix(in srgb, var(--accent) 50%, transparent);
+  }
+  .foot { padding: 0 10px; margin: 0; font-size: 14px; color: var(--muted); }
+
+  /* 끼워 쓰기(embed), 그림만(bare) */
+  html[data-embed] .stage { padding: 22px 26px 16px; }
+  html[data-embed] .head { padding: 0; }
+  html[data-embed] .kicker { letter-spacing: 0.18em; }
+  html[data-embed] .title { margin-top: 6px; font-size: 32px; }
+  html[data-embed] .foot { padding: 0; }
+  html[data-embed] .board { padding: 16px 0 14px; gap: 18px; }
+  html[data-embed] .row { gap: 12px; }
+  html[data-embed] .bands { gap: 10px; }
+  html[data-embed] .tile, html[data-embed] .row.solo .tile { padding: 18px 16px 16px; box-shadow: 0 6px 14px var(--shadow); }
+  html[data-embed] .numrow { font-size: 52px; }
+  html[data-embed] .label { margin-top: 10px; font-size: 16px; }
+  html[data-embed] .tile .label { margin-top: auto; padding-top: 10px; }
+  html[data-embed] .band, html[data-embed] .bands.two .band { height: 76px; padding: 0 26px; gap: 18px; box-shadow: 0 6px 14px var(--shadow); }
+  html[data-embed] .band .numrow { font-size: 46px; }
+  html[data-embed] .band .label { font-size: 26px; }
+  html[data-embed] .band.hero .numrow { font-size: 56px; }
+  html[data-embed] .band.hero .label { font-size: 34px; }
+  html[data-bare] .head, html[data-bare] .foot { display: none; }
+  html[data-bare] .stage { grid-template-rows: 1fr; padding: 40px 70px; }
+  html[data-embed][data-bare] .stage { padding: 14px 18px; }
+  html[data-embed][data-bare] .board { padding: 0; }
+  /* 좁은 판(embed, 그리는 폭 900 미만): 글자 18px 이상, 칸이 좁으면 타일을 접음 */
+  html[data-narrow] .label { font-size: 18px; }
+  html[data-narrow] .unit { font-size: max(0.32em, 18px); }
+  html[data-narrow] .band .label { font-size: 24px; }
+  html[data-narrow] .band.hero .label { font-size: 30px; }
+</style>
+<script data-tokens-override>
+/* #data= 안의 tokens 객체({"--accent":"#..."})를 :root에 덮어씀. 조합·예시가 조각 색을 한 체계로 맞출 때 씀 */
+(function(){function apply(){try{var m=location.hash.match(/(?:^#|&)data=([^&]*)/);if(!m)return;var d=JSON.parse(decodeURIComponent(m[1]));var t=d&&d.tokens;if(!t||typeof t!=="object")return;var s=document.documentElement.style;Object.keys(t).forEach(function(k){if(/^--[a-z0-9-]+$/.test(k))s.setProperty(k,String(t[k]));});}catch(e){}}apply();addEventListener("hashchange",apply);})();
+</script>
+</head>
+<body>
+<main class="stage">
+  <header class="head">
+    <p class="kicker" id="kicker"></p>
+    <h1 class="title" id="title"></h1>
+  </header>
+  <div class="board" id="board"></div>
+  <p class="foot" id="note"></p>
+</main>
+
+<script type="application/json" id="data">
+{
+  "kicker": "4분기 운영 지표",
+  "title": "분기 말 미해결 장애는 0건",
+  "note": "예시 데이터. 단위는 칸마다 표기.",
+  "tiles": [
+    {"label": "일 평균 처리 요청", "value": 12480, "unit": "건"},
+    {"label": "응답 시간 중앙값", "value": 182, "unit": "ms"},
+    {"label": "서비스 가용률", "value": 99.95, "unit": "%"},
+    {"label": "분기 배포 횟수", "value": 36, "unit": "회"},
+    {"label": "미해결 장애", "value": 0, "unit": "건", "wide": true}
+  ]
+}
+</script>
+<!--
+  데이터 꼴: {kicker?, title, note, tiles: [{label, value, unit, wide?}] 3-6칸}. tiles 배열만 넣어도 됨
+  value  숫자면 0부터 올라감(소수 자릿수 유지), 글자면 그대로 튀어나옴
+  wide   true인 칸은 아래 가로 띠. 최대 2칸, 첫 띠만 강조색. 셋째부터는 일반 칸으로 그림
+-->
+<script>
+(function () {
+  "use strict";
+  var root = document.documentElement;
+  var stage = document.querySelector(".stage");
+  var board = document.getElementById("board");
+  var still = root.hasAttribute("data-static") ||
+    (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+  /* 데이터 블록 위에 #data=<JSON> 을 얕게 덮어씀. 파싱 실패면 무시 */
+  function readData() {
+    var raw;
+    try { raw = JSON.parse(document.getElementById("data").textContent); } catch (e) { raw = {}; }
+    var data = Array.isArray(raw) ? { tiles: raw } : (raw && typeof raw === "object" ? raw : {});
+    var m = /^#data=(.*)$/.exec(location.hash);
+    if (m) {
+      try {
+        var o = JSON.parse(decodeURIComponent(m[1]));
+        if (Array.isArray(o)) o = { tiles: o };
+        if (o && typeof o === "object") data = Object.assign({}, data, o);
+      } catch (e) { /* 무시 */ }
+    }
+    return data;
+  }
+
+  function setText(id, text) {
+    var node = document.getElementById(id);
+    node.textContent = text || "";
+    node.style.display = text ? "" : "none";
+  }
+
+  /* 무대: 기본은 1280x720 비율 유지. embed면 그리는 폭 W = 창 폭을 640-1280으로 자른 값,
+     높이 H = 창 높이 x (W / 창 폭), 배율 = 창 폭 / W */
+  var stageW = 1280, narrow = false;
+  function fit() {
+    var w = 1280, h = 720, s;
+    if (root.hasAttribute("data-embed")) {
+      w = Math.max(640, Math.min(1280, innerWidth));
+      s = innerWidth / w;
+      h = innerHeight / s;
+    } else {
+      s = Math.min(innerWidth / 1280, innerHeight / 720);
+    }
+    stage.style.width = w + "px";
+    stage.style.height = h + "px";
+    stage.style.setProperty("--s", s);
+    stageW = w;
+    narrow = root.hasAttribute("data-embed") && w < 900;
+    if (narrow) root.setAttribute("data-narrow", ""); else root.removeAttribute("data-narrow");
+  }
+  fit();
+
+  /* 강조 띠 위 글자색: --ink와 --bg 중 강조색과 명도 대비가 큰 쪽 */
+  function lum(c) {
+    var m = String(c).match(/[\d.]+/g);
+    if (!m || m.length < 3) return null;
+    var srgb = /^color\(/.test(c);
+    var v = m.slice(0, 3).map(function (x) { var n = Number(x) / (srgb ? 1 : 255); return n <= 0.03928 ? n / 12.92 : Math.pow((n + 0.055) / 1.055, 2.4); });
+    return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2];
+  }
+  function pickOnAccent() {
+    var probe = document.createElement("span");
+    stage.appendChild(probe);
+    var get = function (v) { probe.style.color = "var(" + v + ")"; return getComputedStyle(probe).color; };
+    var a = lum(get("--accent")), i = lum(get("--ink")), b = lum(get("--bg"));
+    stage.removeChild(probe);
+    if (a == null || i == null || b == null) return;
+    var ratio = function (x, y) { return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+    var ri = ratio(a, i), rb = ratio(a, b), best = Math.max(ri, rb);
+    /* 둘 다 4.5:1에 못 미치면(어두운 바탕에 어두운 글자 등) 강조색 밝기에 따라 검정·흰색 */
+    var pick = best >= 4.5 ? (ri > rb ? "var(--ink)" : "var(--bg)") : (ratio(a, 0) > ratio(a, 1) ? "black" : "white");
+    stage.style.setProperty("--on-accent", pick);
+  }
+
+  function div(cls, parent, text) {
+    var e = document.createElement("div");
+    e.className = cls;
+    if (text != null) e.textContent = text;
+    parent.appendChild(e);
+    return e;
+  }
+  function decimals(v) {
+    var s = String(v), i = s.indexOf(".");
+    return i < 0 ? 0 : s.length - i - 1;
+  }
+  function fmt(v, d) {
+    return v.toLocaleString("ko-KR", { minimumFractionDigits: d, maximumFractionDigits: d });
+  }
+
+  function cell(d, parent) {
+    var numeric = typeof d.value === "number" && isFinite(d.value);
+    var dec = numeric ? decimals(d.value) : 0;
+    var row = div("numrow", parent);
+    var num = document.createElement("span");
+    num.className = "num";
+    num.textContent = numeric ? fmt(d.value, dec) : String(d.value);
+    row.appendChild(num);
+    if (d.unit) {
+      var u = document.createElement("span");
+      u.className = "unit";
+      u.textContent = d.unit;
+      row.appendChild(u);
+    }
+    div("label", parent, d.label || "");
+    return { row: row, num: num, numeric: numeric, dec: dec, end: d.value };
+  }
+
+  var tiles = [], bands = [], rowEl = null, regCount = 0;
+  function build() {
+    var data = readData();
+    var items = (Array.isArray(data.tiles) ? data.tiles : []).filter(Boolean).slice(0, 6);
+    setText("kicker", data.kicker);
+    setText("title", data.title);
+    setText("note", data.note);
+    board.textContent = "";
+    tiles = []; bands = []; rowEl = null;
+    var reg = [], wide = [];
+    items.forEach(function (d) { (d.wide && wide.length < 2 ? wide : reg).push(d); });
+    regCount = reg.length;
+    if (reg.length) {
+      rowEl = div("row" + (wide.length ? "" : " solo"), board);
+      reg.forEach(function (d) {
+        var t = div("tile", rowEl);
+        var c = cell(d, t);
+        c.box = t;
+        tiles.push(c);
+      });
+    }
+    if (wide.length) {
+      var bandsEl = div("bands" + (wide.length > 1 ? " two" : ""), board);
+      wide.forEach(function (d, i) {
+        var wrap = div("band-wrap", bandsEl);
+        var b = div("band" + (i === 0 ? " hero" : ""), wrap);
+        var c = cell(d, b);
+        c.box = wrap;
+        c.ring = i === 0 ? div("ring", wrap) : null;
+        bands.push(c);
+      });
+    }
+    layout();
+  }
+
+  /* 타일 열 수: 좁은 판에서 한 칸이 190px보다 좁아지면 두 줄로 접음 */
+  function layout() {
+    if (!rowEl) return;
+    var cols = regCount;
+    if (narrow && regCount > 2 && (stageW - 40) / regCount < 190) cols = Math.ceil(regCount / 2);
+    rowEl.style.gridTemplateColumns = "repeat(" + cols + ", minmax(0, 1fr))";
+  }
+
+  /* 끝 값 기준으로 숫자 크기를 맞춘 뒤 움직임 시작: 칸 밖으로 넘치지 않음.
+     무대 크기가 바뀌면 CSS 크기부터 다시 잼 */
+  function shrink(c) {
+    var shown = c.num.textContent;
+    if (c.numeric) c.num.textContent = fmt(c.end, c.dec);
+    c.row.style.fontSize = "";
+    var fs = parseFloat(getComputedStyle(c.row).fontSize);
+    while (c.row.scrollWidth > c.row.clientWidth + 0.5 && fs > 24) {
+      fs -= 2;
+      c.row.style.fontSize = fs + "px";
+    }
+    c.num.textContent = shown;
+  }
+
+  function fitAll() { tiles.forEach(shrink); bands.forEach(shrink); }
+
+  function run() {
+    if (still) return;
+
+    var EASE_BACK = "cubic-bezier(.34, 1.56, .64, 1)";
+    var EASE_OUT = "cubic-bezier(.16, 1, .3, 1)";
+    function anim(node, frames, delay, dur, easing) {
+      node.animate(frames, { duration: dur * 1000, delay: delay * 1000, easing: easing || EASE_OUT, fill: "both" });
+    }
+    var up = function (dy) {
+      return [{ opacity: 0, transform: "translateY(" + dy + "px)" }, { opacity: 1, transform: "none" }];
+    };
+    anim(document.querySelector(".kicker"), up(14), 0.15, 0.5);
+    anim(document.querySelector(".title"), up(27), 0.3, 0.65);
+    anim(document.querySelector(".foot"), [{ opacity: 0 }, { opacity: 1 }], 0.8, 0.5);
+
+    var counts = [];
+    var lastEnd = 0.8;
+    tiles.forEach(function (c, i) {
+      anim(c.box, [
+        { opacity: 0, transform: "translateY(23px) scale(.94)" },
+        { opacity: 1, transform: "none" }
+      ], 0.7 + i * 0.22, 0.5, EASE_BACK);
+      var t0 = 1.0 + i * 0.22;
+      if (c.numeric) {
+        counts.push({ c: c, t0: t0, d: 1.5 });
+        lastEnd = Math.max(lastEnd, t0 + 1.5);
+      } else {
+        anim(c.num, [{ opacity: 0, transform: "scale(1.18)" }, { opacity: 1, transform: "none" }], t0 + 0.3, 0.5);
+        c.num.style.display = "inline-block";
+        lastEnd = Math.max(lastEnd, t0 + 0.8);
+      }
+    });
+
+    bands.forEach(function (c, i) {
+      var t = lastEnd + 0.25 + i * 0.35;
+      anim(c.box, [
+        { opacity: 0, transform: "translateY(31px) scale(.97)" },
+        { opacity: 1, transform: "none" }
+      ], t, 0.6, "cubic-bezier(.34, 1.6, .64, 1)");
+      c.num.style.display = "inline-block";
+      anim(c.num, [{ opacity: 0, transform: "scale(1.9)" }, { opacity: 1, transform: "none" }], t + 0.35, 0.55);
+      if (c.numeric && c.end !== 0) counts.push({ c: c, t0: t + 0.35, d: 1.2 });
+      if (c.ring) {
+        anim(c.ring, [
+          { opacity: 0, transform: "scale(.9)" },
+          { opacity: 1, transform: "scale(1.035)", offset: 0.56 },
+          { opacity: 1, transform: "scale(1.035)", offset: 0.59 },
+          { opacity: 0, transform: "scale(1.035)" }
+        ], t + 0.3, 1.6, "ease-out");
+      }
+    });
+
+    counts.forEach(function (k) { k.c.num.textContent = fmt(0, k.c.dec); });
+    var start = null;
+    function frame(now) {
+      if (start === null) start = now;
+      var t = (now - start) / 1000, done = true;
+      counts.forEach(function (k) {
+        var p = (t - k.t0) / k.d;
+        p = p < 0 ? 0 : p > 1 ? 1 : p;
+        if (p < 1) done = false;
+        var e = 1 - (1 - p) * (1 - p);
+        k.c.num.textContent = fmt(p === 1 ? k.c.end : k.c.end * e, k.c.dec);
+      });
+      if (!done) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  build();
+  pickOnAccent();
+  fitAll();
+  run();
+  addEventListener("resize", function () { fit(); layout(); fitAll(); });
+  addEventListener("hashchange", function () { build(); fitAll(); });
+  /* 글꼴이 늦게 붙으면 숫자 크기를 다시 맞춤(그리기 순서는 그대로) */
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitAll);
+})();
+</script>
+</body>
+</html>

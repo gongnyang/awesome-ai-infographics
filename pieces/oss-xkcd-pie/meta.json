@@ -1,0 +1,37 @@
+{
+  "slug": "oss-xkcd-pie",
+  "family": "chart",
+  "kind": "파이",
+  "ko": "chart.xkcd 손그림 파이",
+  "en": "chart.xkcd hand-drawn pie",
+  "oneLiner": "몫을 손그림 부채꼴로 나눈 chart.xkcd 기본 파이 차트",
+  "answers": [
+    "구성"
+  ],
+  "expression": [
+    "라이브러리 기본 꼴",
+    "흑백",
+    "손그림",
+    "범례"
+  ],
+  "dataShape": "{kicker, title, note, type, labels: [문자열], values: [수], inner(0-1, 가운데 구멍 비율)} 2-5몫",
+  "useWhen": "몫 서너 개의 비중을 가볍게 보일 때",
+  "avoid": "몫이 비슷하거나 많을 때, 공식 보고",
+  "motion": "none",
+  "origin": {
+    "type": "original",
+    "from": "chart.xkcd 기본 예제 꼴"
+  },
+  "license": "MIT",
+  "credits": [
+    {
+      "title": "chart.xkcd 2.0.12",
+      "url": "https://github.com/timqian/chart.xkcd",
+      "license": "MIT"
+    }
+  ],
+  "track": "base",
+  "engine": "chartxkcd",
+  "themes": [],
+  "motionRef": []
+}

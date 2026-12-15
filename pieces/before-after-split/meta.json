@@ -1,0 +1,33 @@
+{
+  "slug": "before-after-split",
+  "family": "scene",
+  "kind": "전후 분할 장면",
+  "ko": "좌우 분할 전후 비교 장면",
+  "en": "Split-screen before and after",
+  "oneLiner": "화면을 반으로 나눠 같은 항목 3-5개가 바뀌기 전과 뒤의 값·막대·상태를 나란히 놓고 뒤쪽만 강조색으로 칠하는 장면",
+  "answers": [
+    "비교",
+    "편차"
+  ],
+  "expression": [
+    "좌우 분할",
+    "뒤쪽만 강조",
+    "가운데 화살표",
+    "차례 등장"
+  ],
+  "dataShape": "{kicker, title, note, before: 왼쪽 머리, after: 오른쪽 머리, items: [{label, before, after, unit?, max?}] 3-5개}. before·after가 숫자면 막대, 글이면 상태 칸",
+  "useWhen": "도입·개편·정책 하나로 여러 지표가 함께 바뀐 결과를 한 장에서 보일 때",
+  "avoid": "시점이 셋 이상인 추이(선), 항목이 6개 이상, 항목끼리 단위를 견줘야 할 때",
+  "motion": "등장",
+  "motionRef": [
+    "bar-grow"
+  ],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "legacy",
+  "themes": []
+}

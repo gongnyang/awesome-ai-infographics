@@ -1,0 +1,20 @@
+{
+  "slug": "kpi-card-hero",
+  "family": "chart",
+  "kind": "큰 숫자 카드(KPI 카드)",
+  "question": "단일 수치",
+  "shape": "single",
+  "ko": "큰 숫자 카드",
+  "en": "Hero KPI card with delta chip and trend band",
+  "oneLiner": "그림 칸 전체를 강조 면 카드로 깔고 마지막 기간 값을 면을 채우는 숫자로, 숫자 끝에 전기 대비 칩, 아래에 같은 면 안의 기간 막대 추이 띠를 붙인 KPI 카드",
+  "answers": ["단일 수치", "추이"],
+  "expression": ["큰 숫자", "카운트업", "증감 칩", "추이 띠"],
+  "dataShape": "{kicker, title, titleEm, note, unit, label, sub, compare, totalText, rows: [{label, value}]} 1-24행. 큰 숫자는 마지막 행, 칩은 바로 앞 행 대비 %(앞 행이 0 이하면 칩 없음). label·sub: 숫자 위 이름과 딸린 글. compare: 칩 안 글('전월 대비'). totalText가 있으면 오른쪽에 전체 합계를 그 이름으로",
+  "useWhen": "지표 하나의 이번 기간 값이 결론이고 직전 기간 대비 증감과 한 해 흐름을 한눈에 붙여 보여 줄 때",
+  "avoid": "지표가 3개 이상일 때(kpi-strip-status), 기간 비교가 아니라 항목 비교가 결론일 때",
+  "motion": "등장",
+  "motionRef": ["count-up"],
+  "origin": { "type": "original", "from": "" },
+  "license": "MIT",
+  "credits": []
+}

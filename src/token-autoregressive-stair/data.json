@@ -1,0 +1,13 @@
+{
+  "kicker": "gpt2에 「The capital of South Korea is」를 넣고 네 번 이어 쓰게 했을 때",
+  "title": "모델은 방금 고른 토큰을 붙여 다음 입력으로 다시 넣음",
+  "titleEm": "다음 입력으로 다시 넣음",
+  "note": "gpt2 실측 예: 입력 6토큰에서 시작, 확률표대로 뽑음(시드 1). 칩 옆 값은 그 줄에서 고른 토큰의 확률",
+  "prompt": ["The", "capital", "of", "South", "Korea", "is"],
+  "steps": [
+    { "token": "holding", "prob": 0.10 },
+    { "token": "a", "prob": 35.19 },
+    { "token": "debt", "prob": 0.02 },
+    { "token": "exchange", "prob": 1.41 }
+  ]
+}

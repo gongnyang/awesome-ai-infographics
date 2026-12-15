@@ -1,0 +1,36 @@
+{
+  "slug": "oss-echarts-gauge",
+  "family": "chart",
+  "kind": "게이지",
+  "ko": "게이지",
+  "en": "Gauge",
+  "oneLiner": "반원 눈금 위 바늘과 진행 호로 한 값이 범위 안 어디쯤인지 보이는 기본 게이지",
+  "answers": [
+    "단일 수치"
+  ],
+  "expression": [
+    "진행 호",
+    "바늘",
+    "가운데 숫자"
+  ],
+  "dataShape": "{kicker, title, note, value, min, max, unit}",
+  "useWhen": "한 지표가 목표 범위 어디쯤인지 보일 때",
+  "avoid": "여러 값을 견주거나 흐름을 보일 때",
+  "motion": "등장",
+  "origin": {
+    "type": "original",
+    "from": "Apache ECharts 기본 예제 꼴"
+  },
+  "license": "MIT",
+  "credits": [
+    {
+      "title": "Apache ECharts 6.1.0",
+      "url": "https://github.com/apache/echarts",
+      "license": "Apache-2.0"
+    }
+  ],
+  "track": "base",
+  "engine": "echarts",
+  "themes": [],
+  "motionRef": []
+}

@@ -1,0 +1,20 @@
+{
+  "slug": "roc-pr-curves",
+  "family": "chart",
+  "kind": "ROC·PR 곡선",
+  "ko": "ROC·PR 곡선 한 쌍, 고른 기준점 강조",
+  "en": "ROC and precision-recall curves side by side, the chosen threshold point sending a stem into a focus plate, random baselines dashed",
+  "oneLiner": "기준점(임계값)마다 재현율·오탐률·정밀도를 찍어 이은 ROC와 PR 곡선을 나란히 두고, 고른 기준점 1곳에서 오른쪽으로 강조 줄기를 내어 받침 면 안에 재현율과 오탐률·정밀도를 넣는 곡선 한 쌍. PR 쪽 같은 기준점은 큰 고리. 무작위 기준선은 점선(ROC 대각선, PR은 양성 비율 가로선), ROC 곡선 아래는 옅은 면과 AUC 꼬리표. 좁은 판은 ROC만",
+  "question": "관계,개념 비교",
+  "shape": "line",
+  "answers": ["관계", "개념 비교"],
+  "expression": ["한 곳 강조", "기준선", "한글 풀이 + 영어 꼬리표", "선 그리기 등장"],
+  "dataShape": "{kicker, title, titleEm, note, positive: 양성 이름, negative: 음성 이름, positiveRate: 양성 비율 0-1(선택, PR 무작위선과 정밀도 계산), focus: 고른 기준점 label(없으면 재현율 − 오탐률이 가장 큰 점), rows: [{label: 기준점, tpr: 재현율 0-1, fpr: 오탐률 0-1, precision: 정밀도 0-1(선택, 없으면 positiveRate로 계산)}]} 기준점 1-12개. AUC는 그림이 사다리꼴로 계산. 0-1 밖 값은 뺌",
+  "useWhen": "분류 모델의 기준점을 바꿀 때 잡는 비율과 잘못 거는 비율이 어떻게 맞바뀌는지, 고른 기준점이 어디인지 머신러닝을 처음 배우는 사람에게 보일 때",
+  "avoid": "한 기준점의 칸별 건수가 결론일 때(confusion-matrix-counts), 모델 여러 개의 곡선을 겹쳐 비교할 때, 기준점이 13개 이상일 때",
+  "motion": "등장",
+  "motionRef": ["line-draw"],
+  "origin": { "type": "original", "from": "" },
+  "license": "MIT",
+  "credits": []
+}

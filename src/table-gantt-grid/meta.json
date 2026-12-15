@@ -1,0 +1,28 @@
+{
+  "slug": "table-gantt-grid",
+  "family": "chart",
+  "kind": "주차별 제작 간트표",
+  "ko": "주차별 제작 간트표",
+  "en": "Weekly project Gantt table",
+  "oneLiner": "작업별 담당과 기간, 진척을 같은 줄의 주차 캡슐과 대조하고 진행 중 작업의 진척을 그 캡슐 안에 넣는다.",
+  "question": "일정",
+  "shape": "timeline",
+  "answers": [
+    "일정"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "시간축"
+  ],
+  "dataShape": "tasks[{name,owner,start,end,pct}], today(주차 좌표), weeks, focus(작업명), headers, digits",
+  "useWhen": "여러 작업의 중첩과 진행 상태를 함께 보고할 때",
+  "avoid": "시간 단위 교대 근무를 편성할 때",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": []
+}

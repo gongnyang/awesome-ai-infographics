@@ -1,0 +1,34 @@
+{
+  "id": "P084",
+  "slug": "unit-icon-stack-groups",
+  "track": "unit",
+  "family": "chart",
+  "kind": "그림 단위(아이소타입)",
+  "ko": "범주별 사람 아이콘 줄의 구성",
+  "en": "Isotype people rows by group",
+  "oneLiner": "범주마다 사람 아이콘을 한 줄로 늘어놓고 앞쪽 강조 무리(신입)와 뒤쪽 회색 무리(경력)의 길이로 구성과 범주 간 크기를 함께 보인다.",
+  "answers": [
+    "구성",
+    "비교"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "직접 라벨"
+  ],
+  "dataShape": "{title, kicker, note, rows:[{label, first, career}] 3-6행, focus(강조 줄 label), per(아이콘 1개 = 1-10명), firstLabel, careerLabel, unit, key}",
+  "useWhen": "범주 3-6개마다 두 갈래 인원(신입·경력 등)이 있고 한 범주의 구성이 눈에 띌 때",
+  "avoid": "범주가 7개를 넘거나 한 줄 인원이 아이콘 30개를 넘을 때, 갈래가 셋 이상일 때",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "question": "구성,비교",
+  "shape": "category-series",
+  "focus_device": "줄마다 강조색 아이콘이 차지한 길이",
+  "domain": "people",
+  "themes": []
+}

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>배포 일정과 승인 절차</title>
+<style>
+  :root { --bg: #111111; --ink: #FFFFFF; --muted: #E3E8EF; --font: Pretendard, system-ui, sans-serif; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); color: var(--ink); font-family: var(--font); }
+  .stage { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    width: 1280px; height: 720px; padding: 44px 48px 32px; display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto; gap: 24px; }
+  h1, h2, p { margin: 0; word-break: keep-all; }
+  h1 { font-size: 38px; line-height: 1.28; letter-spacing: -.035em; }
+  .panels { display: grid; gap: 18px; grid-template-columns: 1fr 1fr; grid-template-areas: "side-a side-b"; grid-auto-rows: minmax(0, 1fr); }
+  .frame { background: var(--ink); color: var(--bg); display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+  h2 { padding: 16px 20px 8px; font-size: 20px; }
+  iframe { flex: 1; width: 100%; min-height: 0; border: 0; }
+  footer { color: var(--muted); font-size: 16px; }
+</style>
+</head>
+<body>
+<main class="stage" data-layout="two-compare" data-recipe="oss-release-plan">
+  <header data-slot="title"><h1>배포는 시험을 통과한 뒤 시작한다</h1></header>
+  <div class="panels">
+  <section class="frame" data-slot="side-a" style="grid-area:side-a"><h2>단계별 일정</h2><iframe data-piece="oss-mermaid-gantt" title="단계별 일정"></iframe></section>
+  <section class="frame" data-slot="side-b" style="grid-area:side-b"><h2>시험 결과에 따른 작업 순서</h2><iframe data-piece="oss-mermaid-flowchart" title="시험 결과에 따른 작업 순서"></iframe></section>
+  </div>
+  <footer data-slot="foot">6월 정기 배포 · 단계별 예정 기간 · 가상 자료</footer>
+</main>
+<script type="application/json" id="data">
+{
+  "tokens": {
+    "--bg": "#FFFFFF",
+    "--ink": "#111111",
+    "--accent": "#111111",
+    "--accent-2": "#111111",
+    "--muted": "#6B7480",
+    "--surface": "#FFFFFF",
+    "--hair": "#E3E8EF",
+    "--focus-style": "solid",
+    "--mark-focus": "#111111",
+    "--focus-1": "#111111",
+    "--focus-2": "#111111"
+  },
+  "slots": {
+    "side-a": {
+      "piece": "oss-mermaid-gantt",
+      "data": {
+        "code": "gantt\n dateFormat YYYY-MM-DD\n axisFormat %m/%d\n todayMarker off\n section 준비\n 설계 :a, 2026-06-01, 3d\n 구현 :b, after a, 5d\n section 검증\n 시험 :c, after b, 3d\n 배포 :d, after c, 1d"
+      }
+    },
+    "side-b": {
+      "piece": "oss-mermaid-flowchart",
+      "data": {
+        "code": "flowchart TD\n A[설계] --> B[구현]\n B --> C{시험 통과}\n C -->|통과| D[배포]\n C -->|수정 필요| B",
+        "codeNarrow": "flowchart TD\n A[설계] --> B[구현]\n B --> C{시험 통과}\n C -->|통과| D[배포]\n C -->|수정 필요| B"
+      }
+    }
+  }
+}
+</script>
+<script>
+  const config = JSON.parse(document.getElementById('data').textContent);
+  const still = new URLSearchParams(location.search).get('static') === '1';
+  for (const frame of document.querySelectorAll('iframe[data-piece]')) {
+    const slot = config.slots[frame.parentElement.dataset.slot];
+    const payload = { ...slot.data, tokens: config.tokens };
+    frame.src = '../../pieces/' + slot.piece + '/index.html?embed=1&bare=1'
+      + (still ? '&static=1' : '') + '#data=' + encodeURIComponent(JSON.stringify(payload));
+  }
+  const stage = document.querySelector('.stage');
+  function fit() {
+    const scale = Math.min(innerWidth / 1280, innerHeight / 720);
+    stage.style.transform = 'translate(-50%, -50%) scale(' + scale + ')';
+  }
+  addEventListener('resize', fit);
+  fit();
+</script>
+</body>
+</html>

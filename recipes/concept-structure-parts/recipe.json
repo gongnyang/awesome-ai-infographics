@@ -1,0 +1,42 @@
+{
+  "slug": "concept-structure-parts",
+  "ko": "개념 정의와 부분 구조",
+  "en": "Concept definition and its parts",
+  "oneLiner": "가운데 개념을 둘러싼 부분 3-5개를 주인공으로 크게 보이고, 오른쪽에 개념 정의 한 문장과 그 개념이 들어 있는 상위 범위를 작은 동심원으로 붙인 한 장.",
+  "says": "이 개념은 한 문장으로 이것이고, 이런 부분들로 이루어지며, 이 범위 안에 속함.",
+  "layout": "hero-left-stack-right",
+  "steps": [
+    {
+      "slot": "hero",
+      "piece": "hub-ring-roles",
+      "role": "주인공",
+      "note": "가운데 원에 개념 이름과 하는 일을, 둘레에 부분 3-5개와 각 부분의 역할 한 줄을 둠. 정의 문장의 낱말과 부분 이름을 같은 말로 맞춤."
+    },
+    {
+      "slot": "support",
+      "piece": "nest-concentric-scope",
+      "role": "보조",
+      "note": "개념이 어느 상위 범위 안에 있는지 바깥부터 좁혀 보임. 맨 안쪽 이름이 주인공 가운데 원의 개념과 같아야 하고, 칸 tokens로 강조를 가라앉힘."
+    }
+  ],
+  "useWhen": "강의에서 새 낱말을 처음 정의하면서 그 개념의 부분과 그것이 속한 범위를 한 장에 같이 잡아 줄 때 고름.",
+  "avoid": "부분 사이에 순서나 흐름이 있으면 쓰지 않고 process 장을 씀. 부분이 6개를 넘으면 장을 나눔.",
+  "slides": [
+    "concept-structure"
+  ],
+  "routes": [
+    "lecture"
+  ],
+  "theme": "plain",
+  "alternates": {
+    "hero": [
+      "arch-dome-environment",
+      "venn-concept",
+      "block-layer-stack"
+    ],
+    "support": [
+      "locator-minimap-grid",
+      "three-trees-scope"
+    ]
+  }
+}

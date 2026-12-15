@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>대여소 추가 뒤 다섯 달, 월평균 대여 큰 폭 증가</title>
+<style>
+:root {
+  --bg:#FFFFFF; --ink:#0D0D0F; --accent:#FFD60A; --accent-2:#1F4FD8;
+  --muted:#59595d; --surface:color-mix(in srgb,var(--ink) 7%,var(--bg)); --line:1px;
+  --font:Pretendard,"Pretendard Variable","Noto Sans CJK KR",system-ui,sans-serif;
+}
+* { box-sizing:border-box }
+html, body { margin:0; height:100%; background:var(--bg); color:var(--ink); overflow:hidden }
+body { display:grid; place-items:center; font-family:var(--font) }
+.stage { width:min(100vw,177.77778vh); aspect-ratio:16/9 }
+[data-embed] .stage { width:100vw; height:100vh; aspect-ratio:auto }
+svg { display:block; width:100%; height:100%; overflow:hidden }
+text { font-family:var(--font); letter-spacing:-.035em; font-variant-numeric:lining-nums }
+</style>
+<script data-tokens-override>
+/* #data= 안의 tokens 객체({"--accent":"#..."})를 :root에 덮어씀. 조합·예시가 조각 색을 한 체계로 맞출 때 씀 */
+(function(){function apply(){try{var m=location.hash.match(/(?:^#|&)data=([^&]*)/);if(!m)return;var d=JSON.parse(decodeURIComponent(m[1]));var t=d&&d.tokens;if(!t||typeof t!=="object")return;var s=document.documentElement.style;Object.keys(t).forEach(function(k){if(/^--[a-z0-9-]+$/.test(k))s.setProperty(k,String(t[k]));});}catch(e){}}apply();addEventListener("hashchange",apply);})();
+</script>
+</head>
+<body>
+<main class="stage"><svg role="img" aria-labelledby="heading summary"><title id="heading"></title><desc id="summary"></desc><g id="art"></g></svg></main>
+<script type="application/json" id="data">
+{
+  "kicker": "공유자전거  /  대여소 추가 전후 월평균 대여",
+  "title": "대여소 추가 뒤 다섯 달, 월평균 대여 큰 폭 증가",
+  "note": "월평균 대여 횟수 · 두 블록 높이는 0부터 같은 비율 · 가상 공유자전거 예시 데이터",
+  "unit": "회",
+  "before": { "label": "추가 전 5개월", "value": 4200 },
+  "after": { "label": "추가 뒤 5개월", "value": 5880 },
+  "event": { "label": "대여소 추가", "sub": "이 시점 앞뒤 평균 비교" },
+  "valueLabel": "월평균"
+}
+</script>
+<script>
+(() => {
+  const root = document.documentElement;
+  const options = new URLSearchParams(location.search);
+  for (const key of ['embed','bare','static']) root.toggleAttribute('data-' + key, options.get(key) === '1');
+  const svg = document.querySelector('svg');
+  const art = document.querySelector('#art');
+  const defaults = JSON.parse(document.querySelector('#data').textContent);
+  function element(tag, attrs, container = art) {
+    const node = document.createElementNS(svg.namespaceURI, tag);
+    for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+    container.append(node);
+    return node;
+  }
+  function box(x, y, width, height, fill) {
+    return element('rect', {x, y, width:Math.max(0,width), height:Math.max(0,height), fill});
+  }
+  /* 글자를 놓고, 폭(maxWidth)과 숫자 높이(maxCap)를 넘으면 줄임 */
+  function lettering(x, y, content, size, weight, fill, maxWidth, maxCap, anchor) {
+    const node = element('text', {x, y, 'font-size':size, 'font-weight':weight, fill});
+    if (anchor) node.setAttribute('text-anchor', anchor);
+    node.textContent = content;
+    let fitted = size;
+    const measured = node.getComputedTextLength();
+    if (maxWidth && measured > maxWidth) fitted = size * maxWidth / measured;
+    if (maxCap && fitted * .74 > maxCap) fitted = maxCap / .74;
+    if (fitted !== size) node.setAttribute('font-size', fitted);
+    return node;
+  }
+  function amount(v) { return Number(v).toLocaleString('ko-KR'); }
+  /* 블록 아래쪽에 이름(작게)과 값(크게)을 쌓음 */
+  function footing(x, bottom, room, label, value, small, fill) {
+    const valueNode = lettering(x, bottom, value, small ? 40 : 64, 850, fill, room);
+    const valueSize = +valueNode.getAttribute('font-size');
+    lettering(x, bottom - valueSize*.74 - (small ? 14 : 20), label, small ? 18 : 24, 700, fill, room);
+    return valueSize*.74 + (small ? 14 : 20) + (small ? 18 : 24);
+  }
+  function draw() {
+    const data = {...defaults};
+    try {
+      const encoded = location.hash.match(/(?:^#|&)data=([^&]*)/);
+      if (encoded) Object.assign(data, JSON.parse(decodeURIComponent(encoded[1])));
+    } catch {}
+    const embed = root.hasAttribute('data-embed');
+    const bare = root.hasAttribute('data-bare');
+    const w = embed ? Math.min(1280, Math.max(640, innerWidth)) : 1280;
+    const h = embed ? innerHeight * w / innerWidth : 720;
+    const small = w < 900;
+    const inset = small ? 24 : 44;
+    const y0 = bare ? 0 : small ? 100 : 139;
+    const end = bare ? h : h - (small ? 38 : 45);
+    svg.setAttribute('viewBox', [0, 0, w, h].join(' '));
+    art.replaceChildren();
+    document.title = document.querySelector('#heading').textContent = data.title;
+    if (!bare) {
+      lettering(inset, small ? 31 : 43, data.kicker, small ? 18 : 19, 650, 'var(--muted)', w-2*inset);
+      lettering(inset, small ? 79 : 105, data.title, small ? 35 : 53, 850, 'var(--ink)', w-2*inset);
+    }
+
+    const pre = Math.max(0, +data.before.value);
+    const post = Math.max(0, +data.after.value);
+    const peak = Math.max(pre, post, 1e-9);
+    const span = end - y0;
+    const preH = span * pre / peak, postH = span * post / peak;
+    const split = Math.round(w * .4);
+    const pad = small ? 20 : 32;
+
+    /* 사건 앞: 검정 블록. 사건 뒤: 코발트 블록. 두 블록이 맞붙어 높이 차가 계단으로 보임 */
+    box(0, end - preH, split, preH, 'var(--ink)');
+    box(split, end - postH, w - split, postH, 'var(--accent-2)');
+
+    /* 사건 표지: 낮은 블록 위 빈 칸에 노랑 블록을 얹어 계단 모서리에 붙임 */
+    const gap = Math.abs(postH - preH);
+    const tagW = Math.min(split * .78, small ? 236 : 340);
+    const want = small ? 84 : 116, least = small ? 62 : 84;
+    const lowH = Math.min(preH, postH);
+    const tagH = gap >= least + 6 ? Math.min(want, gap - (small ? 6 : 10)) : least;
+    const tagX = post >= pre ? split - tagW : split;
+    const tagY = gap >= least + 6 ? end - lowH - tagH : end - lowH;
+    box(tagX, tagY, tagW, tagH, 'var(--accent)');
+    const tagPad = small ? 14 : 22;
+    lettering(tagX + tagPad, tagY + tagH*.5 + (small ? 1 : 2), data.event.label, small ? 24 : 34, 850, 'var(--ink)', tagW - 2*tagPad);
+    lettering(tagX + tagPad, tagY + tagH - (small ? 12 : 18), data.event.sub, small ? 18 : 18, 600, 'var(--ink)', tagW - 2*tagPad);
+
+    /* 증가율: 코발트 블록 안 위쪽, 이 판에서 가장 큰 글자 */
+    const change = pre ? (post / pre - 1) : 0;
+    const pct = (change >= 0 ? '+' : '−') + Math.round(Math.abs(change) * 100) + '%';
+    const ax = split + pad, aRoom = w - split - 2*pad;
+    const aTop = end - postH;
+    const footRoom = small ? 96 : 150;
+    const capRoom = Math.max(30, postH - footRoom - pad*2.2);
+    const big = lettering(ax - (small ? 2 : 6), aTop + pad, pct, 360, 900, 'var(--bg)', aRoom, capRoom);
+    big.setAttribute('y', aTop + pad*.9 + (+big.getAttribute('font-size'))*.74);
+    footing(ax, end - pad, aRoom, data.after.label + ' ' + data.valueLabel, amount(post) + data.unit, small, 'var(--bg)');
+
+    const bx = pad, bRoom = split - 2*pad;
+    footing(bx, end - pad, bRoom, data.before.label + ' ' + data.valueLabel, amount(pre) + data.unit, small, 'var(--bg)');
+
+    if (!bare) {
+      box(0, end, w, h - end, 'var(--bg)');
+      lettering(inset, h - 14, data.note, small ? 18 : 15, 500, 'var(--muted)', w - 2*inset);
+    }
+    document.querySelector('#summary').textContent = [...art.querySelectorAll('text')].map(el => el.textContent).join(' · ');
+  }
+  addEventListener('resize', draw);
+  addEventListener('hashchange', draw);
+  draw();
+})();
+</script>
+</body>
+</html>

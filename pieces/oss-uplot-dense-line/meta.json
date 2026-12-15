@@ -1,0 +1,37 @@
+{
+  "slug": "oss-uplot-dense-line",
+  "family": "chart",
+  "kind": "선",
+  "ko": "uPlot 기본 고밀도 시계열 선",
+  "en": "uPlot dense time-series line",
+  "oneLiner": "분 단위 2천 점을 한 줄로 빠르게 그린 uPlot 기본 시계열 선",
+  "answers": [
+    "추이"
+  ],
+  "expression": [
+    "라이브러리 기본 꼴",
+    "흑백",
+    "캔버스",
+    "고밀도"
+  ],
+  "dataShape": "{kicker, title, note, type, names: [계열 이름], cols: [[유닉스 초...], [값...]]} 수백-수십만 점",
+  "useWhen": "점이 수천 개를 넘는 긴 시계열의 흐름과 튀는 곳을 볼 때",
+  "avoid": "점이 수십 개라 막대나 기본 선이 더 읽기 쉬울 때",
+  "motion": "none",
+  "origin": {
+    "type": "original",
+    "from": "uPlot 기본 예제 꼴"
+  },
+  "license": "MIT",
+  "credits": [
+    {
+      "title": "uPlot 1.6.32",
+      "url": "https://github.com/leeoniya/uPlot",
+      "license": "MIT"
+    }
+  ],
+  "track": "base",
+  "engine": "uplot",
+  "themes": [],
+  "motionRef": []
+}

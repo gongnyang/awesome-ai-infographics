@@ -1,0 +1,38 @@
+{
+  "slug": "oss-echarts-graph",
+  "family": "chart",
+  "kind": "네트워크(노드-링크)",
+  "ko": "관계 그래프",
+  "en": "Graph",
+  "oneLiner": "마디와 선으로 항목 사이 연결을 보이는 기본 관계 그래프. 마디 자리는 데이터에 고정",
+  "answers": [
+    "연결",
+    "관계"
+  ],
+  "expression": [
+    "고정 배치",
+    "묶음별 회색 단계",
+    "마디 라벨",
+    "범례"
+  ],
+  "dataShape": "{kicker, title, note, categories: [이름], nodes: [{name, x, y, size, category}], links: [{source, target}]} x·y 는 0-100",
+  "useWhen": "항목 사이 연결과 묶음을 보일 때",
+  "avoid": "마디가 50개를 넘어 선이 엉킬 때",
+  "motion": "등장",
+  "origin": {
+    "type": "original",
+    "from": "Apache ECharts 기본 예제 꼴"
+  },
+  "license": "MIT",
+  "credits": [
+    {
+      "title": "Apache ECharts 6.1.0",
+      "url": "https://github.com/apache/echarts",
+      "license": "Apache-2.0"
+    }
+  ],
+  "track": "base",
+  "engine": "echarts",
+  "themes": [],
+  "motionRef": []
+}

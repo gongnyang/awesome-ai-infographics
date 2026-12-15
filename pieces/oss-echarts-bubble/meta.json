@@ -1,0 +1,37 @@
+{
+  "slug": "oss-echarts-bubble",
+  "family": "chart",
+  "kind": "버블",
+  "ko": "거품",
+  "en": "Bubble",
+  "oneLiner": "산점도의 점 크기에 세 번째 값을 실어 세 값을 함께 보이는 기본 거품 차트",
+  "answers": [
+    "관계",
+    "비교"
+  ],
+  "expression": [
+    "점 크기",
+    "두 값 축",
+    "툴팁"
+  ],
+  "dataShape": "{kicker, title, note, xName, yName, rows: [{label, x, y, size}]} 4-30행",
+  "useWhen": "항목마다 세 수치가 있고 규모도 함께 보일 때",
+  "avoid": "점 크기 차이를 정밀하게 읽어야 할 때",
+  "motion": "등장",
+  "origin": {
+    "type": "original",
+    "from": "Apache ECharts 기본 예제 꼴"
+  },
+  "license": "MIT",
+  "credits": [
+    {
+      "title": "Apache ECharts 6.1.0",
+      "url": "https://github.com/apache/echarts",
+      "license": "Apache-2.0"
+    }
+  ],
+  "track": "base",
+  "engine": "echarts",
+  "themes": [],
+  "motionRef": []
+}

@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>남부공장만 안전 점검 이행이 절반을 겨우 넘김</title>
+<style>
+:root{--bg:#F1F2F4;--ink:#121316;--muted:#5F636C;--accent:#EE3F22;--accent-2:#2448F5;--surface:color-mix(in srgb,var(--ink) 18%,var(--bg));--line:2px;--font:"Pretendard","Pretendard Variable","Noto Sans CJK KR",sans-serif}
+*{box-sizing:border-box}body{margin:0;display:grid;place-items:center;height:100dvh;background:var(--bg);font-family:var(--font)}
+.stage{width:min(100vw,177.77778dvh);aspect-ratio:16/9} [data-embed] .stage{width:100vw;height:100dvh;aspect-ratio:auto}
+svg{display:block;width:100%;height:100%;font-family:var(--font);letter-spacing:-.045em}
+@media(prefers-reduced-motion:no-preference){html:not([data-static]) .arrive{animation:appear .3s both;animation-delay:var(--delay)}}
+@keyframes appear{from{opacity:0}to{opacity:1}}
+</style>
+<script data-tokens-override>
+/* #data= 안의 tokens 객체({"--accent":"#..."})를 :root에 덮어씀. 조합·예시가 조각 색을 한 체계로 맞출 때 씀 */
+(function(){function apply(){try{var m=location.hash.match(/(?:^#|&)data=([^&]*)/);if(!m)return;var d=JSON.parse(decodeURIComponent(m[1]));var t=d&&d.tokens;if(!t||typeof t!=="object")return;var s=document.documentElement.style;Object.keys(t).forEach(function(k){if(/^--[a-z0-9-]+$/.test(k))s.setProperty(k,String(t[k]));});}catch(e){}}apply();addEventListener("hashchange",apply);})();
+</script>
+</head><body><main class="stage"><svg role="img"></svg></main>
+<script type="application/json" id="data">
+{
+  "kicker": "안전   /   사업장별 분기 점검 항목 이행률",
+  "title": "남부공장만 안전 점검 이행이 절반을 겨우 넘김",
+  "note": "가상 사업장 6곳 · 분기 안전 점검 항목 100개 기준",
+  "key": "칸 하나 = 점검 항목 1개",
+  "doneLabel": "이행",
+  "leftLabel": "미이행",
+  "unit": "%",
+  "sites": [
+    {"label": "북부공장", "value": 94},
+    {"label": "서부공장", "value": 91},
+    {"label": "물류센터", "value": 88},
+    {"label": "정비동", "value": 86},
+    {"label": "연구동", "value": 83},
+    {"label": "남부공장", "value": 58}
+  ]
+}
+</script>
+<script>
+(() => {
+  const root = document.documentElement;
+  const query = new URLSearchParams(location.search);
+  for (const key of ['embed','bare','static']) root.toggleAttribute('data-'+key, query.get(key)==='1');
+  const svg = document.querySelector('svg');
+  const defaults = JSON.parse(document.querySelector('#data').textContent);
+  const ink='var(--ink)', muted='var(--muted)', accent='var(--accent)', paper='var(--bg)';
+  const done='color-mix(in srgb,var(--ink) 56%,var(--bg))';
+  const empty='color-mix(in srgb,var(--muted) 55%,var(--bg))';
+  function element(tag,attrs,container=svg){
+    const node=document.createElementNS('http://www.w3.org/2000/svg',tag);
+    for(const [key,value] of Object.entries(attrs)) node.setAttribute(key,value);
+    container.append(node);
+    return node;
+  }
+  function label(x,y,value,size,weight=600,color=ink,anchor='start',maxWidth=Infinity){
+    const node=element('text',{x,y,'font-size':size,'font-weight':weight,fill:color,'text-anchor':anchor});
+    node.textContent=value;
+    if(node.getComputedTextLength()>maxWidth){
+      node.setAttribute('textLength',maxWidth);
+      node.setAttribute('lengthAdjust','spacingAndGlyphs');
+    }
+    return node;
+  }
+  // 10x10 격자 하나. 아래 줄부터 왼쪽에서 오른쪽으로 칠해 물이 차오르듯 쌓음
+  function waffle(x,y,size,value,isFocus,delay){
+    const g=element('g',{});
+    g.classList.add('arrive'); g.style.setProperty('--delay',delay+'s');
+    const p=size/10, s=p*.8, rx=p*.16, sw=Math.max(1,p*.07);
+    const v=Math.max(0,Math.min(100,Math.round(value)));
+    const fill=isFocus?accent:done;
+    // 결론 숫자 자리: 꽉 찬 줄 안에서 숫자 크기만큼 칸을 붙여 한 면으로 만듦(붙인 칸 수 = 면적 그대로)
+    const full=Math.floor(v/10);
+    let block=null, t=null;
+    if(full>=1){
+      const max=isFocus?size*.3:size*.22;
+      const num=Math.min(max,(full*p-p*.3)/1.02);
+      t=label(0,0,v+'',num,900,paper,'middle');
+      const u=element('tspan',{'font-size':num*.52,'font-weight':800,dx:num*.04},t);
+      u.textContent=(unitText||'%');
+      const tw=t.getComputedTextLength();
+      const cols=Math.min(10,Math.ceil((tw+num*.42)/p)), rows=Math.min(full,Math.ceil((num*1.02+p*.1)/p));
+      const c0=Math.floor((10-cols)/2), r0=Math.max(0,Math.floor((full-rows)/2));
+      block={c0,c1:c0+cols-1,r0,r1:r0+rows-1};
+      const gap=(p-s)/2;
+      const bx=x+c0*p+gap, by=y+size-(r0+rows)*p+gap, bw=cols*p-2*gap, bh=rows*p-2*gap;
+      element('rect',{x:bx,y:by,width:bw,height:bh,rx:rx*1.5,fill},g);
+      t.setAttribute('x',bx+bw/2); t.setAttribute('y',by+bh/2+num*.36);
+      if(tw>bw*.96){t.setAttribute('textLength',bw*.94);t.setAttribute('lengthAdjust','spacingAndGlyphs');}
+    }
+    for(let i=0;i<100;i++){
+      const row=Math.floor(i/10), col=i%10;
+      if(block && row>=block.r0 && row<=block.r1 && col>=block.c0 && col<=block.c1) continue;
+      const cx=x+(col+.5)*p, cy=y+size-(row+.5)*p;
+      if(i<v) element('rect',{x:cx-s/2,y:cy-s/2,width:s,height:s,rx,fill},g);
+      else element('rect',{x:cx-s/2+sw/2,y:cy-s/2+sw/2,width:s-sw,height:s-sw,rx,fill:'none',stroke:isFocus?'color-mix(in srgb,var(--accent) 45%,var(--bg))':empty,'stroke-width':sw},g);
+    }
+    if(t) g.append(t);
+  }
+  let unitText='%';
+  function draw(){
+    let d=defaults;
+    try { const encoded=location.hash.match(/(?:^#|&)data=([^&]*)/);
+      if(encoded) d={...defaults,...JSON.parse(decodeURIComponent(encoded[1]))};
+    } catch {}
+    const embed=root.hasAttribute('data-embed'), bare=root.hasAttribute('data-bare');
+    const w=embed?Math.min(1280,Math.max(innerWidth,640)):1280;
+    const h=embed?innerHeight*w/innerWidth:720;
+    const narrow=w<900, pad=narrow?26:56;
+    const yStart=bare?pad:(narrow?94:146), bottom=h-(bare?pad:narrow?44:68);
+    const width=w-2*pad;
+    svg.replaceChildren(); svg.setAttribute('viewBox',[0,0,w,h].join(' '));
+    svg.setAttribute('aria-label',d.title);
+    document.title=d.title;
+    if(!bare){
+      label(pad,narrow?28:44,d.kicker,narrow?18:16,650,muted,'start',width);
+      label(pad,narrow?72:110,d.title,narrow?32:50,850,ink,'start',width);
+      label(pad,h-(narrow?12:21),d.note,narrow?18:14,500,muted,'start',width);
+    }
+
+    unitText=d.unit||'%';
+    const sites=(d.sites||[]).filter(s=>s&&isFinite(s.value));
+    if(!sites.length) return;
+    let fi=0; sites.forEach((s,i)=>{ if(s.value<sites[fi].value) fi=i; });
+    const focus=sites[fi];
+    const others=sites.filter((_,i)=>i!==fi).sort((a,b)=>b.value-a.value);
+    const m=others.length;
+    const slotLegend=m%2===1 || m===0;
+    const c=Math.max(1,Math.ceil((m+(slotLegend&&m>0?1:0))/2));
+
+    const nameSize=narrow?18:18, focusName=narrow?20:24;
+    const lh=nameSize*2.1, g=narrow?14:26, G=narrow?26:56;
+    const plotTop=yStart+(bare?0:(narrow?14:18)) + (slotLegend?0:(narrow?30:34));
+    const availH=bottom-plotTop;
+    // 주인공 격자는 작은 격자 2칸 + 틈 1칸 크기
+    const u=Math.max(40,Math.min((width-(c-1)*g-g-G)/(2+c),(availH-2*lh-g)/2));
+    const S=2*u+g;
+    const totalH=2*u+2*lh+g;
+    const gridTop=plotTop+Math.max(0,(availH-totalH)/2);
+    const left=pad;
+
+    // 주인공
+    const fy=gridTop+(totalH-lh-S);
+    waffle(left,fy,S,focus.value,true,0);
+    label(left,fy+S+focusName*1.35,focus.label,focusName,850,accent,'start',S);
+
+    // 나머지: 큰 값부터 2줄로
+    const rx0=left+S+G;
+    others.forEach((s,i)=>{
+      const row=Math.floor(i/c), col=i%c;
+      const x=rx0+col*(u+g), y=gridTop+row*(u+lh+g);
+      waffle(x,y,u,s.value,false,.08+i*.05);
+      label(x,y+u+nameSize*1.35,s.label,nameSize,700,ink,'start',u);
+    });
+
+    // 범례: 빈 칸 자리(홀수일 때) 또는 그림 위 오른쪽
+    let lx, ly;
+    if(slotLegend && m>0){ const i=m, row=Math.floor(i/c), col=i%c; lx=rx0+col*(u+g); ly=gridTop+row*(u+lh+g)+u*.18; }
+    else { lx=w-pad-Math.min(330,width*.45); ly=yStart+(narrow?4:8); }
+    const ls=narrow?18:17, sq=ls*.95;
+    const legend=[[d.doneLabel,done,false],[d.leftLabel,empty,true]];
+    legend.forEach(([text,color,outline],i)=>{
+      const yy=ly+i*ls*1.75;
+      if(outline) element('rect',{x:lx+1,y:yy+1,width:sq-2,height:sq-2,rx:sq*.2,fill:'none',stroke:color,'stroke-width':2});
+      else element('rect',{x:lx,y:yy,width:sq,height:sq,rx:sq*.2,fill:color});
+      label(lx+sq+ls*.5,yy+sq*.86,text,ls,700,ink,'start',u-sq-ls*.5);
+    });
+    label(lx,ly+2*ls*1.75+ls*.86,d.key,ls,600,muted,'start',slotLegend&&m>0?u:330);
+  }
+  draw();
+  addEventListener('resize',draw); addEventListener('hashchange',draw);
+})();
+</script></body></html>

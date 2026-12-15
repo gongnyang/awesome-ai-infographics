@@ -1,0 +1,34 @@
+{
+  "slug": "block-columns-share",
+  "id": "P063",
+  "ko": "판 폭을 몫대로 나눈 세로 열",
+  "en": "Proportional channel columns",
+  "kind": "비율 막대(한 줄)",
+  "answers": [
+    "구성",
+    "비교"
+  ],
+  "expression": [
+    "큰 숫자",
+    "직접 라벨"
+  ],
+  "shape": "part-whole",
+  "domain": "customer",
+  "focus_device": "가장 넓은 노랑 열",
+  "dataShape": "{title,kicker,note,unit,rows:[{label,value}] 3~6개} · 양수 건수",
+  "oneLiner": "접수 경로를 건수 순으로 세우고 각 열의 폭으로 점유율을 나타낸다.",
+  "useWhen": "3~6개 경로의 구성과 순위를 함께 읽을 때",
+  "avoid": "더 많은 항목을 두 방향으로 나누려면 block-treemap-slabs 사용",
+  "track": "block",
+  "family": "chart",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "question": "구성,비교",
+  "themes": []
+}

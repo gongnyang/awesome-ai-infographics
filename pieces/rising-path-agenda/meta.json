@@ -1,0 +1,32 @@
+{
+  "slug": "rising-path-agenda",
+  "family": "infographic",
+  "ko": "오르는 길 순서",
+  "kind": "rising path",
+  "en": "Rising path agenda",
+  "oneLiner": "육묘 과정을 오르막길에 놓고 현재 작업과 최종 목적지를 표시함",
+  "answers": [
+    "일정",
+    "과정·구조"
+  ],
+  "expression": [
+    "오르막 곡선",
+    "종착점 표식"
+  ],
+  "dataShape": "steps: 지점명 3–6개, current: 현재 지점 배열 인덱스, currentLabel",
+  "useWhen": "과정의 순서와 지금 있는 곳을 함께 보여 줄 때",
+  "avoid": "단계별 소요 시간을 비교할 때",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "extracted",
+    "from": "시각화 덱"
+  },
+  "license": "MIT",
+  "credits": [],
+  "question": "일정/과정·구조",
+  "shape": "steps",
+  "focus_device": "마지막 지점",
+  "track": "deck",
+  "themes": []
+}

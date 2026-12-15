@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>주문 구조와 저장 순서</title>
+<style>
+  :root { --bg: #111111; --ink: #FFFFFF; --muted: #E3E8EF; --font: Pretendard, system-ui, sans-serif; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); color: var(--ink); font-family: var(--font); }
+  .stage { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    width: 1280px; height: 720px; padding: 44px 48px 32px; display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto; gap: 24px; }
+  h1, h2, p { margin: 0; word-break: keep-all; }
+  h1 { font-size: 38px; line-height: 1.28; letter-spacing: -.035em; }
+  .panels { display: grid; gap: 18px; grid-template-columns: 1fr 1fr; grid-template-areas: "side-a side-b"; grid-auto-rows: minmax(0, 1fr); }
+  .frame { background: var(--ink); color: var(--bg); display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+  h2 { padding: 16px 20px 8px; font-size: 20px; }
+  iframe { flex: 1; width: 100%; min-height: 0; border: 0; }
+  footer { color: var(--muted); font-size: 16px; }
+</style>
+</head>
+<body>
+<main class="stage" data-layout="two-compare" data-recipe="oss-order-record">
+  <header data-slot="title"><h1>주문 한 건에는 품목이 하나 이상 포함된다</h1></header>
+  <div class="panels">
+  <section class="frame" data-slot="side-a" style="grid-area:side-a"><h2>고객과 주문 및 품목의 관계</h2><iframe data-piece="oss-mermaid-er" title="고객과 주문 및 품목의 관계"></iframe></section>
+  <section class="frame" data-slot="side-b" style="grid-area:side-b"><h2>주문 접수와 저장 확인</h2><iframe data-piece="oss-mermaid-sequence" title="주문 접수와 저장 확인"></iframe></section>
+  </div>
+  <footer data-slot="foot">주문 접수 시스템 · 한 번의 주문 처리 · 가상 자료</footer>
+</main>
+<script type="application/json" id="data">
+{
+  "tokens": {
+    "--bg": "#FFFFFF",
+    "--ink": "#111111",
+    "--accent": "#111111",
+    "--accent-2": "#111111",
+    "--muted": "#6B7480",
+    "--surface": "#FFFFFF",
+    "--hair": "#E3E8EF",
+    "--focus-style": "solid",
+    "--mark-focus": "#111111",
+    "--focus-1": "#111111",
+    "--focus-2": "#111111"
+  },
+  "slots": {
+    "side-a": {
+      "piece": "oss-mermaid-er",
+      "data": {
+        "code": "erDiagram\n  CUSTOMER[\"고객\"] {\n    int id PK\n    string name\n  }\n  ORD[\"주문\"] {\n    int id PK\n    int customer_id FK\n  }\n  LINE[\"주문 품목\"] {\n    int order_id FK\n    int qty\n  }\n  CUSTOMER ||--o{ ORD : \"신청\"\n  ORD ||--|{ LINE : \"포함\""
+      }
+    },
+    "side-b": {
+      "piece": "oss-mermaid-sequence",
+      "data": {
+        "code": "sequenceDiagram\n participant U as 고객\n participant S as 접수 서버\n participant B as 저장소\n U->>S: 품목 목록 전송\n S->>B: 주문과 품목 저장\n B-->>S: 저장 완료\n S-->>U: 주문 번호 반환"
+      }
+    }
+  }
+}
+</script>
+<script>
+  const config = JSON.parse(document.getElementById('data').textContent);
+  const still = new URLSearchParams(location.search).get('static') === '1';
+  for (const frame of document.querySelectorAll('iframe[data-piece]')) {
+    const slot = config.slots[frame.parentElement.dataset.slot];
+    const payload = { ...slot.data, tokens: config.tokens };
+    frame.src = '../../pieces/' + slot.piece + '/index.html?embed=1&bare=1'
+      + (still ? '&static=1' : '') + '#data=' + encodeURIComponent(JSON.stringify(payload));
+  }
+  const stage = document.querySelector('.stage');
+  function fit() {
+    const scale = Math.min(innerWidth / 1280, innerHeight / 720);
+    stage.style.transform = 'translate(-50%, -50%) scale(' + scale + ')';
+  }
+  addEventListener('resize', fit);
+  fit();
+</script>
+</body>
+</html>

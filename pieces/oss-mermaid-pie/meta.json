@@ -1,0 +1,35 @@
+{
+  "slug": "oss-mermaid-pie",
+  "family": "infographic",
+  "kind": "파이",
+  "ko": "Mermaid 파이",
+  "en": "Mermaid pie chart",
+  "oneLiner": "네 조각 비율을 백분율과 범례로 보인 Mermaid 기본 파이",
+  "answers": [
+    "구성"
+  ],
+  "expression": [
+    "조각 비율",
+    "범례"
+  ],
+  "dataShape": "{kicker, title, note, code: Mermaid 원문, labels: 그린 뒤 글자를 바꿀 이름 표(선택, 생키 문법이 한글을 못 읽어 씀), codeNarrow: 좁은 판(520px 미만)용 원문(선택), maxScale: 확대 상한(기본 1.5)}",
+  "useWhen": "네 몫 안팎의 구성비를 보일 때",
+  "avoid": "조각이 6개를 넘거나 비슷한 크기를 비교할 때",
+  "motion": "없음",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": "Mermaid 기본 예제 꼴"
+  },
+  "license": "MIT",
+  "credits": [
+    {
+      "title": "Mermaid 12.4.1",
+      "url": "https://github.com/mermaid-js/mermaid",
+      "license": "MIT"
+    }
+  ],
+  "track": "base",
+  "engine": "mermaid",
+  "themes": []
+}

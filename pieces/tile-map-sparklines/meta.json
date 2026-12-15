@@ -1,0 +1,36 @@
+{
+  "slug": "tile-map-sparklines",
+  "family": "chart",
+  "kind": "타일 격자 지도",
+  "ko": "칸마다 작은 추이 선",
+  "en": "Tile grid map with a sparkline in every tile, one reversed tile zoomed",
+  "oneLiner": "지역을 같은 크기 칸으로 줄인 격자 지도에 칸마다 같은 눈금의 작은 추이 선과 선 끝 값을 넣고, 다른 칸과 반대로 꺾인 칸 하나를 강조 면으로 칠해 빛줄기로 이은 큰 판에 같은 눈금으로 키운 선과 마지막 값을 넣는 타일 격자 지도",
+  "question": "공간,추이",
+  "shape": "geo",
+  "answers": [
+    "공간",
+    "추이"
+  ],
+  "expression": [
+    "작은 그림 여러 장",
+    "한 곳 강조"
+  ],
+  "dataShape": "{kicker, title, titleEm, note, unit, focus: 강조 지역 label, cols: [시점 이름], rows: [{label, col: 격자 열(0부터), row: 격자 행(0부터), values: [시점 순서대로 값]}]} 지역 2-30, 시점 2-40. 칸 자리가 겹치면 뒤 행을 뺌. focus가 없으면 다수와 반대 방향으로 끝난 지역",
+  "useWhen": "지역마다 흐름이 있고, 지도 위치와 함께 한 지역만 반대로 꺾였다는 것이 결론일 때",
+  "avoid": "칸 값이 하나면 tile-grid-map, 위치가 의미 없으면 small-multiples-lines, 지역마다 눈금을 따로 써야 할 만큼 크기가 다를 때",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ]
+}

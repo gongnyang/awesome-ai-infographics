@@ -1,0 +1,38 @@
+{
+  "slug": "candlestick-ohlc",
+  "family": "chart",
+  "kind": "캔들스틱",
+  "question": "추이,분포",
+  "shape": "time-series",
+  "ko": "시가·고가·저가·종가",
+  "en": "Candlestick (OHLC) with one widened falling candle",
+  "oneLiner": "기간마다 시가·고가·저가·종가를 캔들로 늘어놓고 몸통이 가장 긴 하락 캔들 한 칸을 넓게 펼쳐 고가-저가 폭은 옅은 면, 몸통은 강조 면으로 칠한 뒤 꼬리 끝 자리에 저가를 넣는 캔들스틱",
+  "answers": [
+    "추이",
+    "분포"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "주석",
+    "상승 윤곽·하락 채움",
+    "끝 값 직접 라벨"
+  ],
+  "dataShape": "{kicker, title, titleEm, note, unit, format, lowText, focus, rows: [{label, open, high, low, close}]} 2-30행(넘으면 앞 30행). 강조는 focus(label|번호), 없으면 몸통(시가-종가)이 가장 긴 하락 캔들. lowText: 저가 숫자 위 이름(없으면 '<label> 저가')",
+  "useWhen": "기간 안 가격 변동 폭과 한 기간의 급락·급등이 결론일 때(구매 단가, 환율, 원자재 시세)",
+  "avoid": "값이 기간마다 하나뿐일 때(line-short-points), 31기간 이상",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ]
+}

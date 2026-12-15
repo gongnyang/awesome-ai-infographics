@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>timeline-milestones</title>
+<style>
+  :root {
+    --bg: #141A3A;
+    --surface: color-mix(in srgb, var(--bg) 90%, var(--ink));
+    --ink: #EEF0FA;
+    --muted: #7C84AE;
+    --accent: #FFD23F;
+    --accent-2: #FFD23F;
+    --line: 1px;
+    --font: "Pretendard", "Pretendard Variable", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; overflow: hidden; background: var(--bg); }
+  body { font-family: var(--font); color: var(--ink); -webkit-font-smoothing: antialiased; }
+
+  .stage {
+    position: absolute; left: 50%; top: 50%;
+    width: 1280px; height: 720px;
+    transform: translate(-50%, -50%);
+    transform-origin: 50% 50%;
+    background:
+      radial-gradient(120% 80% at 50% 55%, color-mix(in srgb, var(--bg) 88%, var(--muted)) 0%, var(--bg) 70%);
+    display: grid; grid-template-rows: auto 1fr auto;
+    padding: 58px 72px 38px;
+  }
+  html[data-bare] .head, html[data-bare] .foot { display: none; }
+  html[data-bare] .stage { padding: 20px 24px; grid-template-rows: 1fr; }
+  .head { margin-bottom: 10px; text-align: center; }
+  .kicker {
+    font-size: 16px; font-weight: 600; letter-spacing: 0.06em;
+    color: color-mix(in srgb, var(--ink) 55%, var(--bg));
+  }
+  .title {
+    margin-top: 10px;
+    font-size: 38px; font-weight: 700; line-height: 1.25; letter-spacing: -0.025em;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .plot { position: relative; min-height: 0; }
+  .plot svg { position: absolute; inset: 0; display: block; overflow: visible; }
+  .foot {
+    margin-top: 10px; text-align: center;
+    font-size: 14px; color: color-mix(in srgb, var(--ink) 45%, var(--bg));
+  }
+
+  svg text { font-family: var(--font); }
+  .axis { stroke: color-mix(in srgb, var(--ink) 38%, var(--bg)); stroke-width: calc(var(--line) * 2); stroke-linecap: round; fill: none; }
+  .tip { fill: color-mix(in srgb, var(--ink) 38%, var(--bg)); }
+  .stem { stroke: color-mix(in srgb, var(--muted) 70%, var(--bg)); stroke-width: var(--line); }
+  .stem.is-focus { stroke: var(--accent); stroke-width: calc(var(--line) * 2); }
+  .dot { fill: var(--bg); stroke: color-mix(in srgb, var(--ink) 75%, var(--bg)); stroke-width: calc(var(--line) * 2); }
+  .dot.is-focus { fill: var(--accent); stroke: none; }
+  .halo { fill: color-mix(in srgb, var(--accent) 22%, transparent); }
+  .when { fill: color-mix(in srgb, var(--ink) 55%, var(--bg)); font-weight: 600; letter-spacing: 0.02em; }
+  .when.is-focus { fill: var(--accent); }
+  .ttl { fill: var(--ink); font-weight: 700; letter-spacing: -0.015em; }
+  .ttl.is-focus { fill: var(--accent); font-weight: 800; }
+  .txt { fill: color-mix(in srgb, var(--ink) 62%, var(--bg)); font-weight: 400; }
+</style>
+<script data-tokens-override>
+/* #data= 안의 tokens 객체({"--accent":"#..."})를 :root에 덮어씀. 조합·예시가 조각 색을 한 체계로 맞출 때 씀 */
+(function(){function apply(){try{var m=location.hash.match(/(?:^#|&)data=([^&]*)/);if(!m)return;var d=JSON.parse(decodeURIComponent(m[1]));var t=d&&d.tokens;if(!t||typeof t!=="object")return;var s=document.documentElement.style;Object.keys(t).forEach(function(k){if(/^--[a-z0-9-]+$/.test(k))s.setProperty(k,String(t[k]));});}catch(e){}}apply();addEventListener("hashchange",apply);})();
+</script>
+</head>
+<body>
+<main class="stage">
+  <header class="head">
+    <p class="kicker" id="kicker"></p>
+    <h1 class="title" id="title"></h1>
+  </header>
+  <div class="plot" id="plot"><svg id="chart" role="img"></svg></div>
+  <footer class="foot" id="note"></footer>
+</main>
+
+<script type="application/json" id="data">
+{
+  "kicker": "마을 텃밭 한 해 일정",
+  "title": "6월 첫 수확이 마을 텃밭 한 해의 분기점",
+  "note": "시점: 월. 예시 데이터(지어낸 일정)",
+  "events": [
+    { "when": "3월", "title": "밭 갈기", "text": "겨우내 굳은 흙을 갈고 퇴비를 섞음" },
+    { "when": "4월", "title": "모종 심기", "text": "상추, 고추, 토마토 모종을 칸마다 나눠 심음" },
+    { "when": "6월", "title": "첫 수확", "text": "잎채소를 처음 거두고 이웃과 나눔 장터를 엶", "focus": true },
+    { "when": "7월", "title": "장마 대비", "text": "배수로를 파고 지지대를 다시 묶음" },
+    { "when": "9월", "title": "김장 배추 심기", "text": "여름 작물을 걷고 배추와 무를 심음" },
+    { "when": "11월", "title": "김장과 밭 정리", "text": "배추를 거둬 함께 김장하고 밭을 덮어 둠" }
+  ]
+}
+</script>
+
+<script>
+(() => {
+  const stage = document.querySelector('.stage');
+  const plot = document.getElementById('plot');
+  const svg = document.getElementById('chart');
+  const NS = svg.namespaceURI;
+  const root = document.documentElement;
+  const params = new URLSearchParams(location.search);
+  ['embed', 'bare', 'static'].forEach((k) => { if (params.get(k) === '1') root.setAttribute('data-' + k, '1'); });
+  const still = params.get('static') === '1' ||
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const EMBED = root.hasAttribute('data-embed');
+  let NARROW = false;
+  // embed: 그리는 폭 W = 창 폭을 640-1280으로 자른 값, 높이 = 창 높이 x (W / 창 폭), 배율 = 창 폭 / W
+  function fit() {
+    const ww = window.innerWidth, wh = window.innerHeight;
+    let s, sw = 1280, sh = 720;
+    if (EMBED) {
+      sw = Math.max(640, Math.min(1280, ww));
+      s = ww / sw; sh = wh / s;
+    } else {
+      s = Math.min(ww / 1280, wh / 720);
+    }
+    NARROW = EMBED && sw < 900;
+    if (NARROW) root.setAttribute('data-narrow', '1'); else root.removeAttribute('data-narrow');
+    stage.style.width = sw + 'px';
+    stage.style.height = sh + 'px';
+    stage.style.transform = 'translate(-50%, -50%) scale(' + s + ')';
+    return Math.round(sw) + 'x' + Math.round(sh);
+  }
+
+  // 주소 끝 #data=<encodeURIComponent(JSON)>: 데이터 블록 위에 얕게 덮어씀. 실패하면 무시
+  function hashData() {
+    const m = /^#data=([\s\S]*)$/.exec(location.hash);
+    if (!m) return null;
+    try {
+      const o = JSON.parse(decodeURIComponent(m[1]));
+      return o && typeof o === 'object' && !Array.isArray(o) ? o : null;
+    } catch (e) { return null; }
+  }
+
+  function readData() {
+    let raw;
+    try { raw = JSON.parse(document.getElementById('data').textContent); } catch (e) { raw = {}; }
+    const d = Object.assign({}, Array.isArray(raw) ? { events: raw } : (raw || {}), hashData() || {});
+    d.events = (Array.isArray(d.events) ? d.events : []).filter(Boolean).map((e) => ({
+      when: e.when != null ? String(e.when) : '',
+      title: e.title != null ? String(e.title) : '',
+      text: e.text != null ? String(e.text) : '',
+      focus: e.focus === true
+    }));
+    return d;
+  }
+
+  function el(name, attrs, parent) {
+    const e = document.createElementNS(NS, name);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+
+  function measure(text, cls, size) {
+    const t = el('text', { class: cls }, svg);
+    t.style.fontSize = size + 'px';
+    t.textContent = text;
+    const w = t.getComputedTextLength();
+    svg.removeChild(t);
+    return w;
+  }
+
+  function clip(text, cls, size, maxW) {
+    if (measure(text, cls, size) <= maxW) return text;
+    let s = text;
+    while (s.length > 1 && measure(s + '…', cls, size) > maxW) s = s.slice(0, -1);
+    return s + '…';
+  }
+
+  // 낱말 단위 줄바꿈, 넘치는 줄은 말줄임
+  function wrap(text, cls, size, maxW, maxLines) {
+    if (!text) return [];
+    const words = text.split(/\s+/);
+    const lines = [];
+    let cur = '';
+    words.forEach((w) => {
+      const tryS = cur ? cur + ' ' + w : w;
+      if (measure(tryS, cls, size) <= maxW || !cur) cur = tryS;
+      else { lines.push(cur); cur = w; }
+    });
+    if (cur) lines.push(cur);
+    if (lines.length > maxLines) {
+      const keep = lines.slice(0, maxLines);
+      keep[maxLines - 1] = clip(lines.slice(maxLines - 1).join(' '), cls, size, maxW);
+      return keep;
+    }
+    return lines.map((l) => clip(l, cls, size, maxW));
+  }
+
+  function setText(id, text) {
+    const node = document.getElementById(id);
+    node.textContent = text || '';
+    node.style.display = text ? '' : 'none';
+  }
+
+  function fitTitle(node, max, min) {
+    let size = max;
+    node.style.fontSize = size + 'px';
+    while (node.scrollWidth > node.clientWidth && size > min) {
+      size -= 1;
+      node.style.fontSize = size + 'px';
+    }
+  }
+
+  function render(animate) {
+    const d = readData();
+    setText('kicker', d.kicker);
+    setText('title', d.title);
+    setText('note', d.note);
+    fitTitle(document.getElementById('title'), 38, 22);
+
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    const W = plot.clientWidth;
+    const H = plot.clientHeight;
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    svg.setAttribute('width', W);
+    svg.setAttribute('height', H);
+    svg.setAttribute('aria-label', d.title || '');
+
+    const E = d.events;
+    const n = E.length;
+    if (!n) return;
+    let fi = E.findIndex((e) => e.focus);
+    if (fi < 0) fi = -1;
+
+    const padX = 12;
+    const s = (W - padX * 2) / n;
+    const cxAt = (i) => padX + s * (i + 0.5);
+    // 같은 쪽 이웃은 두 칸 떨어져 있으므로 글 상자 폭은 두 칸보다 조금 좁게
+    // 양 끝 상자는 안쪽으로 밀리므로 같은 쪽 이웃(두 칸 옆)과 30px 틈이 남게 폭을 한 번 더 제한
+    const bw = Math.max(90, Math.min(2 * s - 30, 300, (padX + 2.5 * s - 30) / 1.5));
+    const axisY = H / 2;
+
+    // 글자 크기를 정하고 위아래 칸에 들어가는지 봄. 안 들어가면 줄임
+    // 좁은 판: 시점은 모두, 제목은 강조 사건과 양 끝만, 설명은 뺌. 글자는 18px 아래로 내리지 않음
+    const keep = (i) => !NARROW || i === fi || i === 0 || i === n - 1;
+    let k = 1, blocks, stemMin = 22;
+    for (let tries = 0; tries < 12; tries++) {
+      const fl = (v) => Math.max(NARROW ? 18 : 0, Math.round(v * k));
+      const fW = fl(15), fT = fl(22), fX = fl(15);
+      const gapA = Math.round(6 * k), lhX = Math.round(fX * 1.45);
+      blocks = E.map((e, i) => {
+        const isF = i === fi;
+        const tSize = isF ? Math.round(fT * 1.12) : fT;
+        const ttl = keep(i) ? wrap(e.title, 'ttl' + (isF ? ' is-focus' : ''), tSize, bw, NARROW && k < 1 ? 1 : 2) : [];
+        const txt = NARROW ? [] : wrap(e.text, 'txt', fX, bw, 3);
+        const h = (e.when ? fW + gapA : 0) + ttl.length * Math.round(tSize * 1.25) + (txt.length ? gapA + txt.length * lhX : 0);
+        return { e: e, i: i, isF: isF, up: i % 2 === 0, ttl: ttl, txt: txt, h: h, fW: fW, tSize: tSize, fX: fX, gapA: gapA, lhX: lhX };
+      });
+      const upMax = Math.max(0, ...blocks.filter((b) => b.up).map((b) => b.h));
+      const dnMax = Math.max(0, ...blocks.filter((b) => !b.up).map((b) => b.h));
+      if (upMax + stemMin + 16 <= axisY && dnMax + stemMin + 16 <= H - axisY) break;
+      k *= 0.9;
+    }
+    const upMax = Math.max(0, ...blocks.filter((b) => b.up).map((b) => b.h));
+    const dnMax = Math.max(0, ...blocks.filter((b) => !b.up).map((b) => b.h));
+    const stemUp = Math.max(stemMin, Math.min(110, axisY - upMax - 10));
+    const stemDn = Math.max(stemMin, Math.min(110, H - axisY - dnMax - 10));
+    const stem = Math.min(stemUp, stemDn);
+
+    const g = el('g', {}, svg);
+    const x0 = 0, x1 = W - 4;
+    const axis = el('path', { class: 'axis', d: 'M' + x0 + ' ' + axisY + 'L' + (x1 - 10) + ' ' + axisY }, g);
+    const tip = el('path', { class: 'tip', d: 'M' + (x1 - 12) + ' ' + (axisY - 6) + 'L' + x1 + ' ' + axisY + 'L' + (x1 - 12) + ' ' + (axisY + 6) + 'Z' }, g);
+
+    const parts = blocks.map((b) => {
+      const cx = cxAt(b.i);
+      const gg = el('g', {}, g);
+      const sY = b.up ? axisY - stem : axisY + stem;
+      const st = el('line', { class: 'stem' + (b.isF ? ' is-focus' : ''), x1: cx, x2: cx, y1: axisY, y2: sY }, gg);
+      let halo = null;
+      if (b.isF) halo = el('circle', { class: 'halo', cx: cx, cy: axisY, r: 20 }, gg);
+      const dot = el('circle', { class: 'dot' + (b.isF ? ' is-focus' : ''), cx: cx, cy: axisY, r: b.isF ? 9 : 6 }, gg);
+
+      // 글 상자: 줄기 끝에서 바깥쪽으로 쌓음. 무대 끝을 넘으면 안쪽으로 밀어 넣음
+      const tx = Math.max(bw / 2, Math.min(W - bw / 2, cx));
+      const tg = el('g', {}, gg);
+      let y = b.up ? sY - 10 - b.h : sY + 10;
+      const line = (cls, size, str, lh) => {
+        const t = el('text', { class: cls, x: tx, y: y + size * 0.82, 'text-anchor': 'middle' }, tg);
+        t.style.fontSize = size + 'px';
+        t.textContent = str;
+        y += lh;
+      };
+      if (b.e.when) { line('when' + (b.isF ? ' is-focus' : ''), b.fW, b.e.when, b.fW + b.gapA); }
+      b.ttl.forEach((l) => line('ttl' + (b.isF ? ' is-focus' : ''), b.tSize, l, Math.round(b.tSize * 1.25)));
+      if (b.txt.length) { y += b.gapA; b.txt.forEach((l) => line('txt', b.fX, l, b.lhX)); }
+      return { b: b, st: st, dot: dot, halo: halo, tg: tg, cx: cx };
+    });
+
+    // 등장: 축이 왼쪽부터 뻗고, 사건이 왼쪽부터 차례로 점, 줄기, 글 순서로 나타남
+    if (animate) {
+      const t0 = 200, axDur = 900;
+      const L = axis.getTotalLength();
+      axis.style.strokeDasharray = L;
+      axis.animate([{ strokeDashoffset: L }, { strokeDashoffset: 0 }], { duration: axDur, delay: t0, easing: 'cubic-bezier(.3,.1,.2,1)', fill: 'backwards' });
+      tip.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, delay: t0 + axDur - 100, fill: 'backwards' });
+      const stag = Math.min(380, 2200 / n);
+      parts.forEach((p, i) => {
+        const at = t0 + 450 + i * stag + (p.b.isF ? 120 : 0);
+        p.dot.style.transformBox = 'fill-box';
+        p.dot.style.transformOrigin = '50% 50%';
+        p.dot.animate([{ transform: 'scale(0)' }, { transform: 'scale(1.25)', offset: 0.7 }, { transform: 'scale(1)' }], { duration: 380, delay: at, fill: 'backwards' });
+        if (p.halo) {
+          p.halo.style.transformBox = 'fill-box';
+          p.halo.style.transformOrigin = '50% 50%';
+          p.halo.animate([{ transform: 'scale(0)', opacity: 0 }, { transform: 'scale(1)', opacity: 1 }], { duration: 600, delay: at + 200, easing: 'ease-out', fill: 'backwards' });
+        }
+        p.st.style.transformBox = 'fill-box';
+        p.st.style.transformOrigin = p.b.up ? '50% 100%' : '50% 0%';
+        p.st.animate([{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 320, delay: at + 160, easing: 'ease-out', fill: 'backwards' });
+        p.tg.animate([{ opacity: 0, transform: 'translateY(' + (p.b.up ? 8 : -8) + 'px)' }, { opacity: 1, transform: 'none' }], { duration: 420, delay: at + 360, easing: 'ease-out', fill: 'backwards' });
+      });
+    }
+  }
+
+  let size = fit();
+  let first = true;
+  const draw = () => { render(first && !still); first = false; };
+  window.addEventListener('resize', () => { const k = fit(); if (k !== size) { size = k; render(false); } });
+  window.addEventListener('hashchange', () => render(false));
+  const ready = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+  ready.then(draw, draw);
+})();
+</script>
+</body>
+</html>

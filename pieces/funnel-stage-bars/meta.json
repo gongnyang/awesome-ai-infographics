@@ -1,0 +1,44 @@
+{
+  "slug": "funnel-stage-bars",
+  "family": "chart",
+  "kind": "깔때기",
+  "question": "흐름",
+  "shape": "steps",
+  "ko": "단계 세로 단 깔때기, 가장 큰 이탈 강조",
+  "en": "Stage column funnel with the biggest drop highlighted",
+  "oneLiner": "단계마다 남은 수를 칸 높이를 채우는 세로 단으로 세우고 단 사이를 흐름 면으로 이은 뒤, 다음 단 위에 빠진 몫을 점선 칸으로 남겨 이탈률을 적고, 가장 많이 빠지는 단계 사이 1곳만 그 칸을 강조 면으로 칠해 이탈률과 빠진 수를 넣는 깔때기",
+  "answers": [
+    "흐름",
+    "비교"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "직접 라벨",
+    "채움과 윤곽",
+    "차례 등장"
+  ],
+  "roles": [
+    "hero",
+    "support"
+  ],
+  "dataShape": "{kicker, title, titleEm, note, source, unit, format, focus, stages: [{label, value}]} 1-8단계(9단계부터 잘리고 '외 n개'). focus: 강조할 단계 사이 번호(1부터, 1 = 1단계와 2단계 사이) | 'none', 없으면 이탈률이 가장 큰 단계 사이. 강조 칸 안은 이탈률(%)과 '빠진 수+unit 빠짐'",
+  "useWhen": "가입, 구매, 채용, 수강처럼 단계를 거치며 수가 줄어드는 과정에서 어느 단계 사이가 가장 새는지가 결론일 때. 대시보드 400-700px 칸(높이 200-300)에 끼워도 단이 납작해지지 않음",
+  "avoid": "단계가 9개 이상이거나 갈래가 나뉘는 흐름(생키), 뒤 단계 값이 앞보다 커지는 흐름이 많을 때",
+  "motion": "등장",
+  "motionRef": [
+    "bar-grow"
+  ],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ]
+}

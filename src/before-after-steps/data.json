@@ -1,0 +1,27 @@
+{
+  "kicker": "가상 회사 휴가 신청, 신청서를 낸 뒤 결과를 받기까지 거치는 단계와 걸린 시간",
+  "title": "휴가 신청에서 결재 대기를 걷어 내 처리 시간이 8분의 1로 줄어듦",
+  "titleEm": "처리 시간이 8분의 1로 줄어듦",
+  "note": "위 줄은 바꾸기 전 9단계(점선은 없앤 단계), 아래 줄은 바꾼 뒤. 마디 폭은 걸린 시간에 비례, 짧은 단계는 이름이 들어갈 최소 폭. 가상 회사. 예시 데이터(지어낸 수치)",
+  "unit": "시간",
+  "beforeName": "바꾸기 전",
+  "afterName": "바꾼 뒤",
+  "sub": "신청부터 반영까지",
+  "before": [
+    { "label": "신청서 작성", "value": 0.5 },
+    { "label": "팀장 결재", "value": 8 },
+    { "label": "부서장 결재", "value": 8, "cut": true },
+    { "label": "인사팀 확인", "value": 6, "cut": true },
+    { "label": "남은 연차 조회", "value": 2, "cut": true },
+    { "label": "대체 근무 지정", "value": 4 },
+    { "label": "본부장 결재", "value": 16, "cut": true },
+    { "label": "시스템 입력", "value": 3, "cut": true },
+    { "label": "결과 통보", "value": 0.5 }
+  ],
+  "after": [
+    { "label": "신청 입력", "value": 0.5 },
+    { "label": "대체 근무 지정", "value": 1 },
+    { "label": "팀장 승인", "value": 4 },
+    { "label": "자동 반영", "value": 0.5 }
+  ]
+}

@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>재택 근무 확대에 찬성이 반대의 두 배 넘음</title>
+<style>
+:root {
+  --bg:#FFFFFF; --ink:#0D0D0F; --accent:#FFD60A; --accent-2:#1F4FD8;
+  --muted:#59595d; --surface:color-mix(in srgb,var(--ink) 7%,var(--bg)); --line:1px;
+  --font:Pretendard,"Pretendard Variable","Noto Sans CJK KR",system-ui,sans-serif;
+}
+* { box-sizing:border-box }
+html, body { margin:0; height:100%; background:var(--bg); color:var(--ink); overflow:hidden }
+body { display:grid; place-items:center; font-family:var(--font) }
+.stage { width:min(100vw,177.77778vh); aspect-ratio:16/9 }
+[data-embed] .stage { width:100vw; height:100vh; aspect-ratio:auto }
+svg { display:block; width:100%; height:100%; overflow:hidden }
+text { font-family:var(--font); letter-spacing:-.035em; font-variant-numeric:lining-nums }
+</style>
+<script data-tokens-override>
+/* #data= 안의 tokens 객체({"--accent":"#..."})를 :root에 덮어씀. 조합·예시가 조각 색을 한 체계로 맞출 때 씀 */
+(function(){function apply(){try{var m=location.hash.match(/(?:^#|&)data=([^&]*)/);if(!m)return;var d=JSON.parse(decodeURIComponent(m[1]));var t=d&&d.tokens;if(!t||typeof t!=="object")return;var s=document.documentElement.style;Object.keys(t).forEach(function(k){if(/^--[a-z0-9-]+$/.test(k))s.setProperty(k,String(t[k]));});}catch(e){}}apply();addEventListener("hashchange",apply);})();
+</script>
+</head>
+<body>
+<main class="stage"><svg role="img" aria-labelledby="heading summary"><title id="heading"></title><desc id="summary"></desc><g id="art"></g></svg></main>
+<script type="application/json" id="data">
+{
+  "kicker": "인사  /  재택 근무 확대 설문",
+  "title": "재택 근무 확대에 찬성이 반대의 두 배 넘음",
+  "note": "가운데 선에서 민 거리 = 응답 몫 · 유보는 어느 쪽에도 넣지 않고 따로 둠 · 가상 회사 예시 데이터",
+  "question": "재택 근무를 주\u00a03일로 늘리는 안",
+  "total": 400,
+  "unitCount": "명",
+  "against": { "label": "반대", "count": 112 },
+  "favor": { "label": "찬성", "count": 244 },
+  "neutral": { "label": "유보", "count": 44 }
+}
+</script>
+<script>
+(() => {
+  const root = document.documentElement;
+  const options = new URLSearchParams(location.search);
+  for (const key of ['embed','bare','static']) root.toggleAttribute('data-' + key, options.get(key) === '1');
+  const svg = document.querySelector('svg');
+  const art = document.querySelector('#art');
+  const defaults = JSON.parse(document.querySelector('#data').textContent);
+  function element(tag, attrs, container = art) {
+    const node = document.createElementNS(svg.namespaceURI, tag);
+    for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+    container.append(node);
+    return node;
+  }
+  function box(x, y, width, height, color) {
+    return element('rect', {x, y, width:Math.max(0,width), height:Math.max(0,height), fill:'var(--' + color + ')'});
+  }
+  function lettering(x, y, content, size, weight, color, maxWidth, anchor) {
+    const node = element('text', {x, y, 'font-size':size, 'font-weight':weight, fill:'var(--' + color + ')'});
+    if (anchor) node.setAttribute('text-anchor', anchor);
+    node.textContent = content;
+    const measured = node.getComputedTextLength();
+    if (maxWidth && measured > maxWidth) node.setAttribute('font-size', size * maxWidth / measured);
+    return node;
+  }
+  /* 큰 몫 숫자 + 작은 %. 폭이 모자라면 줄이고 실제 크기를 돌려줌 */
+  function share(x, y, value, size, color, maxWidth, anchor) {
+    const node = element('text', {x, y, 'font-size':size, 'font-weight':850, fill:'var(--' + color + ')'});
+    if (anchor) node.setAttribute('text-anchor', anchor);
+    node.append(String(value));
+    const tail = element('tspan', {'font-size':'.42em', 'font-weight':800, dx:size * .03}, node);
+    tail.textContent = '%';
+    const measured = node.getComputedTextLength();
+    const used = measured > maxWidth ? size * maxWidth / measured : size;
+    node.setAttribute('font-size', used);
+    tail.setAttribute('dx', used * .03);
+    return used;
+  }
+  function draw() {
+    const data = {...defaults};
+    try {
+      const encoded = location.hash.match(/(?:^#|&)data=([^&]*)/);
+      if (encoded) Object.assign(data, JSON.parse(decodeURIComponent(encoded[1])));
+    } catch {}
+    const embed = root.hasAttribute('data-embed');
+    const bare = root.hasAttribute('data-bare');
+    const w = embed ? Math.min(1280, Math.max(640, innerWidth)) : 1280;
+    const h = embed ? innerHeight * w / innerWidth : 720;
+    const small = w < 900;
+    const inset = small ? 24 : 44;
+    const y0 = bare ? 0 : small ? 100 : 139;
+    const end = bare ? h : h - (small ? 38 : 45);
+    const height = end - y0;
+    svg.setAttribute('viewBox', [0, 0, w, h].join(' '));
+    art.replaceChildren();
+    document.title = document.querySelector('#heading').textContent = data.title;
+    if (!bare) {
+      lettering(inset, small ? 31 : 43, data.kicker, small ? 18 : 19, 650, 'muted', w-2*inset);
+      lettering(inset, small ? 79 : 105, data.title, small ? 35 : 53, 850, 'ink', w-2*inset);
+    }
+
+    const total = data.total || (data.against.count + data.favor.count + (data.neutral ? data.neutral.count : 0));
+    const pct = count => Math.round(100 * count / total);
+    const left = {...data.against, side:-1};
+    const right = {...data.favor, side:1};
+    const winner = right.count >= left.count ? right : left;
+    const loser = winner === right ? left : right;
+    const neutral = data.neutral && data.neutral.count > 0 ? data.neutral : null;
+    const center = w / 2;
+    const seam = small ? 6 : 8;
+    const half = center - seam / 2;
+    const spare = small ? 16 : 28;
+    /* 이긴 쪽이 반 판을 꽉 채우고, 진 쪽 바깥 빈 자리에 유보 칸을 둠 */
+    const scale = Math.min(half / winner.count, neutral ? (half - spare) / (loser.count + neutral.count) : Infinity);
+    const pad = small ? 18 : 32;
+
+    box(0, y0, w, height, 'surface');
+    const blocks = [winner, loser].map(group => {
+      const span = group.count * scale;
+      const x = group.side > 0 ? center + seam / 2 : center - seam / 2 - span;
+      return {group, span, x};
+    });
+    blocks.forEach(({group, span, x}) => {
+      const focus = group === winner;
+      const paint = focus ? 'accent' : 'accent-2';
+      const ink = focus ? 'ink' : 'bg';
+      box(x, y0, span, height, paint);
+      const room = span - pad * 2;
+      const labelSize = small ? (focus ? 30 : 24) : (focus ? 46 : 32);
+      const subSize = small ? 18 : (focus ? 22 : 20);
+      lettering(x + pad, y0 + pad + labelSize * .8, group.label, labelSize, 850, ink, room);
+      lettering(x + pad, y0 + pad + labelSize * .8 + subSize + 12, group.count.toLocaleString('ko-KR') + data.unitCount, subSize, 650, ink, room);
+      const cap = focus ? (small ? 230 : 330) : (small ? 92 : 130);
+      share(x + pad - cap * .03, end - pad * .9, pct(group.count), Math.min(cap, (height - labelSize - subSize - pad * 3) / .74), ink, room);
+    });
+    box(center - seam / 2, y0, seam, height, 'ink');
+
+    if (neutral) {
+      const span = neutral.count * scale;
+      const x = loser.side < 0 ? 0 : w - span;
+      box(x, y0, span, height, 'ink');
+      const room = span - (small ? 16 : 24);
+      const mid = x + span / 2;
+      lettering(mid, y0 + (small ? 34 : 50), neutral.label, small ? 20 : 26, 800, 'bg', room, 'middle');
+      share(mid, end - (small ? 18 : 28), pct(neutral.count), small ? 34 : 48, 'bg', room, 'middle');
+      const gapStart = loser.side < 0 ? x + span : center + seam / 2 + loser.count * scale;
+      const gapEnd = loser.side < 0 ? center - seam / 2 - loser.count * scale : x;
+      const gapRoom = gapEnd - gapStart - pad * 1.4;
+      if (data.question && gapRoom >= (small ? 120 : 150)) {
+        const qSize = small ? 20 : 26;
+        const words = data.question.split(' ');
+        const lines = [];
+        let current = '';
+        const probe = lettering(0, -999, '', qSize, 800, 'ink');
+        for (const word of words) {
+          probe.textContent = current ? current + ' ' + word : word;
+          if (probe.getComputedTextLength() > gapRoom && current) { lines.push(current); current = word; }
+          else current = probe.textContent;
+        }
+        lines.push(current);
+        probe.remove();
+        lines.forEach((line, i) => lettering(gapStart + pad * .7, y0 + pad + qSize * .8 + i * qSize * 1.3, line, qSize, 800, 'ink', gapRoom));
+        lettering(gapStart + pad * .7, y0 + pad + qSize * .8 + lines.length * qSize * 1.3 + 6, '응답 ' + total.toLocaleString('ko-KR') + data.unitCount, small ? 18 : 19, 600, 'muted', gapRoom);
+      }
+    }
+
+    if (!bare) {
+      box(0, end, w, h - end, 'bg');
+      lettering(inset, h - 14, data.note, small ? 18 : 15, 500, 'muted', w - 2 * inset);
+    }
+    document.querySelector('#summary').textContent = [...art.querySelectorAll('text')].map(el => el.textContent).join(' · ');
+  }
+  addEventListener('resize', draw);
+  addEventListener('hashchange', draw);
+  draw();
+})();
+</script>
+</body>
+</html>

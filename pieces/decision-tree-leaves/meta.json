@@ -1,0 +1,38 @@
+{
+  "slug": "decision-tree-leaves",
+  "family": "infographic",
+  "kind": "결정 나무(갈래 건수)",
+  "ko": "건수가 흐르는 결정 나무와 잎 점 무리",
+  "en": "Decision tree whose branch widths carry case counts, leaves as dot piles",
+  "oneLiner": "맨 위 뿌리 질문에서 아래로 예·아니오 갈래가 퍼지는 결정 나무. 질문은 흰 알약 안에 쓰고, 갈래 굵기와 짙기가 그 길을 지난 건수라 양이 어디로 쏠리는지 보이며, 예·아니오는 갈래 가운데 작은 알약. 맨 아래 잎 줄은 결론 이름·건수와 건수만큼의 점 무리. 가장 많은 건이 떨어진 잎 하나만 강조 면으로 칠해 그 안에 건수를 넣고, 뿌리에서 그 잎으로 들어가는 갈래만 강조색",
+  "question": "위계,흐름",
+  "shape": "tree",
+  "answers": [
+    "위계",
+    "흐름"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "직접 라벨",
+    "표식 안 숫자",
+    "굵기 = 양"
+  ],
+  "dataShape": "{kicker, title, titleEm, note, unit, focus, sub, rows: [{label, parent, answer, value}]} 3-25행. 첫 부모 없는 행이 뿌리, parent는 부모 행의 label, 이름이 같은 행은 처음 것만, 질문 깊이 4단까지. 아이가 있는 행은 질문(value 안 씀), 아이가 없는 행은 잎(결론)이고 value가 건수(0 이하는 뺌). answer는 부모 질문에 대한 답(예·아니오 등), 가지 첫머리에 씀(가지가 가늘면 뺌). focus는 잎 이름|잎 순서 번호|max|min, 없으면 건수가 가장 많은 잎. sub: 강조 숫자 위 딸린 글(없으면 「전체의 n%」). 점 하나는 1건이 기본이고 잎이 좁으면 2·5·10건…으로 올림",
+  "useWhen": "조건 질문으로 대상을 갈랐을 때 건수가 어느 결론에 몰리는지가 결론일 때(도입 판단, 분류 규칙, 문의 분기)",
+  "avoid": "건수 없이 갈래 구조만 보이면 mindmap-branches·tree-dendrogram, 잎이 8개를 넘을 때(잎 폭이 좁아 이름이 잘림), 두 시점 사이 이동이 결론이면 sankey-two-column-shift",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ]
+}

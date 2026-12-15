@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>수강생 이탈은 개강 첫 2주에 몰림</title>
+<style>
+:root {
+  --bg:#FFFFFF; --ink:#0D0D0F; --accent:#FFD60A; --accent-2:#1F4FD8;
+  --muted:#59595d; --surface:color-mix(in srgb,var(--ink) 7%,var(--bg)); --line:1px;
+  --font:Pretendard,"Pretendard Variable","Noto Sans CJK KR",system-ui,sans-serif;
+}
+* { box-sizing:border-box }
+html, body { margin:0; height:100%; background:var(--bg); color:var(--ink); overflow:hidden }
+body { display:grid; place-items:center; font-family:var(--font) }
+.stage { width:min(100vw,177.77778vh); aspect-ratio:16/9 }
+[data-embed] .stage { width:100vw; height:100vh; aspect-ratio:auto }
+svg { display:block; width:100%; height:100%; overflow:hidden }
+text { font-family:var(--font); letter-spacing:-.035em; font-variant-numeric:lining-nums }
+</style>
+<script data-tokens-override>
+/* #data= 안의 tokens 객체({"--accent":"#..."})를 :root에 덮어씀. 조합·예시가 조각 색을 한 체계로 맞출 때 씀 */
+(function(){function apply(){try{var m=location.hash.match(/(?:^#|&)data=([^&]*)/);if(!m)return;var d=JSON.parse(decodeURIComponent(m[1]));var t=d&&d.tokens;if(!t||typeof t!=="object")return;var s=document.documentElement.style;Object.keys(t).forEach(function(k){if(/^--[a-z0-9-]+$/.test(k))s.setProperty(k,String(t[k]));});}catch(e){}}apply();addEventListener("hashchange",apply);})();
+</script>
+</head>
+<body>
+<main class="stage"><svg role="img" aria-labelledby="heading summary"><title id="heading"></title><desc id="summary"></desc><g id="art"></g></svg></main>
+<script type="application/json" id="data">
+{
+  "kicker": "교육원  /  한 학기 이탈 수강생의 이탈 시점",
+  "title": "수강생 이탈은 개강 첫 2주에 몰림",
+  "note": "한 학기 기준 · 노랑 면의 넓이는 이탈 수강생 전체 대비 비율 · 가상 교육원 예시 데이터",
+  "unit": "명",
+  "whole": { "label": "이탈 수강생", "value": 312, "sub": "한 학기 전체" },
+  "part": { "label": "개강 2주 안 이탈", "value": 156 },
+  "restLabel": "3주 차 이후 이탈"
+}
+</script>
+<script>
+(() => {
+  const root = document.documentElement;
+  const options = new URLSearchParams(location.search);
+  for (const key of ['embed','bare','static']) root.toggleAttribute('data-' + key, options.get(key) === '1');
+  const svg = document.querySelector('svg');
+  const art = document.querySelector('#art');
+  const defaults = JSON.parse(document.querySelector('#data').textContent);
+  function element(tag, attrs, container = art) {
+    const node = document.createElementNS(svg.namespaceURI, tag);
+    for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+    container.append(node);
+    return node;
+  }
+  function box(x, y, width, height, fill) {
+    return element('rect', {x, y, width:Math.max(0,width), height:Math.max(0,height), fill});
+  }
+  /* 글자를 놓고, 폭(maxWidth)과 숫자 높이(maxCap)를 넘으면 줄임 */
+  function lettering(x, y, content, size, weight, fill, maxWidth, maxCap, anchor) {
+    const node = element('text', {x, y, 'font-size':size, 'font-weight':weight, fill});
+    if (anchor) node.setAttribute('text-anchor', anchor);
+    node.textContent = content;
+    let fitted = size;
+    const measured = node.getComputedTextLength();
+    if (maxWidth && measured > maxWidth) fitted = size * maxWidth / measured;
+    if (maxCap && fitted * .74 > maxCap) fitted = maxCap / .74;
+    if (fitted !== size) node.setAttribute('font-size', fitted);
+    return node;
+  }
+  function amount(v) { return Number(v).toLocaleString('ko-KR'); }
+  function draw() {
+    const data = {...defaults};
+    try {
+      const encoded = location.hash.match(/(?:^#|&)data=([^&]*)/);
+      if (encoded) Object.assign(data, JSON.parse(decodeURIComponent(encoded[1])));
+    } catch {}
+    const embed = root.hasAttribute('data-embed');
+    const bare = root.hasAttribute('data-bare');
+    const w = embed ? Math.min(1280, Math.max(640, innerWidth)) : 1280;
+    const h = embed ? innerHeight * w / innerWidth : 720;
+    const small = w < 900;
+    const inset = small ? 24 : 44;
+    const y0 = bare ? 0 : small ? 100 : 139;
+    const end = bare ? h : h - (small ? 38 : 45);
+    svg.setAttribute('viewBox', [0, 0, w, h].join(' '));
+    art.replaceChildren();
+    document.title = document.querySelector('#heading').textContent = data.title;
+    if (!bare) {
+      lettering(inset, small ? 31 : 43, data.kicker, small ? 18 : 19, 650, 'var(--muted)', w-2*inset);
+      lettering(inset, small ? 79 : 105, data.title, small ? 35 : 53, 850, 'var(--ink)', w-2*inset);
+    }
+
+    const total = Math.max(1e-9, +data.whole.value);
+    const sub = Math.min(total, Math.max(0, +data.part.value));
+    const share = sub / total;
+    const span = end - y0;
+
+    /* 큰 블록 = 이탈 수강생 전체(코발트). 오른쪽 아래 모서리를 몫만큼 파내 노랑 면으로 둠.
+       넓이 비율이 정확하도록 가로 a, 세로 b를 a*b = share로 정함 */
+    let a = Math.min(.86, Math.max(.36, Math.sqrt(share) * .9));
+    let b = share / a;
+    if (b > .86) { b = .86; a = share / b; }
+    const fw = w * a, fh = span * b;
+    const fx = w - fw, fy = end - fh;
+    box(0, y0, w, span, 'var(--accent-2)');
+    box(fx, fy, fw, fh, 'var(--accent)');
+    /* 파낸 자리의 안쪽 그늘: 위·왼쪽 가장자리를 노랑보다 진하게 */
+    const lip = small ? 10 : 16;
+    const shade = 'color-mix(in srgb,var(--accent) 74%,var(--ink))';
+    element('path', {d:['M',fx,fy,'H',w,'v',lip,'H',fx+lip,'V',end,'H',fx,'Z'].join(' '), fill:shade});
+
+    const pad = small ? 20 : 32;
+    /* 코발트 L 위 띠: 큰 블록 이름 */
+    const stripH = fy - y0;
+    const nameSize = Math.min(small ? 28 : 40, Math.max(18, stripH * .36));
+    lettering(pad, y0 + Math.max(pad*.6, (stripH - nameSize*.74)/2) + nameSize*.74, data.whole.label + ' ' + amount(total) + data.unit, nameSize, 850, 'var(--bg)', fx - 2*pad);
+    if (stripH > 54) lettering(w - pad, y0 + Math.max(pad*.6, (stripH - nameSize*.74)/2) + nameSize*.74, data.whole.sub, small ? 18 : 22, 650, 'color-mix(in srgb,var(--bg) 78%,var(--accent-2))', fw - 2*pad, null, 'end');
+
+    /* 코발트 L 왼쪽 기둥 아래: 나머지 몫 */
+    const lx = pad, lRoom = fx - 2*pad;
+    if (lRoom > 80) {
+      const restNode = lettering(lx, end - pad, amount(total - sub) + data.unit, small ? 40 : 64, 850, 'var(--bg)', lRoom);
+      const restSize = +restNode.getAttribute('font-size');
+      lettering(lx, end - pad - restSize*.74 - (small ? 14 : 20), data.restLabel, small ? 18 : 24, 700, 'var(--bg)', lRoom);
+    }
+
+    /* 노랑 파낸 면: 하위 몫 이름과 비율 */
+    const ix = fx + lip + pad*.8, iRoom = fw - lip - pad*1.8;
+    const headY = fy + lip + (small ? 34 : 50);
+    lettering(ix, headY, data.part.label + ' ' + amount(sub) + data.unit, small ? 22 : 33, 800, 'var(--ink)', iRoom);
+    const pct = Math.round(share * 100) + '%';
+    lettering(ix - (small ? 3 : 8), end - pad*1.1, pct, 420, 900, 'var(--ink)', iRoom, end - pad*1.1 - headY - (small ? 22 : 34));
+
+    if (!bare) {
+      box(0, end, w, h - end, 'var(--bg)');
+      lettering(inset, h - 14, data.note, small ? 18 : 15, 500, 'var(--muted)', w - 2*inset);
+    }
+    document.querySelector('#summary').textContent = [...art.querySelectorAll('text')].map(el => el.textContent).join(' · ');
+  }
+  addEventListener('resize', draw);
+  addEventListener('hashchange', draw);
+  draw();
+})();
+</script>
+</body>
+</html>

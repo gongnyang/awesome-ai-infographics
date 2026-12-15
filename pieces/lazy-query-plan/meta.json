@@ -1,0 +1,38 @@
+{
+  "slug": "lazy-query-plan",
+  "family": "infographic",
+  "kind": "지연 실행 계획(lazy query plan)",
+  "ko": "코드에 적은 순서와 실제 실행 계획: 걸러 내기가 앞으로 당겨져 줄어든 줄 수",
+  "en": "Lazy execution: written step order versus the optimized plan, with the filter pushed into the scan",
+  "oneLiner": "왼쪽은 코드에 적은 단계 순서, 오른쪽은 collect() 때 실제로 도는 계획. 두 쪽 모두 위에서 아래로 단계 마디가 남색 관으로 이어지고 관 굵기가 다음 단계로 넘기는 줄 수(두 쪽 같은 눈금)라, 왼쪽은 걸러 내기 전까지 굵은 관이 이어지고 오른쪽은 첫 단계부터 가늘어짐. 걸러 내기가 읽기 안으로 당겨진 계획 단계 하나만 강조 면 상자로 칠해 넘긴 줄 수를 넣고, 왼쪽 원래 자리에서 그 상자로 그라디언트 화살이 휨. 뒤 단계는 두 쪽 같은 줄에 맞춤. 영어 연산 이름은 고정폭 꼬리표",
+  "question": "과정·구조",
+  "shape": "steps",
+  "answers": [
+    "과정·구조",
+    "개념 비교"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "표식 안 숫자",
+    "굵기 = 줄 수",
+    "한글 풀이 + 영어 꼬리표"
+  ],
+  "dataShape": "{kicker, title, titleEm, note, unit(기본 줄), writtenName, writtenTag, planName, planTag(판 머리, 빈 글이면 꼬리표 없음), movedText(원래 자리 꼬리표, 기본 앞으로 당김), sub(강조 면 딸린 글, 기본 그 단계 tag), written: [{label, tag, rows, moved}] 2-7행, plan: [{label, tag, rows, focus}] 1-5행}. rows는 그 단계가 다음 단계로 넘기는 줄 수(두 판 같은 눈금). moved: 계획에서 앞으로 당겨진 원래 단계(화살 출발), focus: 강조할 계획 단계(없으면 첫 단계). 1만 이상은 만 단위로 줄여 씀",
+  "useWhen": "데이터 분석 입문 강의에서 Polars·Spark 같은 지연 실행이 코드를 적은 순서대로 돌지 않고 걸러 내기·열 고르기를 읽기 쪽으로 당겨 다룰 줄을 줄인다는 것을 보일 때",
+  "avoid": "계획을 나무(조인 두 갈래)로 보여야 하면 query-plan-tree, 단계별 걸린 시간이 결론이면 etl-pipeline-stages, 단계가 8개 이상일 때",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ]
+}

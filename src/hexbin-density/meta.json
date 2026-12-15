@@ -1,0 +1,20 @@
+{
+  "slug": "hexbin-density",
+  "family": "chart",
+  "kind": "육각 묶음 산점도",
+  "ko": "점 수천 개 육각 농도",
+  "en": "Hexbin density with the densest cluster accented",
+  "oneLiner": "점 수천 개를 육각 칸에 모아 칸의 짙기와 크기로 몰림을 보이고, 사람이 가장 많이 든 무리를 큰 육각 강조 면으로 덮어 그 안에 든 수를 넣는 육각 묶음 산점도",
+  "question": ["관계", "분포"],
+  "shape": "xy",
+  "answers": ["관계", "분포"],
+  "expression": ["한 곳 강조", "주석", "표식 안 숫자"],
+  "dataShape": "{kicker, title, titleEm, note, unit, xLabel, yLabel, focusLabel(강조 숫자 위 이름, 기본 「가장 짙은 무리」), sub, cols(가로 칸 수, 기본 34·좁은 판 22), reach(강조 육각 가로 반지름 = x 폭의 몫, 기본 0.17, 세로는 y 폭의 몫 ×1.4), points: [{x, y}] 1-20,000점, marks: [{x, y, text}] 0-2개 무리 이름표}. 강조 무리 자리와 수는 데이터 범위에서 정해 화면 크기와 무관함",
+  "useWhen": "점이 1천 개 이상이라 산점도가 뭉개지고, 두 값 조합 가운데 어디에 가장 많이 몰렸는지가 결론일 때",
+  "avoid": "점이 수백 개 이하면 scatter-trend-outliers, 몰림 봉우리가 여럿이고 그 비교가 결론이면 등고선, 한 값의 분포만 보면 histogram-threshold-tail",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": { "type": "original", "from": "" },
+  "license": "MIT",
+  "credits": []
+}

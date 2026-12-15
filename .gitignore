@@ -1,0 +1,10 @@
+_survey/
+node_modules/
+thumbs-report.json
+INSTRUCTIONS.md
+CLAUDE.md
+PLAN.md
+DECISIONS.md
+_work/
+HANDOFF.md
+src/*/NOTES.md

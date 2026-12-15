@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>상태 전이</title>
+<style>
+:root{--bg:#faf9f6;--ink:#111111;--muted:#6B6B6B;--accent:#111111;--accent-2:#111111;--surface:color-mix(in srgb,var(--bg) 94%,var(--ink));--line:2;--font:"Pretendard","Pretendard Variable",system-ui,sans-serif;--pale:color-mix(in srgb,var(--ink) 17%,var(--bg));--mid:color-mix(in srgb,var(--ink) 35%,var(--bg));--paper:#fff}
+*{box-sizing:border-box}html,body{height:100%;margin:0;background:var(--bg);color:var(--ink);font-family:var(--font)}body{display:grid;place-items:center}.stage{position:relative}svg{width:100%;height:100%;display:block}text{letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+</style>
+<script data-tokens-override>
+/* #data= 안의 tokens 객체({"--accent":"#..."})를 :root에 덮어씀. 조합·예시가 조각 색을 한 체계로 맞출 때 씀 */
+(function(){function apply(){try{var m=location.hash.match(/(?:^#|&)data=([^&]*)/);if(!m)return;var d=JSON.parse(decodeURIComponent(m[1]));var t=d&&d.tokens;if(!t||typeof t!=="object")return;var s=document.documentElement.style;Object.keys(t).forEach(function(k){if(/^--[a-z0-9-]+$/.test(k))s.setProperty(k,String(t[k]));});}catch(e){}}apply();addEventListener("hashchange",apply);})();
+</script>
+</head>
+<body>
+<main class="stage" data-screen></main>
+<script type="application/json" id="data">
+{
+  "kicker": "공간 대관  /  신청 처리",
+  "title": "시간을 고친 뒤 심사로 복귀",
+  "titleAccent": "심사로 복귀",
+  "note": "가상 대관 절차 · 예약 시간이 겹친 신청은 시간을 고쳐 다시 심사",
+  "states": [
+    "신청",
+    "심사",
+    "확정",
+    "통지"
+  ],
+  "transitions": [
+    "접수",
+    "승인",
+    "발송"
+  ],
+  "branchAt": 1,
+  "exception": "시간 조정",
+  "outLabel": "시간 중복",
+  "backLabel": "정정 제출"
+}
+</script>
+<script>
+(() => {
+const esc=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
+function diagram(d,W,H,bare){
+  const small=W<900, m=small?24:54, width=W-2*m;
+  const top=bare?14:(small?88:153), bottom=H-(bare?14:62), h=bottom-top;
+  const ink='var(--ink)',muted='var(--muted)',paper='var(--paper)',bg='var(--bg)',surface='var(--surface)',accent='url(#focus)';
+  let svg='<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+esc(d.title)+'" viewBox="0 0 '+W+' '+H+'" font-family="Pretendard, Pretendard Variable, Noto Sans CJK KR, sans-serif"><defs><linearGradient id="focus" x1="0" y1=".7" x2="1" y2="0"><stop stop-color="var(--accent)"/><stop offset=".58" stop-color="var(--accent)"/><stop offset="1" stop-color="var(--accent-2)"/></linearGradient></defs>';
+  function rect(x,y,w,h,fill,rx=0){svg+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+rx+'" fill="'+fill+'"/>'}
+  function path(ds,fill,stroke='none',sw=0){svg+='<path d="'+ds+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+sw+'" stroke-linejoin="round" stroke-linecap="round"/>'}
+  function label(x,y,v,size,fill=ink,weight=600,anchor='start'){svg+='<text x="'+x+'" y="'+y+'" fill="'+fill+'" font-size="'+size+'" font-weight="'+weight+'" text-anchor="'+anchor+'">'+esc(v)+'</text>'}
+  rect(0,0,W,H,bg);
+  if(!bare){
+    label(m,small?23:46,d.kicker,small?18:17,muted);
+    const suffix=d.titleAccent&&d.title.endsWith(d.titleAccent)?d.titleAccent:'';
+    svg+='<text x="'+m+'" y="'+(small?64:114)+'" font-size="'+(small?31:52)+'" font-weight="800" xml:space="preserve"><tspan fill="'+muted+'">'+esc(d.title.slice(0,d.title.length-suffix.length))+'</tspan><tspan fill="'+ink+'">'+esc(suffix)+'</tspan></text>';
+    label(m,H-16,d.note,small?18:15,muted,500);
+  }
+  const n=d.states.length, inset=small?44:85, step=(width-2*inset)/(n-1);
+  const xs=d.states.map((_,i)=>m+inset+i*step);
+  const branch=xs[d.branchAt], rail=top+h*.29, loop=top+h*.77;
+  const cardW=Math.min(width*.44,small?245:366), cardH=h*.28;
+  const center=Math.max(m+cardW/2,Math.min(W-m-cardW/2,branch));
+  const arm=Math.min(step*.30,cardW*.28);
+  const left=Math.max(m+15,branch-arm),right=Math.min(W-m-15,branch+arm);
+  const station=small?10:14;
+  function arrow(x,y,angle,color){
+    svg+='<path d="M-7 -5 L1 0 L-7 5" transform="translate('+x+' '+y+') rotate('+angle+')" fill="none" stroke="'+color+'" stroke-width="3" stroke-linejoin="round"/>';
+  }
+  xs.slice(1).forEach((x,i)=>{
+    path('M'+(xs[i]+station)+' '+rail+' H'+(x-station-5),'none',muted,3);
+    arrow(x-station-5,rail,0,muted);
+    label((xs[i]+x)/2,rail-13,d.transitions[i],small?18:21,muted,550,'middle');
+  });
+  const roof=loop-cardH/2, joint=rail+station+14;
+  path('M'+branch+' '+rail+' V'+joint+' Q'+branch+' '+(joint+12)+' '+(branch-12)+' '+(joint+12)+' H'+(left+8)+' Q'+left+' '+(joint+12)+' '+left+' '+(joint+20)+' V'+(roof-4),'none',muted,3);
+  arrow(left,roof-4,90,muted);
+  path('M'+right+' '+roof+' V'+(joint+20)+' Q'+right+' '+(joint+12)+' '+(right-8)+' '+(joint+12)+' H'+(branch+13)+' Q'+(branch+5)+' '+(joint+12)+' '+(branch+5)+' '+joint+' V'+(rail+station+4),'none',ink,3);
+  arrow(branch+5,rail+station+4,-90,ink);
+  label(left-9,roof-12,d.outLabel,small?18:23,muted,600,left<125?'start':'end');
+  label(right+9,roof-12,d.backLabel,small?18:23,ink,650,right>W-125?'end':'start');
+  xs.forEach((x,i)=>{
+    svg+='<circle cx="'+x+'" cy="'+rail+'" r="'+station+'" fill="'+(i===n-1?ink:bg)+'" stroke="'+ink+'" stroke-width="4"/>';
+    label(x,rail-station-(small?30:44),d.states[i],small?29:43,ink,760,'middle');
+  });
+  rect(center-cardW/2,roof,cardW,cardH,'var(--accent-2)',cardH/2);
+  rect(center-cardW/2+4,roof+4,cardW-8,cardH-8,accent,cardH/2-4);
+  label(center,loop+(small?12:17),d.exception,small?36:52,paper,770,'middle');
+  return svg+'</svg>';
+}
+const root=document.documentElement, stage=document.querySelector('.stage');
+const query=new URLSearchParams(location.search);
+for(const key of ['embed','bare','static'])root.toggleAttribute('data-'+key,query.get(key)==='1');
+const defaults=JSON.parse(document.querySelector('#data').textContent);
+function render(){
+  let d=defaults;
+  try{const raw=new URLSearchParams(location.hash.slice(1)).get('data');if(raw)d={...defaults,...JSON.parse(raw)}}catch{}
+  const embed=root.hasAttribute('data-embed'), bare=root.hasAttribute('data-bare');
+  const W=embed?Math.max(640,Math.min(1280,innerWidth)):1280;
+  const scale=embed?innerWidth/W:Math.min(innerWidth/W,innerHeight/720);
+  const H=embed?innerHeight/scale:720;
+  stage.style.width=W*scale+'px';stage.style.height=H*scale+'px';
+  stage.replaceChildren(new DOMParser().parseFromString(diagram(d,W,H,bare),'image/svg+xml').documentElement);
+}
+render();addEventListener('resize',render);addEventListener('hashchange',render);
+})();
+</script>
+</body></html>

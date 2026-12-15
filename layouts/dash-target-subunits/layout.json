@@ -1,0 +1,21 @@
+{
+  "slug": "dash-target-subunits",
+  "ko": "대시보드 목표 대비 전체 + 하위 단위 줄",
+  "en": "Dashboard target vs plan with sub-unit row",
+  "oneLiner": "위 1줄은 전체의 누적 실적과 계획(전폭), 아래 1줄은 하위 단위 4곳을 같은 꼴 게이지로 나란히 둔 대시보드 배치(R4 E 꼴). 모자란 양이 가장 큰 1곳만 주인공.",
+  "slots": [
+    { "name": "title", "role": "글", "area": "1행, 왼쪽 3열 폭", "ratio": "924:58", "holds": "결론 문장 1줄 + 작은 머리 1줄", "pieces": [] },
+    { "name": "filter", "role": "글", "area": "1행, 오른쪽 열", "ratio": "301:58", "holds": "필터 칩 2-3개(기간, 범위, 단위)", "pieces": [] },
+    { "name": "total", "role": "보조", "area": "2행 전폭", "ratio": "1240:330", "holds": "전체의 누적 실적과 계획, 끝 시점 격차. 칸 제목 오른쪽에 계획 대비 %", "pieces": ["line-actual-vs-plan", "bullet-target-progress"] },
+    { "name": "sub-1", "role": "보조", "area": "3행, 1열", "ratio": "301:236", "holds": "하위 단위 1곳의 목표 대비 게이지. 칸 제목에 연 계획과 모자란 양", "pieces": ["gauge-arc-target"] },
+    { "name": "sub-2", "role": "보조", "area": "3행, 2열", "ratio": "301:236", "holds": "하위 단위 1곳. 예시에서는 이 칸이 주인공", "pieces": ["gauge-arc-target"] },
+    { "name": "sub-3", "role": "보조", "area": "3행, 3열", "ratio": "301:236", "holds": "하위 단위 1곳", "pieces": ["gauge-arc-target"] },
+    { "name": "sub-4", "role": "보조", "area": "3행, 4열", "ratio": "301:236", "holds": "하위 단위 1곳", "pieces": ["gauge-arc-target"] },
+    { "name": "foot", "role": "글", "area": "4행 전폭", "ratio": "1240:16", "holds": "누적·달성률 정의, 세로축 시작 각주 1줄", "pieces": [] }
+  ],
+  "useWhen": "발전소·부서·지점 4곳의 연 계획 대비 진척을 보이고, 전체 모자란 양이 어느 한 곳에 몰렸다는 것이 결론일 때 고름. 하위 칸은 모두 같은 조각, 주인공은 모자란 양이 가장 큰 1칸.",
+  "avoid": "하위 단위가 5곳 이상이면 칸이 300px 아래로 줄어 게이지 숫자가 작아지므로 dash-scorecard-rows를 씀. 목표가 없는 값이면 쓰지 않음. 하위 칸에 line-actual-vs-plan을 넣지 않음(300px 칸에서 격차 판 글이 빠져 빈 판만 남음).",
+  "slides": ["target-gap", "kpi-trend", "segment-compare"],
+  "routes": ["dashboard"],
+  "fitsFamilies": ["chart"]
+}

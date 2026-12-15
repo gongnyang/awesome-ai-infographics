@@ -1,0 +1,36 @@
+{
+  "slug": "journey-map",
+  "family": "infographic",
+  "kind": "사용자 여정도",
+  "ko": "단계 × 행동 + 점수 곡선",
+  "en": "Customer journey map with the deepest score dip enlarged into the focus",
+  "oneLiner": "위 띠에 단계 이름과 고객 행동을 늘어놓고 아래에 단계별 만족도를 잇는 곡선과 그 아래 면을 그린 여정도. 곡선이 가장 깊이 꺼진 단계의 점을 큰 강조 원으로 키워 그 안에 점수·단계 이름·불편 한 줄을 넣고, 그 단계 열은 옅은 면으로 머리까지 이어 줌",
+  "question": "과정·구조,일정",
+  "shape": "steps",
+  "answers": [
+    "과정·구조",
+    "일정"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "주석"
+  ],
+  "dataShape": "{kicker, title, titleEm, note, unit, scale: 만점(선택, 기본은 가장 높은 점수), focus, rows: [{label, score, action, pain}]} 2-8단계. action은 머리의 고객 행동(좁은 판에서는 숨김), pain은 강조 원 안 불편 한 줄. focus가 없으면 점수가 가장 낮은 단계",
+  "useWhen": "고객이 거치는 단계마다 조사한 만족도·감정 점수가 있고, 어느 단계에서 가장 크게 꺼지는지가 결론일 때. 점수는 조사 근거가 있을 때만",
+  "avoid": "점수 근거가 없는 여정(process-steps-linear), 단계별 소요 시간이 결론이면 process-one-manual, 9단계 이상",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ]
+}

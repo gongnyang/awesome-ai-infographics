@@ -1,0 +1,20 @@
+{
+  "slug": "before-after-steps",
+  "family": "diagram",
+  "kind": "전후 비교(before/after)",
+  "question": "편차,과정·구조",
+  "shape": "steps",
+  "ko": "위 줄 전 과정, 아래 줄 후 과정",
+  "en": "Before/after process rows with the vacated span accented",
+  "oneLiner": "바꾸기 전 단계를 위 줄, 바꾼 뒤 단계를 아래 줄에 화살 마디로 잇고 마디 폭을 걸린 시간에 비례시킨 뒤, 아래 줄에서 단계가 사라져 비어 버린 자리 전체를 키 큰 강조 면으로 세워 그 안에 바꾼 뒤 단계 수와 걸린 시간을 넣는 전후 과정 비교. 위 줄의 없앤 단계는 옅은 칠과 점선 윤곽",
+  "answers": ["편차", "과정·구조"],
+  "expression": ["한 곳 강조", "직접 라벨", "시간 비례 폭", "표식 안 숫자"],
+  "dataShape": "{kicker, title, titleEm, note, unit, beforeName, afterName, faceLabel, sub, before: [{label, value, cut}] 2-10행, after: [{label, value}] 1-6행}. value는 걸린 시간(unit이 '시간'이면 1 미만은 '30분'처럼, '분'이면 60 이상을 '1시간 10분'처럼 풀어 씀). cut: true면 바꾼 뒤 없어진 단계. faceLabel 기본 'n단계로 끝남', 강조 숫자는 after 합계. 위 줄이 좁으면 마디 안 글을 뺌",
+  "useWhen": "업무 절차를 고쳐 단계 수와 걸린 시간이 함께 줄었다는 것이 결론일 때",
+  "avoid": "화면 실물이 바뀐 것을 보일 때는 before-after-split, 한 줄 과정의 병목은 process-steps-linear, 단계가 늘었거나 바꾼 뒤가 더 길 때",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": { "type": "original", "from": "" },
+  "license": "MIT",
+  "credits": []
+}

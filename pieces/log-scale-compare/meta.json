@@ -1,0 +1,37 @@
+{
+  "slug": "log-scale-compare",
+  "family": "chart",
+  "kind": "선형축과 로그축 비교",
+  "ko": "선형축과 로그축 비교",
+  "en": "Linear and log scales",
+  "question": [
+    "추이"
+  ],
+  "answers": [
+    "추이"
+  ],
+  "shape": "series",
+  "useWhen": "규모가 다른 세 계열의 증가 배율을 읽을 때",
+  "avoid": "0이나 음수가 포함될 때",
+  "oneLiner": "규모가 다른 세 계열의 증가 배율을 읽을 때",
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "expression": [
+    "한 곳 강조",
+    "직접 라벨"
+  ],
+  "dataShape": "title, titleEm, kicker, note, focus, rows[{label,values}]",
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ],
+  "motion": "none",
+  "motionRef": []
+}

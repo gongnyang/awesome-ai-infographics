@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>statement-only</title>
+<style>
+  :root {
+    --bg: #F6F9FC;
+    --ink: #0A2540;
+    --muted: #5E6E84;
+    --label: #425466;
+    --accent: #111111;
+    --accent-2: #333333;
+    --panel: #FFFFFF;
+    --panel-shadow: 0 30px 60px -30px rgba(50, 50, 93, .22), 0 12px 24px -16px rgba(0, 0, 0, .10), 0 0 0 1px rgba(10, 37, 64, .05);
+    --line: 1px;
+    --font: "Pretendard Variable", "Pretendard", "Noto Sans CJK KR", system-ui, sans-serif;
+    --pad: 56px;
+    --gap: 24px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; overflow: hidden; background: #DFE6EF; }
+  body { font-family: var(--font); color: var(--ink); -webkit-font-smoothing: antialiased; font-feature-settings: "tnum"; }
+
+  /* stage: 1280x720 무대, 창에 비율 유지로 맞춤 */
+  .stage {
+    position: absolute; left: 50%; top: 50%;
+    width: 1280px; height: 720px; overflow: hidden;
+    transform: translate(-50%, -50%); transform-origin: 50% 50%;
+    background: var(--bg);
+  }
+
+  /* layout: 조합이 그대로 가져다 쓰는 grid 정의. 판 가운데 큰 문장이 주인공, 바로 아래 왼쪽 끝선에 근거 띠 1개 */
+  .stage {
+    display: grid; padding: 40px var(--pad) 28px;
+    grid-template-columns: 780px minmax(0, 1fr);
+    grid-template-rows: 24px minmax(0, 1fr) auto 40px 168px minmax(0, 1fr) 20px;
+    grid-template-areas:
+      "kicker    kicker"
+      ".         ."
+      "statement statement"
+      ".         ."
+      "proof     ."
+      ".         ."
+      "foot      foot";
+  }
+  [data-slot] { min-width: 0; min-height: 0; position: relative; }
+  [data-slot="kicker"] { grid-area: kicker; }
+  [data-slot="statement"] { grid-area: statement; }
+  [data-slot="proof"] { grid-area: proof; }
+  [data-slot="foot"] { grid-area: foot; }
+
+  /* 채운 화면: 해지 원인 주장 한 장 */
+  [data-slot="kicker"] { display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 600; color: var(--muted); }
+  [data-slot="kicker"] i { width: 12px; height: 12px; border-radius: 3px; flex: none;
+    background: linear-gradient(135deg, var(--accent), #222222 55%, var(--accent-2)); }
+  [data-slot="statement"] h2 { font-size: 72px; line-height: 1.12; font-weight: 700; letter-spacing: -0.04em; color: var(--ink); word-break: keep-all; }
+  [data-slot="statement"] p { margin-top: 18px; font-size: 40px; line-height: 1.25; font-weight: 300; letter-spacing: -0.025em; color: var(--muted); word-break: keep-all; }
+  [data-slot="proof"] { background: var(--panel); border-radius: 12px; box-shadow: var(--panel-shadow); overflow: hidden; display: flex; }
+  [data-slot="proof"] iframe { flex: 1; width: 100%; min-height: 0; border: 0; display: block; }
+  [data-slot="foot"] { align-self: end; font-size: 14px; line-height: 1.35; color: var(--muted); }
+
+  /* placeholder: ?slots=1 일 때 칸 이름·비율·들어갈 것을 보임. 조합은 이 절을 가져가지 않음 */
+  .ph { display: none; }
+  html.slots [data-slot] > :not(.ph) { visibility: hidden; }
+  html.slots [data-slot] { outline: var(--line) dashed color-mix(in srgb, var(--muted) 70%, var(--bg)); outline-offset: -1px; background: transparent; box-shadow: none; }
+  html.slots [data-slot][data-role="주인공"] { outline: 2px solid var(--accent); background: color-mix(in srgb, var(--accent) 8%, var(--bg)); }
+  html.slots .ph { position: absolute; left: 12px; top: 10px; display: flex; gap: 10px; font-size: 12px; color: var(--muted); }
+  .ph b, .ph span { font-size: 12px !important; font-weight: 400 !important; color: var(--muted) !important; }
+  .ph b { font-weight: 700 !important; color: var(--ink) !important; }
+</style>
+</head>
+<body>
+<main class="stage" data-layout="statement-only">
+  <div data-slot="kicker" data-role="글">
+    <i></i><span data-k="kicker"></span>
+    <span class="ph"><b>kicker</b><span>글 · 1168:24</span><span>구간 이름 한 줄</span></span>
+  </div>
+  <div data-slot="statement" data-role="주인공">
+    <h2 data-k="s-1"></h2>
+    <p data-k="s-2"></p>
+    <span class="ph"><b>statement</b><span>주인공 · 1168:225</span><span>결론 문장 1줄(판에서 가장 큰 글) + 풀이 1줄. 숫자는 근거 띠로 미룸</span></span>
+  </div>
+  <div data-slot="proof" data-role="보조">
+    <div data-fill="proof"></div>
+    <span class="ph"><b>proof</b><span>보조 · 780:168</span><span>문장을 받치는 숫자 1개 또는 작은 그림 1개</span></span>
+  </div>
+  <p data-slot="foot" data-role="글">
+    <span data-k="foot"></span>
+    <span class="ph"><b>foot</b><span>글 · 1168:20</span><span>정의 · 출처 각주</span></span>
+  </p>
+</main>
+
+<!-- 데이터는 이 블록 한 곳. top 이 문장에 이름을 올리는 사유 수, 근거 띠 숫자는 아래 스크립트가 계산함 -->
+<script type="application/json" id="data">
+{
+  "company": "가상 구독 서비스",
+  "section": "원인",
+  "theme": "fintech",
+  "pieceTokens": { "--bg": "#FFFFFF" },
+  "quarter": "3분기",
+  "churn": 9.5,
+  "churnReasons": [
+    { "label": "요금 인상 부담", "value": 4.1 },
+    { "label": "이용 빈도 감소", "value": 2.2 },
+    { "label": "결제 실패", "value": 1.2 },
+    { "label": "경쟁사 이동", "value": 0.9 },
+    { "label": "콘텐츠 부족", "value": 0.7 },
+    { "label": "기타", "value": 0.4 }
+  ],
+  "top": 3
+}
+</script>
+<script>
+(() => {
+  const D = JSON.parse(document.getElementById('data').textContent);
+  const q = new URLSearchParams(location.search);
+  if (q.get('slots') === '1') document.documentElement.classList.add('slots');
+  const still = q.get('static') !== '0';
+  const r1 = (v) => Math.round(v * 10) / 10;
+  const err = (m) => console.error('데이터 불일치: ' + m);
+  const put = (k, t) => document.querySelectorAll('[data-k="' + k + '"]').forEach((e) => { e.textContent = t; });
+  const R = D.churnReasons;
+  if (Math.abs(r1(R.reduce((a, r) => a + r.value, 0)) - D.churn) > 0.01) err('해지 사유 합');
+  if (R.some((r, i) => i && r.value > R[i - 1].value)) err('사유가 큰 순서가 아님');
+  const head = R.slice(0, D.top), headSum = r1(head.reduce((a, r) => a + r.value, 0));
+  const rest = r1(D.churn - headSum);
+
+  put('kicker', D.company + ' · ' + D.section);
+  put('s-1', D.quarter + ' 해지는 세 사유에 몰림');
+  put('s-2', head.map((r) => r.label).join(', '));
+  if (D.top !== 3) err('문장의 세 사유와 top 이 다름');
+  put('foot', '예시 데이터, ' + D.company + '. 해지 사유는 해지 화면 선택 문항, 1명 1사유. 그 밖 ' + (R.length - D.top) + '사유는 ' + R.slice(D.top).map((r) => r.label).join(', ') + '.');
+
+  const frame = (slot, slug, body, calm) => {
+    const f = document.createElement('iframe');
+    f.title = slug;
+    const data = Object.assign({ tokens: D.pieceTokens }, body);
+    f.src = '../../pieces/' + slug + '/index.html?embed=1&bare=1' + (still ? '&static=1' : '') + '&theme=' + D.theme +
+      (calm ? '&calm=1' : '') + '#data=' + encodeURIComponent(JSON.stringify(data));
+    document.querySelector('[data-fill="' + slot + '"]').replaceWith(f);
+  };
+  frame('proof', 'segmented-share-bar', {
+    unit: '만 명', focus: 0, sub: D.quarter + ' 해지 ' + D.churn + '만 명 중 ' + headSum + '만 명',
+    rows: [
+      { label: '세 사유 합', value: headSum },
+      { label: '그 밖 ' + (R.length - D.top) + '사유', value: rest },
+    ],
+  });
+})();
+</script>
+<script>
+  // 무대 1280x720을 창에 맞춰 비율 유지로 늘림
+  (() => {
+    const stage = document.querySelector('.stage');
+    function fit() {
+      const s = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+      stage.style.transform = 'translate(-50%, -50%) scale(' + s + ')';
+    }
+    window.addEventListener('resize', fit);
+    fit();
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>과장급이 사원보다 많은 허리 두꺼운 직급 구조</title>
+<style>
+:root {
+  --bg:#FFFFFF; --ink:#0D0D0F; --accent:#FFD60A; --accent-2:#1F4FD8;
+  --muted:#59595d; --surface:color-mix(in srgb,var(--ink) 7%,var(--bg)); --line:1px;
+  --font:Pretendard,"Pretendard Variable","Noto Sans CJK KR",system-ui,sans-serif;
+}
+* { box-sizing:border-box }
+html, body { margin:0; height:100%; background:var(--bg); color:var(--ink); overflow:hidden }
+body { display:grid; place-items:center; font-family:var(--font) }
+.stage { width:min(100vw,177.77778vh); aspect-ratio:16/9 }
+[data-embed] .stage { width:100vw; height:100vh; aspect-ratio:auto }
+svg { display:block; width:100%; height:100%; overflow:hidden }
+text { font-family:var(--font); letter-spacing:-.035em; font-variant-numeric:lining-nums }
+</style>
+<script data-tokens-override>
+/* #data= 안의 tokens 객체({"--accent":"#..."})를 :root에 덮어씀. 조합·예시가 조각 색을 한 체계로 맞출 때 씀 */
+(function(){function apply(){try{var m=location.hash.match(/(?:^#|&)data=([^&]*)/);if(!m)return;var d=JSON.parse(decodeURIComponent(m[1]));var t=d&&d.tokens;if(!t||typeof t!=="object")return;var s=document.documentElement.style;Object.keys(t).forEach(function(k){if(/^--[a-z0-9-]+$/.test(k))s.setProperty(k,String(t[k]));});}catch(e){}}apply();addEventListener("hashchange",apply);})();
+</script>
+</head>
+<body>
+<main class="stage"><svg role="img" aria-labelledby="heading summary"><title id="heading"></title><desc id="summary"></desc><g id="art"></g></svg></main>
+<script type="application/json" id="data">
+{
+  "kicker": "인사  /  직급별 인원",
+  "title": "과장급이 사원보다 많은 허리 두꺼운 직급 구조",
+  "note": "위에서부터 높은 직급 · 층 너비는 인원에 비례 · 가상 회사 예시 데이터",
+  "unit": "명",
+  "rows": [
+    {"label": "임원", "value": 8},
+    {"label": "부장", "value": 24},
+    {"label": "차장", "value": 46},
+    {"label": "과장", "value": 71, "focus": true},
+    {"label": "사원", "value": 52, "compare": true}
+  ]
+}
+</script>
+<script>
+(() => {
+  const root = document.documentElement;
+  const options = new URLSearchParams(location.search);
+  for (const key of ['embed','bare','static']) root.toggleAttribute('data-' + key, options.get(key) === '1');
+  const svg = document.querySelector('svg');
+  const art = document.querySelector('#art');
+  const defaults = JSON.parse(document.querySelector('#data').textContent);
+  function element(tag, attrs, container = art) {
+    const node = document.createElementNS(svg.namespaceURI, tag);
+    for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+    container.append(node);
+    return node;
+  }
+  function lettering(x, y, content, size, weight, fill, maxWidth) {
+    const node = element('text', {x, y, 'font-size':size, 'font-weight':weight, fill});
+    node.textContent = content;
+    if (maxWidth) {
+      const measured = node.getComputedTextLength();
+      if (measured > maxWidth) node.setAttribute('font-size', size * maxWidth / measured);
+    }
+    return node;
+  }
+  // 숫자 + 단위 한 덩어리. anchor 'end'면 right 끝에 맞춤. 폭을 돌려줌
+  function amount(x, base, digits, unit, size, fill, anchor) {
+    const group = element('g', {});
+    const figure = element('text', {x:0, y:base, 'font-size':size, 'font-weight':900, fill, 'letter-spacing':'-.05em'}, group);
+    figure.textContent = digits;
+    const fw = figure.getComputedTextLength();
+    const unitSize = Math.max(size * .34, 18);
+    const tail = element('text', {x:fw + size*.05, y:base, 'font-size':unitSize, 'font-weight':800, fill}, group);
+    tail.textContent = unit;
+    const total = fw + size*.05 + tail.getComputedTextLength();
+    group.setAttribute('transform', 'translate(' + (anchor === 'end' ? x - total : x) + ' 0)');
+    return total;
+  }
+  function measure(content, size, weight) {
+    const probe = lettering(0, -999, content, size, weight, 'none');
+    const width = probe.getComputedTextLength();
+    probe.remove();
+    return width;
+  }
+  function draw() {
+    const data = {...defaults};
+    try {
+      const encoded = location.hash.match(/(?:^#|&)data=([^&]*)/);
+      if (encoded) Object.assign(data, JSON.parse(decodeURIComponent(encoded[1])));
+    } catch {}
+    const embed = root.hasAttribute('data-embed');
+    const bare = root.hasAttribute('data-bare');
+    const w = embed ? Math.min(1280, Math.max(640, innerWidth)) : 1280;
+    const h = embed ? innerHeight * w / innerWidth : 720;
+    const small = w < 900;
+    const inset = small ? 24 : 44;
+    const y0 = bare ? 0 : small ? 100 : 139;
+    const end = bare ? h : h - (small ? 38 : 45);
+    svg.setAttribute('viewBox', [0, 0, w, h].join(' '));
+    art.replaceChildren();
+    document.title = document.querySelector('#heading').textContent = data.title;
+    if (!bare) {
+      lettering(inset, small ? 31 : 43, data.kicker, small ? 18 : 19, 650, 'var(--muted)', w-2*inset);
+      lettering(inset, small ? 79 : 105, data.title, small ? 35 : 53, 850, 'var(--ink)', w-2*inset);
+    }
+
+    // 층: 높이는 모두 같고 너비만 인원에 비례(넓이 = 인원). 가장 많은 층이 판 전체 폭
+    const rows = data.rows;
+    const most = Math.max(...rows.map(row => row.value));
+    const total = rows.reduce((sum, row) => sum + row.value, 0);
+    const gap = small ? 5 : 6;
+    const layer = (end - y0 - gap*(rows.length - 1)) / rows.length;
+    const center = w / 2;
+    const pad = small ? 14 : 24;
+    const nameSize = small ? 22 : 30;
+    const countSize = Math.min(layer * .62, small ? 40 : 56);
+    const focusSize = (layer - (small ? 12 : 18)) / .74;
+
+    rows.forEach((row, i) => {
+      const span = w * row.value / most;
+      const x0 = center - span/2;
+      const yy = y0 + i*(layer + gap);
+      const face = row.focus ? 'var(--accent)' : row.compare ? 'var(--accent-2)' : 'var(--ink)';
+      const ink = row.focus ? 'var(--ink)' : 'var(--bg)';
+      element('rect', {x:x0, y:yy, width:span, height:layer, fill:face});
+      const digits = row.value.toLocaleString('ko-KR');
+      const room = span - 2*pad;
+
+      if (row.focus) {
+        // 이름·몫은 왼쪽, 큰 인원은 오른쪽 끝. 층 높이를 거의 다 씀
+        const base = yy + layer - (small ? 6 : 9);
+        const share = +(100 * row.value / total).toFixed(1);
+        lettering(x0+pad, yy + layer/2 - 2, row.label, nameSize + (small ? 4 : 8), 850, ink, room*.4);
+        lettering(x0+pad, yy + layer/2 + (small ? 24 : 32), '전체의 ' + share + '%', small ? 18 : 22, 650, ink, room*.4);
+        const per = measure(digits, 100, 900) / 100;
+        const size = Math.min(focusSize, room * .5 / (per + .4));
+        amount(x0 + span - pad, base, digits, data.unit, size, ink, 'end');
+        return;
+      }
+      // 일반 층: 이름 왼쪽, 인원 오른쪽. 좁으면 가운데 한 줄, 더 좁으면 이름 위·인원 아래로 쌓음
+      const mid = yy + layer/2;
+      const amountW = size => {
+        const unitSize = Math.max(size * .34, 18);
+        return measure(digits, size, 900) * .985 + size*.05 + measure(data.unit, unitSize, 800);
+      };
+      const nameW = measure(row.label, nameSize, 800);
+      const countW = amountW(countSize);
+      const inner = span - (small ? 12 : 20);
+      if (room > (nameW + countW) * 1.6) {
+        lettering(x0+pad, mid + nameSize*.36, row.label, nameSize, 800, ink);
+        amount(x0 + span - pad, mid + countSize*.36, digits, data.unit, countSize, ink, 'end');
+      } else if (inner >= nameW + 10 + countW) {
+        const start = center - (nameW + 10 + countW) / 2;
+        lettering(start, mid + nameSize*.36, row.label, nameSize, 800, ink);
+        amount(start + nameW + 10, mid + countSize*.36, digits, data.unit, countSize, ink, 'start');
+      } else {
+        const ns = Math.max(18, Math.min(nameSize, layer * .24));
+        let cs = Math.min(countSize, layer * .42);
+        while (cs > 20 && amountW(cs) > inner) cs -= 1;
+        const nw = measure(row.label, ns, 800);
+        const cw = amountW(cs);
+        const stackTop = mid - (ns*.74 + 8 + cs*.74) / 2;
+        lettering(center - nw/2, stackTop + ns*.74, row.label, ns, 800, ink, inner);
+        amount(center - cw/2, stackTop + ns*.74 + 8 + cs*.74, digits, data.unit, cs, ink, 'start');
+      }
+    });
+    if (!bare) {
+      element('rect', {x:0, y:end, width:w, height:h-end, fill:'var(--bg)'});
+      lettering(inset, h-14, data.note, small ? 18 : 15, 500, 'var(--muted)', w-2*inset);
+    }
+    document.querySelector('#summary').textContent = [...art.querySelectorAll('text')].map(el => el.textContent).join(' · ');
+  }
+  addEventListener('resize', draw);
+  addEventListener('hashchange', draw);
+  draw();
+})();
+</script>
+</body>
+</html>

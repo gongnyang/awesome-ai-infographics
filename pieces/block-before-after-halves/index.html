@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>콜센터 평균 대기 시간이 4분의 1로 줄어듦</title>
+<style>
+:root {
+  --bg:#FFFFFF; --ink:#0D0D0F; --accent:#FFD60A; --accent-2:#1F4FD8;
+  --muted:#59595d; --surface:color-mix(in srgb,var(--ink) 7%,var(--bg)); --line:1px;
+  --font:Pretendard,"Pretendard Variable","Noto Sans CJK KR",system-ui,sans-serif;
+}
+* { box-sizing:border-box }
+html, body { margin:0; height:100%; background:var(--bg); color:var(--ink); overflow:hidden }
+body { display:grid; place-items:center; font-family:var(--font) }
+.stage { width:min(100vw,177.77778vh); aspect-ratio:16/9 }
+[data-embed] .stage { width:100vw; height:100vh; aspect-ratio:auto }
+svg { display:block; width:100%; height:100%; overflow:hidden }
+text { font-family:var(--font); letter-spacing:-.035em; font-variant-numeric:lining-nums }
+</style>
+<script data-tokens-override>
+/* #data= 안의 tokens 객체({"--accent":"#..."})를 :root에 덮어씀. 조합·예시가 조각 색을 한 체계로 맞출 때 씀 */
+(function(){function apply(){try{var m=location.hash.match(/(?:^#|&)data=([^&]*)/);if(!m)return;var d=JSON.parse(decodeURIComponent(m[1]));var t=d&&d.tokens;if(!t||typeof t!=="object")return;var s=document.documentElement.style;Object.keys(t).forEach(function(k){if(/^--[a-z0-9-]+$/.test(k))s.setProperty(k,String(t[k]));});}catch(e){}}apply();addEventListener("hashchange",apply);})();
+</script>
+</head>
+<body>
+<main class="stage"><svg role="img" aria-labelledby="heading summary"><title id="heading"></title><desc id="summary"></desc><g id="art"></g></svg></main>
+<script type="application/json" id="data">
+{
+  "kicker": "고객센터  /  상담 연결 대기 시간",
+  "title": "콜센터 평균 대기 시간이 4분의 1로 줄어듦",
+  "note": "전화 한 통이 상담원에 연결되기까지 걸린 평균 시간 · 가상 콜센터 예시 데이터",
+  "unit": "분",
+  "before": { "label": "이전", "caption": "평균 대기", "value": 12 },
+  "after": { "label": "지금", "caption": "평균 대기", "value": 3 }
+}
+</script>
+<script>
+(() => {
+  const root = document.documentElement;
+  const options = new URLSearchParams(location.search);
+  for (const key of ['embed','bare','static']) root.toggleAttribute('data-' + key, options.get(key) === '1');
+  const svg = document.querySelector('svg');
+  const art = document.querySelector('#art');
+  const defaults = JSON.parse(document.querySelector('#data').textContent);
+  function element(tag, attrs, container = art) {
+    const node = document.createElementNS(svg.namespaceURI, tag);
+    for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+    container.append(node);
+    return node;
+  }
+  function polygon(points, color) {
+    return element('polygon', {points: points.map(p => p.join(',')).join(' '), fill:'var(--' + color + ')'});
+  }
+  function lettering(x, y, content, size, weight, color, maxWidth) {
+    const node = element('text', {x, y, 'font-size':size, 'font-weight':weight, fill:'var(--' + color + ')'});
+    node.textContent = content;
+    const measured = node.getComputedTextLength();
+    if (maxWidth && measured > maxWidth) node.setAttribute('font-size', size * maxWidth / measured);
+    return node;
+  }
+  function format(value) { return Number(value).toLocaleString('ko-KR'); }
+
+  // 큰 숫자 + 단위 한 덩어리. 주어진 폭·높이 안에 들어가게 크기를 정함(숫자 글자 높이 약 0.73em)
+  function figure(x, baseline, value, unit, room, maxSize, color, weight) {
+    let size = maxSize;
+    const digits = lettering(x, baseline, value, size, weight, color);
+    const suffix = lettering(0, baseline, unit, size * .21, 800, color);
+    const total = () => digits.getComputedTextLength() + size * .05 + suffix.getComputedTextLength();
+    const widthNow = total();
+    if (widthNow > room) {
+      size = size * room / widthNow;
+      digits.setAttribute('font-size', size);
+      suffix.setAttribute('font-size', size * .21);
+    }
+    suffix.setAttribute('x', x + digits.getComputedTextLength() + size * .05);
+    return size;
+  }
+
+  function draw() {
+    const data = {...defaults};
+    try {
+      const encoded = location.hash.match(/(?:^#|&)data=([^&]*)/);
+      if (encoded) Object.assign(data, JSON.parse(decodeURIComponent(encoded[1])));
+    } catch {}
+    const embed = root.hasAttribute('data-embed');
+    const bare = root.hasAttribute('data-bare');
+    const w = embed ? Math.min(1280, Math.max(640, innerWidth)) : 1280;
+    const h = embed ? innerHeight * w / innerWidth : 720;
+    const small = w < 900;
+    const inset = small ? 24 : 44;
+    const y0 = bare ? 0 : small ? 100 : 139;
+    const end = bare ? h : h - (small ? 38 : 45);
+    const height = end - y0;
+    svg.setAttribute('viewBox', [0, 0, w, h].join(' '));
+    art.replaceChildren();
+    document.title = document.querySelector('#heading').textContent = data.title;
+    if (!bare) {
+      lettering(inset, small ? 31 : 43, data.kicker, small ? 18 : 19, 650, 'muted', w-2*inset);
+      lettering(inset, small ? 79 : 105, data.title, small ? 35 : 53, 850, 'ink', w-2*inset);
+    }
+
+    // 비스듬한 이음매: 위는 오른쪽, 아래는 왼쪽. 아래가 넓은 '후' 판에 거대한 숫자가 앉음
+    const seamTop = w * .47, seamBottom = w * .39;
+    const seamAt = y => seamTop + (seamBottom - seamTop) * (y - y0) / height;
+    polygon([[0,y0],[seamTop,y0],[seamBottom,end],[0,end]], 'ink');
+    polygon([[seamTop,y0],[w,y0],[w,end],[seamBottom,end]], 'accent');
+
+    const pad = small ? 22 : 34;
+    const labelSize = small ? 26 : 35;
+    const captionSize = small ? 18 : 22;
+    const labelY = y0 + pad + labelSize * .78;
+    const captionY = labelY + captionSize + (small ? 6 : 10);
+    const unit = data.unit || '';
+
+    // 전 반 판
+    lettering(pad, labelY, data.before.label, labelSize, 800, 'bg', seamTop - 2*pad);
+    lettering(pad, captionY, data.before.caption, captionSize, 550, 'bg', seamTop - 2*pad);
+    const beforeRoom = seamBottom - 2*pad;
+    const beforeMax = Math.min(height * .42, (end - captionY - pad) / .78);
+    figure(pad, end - pad, format(data.before.value), unit, beforeRoom, beforeMax, 'bg', 850);
+
+    // 후 반 판: 숫자가 판 높이를 거의 다 씀
+    const afterLeft = seamTop + pad * .6;
+    lettering(afterLeft, labelY, data.after.label, labelSize, 800, 'ink', w - afterLeft - pad);
+    lettering(afterLeft, captionY, data.after.caption, captionSize, 550, 'ink', w - afterLeft - pad);
+    const numberTopRoom = captionY + (small ? 14 : 22);
+    const afterBase = end - pad * .9;
+    const afterMax = (afterBase - numberTopRoom) / .76;
+    const glyphTop = afterBase - afterMax * .76;
+    const afterX = seamAt(glyphTop) + pad;
+    const size = figure(afterX, afterBase, format(data.after.value), unit, w - afterX - pad, afterMax, 'ink', 900);
+    // 폭에 걸려 작아졌으면 이음매 쪽으로 다시 붙임
+    const realTop = afterBase - size * .76;
+    const shift = (seamAt(realTop) + pad) - afterX;
+    if (shift < -1) for (const node of [...art.querySelectorAll('text')].slice(-2)) node.setAttribute('x', +node.getAttribute('x') + shift);
+
+    if (!bare) lettering(inset, h-14, data.note, small ? 18 : 15, 500, 'muted', w-2*inset);
+    document.querySelector('#summary').textContent = [...art.querySelectorAll('text')].map(el => el.textContent).join(' · ');
+  }
+  addEventListener('resize', draw);
+  addEventListener('hashchange', draw);
+  draw();
+})();
+</script>
+</body>
+</html>

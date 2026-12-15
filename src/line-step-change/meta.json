@@ -1,0 +1,20 @@
+{
+  "slug": "line-step-change",
+  "family": "chart",
+  "kind": "선",
+  "question": "추이",
+  "shape": "time-series",
+  "ko": "바뀐 시점마다 꺾이는 계단 선",
+  "en": "Step line with the largest step highlighted",
+  "oneLiner": "값이 바뀐 날부터 다음 변경 전까지 같은 높이의 칸을 깔고 계단 선으로 이은 뒤 가장 큰 계단 한 칸의 바뀐 몫(직전 값과 새 값 사이)을 강조 면으로 세워 윗칸 왼쪽 끝에 새 값을 넣는 계단 선 차트. 칸마다 바뀐 까닭과 값을 칸 안에",
+  "answers": ["추이"],
+  "expression": ["주석", "끝점 라벨", "한 곳 강조", "달 간격 칸"],
+  "dataShape": "{kicker, title, titleEm, note, unit, format, end, focus, rows: [{label: 'YYYY-MM'(바뀐 달), value, text(바뀐 까닭)}]} 1-12행. end: 마지막 단가가 이어진 끝 달('YYYY-MM', 없으면 평균 간격만큼). label을 달로 못 읽으면 같은 간격. 강조는 focus(label|번호), 없으면 직전 값과 차이가 가장 큰 변경",
+  "useWhen": "바뀌기 전까지 그대로인 값(요금, 단가, 정책, 정원)의 변경 이력에서 가장 큰 변경 한 번이 결론일 때",
+  "avoid": "값이 매 기간 바뀌는 연속 지표(line-annotated-event), 변경 13번 이상",
+  "motion": "등장",
+  "motionRef": ["line-draw"],
+  "origin": { "type": "original", "from": "" },
+  "license": "MIT",
+  "credits": []
+}

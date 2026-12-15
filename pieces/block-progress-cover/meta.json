@@ -1,0 +1,33 @@
+{
+  "slug": "block-progress-cover",
+  "id": "P133",
+  "ko": "기간 경과 띠 위 진척 띠",
+  "en": "Progress band over elapsed-time band",
+  "kind": "불릿",
+  "answers": [
+    "일정",
+    "편차"
+  ],
+  "expression": [
+    "큰 숫자"
+  ],
+  "shape": "single",
+  "domain": "project",
+  "focus_device": "경과 띠보다 짧은 노랑 진척 띠",
+  "dataShape": "{title,kicker,note,elapsed:{label,value},progress:{label,value},remainLabel,gapLabel} · value는 0~100 백분율",
+  "oneLiner": "판 높이를 사업 기간으로 두고 지난 기간 파랑 위에 더 낮은 노랑 진척 띠를 세워 일정 대비 뒤처진 폭을 보인다.",
+  "useWhen": "경과율과 진척률 두 값으로 일정 대비 지연이나 앞섬을 한 장에 보일 때",
+  "avoid": "금액 목표 하나의 달성률이면 block-target-fill, 항목이 여럿이면 막대 비교 조각",
+  "track": "block",
+  "family": "chart",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "question": "일정,편차",
+  "themes": []
+}

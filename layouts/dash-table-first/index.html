@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dash-table-first</title>
+<style>
+  /* 색: kit/themes/plain.css 값 그대로 */
+  :root {
+    --bg: #F4F5F7;
+    --panel: #FFFFFF;
+    --ink: #111318;
+    --muted: #8A9099;
+    --label: #5A606B;
+    --accent: #2448F5;
+    --accent-2: #2448F5;
+    --line: 1px;
+    --font: "Pretendard", "Pretendard Variable", system-ui, sans-serif;
+    --pad: 20px;
+    --gap: 12px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; overflow: hidden; background: var(--bg); }
+  body { font-family: var(--font); color: var(--ink); -webkit-font-smoothing: antialiased; }
+
+  /* stage: 1280x720 무대, 창에 비율 유지로 맞춤 */
+  .stage {
+    position: absolute; left: 50%; top: 50%;
+    width: 1280px; height: 720px;
+    transform: translate(-50%, -50%); transform-origin: 50% 50%;
+    background: var(--bg);
+  }
+
+  /* layout: 조합이 그대로 가져다 쓰는 grid 정의. 제목 / 전폭 필터 줄 / 넓은 표(주인공) | 고른 줄 상세 2칸 */
+  .stage {
+    display: grid; padding: var(--pad) 20px 14px; gap: var(--gap);
+    grid-template-columns: minmax(0, 1fr) 420px;
+    grid-template-rows: 52px 34px minmax(0, 1fr) minmax(0, 1fr) 16px;
+    grid-template-areas:
+      "title title"
+      "filter filter"
+      "table detail-1"
+      "table detail-2"
+      "foot foot";
+  }
+  [data-slot] { min-width: 0; min-height: 0; }
+  [data-slot="title"] { grid-area: title; }
+  [data-slot="filter"] { grid-area: filter; }
+  [data-slot="table"] { grid-area: table; }
+  [data-slot="detail-1"] { grid-area: detail-1; }
+  [data-slot="detail-2"] { grid-area: detail-2; }
+  [data-slot="foot"] { grid-area: foot; }
+
+  /* 제목 줄: 결론 문장 */
+  [data-slot="title"] { display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; }
+  .kicker { font-size: 13px; font-weight: 500; color: var(--muted); }
+  h1 { font-size: 25px; line-height: 1.2; letter-spacing: -0.025em; font-weight: 700; white-space: nowrap; }
+
+  /* 필터 줄: 왼쪽 거르기 칩, 오른쪽 고른 줄 */
+  [data-slot="filter"] { display: flex; align-items: center; gap: 8px; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border-radius: 6px;
+    background: var(--panel); box-shadow: 0 0 0 1px rgba(17, 19, 24, .12); font-size: 13px; color: var(--label); white-space: nowrap; }
+  .chip b { font-weight: 600; color: var(--ink); }
+  .chip.on { background: var(--ink); box-shadow: none; color: rgba(255, 255, 255, .7); }
+  .chip.on b { color: #FFFFFF; }
+  .chip.pick { margin-left: auto; background: transparent; box-shadow: 0 0 0 1.5px var(--accent); color: var(--accent); }
+  .chip.pick b { color: var(--accent); }
+
+  /* 칸: 흰 판 + 칸 제목 + 조각 */
+  .cell { background: var(--panel); border-radius: 8px; box-shadow: 0 0 0 1px rgba(17, 19, 24, .06);
+    display: flex; flex-direction: column; padding: 12px 4px 4px; }
+  .cell h2 { padding: 0 12px; font-size: 13px; font-weight: 400; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cell h2 b { font-size: 14px; font-weight: 700; color: var(--ink); margin-right: 6px; }
+  .cell[data-role="주인공"] { box-shadow: 0 0 0 2px var(--accent); }
+  .cell[data-role="주인공"] h2 b { color: var(--accent); font-size: 15px; }
+  [data-slot="table"] { padding: 14px 8px 8px; }
+  iframe { flex: 1; width: 100%; min-height: 0; border: 0; display: block; background: transparent; }
+
+  [data-slot="foot"] { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+</style>
+</head>
+<body>
+<main class="stage" data-layout="dash-table-first">
+  <header data-slot="title" data-role="글">
+    <p class="kicker" id="kicker"></p>
+    <h1 id="title"></h1>
+  </header>
+  <nav data-slot="filter" data-role="글" id="filters" aria-label="필터"></nav>
+  <section data-slot="table" data-role="주인공" class="cell"><h2 data-label="table"></h2><iframe data-piece="table" title="호텔별 월 객실 점유율 표"></iframe></section>
+  <section data-slot="detail-1" data-role="보조" class="cell"><h2 data-label="detail-1"></h2><iframe data-piece="detail-1" title="고른 호텔의 월별 점유율, 올해와 작년"></iframe></section>
+  <section data-slot="detail-2" data-role="보조" class="cell"><h2 data-label="detail-2"></h2><iframe data-piece="detail-2" title="고른 호텔의 11월 취소 사유"></iframe></section>
+  <footer data-slot="foot" data-role="글" id="foot"></footer>
+</main>
+
+<!-- 데이터는 이 블록 한 곳. 표의 11월 칸과 조각별 #data= 는 아래 스크립트가 여기서 계산해 만듦 -->
+<script type="application/json" id="data">
+{
+  "theme": "plain",
+  "kicker": "가상 비즈니스호텔 체인 객실팀, 2026년 11월 호텔별 객실 점유율",
+  "title": "8개 호텔 중 제주점만 점유율 목표 미달, 취소 사유 1위는 단체 예약",
+  "foot": "예시 데이터, 가상 비즈니스호텔 체인 8곳. 점유율 = 판매 객실 박 ÷ (객실 수 × 30일). 목표 75%. 취소는 11월 체크인 예정분 기준, 객실 박. 사유 단체 = 단체 예약 취소, 일정 = 고객 일정 변경, 가격 = 더 싼 숙소로 옮김.",
+  "filters": [["기간", "2026년 11월", true], ["지역", "전체 8곳"], ["객실", "전체 유형"], ["정렬", "객실 수"]],
+  "pickLabel": "고른 줄",
+  "target": 75,
+  "days": 30,
+  "months": ["1월", "2월", "3월", "4월", "5월", "6월", "7월", "8월", "9월", "10월", "11월", "12월"],
+  "hotels": {
+    "인천공항점": { "rooms": 260, "past": [82.0, 84.4, 83.1, 85.0, 86.2], "sold": 6780 },
+    "강남점":     { "rooms": 240, "past": [76.5, 77.8, 79.0, 80.2, 81.1], "sold": 5900 },
+    "명동점":     { "rooms": 220, "past": [78.2, 80.1, 82.4, 81.0, 83.5], "sold": 5520 },
+    "해운대점":   { "rooms": 200, "past": [84.0, 88.5, 90.2, 79.4, 77.6], "sold": 4580 },
+    "제주점":     { "rooms": 180, "past": [80.4, 86.1, 88.0, 74.2, 69.5], "sold": 3305 },
+    "대전점":     { "rooms": 150, "past": [75.2, 76.0, 77.1, 76.8, 77.9], "sold": 3470 },
+    "광주점":     { "rooms": 140, "past": [75.8, 76.4, 78.0, 77.2, 78.5], "sold": 3290 },
+    "여수점":     { "rooms": 120, "past": [79.0, 85.2, 87.4, 78.1, 76.0], "sold": 2760 }
+  },
+  "pick": "제주점",
+  "pickYear":  [72.0, 74.5, 76.8, 78.3, 79.0, 80.4, 86.1, 88.0, 74.2, 69.5, 61.2],
+  "pickPrev":  [70.1, 73.0, 75.2, 77.9, 78.5, 81.0, 87.2, 89.4, 80.5, 77.8, 74.6, 76.0],
+  "cancels": [
+    { "label": "단체", "value": 186, "compare": 64 },
+    { "label": "결항", "value": 92, "compare": 38 },
+    { "label": "일정", "value": 71, "compare": 66 },
+    { "label": "가격", "value": 44, "compare": 40 },
+    { "label": "기타", "value": 27, "compare": 25 }
+  ],
+  "cancelTotal": 420,
+  "tokens": { "--bg": "#FFFFFF", "--surface": "#FFFFFF", "--panel": "#FFFFFF", "--panel-shadow": "none" }
+}
+</script>
+<script>
+  (() => {
+    const D = JSON.parse(document.getElementById('data').textContent);
+    const sum = (a) => a.reduce((s, v) => s + v, 0);
+    const r1 = (v) => Math.round(v * 10) / 10;
+    const H = Object.entries(D.hotels).map(([label, h]) => ({ label, rooms: h.rooms, past: h.past, nov: r1(h.sold / (h.rooms * D.days) * 100) }));
+    const p = H.find((h) => h.label === D.pick);
+
+    // 숫자 맞춤: 11월 점유율 = 판매 ÷ (객실 × 30일), 목표 미달은 고른 호텔 1곳, 표의 6-11월 = 상세 그림의 6-11월,
+    // 취소 사유 합 = 취소 합계, 표 줄은 객실 수 순
+    const below = H.filter((h) => h.nov < D.target).map((h) => h.label);
+    [
+      ['목표 미달 호텔', below.join(','), D.pick],
+      ['표와 상세의 6-11월', p.past.concat([p.nov]).join(','), D.pickYear.slice(5).join(',')],
+      ['취소 사유 합', sum(D.cancels.map((c) => c.value)), D.cancelTotal],
+      ['객실 수 순', H.every((h, i) => i === 0 || H[i - 1].rooms >= h.rooms), true],
+    ].forEach(([n, a, b]) => { if (a !== b) console.error('데이터 불일치: ' + n + ' ' + a + ' != ' + b); });
+
+    // 제목 줄과 필터 줄
+    document.getElementById('kicker').textContent = D.kicker;
+    document.getElementById('title').textContent = D.title;
+    document.getElementById('foot').textContent = D.foot;
+    const nav = document.getElementById('filters');
+    D.filters.concat([[D.pickLabel, D.pick, false, 'pick']]).forEach(([k, v, on, extra]) => {
+      const c = document.createElement('span'); c.className = 'chip' + (on ? ' on' : '') + (extra ? ' ' + extra : '');
+      const b = document.createElement('b'); b.textContent = v;
+      c.append(document.createTextNode(k), b); nav.appendChild(c);
+    });
+
+    // 칸 제목
+    const labels = {
+      table: ['호텔별 객실 점유율', '6-11월, %, 점선은 목표 ' + D.target + '%'],
+      'detail-1': [D.pick + ' 월별 점유율', '%, 올해와 작년'],
+      'detail-2': [D.pick + ' 취소 사유', '11월, 객실 박, 눈금은 10월'],
+    };
+    Object.entries(labels).forEach(([k, [b, rest]]) => {
+      const h = document.querySelector('[data-label="' + k + '"]');
+      const t = document.createElement('b'); t.textContent = b; h.append(t, document.createTextNode(rest));
+    });
+
+    const pieces = {
+      table: ['spark-table-metrics', true, {
+        headers: ['호텔', '6-11월 점유율', '11월'], digits: 1, digitsFixed: true, focus: D.pick,
+        rows: H.map((h) => ({ label: h.label, values: h.past.concat([h.nov]), target: D.target, better: 'up', unit: '%' })),
+      }],
+      'detail-1': ['line-yoy-overlay', false, {
+        unit: '%', thisLabel: '2026', prevLabel: '2025',
+        rows: D.months.map((m, i) => ({ label: m, value: i < D.pickYear.length ? D.pickYear[i] : null, prev: D.pickPrev[i] })),
+      }],
+      'detail-2': ['bar-ranked-top-n', false, { unit: '박', focus: 'none', max: 240, compareLabel: '10월', rows: D.cancels }],
+    };
+
+    Object.entries(pieces).forEach(([slot, [slug, hero, body]]) => {
+      const data = Object.assign({ tokens: D.tokens }, body);
+      const q = 'embed=1&bare=1&static=1&theme=' + D.theme + (hero ? '' : '&calm=1');
+      document.querySelector('[data-piece="' + slot + '"]').src =
+        '../../pieces/' + slug + '/index.html?' + q + '#data=' + encodeURIComponent(JSON.stringify(data));
+    });
+
+    // 무대 1280x720을 창에 맞춰 비율 유지로 늘림
+    const stage = document.querySelector('.stage');
+    function fit() {
+      const s = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+      stage.style.transform = 'translate(-50%, -50%) scale(' + s + ')';
+    }
+    window.addEventListener('resize', fit);
+    fit();
+  })();
+</script>
+</body>
+</html>

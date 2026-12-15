@@ -1,0 +1,22 @@
+{
+  "kicker": "추출·변환·적재(ETL) 야간 작업 한 회차. 가상 쇼핑몰 데이터",
+  "title": "야간 데이터 적재를 붙잡고 있는 곳은 변환 단계",
+  "titleEm": "변환 단계",
+  "note": "단계 폭은 걸린 시간, 아래 흐름 굵기는 지나간 줄 수. 변환에서 중복·오류 줄을 걸러 줄 수가 줆. 예시 데이터(지어낸 수치)",
+  "unit": "줄",
+  "timeUnit": "분",
+  "sources": [
+    { "label": "주문 DB", "rows": 820000 },
+    { "label": "결제 API", "rows": 310000 },
+    { "label": "방문 로그", "rows": 120000 }
+  ],
+  "stages": [
+    { "label": "추출", "tag": "extract", "minutes": 6, "rows": 1250000 },
+    { "label": "변환", "tag": "transform", "minutes": 47, "rows": 960000 },
+    { "label": "적재", "tag": "load", "minutes": 9, "rows": 960000 }
+  ],
+  "targets": [
+    { "label": "분석용 창고", "tag": "warehouse", "rows": 960000 },
+    { "label": "매출 대시보드", "tag": "일별 요약", "rows": 1800 }
+  ]
+}

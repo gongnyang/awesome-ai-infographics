@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2x2로 고르고 추천</title>
+<style>
+  :root {
+    --bg: #191714;
+    --ink: #F2EEE8;
+    --muted: #8C857B;
+    --accent: #F5B83D;
+    --line: 1px;
+    --font: "Pretendard", "Pretendard Variable", system-ui, sans-serif;
+    --pad: 48px;
+    --gap: 24px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; overflow: hidden; background: var(--bg); }
+  body { font-family: var(--font); color: var(--ink); -webkit-font-smoothing: antialiased; word-break: keep-all; }
+
+  /* stage: 1280x720 무대, 창에 비율 유지로 맞춤 */
+  .stage {
+    position: absolute; left: 50%; top: 50%;
+    width: 1280px; height: 720px;
+    transform: translate(-50%, -50%); transform-origin: 50% 50%;
+    background: var(--bg);
+  }
+
+  /* layout: 조합이 그대로 가져다 쓰는 grid 정의 */
+  .stage {
+    display: grid; padding: var(--pad); gap: var(--gap);
+    grid-template-columns: 360px minmax(0, 1fr);
+    grid-template-rows: 56px minmax(0, 1fr) 20px;
+    grid-template-areas:
+      "title title"
+      "note hero"
+      "foot foot";
+  }
+  [data-slot] { min-width: 0; min-height: 0; }
+  [data-slot="title"] { grid-area: title; }
+  [data-slot="note"] { grid-area: note; }
+  [data-slot="hero"] { grid-area: hero; }
+  [data-slot="foot"] { grid-area: foot; }
+
+  /* recipe: 칸 안 글과 조각 */
+  [data-slot] iframe { display: block; width: 100%; height: 100%; border: 0; background: transparent; }
+  [data-slot="title"] { display: flex; align-items: center; }
+  [data-slot="title"] h1 { font-size: 30px; font-weight: 700; line-height: 1.25; letter-spacing: -0.015em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  [data-slot="foot"] { font-size: 14px; line-height: 20px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  [data-slot="note"] { display: flex; flex-direction: column; justify-content: center; gap: 32px; }
+  .lead { font-size: 28px; font-weight: 700; line-height: 1.38; letter-spacing: -0.015em; }
+  .points { list-style: none; display: flex; flex-direction: column; gap: 24px; border-top: var(--line) solid color-mix(in srgb, var(--muted) 45%, var(--bg)); padding-top: 28px; }
+  .points li { font-size: 19px; line-height: 1.5; color: color-mix(in srgb, var(--ink) 84%, var(--bg)); }
+  .points b { display: block; font-size: 16px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+
+</style>
+</head>
+<body>
+<main class="stage" data-recipe="decide-with-matrix" data-layout="note-left-hero-right">
+  <div data-slot="title"><h1>고객센터 도구 7개 가운데 답변 추천이 부담은 적고 효과는 큼</h1></div>
+  <div data-slot="note">
+    <p class="lead">답변 추천 도구를 먼저 들임.</p>
+    <ul class="points">
+      <li><b>도입 부담</b>지금 쓰는 상담 화면에 붙여 쓰므로 준비가 가장 짧음</li>
+      <li><b>기대 효과</b>반복 문의에 쓸 답변을 바로 띄워 응답 시간을 줄임</li>
+    </ul>
+  </div>
+  <div data-slot="hero"><iframe data-key="hero" title="고객센터 도구 후보 2x2 위치도" loading="lazy"></iframe></div>
+  <div data-slot="foot">위치는 0-100 상대 점수. 예시 데이터(가상 회사 고객센터의 도구 후보)</div>
+</main>
+<script type="application/json" id="recipe-data">
+{
+  "hero": {
+    "piece": "matrix-2x2-position",
+    "data": {
+      "tokens": {
+        "--bg": "#191714",
+        "--ink": "#F2EEE8",
+        "--muted": "#8C857B",
+        "--accent": "#F5B83D"
+      },
+      "title": "고객센터 도구 7개 가운데 답변 추천이 부담은 적고 효과는 큼",
+      "note": "예시 데이터. 위치는 0-100 상대 점수",
+      "x": {
+        "name": "도입 부담",
+        "low": "적음",
+        "high": "많음"
+      },
+      "y": {
+        "name": "기대 효과",
+        "low": "작음",
+        "high": "큼"
+      },
+      "quadrants": [
+        "먼저 도입",
+        "계획 투자",
+        "필요할 때",
+        "제외"
+      ],
+      "items": [
+        {
+          "label": "답변 추천",
+          "x": 20,
+          "y": 80,
+          "focus": true
+        },
+        {
+          "label": "통화 요약",
+          "x": 56,
+          "y": 72
+        },
+        {
+          "label": "챗봇 전면 교체",
+          "x": 88,
+          "y": 76
+        },
+        {
+          "label": "상담 메모 양식",
+          "x": 12,
+          "y": 36
+        },
+        {
+          "label": "고객 이력 통합",
+          "x": 74,
+          "y": 56
+        },
+        {
+          "label": "자동 만족도 설문",
+          "x": 34,
+          "y": 24
+        },
+        {
+          "label": "상담 화면 개편",
+          "x": 84,
+          "y": 20
+        }
+      ]
+    }
+  }
+}
+</script>
+<script>
+  (() => {
+    // 칸마다 조각 주소를 데이터 블록에서 만듦. ?static=1 이면 조각에도 넘김
+    const isStatic = new URLSearchParams(location.search).get('static') === '1';
+    const frames = JSON.parse(document.getElementById('recipe-data').textContent);
+    document.querySelectorAll('iframe[data-key]').forEach((f) => {
+      const c = frames[f.dataset.key];
+      if (!c) return;
+      f.src = '../../pieces/' + c.piece + '/index.html?embed=1&bare=1' + (isStatic ? '&static=1' : '') +
+        '#data=' + encodeURIComponent(JSON.stringify(c.data));
+    });
+    // 무대 1280x720을 창에 맞춰 비율 유지로 늘림
+    const stage = document.querySelector('.stage');
+    function fit() {
+      const s = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+      stage.style.transform = 'translate(-50%, -50%) scale(' + s + ')';
+    }
+    window.addEventListener('resize', fit);
+    fit();
+  })();
+</script>
+</body>
+</html>

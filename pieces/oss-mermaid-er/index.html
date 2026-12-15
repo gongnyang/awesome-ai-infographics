@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>oss-mermaid-er</title>
+<script>(function(){var q=new URLSearchParams(location.search),h=document.documentElement;['embed','bare','static'].forEach(function(k){if(q.get(k)==='1')h.setAttribute('data-'+k,'');});var t=q.get('theme');if(t)h.setAttribute('data-theme',t);})();</script>
+<style>
+:root{--bg:#F4F4F2;--ink:#111111;--muted:#6B6B6B;--accent:#111111;--surface:#FFFFFF;--hair:#D9D9D9;--line:1px;--font:"Pretendard Variable","Pretendard","Noto Sans CJK KR",system-ui,sans-serif}
+html[data-theme="blue"]{--bg:#F6F9FC;--ink:#0A2540;--muted:#5E6E84;--accent:#1F4FE0;--hair:#D3DCE8}
+*{box-sizing:border-box;margin:0}html,body{height:100%;overflow:hidden;background:var(--bg)}
+body{font-family:var(--font);color:var(--ink)}
+.stage{position:absolute;inset:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:56px 64px 40px;background:var(--bg)}
+html[data-embed] .stage{padding:20px 22px 16px}
+html[data-bare] .head,html[data-bare] .foot{display:none}
+html[data-bare] .stage{grid-template-rows:minmax(0,1fr);padding:14px}
+.kicker{font-size:16px;color:var(--muted)}
+.title{margin-top:8px;font-size:38px;font-weight:600;letter-spacing:-.025em;line-height:1.2}
+html[data-embed] .title{font-size:20px}html[data-embed] .kicker{font-size:12px}
+.head{margin-bottom:28px}html[data-embed] .head{margin-bottom:12px}
+.plot{position:relative;min-height:0;min-width:0}
+.plot>#chart{position:absolute;inset:0}
+.foot{margin-top:18px;font-size:13px;color:var(--muted)}html[data-embed] .foot{margin-top:8px;font-size:11px}
+</style>
+
+<script data-tokens-override>(function(){try{var m=location.hash.match(/data=([^&]+)/);if(!m)return;var o=JSON.parse(decodeURIComponent(m[1]));if(o&&o.tokens)for(var k in o.tokens)document.documentElement.style.setProperty(k,o.tokens[k]);}catch(e){}})();</script>
+</head><body>
+<main class="stage"><header class="head"><p class="kicker" id="k"></p><h1 class="title" id="t"></h1></header><div class="plot"><div id="chart"></div></div><footer class="foot" id="n"></footer></main>
+<script type="application/json" id="data">{"kicker":"주문 자료 구조","title":"주문 한 건은 여러 품목 줄을 가짐","note":"Mermaid 개체 관계도 기본 문법. 예시 데이터","code":"erDiagram\n  CUSTOMER[\"고객\"] {\n    int id PK\n    string name\n  }\n  ORDER[\"주문\"] {\n    int id PK\n    int customer_id FK\n  }\n  LINE[\"품목 줄\"] {\n    int order_id FK\n    int qty\n  }\n  PRODUCT[\"상품\"] {\n    int id PK\n    int price\n  }\n  CUSTOMER ||--o{ ORDER : \"남김\"\n  ORDER ||--|{ LINE : \"포함\"\n  PRODUCT ||--o{ LINE : \"담김\""}</script>
+<script>
+window.Piece = (function () {
+  function rgb(css) { var cv = document.createElement('canvas'); cv.width = cv.height = 1; var x = cv.getContext('2d'); x.fillStyle = css; x.fillRect(0, 0, 1, 1); var p = x.getImageData(0, 0, 1, 1).data; return '#' + [p[0], p[1], p[2]].map(function (v) { return v.toString(16).padStart(2, '0'); }).join(''); }
+  function probe(v) { var i = document.createElement('i'); i.style.color = v; document.body.appendChild(i); var c = getComputedStyle(i).color; i.remove(); return rgb(c); }
+  var P = {
+    data: function () { var d = JSON.parse(document.getElementById('data').textContent); try { var m = location.hash.match(/data=([^&]+)/); if (m) { var o = JSON.parse(decodeURIComponent(m[1])); for (var k in o) if (k !== 'tokens') d[k] = o[k]; } } catch (e) {} return d; },
+    /* CSS 변수 색을 #rrggbb 로 */
+    tok: function (name) { return probe('var(' + name + ')'); },
+    /* 토큰 두 개를 섞은 색. pct 는 a 의 비율 */
+    mix: function (a, b, pct) { return probe('color-mix(in srgb, var(' + a + ') ' + pct + '%, var(' + b + '))'); },
+    /* 계열 색 n단: 첫 단은 --accent, 뒤로 갈수록 바탕 쪽으로 옅어지는 회색 */
+    ramp: function (n) { var o = [P.tok('--accent')]; for (var i = 1; i < n; i++) { var pct = Math.round(62 - (i - 1) * (44 / Math.max(1, n - 2 || 1))); o.push(P.mix('--ink', '--bg', Math.max(16, pct))); } return o; },
+    font: function () { return getComputedStyle(document.documentElement).getPropertyValue('--font').trim(); },
+    isStatic: function () { return document.documentElement.hasAttribute('data-static') || matchMedia('(prefers-reduced-motion: reduce)').matches; },
+    isEmbed: function () { return document.documentElement.hasAttribute('data-embed'); },
+    el: function () { return document.getElementById('chart'); },
+    size: function () { var r = P.el().getBoundingClientRect(); return { w: Math.round(r.width), h: Math.round(r.height), narrow: r.width < 520 }; },
+    onResize: function (fn) { var t; addEventListener('resize', function () { clearTimeout(t); t = setTimeout(fn, 120); }); }
+  };
+  return P;
+})();
+</script>
+<script src="../../vendor/mermaid.min.js"></script>
+<script>
+(function () {
+  var D = Piece.data();
+  document.getElementById('k').textContent = D.kicker || ''; document.getElementById('t').textContent = D.title || ''; document.getElementById('n').textContent = D.note || '';
+
+  var css = document.createElement('style');
+  css.textContent = '#chart{display:flex;align-items:center;justify-content:center}'
+    + '#chart svg{display:block}'
+    + '#chart svg *{filter:none!important}'
+    + '#chart svg .edgeLabel,#chart svg .edgeLabel p,#chart svg .labelBkg,#chart svg .edgeLabel rect{background-color:var(--bg)!important;fill:var(--bg)!important}'
+    + '#chart svg .edgeLabel span,#chart svg .edgeLabel text{color:var(--ink)!important;fill:var(--ink)!important}'
+    + '#chart svg .face{fill:var(--bg)!important;stroke:var(--ink)!important}'
+    + '#chart svg .journey-section,#chart svg .task{fill:color-mix(in srgb,var(--ink) 8%,var(--bg))!important}'
+    + '#chart svg .legend circle,#chart svg circle.actor-0,#chart svg circle[class^="actor-"]{fill:var(--ink)!important;stroke:var(--ink)!important}'
+    + '#chart svg .node rect,#chart svg .node polygon,#chart svg .node circle,#chart svg .node path{stroke:var(--ink)}'
+    + '#chart svg [class*="section-edge"]{stroke:var(--ink)!important}'
+    + '#chart svg .section-root circle,#chart svg .section-root rect,#chart svg .section-root path{fill:var(--bg)!important;stroke:var(--ink)!important;stroke-width:1.5px}'
+    + '#chart svg .section-root text,#chart svg .section-root span,#chart svg .section-root .nodeLabel{fill:var(--ink)!important;color:var(--ink)!important}'
+    + '#chart svg text.sankey-node-label, #chart svg .sankey text{fill:var(--ink)!important}';
+  document.head.appendChild(css);
+  var n = 0;
+  function vars() {
+    var bg = Piece.tok('--bg'), ink = Piece.tok('--ink'), muted = Piece.tok('--muted');
+    var soft = Piece.mix('--ink', '--bg', 8), hair = Piece.mix('--ink', '--bg', 18), mid = Piece.mix('--ink', '--bg', 30);
+    var r = Piece.ramp(9);
+    var v = {
+      darkMode: false, background: bg, fontFamily: Piece.font(), fontSize: '15px', useGradient: false, dropShadow: 'none',
+      primaryColor: bg, primaryBorderColor: ink, primaryTextColor: ink,
+      secondaryColor: soft, secondaryBorderColor: ink, secondaryTextColor: ink,
+      tertiaryColor: bg, tertiaryBorderColor: muted, tertiaryTextColor: ink,
+      lineColor: ink, textColor: ink, mainBkg: bg, secondBkg: soft, border1: ink, border2: muted, arrowheadColor: ink,
+      nodeBkg: bg, nodeBorder: ink, nodeTextColor: ink, clusterBkg: bg, clusterBorder: hair, titleColor: ink,
+      edgeLabelBackground: bg, labelBackground: bg, errorBkgColor: bg, errorTextColor: ink,
+      noteBkgColor: bg, noteBorderColor: muted, noteTextColor: ink,
+      actorBkg: bg, actorBorder: ink, actorTextColor: ink, actorLineColor: muted, signalColor: ink, signalTextColor: ink,
+      labelBoxBkgColor: bg, labelBoxBorderColor: ink, labelTextColor: ink, loopTextColor: ink,
+      activationBkgColor: soft, activationBorderColor: ink, sequenceNumberColor: bg,
+      sectionBkgColor: soft, altSectionBkgColor: bg, sectionBkgColor2: soft, excludeBkgColor: soft,
+      taskBkgColor: mid, taskBorderColor: ink, taskTextColor: ink, taskTextLightColor: ink, taskTextDarkColor: ink,
+      taskTextOutsideColor: ink, taskTextClickableColor: ink,
+      activeTaskBkgColor: mid, activeTaskBorderColor: ink, doneTaskBkgColor: hair, doneTaskBorderColor: ink,
+      critBkgColor: mid, critBorderColor: ink, gridColor: hair, todayLineColor: muted,
+      pieStrokeColor: bg, pieStrokeWidth: '2px', pieOuterStrokeColor: ink, pieOuterStrokeWidth: '1px',
+      pieTitleTextColor: ink, pieSectionTextColor: bg, pieLegendTextColor: ink, pieSectionTextSize: '15px', pieLegendTextSize: '15px', pieOpacity: '1',
+      quadrant1Fill: bg, quadrant2Fill: soft, quadrant3Fill: bg, quadrant4Fill: soft,
+      quadrant1TextFill: ink, quadrant2TextFill: ink, quadrant3TextFill: ink, quadrant4TextFill: ink,
+      quadrantPointFill: ink, quadrantPointTextFill: ink, quadrantXAxisTextFill: ink, quadrantYAxisTextFill: ink,
+      quadrantInternalBorderStrokeFill: hair, quadrantExternalBorderStrokeFill: ink, quadrantTitleFill: ink,
+      commitLabelColor: ink, commitLabelBackground: bg, commitLabelFontSize: '13px', tagLabelColor: ink, tagLabelBackground: bg, tagLabelBorder: ink, tagLabelFontSize: '13px',
+      attributeBackgroundColorOdd: bg, attributeBackgroundColorEven: soft, classText: ink, relationColor: ink, relationLabelBackground: bg, relationLabelColor: ink,
+      stateBkg: bg, stateLabelColor: ink, stateBorder: ink, compositeBackground: bg, compositeTitleBackground: soft, compositeBorder: ink,
+      altBackground: soft, transitionColor: ink, transitionLabelColor: ink, specialStateColor: ink, innerEndBackground: ink,
+      labelColor: ink, faceColor: bg, personBorder: ink, personBkg: bg,
+      archEdgeColor: ink, archEdgeArrowColor: ink, archGroupBorderColor: hair,
+      requirementBackground: bg, requirementBorderColor: ink, requirementTextColor: ink
+    };
+    for (var i = 0; i < 12; i++) {
+      v['pie' + (i + 1)] = r[Math.min(i, 3)];
+      v['cScale' + i] = i === 0 ? soft : bg; v['cScalePeer' + i] = ink; v['cScaleLabel' + i] = ink; v['cScaleInv' + i] = ink;
+      v['surface' + i] = bg; v['surfacePeer' + i] = ink;
+    }
+    for (var j = 0; j < 8; j++) {
+      v['git' + j] = r[Math.min(j * 2, 8)]; v['gitInv' + j] = bg; v['gitBranchLabel' + j] = j < 2 ? bg : ink;
+      v['fillType' + j] = j % 2 ? bg : soft; v['actor' + j] = ink;
+    }
+    return { v: v, ramp: r, ink: ink, bg: bg, mid: mid };
+  }
+  function fit(el) {
+    var svg = el.querySelector('svg'); if (!svg) return;
+    var vb = (svg.getAttribute('viewBox') || '').split(/[ ,]+/).map(Number);
+    svg.style.maxWidth = 'none'; svg.style.backgroundColor = 'transparent';
+    svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+    var s = Piece.size();
+    if (vb.length === 4 && vb[2] > 0 && vb[3] > 0) {
+      var k = Math.min(s.w / vb[2], s.h / vb[3], D.maxScale || 1.5);
+      svg.setAttribute('width', Math.floor(vb[2] * k)); svg.setAttribute('height', Math.floor(vb[3] * k));
+    } else { svg.setAttribute('width', '100%'); svg.setAttribute('height', '100%'); }
+  }
+  async function draw() {
+    var el = Piece.el(); var s = Piece.size();
+    var c = vars();
+    var code = (s.narrow && D.codeNarrow) || D.code;
+    mermaid.initialize({
+      startOnLoad: false, theme: 'base', securityLevel: 'strict', fontFamily: Piece.font(), themeVariables: c.v,
+      flowchart: { htmlLabels: true, curve: 'basis', padding: 12 },
+      sequence: { mirrorActors: false, showSequenceNumbers: false, actorMargin: 40 },
+      gantt: { useWidth: Math.max(360, s.w), barHeight: 22, barGap: 6, topPadding: 40, leftPadding: 80, gridLineStartPadding: 30, fontSize: 13, sectionFontSize: 13, numberSectionStyles: 2, tickInterval: s.narrow ? '2week' : '1week', axisFormat: '%m/%d' },
+      pie: { textPosition: 0.72 },
+      quadrantChart: { chartWidth: 520, chartHeight: 440, pointLabelFontSize: 14, pointRadius: 6, quadrantLabelFontSize: 15, xAxisLabelFontSize: 14, yAxisLabelFontSize: 14, titleFontSize: 16 },
+      sankey: { showValues: false, linkColor: c.mid, nodeAlignment: 'justify', width: 640, height: 360 },
+      journey: { actorColours: [c.ink], sectionFills: [c.v.secondaryColor, c.bg], sectionColours: [c.ink] },
+      timeline: { disableMulticolor: true },
+      gitGraph: { showCommitLabel: true, rotateCommitLabel: false },
+      block: { padding: 10 }
+    });
+    var id = 'mmd' + (++n);
+    try {
+      var out = await mermaid.render(id, code);
+      el.innerHTML = out.svg;
+      if (D.post === 'sankey') {
+        el.querySelectorAll('.node rect, rect.node').forEach(function (r) { r.setAttribute('fill', c.ink); r.style.fill = c.ink; });
+      }
+      if (D.labels) {
+        el.querySelectorAll('svg text').forEach(function (t) { var k = t.textContent.trim(); if (Object.prototype.hasOwnProperty.call(D.labels, k)) t.textContent = D.labels[k]; });
+      }
+      fit(el);
+    } catch (e) { console.error(e && e.message ? e.message : e); }
+  }
+  draw();
+  Piece.onResize(draw);
+
+})();
+</script>
+</body></html>

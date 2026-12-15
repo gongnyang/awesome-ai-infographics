@@ -1,0 +1,34 @@
+{
+  "slug": "input-agent-checklist",
+  "family": "infographic",
+  "ko": "입력·처리·점검 흐름",
+  "kind": "input-agent-checks",
+  "en": "Editorial release checks",
+  "oneLiner": "자료집 개정 요청을 처리하고 점검을 마친 자료집 수와 사람의 승인을 연결함",
+  "answers": [
+    "흐름",
+    "과정·구조"
+  ],
+  "expression": [
+    "요청 말풍선",
+    "처리 노드",
+    "점검 표시 열",
+    "승인 서명"
+  ],
+  "dataShape": "{title,titleAccent,kicker,note,requestLabel,request:[문장] 1–2줄,agent,action,checks:[항목] 3–6개,quantity,result,approval}",
+  "useWhen": "요청 처리 후 검토 항목과 최종 승인자를 함께 제시할 때",
+  "avoid": "여러 요청의 처리 시간을 비교할 때",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "question": "흐름/과정·구조",
+  "shape": "steps",
+  "focus_device": "점검 통과 표시 열",
+  "track": "deck",
+  "themes": []
+}

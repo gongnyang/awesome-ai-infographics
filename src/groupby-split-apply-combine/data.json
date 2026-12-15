@@ -1,0 +1,22 @@
+{
+  "kicker": "groupby의 세 단계: 나누기, 계산, 합치기. 단위 백만 원",
+  "title": "거래 8줄을 팀별로 나눠 더한 뒤 팀마다 한 줄씩 새 표로 합침",
+  "titleEm": "팀마다 한 줄씩 새 표로 합침",
+  "note": "가상 회사의 거래 기록. 예시 데이터(지어낸 값). 묶음은 팀 이름 순으로 정렬됨",
+  "keyName": "팀",
+  "valueName": "매출",
+  "sumName": "매출 합",
+  "keyTag": "groupby(\"팀\")",
+  "aggTag": "sum()",
+  "focus": "영업",
+  "rows": [
+    { "key": "영업", "value": 12 },
+    { "key": "기획", "value": 7 },
+    { "key": "개발", "value": 9 },
+    { "key": "영업", "value": 15 },
+    { "key": "기획", "value": 6 },
+    { "key": "개발", "value": 11 },
+    { "key": "영업", "value": 8 },
+    { "key": "기획", "value": 5 }
+  ]
+}

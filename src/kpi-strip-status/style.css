@@ -1,0 +1,16 @@
+.ks-val { fill: var(--ink); }
+.ks-line { fill: none; stroke: var(--line-ink); stroke-linejoin: round; stroke-linecap: round; }
+.ks-line.is-on { stroke: var(--on-focus); }
+.ks-area { fill: var(--line-ink); fill-opacity: .08; }
+.ks-area.is-on { fill: var(--on-focus); fill-opacity: .16; }
+.ks-end { fill: var(--ink); }
+.ks-end.is-on { fill: var(--on-focus); }
+.ks-bar { fill: var(--mark-s3); }
+.ks-bar.is-last { fill: var(--line-ink); }
+.ks-bar.is-on { fill: var(--on-focus); fill-opacity: .32; }
+.ks-bar.is-on.is-last { fill-opacity: 1; }
+.ks-dot-status { fill: var(--bad); }
+.ks-dot-status.is-warn { fill-opacity: .55; }
+.ks-dot-status.is-on { stroke: var(--on-focus); stroke-width: 1.5px; }
+.ks-status-text { fill: var(--bad); font-weight: 650; }
+.ks-status-text.is-on { fill: var(--on-focus); }

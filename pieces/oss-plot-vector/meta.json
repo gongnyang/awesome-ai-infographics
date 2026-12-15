@@ -1,0 +1,37 @@
+{
+  "slug": "oss-plot-vector",
+  "family": "chart",
+  "kind": "평면 유속 벡터장",
+  "ko": "격자 벡터 필드",
+  "en": "Vector field",
+  "oneLiner": "격자 점마다 방향과 세기를 짧은 선분의 각도와 길이로 그어 평면 위 흐름을 보이는 벡터장",
+  "answers": [
+    "공간",
+    "흐름"
+  ],
+  "expression": [
+    "선분 각도 = 방향, 길이 = 세기(vector)",
+    "격자 배치",
+    "흑백 기본"
+  ],
+  "dataShape": "{kicker, title, note, xLabel, yLabel, rows: [{x, y, a(도), s(0-1)}]}",
+  "useWhen": "바람, 물, 이동처럼 위치마다 방향과 세기가 있는 값을 보일 때",
+  "avoid": "방향 없이 크기만 있을 때",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": "Observable Plot 기본 예제 꼴"
+  },
+  "license": "MIT",
+  "credits": [
+    {
+      "title": "Observable Plot 0.6.19",
+      "url": "https://github.com/observablehq/plot",
+      "license": "ISC"
+    }
+  ],
+  "track": "base",
+  "engine": "plot",
+  "themes": []
+}

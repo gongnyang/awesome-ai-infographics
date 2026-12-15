@@ -1,0 +1,75 @@
+{
+  "slug": "quote-attribution",
+  "ko": "인용문과 받치는 숫자",
+  "en": "Quote with attribution",
+  "oneLiner": "왼쪽 넓은 칸에 세로 강조 표식을 세우고 인용문 2-3줄을 따옴표 없이 큰 글로, 그 아래 말한 이의 역할과 출처를 두며, 오른쪽 위·아래·오른쪽 판 끝까지 붙은 흰 칸에 그 말이 몇 명의 말인지 보이는 수치 그림 1개를 두는 인용 장 배치.",
+  "slots": [
+    {
+      "name": "kicker",
+      "role": "글",
+      "ratio": "680:24",
+      "place": "왼쪽 위",
+      "holds": "회사·구간 이름 한 줄",
+      "pieces": []
+    },
+    {
+      "name": "quote",
+      "role": "주인공",
+      "ratio": "680:250",
+      "place": "왼쪽 가운데 높이",
+      "holds": "인용문 2-3줄. 따옴표 없이 왼쪽 세로 표식과 큰 글로 구별, 핵심 줄만 굵게",
+      "pieces": []
+    },
+    {
+      "name": "who",
+      "role": "글",
+      "ratio": "680:60",
+      "place": "quote 아래",
+      "holds": "말한 이의 역할 한 줄 + 출처 한 줄. 실존 인물 이름 대신 역할",
+      "pieces": []
+    },
+    {
+      "name": "side",
+      "role": "보조",
+      "ratio": "488:720",
+      "place": "오른쪽, 위·아래·오른쪽 판 끝까지",
+      "holds": "인용을 받치는 수치 그림 1개 + 머리 두 줄(무엇의 몫인지)",
+      "pieces": [
+        "waffle-percent",
+        "donut-one-slice",
+        "line-short-points",
+        "bar-columns-period",
+        "gauge-arc-target"
+      ]
+    },
+    {
+      "name": "foot",
+      "role": "글",
+      "ratio": "680:20",
+      "place": "왼쪽 맨 아래",
+      "holds": "인용 출처·정의 각주",
+      "pieces": []
+    }
+  ],
+  "useWhen": "고객·현장 한 사람의 말로 문제를 체감시키고, 그 말이 한 사람의 의견이 아니라 숫자로 큰 몫임을 같은 장에서 보일 때 고름.",
+  "avoid": "인용이 4줄을 넘을 때, 받칠 숫자가 없을 때, 실존 인물의 이름·사진을 허락 없이 쓰게 될 때는 쓰지 않음.",
+  "fitsFamilies": [
+    "chart",
+    "infographic"
+  ],
+  "slides": [
+    "proof",
+    "problem",
+    "finding"
+  ],
+  "routes": [
+    "keynote",
+    "lecture",
+    "proposal",
+    "exec-report"
+  ],
+  "example": {
+    "theme": "fintech",
+    "data": "가상 구독 서비스 해지 고객 인터뷰 한 줄, 3분기 해지 중 요금 인상 부담 몫"
+  }
+}

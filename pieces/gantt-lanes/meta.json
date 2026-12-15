@@ -1,0 +1,30 @@
+{
+  "slug": "gantt-lanes",
+  "family": "chart",
+  "kind": "간트",
+  "ko": "레인 간트와 오늘선",
+  "en": "Swimlane Gantt with today line",
+  "oneLiner": "담당 레인마다 기간 막대를 놓고 오늘선 하나와 마일스톤으로 지금 어떤 일이 겹쳐 진행 중인지 보여 주는 일정 차트",
+  "answers": [
+    "일정"
+  ],
+  "expression": [
+    "오늘선 강조",
+    "지난 기간 어둡게",
+    "마일스톤 마름모",
+    "레인 이름 두 줄"
+  ],
+  "dataShape": "{kicker, title, note, unit: \"주차\", start, end, now: 주 단위 소수(6.5 = 6주차 가운데), nowLabel, lanes: [{name, sub?, bars: [{from, to, label}]}] 3-6개(from·to는 포함 주차, 한 레인에서 겹치면 아랫줄), milestones: [{at, label}]}",
+  "useWhen": "여러 담당이 같은 기간에 무엇을 하는지, 오늘 기준으로 어떤 일이 겹치거나 남았는지가 결론일 때",
+  "avoid": "일이 서로 선후 의존으로 이어져 화살표가 요점일 때, 기간이 30칸을 넘어 막대 글자가 안 들어갈 때, 날짜 하나하나가 중요할 때",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "extracted",
+    "from": "GNWORKS 자체 제작"
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "legacy",
+  "themes": []
+}

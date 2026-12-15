@@ -1,0 +1,35 @@
+{
+  "slug": "kpi-tiles-countup",
+  "family": "scene",
+  "kind": "KPI 타일",
+  "ko": "KPI 타일 카운트업",
+  "en": "KPI tiles with count-up",
+  "oneLiner": "핵심 수치 몇 개를 타일로 세우고 결론 수치 하나를 가로 띠로 강조하는 장면",
+  "answers": [
+    "비교"
+  ],
+  "expression": [
+    "한 색 강조",
+    "큰 숫자",
+    "순차 등장"
+  ],
+  "dataShape": "{kicker?, title, note, tiles: [{label, value, unit, wide?}] 3-6칸}. tiles 배열만 넣어도 됨. value는 숫자(0부터 올라감)나 글자. wide는 최대 2칸, 첫 칸만 강조",
+  "useWhen": "기간 결산이나 성과 요약처럼 서로 다른 단위의 수치 3-6개를 한 장에 세우고 그중 하나를 결론으로 짚을 때",
+  "avoid": "수치 사이의 추이나 비율이 요점일 때(막대·선 차트를 씀), 수치가 7개 이상일 때",
+  "motion": "등장",
+  "motionRef": [
+    "count-up"
+  ],
+  "origin": {
+    "type": "extracted",
+    "from": "bookforge"
+  },
+  "license": "MIT",
+  "credits": [
+    {
+      "title": "GSAP (원본 장면의 모션 구현. 조각은 순수 JS로 다시 짜서 코드는 넣지 않음)",
+      "url": "https://gsap.com",
+      "license": "GSAP Standard License"
+    }
+  ]
+}

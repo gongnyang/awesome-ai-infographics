@@ -1,0 +1,35 @@
+{
+  "id": "P098",
+  "slug": "unit-org-people",
+  "track": "unit",
+  "family": "infographic",
+  "kind": "조직도·폴더 구조도",
+  "ko": "팀 상자 안 사람 점",
+  "en": "Team boxes with people dots and open seats",
+  "oneLiner": "본부 아래 팀 상자마다 재직자를 점, 공석을 빈 고리로 넣어 빈 자리가 가장 많은 팀을 칠한다.",
+  "answers": [
+    "위계",
+    "구성"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "직접 라벨",
+    "차례 등장"
+  ],
+  "dataShape": "{title, kicker, note, root, key, staffLabel, openLabel, divisions:[{label, teams:[{label, staff, cap}] 2-4개}] 2-4개}, 팀당 정원 20 안쪽",
+  "useWhen": "본부·팀 구조와 팀별 인원·공석을 한 장에서 같이 셀 때",
+  "avoid": "보고선만 보일 때(org-chart), 팀 정원이 20명을 넘을 때",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "question": "위계,구성",
+  "shape": "tree",
+  "focus_device": "빈 자리 고리가 가장 많은 팀",
+  "domain": "people",
+  "themes": []
+}

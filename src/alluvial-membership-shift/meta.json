@@ -1,0 +1,20 @@
+{
+  "slug": "alluvial-membership-shift",
+  "family": "chart",
+  "kind": "충적도(시점별 소속 이동)",
+  "ko": "3-4시점에 걸쳐 무리 소속이 바뀌는 충적도와 끝까지 옮겨 간 무리 하나",
+  "en": "Alluvial diagram across 3-5 time points with one cohort followed end to end as the focus band",
+  "oneLiner": "시점마다 흰 면 + 가는 테 캡슐에 범주를 위에서부터 쌓고(캡슐 길이 = 그 시점 범주 인원), 같은 소속 경로를 밟은 무리마다 시점 사이를 남색 띠로 이음. 띠 굵기는 무리 크기, 그 구간에서 소속을 옮긴 띠는 진하고 머문 띠는 옅음. 끝까지 한 범주로 옮겨 간 무리 하나는 처음부터 끝까지 한 장의 강조 띠로 따라가고, 띠가 곧게 펴진 구간 안에 그 무리 크기와 경로를 넣음. 첫 시점 왼쪽에 범주 이름, 끝 시점 오른쪽에 범주 이름과 인원(넓을 때)",
+  "question": "흐름,추이",
+  "shape": "links",
+  "answers": ["흐름", "추이"],
+  "expression": ["한 곳 강조", "직접 라벨", "표식 안 숫자", "굵기 = 양", "끝까지 따라감"],
+  "dataShape": "{kicker, title, titleEm, note, unit, times: [시점 이름], cats: [범주 이름], focus, sub, rows: [{path: [시점마다 범주], value, label}]} 무리 2-16행(17행부터 잘림), 시점 2-5개(times 순서, 없으면 경로 길이), 범주 6개까지(cats 순서가 위부터, 빠진 이름은 나온 순서로 뒤에). path는 시점 수만큼 범주 이름, 모자라거나 모르는 범주가 있는 행과 value 0 이하 행은 뺌. 같은 경로는 한 행으로 적음. label이 없으면 경로를 「a → b → c」로 줄여 이름으로 씀. focus는 무리 label·경로 이름|순서 번호|max, 없으면 처음과 끝 범주가 다르고 끝 두 시점이 같은 범주인(옮겨 가 자리 잡은) 무리 가운데 가장 큰 것. none이면 강조 없음. sub: 강조 숫자 옆 딸린 글(없으면 「전체 n 중 m%」)",
+  "useWhen": "같은 대상을 여러 시점에 걸쳐 따라가며 소속(등급, 요금제, 사용 빈도, 단계)이 어떻게 바뀌었는지, 특히 한 무리가 끝내 다른 범주로 옮겨 갔다는 것이 결론일 때(변화 장, 코호트 이동, 등급 이동)",
+  "avoid": "시점이 둘이면 sankey-two-column-shift, 개체를 따라가지 않고 시점별 몫만 보면 되면 composition-shift-two·area-stacked-total, 무리가 16개를 넘거나 범주가 6개를 넘어 띠가 실처럼 가늘어질 때",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": { "type": "original", "from": "" },
+  "license": "MIT",
+  "credits": []
+}

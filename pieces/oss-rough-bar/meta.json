@@ -1,0 +1,36 @@
+{
+  "slug": "oss-rough-bar",
+  "family": "infographic",
+  "kind": "막대",
+  "ko": "roughjs 손그림 막대",
+  "en": "roughjs hand-drawn bar chart",
+  "oneLiner": "roughjs 로 막대를 빗금 채운 손그림 선으로 그린 기본 세로 막대. 난수 씨앗을 고정해 늘 같은 선이 나옴",
+  "answers": [
+    "비교"
+  ],
+  "expression": [
+    "손그림 선",
+    "빗금 채움",
+    "직접 라벨"
+  ],
+  "dataShape": "{kicker, title, note, seed: 정수, max: 축 최댓값, rows: [{label, value}]} 2-8행",
+  "useWhen": "정확한 수치보다 대략의 크기 차이를 가볍게 보일 때, 초안이라는 느낌을 줄 때",
+  "avoid": "작은 차이를 정확히 읽어야 할 때, 항목이 8개를 넘을 때",
+  "motion": "없음",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": "roughjs 기본 예제 꼴"
+  },
+  "license": "MIT",
+  "credits": [
+    {
+      "title": "roughjs 4.6.6",
+      "url": "https://github.com/rough-stuff/rough",
+      "license": "MIT"
+    }
+  ],
+  "track": "base",
+  "engine": "roughjs",
+  "themes": []
+}

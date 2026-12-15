@@ -1,0 +1,31 @@
+{
+  "slug": "photo-pair-verdict",
+  "family": "infographic",
+  "kind": "photo pair verdict",
+  "ko": "겹쳐 보기",
+  "en": "Photo pair verdict",
+  "oneLiner": "같은 구도의 실물 이미지를 나란히 놓고 판정 차이가 생긴 부분을 짚음",
+  "answers": [
+    "개념 비교"
+  ],
+  "expression": [
+    "실물 대조",
+    "이미지 아래 판정 띠"
+  ],
+  "dataShape": "{photos:[{image:내장 이미지 데이터 URL, alt, verdict, detail}] 2–3개, focus:강조할 사진 인덱스, title, kicker, note}",
+  "useWhen": "육안으로 드러나는 물성이나 결함을 대조할 때",
+  "avoid": "사진에서 관찰할 수 없는 성능을 판정할 때",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "question": "개념 비교",
+  "shape": "two-points",
+  "focus_device": "틀린 쪽 결과 낱말(강조색)",
+  "track": "deck",
+  "themes": []
+}

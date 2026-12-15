@@ -1,0 +1,37 @@
+{
+  "slug": "lollipop-many-categories",
+  "family": "chart",
+  "kind": "롤리팝",
+  "ko": "범주 많은 정렬 롤리팝",
+  "en": "Sorted lollipop for many categories",
+  "oneLiner": "12-20개 항목을 큰 순 점 줄로 세우고, 강조 항목의 줄기만 오른쪽 빈 자리에 매단 강조 판으로 이어 그 안에 값과 순위를 넣는 롤리팝 차트",
+  "answers": [
+    "순위",
+    "비교"
+  ],
+  "expression": [
+    "정렬",
+    "한 곳 강조",
+    "직접 라벨"
+  ],
+  "dataShape": "{kicker, title, titleEm, note, source, unit, format, focus, sub, rows: [{label, value}]} 1-20행(21행부터 잘림). 큰 순으로 다시 정렬함. focus는 이름|0부터 번호|max|min, 없으면 최댓값. sub: 강조 판의 딸린 글(없으면 'n개 가운데 k위')",
+  "useWhen": "항목이 12-20개로 많아 막대가 빽빽할 때, 그 가운데 한 항목의 순위와 값이 결론일 때",
+  "avoid": "항목이 12개 이하일 때(bar-ranked-top-n), 강조 항목이 맨 아래쪽이라 오른쪽 빈 자리가 없을 때, 음수 값이 있을 때",
+  "motion": "등장",
+  "motionRef": [
+    "bar-grow"
+  ],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ]
+}

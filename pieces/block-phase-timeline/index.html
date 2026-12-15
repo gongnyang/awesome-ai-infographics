@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 도입 일정은 데이터 연동 단계 막바지</title>
+<style>
+:root {
+  --bg:#FFFFFF; --ink:#0D0D0F; --accent:#FFD60A; --accent-2:#1F4FD8;
+  --muted:#59595d; --surface:color-mix(in srgb,var(--ink) 7%,var(--bg)); --line:1px;
+  --font:Pretendard,"Pretendard Variable","Noto Sans CJK KR",system-ui,sans-serif;
+}
+* { box-sizing:border-box }
+html, body { margin:0; height:100%; background:var(--bg); color:var(--ink); overflow:hidden }
+body { display:grid; place-items:center; font-family:var(--font) }
+.stage { width:min(100vw,177.77778vh); aspect-ratio:16/9 }
+[data-embed] .stage { width:100vw; height:100vh; aspect-ratio:auto }
+svg { display:block; width:100%; height:100%; overflow:hidden }
+text { font-family:var(--font); letter-spacing:-.035em; font-variant-numeric:lining-nums }
+</style>
+<script data-tokens-override>
+/* #data= 안의 tokens 객체({"--accent":"#..."})를 :root에 덮어씀. 조합·예시가 조각 색을 한 체계로 맞출 때 씀 */
+(function(){function apply(){try{var m=location.hash.match(/(?:^#|&)data=([^&]*)/);if(!m)return;var d=JSON.parse(decodeURIComponent(m[1]));var t=d&&d.tokens;if(!t||typeof t!=="object")return;var s=document.documentElement.style;Object.keys(t).forEach(function(k){if(/^--[a-z0-9-]+$/.test(k))s.setProperty(k,String(t[k]));});}catch(e){}}apply();addEventListener("hashchange",apply);})();
+</script>
+</head>
+<body>
+<main class="stage"><svg role="img" aria-labelledby="heading summary"><title id="heading"></title><desc id="summary"></desc><g id="art"></g></svg></main>
+<script type="application/json" id="data">
+{
+  "kicker": "AI 도입 프로젝트  /  12개월 단계 일정",
+  "title": "AI 도입 일정은 데이터 연동 단계 막바지",
+  "note": "가상 도입 프로젝트 예시 · 블록 폭은 단계 기간(개월)에 비례 · 칸 하나는 1주, 검정 칸은 단계 마감까지 남은 주",
+  "startMonth": 1,
+  "current": 1,
+  "remainWeeks": 6,
+  "phases": [
+    { "label": "준비", "months": 2 },
+    { "label": "데이터 연동", "months": 4 },
+    { "label": "시범 운영", "months": 3 },
+    { "label": "전사 확산", "months": 3 }
+  ]
+}
+</script>
+<script>
+(() => {
+  const root = document.documentElement;
+  const options = new URLSearchParams(location.search);
+  for (const key of ['embed','bare','static']) root.toggleAttribute('data-' + key, options.get(key) === '1');
+  const svg = document.querySelector('svg');
+  const art = document.querySelector('#art');
+  const defaults = JSON.parse(document.querySelector('#data').textContent);
+  const WEEKS_PER_MONTH = 52 / 12;
+  function element(tag, attrs, container = art) {
+    const node = document.createElementNS(svg.namespaceURI, tag);
+    for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+    container.append(node);
+    return node;
+  }
+  function box(x, y, width, height, fill) {
+    return element('rect', {x, y, width, height, fill});
+  }
+  function lettering(x, y, content, size, weight, fill, maxWidth, anchor) {
+    const node = element('text', {x, y, 'font-size':size, 'font-weight':weight, fill});
+    if (anchor) node.setAttribute('text-anchor', anchor);
+    node.textContent = content;
+    const measured = node.getComputedTextLength();
+    if (maxWidth && measured > maxWidth) node.setAttribute('font-size', size * maxWidth / measured);
+    return node;
+  }
+  function monthName(m) { return ((m - 1) % 12 + 1) + '월'; }
+  function draw() {
+    const data = {...defaults};
+    try {
+      const encoded = location.hash.match(/(?:^#|&)data=([^&]*)/);
+      if (encoded) Object.assign(data, JSON.parse(decodeURIComponent(encoded[1])));
+    } catch {}
+    const embed = root.hasAttribute('data-embed');
+    const bare = root.hasAttribute('data-bare');
+    const w = embed ? Math.min(1280, Math.max(640, innerWidth)) : 1280;
+    const h = embed ? innerHeight * w / innerWidth : 720;
+    const small = w < 900;
+    const inset = small ? 24 : 44;
+    const y0 = bare ? 0 : small ? 100 : 139;
+    const end = bare ? h : h - (small ? 38 : 45);
+    const plate = end - y0;
+    svg.setAttribute('viewBox', [0, 0, w, h].join(' '));
+    art.replaceChildren();
+    document.title = document.querySelector('#heading').textContent = data.title;
+    if (!bare) {
+      lettering(inset, small ? 31 : 43, data.kicker, small ? 18 : 19, 650, 'var(--muted)', w-2*inset);
+      lettering(inset, small ? 79 : 105, data.title, small ? 35 : 53, 850, 'var(--ink)', w-2*inset);
+    }
+
+    const phases = data.phases;
+    const totalMonths = phases.reduce((sum, p) => sum + p.months, 0);
+    const mw = w / totalMonths;
+    const later = ['var(--accent-2)', 'color-mix(in srgb,var(--accent-2) 62%,var(--ink))'];
+    let month = 0;
+    phases.forEach((phase, i) => {
+      const x = month * mw;
+      const span = phase.months * mw;
+      const from = data.startMonth + month;
+      const to = from + phase.months - 1;
+      const range = phase.months > 1 ? monthName(from) + '–' + monthName(to) : monthName(from);
+      const isNow = i === data.current;
+      const done = i < data.current;
+      const fill = isNow ? 'var(--accent)' : done ? 'var(--ink)' : later[(i - data.current - 1) % 2];
+      const ink = isNow ? 'var(--ink)' : 'var(--bg)';
+      const pad = Math.min(span * .1, small ? 14 : 26);
+      const room = span - 2 * pad;
+      box(x, y0, span, plate, fill);
+
+      const step = (i + 1) + '단계';
+      if (!isNow) {
+        lettering(x+pad, y0 + (small ? 30 : 42), step, small ? 18 : 20, 650, ink, room).setAttribute('opacity', .78);
+        lettering(x+pad, y0 + (small ? 62 : 84), phase.label, small ? 24 : 36, 820, ink, room);
+        lettering(x+pad, y0 + (small ? 88 : 118), range, small ? 18 : 22, 550, ink, room).setAttribute('opacity', .78);
+        const state = done ? '완료' : monthName(from) + ' 시작';
+        lettering(x+pad, end - (small ? 46 : 70), state, small ? 22 : 34, 800, ink, room);
+        // 주 단위 칸(이 단계의 주 수). 지난 단계는 검정 위 옅은 칸, 다음 단계는 파랑 위 옅은 칸
+        const weeks = Math.round(phase.months * WEEKS_PER_MONTH);
+        const cell = span / weeks;
+        const gap = Math.max(2, cell * .16);
+        const cellH = small ? 16 : 22;
+        const rowY = end - (small ? 14 : 22) - cellH;
+        for (let k = 0; k < weeks; k += 1)
+          box(x + k*cell + gap/2, rowY, cell - gap, cellH, 'color-mix(in srgb,var(--bg) ' + (done ? 26 : 22) + '%,' + fill + ')');
+      } else {
+        lettering(x+pad, y0 + (small ? 30 : 42), step + ' · 진행 중', small ? 18 : 20, 700, ink, room);
+        lettering(x+pad, y0 + (small ? 66 : 94), phase.label, small ? 28 : 46, 850, ink, room);
+        const rangeText = lettering(x+pad, y0 + (small ? 92 : 128), range, small ? 18 : 23, 600, ink, room);
+
+        // 주 단위 칸: 지난 주는 옅게, 남은 주는 검정. 오른쪽 끝이 단계 마감
+        const weeks = Math.round(phase.months * WEEKS_PER_MONTH);
+        const cell = span / weeks;
+        const gap = Math.max(2, cell * .16);
+        const cellH = small ? 16 : 22;
+        const rowY = end - (small ? 14 : 22) - cellH;
+        for (let k = 0; k < weeks; k += 1) {
+          const left = k >= weeks - data.remainWeeks;
+          box(x + k*cell + gap/2, rowY, cell - gap, cellH,
+            left ? 'var(--ink)' : 'color-mix(in srgb,var(--accent) 72%,var(--ink))');
+        }
+        const todayX = x + (weeks - data.remainWeeks) * cell;
+        const tag = lettering(todayX + gap/2, rowY - (small ? 7 : 10), '오늘', small ? 18 : 20, 750, ink);
+
+        // 큰 숫자: 남은 주
+        const headBottom = (+rangeText.getAttribute('y')) + (small ? 10 : 18);
+        const floor = rowY - (small ? 38 : 58);
+        const byHeight = (floor - headBottom) / .74;
+        const numText = String(data.remainWeeks);
+        const probe = lettering(0, -999, numText, 100, 900, ink);
+        const perUnit = probe.getComputedTextLength() / 100;
+        probe.remove();
+        const unitShare = .34;
+        const byWidth = room / (perUnit + unitShare * 1.25);
+        const size = Math.max(40, Math.min(byHeight, byWidth, small ? 230 : 380));
+        const big = lettering(x+pad - size*.04, floor, numText, size, 900, ink);
+        big.setAttribute('letter-spacing', '-.06em');
+        const bx = x + pad + big.getComputedTextLength() + size*.02;
+        const unitSize = Math.max(18, size * unitShare);
+        lettering(bx, floor - unitSize*.95, '주', unitSize, 850, ink);
+        lettering(bx, floor, '남음', Math.max(18, unitSize*.5), 750, ink);
+      }
+      month += phase.months;
+    });
+
+    if (!bare) {
+      box(0, end, w, h-end, 'var(--bg)');
+      lettering(inset, h-14, data.note, small ? 18 : 15, 500, 'var(--muted)', w-2*inset);
+    }
+    document.querySelector('#summary').textContent = [...art.querySelectorAll('text')].map(el => el.textContent).join(' · ');
+  }
+  addEventListener('resize', draw);
+  addEventListener('hashchange', draw);
+  draw();
+})();
+</script>
+</body>
+</html>

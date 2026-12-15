@@ -1,0 +1,36 @@
+{
+  "slug": "oss-mermaid-timeline",
+  "family": "infographic",
+  "kind": "연표",
+  "ko": "Mermaid 타임라인",
+  "en": "Mermaid timeline",
+  "oneLiner": "연도 넷 아래에 그해 일을 상자로 단 Mermaid 기본 타임라인",
+  "answers": [
+    "추이",
+    "일정"
+  ],
+  "expression": [
+    "시점 상자",
+    "가로 시간 줄"
+  ],
+  "dataShape": "{kicker, title, note, code: Mermaid 원문, labels: 그린 뒤 글자를 바꿀 이름 표(선택, 생키 문법이 한글을 못 읽어 씀), codeNarrow: 좁은 판(520px 미만)용 원문(선택), maxScale: 확대 상한(기본 1.5)}",
+  "useWhen": "몇 해에 걸친 주요 사건을 차례로 보일 때",
+  "avoid": "기간 길이가 중요하거나 시점이 8개를 넘을 때",
+  "motion": "없음",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": "Mermaid 기본 예제 꼴"
+  },
+  "license": "MIT",
+  "credits": [
+    {
+      "title": "Mermaid 12.4.1",
+      "url": "https://github.com/mermaid-js/mermaid",
+      "license": "MIT"
+    }
+  ],
+  "track": "base",
+  "engine": "mermaid",
+  "themes": []
+}

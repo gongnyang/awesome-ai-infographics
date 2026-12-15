@@ -1,0 +1,20 @@
+{
+  "slug": "mcp-host-servers",
+  "family": "infographic",
+  "kind": "구조도(블록·아키텍처·C4)",
+  "ko": "MCP 호스트와 서버 배선",
+  "en": "MCP host wired to its servers, with the one cut-off server enlarged",
+  "oneLiner": "호스트 판 끝에 서버마다 클라이언트 고리 하나를 두고 거기서 서버까지 케이블을 곧게 그어 플러그로 꽂는 MCP 구조도. 케이블 굵기는 요청 수, 서버 오른쪽 핀은 도구 수. 끊긴(권한 막힌) 서버 하나만 다른 서버보다 조금 큰 강조 면으로 칠해 그 안에 돌려보낸 요청 수를 넣고, 그 케이블만 점선과 뽑힌 플러그, 붉은 끊김 표시",
+  "question": "과정·구조,연결",
+  "shape": "blocks",
+  "answers": ["과정·구조", "연결"],
+  "expression": ["한 곳 강조", "표식 안 숫자", "선 굵기 = 양", "직접 라벨"],
+  "dataShape": "{kicker, title, titleEm, note, unit(기본 건), host, focus: 서버 label(선택), rows: [{label, tools, requests, status}]} 서버 1-8개(9개부터 잘림, 높이가 모자라면 외 n개). tools·requests는 0 이상. status가 비었거나 연결·정상이면 붙은 서버, 그 밖의 값(끊김, 권한 막힘 등)은 끊긴 서버. focus가 없으면 첫 끊긴 서버, 끊긴 서버가 없으면 요청이 가장 많은 서버",
+  "useWhen": "에이전트 앱(호스트)이 MCP로 여러 서버에 붙어 있고, 그 가운데 한 곳이 끊기거나 막혔다는 것이 결론일 때(구조 설명, 기술 강의)",
+  "avoid": "서버끼리 서로 부르는 연결이 결론이면 architecture-components, 서버 9개 이상, 호스트가 둘 이상일 때",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": { "type": "original", "from": "" },
+  "license": "MIT",
+  "credits": []
+}

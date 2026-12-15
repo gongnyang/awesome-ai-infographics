@@ -1,0 +1,43 @@
+{
+  "slug": "detail-table-with-sparks",
+  "ko": "스파크라인 표와 상위 항목",
+  "en": "Spark table with top items",
+  "oneLiner": "왼쪽 좁은 칸에 거르기 조건을 적고, 가운데 지표 표에서 지표마다 기간 흐름 선과 목표선, 끝 칸 값을 둬 목표를 벗어난 한 줄을 키우며, 오른쪽에서 그 지표를 지점·항목별로 큰 순 줄 세워 가장 나쁜 곳을 짚는 상세 탭 한 장.",
+  "says": "지표 가운데 이것만 목표를 벗어났고, 그 지표가 가장 나쁜 곳은 여기임.",
+  "layout": "dash-filter-table-chart",
+  "steps": [
+    {
+      "slot": "table",
+      "piece": "spark-table-metrics",
+      "role": "주인공",
+      "note": "지표 4-6줄, 기간 6-12점. 목표를 벗어난 줄을 focus. better: down 지표도 섞어 방향을 적음."
+    },
+    {
+      "slot": "chart",
+      "piece": "lollipop-many-categories",
+      "role": "보조",
+      "note": "표의 focus 지표를 항목 8-15개로 나눔. 항목 평균(또는 합)이 표 끝 칸 값과 같게 맞추고 그 계산을 각주에 적음. 강조는 tokens로 회색."
+    }
+  ],
+  "useWhen": "대시보드 상세 탭에서 조건을 걸어 지표 여러 개를 훑고, 벗어난 지표 하나를 개별 항목까지 따라갈 때 고름.",
+  "avoid": "결론 한 줄만 보이는 요약 화면이거나 지표가 하나뿐이면 쓰지 않음.",
+  "note": "거르기 칸(filter)은 조각 없이 조건 이름과 값을 글로 적음.",
+  "slides": [
+    "detail-table"
+  ],
+  "routes": [
+    "dashboard",
+    "analysis"
+  ],
+  "theme": "glow",
+  "alternates": {
+    "table": [
+      "compare-numbers-board"
+    ],
+    "chart": [
+      "bar-single-accent",
+      "bar-reference-average",
+      "tile-map-sparklines"
+    ]
+  }
+}

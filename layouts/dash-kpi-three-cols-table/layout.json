@@ -1,0 +1,21 @@
+{
+  "slug": "dash-kpi-three-cols-table",
+  "ko": "대시보드 지표 띠, 상세 3열, 아래 표",
+  "en": "Dashboard KPI band, three detail columns, table",
+  "oneLiner": "위 지표 띠 5-6칸, 가운데 같은 높이 상세 3열(추이, 단계, 순위), 아래 전폭 표를 쌓은 대시보드 배치. 실물 대시보드에 가장 흔한 판(R4 C 꼴).",
+  "slots": [
+    { "name": "title", "role": "글", "area": "1행, 왼쪽 2열 폭", "ratio": "820:50", "holds": "작은 머리 1줄 + 결론 문장 1줄", "pieces": [] },
+    { "name": "filter", "role": "글", "area": "1행, 오른쪽 열", "ratio": "420:50", "holds": "필터 칩 2-3개(기간, 범위, 구분)", "pieces": [] },
+    { "name": "kpi-band", "role": "보조", "area": "2행 전폭", "ratio": "1240:104", "holds": "지표 4-6칸. 칸마다 값, 증감, 비교 기준, 작은 추이, 목표 미달 표시", "pieces": ["kpi-strip-status"] },
+    { "name": "col-1", "role": "보조", "area": "3행 왼쪽", "ratio": "384:262", "holds": "기간별 추이 1개", "pieces": ["bar-columns-period", "line-yoy-overlay"] },
+    { "name": "col-2", "role": "보조", "area": "3행 가운데", "ratio": "412:262", "holds": "단계 흐름이나 구성 1개", "pieces": ["funnel-stage-bars", "funnel-stage-drop", "donut-one-slice"] },
+    { "name": "col-3", "role": "주인공", "area": "3행 오른쪽", "ratio": "420:262", "holds": "결론을 받치는 순위·분해 1개. 화면에서 유일한 강조", "pieces": ["bar-ranked-top-n", "lollipop-many-categories"] },
+    { "name": "table", "role": "보조", "area": "4행 전폭", "ratio": "1240:206", "holds": "상위 항목 4-6줄 상세 표(기간 흐름 + 끝 값)", "pieces": ["spark-table-metrics"] },
+    { "name": "foot", "role": "글", "area": "5행 전폭", "ratio": "1240:16", "holds": "출처, 정의, 단위 각주 1줄", "pieces": [] }
+  ],
+  "useWhen": "영업·판매·지원·재무처럼 지표 띠로 현황을 먼저 보이고, 추이·단계·순위 세 갈래 상세와 항목별 표까지 한 화면에서 따라 내려가게 할 때 고름.",
+  "avoid": "상세 칸이 둘뿐이면 dash-kpi-main-side를 쓰고, 표가 주인공이면 dash-filter-table-chart를 씀. 3열은 칸마다 폭 380px 아래로 줄이지 않음(조각 이름표가 빠짐).",
+  "slides": ["kpi-row", "main-trend", "flow", "breakdown", "detail-table"],
+  "routes": ["dashboard"],
+  "fitsFamilies": ["chart"]
+}

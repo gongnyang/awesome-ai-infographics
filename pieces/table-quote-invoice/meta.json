@@ -1,0 +1,36 @@
+{
+  "slug": "table-quote-invoice",
+  "family": "chart",
+  "kind": "견적 내역표",
+  "ko": "견적 내역",
+  "en": "Quote Invoice",
+  "question": "품목별 금액과 세금을 합친 최종 견적은 얼마인가?",
+  "shape": "품목 명세 · 정산 줄과 총액까지 이어 쌓는 누적 금액 캡슐",
+  "oneLiner": "품목 · 수량 · 단가 · 금액 명세와 공급가액 · 부가세 · 총액 정산, 총액까지 이어 쌓는 누적 캡슐",
+  "answers": [
+    "단일 수치",
+    "구성"
+  ],
+  "expression": [
+    "직접 라벨",
+    "한 곳 강조"
+  ],
+  "dataShape": "lines[{item, qty, unit, price}], taxRate, headers[], summary[], digits",
+  "useWhen": "수량과 단가로 최종 견적을 설명할 때",
+  "avoid": "요율 구간이나 품목별 세율이 다를 때",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "slug": "oss-chartjs-polar",
+  "family": "chart",
+  "kind": "극좌표 면적",
+  "ko": "Chart.js 기본 극좌표 면적",
+  "en": "Chart.js basic polar area",
+  "oneLiner": "같은 각도의 부채꼴 반지름으로 값을 보이는 Chart.js 기본 극좌표 면적 차트",
+  "answers": [
+    "비교",
+    "구성"
+  ],
+  "expression": [
+    "라이브러리 기본 꼴",
+    "흑백",
+    "범례",
+    "캔버스"
+  ],
+  "dataShape": "{kicker, title, note, type, labels: [문자열], values: [수]} 3-8칸",
+  "useWhen": "고르게 나뉜 범주들의 크기를 둥근 꼴로 보일 때",
+  "avoid": "정확한 크기 비교가 결론일 때(막대가 나음)",
+  "motion": "등장",
+  "origin": {
+    "type": "original",
+    "from": "Chart.js 기본 예제 꼴"
+  },
+  "license": "MIT",
+  "credits": [
+    {
+      "title": "Chart.js 4.6.3",
+      "url": "https://github.com/chartjs/Chart.js",
+      "license": "MIT"
+    }
+  ],
+  "track": "base",
+  "engine": "chartjs",
+  "themes": [],
+  "motionRef": []
+}

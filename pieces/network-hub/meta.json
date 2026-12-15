@@ -1,0 +1,34 @@
+{
+  "slug": "network-hub",
+  "family": "infographic",
+  "kind": "연결망",
+  "ko": "중심 노드 연결망",
+  "en": "Hub-and-spoke network",
+  "oneLiner": "중심과 직접 연결된 항목을 묶음별로 배치하고 곡선 띠의 굵기로 연결량을 비교하는 관계도",
+  "answers": [
+    "연결",
+    "관계"
+  ],
+  "expression": [
+    "가중 연결 띠",
+    "묶음별 배치",
+    "중심 합계"
+  ],
+  "dataShape": "{center?,labels?,totalLabel?,links:[[a,b,weight?]] 또는 [{from,to,value?,group?}]} 주변 6–14개. 중심 생략 시 가중 연결 합계가 가장 큰 노드. 연결량 기본 1",
+  "useWhen": "여러 주체 가운데 한 주체가 연결의 중심이라는 것이 결론일 때. 협업, 거래처, 의존 관계",
+  "avoid": "중심이 여럿이거나 주변 항목 사이의 연결까지 읽어야 할 때",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "question": "연결",
+  "shape": "links",
+  "focus_device": "연결이 몰린 중심 노드",
+  "domain": "it",
+  "track": "base",
+  "themes": []
+}

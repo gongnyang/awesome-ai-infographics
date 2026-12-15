@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>월별 방문과 유입 경로</title>
+<style>
+  :root { --bg: #111111; --ink: #FFFFFF; --muted: #E3E8EF; --font: Pretendard, system-ui, sans-serif; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); color: var(--ink); font-family: var(--font); }
+  .stage { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    width: 1280px; height: 720px; padding: 44px 48px 32px; display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto; gap: 24px; }
+  h1, h2, p { margin: 0; word-break: keep-all; }
+  h1 { font-size: 38px; line-height: 1.28; letter-spacing: -.035em; }
+  .panels { display: grid; gap: 18px; grid-template-columns: 3fr 2fr; grid-template-areas: "hero note" "hero support"; grid-auto-rows: minmax(0, 1fr); }
+  .frame { background: var(--ink); color: var(--bg); display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+  h2 { padding: 16px 20px 8px; font-size: 20px; }
+  iframe { flex: 1; width: 100%; min-height: 0; border: 0; }
+  footer { color: var(--muted); font-size: 16px; }
+</style>
+</head>
+<body>
+<main class="stage" data-layout="hero-left-stack-right" data-recipe="oss-monthly-visits">
+  <header data-slot="title"><h1>6월 방문자는 1만 명이고 절반은 검색으로 들어온다</h1></header>
+  <div class="panels">
+  <section class="frame" data-slot="hero" style="grid-area:hero"><h2>월별 방문자 수 · 명</h2><iframe data-piece="oss-echarts-line" title="월별 방문자 수 · 명"></iframe></section>
+  <section class="frame" data-slot="note" style="grid-area:note"><h2>6월 유입 비중 · %</h2><iframe data-piece="oss-echarts-donut" title="6월 유입 비중 · %"></iframe></section>
+  <section class="frame" data-slot="support" style="grid-area:support"><h2>6월 유입 경로별 방문자 수 · 명</h2><iframe data-piece="oss-echarts-bar-horizontal" title="6월 유입 경로별 방문자 수 · 명"></iframe></section>
+  </div>
+  <footer data-slot="foot">상반기 월간 방문자 · 유입 경로는 해당 월 첫 방문 기준 · 가상 자료</footer>
+</main>
+<script type="application/json" id="data">
+{
+  "tokens": {
+    "--bg": "#FFFFFF",
+    "--ink": "#111111",
+    "--accent": "#111111",
+    "--accent-2": "#111111",
+    "--muted": "#6B7480",
+    "--surface": "#FFFFFF",
+    "--hair": "#E3E8EF",
+    "--focus-style": "solid",
+    "--mark-focus": "#111111",
+    "--focus-1": "#111111",
+    "--focus-2": "#111111"
+  },
+  "slots": {
+    "hero": {
+      "piece": "oss-echarts-line",
+      "data": {
+        "labels": [
+          "1월",
+          "2월",
+          "3월",
+          "4월",
+          "5월",
+          "6월"
+        ],
+        "values": [
+          6100,
+          6700,
+          6900,
+          8200,
+          8900,
+          10000
+        ]
+      }
+    },
+    "note": {
+      "piece": "oss-echarts-donut",
+      "data": {
+        "rows": [
+          {
+            "label": "검색",
+            "value": 50
+          },
+          {
+            "label": "직접",
+            "value": 30
+          },
+          {
+            "label": "추천",
+            "value": 20
+          }
+        ]
+      }
+    },
+    "support": {
+      "piece": "oss-echarts-bar-horizontal",
+      "data": {
+        "unit": "명",
+        "rows": [
+          {
+            "label": "검색",
+            "value": 5000
+          },
+          {
+            "label": "직접",
+            "value": 3000
+          },
+          {
+            "label": "추천",
+            "value": 2000
+          }
+        ]
+      }
+    }
+  }
+}
+</script>
+<script>
+  const config = JSON.parse(document.getElementById('data').textContent);
+  const still = new URLSearchParams(location.search).get('static') === '1';
+  for (const frame of document.querySelectorAll('iframe[data-piece]')) {
+    const slot = config.slots[frame.parentElement.dataset.slot];
+    const payload = { ...slot.data, tokens: config.tokens };
+    frame.src = '../../pieces/' + slot.piece + '/index.html?embed=1&bare=1'
+      + (still ? '&static=1' : '') + '#data=' + encodeURIComponent(JSON.stringify(payload));
+  }
+  const stage = document.querySelector('.stage');
+  function fit() {
+    const scale = Math.min(innerWidth / 1280, innerHeight / 720);
+    stage.style.transform = 'translate(-50%, -50%) scale(' + scale + ')';
+  }
+  addEventListener('resize', fit);
+  fit();
+</script>
+</body>
+</html>

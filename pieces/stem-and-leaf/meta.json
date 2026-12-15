@@ -1,0 +1,37 @@
+{
+  "slug": "stem-and-leaf",
+  "family": "chart",
+  "kind": "줄기와 잎",
+  "ko": "줄기와 잎",
+  "en": "Stem and leaf",
+  "oneLiner": "완료 시간이 40분대에 가장 많이 집중",
+  "question": [
+    "분포"
+  ],
+  "shape": "distribution",
+  "answers": [
+    "분포"
+  ],
+  "useWhen": "작은 표본의 빈도와 원래 값을 함께 읽을 때",
+  "avoid": "표본이 많아 잎을 구별하기 어려울 때",
+  "motion": "등장",
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "expression": [
+    "한 곳 강조",
+    "직접 라벨"
+  ],
+  "dataShape": "kicker, title, titleEm, note, rows[{value}]",
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ],
+  "motionRef": []
+}

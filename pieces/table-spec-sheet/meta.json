@@ -1,0 +1,35 @@
+{
+  "slug": "table-spec-sheet",
+  "family": "chart",
+  "kind": "제품 사양표",
+  "ko": "제품 사양표",
+  "en": "Spec Sheet",
+  "oneLiner": "고른 제품 열을 흰 면으로 띄우고 항목마다 가는 막대로 제품 값을 대조함",
+  "question": "개념 비교",
+  "shape": "matrix",
+  "answers": [
+    "개념 비교"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "직접 라벨"
+  ],
+  "dataShape": "headers[], products[2~3], groups[{name, rows[{key, values[], unit?, digits?}]}], digits, focus: 항목, focusProduct: 제품 · 최대 8행 표시",
+  "useWhen": "제품별 측정값과 단위를 한눈에 대조할 때",
+  "avoid": "단위가 다른 값을 더해 제품 순위를 매길 때",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ]
+}

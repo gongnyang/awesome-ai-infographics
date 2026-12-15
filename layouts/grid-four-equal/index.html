@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>grid-four-equal</title>
+<style>
+  :root {
+    --bg: #F6F9FC;
+    --ink: #0A2540;
+    --muted: #5E6E84;
+    --label: #425466;
+    --accent: #111111;
+    --accent-2: #333333;
+    --panel: #FFFFFF;
+    --panel-shadow: 0 50px 100px -20px rgba(50, 50, 93, .22), 0 30px 60px -30px rgba(0, 0, 0, .20), 0 0 0 1px rgba(10, 37, 64, .05);
+    --line: 1px;
+    --font: "Pretendard Variable", "Pretendard", "Noto Sans CJK KR", system-ui, sans-serif;
+    --pad: 56px;
+    --gap: 24px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; overflow: hidden; background: #DFE6EF; }
+  body { font-family: var(--font); color: var(--ink); -webkit-font-smoothing: antialiased; font-feature-settings: "tnum"; }
+
+  /* stage: 1280x720 무대, 창에 비율 유지로 맞춤 */
+  .stage {
+    position: absolute; left: 50%; top: 50%;
+    width: 1280px; height: 720px; overflow: hidden;
+    transform: translate(-50%, -50%); transform-origin: 50% 50%;
+    background: var(--bg);
+  }
+
+  /* layout: 조합이 그대로 가져다 쓰는 grid 정의. 같은 크기 2x2 칸, 강조 칸 1개만 흰 판 */
+  .stage {
+    display: grid; padding: 40px var(--pad) 28px; column-gap: 36px; row-gap: 26px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto minmax(0, 1fr) minmax(0, 1fr) 20px;
+    grid-template-areas:
+      "title  title"
+      "cell-1 cell-2"
+      "cell-3 cell-4"
+      "foot   foot";
+  }
+  [data-slot] { min-width: 0; min-height: 0; position: relative; }
+  [data-slot="title"] { grid-area: title; }
+  [data-slot="cell-1"] { grid-area: cell-1; }
+  [data-slot="cell-2"] { grid-area: cell-2; }
+  [data-slot="cell-3"] { grid-area: cell-3; }
+  [data-slot="cell-4"] { grid-area: cell-4; }
+  [data-slot="foot"] { grid-area: foot; }
+
+  /* 채운 화면: 해지 사유 4묶음, 같은 눈금 */
+  [data-slot="title"] { padding-bottom: 2px; }
+  [data-slot="title"] h2 { font-size: 36px; line-height: 1.2; font-weight: 300; letter-spacing: -0.025em; color: var(--muted); white-space: nowrap; }
+  [data-slot="title"] h2 em { font-style: normal; font-weight: 600; color: var(--ink); }
+  [data-slot^="cell-"] { display: grid; grid-template-rows: auto minmax(0, 1fr); border-radius: 12px; padding: 16px 20px 6px; }
+  [data-slot^="cell-"].on { background: var(--panel); box-shadow: var(--panel-shadow); }
+  .chead { display: flex; align-items: baseline; gap: 14px; min-width: 0; }
+  .chead b { font-size: 22px; font-weight: 500; letter-spacing: -0.015em; color: var(--label); white-space: nowrap; }
+  .chead span { font-size: 15px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .on .chead b { font-weight: 600; color: var(--ink); }
+  .on .chead span { color: var(--label); }
+  [data-slot^="cell-"] iframe { width: 100%; height: 100%; min-height: 0; border: 0; display: block; }
+  [data-slot="foot"] { align-self: end; font-size: 14px; line-height: 1.35; color: var(--muted); }
+
+  /* placeholder: ?slots=1 일 때 칸 이름·비율·들어갈 것을 보임. 조합은 이 절을 가져가지 않음 */
+  .ph { display: none; }
+  html.slots [data-slot] > :not(.ph) { visibility: hidden; }
+  html.slots [data-slot] { outline: var(--line) dashed color-mix(in srgb, var(--muted) 70%, var(--bg)); outline-offset: -1px; background: transparent; box-shadow: none; }
+  html.slots [data-slot][data-role="주인공"] { outline: 2px solid var(--accent); background: color-mix(in srgb, var(--accent) 8%, var(--bg)); }
+  html.slots .ph { position: absolute; left: 12px; top: 10px; display: flex; gap: 10px; font-size: 12px; color: var(--muted); }
+  .ph b, .ph span { font-size: 12px !important; font-weight: 400 !important; color: var(--muted) !important; }
+  .ph b { font-weight: 700 !important; color: var(--ink) !important; }
+</style>
+</head>
+<body>
+<main class="stage" data-layout="grid-four-equal">
+  <div data-slot="title" data-role="글">
+    <h2><span data-k="title-1"></span> <em data-k="title-2"></em></h2>
+    <span class="ph"><b>title</b><span>글 · 1168:44</span><span>결론 문장 1줄, 강조 칸 이름 포함</span></span>
+  </div>
+  <div data-slot="cell-1" data-role="주인공"><span class="ph"><b>cell-1</b><span>주인공 · 566:262</span><span>라벨 + 한 줄 + 같은 눈금 그림. 강조 칸 1개만 흰 판</span></span></div>
+  <div data-slot="cell-2" data-role="보조"><span class="ph"><b>cell-2</b><span>보조 · 566:262</span><span>라벨 + 한 줄 + 같은 조각, 차분 모드</span></span></div>
+  <div data-slot="cell-3" data-role="보조"><span class="ph"><b>cell-3</b><span>보조 · 566:262</span><span>라벨 + 한 줄 + 같은 조각, 차분 모드</span></span></div>
+  <div data-slot="cell-4" data-role="보조"><span class="ph"><b>cell-4</b><span>보조 · 566:262</span><span>라벨 + 한 줄 + 같은 조각, 차분 모드</span></span></div>
+  <p data-slot="foot" data-role="글">
+    <span data-k="foot"></span>
+    <span class="ph"><b>foot</b><span>글 · 1168:20</span><span>같은 전체 · 출처 각주</span></span>
+  </p>
+</main>
+
+<!-- 데이터는 이 블록 한 곳. focus 가 강조 칸, 칸 순서는 groups 순서. 4칸이 같은 전체(3분기 해지) 대비 몫을 같은 고리로 씀 -->
+<script type="application/json" id="data">
+{
+  "company": "가상 구독 서비스",
+  "theme": "fintech",
+  "pieceTokens": { "--bg": "#FFFFFF" },
+  "calmTokens": { "--bg": "transparent", "--panel": "transparent", "--panel-shadow": "none" },
+  "quarter": "26.3Q",
+  "churn": 9.5,
+  "churnReasons": [
+    { "label": "요금 인상 부담", "value": 4.1 },
+    { "label": "이용 빈도 감소", "value": 2.2 },
+    { "label": "결제 실패", "value": 1.2 },
+    { "label": "경쟁사 이동", "value": 0.9 },
+    { "label": "콘텐츠 부족", "value": 0.7 },
+    { "label": "기타", "value": 0.4 }
+  ],
+  "focus": "요금 인상 부담",
+  "groups": [
+    { "label": "요금 인상 부담", "sub": "연간 할인으로 대응하는 몫", "of": ["요금 인상 부담"] },
+    { "label": "이용 빈도 감소", "sub": "일시정지로 대응하는 몫", "of": ["이용 빈도 감소"] },
+    { "label": "결제 실패", "sub": "결제 재시도로 대응하는 몫", "of": ["결제 실패"] },
+    { "label": "그 밖 3사유", "sub": "경쟁사 이동, 콘텐츠 부족, 기타의 합", "of": ["경쟁사 이동", "콘텐츠 부족", "기타"] }
+  ]
+}
+</script>
+<script>
+(() => {
+  const D = JSON.parse(document.getElementById('data').textContent);
+  const q = new URLSearchParams(location.search);
+  if (q.get('slots') === '1') document.documentElement.classList.add('slots');
+  const still = q.get('static') !== '0';
+  const r1 = (v) => Math.round(v * 10) / 10;
+  const err = (m) => console.error('데이터 불일치: ' + m);
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const put = (k, t) => document.querySelectorAll('[data-k="' + k + '"]').forEach((e) => { e.textContent = t; });
+  const by = Object.fromEntries(D.churnReasons.map((r) => [r.label, r.value]));
+  if (Math.abs(r1(D.churnReasons.reduce((a, r) => a + r.value, 0)) - D.churn) > 0.01) err('해지 사유 합');
+  const used = D.groups.flatMap((g) => g.of);
+  if (used.length !== D.churnReasons.length || used.some((l) => !(l in by))) err('groups 가 사유를 한 번씩 덮지 않음');
+  const val = D.groups.map((g) => r1(g.of.reduce((a, l) => a + by[l], 0)));
+  const at = D.groups.findIndex((g) => g.label === D.focus);
+  if (at < 0) err('focus 가 groups 에 없음');
+  if (val.indexOf(Math.max.apply(null, val)) !== at) err('가장 큰 칸과 focus 가 다름');
+
+  put('title-1', '3분기 해지 사유 가운데');
+  put('title-2', D.focus + '이 가장 큰 몫');
+  put('foot', '예시 데이터, ' + D.company + '. 네 칸 모두 같은 전체 ' + D.quarter + ' 해지 ' + D.churn + '만 명 대비 몫. 해지 사유는 해지 화면 선택 문항, 1명 1사유.');
+
+  const frame = (slot, slug, body, calm) => {
+    const f = document.createElement('iframe');
+    f.title = slug;
+    const data = Object.assign({ tokens: calm ? D.calmTokens : D.pieceTokens }, body);
+    f.src = '../../pieces/' + slug + '/index.html?embed=1&bare=1' + (still ? '&static=1' : '') + '&theme=' + D.theme +
+      (calm ? '&calm=1' : '') + '#data=' + encodeURIComponent(JSON.stringify(data));
+    document.querySelector('[data-slot="' + slot + '"]').append(f);
+  };
+  D.groups.forEach((g, i) => {
+    const on = i === at, slot = document.querySelector('[data-slot="cell-' + (i + 1) + '"]');
+    const head = el('div', 'chead');
+    head.append(el('b', null, g.label), el('span', null, g.sub));
+    slot.prepend(head);
+    slot.classList.toggle('on', on);
+    frame('cell-' + (i + 1), 'donut-one-slice', {
+      focus: 0,
+      rows: [
+        { label: g.label, value: val[i] },
+        { label: '다른 사유', value: r1(D.churn - val[i]) },
+      ],
+    }, !on);
+  });
+})();
+</script>
+<script>
+  // 무대 1280x720을 창에 맞춰 비율 유지로 늘림
+  (() => {
+    const stage = document.querySelector('.stage');
+    function fit() {
+      const s = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+      stage.style.transform = 'translate(-50%, -50%) scale(' + s + ')';
+    }
+    window.addEventListener('resize', fit);
+    fit();
+  })();
+</script>
+</body>
+</html>

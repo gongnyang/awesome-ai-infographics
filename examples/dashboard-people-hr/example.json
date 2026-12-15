@@ -1,0 +1,14 @@
+{
+  "slug": "dashboard-people-hr",
+  "kind": "dashboard",
+  "route": "dashboard",
+  "ko": "인사팀 분기 인력 현황 대시보드",
+  "en": "People team quarterly workforce dashboard",
+  "oneLiner": "가상 IT 회사 인사팀의 분기 인력 화면. 왼쪽 세로 지표 띠 5칸(재직, 입사, 퇴사, 연환산 이직률, 채용 소요일, 각 칸 비교 1줄과 8분기 스파크) 옆에 2025년 대비 월별 퇴사 묶은 막대를 주인공으로 두고, 근속 구간 × 부서 퇴사 히트맵, 부서별 8분기 퇴사 표, 부서별 채용 계획 달성률로 개발 부문 1-3년차 이탈을 받침.",
+  "theme": "fintech",
+  "uses": {
+    "pieces": ["bar-grouped-series", "heatmap-category-matrix", "spark-table-metrics", "bar-progress-to-target"],
+    "layouts": [],
+    "recipes": []
+  }
+}

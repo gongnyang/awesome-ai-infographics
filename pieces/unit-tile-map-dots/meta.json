@@ -1,0 +1,33 @@
+{
+  "id": "P168",
+  "slug": "unit-tile-map-dots",
+  "track": "unit",
+  "family": "chart",
+  "kind": "타일 격자 지도",
+  "ko": "시도 칸 안 점 개수",
+  "en": "Tile map with unit dots",
+  "oneLiner": "시도를 대략적 위치의 칸으로 놓고 칸마다 15자리 중 건수만큼 점을 채워, 점이 가장 많이 찬 칸을 칠하고 그 칸 오른쪽 아래에 수를 넣는다.",
+  "answers": [
+    "공간",
+    "비교"
+  ],
+  "expression": [
+    "한 곳 강조"
+  ],
+  "dataShape": "{title, kicker, note, key, unit, cols, rows, regions:[{label, col, row, value(0-15 정수)}] 6-20칸}",
+  "useWhen": "지역별 건수가 칸당 15건 이하이고 어느 지역에 몰렸는지와 낱건 크기를 같이 보일 때",
+  "avoid": "칸당 15건을 넘을 때(tile-grid-map), 지역 위치에 뜻이 없을 때",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "question": "공간,비교",
+  "shape": "geo",
+  "focus_device": "점이 가장 많이 찬 칸",
+  "domain": "risk",
+  "themes": []
+}

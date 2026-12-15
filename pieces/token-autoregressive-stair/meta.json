@@ -1,0 +1,41 @@
+{
+  "slug": "token-autoregressive-stair",
+  "family": "infographic",
+  "kind": "토큰 계단",
+  "ko": "자기회귀 토큰 계단",
+  "en": "Autoregressive token stair",
+  "oneLiner": "줄마다 앞 줄 토큰에 새 토큰 한 칸이 붙는 계단으로, 새 칩 아래 화살이 다음 줄 같은 자리로 내려가 모델이 고른 토큰이 다시 입력이 되는 과정을 보이는 원리 도식. 강조 줄(기본 마지막)의 새 칩은 강조 면으로 칠하고 그 아래 이어 붙은 받침 면 안에 고른 확률. 다른 줄 새 칩 옆에는 작은 확률",
+  "question": [
+    "과정·구조",
+    "흐름"
+  ],
+  "shape": "steps",
+  "answers": [
+    "과정·구조",
+    "흐름"
+  ],
+  "expression": [
+    "강조 면",
+    "표식 안 숫자",
+    "계단",
+    "되돌림 선"
+  ],
+  "dataShape": "{kicker, title, titleEm, note, prompt: [처음 입력 토큰 글], steps: [{token, prob(고른 토큰의 확률, %)}] 1-8줄(9줄부터 잘림), focus: 강조할 새 토큰 글|0부터 번호(없으면 마지막 줄), probLabel(강조 숫자 아래 딸린 글, 기본 '방금 붙은 토큰의 확률', 빈 글이면 뺌)}. 줄이 판 폭을 넘으면 앞쪽 입력 토큰을 '…' 칩 하나로 접음",
+  "useWhen": "모델이 한 번에 토큰 하나씩 이어 쓰고 그 토큰이 다음 입력이 된다는 원리, 낮은 확률 토큰도 뽑힐 수 있다는 점을 보이는 장",
+  "avoid": "후보 토큰 여러 개의 확률 분포가 결론이면 bar-single-accent, 줄이 9개 이상이거나 토큰 글이 문단처럼 길 때",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "slug": "area-stacked-share",
+  "family": "chart",
+  "kind": "누적 면",
+  "ko": "한 층 강조 누적 비중 면",
+  "en": "Stacked share area, one layer highlighted",
+  "oneLiner": "시점마다 100으로 맞춘 누적 면에서 한 층만 강조색으로 칠해 그 몫이 커지거나 줄어드는 흐름을 보여 주는 차트",
+  "answers": [
+    "추이",
+    "구성"
+  ],
+  "expression": [
+    "한 색 강조",
+    "면 안 직접 라벨",
+    "처음·끝 비중",
+    "종이 질감"
+  ],
+  "dataShape": "{kicker, title, note, labels: [시점 이름] 6-16개, layers: [{name, values: [labels와 같은 길이, 0 이상], focus?}] 3-5층, 아래층부터. 값은 시점마다 100으로 맞춰 그림. focus가 없으면 첫 층을 강조. texture?(선택): false면 종이 결을 끔. tokens로 --bg를 덮어써도 자동으로 끔",
+  "useWhen": "전체 안에서 한 부분의 몫이 시간에 따라 어떻게 바뀌었는지가 결론일 때",
+  "avoid": "전체 크기 자체의 변화가 요점일 때, 층이 6개 이상이거나 시점이 5개 이하일 때(누적 막대를 씀), 음수 값이 있을 때",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "legacy",
+  "themes": []
+}

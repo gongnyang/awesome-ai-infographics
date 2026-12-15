@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>일정과 항목별 진척</title>
+<style>
+  :root {
+    --bg: #EDF0F4;
+    --ink: #0E1B2C;
+    --muted: #8793A3;
+    --accent: #FF4F2E;
+    --line: 1px;
+    --font: "Pretendard", "Pretendard Variable", system-ui, sans-serif;
+    --pad: 48px;
+    --gap: 24px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; overflow: hidden; background: var(--bg); }
+  body { font-family: var(--font); color: var(--ink); -webkit-font-smoothing: antialiased; word-break: keep-all; }
+
+  /* stage: 1280x720 무대, 창에 비율 유지로 맞춤 */
+  .stage {
+    position: absolute; left: 50%; top: 50%;
+    width: 1280px; height: 720px;
+    transform: translate(-50%, -50%); transform-origin: 50% 50%;
+    background: var(--bg);
+  }
+
+  /* layout: 조합이 그대로 가져다 쓰는 grid 정의 */
+  .stage {
+    display: grid; padding: var(--pad); gap: var(--gap);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: 56px minmax(0, 1.25fr) 28px minmax(0, 1fr) 20px;
+    grid-template-areas:
+      "title title"
+      "hero hero"
+      "range range"
+      "detail-1 detail-2"
+      "foot foot";
+  }
+  [data-slot] { min-width: 0; min-height: 0; }
+  [data-slot="title"] { grid-area: title; }
+  [data-slot="hero"] { grid-area: hero; }
+  [data-slot="range"] { grid-area: range; }
+  [data-slot="detail-1"] { grid-area: detail-1; }
+  [data-slot="detail-2"] { grid-area: detail-2; }
+  [data-slot="foot"] { grid-area: foot; }
+
+  /* recipe: 칸 안 글과 조각 */
+  [data-slot] iframe { display: block; width: 100%; height: 100%; border: 0; background: transparent; }
+  [data-slot="title"] { display: flex; align-items: center; }
+  [data-slot="title"] h1 { font-size: 30px; font-weight: 700; line-height: 1.25; letter-spacing: -0.015em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  [data-slot="foot"] { font-size: 14px; line-height: 20px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  [data-slot="range"] { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gap); align-items: end; font-size: 16px; color: var(--muted); border-top: var(--line) solid color-mix(in srgb, var(--muted) 45%, var(--bg)); }
+  [data-slot="range"] strong { color: var(--ink); font-weight: 700; margin-right: 12px; }
+
+</style>
+</head>
+<body>
+<main class="stage" data-recipe="schedule-and-status" data-layout="dash-timeline-detail">
+  <div data-slot="title"><h1>메신저 전환은 6주차까지 왔고, 고객지원 이관이 35%로 가장 늦음</h1></div>
+  <div data-slot="hero"><iframe data-key="timeline" title="메신저 전환 10주 일정" loading="lazy"></iframe></div>
+  <div data-slot="range"><span><strong>4-8주차 부서 이관</strong>부서별 이관 진척률(%)</span><span><strong>직원이 쓰는 메신저</strong>새 메신저만 · 둘 다 · 기존만(%)</span></div>
+  <div data-slot="detail-1"><iframe data-key="progress" title="부서별 이관 진척률 막대" loading="lazy"></iframe></div>
+  <div data-slot="detail-2"><iframe data-key="usage" title="부서별 메신저 사용 비중 100% 누적 막대" loading="lazy"></iframe></div>
+  <div data-slot="foot">진척률은 옮길 대화방 가운데 옮긴 비율. 예시 데이터(가상 회사의 사내 메신저 전환 프로젝트)</div>
+</main>
+<script type="application/json" id="recipe-data">
+{
+  "timeline": {
+    "piece": "gantt-lanes",
+    "data": {
+      "tokens": {
+        "--bg": "#EDF0F4",
+        "--ink": "#0E1B2C",
+        "--muted": "#8793A3",
+        "--accent": "#0E1B2C"
+      },
+      "title": "메신저 전환은 6주차까지 왔고 부서 이관이 한창임",
+      "note": "예시 데이터",
+      "unit": "주차",
+      "start": 1,
+      "end": 10,
+      "now": 6.5,
+      "nowLabel": "오늘",
+      "lanes": [
+        {
+          "name": "준비",
+          "bars": [
+            {
+              "from": 1,
+              "to": 3,
+              "label": "요금제·보안 검토"
+            }
+          ]
+        },
+        {
+          "name": "이관",
+          "bars": [
+            {
+              "from": 4,
+              "to": 8,
+              "label": "부서별 대화방·자료 옮기기, 8주차 마감"
+            }
+          ]
+        },
+        {
+          "name": "교육",
+          "bars": [
+            {
+              "from": 5,
+              "to": 8,
+              "label": "부서별 사용 교육"
+            }
+          ]
+        },
+        {
+          "name": "정리",
+          "bars": [
+            {
+              "from": 9,
+              "to": 10,
+              "label": "기존 메신저 정리"
+            }
+          ]
+        }
+      ],
+      "milestones": []
+    }
+  },
+  "progress": {
+    "piece": "bar-single-accent",
+    "data": {
+      "tokens": {
+        "--bg": "#EDF0F4",
+        "--ink": "#0E1B2C",
+        "--muted": "#8793A3",
+        "--accent": "#FF4F2E"
+      },
+      "title": "부서별 이관 진척률",
+      "note": "단위: %. 예시 데이터",
+      "rows": [
+        {
+          "label": "영업",
+          "value": 100
+        },
+        {
+          "label": "재무",
+          "value": 90
+        },
+        {
+          "label": "개발",
+          "value": 70
+        },
+        {
+          "label": "고객지원",
+          "value": 35,
+          "focus": true
+        }
+      ]
+    }
+  },
+  "usage": {
+    "piece": "stacked-bar-100",
+    "data": {
+      "tokens": {
+        "--bg": "#EDF0F4",
+        "--ink": "#0E1B2C",
+        "--muted": "#8793A3",
+        "--accent": "#46566B"
+      },
+      "title": "부서별 직원이 쓰는 메신저",
+      "note": "단위: %. 예시 데이터",
+      "segments": [
+        "새 메신저만",
+        "둘 다",
+        "기존만"
+      ],
+      "focus": "새 메신저만",
+      "rows": [
+        {
+          "label": "영업",
+          "values": [
+            78,
+            18,
+            4
+          ]
+        },
+        {
+          "label": "재무",
+          "values": [
+            64,
+            28,
+            8
+          ]
+        },
+        {
+          "label": "개발",
+          "values": [
+            55,
+            35,
+            10
+          ]
+        },
+        {
+          "label": "고객지원",
+          "values": [
+            21,
+            41,
+            38
+          ]
+        }
+      ]
+    }
+  }
+}
+</script>
+<script>
+  (() => {
+    // 칸마다 조각 주소를 데이터 블록에서 만듦. ?static=1 이면 조각에도 넘김
+    const isStatic = new URLSearchParams(location.search).get('static') === '1';
+    const frames = JSON.parse(document.getElementById('recipe-data').textContent);
+    document.querySelectorAll('iframe[data-key]').forEach((f) => {
+      const c = frames[f.dataset.key];
+      if (!c) return;
+      f.src = '../../pieces/' + c.piece + '/index.html?embed=1&bare=1' + (isStatic ? '&static=1' : '') +
+        '#data=' + encodeURIComponent(JSON.stringify(c.data));
+    });
+    // 무대 1280x720을 창에 맞춰 비율 유지로 늘림
+    const stage = document.querySelector('.stage');
+    function fit() {
+      const s = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+      stage.style.transform = 'translate(-50%, -50%) scale(' + s + ')';
+    }
+    window.addEventListener('resize', fit);
+    fit();
+  })();
+</script>
+</body>
+</html>

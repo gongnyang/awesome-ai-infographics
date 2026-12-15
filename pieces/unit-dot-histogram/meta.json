@@ -1,0 +1,33 @@
+{
+  "id": "P075",
+  "slug": "unit-dot-histogram",
+  "track": "unit",
+  "family": "chart",
+  "kind": "히스토그램",
+  "ko": "점 쌓은 히스토그램",
+  "en": "Unit dot histogram",
+  "oneLiner": "과제 하나를 표식 하나로 처리 일수 칸에 쌓고, 가장 높은 기둥 꼭대기 덩어리 안에 건수를 넣는다.",
+  "answers": [
+    "분포"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "기준선"
+  ],
+  "dataShape": "{title, kicker, note, key, unit, bins:[{label, value}] 5-16칸(합 30-300), reference:{after(앞에서 몇 칸 뒤가 기준선), label}}",
+  "useWhen": "표본 30-300건의 값이 어디에 몰리는지와 기준을 넘긴 꼬리를 같이 보일 때",
+  "avoid": "표본이 300건을 넘을 때(histogram-median), 칸이 범주라 순서가 없을 때",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "question": "분포",
+  "shape": "sample",
+  "focus_device": "가장 높게 쌓인 점 기둥",
+  "domain": "project",
+  "themes": []
+}

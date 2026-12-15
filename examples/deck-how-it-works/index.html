@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>도서관 예약 대출 서비스는 어떻게 돌아가나</title>
+<style>
+  :root {
+    --bg: #11161D;
+    --ink: #EEF1F5;
+    --muted: #808A97;
+    --accent: #2F6FED;
+    --line: 1px;
+    --font: "Pretendard", "Pretendard Variable", system-ui, sans-serif;
+    --pad: 48px;
+    --gap: 24px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; overflow: hidden; background: var(--bg); }
+  body { font-family: var(--font); color: var(--ink); -webkit-font-smoothing: antialiased; word-break: keep-all; overflow-wrap: break-word; }
+
+  /* stage: 1280x720 무대 한 장, 창에 비율 유지로 맞춤. 장 색은 장 데이터의 theme이 --bg 등을 덮어씀 */
+  .stage {
+    position: absolute; left: 50%; top: 50%;
+    width: 1280px; height: 720px;
+    transform: translate(-50%, -50%); transform-origin: 50% 50%;
+    background: var(--bg); color: var(--ink);
+  }
+
+  /* layout: 배치 폴더의 grid 정의를 그대로 가져옴(layouts/<slug>/index.html의 layout 절) */
+  .stage { display: grid; padding: var(--pad); gap: var(--gap); }
+  [data-slot] { min-width: 0; min-height: 0; }
+  [data-slot="title"] { grid-area: title; }
+  [data-slot="hero"] { grid-area: hero; }
+  [data-slot="note"] { grid-area: note; }
+  [data-slot="foot"] { grid-area: foot; }
+
+  /* big-number-with-proof */
+  .stage[data-layout="big-number-with-proof"] {
+    grid-template-columns: 480px minmax(0, 1fr);
+    grid-template-rows: 56px minmax(0, 1fr) 20px;
+    grid-template-areas: "title title" "number proof" "foot foot";
+  }
+  [data-slot="number"] { grid-area: number; }
+  [data-slot="proof"] { grid-area: proof; }
+
+  /* hero-left-note-right */
+  .stage[data-layout="hero-left-note-right"] {
+    grid-template-columns: minmax(0, 1fr) 360px;
+    grid-template-rows: 56px minmax(0, 1fr) 20px;
+    grid-template-areas: "title title" "hero note" "foot foot";
+  }
+
+  /* note-left-hero-right */
+  .stage[data-layout="note-left-hero-right"] {
+    grid-template-columns: 360px minmax(0, 1fr);
+    grid-template-rows: 56px minmax(0, 1fr) 20px;
+    grid-template-areas: "title title" "note hero" "foot foot";
+  }
+
+  /* full-bleed-one */
+  .stage[data-layout="full-bleed-one"] {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 56px minmax(0, 1fr) 20px;
+    grid-template-areas: "title" "hero" "foot";
+  }
+
+  /* hero-top-three-below */
+  .stage[data-layout="hero-top-three-below"] {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: 56px minmax(0, 2fr) minmax(0, 1fr) 20px;
+    grid-template-areas: "title title title" "hero hero hero" "support-1 support-2 support-3" "foot foot foot";
+  }
+  [data-slot="support-1"] { grid-area: support-1; }
+  [data-slot="support-2"] { grid-area: support-2; }
+  [data-slot="support-3"] { grid-area: support-3; }
+
+  /* 칸 내용 */
+  .slot-title { display: flex; align-items: center; }
+  .slot-title h1 {
+    font-size: 30px; font-weight: 700; line-height: 1.25; letter-spacing: -0.01em;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .slot-title.is-label h1 { font-size: 20px; font-weight: 600; color: color-mix(in srgb, var(--ink) 62%, var(--bg)); }
+  .slot-piece iframe { display: block; width: 100%; height: 100%; border: 0; background: var(--bg); }
+  .slot-foot { display: flex; align-items: center; font-size: 14px; color: color-mix(in srgb, var(--ink) 58%, var(--bg)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .slot-note { display: flex; flex-direction: column; justify-content: center; gap: 24px; }
+  .slot-note .lead { font-size: 25px; font-weight: 700; line-height: 1.42; letter-spacing: -0.01em; }
+  .slot-note ul { list-style: none; display: flex; flex-direction: column; }
+  .slot-note li {
+    font-size: 19px; line-height: 1.55; padding: 14px 0;
+    color: color-mix(in srgb, var(--ink) 80%, var(--bg));
+    border-top: var(--line) solid color-mix(in srgb, var(--muted) 40%, var(--bg));
+  }
+  .slot-note li b { color: var(--ink); font-weight: 700; }
+  .slot-note .lead::before {
+    content: ""; display: block; width: 32px; height: 4px; border-radius: 2px;
+    background: color-mix(in srgb, var(--ink) 30%, var(--bg)); margin-bottom: 16px;
+  }
+  /* 그림 높이에 칸을 맞추는 장: 그림 칸 높이를 장 데이터 fitHeight로 정하고 글 칸과 함께 가운데에 둠 */
+  .slot-piece.is-fit { align-self: center; }
+  .slot-piece.is-fit iframe { border-radius: 12px; }
+
+  .slot-question { display: flex; flex-direction: column; justify-content: center; gap: 26px; }
+  .slot-question .q { font-size: 50px; font-weight: 800; line-height: 1.24; letter-spacing: -0.02em; }
+  .slot-question .q em { font-style: normal; color: var(--accent); }
+  .slot-question .sub { font-size: 21px; line-height: 1.5; color: color-mix(in srgb, var(--ink) 70%, var(--bg)); }
+
+  .slot-card {
+    display: flex; flex-direction: column; gap: 6px; padding: 16px 22px;
+    border-radius: 10px; background: color-mix(in srgb, var(--bg) 90%, var(--ink));
+  }
+  .slot-card .k { font-size: 15px; font-weight: 700; color: color-mix(in srgb, var(--ink) 60%, var(--bg)); letter-spacing: 0.01em; }
+  .slot-card .h { font-size: 22px; font-weight: 700; line-height: 1.3; }
+  .slot-card .t { font-size: 18px; line-height: 1.45; color: color-mix(in srgb, var(--ink) 80%, var(--bg)); }
+
+  /* 진행 표시와 장 번호: 무대 아래 여백에 둠 */
+  .deck-progress {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 4px;
+    background: color-mix(in srgb, var(--muted) 25%, var(--bg));
+  }
+  .deck-progress i { display: block; height: 100%; background: color-mix(in srgb, var(--ink) 45%, var(--bg)); transition: width .3s ease; }
+  html[data-static] .deck-progress i { transition: none; }
+  .deck-count {
+    position: absolute; right: var(--pad); bottom: 14px;
+    font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums;
+    color: color-mix(in srgb, var(--ink) 50%, var(--bg));
+  }
+
+  /* 화면 좌우 클릭 넘김. iframe 위를 덮어 클릭과 키 입력이 덱에 남게 함 */
+  .deck-hit { position: fixed; top: 0; bottom: 0; width: 50%; z-index: 5; cursor: pointer; }
+  .deck-hit.prev { left: 0; cursor: w-resize; }
+  .deck-hit.next { right: 0; cursor: e-resize; }
+</style>
+</head>
+<body>
+<main class="stage" aria-live="polite"></main>
+<div class="deck-hit prev" title="이전 장"></div>
+<div class="deck-hit next" title="다음 장"></div>
+
+<script type="application/json" id="data">
+{
+  "deck": {
+    "title": "도서관 예약 대출 서비스는 어떻게 돌아가나",
+    "thumbSlide": 2
+  },
+  "themes": {
+    "dark":  { "bg": "#11161D", "ink": "#EEF1F5", "muted": "#808A97", "accent": "#2F6FED" },
+    "light": { "bg": "#FFFFFF", "ink": "#141A23", "muted": "#6A7380", "accent": "#2F6FED" }
+  },
+  "slides": [
+    {
+      "layout": "big-number-with-proof",
+      "theme": "dark",
+      "slots": {
+        "title": { "label": "시립도서관 예약 대출 서비스 · 가상 사례" },
+        "number": {
+          "question": "도서관 예약 대출 서비스는 어떻게 돌아가나",
+          "sub": "신청부터 반납까지 책 한 권이 도는 다섯 단계를 차례로 따라감"
+        },
+        "proof": {
+          "piece": "flow-steps-loop",
+          "title": "예약 대출 다섯 단계",
+          "data": {
+            "center": "예약 대출",
+            "focus": 1,
+            "steps": [
+              { "name": "예약 신청", "desc": "회원이 앱에서 책을 예약함" },
+              { "name": "책 확보", "desc": "사서가 서가에서 찾음" },
+              { "name": "도착 알림", "desc": "예약 서버가 회원 앱에 보관함 번호를 보냄" },
+              { "name": "보관함 수령", "desc": "회원이 무인 보관함에서 책을 꺼냄" },
+              { "name": "반납", "desc": "다음 예약자가 있으면 다시 책 확보로 감" }
+            ]
+          }
+        },
+        "foot": { "text": "가상의 도서관과 예시 데이터로 만든 설명 덱" }
+      }
+    },
+    {
+      "layout": "hero-left-note-right",
+      "theme": "dark",
+      "slots": {
+        "title": { "text": "예약 대출은 신청부터 반납까지 다섯 단계를 돎" },
+        "hero": {
+          "piece": "flow-steps-loop",
+          "title": "예약 대출 다섯 단계, 책 확보 강조",
+          "data": {
+            "center": "책 한 권의 순환",
+            "focus": 1,
+            "steps": [
+              { "name": "예약 신청", "desc": "회원이 앱에서 책을 예약함" },
+              { "name": "책 확보", "desc": "사서가 서가에서 찾음" },
+              { "name": "도착 알림", "desc": "예약 서버가 회원 앱에 보관함 번호를 보냄" },
+              { "name": "보관함 수령", "desc": "회원이 무인 보관함에서 책을 꺼냄" },
+              { "name": "반납", "desc": "다음 예약자가 있으면 다시 책 확보로 감" }
+            ]
+          }
+        },
+        "note": {
+          "lead": "다섯 단계 가운데 사서가 손으로 하는 단계는 책 확보 하나임",
+          "lines": [
+            "<b>예약 대출</b>: 앱으로 책을 잡아 두고 무인 보관함에서 받는 방식",
+            "나머지 네 단계는 회원 앱과 예약 서버가 처리함"
+          ]
+        }
+      }
+    },
+    {
+      "layout": "full-bleed-one",
+      "theme": "light",
+      "slots": {
+        "title": { "text": "모든 요청은 화면에서 예약 서버를 거쳐 기록으로 감" },
+        "hero": {
+          "piece": "layered-architecture",
+          "title": "예약 대출 서비스의 세 층",
+          "data": {
+            "focus": 1,
+            "layers": [
+              { "name": "화면", "desc": "회원과 사서가 누르는 곳", "items": ["회원 앱", "사서 관리 화면", "무인 보관함"] },
+              { "name": "예약 서버", "desc": "신청을 받아 차례를 정하는 프로그램", "items": ["예약 접수", "책 확보 요청", "도착 알림"] },
+              { "name": "데이터", "desc": "남겨 두는 기록", "items": ["예약 대기열", "소장 목록", "대출 기록"] }
+            ],
+            "links": [
+              ["회원 앱", "예약 접수"],
+              ["책 확보 요청", "사서 관리 화면"],
+              ["무인 보관함", "도착 알림"],
+              ["예약 접수", "예약 대기열"],
+              ["책 확보 요청", "소장 목록"],
+              ["도착 알림", "대출 기록"]
+            ]
+          }
+        },
+        "foot": { "text": "예약 대기열: 같은 책을 기다리는 회원을 신청 순서대로 줄 세운 목록" }
+      }
+    },
+    {
+      "layout": "note-left-hero-right",
+      "theme": "light",
+      "slots": {
+        "title": { "text": "예약 한 건은 네 담당을 차례로 거쳐 도착 알림으로 끝남" },
+        "note": {
+          "lead": "보관함 등록이 끝나야 예약 서버가 회원에게 도착 알림을 보냄",
+          "lines": [
+            "실선은 보내는 요청, 점선은 돌아오는 답",
+            "사서가 책을 찾는 동안 회원 앱에는 대기 순번만 보임"
+          ]
+        },
+        "hero": {
+          "piece": "sequence-two-lifelines",
+          "title": "예약 한 건의 요청 순서",
+          "data": {
+            "actors": ["회원", "예약 서버", "사서", "무인 보관함"],
+            "messages": [
+              { "from": "회원", "to": "예약 서버", "label": "예약 신청", "kind": "request" },
+              { "from": "예약 서버", "to": "회원", "label": "대기 순번 안내", "kind": "response" },
+              { "from": "예약 서버", "to": "사서", "label": "책 확보 요청", "kind": "request" },
+              { "from": "사서", "to": "무인 보관함", "label": "보관함에 넣기", "kind": "request" },
+              { "from": "무인 보관함", "to": "예약 서버", "label": "보관함 등록", "kind": "request" },
+              { "from": "예약 서버", "to": "회원", "label": "도착 알림", "kind": "request" }
+            ],
+            "notes": [
+              { "over": "사서", "after": 3, "text": "서가에서 책을 찾음" }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "layout": "full-bleed-one",
+      "theme": "light",
+      "slots": {
+        "title": { "text": "예약 한 건이 가장 오래 멈추는 곳은 사서의 책 확보 단계임" },
+        "hero": {
+          "piece": "swimlane-handoff",
+          "title": "담당별 단계와 걸린 시간",
+          "data": {
+            "unit": "시간",
+            "lanes": ["회원", "예약 서버", "사서", "무인 보관함"],
+            "steps": [
+              { "lane": "회원", "label": "예약 신청", "time": 1 },
+              { "lane": "예약 서버", "label": "책 확보 요청", "time": 1 },
+              { "lane": "사서", "label": "책 확보", "time": 20, "focus": true },
+              { "lane": "무인 보관함", "label": "보관함 등록", "time": 1 },
+              { "lane": "예약 서버", "label": "도착 알림", "time": 1 },
+              { "lane": "회원", "label": "보관함 수령", "time": 10 }
+            ]
+          }
+        },
+        "foot": { "text": "단위: 시간, 단계마다 다음 담당에게 넘기기까지의 평균(1시간 미만은 1). 가상 도서관의 예시 값" }
+      }
+    },
+    {
+      "layout": "hero-left-note-right",
+      "theme": "light",
+      "slots": {
+        "title": { "text": "책 확보는 하루 두 번 모아 하기보다 예약마다 바로 하는 쪽이 나음" },
+        "hero": {
+          "piece": "compare-two-columns",
+          "title": "일괄 확보와 즉시 확보 비교",
+          "fitHeight": 450,
+          "data": {
+            "left": { "name": "일괄 확보", "sub": "하루 두 번 모아서" },
+            "right": { "name": "즉시 확보", "sub": "새 예약마다 바로" },
+            "pick": "right",
+            "rows": [
+              { "criterion": "책 확보 시간", "left": "평균 20시간", "right": "평균 4시간", "win": "right" },
+              { "criterion": "회원이 받는 날", "left": "다음 날", "right": "대개 신청한 날", "win": "right" },
+              { "criterion": "서가 왕복", "left": "하루 2번", "right": "하루 6번", "win": "left" },
+              { "criterion": "바꿀 화면", "left": "없음", "right": "사서 관리 화면", "win": "left" }
+            ]
+          }
+        },
+        "note": {
+          "lead": "즉시 확보는 책 확보를 평균 20시간에서 4시간으로 줄임",
+          "lines": [
+            "<b>일괄 확보</b>: 사서가 하루 두 번 예약을 모아 서가를 도는 지금 방식",
+            "사서의 서가 왕복은 하루 2번에서 6번으로 늘어남"
+          ]
+        }
+      }
+    },
+    {
+      "layout": "hero-top-three-below",
+      "theme": "dark",
+      "slots": {
+        "title": { "text": "즉시 확보는 2월 본관 시범을 거쳐 4월에 분관 세 곳으로 넓힘" },
+        "hero": {
+          "piece": "timeline-milestones",
+          "title": "즉시 확보 도입 일정",
+          "data": {
+            "events": [
+              { "when": "1월", "title": "화면 알림 추가", "text": "사서 관리 화면에 새 예약 알림을 붙임" },
+              { "when": "2월", "title": "본관 시범", "text": "본관 사서 2명이 즉시 확보로 일함", "focus": true },
+              { "when": "3월", "title": "시간 비교", "text": "책 확보 시간을 일괄 확보와 견줌" },
+              { "when": "4월", "title": "분관 확대", "text": "분관 세 곳이 같은 방식으로 바꿈" },
+              { "when": "6월", "title": "보관함 증설", "text": "수령이 몰리는 곳에 무인 보관함을 더 놓음" }
+            ]
+          }
+        },
+        "support-1": { "kicker": "다음 할 일 1", "head": "알림 문구 정하기", "text": "사서 관리 화면에 뜰 새 예약 알림의 문구와 소리를 정함" },
+        "support-2": { "kicker": "다음 할 일 2", "head": "시범 사서 2명 정하기", "text": "본관에서 2월 한 달 즉시 확보를 맡을 사서를 고름" },
+        "support-3": { "kicker": "다음 할 일 3", "head": "기록 칸 더하기", "text": "대출 기록에 책 확보 시작과 끝 시각을 적는 칸을 더함" }
+      }
+    }
+  ]
+}
+</script>
+
+<script>
+(() => {
+  'use strict';
+  const DATA = JSON.parse(document.getElementById('data').textContent);
+  const SLIDES = DATA.slides;
+  const N = SLIDES.length;
+  const q = new URLSearchParams(location.search);
+  const STATIC = q.get('static') === '1';
+  const root = document.documentElement;
+  if (STATIC) root.setAttribute('data-static', '');
+  const stage = document.querySelector('.stage');
+
+  /* nav:start 넘김 계산만 하는 순수 함수. DOM을 안 만지고 node로 경계를 시험함 */
+  // 첫 장: ?slide=n(양의 정수 글자만), 없거나 숫자가 아니면 1장. ?static=1만 붙으면(썸네일) thumb
+  function startSlide(raw, n, isStatic, thumb) {
+    const fallback = isStatic && thumb ? thumb : 1;
+    const s = raw == null ? '' : String(raw).trim();
+    const v = /^\d+$/.test(s) ? Number(s) : fallback;
+    return Math.min(n, Math.max(1, v));
+  }
+  // 넘김: next, prev, first, last. 1장에서 이전, 끝 장에서 다음이면 그대로 둠
+  function stepSlide(cur, action, n) {
+    if (action === 'first') return 1;
+    if (action === 'last') return n;
+    const t = cur + (action === 'next' ? 1 : action === 'prev' ? -1 : 0);
+    return t < 1 || t > n ? cur : t;
+  }
+  // 키 이름을 넘김 동작으로. 덱이 안 쓰는 키는 null
+  function keyAction(key) {
+    if (key === 'ArrowRight' || key === 'PageDown' || key === ' ') return 'next';
+    if (key === 'ArrowLeft' || key === 'PageUp') return 'prev';
+    if (key === 'Home') return 'first';
+    if (key === 'End') return 'last';
+    return null;
+  }
+  /* nav:end */
+
+  let cur = startSlide(q.get('slide'), N, STATIC, DATA.deck.thumbSlide);
+
+  function fit() {
+    const s = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+    stage.style.transform = 'translate(-50%, -50%) scale(' + s + ')';
+  }
+
+  function el(tag, cls, html) {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (html != null) n.innerHTML = html;
+    return n;
+  }
+
+  // 장 색 체계를 조각 토큰으로. 덱 전체가 같은 강조색을 쓰게 모든 조각에 넣음
+  function themeTokens(t) {
+    return { '--bg': t.bg, '--ink': t.ink, '--muted': t.muted, '--accent': t.accent, '--accent-2': t.accent };
+  }
+
+  function pieceSrc(slug, data, theme) {
+    const params = ['embed=1', 'bare=1'];
+    if (STATIC) params.push('static=1');
+    const d = Object.assign({}, data || {}, { tokens: themeTokens(theme) });
+    return '../../pieces/' + slug + '/index.html?' + params.join('&') +
+      '#data=' + encodeURIComponent(JSON.stringify(d));
+  }
+
+  // 칸 하나를 내용 꼴에 따라 그림
+  function renderSlot(name, v, theme) {
+    const box = el('div');
+    box.setAttribute('data-slot', name);
+    if (v.piece) {
+      box.className = 'slot-piece' + (v.fitHeight ? ' is-fit' : '');
+      if (v.fitHeight) box.style.height = v.fitHeight + 'px';
+      const f = document.createElement('iframe');
+      f.loading = 'lazy';
+      f.title = v.title || v.piece;
+      f.src = pieceSrc(v.piece, v.data, theme);
+      box.appendChild(f);
+    } else if (name === 'title') {
+      box.className = 'slot-title' + (v.label ? ' is-label' : '');
+      box.appendChild(el('h1', '', v.text || v.label));
+    } else if (name === 'foot') {
+      box.className = 'slot-foot';
+      box.textContent = v.text || '';
+    } else if (v.question) {
+      box.className = 'slot-question';
+      box.appendChild(el('h2', 'q', v.question));
+      if (v.sub) box.appendChild(el('p', 'sub', v.sub));
+    } else if (v.lead) {
+      box.className = 'slot-note';
+      box.appendChild(el('p', 'lead', v.lead));
+      const ul = el('ul');
+      (v.lines || []).slice(0, 3).forEach((t) => ul.appendChild(el('li', '', t)));
+      box.appendChild(ul);
+    } else if (v.head) {
+      box.className = 'slot-card';
+      if (v.kicker) box.appendChild(el('span', 'k', v.kicker));
+      box.appendChild(el('span', 'h', v.head));
+      if (v.text) box.appendChild(el('span', 't', v.text));
+    }
+    return box;
+  }
+
+  // 장 하나를 통째로 다시 만듦. 이전 장의 iframe은 사라지고 새 iframe이 처음부터 모션을 재생함
+  function show(n) {
+    cur = Math.min(N, Math.max(1, n));
+    const s = SLIDES[cur - 1];
+    const t = DATA.themes[s.theme] || {};
+    [['--bg', t.bg], ['--ink', t.ink], ['--muted', t.muted], ['--accent', t.accent]].forEach(([k, val]) => {
+      if (val) root.style.setProperty(k, val);
+    });
+    stage.replaceChildren();
+    stage.setAttribute('data-layout', s.layout);
+    stage.setAttribute('aria-label', cur + ' / ' + N);
+    Object.keys(s.slots).forEach((name) => stage.appendChild(renderSlot(name, s.slots[name], t)));
+    const bar = el('div', 'deck-progress');
+    const fill = el('i');
+    fill.style.width = (cur / N * 100) + '%';
+    bar.appendChild(fill);
+    stage.appendChild(bar);
+    stage.appendChild(el('div', 'deck-count', cur + ' / ' + N));
+    document.title = (cur === 1 ? '' : cur + '. ') + DATA.deck.title;
+    const u = new URL(location.href);
+    u.searchParams.set('slide', String(cur));
+    history.replaceState(null, '', u.pathname + u.search + u.hash);
+  }
+
+  function go(action) {
+    const n = stepSlide(cur, action, N);
+    if (n !== cur) show(n);
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    const a = keyAction(e.key);
+    if (!a) return;
+    e.preventDefault();
+    go(a);
+  });
+  document.querySelector('.deck-hit.prev').addEventListener('click', () => { go('prev'); window.focus(); });
+  document.querySelector('.deck-hit.next').addEventListener('click', () => { go('next'); window.focus(); });
+  window.addEventListener('resize', fit);
+  fit();
+  show(cur);
+})();
+</script>
+</body>
+</html>

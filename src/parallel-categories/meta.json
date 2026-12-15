@@ -1,0 +1,28 @@
+{
+  "slug": "parallel-categories",
+  "family": "chart",
+  "ko": "범주 조합 흐름 띠",
+  "en": "Parallel categories",
+  "kind": "범주 조합 흐름 띠",
+  "oneLiner": "검색으로 유입돼 문서를 마친 경로가 최다",
+  "shape": "flow",
+  "question": [
+    "흐름"
+  ],
+  "answers": [
+    "흐름"
+  ],
+  "useWhen": "세 범주의 동시 출현 빈도를 볼 때",
+  "avoid": "연속적인 수치 변화를 추적할 때",
+  "license": "MIT",
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "credits": [],
+  "expression": [
+    "한 곳 강조",
+    "직접 라벨"
+  ],
+  "dataShape": "title, titleEm, kicker, note, rows[{a,b,c}], axes[3]"
+}

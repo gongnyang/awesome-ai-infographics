@@ -1,0 +1,31 @@
+{
+  "slug": "stacked-bar-100",
+  "family": "chart",
+  "kind": "100% 누적 막대",
+  "ko": "한 구간 강조 100% 누적 가로 막대",
+  "en": "100% stacked bar with one accent segment",
+  "oneLiner": "행마다 100%로 쌓은 가로 막대에서 한 구간만 강조색으로 맨 왼쪽에 모아 그 몫이 행마다 얼마나 다른지 계단으로 보이는 차트",
+  "answers": [
+    "구성",
+    "비교"
+  ],
+  "expression": [
+    "한 색 강조",
+    "직접 라벨",
+    "종이 질감",
+    "강조 기준 정렬"
+  ],
+  "dataShape": "{kicker, title, note, segments: [이름] 2-4개, focus: 이름|번호, rows: [{label, values: [수]}] 3-6행, sort?: true} values는 행마다 합계로 나눠 100%",
+  "useWhen": "여러 집단의 구성비를 나란히 두고 한 구간의 몫이 집단마다 어떻게 다른지 말할 때",
+  "avoid": "구간이 5개 이상이거나 강조 구간이 둘 이상일 때, 절대량 차이가 중요할 때",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "legacy",
+  "themes": []
+}

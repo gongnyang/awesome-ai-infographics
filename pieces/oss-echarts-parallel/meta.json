@@ -1,0 +1,38 @@
+{
+  "slug": "oss-echarts-parallel",
+  "family": "chart",
+  "kind": "평행 좌표",
+  "ko": "평행좌표",
+  "en": "Parallel coordinates",
+  "oneLiner": "세로 축 여럿을 나란히 세우고 항목마다 꺾은선을 그어 여러 값의 무늬를 보이는 기본 평행좌표",
+  "answers": [
+    "비교",
+    "관계"
+  ],
+  "expression": [
+    "나란한 축",
+    "항목별 꺾은선",
+    "회색 단계",
+    "범례"
+  ],
+  "dataShape": "{kicker, title, note, axes: [축 이름], series: [{name, rows: [[값...]]}]} 축 3-7개",
+  "useWhen": "항목마다 여러 지표가 있고 묶음끼리 무늬를 견줄 때",
+  "avoid": "항목이 수백 개라 선이 덮일 때",
+  "motion": "등장",
+  "origin": {
+    "type": "original",
+    "from": "Apache ECharts 기본 예제 꼴"
+  },
+  "license": "MIT",
+  "credits": [
+    {
+      "title": "Apache ECharts 6.1.0",
+      "url": "https://github.com/apache/echarts",
+      "license": "Apache-2.0"
+    }
+  ],
+  "track": "base",
+  "engine": "echarts",
+  "themes": [],
+  "motionRef": []
+}

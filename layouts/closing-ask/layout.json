@@ -1,0 +1,81 @@
+{
+  "slug": "closing-ask",
+  "ko": "맺음 요청 1문장과 숫자·기한, 다음 단계",
+  "en": "Closing ask",
+  "oneLiner": "왼쪽에 요청 1문장을 큰 글자 2줄로, 오른쪽에 예산·효과·기한 숫자 3개를 세로로 두고, 아래 좌우 판 끝까지 붙은 흰 띠에 승인부터 결과 보고까지 다음 단계 일정을 펼치는 맺음 장 배치.",
+  "slots": [
+    {
+      "name": "kicker",
+      "role": "글",
+      "ratio": "772:24",
+      "place": "왼쪽 위",
+      "holds": "장 이름 한 줄",
+      "pieces": []
+    },
+    {
+      "name": "ask",
+      "role": "주인공",
+      "ratio": "772:269",
+      "place": "왼쪽 가운데",
+      "holds": "요청 1문장, 큰 글자 2줄. 무엇을 승인하는지",
+      "pieces": []
+    },
+    {
+      "name": "sub",
+      "role": "글",
+      "ratio": "772:29",
+      "place": "ask 아래",
+      "holds": "요청이 막는 것과 착수·시행일 한 줄",
+      "pieces": []
+    },
+    {
+      "name": "numbers",
+      "role": "보조",
+      "ratio": "340:322",
+      "place": "오른쪽 위",
+      "holds": "예산 1개를 가장 크게, 효과·기한 숫자 2개",
+      "pieces": []
+    },
+    {
+      "name": "next",
+      "role": "보조",
+      "ratio": "1280:290",
+      "place": "아래, 좌우 판 끝까지",
+      "holds": "다음 단계 일정 막대, 오늘 선과 승인 막대 강조",
+      "pieces": [
+        "timeline-intervals",
+        "gantt-today-progress",
+        "roadmap-quarter-lanes",
+        "timeline-milestones"
+      ]
+    },
+    {
+      "name": "foot",
+      "role": "글",
+      "ratio": "1280:40",
+      "place": "맨 아래",
+      "holds": "추정 근거 각주·쪽 번호",
+      "pieces": []
+    }
+  ],
+  "useWhen": "덱 마지막 장에서 무엇을 언제까지 얼마로 승인해 달라는지 한 문장으로 말하고, 승인 뒤 일정을 같이 보일 때 고름.",
+  "avoid": "요청 없이 감사 인사로 끝나는 장, 선택지 비교가 아직 필요한 장이면 쓰지 않고 three-compare를 앞에 둠.",
+  "fitsFamilies": [
+    "chart",
+    "infographic"
+  ],
+  "slides": [
+    "decide",
+    "ask"
+  ],
+  "routes": [
+    "exec-report",
+    "proposal",
+    "pitch",
+    "project"
+  ],
+  "example": {
+    "theme": "fintech",
+    "data": "가상 구독 서비스 연간 할인 3.2억 원, 승인 기한 10월 16일"
+  }
+}

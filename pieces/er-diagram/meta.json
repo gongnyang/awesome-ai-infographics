@@ -1,0 +1,36 @@
+{
+  "slug": "er-diagram",
+  "family": "infographic",
+  "kind": "개체 관계도(ER)",
+  "ko": "개체 상자 + 관계 차수",
+  "en": "Entity-relationship diagram with the focus table enlarged and crow's-foot cardinality badges",
+  "oneLiner": "데이터 표를 머리 띠와 열 목록이 든 상자로, 표 사이 관계를 선으로 잇는 개체 관계도. 강조 표 하나를 판 높이 60% 강조 면으로 가운데 세워 그 안에 열 목록과 행 수를 넣고, 이웃 표는 좌우 열에, 이웃의 이웃은 같은 열에 붙임. 관계선은 맞물린 키 열 줄에서 나가고 선 끝마다 까마귀발 기호와 차수(1·N) 알약. 강조 표에 닿는 선과 알약만 강조색",
+  "question": "연결,과정·구조",
+  "shape": "links",
+  "answers": [
+    "연결",
+    "과정·구조"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "직접 라벨"
+  ],
+  "dataShape": "{kicker, title, titleEm, note, unit(기본 '행'), focus: 강조 표 label(선택), rows: [{label, count(행 수, 선택), side('left'|'right', 선택), fields: [{name, key('PK'|'FK', 선택)}]}], links: [{from, to, fromCard(기본 '1'), toCard(기본 'N'), key(두 표가 맞물린 열 이름, 선택)}]} 표 1-9개, 관계 0-16개. focus가 없으면 관계가 가장 많은 표. 강조 표의 이웃은 side 값(없으면 적은 쪽) 열, 이웃의 이웃은 그 이웃 바로 아래. key가 두 표 열 목록에 있으면 선이 그 줄에서 나감. 칸이 모자라면 열 목록은 키 열만, 다음엔 머리만",
+  "useWhen": "기술 청중에게 데이터 표 3-9개의 관계를 보이면서, 한 표(연결 표, 중심 표)가 구조의 축이라는 것이 결론일 때",
+  "avoid": "비기술 청중, 표 10개 이상, 호출량·흐름의 양이 결론이면 architecture-components·sankey-two-column-shift, 사람·조직 관계는 network-clusters",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ]
+}

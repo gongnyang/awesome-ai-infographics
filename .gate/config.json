@@ -1,0 +1,1 @@
+{"exclude":[".agents/**",".aws/**",".codex/**","_survey/**","_work/**","src/**","scripts/**","references/**","pieces/**","recipes/**","layouts/**","examples/**","kit/**","routes/**","index/**","*.md","*.json","LICENSE"]}

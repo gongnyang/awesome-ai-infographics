@@ -1,0 +1,37 @@
+{
+  "slug": "prompt-template-card",
+  "family": "infographic",
+  "kind": "프롬프트 틀(빈칸 카드)",
+  "ko": "빈칸이 든 프롬프트 틀과 채운 예",
+  "en": "Prompt template card: fixed instruction text with dashed fill-in slots, a callout holding one filled example",
+  "oneLiner": "프롬프트 틀 글을 판 위에 그대로 흘려 쓰고 [자리]는 점선 칩으로 갈라 고정 글과 채울 자리가 한눈에 구별되는 틀 카드. 강조 자리 칩은 옅은 강조 면으로 칠하고, 오른쪽 말풍선 강조 면이 그 칩을 가리키며 채운 예 값을 크게 넣음. 다른 자리의 채운 값은 말풍선 아래 줄",
+  "question": "과정·구조",
+  "shape": "blocks",
+  "answers": [
+    "과정·구조",
+    "개념 비교"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "채움과 윤곽",
+    "직접 라벨"
+  ],
+  "dataShape": "{kicker, title, titleEm, note, no: 패턴 번호(선택), name: 패턴 이름(선택), lines: [틀 글 한 줄씩, 채울 자리는 [자리 이름], 빈 문자열은 줄 띄움], focus: 강조할 자리 이름(선택, 없으면 채운 값이 있는 첫 자리), example: {자리 이름: 채운 값}, exampleLabel(선택, 기본 '채운 예')} 자리 이름은 40자 이하. 판이 작으면 빈 줄, 자리 없는 줄, 강조 아닌 자리 줄 순으로 뒤에서부터 빼고 머리에 외 n줄",
+  "useWhen": "실무·활용 장에서 「이렇게 시킨다」를 보일 때. 고정 지시문과 바꿔 넣는 자리를 가르고, 그 가운데 결과를 가장 크게 바꾸는 자리 하나와 채운 예가 결론일 때",
+  "avoid": "프롬프트 전문을 그대로 읽혀야 할 때(본문 코드 상자), 자리가 없는 지시문, 틀 여러 개를 나란히 비교할 때",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": "GNWORKS 자체 제작"
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ]
+}

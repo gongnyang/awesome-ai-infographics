@@ -1,0 +1,165 @@
+{
+  "slug": "proposal",
+  "ko": "제안·영업 덱",
+  "reader": "발주처 담당자와 결재자",
+  "themes": [
+    "b-fintech",
+    "d-block"
+  ],
+  "slides": [
+    {
+      "slide": "cover",
+      "ko": "표지: 덱의 결론 한 문장",
+      "recipes": [
+        "cover-statement-figure"
+      ],
+      "layouts": [
+        "cover-title-visual"
+      ],
+      "pieces": [
+        "block-cover-number",
+        "kpi-card-hero",
+        "number-with-proof-chips",
+        "raw-table-row-flag",
+        "definition-box",
+        "oss-echarts-gauge"
+      ],
+      "examples": []
+    },
+    {
+      "slide": "agenda",
+      "ko": "목차: 덱 지도와 지금 위치, 오늘 답할 질문",
+      "recipes": [],
+      "layouts": [
+        "agenda-tracker"
+      ],
+      "pieces": [
+        "rising-path-agenda",
+        "level-stair-you-are-here",
+        "journey-map",
+        "document-stations-five",
+        "token-autoregressive-stair",
+        "oss-mermaid-journey"
+      ],
+      "examples": []
+    },
+    {
+      "slide": "problem",
+      "ko": "문제 제기",
+      "recipes": [
+        "problem-number-then-leak"
+      ],
+      "layouts": [
+        "quote-attribution"
+      ],
+      "pieces": [
+        "gauge-arc-target",
+        "unit-dots-before-after",
+        "balance-scale-equal",
+        "document-pile-scale",
+        "oss-plot-arrow",
+        "scale-contrast-small-vs-large"
+      ],
+      "examples": []
+    },
+    {
+      "slide": "before-after",
+      "ko": "전후 비교",
+      "recipes": [
+        "before-after-process",
+        "before-after-two-up"
+      ],
+      "layouts": [],
+      "pieces": [
+        "block-before-after-halves",
+        "illustrated-price-stack",
+        "block-period-shift",
+        "oss-plot-arrow",
+        "balance-scale-equal",
+        "bar-overlap-prior-period"
+      ],
+      "examples": []
+    },
+    {
+      "slide": "how-it-works",
+      "ko": "작동 방식",
+      "recipes": [
+        "how-it-works",
+        "structure-then-sequence",
+        "oss-order-record"
+      ],
+      "layouts": [],
+      "pieces": [
+        "etl-pipeline-stages",
+        "flow-steps-loop",
+        "gate-pipeline-stages",
+        "object-pipeline-fail-step",
+        "process-steps-linear",
+        "oss-dagre-flow"
+      ],
+      "examples": []
+    },
+    {
+      "slide": "plan",
+      "ko": "일정",
+      "recipes": [
+        "ask-number-plan",
+        "oss-release-plan",
+        "schedule-and-status"
+      ],
+      "layouts": [],
+      "pieces": [
+        "block-agenda-steps",
+        "block-phase-timeline",
+        "gantt-today-progress",
+        "oss-mermaid-gantt",
+        "rising-path-agenda",
+        "table-gantt-grid"
+      ],
+      "examples": []
+    },
+    {
+      "slide": "proof",
+      "ko": "근거·사례",
+      "recipes": [
+        "oss-bookings-proof"
+      ],
+      "layouts": [
+        "quote-attribution"
+      ],
+      "pieces": [
+        "bar-overlap-prior-period",
+        "block-before-after-halves",
+        "bar-progress-to-target",
+        "bar-reference-average",
+        "bar-columns-period",
+        "oss-plot-arrow"
+      ],
+      "examples": []
+    },
+    {
+      "slide": "decide",
+      "ko": "결정 요청",
+      "recipes": [
+        "decide-two-options",
+        "decide-with-matrix"
+      ],
+      "layouts": [
+        "closing-ask",
+        "three-compare"
+      ],
+      "pieces": [
+        "block-two-option-verdict",
+        "compare-pros-cons",
+        "block-quadrant-areas",
+        "compare-numbers-board",
+        "branch-rails-diverge",
+        "oss-mermaid-quadrant"
+      ],
+      "examples": []
+    }
+  ],
+  "examples": [
+    "deck-proposal"
+  ]
+}

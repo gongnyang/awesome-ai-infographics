@@ -1,0 +1,20 @@
+{
+  "slug": "evidence-capture-highlight",
+  "family": "infographic",
+  "kind": "근거 캡처 강조",
+  "ko": "원문 캡처 위 강조 상자와 확대 판",
+  "en": "Evidence capture: a source page with one highlight box, zoomed into a panel with the key value and a one-line reading",
+  "oneLiner": "왼쪽에 원문 쪽(캡처 이미지, 없으면 조각이 그린 가상 논문·문서·도구 화면 모양)을 두고 근거가 적힌 자리에 강조 상자 1개를 침. 원문 쪽은 흰 종이에 가는 잉크 글줄, 근거 자리는 남색 테 상자. 상자 위·아래 끝에서 가는 남색 선 두 줄이 오른쪽 확대 카드(흰 면 상자, 확대한 표 줄)의 근거 줄로 이어지고, 그 줄에 이름과 숫자 면(강조색은 이 면 하나) 하나. 카드 옆에 읽는 법 한 줄",
+  "question": "단일 수치",
+  "shape": "single",
+  "answers": ["단일 수치"],
+  "expression": ["한 곳 강조", "표식 안 숫자", "확대 연결선", "직접 라벨"],
+  "dataShape": "{kicker, title, titleEm, note, source: 출처(각주, bare면 그림 안 읽는 법 아래), capture: {kind: paper(논문 쪽, 표 포함, 기본) | paragraph(글 단락 문서) | screen(도구·순위표 화면), image: 캡처 이미지 상대 경로·http(s) 주소·data:image(선택, 그림 확장자만 받음. 없으면 kind 모양을 조각이 그림), aspect: 쪽 가로/세로 비(선택, 기본 paper·paragraph 0.74, screen 1.45. 이미지면 실제 비를 적어야 상자 자리가 맞음)}, highlight: {x, y, w, h: 강조 상자 자리(쪽 대비 0-1 비율, 빠지면 kind별 기본 자리), label: 근거 이름, value: 근거 값(숫자 또는 짧은 글), unit, sub: 딸린 글(선택)}, captionLabel: 읽는 법 이름(기본 '읽는 법', 빈 글이면 안 씀), caption: 읽는 법 글(3줄까지)}. value가 없으면 label을, 둘 다 없으면 caption을 판 안에 크게",
+  "useWhen": "강의·분석 보고 덱의 증거 장. 논문 표·보고서 단락·도구 화면에서 근거가 적힌 한 자리를 짚고 그 값과 읽는 법을 같이 보일 때",
+  "avoid": "근거 자리가 여럿일 때, 원문 글을 읽혀야 할 때(본문 인용), 제3자 화면을 허락 없이 옮길 때(가상 쪽 모양으로 그림)",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": { "type": "original", "from": "GNWORKS 자체 제작" },
+  "license": "MIT",
+  "credits": []
+}

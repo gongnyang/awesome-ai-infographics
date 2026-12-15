@@ -1,0 +1,28 @@
+{
+  "slug": "table-before-after",
+  "family": "chart",
+  "kind": "전후 변화 배수표",
+  "ko": "전후 변화 배수표",
+  "en": "Table Before After",
+  "oneLiner": "지표마다 도입 전 고리에서 도입 후 점으로 화살표를 이어 변화 방향과 폭을 보이고 배수를 오른쪽 끝에 맞춤",
+  "question": "비교",
+  "shape": "matrix",
+  "answers": [
+    "비교"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "직접 라벨"
+  ],
+  "dataShape": "rows[{name,before,after,unit,digits?}], headers[4], digits, focus(이름 또는 행 인덱스). 기준이 0 이하이거나 후속 값이 음수이면 절대 변화량과 방향을 표시. 8행 상한",
+  "useWhen": "같은 지표를 두 시점에서 측정할 때",
+  "avoid": "측정 단위가 시점마다 다를 때",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": []
+}

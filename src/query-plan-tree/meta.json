@@ -1,0 +1,33 @@
+{
+  "slug": "query-plan-tree",
+  "family": "infographic",
+  "kind": "쿼리 계획 나무(EXPLAIN)",
+  "ko": "쿼리 계획 나무: 마디마다 넘긴 줄 수는 관 굵기, 걸린 시간은 마디 안 시간 막대",
+  "en": "Query plan tree read bottom-up: pipe width carries rows passed upward, a thin bar in each node carries time, the costliest node highlighted",
+  "oneLiner": "뿌리(마지막 연산)를 맨 위, 표 읽기 마디를 맨 아래에 둔 쿼리 계획 나무. 아래 마디가 위 마디로 줄을 넘기는 남색 관의 굵기가 넘긴 줄 수라 큰 표에서 오는 줄과 작은 표에서 오는 줄이 굵기로 갈림. 보통 마디는 흰 상자 안에 이름, 고정폭 영어 꼬리표(Seq Scan, Hash Join), 그 마디에서만 걸린 시간과 가장 오래 걸린 마디 대비 가는 시간 막대. 가장 오래 걸린 마디 하나만 강조 면 상자로 칠해 걸린 시간과 전체 대비 몫을 넣음. 관 옆에 줄 수",
+  "question": "위계,흐름",
+  "shape": "tree",
+  "answers": [
+    "위계",
+    "흐름",
+    "과정·구조"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "표식 안 숫자",
+    "굵기 = 줄 수",
+    "막대 길이 = 시간",
+    "한글 풀이 + 영어 꼬리표"
+  ],
+  "dataShape": "{kicker, title, titleEm, note, unit(줄 수 단위, 기본 줄), timeUnit(기본 ms), focus(마디 이름|max, 기본 가장 오래 걸린 마디), sub(강조 면 딸린 글, 기본 「꼬리표 · 전체 시간의 n%」), rows: [{label, tag, parent, rows, ms}]} 2-8행, 깊이 4단까지. 첫 부모 없는 행이 뿌리(맨 위), parent는 부모 행의 label. rows는 그 마디가 위로 넘긴 줄 수, ms는 그 마디에서만 걸린 시간. 전체 대비 몫은 그림이 ms 합으로 계산",
+  "useWhen": "데이터베이스·SQL 입문 강의에서 EXPLAIN 결과를 아래에서 위로 읽으며 어느 마디가 줄을 많이 넘기고 어느 마디가 시간을 가장 많이 쓰는지 보일 때",
+  "avoid": "계획이 한 줄 사슬이고 최적화 전후 비교가 결론이면 lazy-query-plan, 단계별 걸린 시간 막힘이 결론이면 etl-pipeline-stages, 마디가 9개 이상일 때",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": []
+}

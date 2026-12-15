@@ -1,0 +1,25 @@
+{
+  "kicker": "가상 AI 기초 과정 교재 폴더, 3단 구조와 폴더별 파일 수",
+  "title": "교재 파일의 절반 넘게가 실습 아래 데이터 원본 폴더 한 곳에 몰림",
+  "titleEm": "데이터 원본 폴더 한 곳에 몰림",
+  "note": "숫자는 폴더 안 파일 수, 위 단 폴더는 아래 폴더 합계. 막대 길이는 파일 수. 예시 데이터(지어낸 수치)",
+  "unit": "개",
+  "focus": "데이터 원본",
+  "rows": [
+    { "label": "AI 기초 과정 교재" },
+    { "label": "강의자료", "parent": "AI 기초 과정 교재" },
+    { "label": "1주차 오리엔테이션", "parent": "강의자료", "files": 6 },
+    { "label": "2주차 프롬프트 기초", "parent": "강의자료", "files": 8 },
+    { "label": "3주차 업무 자동화", "parent": "강의자료", "files": 7 },
+    { "label": "실습", "parent": "AI 기초 과정 교재" },
+    { "label": "데이터 원본", "parent": "실습", "files": 64 },
+    { "label": "실습 템플릿", "parent": "실습", "files": 12 },
+    { "label": "정답 예시", "parent": "실습", "files": 9 },
+    { "label": "평가", "parent": "AI 기초 과정 교재" },
+    { "label": "퀴즈", "parent": "평가", "files": 5 },
+    { "label": "과제 안내", "parent": "평가", "files": 3 },
+    { "label": "운영", "parent": "AI 기초 과정 교재" },
+    { "label": "출석부", "parent": "운영", "files": 2 },
+    { "label": "공지 모음", "parent": "운영", "files": 4 }
+  ]
+}

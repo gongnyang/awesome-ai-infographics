@@ -1,0 +1,38 @@
+{
+  "slug": "value-chain-chevrons",
+  "family": "infographic",
+  "kind": "가치 사슬(활동별 가치)",
+  "ko": "활동 화살 아래로 가치 줄이 모이는 가치 사슬",
+  "en": "Value chain: chevron activities, each feeding a value line as thick as the value it adds into one bundle",
+  "oneLiner": "활동 순서대로 이어 붙은 화살 상자 아래로, 활동마다 가는 줄기가 내려와 꺾이며 그 활동에서 붙는 가치만큼 두께를 얻어 한 다발로 모임. 다발에서 가장 굵은 줄이 가치가 붙는 곳. 가장 큰 활동 하나만 강조 면 화살로 칠해 그 안에 가치·이름·몫, 나머지는 흰 화살 상자 안에 이름·값·적용 내용, 다발 끝에 연간 가치 합계",
+  "question": "과정·구조,구성",
+  "shape": "steps",
+  "answers": [
+    "과정·구조",
+    "구성"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "직접 라벨",
+    "표식 안 숫자",
+    "굵기 = 양"
+  ],
+  "dataShape": "{kicker, title, titleEm, note, unit, focus, focusSub, rows: [{label, value, sub}]} 2-8행(9행부터 잘리고 왼쪽 위에 외 n개). 행 순서가 활동 순서. value는 그 활동에서 붙는 가치(0 이하 행은 뺌), sub는 그 활동에 붙인 일(AI 적용 내용 등, 선택). focus는 이름|번호, 없으면 가치가 가장 큰 활동. focusSub: 강조 숫자 위 딸린 글(없으면 「sub · 전체의 n%」). 아주 작은 층은 이름 한 줄이 드는 두께를 받음",
+  "useWhen": "활동이 순서대로 이어지는 사슬에서 가치(또는 AI 적용 효과)가 어느 활동에 크게 붙는지가 결론일 때(밸류체인 진단, AI 적용 우선순위, 전략 장)",
+  "avoid": "단계마다 걸린 시간·병목이 결론이면 process-steps-linear, 활동 × 기법 표 자체를 보여야 하면 매트릭스 꼴, 활동이 9개 이상, 값이 줄어드는 단계(이탈·손실)가 있으면 waterfall 꼴",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": "GNWORKS 자체 제작 · 포터의 가치 사슬 참고"
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ]
+}

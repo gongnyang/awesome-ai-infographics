@@ -1,0 +1,36 @@
+{
+  "slug": "oss-chartist-bar",
+  "family": "chart",
+  "kind": "묶은 막대",
+  "ko": "Chartist 기본 묶은 막대",
+  "en": "Chartist basic grouped bar",
+  "oneLiner": "두 계열 막대를 칸마다 나란히 세운 Chartist 기본 막대 차트",
+  "answers": [
+    "비교"
+  ],
+  "expression": [
+    "라이브러리 기본 꼴",
+    "흑백",
+    "SVG"
+  ],
+  "dataShape": "{kicker, title, note, type, labels: [문자열], series: [{name, values}]} 1-3계열, 3-12칸",
+  "useWhen": "범주마다 두 계열의 크기를 나란히 볼 때",
+  "avoid": "계열이 넷을 넘을 때, 범주가 열둘을 넘을 때",
+  "motion": "none",
+  "origin": {
+    "type": "original",
+    "from": "Chartist 기본 예제 꼴"
+  },
+  "license": "MIT",
+  "credits": [
+    {
+      "title": "Chartist 2.4.0",
+      "url": "https://github.com/chartist-js/chartist",
+      "license": "MIT OR WTFPL"
+    }
+  ],
+  "track": "base",
+  "engine": "chartist",
+  "themes": [],
+  "motionRef": []
+}

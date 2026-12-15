@@ -1,0 +1,37 @@
+{
+  "slug": "oss-chartjs-line",
+  "family": "chart",
+  "kind": "선",
+  "ko": "Chart.js 기본 선",
+  "en": "Chart.js basic line",
+  "oneLiner": "두 계열의 열두 달 흐름을 검정 선과 회색 선으로 그린 Chart.js 기본 선 차트",
+  "answers": [
+    "추이"
+  ],
+  "expression": [
+    "라이브러리 기본 꼴",
+    "흑백",
+    "범례",
+    "캔버스"
+  ],
+  "dataShape": "{kicker, title, note, type, labels: [문자열], series: [{name, values: [수]}]} 1-4계열, 4-60칸",
+  "useWhen": "시간에 따른 값의 흐름을 두세 계열로 볼 때",
+  "avoid": "시점이 서너 개뿐일 때, 계열이 다섯을 넘을 때",
+  "motion": "등장",
+  "origin": {
+    "type": "original",
+    "from": "Chart.js 기본 예제 꼴"
+  },
+  "license": "MIT",
+  "credits": [
+    {
+      "title": "Chart.js 4.6.3",
+      "url": "https://github.com/chartjs/Chart.js",
+      "license": "MIT"
+    }
+  ],
+  "track": "base",
+  "engine": "chartjs",
+  "themes": [],
+  "motionRef": []
+}

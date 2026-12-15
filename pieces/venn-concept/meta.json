@@ -1,0 +1,37 @@
+{
+  "slug": "venn-concept",
+  "family": "infographic",
+  "kind": "벤(개념)",
+  "question": "개념 비교",
+  "shape": "blocks",
+  "ko": "개념 2-3개 겹침",
+  "en": "Concept Venn with the all-overlap cell accented and named",
+  "oneLiner": "양이 없는 개념 2-3개를 같은 크기 타원으로 겹쳐 놓고, 모두 겹친 가운데 칸만 강조 면으로 칠해 그 안에 핵심 낱말을 크게 넣는 개념 벤. 원 하나 칸에는 개념 이름과 풀이, 둘만 겹친 칸에는 그 겹침의 이름. 판이 넓으면 가로로 늘린 타원으로 판을 채움",
+  "answers": [
+    "개념 비교"
+  ],
+  "expression": [
+    "직접 라벨",
+    "한 곳 강조",
+    "표식 안 낱말",
+    "범례 없음"
+  ],
+  "dataShape": "{kicker, title, titleEm, note, key(가운데 칸 핵심 낱말, 짧을수록 큼), keyLabel(낱말 위 작은 글), sets: [{label, desc}] 2-3개, pairs: [{sets: [개념 이름 2개], label}] 0-3개}. 숫자는 쓰지 않음. 칸에 글이 통째로 안 들어가면 풀이 → 둘째 줄 순으로 덜고, 그래도 안 들어가면 그 칸 글을 뺌",
+  "useWhen": "개념 2-3개가 실제로 겹치고, 모두 겹친 자리의 이름이 결론일 때",
+  "avoid": "양(사람 수, 건수)이 있으면 venn-sets-overlap, 겹침이 없는 개념 나열, 개념이 4개 이상일 때",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ]
+}

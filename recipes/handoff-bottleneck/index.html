@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>담당 사이 넘김과 병목</title>
+<style>
+  :root {
+    --bg: #FFFFFF;
+    --ink: #123A63;
+    --muted: #8593A3;
+    --accent: #C2662E;
+    --line: 1px;
+    --font: "Pretendard", "Pretendard Variable", system-ui, sans-serif;
+    --pad: 48px;
+    --gap: 24px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; overflow: hidden; background: var(--bg); }
+  body { font-family: var(--font); color: var(--ink); -webkit-font-smoothing: antialiased; word-break: keep-all; }
+
+  /* stage: 1280x720 무대, 창에 비율 유지로 맞춤 */
+  .stage {
+    position: absolute; left: 50%; top: 50%;
+    width: 1280px; height: 720px;
+    transform: translate(-50%, -50%); transform-origin: 50% 50%;
+    background: var(--bg);
+  }
+
+  /* layout: 조합이 그대로 가져다 쓰는 grid 정의 */
+  .stage {
+    display: grid; padding: var(--pad); gap: var(--gap);
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 56px minmax(0, 1fr) 20px;
+    grid-template-areas:
+      "title"
+      "hero"
+      "foot";
+  }
+  [data-slot] { min-width: 0; min-height: 0; }
+  [data-slot="title"] { grid-area: title; }
+  [data-slot="hero"] { grid-area: hero; }
+  [data-slot="foot"] { grid-area: foot; }
+
+  /* recipe: 칸 안 글과 조각 */
+  [data-slot] iframe { display: block; width: 100%; height: 100%; border: 0; background: transparent; }
+  [data-slot="title"] { display: flex; align-items: center; }
+  [data-slot="title"] h1 { font-size: 30px; font-weight: 700; line-height: 1.25; letter-spacing: -0.015em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  [data-slot="foot"] { font-size: 14px; line-height: 20px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+</style>
+</head>
+<body>
+<main class="stage" data-recipe="handoff-bottleneck" data-layout="full-bleed-one">
+  <div data-slot="title"><h1>신규 거래처 계약 12일 가운데 6일이 법무 조항 검토에서 걸림</h1></div>
+  <div data-slot="hero"><iframe data-key="hero" title="계약 처리 담당별 흐름" loading="lazy"></iframe></div>
+  <div data-slot="foot">단위: 근무일. 예시 데이터(가상 회사의 신규 거래처 계약 1건)</div>
+</main>
+<script type="application/json" id="recipe-data">
+{
+  "hero": {
+    "piece": "swimlane-handoff",
+    "data": {
+      "tokens": {
+        "--bg": "#FFFFFF",
+        "--ink": "#123A63",
+        "--muted": "#8593A3",
+        "--accent": "#C2662E"
+      },
+      "title": "신규 거래처 계약 12일 가운데 6일이 법무 조항 검토에서 걸림",
+      "note": "단위: 근무일. 예시 데이터",
+      "unit": "일",
+      "lanes": [
+        "영업팀",
+        "법무팀",
+        "재무팀",
+        "대표"
+      ],
+      "steps": [
+        {
+          "lane": "영업팀",
+          "label": "계약 초안 작성",
+          "time": 1
+        },
+        {
+          "lane": "법무팀",
+          "label": "조항 검토",
+          "time": 6
+        },
+        {
+          "lane": "영업팀",
+          "label": "거래처 수정 요청",
+          "time": 2
+        },
+        {
+          "lane": "재무팀",
+          "label": "대금 조건 확인",
+          "time": 1
+        },
+        {
+          "lane": "법무팀",
+          "label": "최종 문안 확정",
+          "time": 1
+        },
+        {
+          "lane": "대표",
+          "label": "서명",
+          "time": 1
+        }
+      ]
+    }
+  }
+}
+</script>
+<script>
+  (() => {
+    // 칸마다 조각 주소를 데이터 블록에서 만듦. ?static=1 이면 조각에도 넘김
+    const isStatic = new URLSearchParams(location.search).get('static') === '1';
+    const frames = JSON.parse(document.getElementById('recipe-data').textContent);
+    document.querySelectorAll('iframe[data-key]').forEach((f) => {
+      const c = frames[f.dataset.key];
+      if (!c) return;
+      f.src = '../../pieces/' + c.piece + '/index.html?embed=1&bare=1' + (isStatic ? '&static=1' : '') +
+        '#data=' + encodeURIComponent(JSON.stringify(c.data));
+    });
+    // 무대 1280x720을 창에 맞춰 비율 유지로 늘림
+    const stage = document.querySelector('.stage');
+    function fit() {
+      const s = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+      stage.style.transform = 'translate(-50%, -50%) scale(' + s + ')';
+    }
+    window.addEventListener('resize', fit);
+    fit();
+  })();
+</script>
+</body>
+</html>

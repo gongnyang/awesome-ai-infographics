@@ -1,0 +1,35 @@
+{
+  "id": "P050",
+  "slug": "unit-retention-dots",
+  "track": "unit",
+  "family": "chart",
+  "kind": "코호트",
+  "ko": "100명 점이 경과 주마다 줄어드는 열",
+  "en": "Cohort retention dot columns",
+  "oneLiner": "한 기수 100명을 점으로 놓고 주차마다 남은 사람 열을 세우며, 빠진 사람은 열 사이 빈 고리로 밀어내 가장 많이 빠진 구간을 강조한다.",
+  "answers": [
+    "추이",
+    "흐름"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "채움과 윤곽",
+    "직접 라벨"
+  ],
+  "dataShape": "{title, kicker, note, steps:[{label, value(남은 수, 앞 값 이하)}] 3-6개, unit, focusLabel, keepLabel, leftLabel, key}",
+  "useWhen": "한 묶음이 시점마다 얼마나 남고 어디서 가장 많이 빠지는지 셀 때",
+  "avoid": "묶음 여럿을 비교할 때(cohort-retention-grid), 인원이 수백 명을 넘을 때",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "question": "추이,흐름",
+  "shape": "time-series",
+  "focus_device": "가장 많이 빠진 구간 사이 빈 고리 무리",
+  "domain": "education",
+  "themes": []
+}

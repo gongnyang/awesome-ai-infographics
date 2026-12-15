@@ -1,0 +1,22 @@
+{
+  "slug": "dash-scorecard-rows",
+  "ko": "대시보드 영역별 성적표 줄",
+  "en": "Dashboard scorecard rows",
+  "oneLiner": "영역 4-5개를 한 줄씩 세워 줄마다 영역 이름, 지표 3칸(처리량, 핵심 지표와 12주 추이, 품질)을 같은 세로선에 맞추고, 아래에 목표를 넘긴 줄의 원인 그림 2칸을 둔 대시보드 배치(R4 F 꼴).",
+  "slots": [
+    { "name": "title", "role": "글", "area": "1행, 왼쪽 2열 폭", "ratio": "776:52", "holds": "작은 머리 1줄 + 결론 문장 1줄", "pieces": [] },
+    { "name": "filter", "role": "글", "area": "1행, 오른쪽 열", "ratio": "452:52", "holds": "필터 칩 2-3개(기간, 범위, 비교 기준)", "pieces": [] },
+    { "name": "colhead", "role": "글", "area": "2행 전폭", "ratio": "1240:16", "holds": "성적표 열 머리(영역, 지표 묶음과 비교 기준)", "pieces": [] },
+    { "name": "name-1", "role": "글", "area": "3행 왼쪽 열, 줄마다 1칸(name-1..4)", "ratio": "128:82", "holds": "영역 이름 + 목표 달성 수. 미달 줄은 붉은 글자", "pieces": [] },
+    { "name": "metrics-1", "role": "보조", "area": "3행 오른쪽 2열, 줄마다 1칸(metrics-1..4)", "ratio": "1100:82", "holds": "그 영역 지표 3칸 띠. 핵심 지표 칸에 12주 추이, 목표 미달 칸만 강조 면", "pieces": ["kpi-strip-status"] },
+    { "name": "bottom-1", "role": "주인공", "area": "7행, 왼쪽 2열 폭", "ratio": "776:236", "holds": "목표를 넘긴 지표의 일별 흐름. 화면에서 유일한 강조", "pieces": ["line-control-band", "line-actual-vs-plan", "bar-columns-period"] },
+    { "name": "bottom-2", "role": "보조", "area": "7행, 오른쪽 열", "ratio": "452:236", "holds": "그 지표의 원인·유형 순위", "pieces": ["bar-ranked-top-n", "pareto-cumulative"] },
+    { "name": "foot", "role": "글", "area": "8행 전폭", "ratio": "1240:16", "holds": "지표 정의, 관리 범위, 기간 각주 1줄", "pieces": [] }
+  ],
+  "rows": { "count": "4-5", "slots": ["name-n", "metrics-n"], "note": "줄 수를 늘리면 grid-template-rows 의 repeat 수와 grid-template-areas 줄을 같이 늘림. 줄 높이 78px 아래로는 지표 칩 줄이 잘림" },
+  "useWhen": "운영·생산·물류처럼 영역마다 같은 지표 묶음을 주간 성적표로 보이고, 목표를 넘긴 한 줄의 원인을 아래에서 바로 풀 때 고름.",
+  "avoid": "영역이 6개 이상이면 줄 높이가 모자라 spark-table-metrics 표 한 칸으로 바꿈. 영역마다 지표가 다르면 줄 정렬이 깨지므로 쓰지 않음.",
+  "slides": ["kpi-row", "status", "target-gap", "cause"],
+  "routes": ["dashboard"],
+  "fitsFamilies": ["chart"]
+}

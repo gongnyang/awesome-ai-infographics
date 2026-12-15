@@ -1,0 +1,20 @@
+{
+  "slug": "vector-angle-cosine",
+  "family": "infographic",
+  "kind": "벡터 사잇각(코사인 유사도)",
+  "ko": "원점에서 뻗은 벡터의 사잇각과 코사인 유사도",
+  "en": "Vector angle and cosine similarity on a 2D plane",
+  "oneLiner": "가로·세로 같은 눈금 평면에 원점에서 뻗은 벡터 화살 2-4개를 좌표 꼬리표와 함께 그리고 고른 두 벡터 사이를 옅은 부채꼴로 칠한 뒤, 오른쪽 강조 표식 안에 두 벡터의 코사인 값과 「내적 ÷ 길이 곱 · 사잇각」을, 그 아래 첫 벡터와 나머지 벡터의 코사인을 −1에서 1까지 가는 눈금 위 점으로 두는 원리 도식",
+  "question": ["과정·구조", "단일 수치"],
+  "shape": "scatter",
+  "answers": ["과정·구조", "단일 수치"],
+  "expression": ["강조 면", "표식 안 숫자", "같은 눈금 평면", "옅은 부채꼴"],
+  "dataShape": "{kicker, title, titleEm, note, vectors: [{name, xy: [x, y]}] 2-4(길이 0이나 수가 아닌 벡터는 뺌), pair: [이름, 이름](선택, 없거나 못 찾으면 앞의 두 벡터)}. 코사인 값·사잇각·내적·길이 곱은 그림이 계산. 아래 눈금 위 점은 pair 첫 벡터와 나머지 벡터의 코사인",
+  "useWhen": "임베딩 유사도가 무엇인지, 길이가 달라도 방향이 같으면 왜 1인지, 직각이면 왜 0인지를 숫자 2개짜리 벡터로 처음 보일 때",
+  "avoid": "실제 고차원 임베딩을 2차원으로 줄여 찍은 분포 그림, 벡터가 5개 이상인 비교, 거리(유클리드)가 결론일 때",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": { "type": "original", "from": "" },
+  "license": "MIT",
+  "credits": []
+}

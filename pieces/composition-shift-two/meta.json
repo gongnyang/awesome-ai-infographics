@@ -1,0 +1,37 @@
+{
+  "slug": "composition-shift-two",
+  "family": "chart",
+  "kind": "100% 쌓은 막대",
+  "ko": "두 시점 100% 막대 + 층 잇는 띠",
+  "en": "Two-period 100% stacked bars with flow ribbons",
+  "oneLiner": "두 시점의 구성을 양 끝 100% 기둥으로 세우고 같은 층끼리 띠로 이어, 가장 크게 불어난 층을 앞 칸·띠·뒤 칸 한 덩어리 강조 면으로 칠해 양 끝 칸 안에 전후 몫을 넣는 구성 이동 차트",
+  "question": "구성,편차",
+  "shape": "category-series",
+  "answers": [
+    "구성",
+    "편차"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "직접 라벨",
+    "흐르는 등장"
+  ],
+  "dataShape": "{kicker, title, titleEm, note, unit, format, from, to, focus, rows: [{label, before, after}]} 1-8행. before·after는 두 시점의 양(몫은 조각이 계산). from·to: 두 시점 이름(기둥 머리). focus는 이름|번호, 없으면 몫이 가장 크게 는 층",
+  "useWhen": "같은 항목 3-6개의 몫이 두 시점 사이에 어떻게 옮겨 갔는지, 특히 한 항목이 몫을 크게 가져간 것이 결론일 때",
+  "avoid": "시점이 셋 이상이거나(stacked-bar-100), 항목이 9개 이상, 몫이 아닌 절대량 비교가 결론일 때",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ]
+}

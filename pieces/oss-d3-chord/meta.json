@@ -1,0 +1,38 @@
+{
+  "slug": "oss-d3-chord",
+  "family": "chart",
+  "kind": "코드 다이어그램",
+  "ko": "부서 간 이동 코드 도해",
+  "en": "Chord diagram",
+  "oneLiner": "원 둘레에 묶음을 호로 놓고 묶음 사이 오간 양을 띠 굵기로 이어 서로 주고받는 관계를 보이는 코드 도해",
+  "answers": [
+    "흐름",
+    "연결"
+  ],
+  "expression": [
+    "호 길이 = 내보낸 양(d3.chord)",
+    "띠 굵기 = 오간 양",
+    "회색 단계 묶음",
+    "흑백 기본"
+  ],
+  "dataShape": "{kicker, title, note, names: [이름] 3-10개, matrix: n × n 숫자, matrix[i][j] 는 i 에서 j 로}",
+  "useWhen": "묶음 사이 양방향 이동이나 교류를 한 장에 보일 때",
+  "avoid": "묶음이 10개를 넘거나 방향과 순서를 정확히 읽어야 할 때",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": "D3 기본 예제 꼴"
+  },
+  "license": "MIT",
+  "credits": [
+    {
+      "title": "D3 7.9.2",
+      "url": "https://github.com/d3/d3",
+      "license": "ISC"
+    }
+  ],
+  "track": "base",
+  "engine": "d3",
+  "themes": []
+}

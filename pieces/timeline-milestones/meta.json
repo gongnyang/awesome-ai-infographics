@@ -1,0 +1,34 @@
+{
+  "slug": "timeline-milestones",
+  "family": "infographic",
+  "kind": "연표",
+  "ko": "위아래 번갈이 가로 연표",
+  "en": "Alternating horizontal milestone timeline",
+  "oneLiner": "가로 축 위아래로 사건을 번갈아 놓아 글이 겹치지 않게 하고 한 사건만 강조해 흐름의 분기점을 보여 주는 연표",
+  "answers": [
+    "일정",
+    "과정·구조"
+  ],
+  "expression": [
+    "한 사건 강조",
+    "위아래 번갈이",
+    "왼쪽부터 차례 등장",
+    "어두운 바탕"
+  ],
+  "dataShape": "{kicker, title, note, events: [{when, title, text?, focus?}] 4-8개, 시간 순서. 간격은 순서대로 고르게(날짜 길이 비례 아님). focus가 없으면 강조 없음",
+  "useWhen": "몇 단계로 이어지는 일정이나 경과를 한 장에 보이고 그중 한 시점이 결론일 때",
+  "avoid": "사건 사이 시간 길이가 요점일 때(간트를 씀), 사건이 9개 이상이거나 설명이 세 줄을 넘을 때",
+  "motion": "등장",
+  "motionRef": [
+    "line-draw",
+    "stagger"
+  ],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "legacy",
+  "themes": []
+}

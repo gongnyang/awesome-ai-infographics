@@ -1,0 +1,31 @@
+{
+  "slug": "bar-hatched-forecast",
+  "family": "chart",
+  "kind": "막대",
+  "ko": "빗금 예상치 세로 막대",
+  "en": "Hatched forecast column",
+  "oneLiner": "확정 값은 채운 막대, 집계 중이거나 예상인 값은 같은 색 빗금 막대로 나눠 흑백에서도 구분되는 세로 막대 차트",
+  "answers": [
+    "추이",
+    "비교"
+  ],
+  "expression": [
+    "빗금 예상치",
+    "흑백 구분",
+    "기준선",
+    "직접 라벨"
+  ],
+  "dataShape": "{kicker, title, note, rows: [{label, value, status?, statusLabel?, focus?}]} 3-12행. status가 forecast·partial·estimate면 빗금, 없거나 actual이면 채움. rows 배열만 넣어도 됨",
+  "useWhen": "기간별 값에 확정치와 예상치·집계 중 값이 섞여 있을 때. 흑백 인쇄나 색약 독자를 고려할 때",
+  "avoid": "모든 값이 확정일 때, 계열이 둘 이상일 때, 음수 값이 있을 때",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "legacy",
+  "themes": []
+}

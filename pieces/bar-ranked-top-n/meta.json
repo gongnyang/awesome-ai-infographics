@@ -1,0 +1,44 @@
+{
+  "slug": "bar-ranked-top-n",
+  "family": "chart",
+  "kind": "막대(세로·가로)",
+  "question": "순위",
+  "shape": "category-value",
+  "ko": "상위 n개 순위 가로 막대, 1등 강조",
+  "en": "Ranked top-N bars with one accented row and prior-value ticks",
+  "oneLiner": "지점별 실적을 값이 큰 순서로 배열한 가로 막대. 가는 캡슐 끝에 실적을 붙이고 세로 눈금으로 이전 값을 표시한다. 강조한 지점은 막대 안에 실적을 표시한다.",
+  "answers": [
+    "순위",
+    "비교"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "직접 라벨",
+    "정렬",
+    "차례 등장"
+  ],
+  "roles": [
+    "hero",
+    "support"
+  ],
+  "dataShape": "{kicker, title, titleEm, note, source, unit, format, max, focus, compareLabel, rows: [{label, value, compare?}]} 1-10행(11행부터 '외 n개'). 늘 값 큰 순으로 다시 세움. focus: 이름 | 정렬 뒤 0부터 번호 | max | none, 없으면 1등. compare: 비교값(전 기간·목표), 줄마다 세로 눈금. compareLabel: 강조 면 안 비교값 앞 이름('지난 분기'). 칸이 낮아 줄이 글자 높이보다 작아지면 아래 줄부터 '외 n개'로 접음",
+  "useWhen": "지점·상품·담당자 5-10곳의 순위에서 1등(또는 한 곳)이 결론일 때. 대시보드 400-700px 칸에 끼워도 이름·값이 빠지지 않음",
+  "avoid": "강조할 줄이 둘 이상일 때, 음수가 섞일 때(bar-net-change-periods), 몫(%)이 결론일 때(bar-single-accent)",
+  "motion": "등장",
+  "motionRef": [
+    "bar-grow"
+  ],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ]
+}

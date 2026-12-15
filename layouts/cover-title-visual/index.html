@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cover-title-visual</title>
+<style>
+  :root {
+    --bg: #F6F9FC;
+    --ink: #0A2540;
+    --muted: #5E6E84;
+    --label: #425466;
+    --accent: #111111;
+    --accent-2: #333333;
+    --panel: #FFFFFF;
+    --line: 1px;
+    --font: "Pretendard Variable", "Pretendard", "Noto Sans CJK KR", system-ui, sans-serif;
+    --pad: 56px;
+    --gap: 24px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; overflow: hidden; background: #DFE6EF; }
+  body { font-family: var(--font); color: var(--ink); -webkit-font-smoothing: antialiased; font-feature-settings: "tnum"; }
+
+  /* stage: 1280x720 무대, 창에 비율 유지로 맞춤 */
+  .stage {
+    position: absolute; left: 50%; top: 50%;
+    width: 1280px; height: 720px; overflow: hidden;
+    transform: translate(-50%, -50%); transform-origin: 50% 50%;
+    background: var(--bg);
+  }
+
+  /* layout: 조합이 그대로 가져다 쓰는 grid 정의. 오른쪽 그림 칸은 위·아래·오른쪽 끝까지 붙음 */
+  .stage {
+    display: grid;
+    grid-template-columns: var(--pad) minmax(0, 1fr) 56px 540px;
+    grid-template-rows: 52px 24px minmax(0, 1fr) auto 18px auto 28px auto 44px;
+    grid-template-areas:
+      ". .        . visual"
+      ". kicker   . visual"
+      ". .        . visual"
+      ". title    . visual"
+      ". .        . visual"
+      ". subtitle . visual"
+      ". .        . visual"
+      ". meta     . visual"
+      ". .        . visual";
+  }
+  [data-slot] { min-width: 0; min-height: 0; position: relative; }
+  [data-slot="kicker"] { grid-area: kicker; }
+  [data-slot="title"] { grid-area: title; }
+  [data-slot="subtitle"] { grid-area: subtitle; }
+  [data-slot="meta"] { grid-area: meta; }
+  [data-slot="visual"] { grid-area: visual; }
+
+  /* 채운 화면: 가상 구독 서비스 표지 */
+  [data-slot="kicker"] { display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 600; color: var(--muted); }
+  [data-slot="kicker"] i { width: 12px; height: 12px; border-radius: 3px; flex: none;
+    background: linear-gradient(135deg, var(--accent), #222222 55%, var(--accent-2)); }
+  [data-slot="title"] h1 { font-size: 54px; line-height: 1.16; font-weight: 300; letter-spacing: -0.03em; color: var(--muted); word-break: keep-all; }
+  [data-slot="title"] h1 em { display: block; font-style: normal; font-weight: 600; color: var(--ink); }
+  [data-slot="subtitle"] p { font-size: 20px; line-height: 1.5; color: var(--label); word-break: keep-all; }
+  [data-slot="subtitle"] b { font-weight: 600; color: var(--ink); }
+  [data-slot="meta"] { display: flex; gap: 28px; font-size: 15px; color: var(--muted); }
+  [data-slot="meta"] b { font-weight: 600; color: var(--ink); }
+  [data-slot="visual"] { background: var(--panel); display: flex; flex-direction: column;
+    padding: 52px 36px 40px; box-shadow: -30px 0 60px -40px rgba(50, 50, 93, .28); }
+  .vhead { font-size: 15px; font-weight: 600; color: var(--ink); }
+  .vhead span { font-weight: 400; color: var(--muted); }
+  [data-slot="visual"] iframe { flex: 1; width: 100%; min-height: 0; border: 0; display: block; margin: 12px 0 14px; }
+  .vnote { font-size: 14px; line-height: 1.4; color: var(--muted); }
+
+  /* placeholder: ?slots=1 일 때 칸 이름·비율·들어갈 것을 보임. 조합은 이 절을 가져가지 않음 */
+  .ph { display: none; }
+  html.slots [data-slot] > :not(.ph) { visibility: hidden; }
+  html.slots [data-slot] { outline: var(--line) dashed color-mix(in srgb, var(--muted) 70%, var(--bg)); outline-offset: -1px; }
+  html.slots [data-slot][data-role="주인공"] { outline: 2px solid var(--accent); background: color-mix(in srgb, var(--accent) 8%, var(--bg)); box-shadow: none; }
+  html.slots .ph { position: absolute; left: 12px; top: 10px; display: flex; gap: 10px; font-size: 12px; color: var(--muted); }
+  .ph b { color: var(--ink); }
+</style>
+</head>
+<body>
+<main class="stage" data-layout="cover-title-visual">
+  <div data-slot="kicker" data-role="글">
+    <i></i><span data-k="kicker"></span>
+    <span class="ph"><b>kicker</b><span>글 · 628:24</span><span>회사·보고 이름 한 줄</span></span>
+  </div>
+  <div data-slot="title" data-role="글">
+    <h1><span data-k="title-1"></span> <em data-k="title-2"></em></h1>
+    <span class="ph"><b>title</b><span>글 · 628:126</span><span>덱 결론 문장 2-3줄</span></span>
+  </div>
+  <div data-slot="subtitle" data-role="글">
+    <p data-k="subtitle"></p>
+    <span class="ph"><b>subtitle</b><span>글 · 628:30</span><span>결론을 받치는 숫자 1-2개</span></span>
+  </div>
+  <div data-slot="meta" data-role="글">
+    <span data-k="team"></span><span data-k="date"></span>
+    <span class="ph"><b>meta</b><span>글 · 628:22</span><span>발표 부서·날짜</span></span>
+  </div>
+  <div data-slot="visual" data-role="주인공">
+    <p class="vhead" data-k="vhead"></p>
+    <div data-fill="visual" style="display:contents"></div>
+    <p class="vnote" data-k="vnote"></p>
+    <span class="ph"><b>visual</b><span>주인공 · 540:720</span><span>결론이 나온 그림 1개, 판 끝까지</span></span>
+  </div>
+</main>
+
+<!-- 데이터는 이 블록 한 곳. 화면 숫자는 아래 스크립트가 여기서 계산함 -->
+<script type="application/json" id="data">
+{
+  "company": "가상 구독 서비스",
+  "report": "2026년 3분기 실적 보고",
+  "team": "경영기획팀",
+  "date": "2026년 10월 14일",
+  "theme": "fintech",
+  "pieceTokens": { "--bg": "#FFFFFF" },
+  "quarters": ["25.2Q", "25.3Q", "25.4Q", "26.1Q", "26.2Q", "26.3Q"],
+  "revenue": {
+    "개인": [58, 61, 64, 67, 70, 73],
+    "가족": [26, 29, 32, 35, 38, 41],
+    "기업": [12, 14, 16, 19, 22, 28]
+  },
+  "target": { "개인": 78, "가족": 43, "기업": 29 },
+  "churnRate": { "now": 3.6, "target": 2.9 }
+}
+</script>
+<script>
+(() => {
+  const D = JSON.parse(document.getElementById('data').textContent);
+  const q = new URLSearchParams(location.search);
+  if (q.get('slots') === '1') document.documentElement.classList.add('slots');
+  const still = q.get('static') !== '0';
+  const sum = (a) => a.reduce((s, v) => s + v, 0);
+  const r1 = (v) => Math.round(v * 10) / 10;
+  const plans = Object.keys(D.revenue);
+  const Q = D.quarters, last = Q.length - 1;
+  const rev = Q.map((_, i) => sum(plans.map((p) => D.revenue[p][i])));
+  const goal = sum(plans.map((p) => D.target[p]));
+  const yoy = r1((rev[last] / rev[last - 4] - 1) * 100);
+  const ach = r1(rev[last] / goal * 100);
+
+  const put = (k, t) => document.querySelectorAll('[data-k="' + k + '"]').forEach((e) => { e.textContent = t; });
+  put('kicker', D.company + ' · ' + D.report);
+  put('title-1', '3분기 매출은 분기 최대,');
+  put('title-2', '해지 증가로 목표에는 못 미침');
+  const sub = document.querySelector('[data-k="subtitle"]');
+  const b1 = document.createElement('b'); b1.textContent = '분기 목표 ' + goal + '억 원의 ' + ach + '%';
+  const b2 = document.createElement('b'); b2.textContent = '월 해지율 ' + D.churnRate.now + '%';
+  sub.append(b1, document.createTextNode(' 달성, '), b2, document.createTextNode('로 목표 ' + D.churnRate.target + '%를 넘어섬'));
+  put('team', D.team);
+  put('date', D.date);
+  const vh = document.querySelector('[data-k="vhead"]');
+  vh.append(document.createTextNode('분기 매출 '));
+  const vs = document.createElement('span'); vs.textContent = '억 원 · 최근 6분기'; vh.append(vs);
+  put('vnote', '예시 데이터, 가상 구독 서비스. 매출은 부가세 제외.');
+
+  const frame = (slot, slug, body, calm) => {
+    const f = document.createElement('iframe');
+    f.title = slug;
+    const data = Object.assign({ tokens: D.pieceTokens }, body);
+    f.src = '../../pieces/' + slug + '/index.html?embed=1&bare=1' + (still ? '&static=1' : '') + '&theme=' + D.theme +
+      (calm ? '&calm=1' : '') + '#data=' + encodeURIComponent(JSON.stringify(data));
+    document.querySelector('[data-fill="' + slot + '"]').replaceWith(f);
+  };
+  frame('visual', 'bar-columns-period', {
+    unit: '억 원', digits: 0, deltaText: '전년 같은 분기보다 +' + yoy + '%',
+    rows: Q.map((label, i) => ({ label, value: rev[i] })),
+  });
+})();
+</script>
+<script>
+  // 무대 1280x720을 창에 맞춰 비율 유지로 늘림
+  (() => {
+    const stage = document.querySelector('.stage');
+    function fit() {
+      const s = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+      stage.style.transform = 'translate(-50%, -50%) scale(' + s + ')';
+    }
+    window.addEventListener('resize', fit);
+    fit();
+  })();
+</script>
+</body>
+</html>

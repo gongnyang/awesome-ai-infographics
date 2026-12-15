@@ -1,0 +1,34 @@
+{
+  "id": "P019",
+  "slug": "unit-isotype-bars",
+  "track": "unit",
+  "family": "chart",
+  "kind": "그림 단위(아이소타입)",
+  "ko": "아이콘 줄 비교",
+  "en": "Outbound parcels by depot",
+  "oneLiner": "센터별 출고량을 같은 크기의 상자로 쌓고 한 단위 미만의 물량은 끝 상자의 너비로 표시한다.",
+  "answers": [
+    "비교"
+  ],
+  "expression": [
+    "직접 라벨",
+    "한 곳 강조",
+    "차례 등장"
+  ],
+  "dataShape": "{title, kicker, note, rows:[{label,value}] 3–6행, perIcon, unit, legend}",
+  "useWhen": "작은 단위 묶음으로 여러 곳의 물량을 비교할 때",
+  "avoid": "값 범위가 20배를 넘을 때",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "question": "비교",
+  "shape": "category-value",
+  "focus_device": "가장 긴 아이콘 줄과 값만큼 잘린 끝 아이콘",
+  "domain": "operations",
+  "themes": []
+}

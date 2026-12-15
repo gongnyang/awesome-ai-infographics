@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>구독형이 단품을 넘어선 곳은 수도권뿐</title>
+<style>
+:root {
+  --bg:#FFFFFF; --ink:#0D0D0F; --accent:#FFD60A; --accent-2:#1F4FD8;
+  --muted:#59595d; --surface:color-mix(in srgb,var(--ink) 7%,var(--bg)); --line:1px;
+  --font:Pretendard,"Pretendard Variable","Noto Sans CJK KR",system-ui,sans-serif;
+}
+* { box-sizing:border-box }
+html, body { margin:0; height:100%; background:var(--bg); color:var(--ink); overflow:hidden }
+body { display:grid; place-items:center; font-family:var(--font) }
+.stage { width:min(100vw,177.77778vh); aspect-ratio:16/9 }
+[data-embed] .stage { width:100vw; height:100vh; aspect-ratio:auto }
+svg { display:block; width:100%; height:100%; overflow:hidden }
+text { font-family:var(--font); letter-spacing:-.035em; font-variant-numeric:lining-nums }
+</style>
+<script data-tokens-override>
+/* #data= 안의 tokens 객체({"--accent":"#..."})를 :root에 덮어씀. 조합·예시가 조각 색을 한 체계로 맞출 때 씀 */
+(function(){function apply(){try{var m=location.hash.match(/(?:^#|&)data=([^&]*)/);if(!m)return;var d=JSON.parse(decodeURIComponent(m[1]));var t=d&&d.tokens;if(!t||typeof t!=="object")return;var s=document.documentElement.style;Object.keys(t).forEach(function(k){if(/^--[a-z0-9-]+$/.test(k))s.setProperty(k,String(t[k]));});}catch(e){}}apply();addEventListener("hashchange",apply);})();
+</script>
+</head>
+<body>
+<main class="stage"><svg role="img" aria-labelledby="heading summary"><title id="heading"></title><desc id="summary"></desc><g id="art"></g></svg></main>
+<script type="application/json" id="data">
+{
+  "kicker": "가상 회사  /  지역별 매출 구성, 구독형 대 단품",
+  "title": "구독형이 단품을 넘어선 곳은 수도권뿐",
+  "note": "연 매출 기준 · 단위 억 원 · 열 폭은 지역 매출 몫, 칸 높이는 지역 안 제품 몫 · 가상 회사 예시 데이터",
+  "unit": "억 원",
+  "series": ["구독형", "단품"],
+  "columns": [
+    { "label": "수도권", "values": [35.4, 16.6] },
+    { "label": "영남", "values": [11.9, 17.1] },
+    { "label": "호남", "values": [6.7, 12.3] }
+  ],
+  "focus": { "column": 0, "series": 0 }
+}
+</script>
+<script>
+(() => {
+  const root = document.documentElement;
+  const options = new URLSearchParams(location.search);
+  for (const key of ['embed','bare','static']) root.toggleAttribute('data-' + key, options.get(key) === '1');
+  const svg = document.querySelector('svg');
+  const art = document.querySelector('#art');
+  const defaults = JSON.parse(document.querySelector('#data').textContent);
+  function element(tag, attrs, container = art) {
+    const node = document.createElementNS(svg.namespaceURI, tag);
+    for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+    container.append(node);
+    return node;
+  }
+  function box(x, y, width, height, fill) {
+    return element('rect', {x, y, width, height, fill});
+  }
+  function lettering(x, y, content, size, weight, color, maxWidth) {
+    const node = element('text', {x, y, 'font-size':size, 'font-weight':weight, fill:color});
+    node.textContent = content;
+    const measured = node.getComputedTextLength();
+    if (maxWidth && measured > maxWidth) node.setAttribute('font-size', size * maxWidth / measured);
+    return node;
+  }
+  // 낱말 단위로 줄을 나눔. 줄 배열을 돌려줌
+  function wrap(content, size, weight, maxWidth) {
+    const probe = element('text', {'font-size':size, 'font-weight':weight});
+    const lines = [];
+    let line = '';
+    for (const word of String(content).split(' ')) {
+      const trial = line ? line + ' ' + word : word;
+      probe.textContent = trial;
+      if (line && probe.getComputedTextLength() > maxWidth) { lines.push(line); line = word; }
+      else line = trial;
+    }
+    if (line) lines.push(line);
+    probe.remove();
+    return lines;
+  }
+  function draw() {
+    const data = {...defaults};
+    try {
+      const encoded = location.hash.match(/(?:^#|&)data=([^&]*)/);
+      if (encoded) Object.assign(data, JSON.parse(decodeURIComponent(encoded[1])));
+    } catch {}
+    const embed = root.hasAttribute('data-embed');
+    const bare = root.hasAttribute('data-bare');
+    const w = embed ? Math.min(1280, Math.max(640, innerWidth)) : 1280;
+    const h = embed ? innerHeight * w / innerWidth : 720;
+    const small = w < 900;
+    const inset = small ? 24 : 44;
+    const side = !bare && !small;
+    svg.setAttribute('viewBox', [0, 0, w, h].join(' '));
+    art.replaceChildren();
+    document.title = document.querySelector('#heading').textContent = data.title;
+
+    // 그림 자리: 넓은 판은 왼쪽 글 기둥 + 오른쪽 모자이크(위·아래·오른쪽 끝까지), 좁은 판은 위 제목 + 아래 모자이크
+    let mx = 0, my = 0, mw = w, mh = h;
+    if (side) {
+      const col = Math.round(w * .3);
+      mx = col + 40; mw = w - mx;
+      lettering(inset, 58, data.kicker.split('  /  ')[0], 19, 650, 'var(--muted)', col - inset);
+      const rest = data.kicker.split('  /  ').slice(1).join(' / ');
+      if (rest) wrap(rest, 19, 650, col - inset).forEach((l, i) => lettering(inset, 84 + i*26, l, 19, 650, 'var(--muted)'));
+      const noteLines = wrap(data.note, 15, 500, col - inset);
+      noteLines.forEach((l, i) => lettering(inset, h - 40 - (noteLines.length-1-i)*22, l, 15, 500, 'var(--muted)'));
+      const tSize = 54, lead = tSize * 1.16;
+      const titleLines = wrap(data.title, tSize, 850, col - inset);
+      const last = h - 40 - noteLines.length*22 - 40;
+      titleLines.forEach((l, i) => lettering(inset, last - (titleLines.length-1-i)*lead, l, tSize, 850, 'var(--ink)', col - inset));
+    } else if (!bare) {
+      lettering(inset, 31, data.kicker, 18, 650, 'var(--muted)', w-2*inset);
+      lettering(inset, 79, data.title, 35, 850, 'var(--ink)', w-2*inset);
+      lettering(inset, h-14, data.note, 18, 500, 'var(--muted)', w-2*inset);
+      my = 100; mh = h - 38 - my;
+    }
+
+    const cols = data.columns;
+    const totals = cols.map(c => c.values.reduce((a, b) => a + b, 0));
+    const grand = totals.reduce((a, b) => a + b, 0);
+    let focus = data.focus;
+    if (!focus) {
+      let best = -1;
+      cols.forEach((c, i) => c.values.forEach((v, s) => { if (v > best) { best = v; focus = {column:i, series:s}; } }));
+    }
+    const gut = small ? 5 : 7;
+    const pct = v => Math.round(v * 100) + '%';
+    const fmt = v => Number(v).toLocaleString('ko-KR', {maximumFractionDigits:1});
+    const usableW = mw - gut*(cols.length-1);
+    let x = mx;
+    cols.forEach((c, i) => {
+      const cw = usableW * totals[i] / grand;
+      const usableH = mh - gut*(c.values.length-1);
+      let y = my;
+      c.values.forEach((v, s) => {
+        const chh = usableH * v / totals[i];
+        const hero = focus.column === i && focus.series === s;
+        const fill = hero ? 'var(--accent)' : s === 0 ? 'var(--accent-2)' : 'var(--ink)';
+        const ink = hero ? 'var(--ink)' : 'var(--bg)';
+        box(x, y, cw, chh, fill);
+        const pad = Math.max(12, Math.min(cw*.07, small ? 20 : 30));
+        const room = cw - 2*pad;
+        const lab = small ? 18 : (hero ? 24 : 21);
+        let cursor = y + pad + lab*.8;
+        // 지역 이름과 지역 몫은 그 열의 첫 칸 안 위쪽에
+        if (s === 0) {
+          const head = lettering(x+pad, cursor + (small ? 6 : 12), c.label, small ? 24 : (hero ? 40 : 32), 850, ink, room);
+          const share = lettering(x+pad, cursor + (small ? 6 : 12) + lab + (small ? 6 : 10), '전체 매출의 ' + pct(totals[i]/grand), lab, 600, ink);
+          if (share.getComputedTextLength() > room) share.textContent = pct(totals[i]/grand);
+          if (share.getComputedTextLength() > room) share.setAttribute('font-size', lab * room / share.getComputedTextLength());
+          cursor = +share.getAttribute('y') + lab*1.6;
+        }
+        const seriesTag = lettering(x+pad, cursor, data.series[s], lab, 750, ink);
+        if (seriesTag.getComputedTextLength() > room) seriesTag.setAttribute('font-size', lab * room / seriesTag.getComputedTextLength());
+        // 몫: 칸 아래쪽에 크게. 초점 칸이 가장 큼
+        const cap = hero ? (small ? 150 : 230) : (small ? 44 : 76);
+        const want = Math.min(cap, (y + chh - cursor - pad) * .9);
+        const big = lettering(x+pad, y + chh - pad - (hero && !small ? 8 : 0), pct(v / totals[i]), Math.max(want, small ? 22 : 30), 850, ink, room);
+        if (hero) {
+          const amt = lettering(0, 0, fmt(v) + data.unit, lab, 650, ink);
+          const aw = amt.getComputedTextLength();
+          const bw = big.getComputedTextLength();
+          if (bw + aw + 24 < room) { amt.setAttribute('x', x + cw - pad - aw); amt.setAttribute('y', y + chh - pad - 8); }
+          else amt.remove();
+        }
+        y += chh + gut;
+      });
+      x += cw + gut;
+    });
+    document.querySelector('#summary').textContent = [...art.querySelectorAll('text')].map(el => el.textContent).join(' · ');
+  }
+  addEventListener('resize',draw);
+  addEventListener('hashchange',draw);
+  draw();
+})();
+</script>
+</body>
+</html>

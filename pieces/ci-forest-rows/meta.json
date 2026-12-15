@@ -1,0 +1,43 @@
+{
+  "slug": "ci-forest-rows",
+  "family": "chart",
+  "kind": "신뢰구간 숲 그림(forest plot)",
+  "ko": "신뢰구간 행",
+  "en": "Confidence interval forest rows with one straddling row accented",
+  "oneLiner": "각 행의 점은 추정치, 가로선의 양 끝은 신뢰구간, 이름 아래 숫자는 표본 크기를 나타낸다. 세로 기준선(기본값 0)을 걸치는 구간은 양 끝이 둥근 막대로 강조한다. 막대 위의 흰 점이 추정치이고 그 아래에 추정값과 구간이 표시된다.",
+  "question": [
+    "분포",
+    "편차"
+  ],
+  "shape": "intervals",
+  "answers": [
+    "분포",
+    "편차"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "기준선",
+    "표식 안 숫자",
+    "직접 라벨"
+  ],
+  "dataShape": "{kicker, title, titleEm, note, unit, ref(기준선 값, 기본 0), refText(기준선 이름표, 없으면 '기준 n'), estLabel(강조 숫자 위 이름, 기본 '추정치'), nLabel(표본 앞 말, 기본 '표본'), focus 또는 accent: 행 이름|0부터 번호(없으면 구간이 기준선을 걸친 첫 행, 그것도 없으면 구간이 가장 넓은 행), rows: [{label, n(표본 크기, 선택), est, lo, hi}] 1-10행(11행부터 잘림). lo·hi는 작은 쪽이 lo로 다시 맞춤",
+  "useWhen": "실험·조사 결과 여러 개의 효과 크기를 구간과 함께 보이고, 한 결과만 기준선과 구분되지 않거나 표본이 작아 구간이 넓다는 것이 결론일 때",
+  "avoid": "분포 모양 전체가 결론이면 box-plot-groups, 구간 없이 값만 비교하면 lollipop-many-categories, 행이 11개 이상일 때",
+  "motion": "등장",
+  "motionRef": [
+    "bar-grow"
+  ],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ]
+}

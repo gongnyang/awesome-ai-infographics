@@ -1,0 +1,37 @@
+{
+  "slug": "oss-chartjs-doughnut",
+  "family": "chart",
+  "kind": "도넛",
+  "ko": "Chart.js 기본 도넛",
+  "en": "Chart.js basic doughnut",
+  "oneLiner": "다섯 몫의 구성을 검정에서 옅은 회색까지 칠한 Chart.js 기본 도넛 차트",
+  "answers": [
+    "구성"
+  ],
+  "expression": [
+    "라이브러리 기본 꼴",
+    "흑백",
+    "범례",
+    "캔버스"
+  ],
+  "dataShape": "{kicker, title, note, type, labels: [문자열], values: [수]} 2-6몫",
+  "useWhen": "전체를 이루는 몫이 대여섯 개 이하일 때",
+  "avoid": "몫끼리 작은 차이를 정확히 비교할 때, 몫이 일곱 개를 넘을 때",
+  "motion": "등장",
+  "origin": {
+    "type": "original",
+    "from": "Chart.js 기본 예제 꼴"
+  },
+  "license": "MIT",
+  "credits": [
+    {
+      "title": "Chart.js 4.6.3",
+      "url": "https://github.com/chartjs/Chart.js",
+      "license": "MIT"
+    }
+  ],
+  "track": "base",
+  "engine": "chartjs",
+  "themes": [],
+  "motionRef": []
+}

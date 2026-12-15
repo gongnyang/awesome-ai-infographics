@@ -1,0 +1,36 @@
+{
+  "slug": "oss-plot-waffle",
+  "family": "chart",
+  "kind": "와플 막대",
+  "ko": "칸 세기 와플 막대",
+  "en": "Waffle bar",
+  "oneLiner": "막대를 같은 크기 칸으로 쪼개 한 칸이 한 단위가 되게 세운 와플 막대",
+  "answers": [
+    "비교"
+  ],
+  "expression": [
+    "칸 하나 = 한 단위(waffleY)",
+    "0 기준선",
+    "흑백 기본"
+  ],
+  "dataShape": "{kicker, title, note, yLabel, unit, rows: [{label, value}] 3-10행}",
+  "useWhen": "건수처럼 셀 수 있는 양을 몇 개 범주로 비교할 때",
+  "avoid": "값이 수천 이상이라 칸이 너무 작아질 때, 음수 값",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": "Observable Plot 기본 예제 꼴"
+  },
+  "license": "MIT",
+  "credits": [
+    {
+      "title": "Observable Plot 0.6.19",
+      "url": "https://github.com/observablehq/plot",
+      "license": "ISC"
+    }
+  ],
+  "track": "base",
+  "engine": "plot",
+  "themes": []
+}

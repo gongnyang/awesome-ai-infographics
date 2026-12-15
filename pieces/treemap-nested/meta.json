@@ -1,0 +1,37 @@
+{
+  "slug": "treemap-nested",
+  "family": "chart",
+  "kind": "트리맵",
+  "ko": "두 단 트리맵, 한 묶음 강조",
+  "en": "Two-level treemap with one highlighted group",
+  "oneLiner": "큰 묶음 안에 작은 칸을 넓이 = 값으로 채우고 한 묶음만 강조색 농도로 칠해 전체에서 그 묶음이 차지하는 몫을 보여 주는 트리맵",
+  "answers": [
+    "구성",
+    "위계"
+  ],
+  "expression": [
+    "한 묶음 강조",
+    "농도 단계",
+    "칸 안 직접 라벨",
+    "넓은 틈"
+  ],
+  "dataShape": "{kicker, title, note, unit?, focus?: 묶음 이름, groups:[{label, items:[{label, value}]}]} 묶음 3-5개, 묶음마다 칸 2-8개. focus가 없으면 합이 가장 큰 묶음",
+  "useWhen": "전체를 이루는 몫을 묶음과 세부 항목 두 단으로 보이고, 한 묶음의 크기가 결론일 때. 예산, 시간 배분, 용량 구성",
+  "avoid": "값이 음수이거나 항목이 40개를 넘을 때, 몫끼리 정확한 크기 비교가 요점일 때(막대를 씀)",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "extracted",
+    "from": "GNWORKS 자체 제작"
+  },
+  "license": "MIT",
+  "credits": [
+    {
+      "title": "Squarified Treemaps (Bruls, Huizing, van Wijk 2000) 칸 나누기 방식, 코드는 새로 씀",
+      "url": "https://www.win.tue.nl/~vanwijk/stm.pdf",
+      "license": "논문(방식 참고)"
+    }
+  ],
+  "track": "legacy",
+  "themes": []
+}

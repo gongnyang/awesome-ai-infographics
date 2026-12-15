@@ -1,0 +1,36 @@
+{
+  "slug": "dag-critical-path",
+  "family": "infographic",
+  "kind": "작업 의존 그래프(임계 경로)",
+  "ko": "단계 열 위 의존 그래프, 임계 경로 등뼈",
+  "en": "Layered task dependency graph with the critical path straightened into a spine and one late task enlarged into the focus",
+  "oneLiner": "작업을 단계 열에 놓고 임계 경로를 판 가운데 한 줄 등뼈로 곧게 펴 진하게 잇고, 나머지 작업은 등뼈 위아래 옅은 가지로 붙인 의존 그래프. 상자 높이는 계획 기간, 선 굵기는 그 선 뒤에서 기다리는 작업 수라 앞쪽 등뼈가 굵고 끝으로 갈수록 가늚. 임계 경로 위 늦어진 작업 하나만 이웃 상자보다 조금 큰 가로 강조 면으로 칠해 늦어진 날수를 넣음",
+  "question": "과정·구조,연결",
+  "shape": "links",
+  "answers": [
+    "과정·구조",
+    "연결"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "직접 라벨"
+  ],
+  "dataShape": "{kicker, title, titleEm, note, unit(기본 일), focus: 작업 label(선택), rows: [{label, days, after?: [선행 label], late?, short?}] 2-18개} 임계 경로는 계획 기간으로 계산. focus가 임계 경로 위에 없으면 임계 경로에서 late가 가장 큰 작업. 강조 면 안 숫자는 late(+n), late가 없으면 기간. 단계는 넓은 판 8, 좁은 판 6까지 그리고 넘으면 외 n개. 고리를 이루는 작업은 뺌",
+  "useWhen": "여러 작업 가운데 임계 경로 위 한 작업의 지연이 전체 끝을 밀어낸다는 것이 결론일 때(일정 위험, 빌드 파이프라인 병목)",
+  "avoid": "날짜 축 위 기간 비교가 결론이면 gantt-today-progress, 선후 없는 순서는 process-steps-linear, 작업 19개 이상",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ]
+}

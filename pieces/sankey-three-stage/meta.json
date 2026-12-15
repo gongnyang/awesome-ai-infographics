@@ -1,0 +1,33 @@
+{
+  "slug": "sankey-three-stage",
+  "family": "chart",
+  "kind": "생키",
+  "ko": "세 단계 생키, 한 경로 강조",
+  "en": "Three-stage Sankey with one highlighted path",
+  "oneLiner": "세 단계 사이로 양이 갈라지고 합쳐지는 띠를 굵기 = 양으로 그리고 한 경로만 강조색으로 칠한 흐름 그림",
+  "answers": [
+    "흐름",
+    "구성"
+  ],
+  "expression": [
+    "한 경로 강조",
+    "직접 라벨",
+    "띠 엉킴 줄임 정렬",
+    "왼쪽부터 흐르는 등장"
+  ],
+  "dataShape": "{kicker, title, note, stages:[이름 3개], nodes:[[단계1 노드 2-5개],[단계2],[단계3]], links:[{from, to, value}], focus:[노드1, 노드2, 노드3], sort?}",
+  "useWhen": "들어온 곳에서 나간 곳까지 양이 어떻게 나뉘고 모이는지, 그중 한 갈래가 결론일 때",
+  "avoid": "단계가 4개 이상이거나 단계마다 노드가 6개를 넘을 때, 되돌아가는 흐름(순환)이 있을 때, 값 차이가 아주 작아 띠 굵기로 구분이 안 될 때",
+  "motion": "등장",
+  "motionRef": [
+    "sankey-ribbon-grow"
+  ],
+  "origin": {
+    "type": "extracted",
+    "from": "GNWORKS 자체 제작"
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "legacy",
+  "themes": []
+}

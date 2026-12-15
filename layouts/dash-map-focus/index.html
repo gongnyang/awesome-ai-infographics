@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dash-map-focus</title>
+<style>
+  /* 색: kit/themes/glow.css 값 그대로 */
+  :root {
+    --bg: #010102;
+    --surface: #0F1011;
+    --ink: #F7F8F8;
+    --muted: #8A8F98;
+    --note: #62666D;
+    --label: #D0D6E0;
+    --accent: #A9B1FF;
+    --accent-2: #828FFF;
+    --line: 1px;
+    --font: "Pretendard Variable", "Pretendard", "Noto Sans CJK KR", system-ui, sans-serif;
+    --pad: 20px;
+    --gap: 12px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; overflow: hidden; background: var(--bg); }
+  body { font-family: var(--font); color: var(--ink); -webkit-font-smoothing: antialiased; }
+
+  /* stage: 1280x720 무대, 창에 비율 유지로 맞춤 */
+  .stage {
+    position: absolute; left: 50%; top: 50%;
+    width: 1280px; height: 720px;
+    transform: translate(-50%, -50%); transform-origin: 50% 50%;
+    background: var(--bg);
+  }
+
+  /* layout: 조합이 그대로 가져다 쓰는 grid 정의. 왼쪽 큰 타일 지도(주인공, 2행) | 오른쪽 위 순위, 아래 추이 */
+  .stage {
+    display: grid; padding: var(--pad) 20px 14px; gap: var(--gap);
+    grid-template-columns: 700px minmax(0, 1fr);
+    grid-template-rows: 52px minmax(0, 1.1fr) minmax(0, 1fr) 16px;
+    grid-template-areas:
+      "title filter"
+      "map rank"
+      "map trend"
+      "foot foot";
+  }
+  [data-slot] { min-width: 0; min-height: 0; }
+  [data-slot="title"] { grid-area: title; }
+  [data-slot="filter"] { grid-area: filter; }
+  [data-slot="map"] { grid-area: map; }
+  [data-slot="rank"] { grid-area: rank; }
+  [data-slot="trend"] { grid-area: trend; }
+  [data-slot="foot"] { grid-area: foot; }
+
+  /* 제목 줄: 결론 문장 + 필터 칩 */
+  [data-slot="title"] { display: flex; flex-direction: column; justify-content: flex-end; gap: 5px; }
+  .kicker { font-size: 13px; color: var(--muted); }
+  h1 { font-size: 25px; font-weight: 600; letter-spacing: -0.025em; line-height: 1.15; white-space: nowrap; }
+  [data-slot="filter"] { display: flex; justify-content: flex-end; align-items: flex-end; gap: 8px; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border-radius: 15px;
+    background: rgba(247, 248, 248, .05); box-shadow: inset 0 0 0 1px rgba(247, 248, 248, .12);
+    font-size: 13px; color: var(--muted); white-space: nowrap; }
+  .chip b { font-weight: 600; color: var(--label); }
+  .chip.on { background: rgba(169, 177, 255, .14); box-shadow: inset 0 0 0 1px rgba(169, 177, 255, .45); }
+  .chip.on b { color: var(--ink); }
+
+  /* 칸: 어두운 판 + 칸 제목 + 조각 */
+  .cell { display: flex; flex-direction: column; padding: 12px 4px 4px; border-radius: 10px; background: var(--surface);
+    box-shadow: inset 0 0 0 1px rgba(247, 248, 248, .06); }
+  .cell h2 { padding: 0 14px; font-size: 13px; font-weight: 400; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cell h2 b { font-size: 14px; font-weight: 600; color: var(--label); margin-right: 6px; }
+  .cell[data-role="주인공"] { background: linear-gradient(180deg, #15172E 0%, #0F1011 55%);
+    box-shadow: inset 0 0 0 1px rgba(169, 177, 255, .38), 0 0 44px rgba(94, 106, 210, .2); }
+  .cell[data-role="주인공"] h2 b { color: var(--ink); font-size: 15px; }
+  [data-slot="map"] { padding: 14px 8px 8px; }
+  iframe { flex: 1; width: 100%; min-height: 0; border: 0; display: block; background: transparent; }
+
+  [data-slot="foot"] { font-size: 12px; color: var(--note); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; align-self: end; }
+</style>
+</head>
+<body>
+<main class="stage" data-layout="dash-map-focus">
+  <header data-slot="title" data-role="글">
+    <p class="kicker" id="kicker"></p>
+    <h1 id="title"></h1>
+  </header>
+  <nav data-slot="filter" data-role="글" id="filters" aria-label="필터"></nav>
+  <section data-slot="map" data-role="주인공" class="cell"><h2 data-label="map"></h2><iframe data-piece="map" title="시도별 11월 충전 건수 지도"></iframe></section>
+  <section data-slot="rank" data-role="보조" class="cell"><h2 data-label="rank"></h2><iframe data-piece="rank" title="시도별 1년 새 늘어난 충전 건수"></iframe></section>
+  <section data-slot="trend" data-role="보조" class="cell"><h2 data-label="trend"></h2><iframe data-piece="trend" title="경기 월별 충전 건수, 올해와 작년"></iframe></section>
+  <footer data-slot="foot" data-role="글" id="foot"></footer>
+</main>
+
+<!-- 데이터는 이 블록 한 곳. 증가 건수 순위와 조각별 #data= 는 아래 스크립트가 여기서 계산해 만듦 -->
+<script type="application/json" id="data">
+{
+  "theme": "glow",
+  "kicker": "가상 전기차 충전 사업자 운영팀, 2026년 11월 시도별 충전 건수",
+  "title": "충전 건수 1위 경기, 1년 새 늘어난 건수도 가장 많음",
+  "foot": "예시 데이터, 가상 전기차 충전 사업자. 충전 건수 = 충전기에서 결제까지 끝난 건, 천 건. 늘어난 건수 = 2026년 11월 건수에서 2025년 11월 건수를 뺀 값.",
+  "filters": [["기간", "2026년 11월", true], ["지역", "전국 17곳"], ["충전기", "급속·완속"]],
+  "unit": "천 건",
+  "regions": {
+    "서울": { "now": 612, "prev": 540 },  "경기": { "now": 1185, "prev": 905 }, "인천": { "now": 248, "prev": 205 },
+    "강원": { "now": 96, "prev": 80 },    "충북": { "now": 118, "prev": 95 },   "충남": { "now": 162, "prev": 130 },
+    "세종": { "now": 41, "prev": 30 },    "대전": { "now": 104, "prev": 88 },   "전북": { "now": 92, "prev": 78 },
+    "전남": { "now": 105, "prev": 86 },   "광주": { "now": 88, "prev": 74 },    "경북": { "now": 131, "prev": 108 },
+    "경남": { "now": 196, "prev": 160 },  "대구": { "now": 142, "prev": 121 },  "울산": { "now": 70, "prev": 58 },
+    "부산": { "now": 240, "prev": 205 },  "제주": { "now": 120, "prev": 112 }
+  },
+  "focus": "경기",
+  "months": ["1월", "2월", "3월", "4월", "5월", "6월", "7월", "8월", "9월", "10월", "11월", "12월"],
+  "focusYear": [980, 940, 1010, 1030, 1065, 1080, 1120, 1150, 1130, 1160, 1185],
+  "focusPrev": [760, 730, 790, 805, 830, 845, 870, 890, 880, 895, 905, 930],
+  "tokens": { "--bg": "rgba(0, 0, 0, 0)", "--surface": "rgba(0, 0, 0, 0)", "--stage-deco": "none" }
+}
+</script>
+<script>
+  (() => {
+    const D = JSON.parse(document.getElementById('data').textContent);
+    const R = Object.entries(D.regions).map(([label, r]) => ({ label, now: r.now, prev: r.prev, up: r.now - r.prev }));
+    const maxBy = (k) => R.slice().sort((a, b) => b[k] - a[k])[0].label;
+    const last = D.focusYear.length - 1;
+    const total = R.reduce((t, r) => t + r.now, 0);
+    const maxUp = Math.max(...R.map((r) => r.up));
+
+    // 숫자 맞춤: 시도 17곳, 건수 1위 = 강조 시도, 늘어난 건수 1위 = 강조 시도, 추이 11월 = 지도 값, 추이 작년 11월 = 작년 값
+    const f = D.regions[D.focus];
+    [
+      ['시도 수', R.length, 17],
+      ['건수 1위', maxBy('now'), D.focus],
+      ['늘어난 건수 1위', maxBy('up'), D.focus],
+      ['추이 11월', D.focusYear[last], f.now],
+      ['추이 작년 11월', D.focusPrev[last], f.prev],
+    ].forEach(([n, a, b]) => { if (a !== b) console.error('데이터 불일치: ' + n + ' ' + a + ' != ' + b); });
+
+    // 제목 줄
+    document.getElementById('kicker').textContent = D.kicker;
+    document.getElementById('title').textContent = D.title;
+    document.getElementById('foot').textContent = D.foot;
+    const nav = document.getElementById('filters');
+    D.filters.forEach(([k, v, on]) => {
+      const c = document.createElement('span'); c.className = 'chip' + (on ? ' on' : '');
+      const b = document.createElement('b'); b.textContent = v;
+      c.append(document.createTextNode(k), b); nav.appendChild(c);
+    });
+
+    // 칸 제목
+    const labels = {
+      map: ['시도별 충전 건수', '11월, ' + D.unit + ', 짙을수록 많음'],
+      rank: ['1년 새 늘어난 충전 건수', '2025년 11월 대비, ' + D.unit],
+      trend: [D.focus + ' 월별 충전 건수', D.unit + ', 올해와 작년'],
+    };
+    Object.entries(labels).forEach(([k, [b, rest]]) => {
+      const h = document.querySelector('[data-label="' + k + '"]');
+      const t = document.createElement('b'); t.textContent = b; h.append(t, document.createTextNode(rest));
+    });
+
+    const pieces = {
+      map: ['tile-grid-map', true, { unit: D.unit, focus: D.focus, sub: '전국의 ' + Math.round(f.now / total * 100) + '%', rows: R.map((r) => ({ label: r.label, value: r.now })) }],
+      rank: ['bar-ranked-top-n', false, { unit: D.unit, focus: 'none', max: Math.round(maxUp * 1.25), rows: R.map((r) => ({ label: r.label, value: r.up })) }],
+      trend: ['line-yoy-overlay', false, {
+        unit: D.unit, thisLabel: '2026', prevLabel: '2025',
+        rows: D.months.map((m, i) => ({ label: m, value: i <= last ? D.focusYear[i] : null, prev: D.focusPrev[i] })),
+      }],
+    };
+
+    Object.entries(pieces).forEach(([slot, [slug, hero, body]]) => {
+      const data = Object.assign({ tokens: D.tokens }, body);
+      const q = 'embed=1&bare=1&static=1&theme=' + D.theme + (hero ? '' : '&calm=1');
+      document.querySelector('[data-piece="' + slot + '"]').src =
+        '../../pieces/' + slug + '/index.html?' + q + '#data=' + encodeURIComponent(JSON.stringify(data));
+    });
+
+    // 무대 1280x720을 창에 맞춰 비율 유지로 늘림
+    const stage = document.querySelector('.stage');
+    function fit() {
+      const s = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+      stage.style.transform = 'translate(-50%, -50%) scale(' + s + ')';
+    }
+    window.addEventListener('resize', fit);
+    fit();
+  })();
+</script>
+</body>
+</html>

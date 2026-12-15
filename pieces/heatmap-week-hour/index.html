@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>heatmap-week-hour</title>
+<script>
+  // ?embed=1 ?bare=1 ?static=1 → <html data-embed data-bare data-static>
+  (function () {
+    var q = new URLSearchParams(location.search), h = document.documentElement;
+    ['embed', 'bare', 'static'].forEach(function (k) { if (q.get(k) === '1') h.setAttribute('data-' + k, ''); });
+  })();
+</script>
+<style>
+  :root {
+    --bg: #111417;
+    --ink: #ECEFF2;
+    --muted: #7E868F;
+    --accent: #FFB020;
+    --accent-2: #FFB020;
+    --surface: color-mix(in srgb, var(--ink) 7%, var(--bg));
+    --line: 1px;
+    --font: "Pretendard", "Pretendard Variable", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; overflow: hidden; background: var(--bg); }
+  body { font-family: var(--font); color: var(--ink); -webkit-font-smoothing: antialiased; }
+
+  .stage {
+    position: absolute; left: 50%; top: 50%;
+    width: 1280px; height: 720px;
+    transform: translate(-50%, -50%);
+    transform-origin: 50% 50%;
+    background: var(--bg);
+    display: grid; grid-template-rows: auto 1fr auto;
+    padding: 54px 72px 34px;
+  }
+  html[data-embed] .stage { padding: 22px 26px 16px; }
+  html[data-bare] .head, html[data-bare] .foot { display: none; }
+  html[data-bare] .stage { padding: 22px 28px; grid-template-rows: 1fr; }
+  html[data-embed][data-bare] .stage { padding: 10px 12px; }
+
+  .head { margin-bottom: 18px; }
+  html[data-embed] .head { margin-bottom: 8px; }
+  .kicker { font-size: 17px; font-weight: 500; color: color-mix(in srgb, var(--ink) 55%, var(--bg)); }
+  .title {
+    margin-top: 8px; font-size: 38px; font-weight: 700; line-height: 1.25; letter-spacing: -0.025em;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .plot { position: relative; min-height: 0; }
+  .plot svg { position: absolute; inset: 0; display: block; overflow: visible; }
+  .foot {
+    margin-top: 14px; padding-top: 12px;
+    border-top: var(--line) solid color-mix(in srgb, var(--ink) 14%, var(--bg));
+    font-size: 14px; color: color-mix(in srgb, var(--ink) 50%, var(--bg));
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  html[data-embed] .foot { margin-top: 8px; padding-top: 8px; }
+
+  svg text { font-family: var(--font); font-variant-numeric: tabular-nums; }
+  .day { fill: color-mix(in srgb, var(--ink) 72%, var(--bg)); font-weight: 600; }
+  .hour { fill: color-mix(in srgb, var(--ink) 48%, var(--bg)); font-weight: 500; }
+  .peak { fill: none; stroke: var(--ink); stroke-width: calc(var(--line) * 2.2); }
+  .lead { stroke: var(--ink); stroke-width: var(--line); }
+  .call-v { fill: var(--accent); font-weight: 800; letter-spacing: -0.02em; }
+  .call-n { fill: color-mix(in srgb, var(--ink) 78%, var(--bg)); font-weight: 500; }
+  .scale-t { fill: color-mix(in srgb, var(--ink) 48%, var(--bg)); font-weight: 500; }
+</style>
+<script data-tokens-override>
+/* #data= 안의 tokens 객체({"--accent":"#..."})를 :root에 덮어씀. 조합·예시가 조각 색을 한 체계로 맞출 때 씀 */
+(function(){function apply(){try{var m=location.hash.match(/(?:^#|&)data=([^&]*)/);if(!m)return;var d=JSON.parse(decodeURIComponent(m[1]));var t=d&&d.tokens;if(!t||typeof t!=="object")return;var s=document.documentElement.style;Object.keys(t).forEach(function(k){if(/^--[a-z0-9-]+$/.test(k))s.setProperty(k,String(t[k]));});}catch(e){}}apply();addEventListener("hashchange",apply);})();
+</script>
+</head>
+<body>
+<main class="stage">
+  <header class="head">
+    <p class="kicker" id="kicker"></p>
+    <h1 class="title" id="title"></h1>
+  </header>
+  <div class="plot" id="plot"><svg id="chart" role="img"></svg></div>
+  <footer class="foot" id="note"></footer>
+</main>
+
+<script type="application/json" id="data">
+{
+  "kicker": "강변 공공 자전거 한 주 대여, 요일과 시간대별",
+  "title": "자전거 대여는 토요일 오후 3시에 가장 몰림",
+  "note": "단위: 건. 한 시간 동안 빌려 간 수. 칸이 진할수록 많음. 예시 데이터(지어낸 수치)",
+  "unit": "건",
+  "days": ["월", "화", "수", "목", "금", "토", "일"],
+  "hours": ["6시", "7시", "8시", "9시", "10시", "11시", "12시", "13시", "14시", "15시", "16시", "17시", "18시", "19시", "20시", "21시", "22시", "23시"],
+  "values": [
+    [27, 112, 325, 113, 32, 51, 88, 88, 51, 30, 42, 163, 304, 177, 73, 66, 56, 40],
+    [26, 109, 315, 109, 31, 49, 85, 85, 49, 29, 41, 158, 295, 172, 71, 64, 54, 39],
+    [28, 115, 332, 115, 32, 52, 89, 89, 52, 30, 43, 166, 310, 181, 75, 67, 57, 41],
+    [26, 108, 312, 108, 30, 49, 84, 84, 49, 29, 41, 157, 292, 170, 70, 63, 54, 38],
+    [24, 101, 293, 101, 28, 46, 79, 79, 46, 27, 38, 148, 284, 198, 126, 97, 61, 37],
+    [20, 20, 21, 27, 49, 87, 143, 242, 359, 412, 358, 237, 124, 57, 30, 22, 20, 20],
+    [20, 20, 21, 27, 48, 83, 132, 220, 324, 372, 324, 215, 113, 53, 29, 22, 20, 20]
+  ],
+  "peakNote": "주말 강변 나들이 시간"
+}
+</script>
+<!--
+  데이터 꼴
+  days      행 이름 7개(요일)
+  hours     열 이름 12-24개(시간대)
+  values    [행][열] 숫자. 빈 값은 null
+  peakNote  가장 진한 칸 옆에 붙일 짧은 주석(선택). 값과 함께 그 칸 위에 적음
+  unit      값 단위(선택)
+  색: --bg에서 --accent로 가는 한 색 농도(가장 작은 값 = 바탕에 가까움)
+-->
+<script>
+(() => {
+  const root = document.documentElement;
+  const stage = document.querySelector('.stage');
+  const plot = document.getElementById('plot');
+  const svg = document.getElementById('chart');
+  const NS = svg.namespaceURI;
+
+  // 무대 1280x720을 창에 맞춰 비율 유지로 늘림. embed면 창을 꽉 채움(폭 640-1280 기준)
+  let narrow = false;
+  function fit() {
+    const iw = window.innerWidth, ih = window.innerHeight;
+    let w = 1280, h = 720, s;
+    if (root.hasAttribute('data-embed')) {
+      w = Math.max(640, Math.min(1280, iw)); s = iw / w; h = ih / s;
+    } else {
+      s = Math.min(iw / 1280, ih / 720);
+    }
+    stage.style.width = w + 'px';
+    stage.style.height = h + 'px';
+    stage.style.transform = 'translate(-50%, -50%) scale(' + s + ')';
+    narrow = root.hasAttribute('data-embed') && w < 900;
+    if (narrow) root.setAttribute('data-narrow', '1'); else root.removeAttribute('data-narrow');
+  }
+
+  // 데이터 블록 위에 #data=<JSON> 을 얕게 덮어씀. 파싱 실패면 무시
+  function rawData() {
+    let raw;
+    try { raw = JSON.parse(document.getElementById('data').textContent); } catch (e) { raw = {}; }
+    if (raw == null || typeof raw !== 'object') raw = {};
+    const m = /^#data=(.*)$/.exec(location.hash);
+    if (m) {
+      try {
+        const o = JSON.parse(decodeURIComponent(m[1]));
+        if (o && typeof o === 'object' && !Array.isArray(o)) raw = Object.assign(Array.isArray(raw) ? {} : raw, o);
+      } catch (e) { /* 무시 */ }
+    }
+    return raw;
+  }
+
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  const fmt = (v) => Number(v).toLocaleString('ko-KR', { maximumFractionDigits: 1 });
+
+  function el(name, attrs, parent) {
+    const e = document.createElementNS(NS, name);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    (parent || svg).appendChild(e);
+    return e;
+  }
+  function measure(text, cls, size) {
+    const t = el('text', { class: cls, x: 0, y: -999 });
+    t.style.fontSize = size + 'px';
+    t.textContent = text;
+    const w = t.getComputedTextLength();
+    svg.removeChild(t);
+    return w;
+  }
+  function clip(text, cls, size, maxW) {
+    if (measure(text, cls, size) <= maxW) return text;
+    let s = text;
+    while (s.length > 1 && measure(s + '…', cls, size) > maxW) s = s.slice(0, -1);
+    return s + '…';
+  }
+  function setText(id, text) {
+    const node = document.getElementById(id);
+    node.textContent = text || '';
+    node.style.display = text ? '' : 'none';
+  }
+  function fitTitle(node, max, min) {
+    let size = max;
+    node.style.fontSize = size + 'px';
+    while (node.scrollWidth > node.clientWidth && size > min) { size -= 1; node.style.fontSize = size + 'px'; }
+  }
+  function readData() {
+    const raw = rawData();
+    const d = Array.isArray(raw) ? {} : raw;
+    d.values = (Array.isArray(d.values) ? d.values : []).map((r) => (Array.isArray(r) ? r : []).map((v) => (v == null || !isFinite(Number(v)) ? null : Number(v))));
+    const cols = Math.max(0, ...d.values.map((r) => r.length));
+    d.days = (Array.isArray(d.days) ? d.days : []).map(String);
+    d.hours = (Array.isArray(d.hours) ? d.hours : []).map(String);
+    while (d.days.length < d.values.length) d.days.push('');
+    while (d.hours.length < cols) d.hours.push('');
+    d.cols = cols;
+    return d;
+  }
+  function txt(cls, size, attrs, s) {
+    const t = el('text', Object.assign({ class: cls }, attrs));
+    t.style.fontSize = size + 'px';
+    t.textContent = s;
+    return t;
+  }
+
+  function render() {
+    const d = readData();
+    setText('kicker', d.kicker);
+    setText('title', d.title);
+    setText('note', d.note);
+    fitTitle(document.getElementById('title'), root.hasAttribute('data-embed') ? 30 : 38, 20);
+
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    const W = plot.clientWidth, H = plot.clientHeight;
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    svg.setAttribute('width', W);
+    svg.setAttribute('height', H);
+    svg.setAttribute('aria-label', d.title || '');
+    const R = d.values.length, C = d.cols;
+    if (!R || !C) return;
+
+    // 좁은 판: 글자 18px 이상, 시간 눈금은 양 끝과 가장 진한 칸의 열만
+    const fsD = narrow ? 18 : 16, fsH = narrow ? 18 : 14, fsV = narrow ? 24 : 28, fsN = narrow ? 18 : 15;
+    let lo = Infinity, hi = -Infinity, pr = 0, pc = 0;
+    d.values.forEach((r, i) => r.forEach((v, j) => {
+      if (v == null) return;
+      if (v < lo) lo = v;
+      if (v > hi) { hi = v; pr = i; pc = j; }
+    }));
+    if (!isFinite(lo)) return;
+
+    // 자리: 왼쪽 요일 칸, 위 주석 띠, 아래 시간 눈금
+    const dayW = Math.max(...d.days.map((s) => measure(s, 'day', fsD)));
+    const L = Math.ceil(dayW) + 14;
+    const T = fsV + 14;
+    const B = fsH + 12;
+    const cw = (W - L) / C, ch = (H - T - B) / R;
+    const gap = clamp(Math.min(cw, ch) * 0.08, 1.5, 4);
+    const rad = Math.min(4, Math.min(cw, ch) * 0.15);
+
+    // 칸: --bg에서 --accent로 가는 농도. 4%-100%
+    d.values.forEach((r, i) => r.forEach((v, j) => {
+      const x = L + j * cw, y = T + i * ch;
+      const p = v == null ? 0 : (hi > lo ? (v - lo) / (hi - lo) : 1);
+      const rc = el('rect', { x: x + gap / 2, y: y + gap / 2, width: Math.max(0, cw - gap), height: Math.max(0, ch - gap), rx: rad });
+      rc.style.fill = v == null ? 'var(--surface)' : 'color-mix(in srgb, var(--accent) ' + Math.round(6 + p * 94) + '%, var(--bg))';
+    }));
+
+    // 요일
+    d.days.forEach((s, i) => txt('day', fsD, { x: L - 12, y: T + i * ch + ch / 2, 'text-anchor': 'end', 'dominant-baseline': 'central' }, s));
+    // 시간 눈금: 글자가 칸보다 넓으면 건너뛰며 적음
+    const hw = Math.max(...d.hours.map((s) => measure(s, 'hour', fsH)));
+    const every = Math.max(1, Math.ceil((hw + 8) / cw));
+    const showH = (j) => {
+      if (!narrow) return j % every === 0;
+      if (j === 0 || j === C - 1) return true;
+      const near = (k) => Math.abs(j - k) * cw < hw + 8;
+      return j === pc && !near(0) && !near(C - 1);
+    };
+    d.hours.forEach((s, j) => { if (showH(j)) txt('hour', fsH, { x: L + j * cw + cw / 2, y: H - 2, 'text-anchor': 'middle' }, s); });
+
+    // 가장 진한 칸: 테두리와 위 띠의 값·주석, 칸 위쪽 가장자리까지 이음선
+    const px = L + pc * cw, py = T + pr * ch;
+    el('rect', { class: 'peak', x: px + gap / 2, y: py + gap / 2, width: cw - gap, height: ch - gap, rx: rad });
+    const vs = fmt(hi) + (d.unit || '');
+    const note = d.peakNote ? String(d.peakNote) : '';
+    const where = (d.days[pr] ? d.days[pr] + ' ' : '') + (d.hours[pc] || '');
+    const vW = measure(vs, 'call-v', fsV);
+    const nText = clip([where, note].filter(Boolean).join(' · '), 'call-n', fsN, narrow ? Math.max(60, W - vW - 12) : W * 0.5);
+    const nW = nText ? measure(nText, 'call-n', fsN) + 12 : 0;
+    const total = vW + nW;
+    const cx = clamp(px + cw / 2 - vW / 2, L, W - total);
+    txt('call-v', fsV, { x: cx, y: fsV * 0.85 }, vs);
+    if (nText) txt('call-n', fsN, { x: cx + vW + 12, y: fsV * 0.85 }, nText);
+    if (py + gap / 2 > fsV + 4) el('line', { class: 'lead', x1: px + cw / 2, x2: px + cw / 2, y1: fsV + 6, y2: py + gap / 2 });
+  }
+
+  fit();
+  let drawn = false;
+  const first = () => { render(); drawn = true; };
+  window.addEventListener('resize', () => { fit(); if (drawn) render(); });
+  window.addEventListener('hashchange', () => { if (drawn) render(); });
+  const ready = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+  ready.then(first, first);
+})();
+</script>
+</body>
+</html>

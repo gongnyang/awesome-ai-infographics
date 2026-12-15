@@ -1,0 +1,9 @@
+{
+  "kicker": "가상 사내 배포 흐름을 Mermaid flowchart 글로 적고 그대로 그림, 배포 1건 기준 평균 소요 시간",
+  "title": "배포 한 건이 기다리는 시간 대부분이 보안 검토에 묶임",
+  "titleEm": "보안 검토에 묶임",
+  "note": "강조 마디는 Mermaid 글의 class focus. 나머지 마디의 시간은 단계별 평균 처리 시간, 점선은 반려 뒤 재작업. 예시 데이터(지어낸 수치)",
+  "unit": "시간",
+  "value": 19,
+  "mermaid": "flowchart LR\n  pr([PR 병합]) --> build[자동 빌드<br>평균 6분]\n  build --> test[통합 시험<br>평균 14분]\n  test -->|통과| sec{보안 검토<br>배포 1건당 평균 대기}\n  test -->|실패| fix[수정 커밋<br>개발자 재작업]\n  sec -->|승인| stg[스테이징 배포<br>평균 9분]\n  sec -.->|반려| fix\n  fix --> build\n  stg --> prod([운영 배포<br>평균 4분])\n  class sec focus"
+}

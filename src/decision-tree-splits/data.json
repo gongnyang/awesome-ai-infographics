@@ -1,0 +1,20 @@
+{
+  "kicker": "가상 메일함 600통을 조건 다섯 개로 가른 스팸 분류 나무",
+  "title": "링크도 첨부도 적은 메일이 가장 큰 정상 잎으로 모임",
+  "titleEm": "가장 큰 정상 잎으로 모임",
+  "note": "관 굵기는 그 조건을 지난 메일 수. 위 갈래가 조건에 맞음(예), 아래 갈래가 안 맞음(아니오). 예시 데이터(지어낸 수치)",
+  "unit": "통",
+  "rows": [
+    { "id": "root", "label": "링크 수 ≥ 3" },
+    { "id": "known", "parent": "root", "answer": "예", "label": "아는 발신자" },
+    { "id": "known-yes", "parent": "known", "answer": "예", "label": "정상", "value": 70 },
+    { "id": "free", "parent": "known", "answer": "아니오", "label": "제목에 무료" },
+    { "id": "free-yes", "parent": "free", "answer": "예", "label": "스팸", "value": 120 },
+    { "id": "free-no", "parent": "free", "answer": "아니오", "label": "스팸", "value": 50 },
+    { "id": "attach", "parent": "root", "answer": "아니오", "label": "첨부 있음" },
+    { "id": "short", "parent": "attach", "answer": "예", "label": "단어 수 ≤ 40" },
+    { "id": "short-yes", "parent": "short", "answer": "예", "label": "스팸", "value": 30 },
+    { "id": "short-no", "parent": "short", "answer": "아니오", "label": "정상", "value": 80 },
+    { "id": "attach-no", "parent": "attach", "answer": "아니오", "label": "정상", "value": 250 }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "kicker": "머신러닝 추정기 선택",
+  "title": "가상 문의 8천 건의 유형 분류에는 선형 SVM",
+  "titleEm": "선형 SVM",
+  "note": "가상 문의 자료에는 유형 라벨이 있음. 표본 수 구간은 이 예시에서 후보를 좁히는 기준.",
+  "focus": "linear-svm",
+  "rows": [
+    {"label":"분류","question":"표본 수","choices":[["1천 미만","최근접 이웃","knn"],["1천∼1만","선형 SVM","linear-svm"],["1만 초과","SGD 분류","sgd"]]},
+    {"label":"회귀","question":"예측 관계","choices":[["선형","릿지 회귀","ridge"],["이상값 포함","후버 회귀","huber"],["비선형","회귀 트리","tree"]]},
+    {"label":"군집","question":"군집 특성","choices":[["둥근 형태","K평균","kmeans"],["밀집 영역","DBSCAN","dbscan"],["계층 구조","계층 군집","ward"]]},
+    {"label":"차원 축소","question":"보존 대상","choices":[["분산","PCA","pca"],["이웃 관계","LLE","lle"],["경로 거리","Isomap","isomap"]]}
+  ]
+}

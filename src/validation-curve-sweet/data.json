@@ -1,0 +1,50 @@
+{
+  "title": "나무가 깊어질수록 학습 정확도는 오르지만 검증 정확도는 중간 깊이에서 정점",
+  "titleEm": "검증 정확도는 중간 깊이에서 정점",
+  "kicker": "결정 나무 깊이별 정확도 · Validation curve",
+  "note": "점선은 학습 표본, 실선은 별도 검증 표본에서 맞힌 비율. 깊이마다 두 점을 잇는 가는 캡슐이 두 정확도의 차이. 가상 분류 실험",
+  "rows": [
+    {
+      "depth": 1,
+      "train": 65,
+      "valid": 63
+    },
+    {
+      "depth": 2,
+      "train": 76,
+      "valid": 74
+    },
+    {
+      "depth": 3,
+      "train": 85,
+      "valid": 82
+    },
+    {
+      "depth": 4,
+      "train": 91,
+      "valid": 87
+    },
+    {
+      "depth": 5,
+      "train": 95,
+      "valid": 90
+    },
+    {
+      "depth": 6,
+      "train": 97,
+      "valid": 88
+    },
+    {
+      "depth": 7,
+      "train": 99,
+      "valid": 85
+    },
+    {
+      "depth": 8,
+      "train": 100,
+      "valid": 81
+    }
+  ],
+  "xName": "나무 깊이",
+  "xTag": "max_depth"
+}

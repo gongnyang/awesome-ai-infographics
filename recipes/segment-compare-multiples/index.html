@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>묶음별 같은 그림 여러 개 · segment-compare-multiples</title>
+<style>
+  :root {
+    --bg: #FFFFFF;
+    --ink: #0D2B33;
+    --muted: #5A6E74;
+    --accent: #C81E5B;
+    --line: 1px;
+    --font: "Pretendard", "Pretendard Variable", system-ui, sans-serif;
+    --pad: 48px;
+    --gap: 24px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; overflow: hidden; background: var(--bg); }
+  body { font-family: var(--font); color: var(--ink); -webkit-font-smoothing: antialiased; }
+
+  /* stage: 1280x720 무대, 창에 비율 유지로 맞춤 */
+  .stage {
+    position: absolute; left: 50%; top: 50%;
+    width: 1280px; height: 720px;
+    transform: translate(-50%, -50%); transform-origin: 50% 50%;
+    background: var(--bg);
+  }
+
+  /* layout: layouts/kpi-row-hero-below 의 grid 정의 그대로 */
+  .stage {
+    display: grid; padding: var(--pad); gap: var(--gap);
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 56px 112px minmax(0, 1fr) 20px;
+    grid-template-areas:
+      "title"
+      "kpi-band"
+      "hero"
+      "foot";
+  }
+  [data-slot] { min-width: 0; min-height: 0; }
+  [data-slot="title"] { grid-area: title; }
+  [data-slot="kpi-band"] { grid-area: kpi-band; }
+  [data-slot="hero"] { grid-area: hero; }
+  [data-slot="foot"] { grid-area: foot; }
+
+  /* recipe: 칸 안 내용 */
+  [data-slot="title"] { display: flex; align-items: flex-end; }
+  [data-slot="title"] h1 { font-size: 32px; font-weight: 700; line-height: 1.25; letter-spacing: -0.02em; word-break: keep-all; }
+  [data-slot="foot"] { display: flex; align-items: center; }
+  [data-slot="foot"] p { font-size: 14px; line-height: 20px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .frame { display: flex; flex-direction: column; gap: 6px; }
+  .frame .cap { flex: none; font-size: 14px; line-height: 18px; font-weight: 600; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .frame iframe { display: block; flex: 1 1 auto; min-height: 0; width: 100%; height: 100%; border: 0; border-radius: 8px; background: var(--bg); }
+
+</style>
+</head>
+<body>
+<main class="stage" data-layout="kpi-row-hero-below" data-recipe="segment-compare-multiples">
+  <div data-slot="title"><h1>7개 권역 가운데 호남만 8월 고점 뒤 주문이 꺾임</h1></div>
+  <div data-slot="kpi-band" class="frame"><iframe data-piece="sparkline-strip" title="전체 월 주문 추이" loading="lazy"></iframe></div>
+  <div data-slot="hero" class="frame"><p class="cap">권역별 월 주문, 2025년 12월부터 2026년 11월까지</p><iframe data-piece="small-multiples-lines" title="권역별 월 주문 작은 선 그림, 호남 확대" loading="lazy"></iframe></div>
+  <div data-slot="foot"><p>단위: 만 건(월 합계). 가로축은 연.월. 가상 밀키트 구독 서비스의 권역별 주문 예시 데이터(지어낸 수치).</p></div>
+</main>
+<script type="application/json" id="data">
+{
+  "theme": "news",
+  "tokens": {
+    "--bg": "#FFFFFF",
+    "--ink": "#0D2B33",
+    "--muted": "#5A6E74",
+    "--accent": "#C81E5B",
+    "--accent-2": "#C81E5B"
+  },
+  "slots": {
+    "kpi-band": {
+      "piece": "sparkline-strip",
+      "tokens": {
+        "--accent": "#1C5563",
+        "--accent-2": "#4F8592",
+        "--mark-focus": "#1C5563",
+        "--line-focus": "#1C5563",
+        "--focus-soft": "#DCE8EA",
+        "--focus-style": "solid"
+      },
+      "data": {
+        "unit": "만 건",
+        "rows": [
+          {
+            "label": "25.12",
+            "value": 39.3
+          },
+          {
+            "label": "26.1",
+            "value": 39.9
+          },
+          {
+            "label": "26.2",
+            "value": 41.1
+          },
+          {
+            "label": "26.3",
+            "value": 42.0
+          },
+          {
+            "label": "26.4",
+            "value": 43.0
+          },
+          {
+            "label": "26.5",
+            "value": 43.9
+          },
+          {
+            "label": "26.6",
+            "value": 45.0
+          },
+          {
+            "label": "26.7",
+            "value": 46.0
+          },
+          {
+            "label": "26.8",
+            "value": 46.5
+          },
+          {
+            "label": "26.9",
+            "value": 46.4
+          },
+          {
+            "label": "26.10",
+            "value": 46.4
+          },
+          {
+            "label": "26.11",
+            "value": 46.7
+          }
+        ],
+        "endLabel": "7개 권역 합계, 26년 11월",
+        "deltaText": "작년 12월보다 19% 많음"
+      }
+    },
+    "hero": {
+      "piece": "small-multiples-lines",
+      "data": {
+        "unit": "만 건",
+        "focus": "호남",
+        "from": "26.8",
+        "cols": [
+          "25.12",
+          "26.1",
+          "26.2",
+          "26.3",
+          "26.4",
+          "26.5",
+          "26.6",
+          "26.7",
+          "26.8",
+          "26.9",
+          "26.10",
+          "26.11"
+        ],
+        "rows": [
+          {
+            "label": "서울",
+            "values": [
+              8.1,
+              8.2,
+              8.4,
+              8.6,
+              8.8,
+              9.0,
+              9.2,
+              9.4,
+              9.5,
+              9.7,
+              9.8,
+              10.0
+            ]
+          },
+          {
+            "label": "경기·인천",
+            "values": [
+              10.1,
+              10.3,
+              10.6,
+              10.8,
+              11.0,
+              11.3,
+              11.5,
+              11.7,
+              11.9,
+              12.1,
+              12.3,
+              12.5
+            ]
+          },
+          {
+            "label": "영남",
+            "values": [
+              9.6,
+              9.7,
+              9.9,
+              10.1,
+              10.3,
+              10.4,
+              10.6,
+              10.8,
+              10.9,
+              11.1,
+              11.2,
+              11.4
+            ]
+          },
+          {
+            "label": "충청",
+            "values": [
+              4.8,
+              4.9,
+              5.0,
+              5.1,
+              5.2,
+              5.3,
+              5.4,
+              5.5,
+              5.5,
+              5.6,
+              5.7,
+              5.8
+            ]
+          },
+          {
+            "label": "호남",
+            "values": [
+              4.0,
+              4.1,
+              4.3,
+              4.5,
+              4.7,
+              4.9,
+              5.1,
+              5.3,
+              5.4,
+              4.7,
+              4.2,
+              3.8
+            ]
+          },
+          {
+            "label": "강원",
+            "values": [
+              1.8,
+              1.8,
+              1.9,
+              1.9,
+              2.0,
+              2.0,
+              2.1,
+              2.2,
+              2.2,
+              2.1,
+              2.1,
+              2.1
+            ]
+          },
+          {
+            "label": "제주",
+            "values": [
+              0.9,
+              0.9,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.1,
+              1.1,
+              1.1,
+              1.1,
+              1.1,
+              1.1
+            ]
+          }
+        ]
+      }
+    }
+  }
+}
+</script>
+<script>
+  (() => {
+    // 칸마다 조각 주소를 데이터 블록에서 만듦: embed + bare + static + theme + #data=<JSON>.
+    // 장의 tokens를 모든 조각에 넘기고, 칸에 tokens가 있으면 그 위에 덮어 보조 조각의 강조를 가라앉힘
+    let cfg = { slots: {} };
+    try { cfg = JSON.parse(document.getElementById('data').textContent); } catch (e) { /* 빈 칸으로 둠 */ }
+    document.querySelectorAll('[data-slot] > iframe[data-piece]').forEach((f) => {
+      const slot = f.parentElement.getAttribute('data-slot');
+      const s = cfg.slots[slot];
+      if (!s) return;
+      const q = 'embed=1&bare=1&static=1&theme=' + encodeURIComponent(cfg.theme || 'fintech');
+      const tokens = Object.assign({}, cfg.tokens, s.tokens || {});
+      f.src = '../../pieces/' + s.piece + '/index.html?' + q + '#data=' + encodeURIComponent(JSON.stringify(Object.assign({ tokens: tokens }, s.data)));
+    });
+    // 무대 1280x720을 창에 맞춰 비율 유지로 늘림
+    const stage = document.querySelector('.stage');
+    function fit() {
+      const k = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+      stage.style.transform = 'translate(-50%, -50%) scale(' + k + ')';
+    }
+    window.addEventListener('resize', fit);
+    fit();
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>전후 나란히</title>
+<style>
+  :root {
+    --bg: #F4F5F7;
+    --ink: #111318;
+    --muted: #8A9099;
+    --accent: #2448F5;
+    --line: 1px;
+    --font: "Pretendard", "Pretendard Variable", system-ui, sans-serif;
+    --pad: 48px;
+    --gap: 24px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; overflow: hidden; background: var(--bg); }
+  body { font-family: var(--font); color: var(--ink); -webkit-font-smoothing: antialiased; word-break: keep-all; }
+
+  /* stage: 1280x720 무대, 창에 비율 유지로 맞춤 */
+  .stage {
+    position: absolute; left: 50%; top: 50%;
+    width: 1280px; height: 720px;
+    transform: translate(-50%, -50%); transform-origin: 50% 50%;
+    background: var(--bg);
+  }
+
+  /* layout: 조합이 그대로 가져다 쓰는 grid 정의 */
+  .stage {
+    display: grid; padding: var(--pad); gap: var(--gap);
+    grid-template-columns: minmax(0, 1fr) var(--line) minmax(0, 1fr);
+    grid-template-rows: 56px 36px minmax(0, 1fr) 20px;
+    grid-template-areas:
+      "title title title"
+      "label-a divider label-b"
+      "side-a divider side-b"
+      "foot foot foot";
+  }
+  [data-slot] { min-width: 0; min-height: 0; }
+  [data-slot="title"] { grid-area: title; }
+  [data-slot="label-a"] { grid-area: label-a; }
+  [data-slot="label-b"] { grid-area: label-b; }
+  [data-slot="side-a"] { grid-area: side-a; }
+  [data-slot="side-b"] { grid-area: side-b; }
+  [data-slot="foot"] { grid-area: foot; }
+  .stage::before { content: ""; grid-area: divider; background: color-mix(in srgb, var(--muted) 60%, var(--bg)); }
+
+  /* recipe: 칸 안 글과 조각 */
+  [data-slot] iframe { display: block; width: 100%; height: 100%; border: 0; background: transparent; }
+  [data-slot="title"] { display: flex; align-items: center; }
+  [data-slot="title"] h1 { font-size: 30px; font-weight: 700; line-height: 1.25; letter-spacing: -0.015em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  [data-slot="foot"] { font-size: 14px; line-height: 20px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  [data-slot^="label-"] { display: flex; align-items: baseline; gap: 12px; padding-left: 4px; }
+  [data-slot^="label-"] strong { font-size: 20px; font-weight: 700; }
+  [data-slot^="label-"] span { font-size: 16px; color: var(--muted); }
+
+</style>
+</head>
+<body>
+<main class="stage" data-recipe="before-after-two-up" data-layout="two-compare">
+  <div data-slot="title"><h1>주문 시스템 연동 뒤 송장 입력이 24분에서 4분으로 줄어듦</h1></div>
+  <div data-slot="label-a"><strong>연동 전</strong><span>수기 입력 · 1분기</span></div>
+  <div data-slot="label-b"><strong>연동 후</strong><span>주문 시스템 연동 · 2분기</span></div>
+  <div data-slot="side-a"><iframe data-key="before" title="연동 전 단계별 처리 시간 막대" loading="lazy"></iframe></div>
+  <div data-slot="side-b"><iframe data-key="after" title="연동 후 단계별 처리 시간 막대" loading="lazy"></iframe></div>
+  <div data-slot="foot">단위: 분, 주문 1건 평균. 포장·출고는 두 기간 모두 30분. 예시 데이터(가상 온라인 문구점)</div>
+</main>
+<script type="application/json" id="recipe-data">
+{
+  "before": {
+    "piece": "bar-single-accent",
+    "data": {
+      "max": 30,
+      "tokens": {
+        "--bg": "#F4F5F7",
+        "--ink": "#111318",
+        "--muted": "#8A9099",
+        "--accent": "#2448F5"
+      },
+      "title": "연동 전 주문 1건 처리 시간",
+      "note": "단위: 분. 주문 1건 평균. 예시 데이터",
+      "rows": [
+        {
+          "label": "주문 확인",
+          "value": 6
+        },
+        {
+          "label": "재고 조회",
+          "value": 9
+        },
+        {
+          "label": "송장 입력",
+          "value": 24,
+          "focus": true
+        },
+        {
+          "label": "포장·출고",
+          "value": 30
+        },
+        {
+          "label": "고객 안내",
+          "value": 7
+        }
+      ]
+    }
+  },
+  "after": {
+    "piece": "bar-single-accent",
+    "data": {
+      "max": 30,
+      "tokens": {
+        "--bg": "#F4F5F7",
+        "--ink": "#111318",
+        "--muted": "#8A9099",
+        "--accent": "#2448F5"
+      },
+      "title": "연동 후 주문 1건 처리 시간",
+      "note": "단위: 분. 주문 1건 평균. 예시 데이터",
+      "rows": [
+        {
+          "label": "주문 확인",
+          "value": 2
+        },
+        {
+          "label": "재고 조회",
+          "value": 3
+        },
+        {
+          "label": "송장 입력",
+          "value": 4,
+          "focus": true
+        },
+        {
+          "label": "포장·출고",
+          "value": 30
+        },
+        {
+          "label": "고객 안내",
+          "value": 2
+        }
+      ]
+    }
+  }
+}
+</script>
+<script>
+  (() => {
+    // 칸마다 조각 주소를 데이터 블록에서 만듦. ?static=1 이면 조각에도 넘김
+    const isStatic = new URLSearchParams(location.search).get('static') === '1';
+    const frames = JSON.parse(document.getElementById('recipe-data').textContent);
+    document.querySelectorAll('iframe[data-key]').forEach((f) => {
+      const c = frames[f.dataset.key];
+      if (!c) return;
+      f.src = '../../pieces/' + c.piece + '/index.html?embed=1&bare=1' + (isStatic ? '&static=1' : '') +
+        '#data=' + encodeURIComponent(JSON.stringify(c.data));
+    });
+    // 무대 1280x720을 창에 맞춰 비율 유지로 늘림
+    const stage = document.querySelector('.stage');
+    function fit() {
+      const s = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+      stage.style.transform = 'translate(-50%, -50%) scale(' + s + ')';
+    }
+    window.addEventListener('resize', fit);
+    fit();
+  })();
+</script>
+</body>
+</html>

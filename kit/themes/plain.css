@@ -1,0 +1,21 @@
+/* theme: plain (시범). 지금 조각과 같은 평면 꼴: 그림자·질감 없음, 시스템 글꼴, 각진 막대.
+   테마 규칙: 모든 선택자는 html[data-theme="<이름>"] 로 시작. 색 토큰과 꾸밈 변수만 바꾸고 배치는 건드리지 않음. */
+html[data-theme="plain"] {
+  --bg: #F4F5F7;
+  --ink: #111318;
+  --muted: #8A9099;
+  --accent: #2448F5;
+  --mark-radius: 0px;
+  --grid-opacity: 1;
+  --title-weight: 700;
+  --num-size-scale: 1;
+  --stage-deco: none;
+  /* v1.4 정밀 표식 */
+  --box-fill: #FFFFFF;
+  --hair: #D3D6DD;
+  --ink-ramp-1: #1D2852; --ink-ramp-2: #3C4878; --ink-ramp-3: #6A74A0; --ink-ramp-4: #A0A8C6; --ink-ramp-5: #D2D6E5;
+  --warn: #C46A00;
+}
+html[data-theme="plain"] { --on-focus: #FFFFFF; --on-focus-hi: #FFFFFF; --on-focus-sub: #FFFFFF; }
+/* v1.3 차분 모드: 회색 단색 면 */
+html[data-theme="plain"][data-calm] { --mark-focus: #5A606B; --accent: #5A606B; --accent-2: #5A606B; --line-focus: #3B4049; --focus-soft: #E4E6EA; }

@@ -1,0 +1,43 @@
+{
+  "slug": "dash-two-by-two-lead",
+  "ko": "대시보드 큰 칸 있는 2x2",
+  "en": "Dashboard 2x2 with lead",
+  "oneLiner": "2x2 격자에서 왼쪽 위 칸을 두 배로 키워 주인공을 정하고 나머지 3칸을 보조로 둔 대시보드 배치.",
+  "slots": [
+    {
+      "name": "title",
+      "role": "글",
+      "ratio": "1184:56"
+    },
+    {
+      "name": "hero",
+      "role": "주인공",
+      "ratio": "773:317"
+    },
+    {
+      "name": "side-1",
+      "role": "보조",
+      "ratio": "387:317"
+    },
+    {
+      "name": "side-2",
+      "role": "보조",
+      "ratio": "773:159"
+    },
+    {
+      "name": "side-3",
+      "role": "보조",
+      "ratio": "387:159"
+    },
+    {
+      "name": "foot",
+      "role": "글",
+      "ratio": "1184:20"
+    }
+  ],
+  "useWhen": "지표 넷을 한 화면에 두되 먼저 읽을 지표가 정해진 대시보드에서 고름.",
+  "avoid": "네 지표의 무게가 같아 주인공을 못 고르면 쓰지 않음.",
+  "fitsFamilies": [
+    "chart"
+  ]
+}

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>사서의 손을 거치는 단계는 책 확보뿐</title>
+<style>
+:root {
+  --bg:#FFFFFF; --ink:#0D0D0F; --accent:#FFD60A; --accent-2:#1F4FD8;
+  --muted:#59595d; --surface:color-mix(in srgb,var(--ink) 7%,var(--bg)); --line:1px;
+  --font:Pretendard,"Pretendard Variable","Noto Sans CJK KR",system-ui,sans-serif;
+}
+* { box-sizing:border-box }
+html, body { margin:0; height:100%; background:var(--bg); color:var(--ink); overflow:hidden }
+body { display:grid; place-items:center; font-family:var(--font) }
+.stage { width:min(100vw,177.77778vh); aspect-ratio:16/9 }
+[data-embed] .stage { width:100vw; height:100vh; aspect-ratio:auto }
+svg { display:block; width:100%; height:100%; overflow:hidden }
+text { font-family:var(--font); letter-spacing:-.035em; font-variant-numeric:lining-nums }
+</style>
+<script data-tokens-override>
+/* #data= 안의 tokens 객체({"--accent":"#..."})를 :root에 덮어씀. 조합·예시가 조각 색을 한 체계로 맞출 때 씀 */
+(function(){function apply(){try{var m=location.hash.match(/(?:^#|&)data=([^&]*)/);if(!m)return;var d=JSON.parse(decodeURIComponent(m[1]));var t=d&&d.tokens;if(!t||typeof t!=="object")return;var s=document.documentElement.style;Object.keys(t).forEach(function(k){if(/^--[a-z0-9-]+$/.test(k))s.setProperty(k,String(t[k]));});}catch(e){}}apply();addEventListener("hashchange",apply);})();
+</script>
+</head>
+<body>
+<main class="stage"><svg role="img" aria-labelledby="heading summary"><title id="heading"></title><desc id="summary"></desc><g id="art"></g></svg></main>
+<script type="application/json" id="data">
+{
+  "kicker": "도서관 운영  /  예약 대출",
+  "title": "사서의 손을 거치는 단계는 책 확보뿐",
+  "note": "예약 대출 한 건의 단계별 평균 처리 시간 · 가상 도서관 예시 데이터",
+  "focus": 1,
+  "steps": [
+    {
+      "label": "예약 접수",
+      "who": "예약 앱",
+      "value": 1,
+      "unit": "초"
+    },
+    {
+      "label": "책 확보",
+      "who": "사서",
+      "value": 20,
+      "unit": "분"
+    },
+    {
+      "label": "도착 알림",
+      "who": "알림 시스템",
+      "value": 2,
+      "unit": "초"
+    },
+    {
+      "label": "회원 확인",
+      "who": "무인 단말",
+      "value": 5,
+      "unit": "초"
+    },
+    {
+      "label": "대출 등록",
+      "who": "대출 시스템",
+      "value": 1,
+      "unit": "초"
+    }
+  ]
+}
+</script>
+<script>
+(() => {
+  const root = document.documentElement;
+  const options = new URLSearchParams(location.search);
+  for (const key of ['embed','bare','static']) root.toggleAttribute('data-' + key, options.get(key) === '1');
+  const svg = document.querySelector('svg');
+  const art = document.querySelector('#art');
+  const defaults = JSON.parse(document.querySelector('#data').textContent);
+  function element(tag, attrs, container = art) {
+    const node = document.createElementNS(svg.namespaceURI, tag);
+    for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+    container.append(node);
+    return node;
+  }
+  function box(x, y, width, height, color) {
+    return element('rect', {x, y, width, height, fill:'var(--' + color + ')'});
+  }
+  function lettering(x, y, content, size, weight, color, maxWidth) {
+    const node = element('text', {x, y, 'font-size':size, 'font-weight':weight, fill:'var(--' + color + ')'});
+    node.textContent = content;
+    const measured = node.getComputedTextLength();
+    if (measured > maxWidth) node.setAttribute('font-size', size * maxWidth / measured);
+    return node;
+  }
+  function draw() {
+    const data = {...defaults};
+    try {
+      const encoded = location.hash.match(/(?:^#|&)data=([^&]*)/);
+      if (encoded) Object.assign(data, JSON.parse(decodeURIComponent(encoded[1])));
+    } catch {}
+    const embed = root.hasAttribute('data-embed');
+    const bare = root.hasAttribute('data-bare');
+    const w = embed ? Math.min(1280, Math.max(640, innerWidth)) : 1280;
+    const h = embed ? innerHeight * w / innerWidth : 720;
+    const small = w < 900;
+    const inset = small ? 24 : 44;
+    const y0 = bare ? 0 : small ? 100 : 139;
+    const end = bare ? h : h - (small ? 38 : 45);
+    const height = end - y0;
+    svg.setAttribute('viewBox', [0, 0, w, h].join(' '));
+    art.replaceChildren();
+    document.title = document.querySelector('#heading').textContent = data.title;
+    if (!bare) {
+      lettering(inset, small ? 31 : 43, data.kicker, small ? 18 : 19, 650, 'muted', w-2*inset);
+      lettering(inset, small ? 79 : 105, data.title, small ? 35 : 53, 850, 'ink', w-2*inset);
+    }
+
+    const span = w/data.steps.length;
+    const tip = Math.min(span*.19,height*.12);
+    data.steps.forEach((step,i) => {
+      const focus = i === data.focus;
+      const x = i*span;
+      const next = x+span;
+      const mid = y0+height*.48;
+      const point = i === data.steps.length-1 ? 0 : tip;
+      const notch = i ? tip : 0;
+      const bg = focus ? 'accent' : i === data.focus+1 ? 'accent-2' : 'ink';
+      const ink = focus ? 'ink' : 'bg';
+      element('path',{d:`M ${x} ${y0} H ${next} L ${next+point} ${mid} L ${next} ${end} H ${x} L ${x+notch} ${mid} Z`,fill:'var(--'+bg+')',stroke:'var(--bg)','stroke-width':'var(--line)'});
+      const pad = Math.min(28,span*.11);
+      const left = x+pad+notch*.3;
+      const room = next-left-pad*.45;
+      lettering(left,y0+46,String(i+1).padStart(2,'0')+' / '+step.who,small ? 19 : 21,600,ink,room);
+      lettering(left,y0+96,step.label,small ? 32 : 40,800,ink,room);
+      if (focus) {
+        lettering(left,end-62,step.value,Math.min(height*.46,span*.85),900,ink,room);
+        lettering(left,end-24,step.unit,small ? 28 : 36,750,ink,room);
+      } else {
+        lettering(left,end-28,step.value+step.unit,small ? 37 : 55,750,ink,room);
+      }
+    });
+    if (!bare) {
+      box(0,end,w,h-end,'bg');
+      lettering(inset,h-14,data.note,small ? 18 : 15,500,'muted',w-2*inset);
+    }
+    document.querySelector('#summary').textContent = [...art.querySelectorAll('text')].map(el => el.textContent).join(' · ');
+  }
+  addEventListener('resize',draw);
+  addEventListener('hashchange',draw);
+  draw();
+})();
+</script>
+</body>
+</html>

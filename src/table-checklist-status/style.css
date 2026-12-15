@@ -1,0 +1,15 @@
+.cl-done { fill: var(--ink-ramp-5); stroke: var(--ink-ramp-4); stroke-width: 1px; }
+.cl-tick { fill: none; stroke: var(--ink-ramp-2); stroke-width: 1.8px; stroke-linecap: round; stroke-linejoin: round; }
+.cl-ring { fill: var(--box-fill); stroke: var(--ink-ramp-3); stroke-width: 1.5px; }
+.cl-ring.is-wait { stroke-dasharray: 2.5 2.5; }
+.cl-ring.is-focus { stroke: var(--ink-ramp-1); }
+.cl-span { stroke: var(--ink-ramp-3); stroke-width: 2px; stroke-linecap: round; }
+.cl-span.is-done { stroke: var(--ink-ramp-4); }
+.cl-span.is-focus { stroke: var(--ink-ramp-1); stroke-width: 2.5px; }
+.cl-pt { fill: var(--box-fill); stroke: var(--ink-ramp-2); stroke-width: 1.5px; }
+.cl-pt.is-done { fill: var(--ink-ramp-4); stroke: none; }
+.cl-pt.is-focus { fill: var(--ink-ramp-1); stroke: none; }
+.cl-day { fill: var(--ink-ramp-4); }
+.cl-chip { fill: var(--box-fill); }
+.cl-past { fill: var(--ink); opacity: .5; }
+.cl-strong { fill: var(--ink); }

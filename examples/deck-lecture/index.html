@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 에이전트가 일을 나눠 처리하는 방식</title>
+<style>
+  /* 색은 kit/themes/news.css 의 변수 값 그대로 */
+  :root {
+    --bg: #FFFFFF;
+    --ink: #0D2B33;
+    --muted: #5A6E74;
+    --accent: #C81E5B;
+    --surface: #E8EFF0;
+    --kicker-ink: #3E575F;
+    --note-ink: #5A6E74;
+    --mark-s1: #1C5563;
+    --font: "Pretendard", "Pretendard Variable", "Noto Sans CJK KR", system-ui, sans-serif;
+    --serif: "Noto Serif KR", "Noto Serif CJK KR", serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: #D9E3E5; }
+  body { font-family: var(--font); color: var(--ink); -webkit-font-smoothing: antialiased; }
+  .deck { width: 1280px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; padding: 0 0 24px; }
+  html[data-static] .deck { gap: 0; padding: 0; }
+
+  /* 판 1벌: 모든 장이 같은 격자. 제목 줄 / 그림 + 글 칸 / 각주 줄 */
+  .slide {
+    width: 1280px; height: 720px; background: var(--bg); position: relative; overflow: hidden;
+    display: grid; padding: 40px 56px 26px;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    grid-template-rows: 112px minmax(0, 1fr) 22px;
+    column-gap: 44px; row-gap: 18px;
+    grid-template-areas: "head head" "hero note" "foot foot";
+  }
+  .head { grid-area: head; display: flex; flex-direction: column; }
+  .head::before { content: ""; display: block; width: 40px; height: 5px; background: var(--ink); margin-bottom: 16px; }
+  .head h2 { font-family: var(--serif); font-size: 33px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.25; white-space: nowrap; }
+  .head h2 em { font-style: normal; color: var(--accent); }
+  .head p { margin-top: 10px; font-size: 18px; color: var(--kicker-ink); letter-spacing: -0.01em; }
+
+  .hero { grid-area: hero; min-width: 0; min-height: 0; }
+  .hero iframe { width: 100%; height: 100%; border: 0; display: block; background: var(--bg); }
+
+  .note { grid-area: note; display: flex; flex-direction: column; justify-content: center; gap: 26px; padding-bottom: 8px; }
+  .note div { display: flex; flex-direction: column; gap: 6px; }
+  .note b { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); }
+  .note b::before { content: ""; display: inline-block; width: 9px; height: 9px; background: var(--mark-s1); margin-right: 9px; vertical-align: 2px; }
+  .note div.key b::before { background: var(--accent); }
+  .note span { font-size: 16px; line-height: 1.55; color: #26444C; letter-spacing: -0.015em; word-break: keep-all; }
+
+  .foot { grid-area: foot; display: flex; justify-content: space-between; align-items: center; gap: 24px; font-size: 14px; color: var(--note-ink); white-space: nowrap; }
+  .foot .src { overflow: hidden; text-overflow: ellipsis; }
+  .foot .page { font-variant-numeric: tabular-nums; color: var(--kicker-ink); font-weight: 600; }
+
+  /* 표지: 같은 격자, 오른쪽 글 칸만 강의 안내 */
+  .slide.cover .note { gap: 22px; }
+  .slide.cover .note .course { font-size: 15px; font-weight: 700; color: var(--accent); letter-spacing: 0; }
+</style>
+</head>
+<body>
+<main class="deck" id="deck" data-example="deck-lecture"></main>
+
+<!-- 데이터는 이 블록 한 곳. 장마다의 조각 #data= 는 아래 스크립트가 case 숫자에서 만들어 넘김 -->
+<script type="application/json" id="data">
+{
+  "course": "AI 에이전트 기초 강의",
+  "theme": "news",
+  "case": {
+    "label": "가상 쇼핑몰 고객지원팀",
+    "total": 180,
+    "lines": [
+      { "topic": "주문·배송", "agent": "배송 에이전트", "tools": ["주문 조회", "배송 추적"], "done": 48, "human": 3, "redo": 3 },
+      { "topic": "반품·교환", "agent": "반품 에이전트", "tools": ["주문 조회", "환불 규정", "답장 초안"], "done": 57, "human": 21, "redo": 12 },
+      { "topic": "제품 문의", "agent": "제품 에이전트", "tools": ["제품 설명서", "답장 초안"], "done": 30, "human": 3, "redo": 3 }
+    ],
+    "focusLine": 1,
+    "solo": {
+      "done": 45,
+      "queue": [
+        { "label": "메일 읽기", "value": 24 },
+        { "label": "유형 분류", "value": 30 },
+        { "label": "내용 요약", "value": 60 },
+        { "label": "보고서 정리", "value": 21 }
+      ]
+    },
+    "outcomes": { "done": "보고서 반영", "human": "사람 확인", "redo": "재작업 요청" }
+  },
+  "tokens": {
+    "deck": { "--bg": "#FFFFFF", "--ink": "#0D2B33", "--muted": "#5A6E74", "--accent": "#C81E5B", "--accent-2": "#C81E5B", "--surface": "#E8EFF0", "--paper": "#FFFFFF", "--sheet": "#E8EFF0", "--rose": "#C81E5B", "--violet": "#C81E5B" },
+    "unit": { "--bg": "#FFFFFF", "--ink": "#0D2B33", "--muted": "#5A6E74", "--accent": "#C81E5B", "--accent-2": "#1C5563" }
+  },
+  "slides": [
+    {
+      "type": "cover",
+      "title": "AI 에이전트는 큰 일을 갈래로 나눠 맡기고 결과를 다시 모음",
+      "em": "갈래로 나눠 맡기고",
+      "sub": "지휘 에이전트가 고객 메일 180건을 세 에이전트에 나눈 건수, 건",
+      "piece": "orchestrator-three-lines",
+      "note": [
+        { "k": "대상", "v": "AI 에이전트를 처음 배우는 직장인" },
+        { "k": "따라갈 사례", "v": "가상 쇼핑몰 고객지원팀이 월요일 아침 쌓인 고객 메일 180건을 주간 보고서로 정리하는 일" },
+        { "k": "다루는 순서", "v": "혼자 맡길 때 막히는 곳, 에이전트 한 개의 구조, 나누고 모으는 과정, 나눌지 정하는 기준" }
+      ],
+      "foot": "예시 데이터, 가상 쇼핑몰. 갈래별 건수는 지휘 에이전트가 주제로 나눈 메일 수."
+    },
+    {
+      "type": "question",
+      "title": "메일 180건을 에이전트 하나가 맡으면 요약 앞에 일이 밀림",
+      "em": "요약 앞에 일이 밀림",
+      "sub": "에이전트 하나가 네 단계를 모두 맡을 때 단계별 대기 메일, 건",
+      "piece": "unit-queue-dots",
+      "note": [
+        { "k": "한 줄로 처리", "v": "에이전트 하나가 메일을 읽고 분류하고 요약해 보고서에 넣는 네 단계를 모두 오감" },
+        { "k": "가장 긴 줄", "v": "긴 메일일수록 요약에 시간이 들어 그 앞에 기다리는 메일이 가장 많이 쌓임" },
+        { "k": "오늘의 질문", "v": "이 한 줄을 여러 갈래로 나눠 맡기면 무엇이 달라지는가", "key": true }
+      ],
+      "foot": "예시 데이터, 가상 쇼핑몰. 정오 기준 각 단계 앞에 남은 메일 수. 이미 보고서에 반영된 메일은 뺌."
+    },
+    {
+      "type": "concept-structure",
+      "title": "에이전트는 지시를 받아 도구를 써 가며 일을 끝내는 작업자",
+      "em": "도구를 써 가며",
+      "sub": "반품 에이전트 한 개가 맡은 메일과 메일마다 오가는 네 가지 일",
+      "piece": "hub-ring-roles",
+      "roles": [
+        { "label": "메일 읽기", "detail": "고객이 원하는 처리 파악" },
+        { "label": "주문 조회", "detail": "결제·배송 이력 확인" },
+        { "label": "규정 확인", "detail": "환불 규정에서 조항 찾기" },
+        { "label": "답장 초안", "detail": "확인한 내용으로 답장 작성" }
+      ],
+      "note": [
+        { "k": "지시", "v": "사람이나 지휘 에이전트가 맡길 일과 끝낼 기준을 줌" },
+        { "k": "도구", "v": "주문 조회, 문서 검색처럼 에이전트가 직접 열어 보는 시스템", "key": true },
+        { "k": "판단", "v": "다음에 쓸 도구와 멈출 때를 에이전트가 스스로 고름" }
+      ],
+      "foot": "예시, 가상 쇼핑몰. 바깥 네 가지는 반품 에이전트가 메일 한 건마다 오가는 일."
+    },
+    {
+      "type": "process",
+      "title": "나눠 맡긴 메일은 지휘 에이전트로 모여 네 건 중 세 건이 보고서로 감",
+      "em": "네 건 중 세 건",
+      "sub": "세 에이전트가 돌려준 메일 180건의 처리 결과, 건",
+      "piece": "fanout-return-ledger",
+      "note": [
+        { "k": "나눠 맡김", "v": "지휘 에이전트가 메일을 주제별 세 갈래로 나누고 갈래마다 다른 에이전트가 동시에 처리함" },
+        { "k": "모음", "v": "돌아온 결과를 확인해 보고서에 넣고 환불처럼 돈이 걸린 건은 담당자에게 넘김", "key": true },
+        { "k": "되돌림", "v": "주문을 찾지 못해 빠진 곳이 있는 결과는 같은 에이전트에게 다시 맡김" }
+      ],
+      "foot": "예시 데이터, 가상 쇼핑몰. 정오 기준. 띠 두께는 건수에 비례, 다시 맡긴 메일은 처음 건수에 더하지 않음."
+    },
+    {
+      "type": "compare",
+      "title": "정오까지 보고서에 반영된 메일은 나눠 맡긴 쪽이 세 배",
+      "em": "나눠 맡긴 쪽이 세 배",
+      "sub": "같은 메일 180건 가운데 정오까지 보고서에 반영된 메일, 건",
+      "piece": "compare-two-conditions-score",
+      "details": [
+        ["한 에이전트가 메일을 읽고 분류하고", "요약해 보고서까지 혼자 처리"],
+        ["지휘 에이전트가 주제별로 나누고", "세 에이전트가 동시에 처리"]
+      ],
+      "note": [
+        { "k": "동시에 처리", "v": "세 갈래가 서로의 결과를 기다리지 않아 같은 시간에 더 많이 끝남", "key": true },
+        { "k": "늘어난 일", "v": "지휘 에이전트가 메일을 나누고 결과를 모으는 단계가 새로 생김" },
+        { "k": "남은 몫", "v": "나눠 맡긴 쪽도 사람 확인과 재작업을 기다리는 메일은 아직 반영 전" }
+      ],
+      "foot": "예시 데이터, 가상 쇼핑몰. 같은 메일 180건을 두 방식으로 처리한 가상 실습, 정오 기준."
+    },
+    {
+      "type": "example-walk",
+      "title": "반품 메일 가운데 환불 금액이 걸린 건은 사람 확인으로 넘어감",
+      "em": "사람 확인으로 넘어감",
+      "sub": "반품 에이전트가 처리한 반품·교환 메일의 갈래, 건",
+      "piece": "unit-tokens-routing",
+      "note": [
+        { "k": "보고서 반영", "v": "주문 이력과 환불 규정이 맞아떨어지는 교환·반품 요청" },
+        { "k": "사람 확인", "v": "환불 금액이 규정 한도를 넘거나 상품 사진을 봐야 하는 요청", "key": true },
+        { "k": "재작업 요청", "v": "주문 번호가 빠져 조회하지 못한 메일. 지휘 에이전트가 다시 맡김" }
+      ],
+      "foot": "예시 데이터, 가상 쇼핑몰. 반품·교환 갈래의 정오 기준 처리 결과, 점 하나 = 메일 1건."
+    },
+    {
+      "type": "recap-structure",
+      "title": "갈래가 나뉘고 서로 기다리지 않는 일이면 나눠 맡김",
+      "em": "나눠 맡김",
+      "sub": "일을 나눠 맡길지 정하는 질문 두 개, 왼쪽부터",
+      "piece": "decision-diamond-flow",
+      "note": [
+        { "k": "오늘 사례", "v": "메일이 주문·배송, 반품·교환, 제품 문의로 나뉘고 서로의 결과를 기다리지 않아 나눠 맡김", "key": true },
+        { "k": "이어 맡기는 일", "v": "조사가 끝나야 보고서를 쓰는 일은 앞 에이전트가 끝낸 결과를 다음 에이전트가 받음" },
+        { "k": "사람 몫", "v": "돈이나 고객 약속이 걸린 판단은 어느 방식이든 사람이 확인함" }
+      ],
+      "foot": "정리. 질문은 왼쪽부터 차례로 답함."
+    }
+  ]
+}
+</script>
+<script>
+  (() => {
+    const D = JSON.parse(document.getElementById('data').textContent);
+    const C = D.case;
+    const sum = (a) => a.reduce((s, v) => s + v, 0);
+    const O = C.outcomes;
+    const still = new URLSearchParams(location.search).get('static') === '1';
+    document.documentElement.toggleAttribute('data-static', still);
+
+    // 숫자 맞춤: 갈래 합 = 전체, 혼자 처리 반영 + 대기 = 전체, 결과 합 = 전체
+    const lineTotal = (l) => l.done + l.human + l.redo;
+    const all = (k) => sum(C.lines.map((l) => l[k]));
+    const checks = [
+      ['갈래 합', sum(C.lines.map(lineTotal))],
+      ['혼자 처리 반영 + 대기', C.solo.done + sum(C.solo.queue.map((q) => q.value))],
+      ['결과 합', all('done') + all('human') + all('redo')],
+    ];
+    checks.forEach(([n, v]) => { if (v !== C.total) console.error('데이터 불일치: ' + n + ' ' + v + ' != ' + C.total); });
+
+    const focus = C.lines[C.focusLine];
+
+    // 장마다 조각 데이터
+    const build = {
+      'orchestrator-three-lines': () => ({
+        lead: '지휘 에이전트', brief: '일 나누기 · 결과 모으기', unit: '건', focus: C.focusLine,
+        lines: C.lines.map((l) => ({ label: l.topic, owner: l.agent, tools: l.tools, value: lineTotal(l) })),
+      }),
+      'unit-queue-dots': () => ({
+        key: '점 하나 = 메일 1건', unit: '건', focusLabel: '대기', entryLabel: '새 메일', exitLabel: '보고서 반영',
+        stages: C.solo.queue,
+      }),
+      'hub-ring-roles': (s) => ({
+        hub: { label: focus.agent, task: focus.topic + ' 메일 처리', metric: '메일 ' + lineTotal(focus) + '건' },
+        roles: s.roles,
+      }),
+      'fanout-return-ledger': () => ({
+        ledger: { label: '지휘 에이전트가 모은 메일', value: C.total }, unit: '건',
+        branches: [{ label: O.done, value: all('done') }, { label: O.human, value: all('human') }, { label: O.redo, value: all('redo') }],
+        retry: 2, returnLabel: '빠진 곳을 채우도록 다시 맡김',
+      }),
+      'compare-two-conditions-score': (s) => ({
+        metric: '정오까지 ' + O.done,
+        conditions: [
+          { label: '에이전트 하나', details: s.details[0], value: C.solo.done, total: C.total },
+          { label: '세 에이전트에 나눔', details: s.details[1], value: all('done'), total: C.total, focus: true },
+        ],
+      }),
+      'unit-tokens-routing': () => ({
+        source: focus.topic + ' 메일', router: focus.agent, unit: '건', key: '점 하나 = 메일 1건',
+        branches: [{ label: O.done, value: focus.done }, { label: O.human, value: focus.human, focus: true }, { label: O.redo, value: focus.redo }],
+      }),
+      'decision-diamond-flow': () => ({
+        questions: [['주제나 단계로', '갈래가 나뉘나?'], ['갈래끼리 결과를', '기다리지 않나?']],
+        otherwise: ['에이전트 하나에 맡김', '순서대로 이어 맡김'],
+        yes: '예', no: '아니오', recommendation: '나눠 맡김', detail: '지휘 에이전트가 결과를 모음',
+      }),
+    };
+
+    const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+    const deck = document.getElementById('deck');
+    const N = D.slides.length;
+
+    D.slides.forEach((s, i) => {
+      const sec = el('section', 'slide' + (s.type === 'cover' ? ' cover' : ''));
+      sec.dataset.slide = String(i + 1);
+      sec.dataset.type = s.type;
+
+      const head = el('header', 'head');
+      const h2 = el('h2');
+      const at = s.em ? s.title.indexOf(s.em) : -1;
+      if (at >= 0) {
+        h2.append(s.title.slice(0, at), el('em', null, s.em), s.title.slice(at + s.em.length));
+      } else h2.textContent = s.title;
+      head.append(h2, el('p', null, s.sub));
+
+      const hero = el('div', 'hero');
+      const fr = el('iframe');
+      fr.title = s.title;
+      const isUnit = s.piece.startsWith('unit-');
+      const body = Object.assign({ tokens: D.tokens[isUnit ? 'unit' : 'deck'] }, build[s.piece](s));
+      fr.src = '../../pieces/' + s.piece + '/index.html?embed=1&bare=1&static=1&theme=' + D.theme +
+        '#data=' + encodeURIComponent(JSON.stringify(body));
+      hero.append(fr);
+
+      const note = el('aside', 'note');
+      if (s.type === 'cover') note.append(el('p', 'course', D.course));
+      s.note.forEach((n) => {
+        const d = el('div', n.key ? 'key' : null);
+        d.append(el('b', null, n.k), el('span', null, n.v));
+        note.append(d);
+      });
+
+      const foot = el('footer', 'foot');
+      foot.append(el('span', 'src', s.foot), el('span', 'page', D.course + '   ' + (i + 1) + ' / ' + N));
+
+      sec.append(head, hero, note, foot);
+      deck.append(sec);
+    });
+
+    // 창이 1280보다 좁으면 덱 전체를 비율대로 줄임
+    function fit() {
+      const s = Math.min(1, window.innerWidth / 1280);
+      document.body.style.zoom = s < 1 ? String(s) : '';
+    }
+    window.addEventListener('resize', fit);
+    fit();
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+{
+  "slug": "adjacency-matrix",
+  "family": "chart",
+  "kind": "인접 행렬",
+  "ko": "노드 × 노드 칸",
+  "en": "Adjacency matrix with an off-diagonal block magnified into the focus panel",
+  "oneLiner": "노드를 같은 영역끼리 이웃하게 정렬해 노드 × 노드 칸을 짙기와 칸 안 값으로 칠하고, 대각선 밖 짙은 칸 덩어리를 강조 면으로 덮은 뒤 옅은 깔때기로 오른쪽 확대 면에 이어 덩어리 칸 값과 합계를 크게 넣는 인접 행렬",
+  "question": "연결",
+  "shape": "matrix",
+  "answers": [
+    "연결"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "정렬",
+    "칸 안 값"
+  ],
+  "dataShape": "{kicker, title, titleEm, note, unit, rows: [{label, values: [열 순서(= rows 순서)대로 수]}], groups: [{name, from: label, to: label}](선택, 열 머리 이름), block: {rows: [시작 label, 끝 label], cols: [시작 label, 끝 label]}(선택)} 노드 2-40. block이 없거나 대각선과 겹치면 대각선 밖 3 × 3 칸 묶음 가운데 합이 가장 큰 곳. 빈 값은 null",
+  "useWhen": "서비스·부서·모듈 15-40개 사이 오가는 양에서, 한 무리가 다른 한 무리를 유독 많이 부른다는 것이 결론일 때",
+  "avoid": "노드가 15개보다 적으면 network-hub, 두 범주 축이 서로 다르면 heatmap-category-matrix, 군집과 다리 노드 모양을 보이려면 network-clusters",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ]
+}

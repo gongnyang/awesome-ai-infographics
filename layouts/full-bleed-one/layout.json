@@ -1,0 +1,31 @@
+{
+  "slug": "full-bleed-one",
+  "ko": "조각 하나 전면",
+  "en": "Full-bleed single piece",
+  "oneLiner": "제목 한 줄 아래 조각 1개가 화면 전체를 차지하는 배치.",
+  "slots": [
+    {
+      "name": "title",
+      "role": "글",
+      "ratio": "1184:56"
+    },
+    {
+      "name": "hero",
+      "role": "주인공",
+      "ratio": "1184:500"
+    },
+    {
+      "name": "foot",
+      "role": "글",
+      "ratio": "1184:20"
+    }
+  ],
+  "useWhen": "한 장이 그림 하나로 결론을 다 말하고 덧붙일 글이 없을 때 고름.",
+  "avoid": "결론을 받치는 숫자나 설명 칸이 따로 필요하면 쓰지 않음.",
+  "fitsFamilies": [
+    "chart",
+    "infographic",
+    "motion",
+    "scene"
+  ]
+}

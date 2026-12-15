@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bar-hatched-forecast</title>
+<script>
+  // ?embed=1 ?bare=1 ?static=1 → <html data-embed data-bare data-static>
+  (function () {
+    var q = new URLSearchParams(location.search), h = document.documentElement;
+    ['embed', 'bare', 'static'].forEach(function (k) { if (q.get(k) === '1') h.setAttribute('data-' + k, ''); });
+  })();
+</script>
+<style>
+  :root {
+    --bg: #12171D;
+    --ink: #E8EDF1;
+    --muted: #6F7B87;
+    --accent: #4FCFAE;
+    --accent-2: #4FCFAE;
+    --surface: color-mix(in srgb, var(--ink) 6%, var(--bg));
+    --line: 1px;
+    --font: "Pretendard", "Pretendard Variable", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; overflow: hidden; background: var(--bg); }
+  body { font-family: var(--font); color: var(--ink); -webkit-font-smoothing: antialiased; }
+
+  .stage {
+    position: absolute; left: 50%; top: 50%;
+    width: 1280px; height: 720px;
+    transform: translate(-50%, -50%);
+    transform-origin: 50% 50%;
+    background: var(--bg);
+    display: grid; grid-template-rows: auto 1fr auto;
+    padding: 60px 80px 40px;
+  }
+  .head { margin-bottom: 26px; }
+  .kicker {
+    font-size: 16px; font-weight: 500; letter-spacing: 0.01em;
+    color: color-mix(in srgb, var(--ink) 55%, var(--bg));
+  }
+  .title {
+    margin-top: 10px;
+    font-size: 38px; font-weight: 700; line-height: 1.25; letter-spacing: -0.025em;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .plot { position: relative; min-height: 0; }
+  .plot svg { position: absolute; inset: 0; display: block; overflow: visible; }
+  .foot {
+    margin-top: 22px;
+    font-size: 14px; color: color-mix(in srgb, var(--ink) 48%, var(--bg));
+  }
+
+  svg text { font-family: var(--font); font-variant-numeric: tabular-nums; }
+  .col { fill: var(--accent); }
+  .col-h { fill: url(#hatch); stroke: var(--accent); stroke-width: calc(var(--line) * 1.5); }
+  .hatch-bg { fill: var(--bg); }
+  .hatch-line { stroke: var(--accent); stroke-width: 3.2; }
+  .base { stroke: color-mix(in srgb, var(--ink) 55%, var(--bg)); stroke-width: var(--line); }
+  .ref { stroke: color-mix(in srgb, var(--ink) 45%, var(--bg)); stroke-width: var(--line); stroke-dasharray: 2 5; stroke-linecap: round; }
+  .ref-lab { fill: color-mix(in srgb, var(--ink) 55%, var(--bg)); font-weight: 500; }
+  .xlab { fill: color-mix(in srgb, var(--ink) 60%, var(--bg)); font-weight: 500; }
+  .xlab.is-focus { fill: var(--ink); font-weight: 600; }
+  .val {
+    fill: color-mix(in srgb, var(--ink) 72%, var(--bg)); font-weight: 500;
+    paint-order: stroke; stroke: var(--bg); stroke-width: 5px; stroke-linejoin: round;
+  }
+  .val.is-focus { fill: var(--ink); font-weight: 700; letter-spacing: -0.02em; }
+  .brk { fill: none; stroke: color-mix(in srgb, var(--ink) 55%, var(--bg)); stroke-width: var(--line); }
+  .brk-lab { fill: color-mix(in srgb, var(--ink) 70%, var(--bg)); font-weight: 600; letter-spacing: 0.02em; }
+
+  /* 끼워 쓰기(embed), 그림만(bare), 끝 상태(static) */
+  html[data-embed] .stage { padding: 26px 32px 20px; }
+  html[data-embed] .head { margin-bottom: 16px; }
+  html[data-embed] .kicker { font-size: 14px; }
+  html[data-embed] .title { margin-top: 6px; }
+  html[data-embed] .foot { margin-top: 12px; font-size: 12px; }
+  html[data-bare] .head, html[data-bare] .foot { display: none; }
+  html[data-bare] .stage { grid-template-rows: 1fr; padding: 48px 80px 40px; }
+  html[data-embed][data-bare] .stage { padding: 16px 22px 14px; }
+</style>
+<script data-tokens-override>
+/* #data= 안의 tokens 객체({"--accent":"#..."})를 :root에 덮어씀. 조합·예시가 조각 색을 한 체계로 맞출 때 씀 */
+(function(){function apply(){try{var m=location.hash.match(/(?:^#|&)data=([^&]*)/);if(!m)return;var d=JSON.parse(decodeURIComponent(m[1]));var t=d&&d.tokens;if(!t||typeof t!=="object")return;var s=document.documentElement.style;Object.keys(t).forEach(function(k){if(/^--[a-z0-9-]+$/.test(k))s.setProperty(k,String(t[k]));});}catch(e){}}apply();addEventListener("hashchange",apply);})();
+</script>
+</head>
+<body>
+<main class="stage">
+  <header class="head">
+    <p class="kicker" id="kicker"></p>
+    <h1 class="title" id="title"></h1>
+  </header>
+  <div class="plot" id="plot"><svg id="chart" role="img"></svg></div>
+  <footer class="foot" id="note"></footer>
+</main>
+
+<script type="application/json" id="data">
+{
+  "kicker": "월별 신규 가입",
+  "title": "9월 예상치부터 확정 최고치를 넘어섬",
+  "note": "단위: 명. 8월은 집계 중, 9월과 10월은 예상치. 예시 데이터(지어낸 수치)",
+  "rows": [
+    { "label": "3월", "value": 640 },
+    { "label": "4월", "value": 700 },
+    { "label": "5월", "value": 690 },
+    { "label": "6월", "value": 760 },
+    { "label": "7월", "value": 820 },
+    { "label": "8월", "value": 790, "status": "partial" },
+    { "label": "9월", "value": 880, "status": "forecast", "focus": true },
+    { "label": "10월", "value": 940, "status": "forecast" }
+  ]
+}
+</script>
+
+<script>
+(() => {
+  const stage = document.querySelector('.stage');
+  const plot = document.getElementById('plot');
+  const svg = document.getElementById('chart');
+  const NS = svg.namespaceURI;
+
+  const root = document.documentElement;
+  const still = root.hasAttribute('data-static') ||
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // 무대 1280x720을 창에 맞춰 비율 유지로 늘림.
+  // embed면 무대가 창을 꽉 채움: 폭 640-1280 기준으로 그리고 높이는 창 비율을 따름
+  let stageW = 0, stageH = 0, narrow = false;
+  function fit() {
+    const iw = window.innerWidth, ih = window.innerHeight;
+    let w = 1280, h = 720, s;
+    if (root.hasAttribute('data-embed')) {
+      w = Math.max(640, Math.min(1280, iw));
+      s = iw / w;
+      h = ih / s;
+    } else {
+      s = Math.min(iw / 1280, ih / 720);
+    }
+    stage.style.width = w + 'px';
+    stage.style.height = h + 'px';
+    stage.style.transform = 'translate(-50%, -50%) scale(' + s + ')';
+    // 좁은 판: embed에서 그리는 폭이 900보다 작음
+    narrow = root.hasAttribute('data-embed') && w < 900;
+    if (narrow) root.setAttribute('data-narrow', ''); else root.removeAttribute('data-narrow');
+    const changed = w !== stageW || h !== stageH;
+    stageW = w; stageH = h;
+    return changed;
+  }
+
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  const fmt = (v) => Number(v).toLocaleString('ko-KR', { maximumFractionDigits: 2 });
+
+  // status가 없거나 actual이면 확정 값. 그 밖의 값은 빗금
+  const STATUS_NAME = { forecast: '예상', partial: '집계 중', estimate: '추정' };
+  const isHatched = (r) => r.status != null && r.status !== 'actual';
+  const statusName = (r) => r.statusLabel || STATUS_NAME[r.status] || '예상';
+
+
+  // 주소 끝 #data=<encodeURIComponent(JSON)> 를 데이터 블록 위에 얕게 덮어씀. 파싱 실패면 무시
+  function hashData() {
+    const m = /^#data=([\s\S]*)$/.exec(location.hash);
+    if (!m) return null;
+    try {
+      const o = JSON.parse(decodeURIComponent(m[1]));
+      return o && typeof o === 'object' && !Array.isArray(o) ? o : null;
+    } catch (e) { return null; }
+  }
+
+  function readData() {
+    let raw;
+    try { raw = JSON.parse(document.getElementById('data').textContent); } catch (e) { raw = []; }
+    const d = Object.assign({}, Array.isArray(raw) ? { rows: raw } : (raw || {}), hashData());
+    d.rows = (Array.isArray(d.rows) ? d.rows : [])
+      .filter((r) => r && r.label != null && isFinite(Number(r.value)))
+      .map((r) => Object.assign({}, r, { label: String(r.label), value: Math.max(0, Number(r.value)) }));
+    return d;
+  }
+
+  function focusIndex(rows) {
+    const i = rows.findIndex((r) => r.focus === true);
+    if (i >= 0) return i;
+    let m = 0;
+    rows.forEach((r, k) => { if (r.value > rows[m].value) m = k; });
+    return m;
+  }
+
+  function el(name, attrs, parent) {
+    const e = document.createElementNS(NS, name);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+
+  function measure(text, cls, size) {
+    const t = el('text', { class: cls }, svg);
+    t.style.fontSize = size + 'px';
+    t.textContent = text;
+    const w = t.getComputedTextLength();
+    svg.removeChild(t);
+    return w;
+  }
+
+  function clip(text, cls, size, maxW) {
+    if (measure(text, cls, size) <= maxW) return text;
+    let s = text;
+    while (s.length > 1 && measure(s + '…', cls, size) > maxW) s = s.slice(0, -1);
+    return s + '…';
+  }
+
+  function setText(id, text) {
+    const node = document.getElementById(id);
+    node.textContent = text || '';
+    node.style.display = text ? '' : 'none';
+  }
+
+  function fitTitle(node, max, min) {
+    let size = max;
+    node.style.fontSize = size + 'px';
+    while (node.scrollWidth > node.clientWidth && size > min) {
+      size -= 1;
+      node.style.fontSize = size + 'px';
+    }
+  }
+
+  function render(quiet) {
+    const d = readData();
+    setText('kicker', d.kicker);
+    setText('title', d.title);
+    setText('note', d.note);
+    const emb = root.hasAttribute('data-embed');
+    fitTitle(document.getElementById('title'), emb ? 28 : 38, emb ? 20 : 26);
+
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    const W = plot.clientWidth;
+    const H = plot.clientHeight;
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    svg.setAttribute('width', W);
+    svg.setAttribute('height', H);
+    svg.setAttribute('aria-label', d.title || '');
+
+    const rows = d.rows;
+    const n = rows.length;
+    if (!n) return;
+    const fi = focusIndex(rows);
+    const max = Math.max.apply(null, rows.map((r) => r.value)) || 1;
+
+    // 빗금 무늬: 바탕색으로 먼저 칠해 뒤의 기준선을 가림
+    const defs = el('defs', {}, svg);
+    const pat = el('pattern', {
+      id: 'hatch', patternUnits: 'userSpaceOnUse', width: 9, height: 9,
+      patternTransform: 'rotate(45)'
+    }, defs);
+    el('rect', { class: 'hatch-bg', width: 9, height: 9 }, pat);
+    el('line', { class: 'hatch-line', x1: 1.6, y1: 0, x2: 1.6, y2: 9 }, pat);
+
+    // 확정 최고치 기준선: 확정 값과 빗금 값이 둘 다 있을 때만
+    const actual = rows.filter((r) => !isHatched(r));
+    const hasRef = actual.length > 0 && actual.length < n;
+    const refMax = hasRef ? Math.max.apply(null, actual.map((r) => r.value)) : 0;
+    const refText = '확정 최고치';
+    // 좁은 판은 글자를 18px 아래로 내리지 않음
+    const fsR = narrow ? 18 : 14;
+    const gutter = hasRef ? Math.ceil(measure(refText, 'ref-lab', fsR)) + 22 : 0;
+
+    // 행 수로 기둥 폭, 간격, 글자 크기를 정함
+    const plotW = W - gutter;
+    const band = plotW / n;
+    const bw = clamp(band * 0.58, 10, 84);
+    const fsX = Math.round(clamp(band * 0.17, narrow ? 18 : 13, 19));
+    const fsV = Math.round(clamp(band * 0.16, narrow ? 18 : 12, 18));
+    const fsF = Math.round(fsV * 1.6);
+    const fsB = narrow ? 18 : 14;
+    // 좁은 판: 값 글자는 강조 기둥과 양 끝만. 이름이 칸에 다 안 들어가면 이름도 강조와 양 끝만
+    const keep = (i) => i === fi || i === 0 || i === n - 1;
+    const allX = !narrow || rows.every((r) => measure(r.label, 'xlab is-focus', fsX) <= band - 6);
+    const baseY = H - Math.round(fsX * 2.1);
+    const topY = fsF + 10 + 14 + fsB + 10;
+    const hScale = (v) => v / max * (baseY - topY);
+    const cx = (i) => band * i + band / 2;
+
+    const gRef = el('g', {}, svg);
+    const gCol = el('g', {}, svg);
+    const gTxt = el('g', {}, svg);
+
+    if (hasRef) {
+      const y = Math.round(baseY - hScale(refMax)) + 0.5;
+      el('line', { class: 'ref', x1: 0, x2: plotW + 8, y1: y, y2: y }, gRef);
+      const t = el('text', { class: 'ref-lab', x: plotW + 16, y: y, 'dominant-baseline': 'central' }, gRef);
+      t.style.fontSize = fsR + 'px';
+      t.textContent = refText;
+    }
+
+    const sw = 1.5;
+    const labelTop = [];
+    rows.forEach((r, i) => {
+      const isF = i === fi;
+      const h = hScale(r.value);
+      const x = cx(i) - bw / 2;
+      const y = baseY - h;
+
+      if (isHatched(r)) {
+        // 테두리가 막대 바깥으로 삐지지 않게 선 굵기 반만큼 안으로
+        if (h > sw) {
+          el('rect', { class: 'col-h', x: x + sw / 2, y: y + sw / 2, width: bw - sw, height: h - sw / 2 }, gCol);
+        }
+      } else {
+        el('rect', { class: 'col', x: x, y: y, width: bw, height: h }, gCol);
+      }
+
+      const fsThis = isF ? fsF : fsV;
+      if (narrow && !keep(i)) {
+        labelTop[i] = y - 10;
+      } else {
+      const v = el('text', {
+        class: 'val' + (isF ? ' is-focus' : ''), x: cx(i), y: y - 10, 'text-anchor': 'middle'
+      }, gTxt);
+      v.style.fontSize = fsThis + 'px';
+      v.textContent = fmt(r.value);
+      labelTop[i] = y - 10 - fsThis * 0.78;
+      }
+      if (!allX && !keep(i)) return;
+
+      const xl = el('text', {
+        class: 'xlab' + (isF ? ' is-focus' : ''), x: cx(i), y: baseY + fsX * 1.35, 'text-anchor': 'middle'
+      }, gTxt);
+      xl.style.fontSize = fsX + 'px';
+      xl.textContent = clip(r.label, 'xlab is-focus', fsX, band - 6);
+    });
+
+    el('line', { class: 'base', x1: 0, x2: plotW, y1: baseY + 0.5, y2: baseY + 0.5 }, gCol);
+
+    // 같은 상태가 이어진 빗금 구간마다 위에 괄호와 이름(예상, 집계 중)
+    let i = 0;
+    while (i < n) {
+      if (!isHatched(rows[i])) { i++; continue; }
+      const name = statusName(rows[i]);
+      let j = i;
+      while (j + 1 < n && isHatched(rows[j + 1]) && statusName(rows[j + 1]) === name) j++;
+      const x1 = cx(i) - bw / 2;
+      const x2 = cx(j) + bw / 2;
+      let yb = Infinity;
+      for (let k = i; k <= j; k++) yb = Math.min(yb, labelTop[k]);
+      yb = Math.round(yb - 12) + 0.5;
+      el('path', { class: 'brk', d: 'M' + x1 + ' ' + (yb + 6) + 'V' + yb + 'H' + x2 + 'V' + (yb + 6) }, gTxt);
+      const t = el('text', { class: 'brk-lab', x: (x1 + x2) / 2, y: yb - 8, 'text-anchor': 'middle' }, gTxt);
+      t.style.fontSize = fsB + 'px';
+      t.textContent = name;
+      i = j + 1;
+    }
+  }
+
+  fit();
+  let drawn = false;
+  const first = () => { render(still); drawn = true; };
+  // 무대 크기가 바뀌면(embed) 빈 자리 기준으로 다시 그림. 다시 그릴 땐 움직임 없이 끝 상태
+  window.addEventListener('resize', () => { if (fit() && drawn) render(true); });
+  window.addEventListener('hashchange', () => { if (drawn) render(true); });
+  const ready = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+  ready.then(first, first);
+})();
+</script>
+</body>
+</html>

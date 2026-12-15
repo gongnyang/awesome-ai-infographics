@@ -1,0 +1,33 @@
+{
+  "slug": "scale-contrast-small-vs-large",
+  "family": "infographic",
+  "kind": "scale contrast",
+  "ko": "규모 대비",
+  "en": "One record beside the full collection",
+  "oneLiner": "세 줄짜리 표본 기록지 한 장을 같은 기록지 137개와 나란히 놓음",
+  "answers": [
+    "비교",
+    "단일 수치"
+  ],
+  "expression": [
+    "접힌 기록지",
+    "단위 격자",
+    "직접 라벨"
+  ],
+  "dataShape": "{title, titleAccent, kicker, note, card, fields:[문장], linesUnit, collection, count:양의 정수, countUnit}",
+  "useWhen": "개별 기록의 내용과 전체 보관 규모를 함께 볼 때",
+  "avoid": "개별 항목마다 가중치가 다를 때",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "question": "비교/단일 수치",
+  "shape": "two-points",
+  "focus_device": "큰 쪽 격자",
+  "track": "deck",
+  "themes": []
+}

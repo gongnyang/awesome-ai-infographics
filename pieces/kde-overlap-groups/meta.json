@@ -1,0 +1,38 @@
+{
+  "slug": "kde-overlap-groups",
+  "family": "chart",
+  "kind": "밀도 곡선 겹침(KDE)",
+  "ko": "집단 분포 겹친 넓이",
+  "en": "Overlapping kernel density curves with the shared area of one pair accented",
+  "oneLiner": "집단 2-4개의 표본을 가우스 커널로 부드럽게 편 밀도 곡선을 같은 가로 눈금 위에 겹쳐 그리고, 비교할 두 집단이 겹친 넓이(두 곡선 가운데 낮은 쪽 아래)를 강조 면으로 칠해 그 안에 겹친 몫(%)을 넣는 분포 겹침 그림",
+  "question": "분포",
+  "shape": "sample",
+  "answers": [
+    "분포"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "직접 라벨",
+    "표식 안 숫자"
+  ],
+  "dataShape": "{kicker, title, titleEm, note, unit, xLabel(눈금 줄 오른쪽 이름), focus·compare(겹침을 볼 두 집단 이름, 없으면 겹친 넓이가 가장 큰 쌍), focusLabel(숫자 위 이름, 기본 「겹친 넓이」), sub(숫자 위 딸린 글, 기본 「compare · focus」), bandwidth(커널 폭, 없으면 실버만 규칙), rows: [{label, values: [표본 값]}] 2-4집단(5번째부터 잘림), 집단마다 표본 3개 이상(권장 100개 이상). 글자·빈 값은 뺌}",
+  "useWhen": "두세 집단의 분포가 얼마나 겹치는지, 또는 같은 자리에 몰리는지가 결론일 때(A/B 집단 비교, 유입 경로별 금액)",
+  "avoid": "집단이 5개 이상이면 ridgeline-groups, 중앙값·사분위 비교가 결론이면 box-plot-groups, 표본이 수십 개 이하면 곡선이 꾸며 낸 모양이 되니 histogram-threshold-tail",
+  "motion": "등장",
+  "motionRef": [
+    "line-draw"
+  ],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ]
+}

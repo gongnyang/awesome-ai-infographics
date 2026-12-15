@@ -1,0 +1,150 @@
+{
+  "slug": "analysis",
+  "ko": "분석 보고서 장표",
+  "reader": "실무자와 검토자. 근거를 따라감",
+  "themes": [
+    "c-news",
+    "b-fintech"
+  ],
+  "slides": [
+    {
+      "slide": "summary",
+      "ko": "요약: 결론 한 문장과 근거 몇 줄",
+      "recipes": [
+        "oss-member-return"
+      ],
+      "layouts": [
+        "exec-summary"
+      ],
+      "pieces": [
+        "kpi-strip-status",
+        "block-cover-number",
+        "evidence-capture-highlight",
+        "gauge-arc-target",
+        "number-with-proof-chips",
+        "oss-plot-arrow"
+      ],
+      "examples": []
+    },
+    {
+      "slide": "finding",
+      "ko": "발견 한 가지",
+      "recipes": [
+        "finding-number-evidence",
+        "oss-member-return",
+        "rank-and-why",
+        "where-it-leaks"
+      ],
+      "layouts": [
+        "exec-summary"
+      ],
+      "pieces": [
+        "bar-progress-to-target",
+        "bar-ranked-top-n",
+        "bar-reference-average",
+        "bar-overlap-prior-period",
+        "block-rank-podium",
+        "oss-echarts-bar-horizontal"
+      ],
+      "examples": []
+    },
+    {
+      "slide": "distribution",
+      "ko": "분포",
+      "recipes": [
+        "distribution-with-threshold",
+        "oss-service-time"
+      ],
+      "layouts": [],
+      "pieces": [
+        "box-plot-groups",
+        "ecdf-cumulative",
+        "histogram-threshold-tail",
+        "unit-dot-histogram",
+        "violin-groups",
+        "oss-echarts-boxplot"
+      ],
+      "examples": []
+    },
+    {
+      "slide": "relation",
+      "ko": "관계",
+      "recipes": [
+        "oss-outreach-response",
+        "relation-scatter-outliers"
+      ],
+      "layouts": [],
+      "pieces": [
+        "anscombe-same-stats",
+        "bubble-three-measures",
+        "connected-scatter-path",
+        "embedding-space-map",
+        "hexbin-density",
+        "oss-chartjs-bubble"
+      ],
+      "examples": []
+    },
+    {
+      "slide": "cause",
+      "ko": "원인: 어디서 새는지",
+      "recipes": [
+        "cause-bridge-then-rank",
+        "where-it-leaks",
+        "oss-visit-conversion"
+      ],
+      "layouts": [],
+      "pieces": [
+        "block-bridge-steps",
+        "block-funnel-slabs",
+        "funnel-stage-bars",
+        "unit-people-funnel",
+        "waterfall-bridge",
+        "oss-echarts-funnel"
+      ],
+      "examples": []
+    },
+    {
+      "slide": "segment-compare",
+      "ko": "묶음 비교",
+      "recipes": [
+        "oss-outreach-response",
+        "segment-compare-multiples",
+        "rank-and-why"
+      ],
+      "layouts": [
+        "table-one-wide",
+        "three-compare"
+      ],
+      "pieces": [
+        "block-rank-podium",
+        "bar-grouped-series",
+        "radar-two-profiles",
+        "oss-chartist-bar",
+        "oss-chartjs-radar",
+        "unit-waffle-multiples"
+      ],
+      "examples": []
+    },
+    {
+      "slide": "method-note",
+      "ko": "방법 주석",
+      "recipes": [
+        "finding-number-evidence",
+        "oss-service-time"
+      ],
+      "layouts": [],
+      "pieces": [
+        "ecdf-cumulative",
+        "tile-grid-repeat-trials",
+        "block-arrow-steps",
+        "flow-steps-loop",
+        "mermaid-diagram-adapter",
+        "oss-dagre-flow"
+      ],
+      "examples": []
+    }
+  ],
+  "examples": [
+    "deck-analysis"
+  ]
+}

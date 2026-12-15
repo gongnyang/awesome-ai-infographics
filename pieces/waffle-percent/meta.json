@@ -1,0 +1,35 @@
+{
+  "slug": "waffle-percent",
+  "family": "chart",
+  "kind": "점 묶음",
+  "ko": "강조 묶음 점 와플",
+  "en": "Waffle with one highlighted group",
+  "oneLiner": "점 하나를 한 사람으로 두고 묶음별로 채운 뒤 결론 묶음의 점만 강조 칠로 칠하고 바로 아래 이어 붙은 받침에 실제 수를 넣는 점 와플. 묶음 이름표는 그 묶음 점 바로 위",
+  "answers": [
+    "구성",
+    "단일 수치"
+  ],
+  "expression": [
+    "강조 점",
+    "숫자 받침",
+    "묶음 머리 이름표"
+  ],
+  "dataShape": "{kicker, title, titleEm, note, unit, per, sub, focus, rows: [{label, value}]} 1-5행. per: 점 하나가 나타내는 수(없으면 1, 합계가 1,500을 넘으면 자동). sub: 강조 숫자 아래 근거 글",
+  "useWhen": "전체 사람·건수 가운데 한 묶음의 몫이 결론이고 분모를 실물 크기로 보여 주고 싶을 때",
+  "avoid": "묶음이 6개 이상이거나 값이 비슷해 크기 비교가 결론일 때, 시간 흐름",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ]
+}

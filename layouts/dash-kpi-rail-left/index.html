@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dash-kpi-rail-left</title>
+<style>
+  /* 색: kit/themes/plain.css 값 그대로 */
+  :root {
+    --bg: #F4F5F7;
+    --panel: #FFFFFF;
+    --ink: #111318;
+    --muted: #8A9099;
+    --label: #5A606B;
+    --accent: #2448F5;
+    --accent-2: #2448F5;
+    --line: 1px;
+    --font: "Pretendard", "Pretendard Variable", system-ui, sans-serif;
+    --pad: 20px;
+    --gap: 12px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; overflow: hidden; background: var(--bg); }
+  body { font-family: var(--font); color: var(--ink); -webkit-font-smoothing: antialiased; }
+
+  /* stage: 1280x720 무대, 창에 비율 유지로 맞춤 */
+  .stage {
+    position: absolute; left: 50%; top: 50%;
+    width: 1280px; height: 720px;
+    transform: translate(-50%, -50%); transform-origin: 50% 50%;
+    background: var(--bg);
+  }
+
+  /* layout: 조합이 그대로 가져다 쓰는 grid 정의. 세로 지표 띠 | 주 단(주인공 + 아래 표) | 보조 단(위아래 2칸) */
+  .stage {
+    display: grid; padding: var(--pad) 20px 14px; gap: var(--gap);
+    grid-template-columns: 224px minmax(0, 1fr) 432px;
+    grid-template-rows: 52px minmax(0, 1.12fr) minmax(0, 1fr) 16px;
+    grid-template-areas:
+      "title title filter"
+      "rail hero side-1"
+      "rail main-2 side-2"
+      "foot foot foot";
+  }
+  [data-slot] { min-width: 0; min-height: 0; }
+  [data-slot="title"] { grid-area: title; }
+  [data-slot="filter"] { grid-area: filter; }
+  [data-slot="rail"] { grid-area: rail; }
+  [data-slot="hero"] { grid-area: hero; }
+  [data-slot="main-2"] { grid-area: main-2; }
+  [data-slot="side-1"] { grid-area: side-1; }
+  [data-slot="side-2"] { grid-area: side-2; }
+  [data-slot="foot"] { grid-area: foot; }
+
+  /* 제목 줄: 결론 문장 + 필터 칩 */
+  [data-slot="title"] { display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; }
+  .kicker { font-size: 13px; font-weight: 500; color: var(--muted); }
+  h1 { font-size: 25px; line-height: 1.2; letter-spacing: -0.025em; font-weight: 700; white-space: nowrap; }
+  [data-slot="filter"] { display: flex; justify-content: flex-end; align-items: flex-end; gap: 8px; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border-radius: 6px;
+    background: var(--panel); box-shadow: 0 0 0 1px rgba(17, 19, 24, .12); font-size: 13px; color: var(--label); white-space: nowrap; }
+  .chip b { font-weight: 600; color: var(--ink); }
+  .chip.on { background: var(--ink); box-shadow: none; color: rgba(255, 255, 255, .7); }
+  .chip.on b { color: #FFFFFF; }
+
+  /* 칸: 흰 판 + 칸 제목 + 조각 */
+  .cell { background: var(--panel); border-radius: 8px; box-shadow: 0 0 0 1px rgba(17, 19, 24, .06);
+    display: flex; flex-direction: column; padding: 12px 4px 4px; }
+  .cell h2 { padding: 0 12px; font-size: 13px; font-weight: 400; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cell h2 b { font-size: 14px; font-weight: 700; color: var(--ink); margin-right: 6px; }
+  .cell[data-role="주인공"] { box-shadow: 0 0 0 2px var(--accent); }
+  .cell[data-role="주인공"] h2 b { color: var(--accent); font-size: 15px; }
+  [data-slot="rail"] { padding: 4px 0; }
+  iframe { flex: 1; width: 100%; min-height: 0; border: 0; display: block; background: transparent; }
+
+  [data-slot="foot"] { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+</style>
+</head>
+<body>
+<main class="stage" data-layout="dash-kpi-rail-left">
+  <header data-slot="title" data-role="글">
+    <p class="kicker" id="kicker"></p>
+    <h1 id="title"></h1>
+  </header>
+  <nav data-slot="filter" data-role="글" id="filters" aria-label="필터"></nav>
+  <section data-slot="rail" data-role="보조" class="cell"><iframe data-piece="rail" title="11월 회원 지표 5개"></iframe></section>
+  <section data-slot="hero" data-role="주인공" class="cell"><h2 data-label="hero"></h2><iframe data-piece="hero" title="지점별 월 해지율 표"></iframe></section>
+  <section data-slot="main-2" data-role="보조" class="cell"><h2 data-label="main-2"></h2><iframe data-piece="main-2" title="월별 해지율, 올해와 작년"></iframe></section>
+  <section data-slot="side-1" data-role="보조" class="cell"><h2 data-label="side-1"></h2><iframe data-piece="side-1" title="역삼점 해지 사유"></iframe></section>
+  <section data-slot="side-2" data-role="보조" class="cell"><h2 data-label="side-2"></h2><iframe data-piece="side-2" title="체험에서 등록까지 단계"></iframe></section>
+  <footer data-slot="foot" data-role="글" id="foot"></footer>
+</main>
+
+<!-- 데이터는 이 블록 한 곳. 지표 띠와 조각별 #data= 는 아래 스크립트가 여기서 계산해 만듦 -->
+<script type="application/json" id="data">
+{
+  "theme": "plain",
+  "kicker": "가상 피트니스 체인 회원팀, 2026년 11월 회원 현황",
+  "title": "11월 해지 538명 중 43%가 역삼점, 사유 1위는 가격 인상",
+  "foot": "예시 데이터, 가상 피트니스 체인 5개 지점. 월 해지율 = 그달 해지 ÷ 전월 말 활성 회원. 활성 회원 = 이용권이 남은 회원. 등록률 = 등록 ÷ 체험 방문.",
+  "filters": [["기간", "2026년 11월", true], ["지점", "전체 5곳"], ["이용권", "전체"]],
+  "months": ["1월", "2월", "3월", "4월", "5월", "6월", "7월", "8월", "9월", "10월", "11월", "12월"],
+  "churn":     [5.1, 4.9, 5.0, 5.2, 5.0, 5.3, 5.6, 5.4, 5.5, 5.8, 6.4],
+  "churnPrev": [5.3, 5.0, 5.2, 5.1, 4.9, 5.0, 5.2, 5.1, 5.0, 5.2, 5.3, 5.6],
+  "churnTarget": 5.0,
+  "active":  [7920, 7980, 8050, 8110, 8160, 8190, 8230, 8270, 8300, 8346, 8420],
+  "trialRate": [44.1, 43.5, 44.0, 42.8, 42.0, 41.2, 41.8, 40.9, 40.3, 40.6, 40.0],
+  "branches": {
+    "역삼점": { "start": 1960, "leavers": 230, "past": [5.6, 5.9, 6.4, 7.2, 8.6] },
+    "판교점": { "start": 1820, "leavers": 88,  "past": [4.6, 4.9, 4.7, 4.8, 4.9] },
+    "홍대점": { "start": 1640, "leavers": 80,  "past": [5.0, 4.8, 4.9, 4.7, 4.8] },
+    "잠실점": { "start": 1580, "leavers": 76,  "past": [4.5, 4.7, 4.6, 4.9, 4.7] },
+    "분당점": { "start": 1346, "leavers": 64,  "past": [4.4, 4.6, 4.5, 4.3, 4.6] }
+  },
+  "reasons": [
+    { "label": "가격 인상", "value": 96 },
+    { "label": "혼잡", "value": 54 },
+    { "label": "이사·이직", "value": 38 },
+    { "label": "운동 중단", "value": 26 },
+    { "label": "PT 불만", "value": 10 },
+    { "label": "기타", "value": 6 }
+  ],
+  "trial": [
+    { "label": "체험 신청", "value": 2100 },
+    { "label": "체험 방문", "value": 1530 },
+    { "label": "상담", "value": 1020 },
+    { "label": "등록", "value": 612 }
+  ],
+  "tokens": { "--bg": "#FFFFFF", "--surface": "#FFFFFF", "--panel": "#FFFFFF", "--panel-shadow": "none" }
+}
+</script>
+<script>
+  (() => {
+    const D = JSON.parse(document.getElementById('data').textContent);
+    const sum = (a) => a.reduce((s, v) => s + v, 0);
+    const r1 = (v) => Math.round(v * 10) / 10;
+    const last = (a) => a[a.length - 1];
+    const prev = (a) => a[a.length - 2];
+    const B = Object.entries(D.branches);
+    const leavers = sum(B.map(([, b]) => b.leavers));
+    const ys = D.branches['역삼점'];
+    // 월 해지·등록: 2-11월은 전월 활성 × 해지율, 등록 = 활성 증감 + 해지. 11월 해지는 지점 합
+    const A = D.active, n = A.length;
+    const left = A.map((_, i) => (i === 0 ? null : i === n - 1 ? leavers : Math.round(D.churn[i] * A[i - 1] / 100))).slice(1);
+    const joins = left.map((l, i) => A[i + 1] - A[i] + l);
+
+    // 숫자 맞춤: 지점 전월 말 회원 합 = 10월 활성, 10월 + 등록 - 해지 = 11월 활성, 해지 ÷ 10월 활성 = 11월 해지율,
+    // 사유 합 = 역삼점 해지, 단계 끝 = 등록, 등록 ÷ 방문 = 등록률, 역삼점 몫 43%
+    [
+      ['지점 회원 합', sum(B.map(([, b]) => b.start)), prev(D.active)],
+      ['등록 = 단계 끝 612', last(joins), 612],
+      ['11월 해지율', r1(leavers / prev(D.active) * 100), last(D.churn)],
+      ['사유 합', sum(D.reasons.map((r) => r.value)), ys.leavers],
+      ['단계 끝', last(D.trial).value, last(joins)],
+      ['등록률', r1(last(D.trial).value / D.trial[1].value * 100), last(D.trialRate)],
+      ['역삼점 몫', Math.round(ys.leavers / leavers * 100), 43],
+    ].forEach(([n, a, b]) => { if (a !== b) console.error('데이터 불일치: ' + n + ' ' + a + ' != ' + b); });
+
+    // 제목 줄
+    document.getElementById('kicker').textContent = D.kicker;
+    document.getElementById('title').textContent = D.title;
+    document.getElementById('foot').textContent = D.foot;
+    const nav = document.getElementById('filters');
+    D.filters.forEach(([k, v, on]) => {
+      const c = document.createElement('span'); c.className = 'chip' + (on ? ' on' : '');
+      const b = document.createElement('b'); b.textContent = v;
+      c.append(document.createTextNode(k), b); nav.appendChild(c);
+    });
+
+    // 칸 제목
+    const labels = {
+      hero: ['지점별 월 해지율', '6-11월, %, 점선은 목표 ' + D.churnTarget + '%'],
+      'main-2': ['월별 해지율', '전체 지점, %, 올해와 작년'],
+      'side-1': ['역삼점 해지 사유', '11월, 명'],
+      'side-2': ['체험에서 등록까지', '11월, 명'],
+    };
+    Object.entries(labels).forEach(([k, [b, rest]]) => {
+      const h = document.querySelector('[data-label="' + k + '"]');
+      const t = document.createElement('b'); t.textContent = b; h.append(t, document.createTextNode(rest));
+    });
+
+    const pieces = {
+      rail: ['kpi-strip-status', false, {
+        direction: 'column', focus: '월 해지율',
+        items: [
+          { label: '활성 회원', value: last(D.active), unit: '명', delta: last(D.active) - prev(D.active), deltaUnit: '명', compare: '전월 대비', series: D.active },
+          { label: '신규 등록', value: last(joins), unit: '명', delta: last(joins) - prev(joins), deltaUnit: '명', compare: '전월 대비', series: joins, spark: 'bar' },
+          { label: '해지', value: leavers, unit: '명', delta: leavers - prev(left), deltaUnit: '명', better: 'down', compare: '전월 대비', series: left },
+          { label: '월 해지율', value: last(D.churn), unit: '%', delta: r1(last(D.churn) - prev(D.churn)), deltaUnit: '%p', better: 'down',
+            compare: '목표 ' + D.churnTarget, series: D.churn, status: 'bad' },
+          { label: '체험 후 등록률', value: last(D.trialRate), unit: '%', delta: r1(last(D.trialRate) - prev(D.trialRate)), deltaUnit: '%p', compare: '전월', series: D.trialRate },
+        ],
+      }],
+      hero: ['spark-table-metrics', true, {
+        headers: ['지점', '6-11월 해지율', '11월'], digits: 1, focus: '역삼점',
+        rows: B.map(([label, b]) => ({ label, values: b.past.concat([r1(b.leavers / b.start * 100)]), target: D.churnTarget, better: 'down', unit: '%' })),
+      }],
+      'main-2': ['line-yoy-overlay', false, {
+        unit: '%', thisLabel: '2026', prevLabel: '2025',
+        rows: D.months.map((m, i) => ({ label: m, value: i < D.churn.length ? D.churn[i] : null, prev: D.churnPrev[i] })),
+      }],
+      'side-1': ['bar-ranked-top-n', false, { unit: '명', rows: D.reasons }],
+      'side-2': ['funnel-stage-bars', false, { unit: '명', stages: D.trial }],
+    };
+
+    Object.entries(pieces).forEach(([slot, [slug, hero, body]]) => {
+      const data = Object.assign({ tokens: D.tokens }, body);
+      const q = 'embed=1&bare=1&static=1&theme=' + D.theme + (hero ? '' : '&calm=1');
+      document.querySelector('[data-piece="' + slot + '"]').src =
+        '../../pieces/' + slug + '/index.html?' + q + '#data=' + encodeURIComponent(JSON.stringify(data));
+    });
+
+    // 무대 1280x720을 창에 맞춰 비율 유지로 늘림
+    const stage = document.querySelector('.stage');
+    function fit() {
+      const s = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+      stage.style.transform = 'translate(-50%, -50%) scale(' + s + ')';
+    }
+    window.addEventListener('resize', fit);
+    fit();
+  })();
+</script>
+</body>
+</html>

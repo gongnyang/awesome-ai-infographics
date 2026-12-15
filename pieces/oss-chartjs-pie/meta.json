@@ -1,0 +1,37 @@
+{
+  "slug": "oss-chartjs-pie",
+  "family": "chart",
+  "kind": "파이",
+  "ko": "Chart.js 기본 파이",
+  "en": "Chart.js basic pie",
+  "oneLiner": "네 몫의 비중을 흑백 단계로 나눈 Chart.js 기본 파이 차트",
+  "answers": [
+    "구성"
+  ],
+  "expression": [
+    "라이브러리 기본 꼴",
+    "흑백",
+    "범례",
+    "캔버스"
+  ],
+  "dataShape": "{kicker, title, note, type, labels: [문자열], values: [수]} 2-5몫",
+  "useWhen": "몫이 서너 개이고 큰 몫이 뚜렷할 때",
+  "avoid": "몫이 비슷해 크기 차이가 안 보일 때, 시간 비교",
+  "motion": "등장",
+  "origin": {
+    "type": "original",
+    "from": "Chart.js 기본 예제 꼴"
+  },
+  "license": "MIT",
+  "credits": [
+    {
+      "title": "Chart.js 4.6.3",
+      "url": "https://github.com/chartjs/Chart.js",
+      "license": "MIT"
+    }
+  ],
+  "track": "base",
+  "engine": "chartjs",
+  "themes": [],
+  "motionRef": []
+}

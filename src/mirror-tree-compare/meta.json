@@ -1,0 +1,32 @@
+{
+  "slug": "mirror-tree-compare",
+  "family": "infographic",
+  "kind": "거울 나무 비교(두 편 항목별)",
+  "ko": "가운데 이름 줄기에서 좌우로 뻗는 두 편 막대사탕 비교, 가장 벌어진 항목 강조",
+  "en": "Mirror tree: item names stacked on a central trunk, each side's value as a thin navy branch ending in a node, widest gap as the focus branch",
+  "oneLiner": "가운데 옅은 줄기 캡슐에 항목 이름을 세로로 쌓고, 항목마다 왼쪽 편 값과 오른쪽 편 값이 줄기에서 양옆으로 뻗는 가는 남색 가지 길이(두 편 같은 눈금). 가지 끝은 흰 고리 마디, 값은 마디 바깥에 작게, 각 줄에서 긴 쪽만 짙은 선과 채운 심. 두 편 차이가 가장 크게 벌어진 항목은 줄을 펼쳐 긴 쪽 가지를 강조 면으로 칠하고, 반대편 값 자리에 가는 금을 그어 그 너머 차이 구간 안에 차이 값과 어느 편이 어느 편보다 큰지 넣음",
+  "question": "개념 비교",
+  "shape": "category-series",
+  "answers": [
+    "비교",
+    "개념 비교",
+    "구성"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "표식 안 숫자",
+    "길이 = 양",
+    "가운데 이름 줄기"
+  ],
+  "dataShape": "{kicker, title, titleEm, note, unit, leftName, rightName: 두 편 이름, focus: 강조 항목 이름|순서 번호(선택, 없으면 두 편 차이가 가장 큰 항목), focusSub: 강조 숫자 옆 글(선택, 기본 '긴 쪽 이름' + '짧은 쪽 이름보다'), rows: [{label, left, right}]} 항목 1-10개(넘치면 외 n개), 위에서 아래 차례 그대로. left·right는 0 이상 값(없거나 0 이하는 가지 없음)",
+  "useWhen": "두 안·두 집단·두 시점의 하위 항목 구성을 항목마다 맞대고, 어느 항목에서 가장 크게 갈리는지가 결론일 때(도입안 비용 구성, 두 팀 업무 시간 구성)",
+  "avoid": "항목이 연속 구간(나이대 등)이면 population-pyramid, 찬반 척도면 diverging-likert-stacked, 세 편 이상이면 bar-grouped-series, 하위 항목이 다시 갈래로 나뉘는 위계가 결론이면 decision-tree-leaves",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": "좌우 거울 나무 비교 꼴(AntV compare-hierarchy-left-right 이름만 참고, 그림·코드 안 옮김)"
+  },
+  "license": "MIT",
+  "credits": []
+}

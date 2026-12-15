@@ -1,0 +1,107 @@
+{
+  "slug": "technical-guide",
+  "ko": "기술 문서 도해",
+  "reader": "자료 구조와 처리 절차를 구현하는 개발자와 운영자",
+  "themes": [
+    "c-news"
+  ],
+  "slides": [
+    {
+      "slide": "concept-structure",
+      "ko": "개념 정의와 부분 구조",
+      "recipes": [
+        "oss-order-record",
+        "structure-then-sequence",
+        "concept-structure-parts"
+      ],
+      "layouts": [],
+      "pieces": [
+        "nest-concentric-scope",
+        "unit-org-people",
+        "folder-tree-indent",
+        "venn-concept",
+        "anatomy-split-pieces",
+        "oss-mermaid-er"
+      ],
+      "examples": []
+    },
+    {
+      "slide": "how-it-works",
+      "ko": "작동 방식",
+      "recipes": [
+        "oss-order-record",
+        "how-it-works",
+        "structure-then-sequence"
+      ],
+      "layouts": [],
+      "pieces": [
+        "etl-pipeline-stages",
+        "flow-steps-loop",
+        "gate-pipeline-stages",
+        "object-pipeline-fail-step",
+        "process-steps-linear",
+        "oss-mermaid-sequence"
+      ],
+      "examples": []
+    },
+    {
+      "slide": "plan",
+      "ko": "일정",
+      "recipes": [
+        "oss-release-plan",
+        "schedule-and-status",
+        "ask-number-plan"
+      ],
+      "layouts": [],
+      "pieces": [
+        "oss-mermaid-gantt",
+        "block-agenda-steps",
+        "block-phase-timeline",
+        "gantt-today-progress",
+        "rising-path-agenda",
+        "table-gantt-grid"
+      ],
+      "examples": []
+    },
+    {
+      "slide": "process",
+      "ko": "과정",
+      "recipes": [
+        "oss-release-plan",
+        "how-it-works",
+        "process-with-gate"
+      ],
+      "layouts": [],
+      "pieces": [
+        "oss-mermaid-flowchart",
+        "etl-pipeline-stages",
+        "flow-steps-loop",
+        "gate-pipeline-stages",
+        "object-pipeline-fail-step",
+        "process-steps-linear"
+      ],
+      "examples": []
+    },
+    {
+      "slide": "handoff",
+      "ko": "담당 넘김",
+      "recipes": [
+        "oss-order-record",
+        "oss-release-plan",
+        "handoff-bottleneck",
+        "handoff-lanes-owner"
+      ],
+      "layouts": [],
+      "pieces": [
+        "oss-mermaid-sequence",
+        "sequence-multi-party",
+        "kanban-board",
+        "oss-mermaid-flowchart",
+        "retrieval-two-lanes-merge",
+        "unit-checklist-progress"
+      ],
+      "examples": []
+    }
+  ],
+  "examples": []
+}

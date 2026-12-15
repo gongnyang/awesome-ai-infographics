@@ -1,0 +1,31 @@
+{
+  "slug": "funnel-stage-drop",
+  "family": "chart",
+  "kind": "깔때기",
+  "ko": "구간 이탈 강조 깔때기",
+  "en": "Funnel with the biggest stage drop highlighted",
+  "oneLiner": "단계마다 남은 수를 막대로 세우고 단계 사이에 빠진 비율을 적어 가장 많이 빠지는 구간 한 곳만 강조하는 가로 깔때기",
+  "answers": [
+    "흐름",
+    "비교"
+  ],
+  "expression": [
+    "한 구간 강조",
+    "단계 사이 이탈 비율",
+    "빠진 몫 점선",
+    "직접 라벨"
+  ],
+  "dataShape": "{kicker, title, note, unit?, focus?: 구간 번호(1부터), rows:[{label, value}]} 4-6단계. focus가 없으면 빠진 비율이 가장 큰 구간을 강조",
+  "useWhen": "가입, 구매, 수강처럼 단계를 거치며 사람이 줄어드는 과정에서 어느 구간이 가장 새는지가 결론일 때",
+  "avoid": "단계가 7개 이상이거나 뒤 단계 값이 앞보다 커지는 흐름, 갈래가 나뉘는 흐름(생키를 씀)",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "legacy",
+  "themes": []
+}

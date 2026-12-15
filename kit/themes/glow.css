@@ -1,0 +1,69 @@
+/* theme: glow (발광 다크). 검은 바탕, 강조는 빛줄기(왼쪽 옅고 끝이 밝음), 나머지는 물린 면.
+   규칙: 선택자는 전부 html[data-theme="glow"] 로 시작. 색·꾸밈 변수만. */
+html[data-theme="glow"] {
+  --bg: #010102;
+  --ink: #F7F8F8;
+  --muted: #8A8F98;
+  --accent: #828FFF;
+  --surface: #0F1011;
+  --font: "Pretendard Variable", "Pretendard", "Noto Sans CJK KR", system-ui, sans-serif;
+  --title-weight: 600;
+  --title-tracking: -0.025em;
+  --kicker-ink: #8A8F98;
+  --note-ink: #62666D;
+  --rule-ink: transparent;
+  --label-ink: #D0D6E0;
+  --value-ink: #F7F8F8;
+  --tick-ink: #8A8F98;
+  --axis-ink: #34343A;
+  --mark-fill: rgba(247, 248, 248, .06);
+  --mark-stroke: rgba(247, 248, 248, .20);
+  --mark-radius: 6px;
+  --mark-focus: #6F7BE6;
+  /* 명도 5단: 검은 바탕에서 단마다 갈리게 불투명 회청색. s5도 바탕(#010102)과 갈림 */
+  --mark-s1: #4A4D57; --mark-s2: #383B44; --mark-s3: #2A2C34; --mark-s4: #1F2127; --mark-s5: #17181D;
+  --on-s1: #F7F8F8; --on-s2: #F7F8F8; --on-s3: #F7F8F8; --on-s4: #F7F8F8; --on-s5: #F7F8F8;
+  --focus-style: beam;
+  --focus-1: rgba(94, 106, 210, .10); --focus-2: rgba(94, 106, 210, .38); --focus-3: #6F7BE6; --focus-4: #A9B1FF; --focus-5: #C9CEFF;
+  --focus-edge: #DFE2FF;
+  --focus-shadow: drop-shadow(0 0 22px rgba(130, 143, 255, .55));
+  /* 강조 면 위 글자: 어두운 쪽 밝은 글자, 빛줄기 밝은 끝(--focus-4·5) 위는 테마 남색(검정 대신) */
+  --on-focus: #F7F8F8; --on-focus-hi: #1C2166; --on-focus-sub: #D0D6E0;
+  --num-weight: 700; --num-tracking: -0.06em; --num-unit-weight: 600; --num-unit-opacity: .78;
+  --num-max: 168; --num-unit-ratio: 0.38; --num-align: split; --num-label-size: 28;
+  --label-layout: row; --in-label-size: 18;
+  --line-ink: #62666D; --line-focus: #A9B1FF; --line-width: 2px;
+  --dot-off: rgba(247, 248, 248, .10); --dot-on: #DFE2FF;
+  --focus-soft: rgba(111, 123, 230, .20); --focus-soft-opacity: .26;
+  --outline-ink: rgba(247, 248, 248, .38); --row-fill: rgba(247, 248, 248, .035);
+  --good: #4CC38A; --bad: #FF6B70; --flat: #8A8F98;
+  --stage-deco: radial-gradient(circle 460px at 78% 42%, rgba(94, 106, 210, .16), transparent 70%);
+  /* v1.4 정밀 표식: 검은 바탕이라 잉크 1이 가장 밝음. 단마다 갈리고 5도 바탕(#010102)과 갈림 */
+  --hair: #2C2E36;
+  --ink-ramp-1: #C4CAFF; --ink-ramp-2: #8F98DD; --ink-ramp-3: #6068A6; --ink-ramp-4: #3B4170; --ink-ramp-5: #22263F;
+  --lift-shadow: drop-shadow(0 0 0.5px rgba(247, 248, 248, .22)) drop-shadow(0 8px 16px rgba(0, 0, 0, .65));
+  --warn: #F2B447;
+}
+html[data-theme="glow"] .kicker { order: 2; margin-top: 12px; font-size: 18px; font-weight: 400; }
+html[data-theme="glow"] .title { order: 1; }
+html[data-theme="glow"] .kicker:not([hidden]) + .title { margin-top: 0; }
+html[data-theme="glow"] .viz-mark { stroke-width: 1px; }
+html[data-theme="glow"] .viz-line.is-focus { filter: drop-shadow(0 0 6px rgba(130, 143, 255, .9)); }
+html[data-theme="glow"] .viz-focus-edge { filter: drop-shadow(0 0 10px #DFE2FF); }
+html[data-theme="glow"] .viz-dot-on { filter: drop-shadow(0 0 3px rgba(169, 177, 255, .8)); }
+/* v1.3 bare: 빛 번짐을 그림 칸 여백(16-20px) 안으로 줄이고, 바탕 빛은 판 가장자리에서 0이 되게(iframe 끝에서 잘린 빛 금지) */
+html[data-theme="glow"][data-bare] {
+  --focus-shadow: drop-shadow(0 0 7px rgba(130, 143, 255, .50));
+  --stage-deco: radial-gradient(ellipse closest-side at 62% 50%, rgba(94, 106, 210, .14), transparent);
+}
+html[data-theme="glow"][data-bare] .viz-focus-edge { filter: drop-shadow(0 0 5px #DFE2FF); }
+/* v1.3 차분 모드: 빛줄기 대신 회색 단색 면, 번짐 없음. 면 위 글자는 전부 밝은 글자 */
+html[data-theme="glow"][data-calm] {
+  --focus-style: solid; --mark-focus: #555966; --accent: #D0D6E0; --accent-2: #D0D6E0;
+  --focus-shadow: none; --focus-edge: transparent; --stage-deco: none;
+  --line-focus: #D0D6E0; --dot-on: #D0D6E0; --focus-soft: rgba(247, 248, 248, .08);
+  --on-focus: #F7F8F8; --on-focus-hi: #F7F8F8; --on-focus-sub: #D0D6E0;
+}
+html[data-theme="glow"][data-calm] .viz-line.is-focus,
+html[data-theme="glow"][data-calm] .viz-focus-edge,
+html[data-theme="glow"][data-calm] .viz-dot-on { filter: none; }

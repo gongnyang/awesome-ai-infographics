@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B2B 소프트웨어 영업팀 분기 대시보드</title>
+<style>
+  /* 색은 kit/themes/fintech.css 변수 값을 옮겨 씀 */
+  :root {
+    --bg: #F6F9FC;
+    --panel: #FFFFFF;
+    --ink: #0A2540;
+    --muted: #5E6E84;
+    --label: #425466;
+    --accent: #111111;
+    --mark: #C9D4E3;
+    --mark-strong: #7F95B8;
+    --good: #0E8A5F;
+    --bad: #DF1B41;
+    --panel-shadow: 0 12px 28px -14px rgba(50, 50, 93, .18), 0 0 0 1px rgba(10, 37, 64, .06);
+    --font: "Pretendard Variable", "Pretendard", "Noto Sans CJK KR", system-ui, sans-serif;
+    --pad-x: 32px;
+    --pad-y: 16px;
+    --gap: 12px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; overflow: hidden; background: var(--bg); }
+  body { font-family: var(--font); color: var(--ink); -webkit-font-smoothing: antialiased; }
+
+  /* 무대 1280x720, 창에 비율 유지로 맞춤 */
+  .stage {
+    position: absolute; left: 50%; top: 50%;
+    width: 1280px; height: 720px;
+    transform: translate(-50%, -50%); transform-origin: 50% 50%;
+    background: var(--bg);
+    display: grid; padding: var(--pad-y) var(--pad-x); gap: var(--gap);
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-rows: 36px 88px minmax(0, 1.08fr) minmax(0, 1fr) 18px;
+  }
+  .stage > * { min-width: 0; min-height: 0; }
+
+  /* 행A: c1-8 결론 제목, c9-12 필터 칩 */
+  .head { grid-column: 1 / 9; grid-row: 1; display: flex; align-items: center; }
+  h1 { font-size: 25px; line-height: 1.2; font-weight: 300; letter-spacing: -0.025em; color: var(--muted); white-space: nowrap; }
+  h1 em { font-style: normal; font-weight: 500; color: var(--ink); }
+  .filters { grid-column: 9 / 13; grid-row: 1; display: flex; justify-content: flex-end; align-items: center; gap: 8px; }
+  .chip { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; border-radius: 16px;
+    background: var(--panel); box-shadow: var(--panel-shadow); font-size: 14px; color: var(--label); white-space: nowrap; }
+  .chip b { font-weight: 600; color: var(--ink); }
+  .chip svg { width: 10px; height: 10px; fill: none; stroke: var(--muted); stroke-width: 1.6; }
+
+  /* 행B: 지표 띠 4칸, 한 판 */
+  .kpis { grid-column: 1 / 13; grid-row: 2; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px;
+    background: var(--panel); border-radius: 8px; box-shadow: var(--panel-shadow); padding: 12px 24px 12px; }
+  .kpi { display: grid; grid-template-columns: minmax(0, 1fr) 92px; grid-template-rows: auto 1fr auto; column-gap: 12px; }
+  .kpi-label { grid-column: 1 / 3; font-size: 14px; font-weight: 500; color: var(--label); }
+  .kpi-value { grid-column: 1; align-self: end; font-size: 32px; font-weight: 300; letter-spacing: -0.04em; line-height: 1; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .kpi-value small { font-size: 16px; font-weight: 400; letter-spacing: -0.01em; margin-left: 3px; color: var(--label); }
+  .kpi-spark { grid-column: 2; grid-row: 2 / 4; align-self: end; width: 92px; height: 46px; display: block; }
+  .kpi-spark .bar { fill: var(--mark); }
+  .kpi-spark .bar.now { fill: var(--ink); }
+  .kpi-cmp { grid-column: 1; margin-top: 6px; font-size: 14px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .kpi-cmp .up { color: var(--good); font-weight: 600; margin-right: 6px; }
+  .kpi-cmp .down { color: var(--bad); font-weight: 600; margin-right: 6px; }
+
+  /* 칸: 라벨 1줄 + 조각 iframe, 흰 판 */
+  .cell { display: flex; flex-direction: column; background: var(--panel); border-radius: 8px; box-shadow: var(--panel-shadow); padding: 10px 14px 4px; }
+  .cell h2 { font-size: 15px; font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cell h2 span { font-weight: 400; color: var(--muted); margin-left: 8px; font-size: 14px; }
+  .cell iframe { flex: 1; width: 100%; min-height: 0; border: 0; display: block; margin-top: 4px; background: var(--panel); }
+  .c-trend { grid-column: 1 / 8; grid-row: 3; }
+  .c-segment { grid-column: 8 / 13; grid-row: 3; }
+  .c-funnel { grid-column: 1 / 8; grid-row: 4; }
+  .c-table { grid-column: 8 / 13; grid-row: 4; }
+
+  .foot { grid-column: 1 / 13; grid-row: 5; font-size: 14px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; align-self: center; }
+</style>
+</head>
+<body>
+<main class="stage" data-example="dashboard-sales-pipeline">
+  <header class="head">
+    <h1 id="title"></h1>
+  </header>
+  <nav class="filters" id="filters" aria-label="필터"></nav>
+  <section class="kpis" id="kpis" aria-label="3분기 주요 지표"></section>
+  <section class="cell c-trend"><h2 data-label="trend"></h2><iframe data-piece="trend" title="누적 신규 계약액과 연간 계획" loading="lazy"></iframe></section>
+  <section class="cell c-segment"><h2 data-label="segment"></h2><iframe data-piece="segment" title="부문별 신규 계약액, 전년 동기 대비" loading="lazy"></iframe></section>
+  <section class="cell c-funnel"><h2 data-label="funnel"></h2><iframe data-piece="funnel" title="영업 단계별 건수" loading="lazy"></iframe></section>
+  <section class="cell c-table"><h2 data-label="table"></h2><iframe data-piece="table" title="영업 운영 지표 6분기" loading="lazy"></iframe></section>
+  <footer class="foot" id="foot"></footer>
+</main>
+
+<!-- 데이터는 이 블록 한 곳. 지표 띠 숫자와 조각별 #data= 는 아래 스크립트가 여기서 계산해 만듦 -->
+<script type="application/json" id="data">
+{
+  "titleLead": "3분기 신규 계약,",
+  "titleEm": "누적 실적이 계획을 앞선 폭이 연중 최대",
+  "foot": "예시 데이터, 가상 B2B 소프트웨어 회사 영업팀. 금액 단위 억 원, 연간 계획 130억. 성사율 = 계약 / 제안 건수. 영업 주기 = 기회 등록부터 계약까지 날수. 띠 막대는 최근 6분기.",
+  "filters": [["기간", "2026년 3분기"], ["부문", "전체"], ["담당", "전체 영업팀"]],
+  "months": ["1월", "2월", "3월", "4월", "5월", "6월", "7월", "8월", "9월", "10월", "11월", "12월"],
+  "bookings": {
+    "2025": [8.2, 7.6, 10.4, 8.8, 9.1, 11.2, 9.4, 9.0, 12.1, 10.2, 10.8, 13.5],
+    "2026": [9.0, 8.4, 11.8, 10.1, 10.6, 13.0, 11.6, 12.2, 15.4]
+  },
+  "plan2026": [9.0, 9.0, 10.5, 9.8, 10.2, 11.5, 10.5, 10.8, 11.2, 12.0, 12.5, 13.0],
+  "planTotal": 130,
+  "quarters": ["25년 2분기", "25년 3분기", "25년 4분기", "26년 1분기", "26년 2분기", "26년 3분기"],
+  "deals":     [46, 48, 53, 44, 50, 56],
+  "proposals": [196, 200, 206, 190, 200, 208],
+  "segments": [
+    { "label": "엔터프라이즈", "prev": 12.4, "value": 18.6 },
+    { "label": "중견기업",     "prev": 9.8,  "value": 11.2 },
+    { "label": "공공·교육",    "prev": 4.9,  "value": 5.8 },
+    { "label": "스타트업",     "prev": 3.4,  "value": 3.6 }
+  ],
+  "funnel": [
+    { "label": "신규 리드",   "value": 1240 },
+    { "label": "영업 기회",   "value": 412 },
+    { "label": "제안",        "value": 208 },
+    { "label": "협상",        "value": 96 },
+    { "label": "계약",        "value": 56 }
+  ],
+  "ops": [
+    { "label": "파이프라인 금액", "values": [96, 102, 110, 104, 118, 131], "target": 120, "better": "up", "unit": "억", "digits": 0 },
+    { "label": "신규 리드",       "values": [1020, 1080, 1150, 1060, 1180, 1240], "target": 1200, "better": "up", "unit": "건", "digits": 0 },
+    { "label": "평균 영업 주기",  "values": [74, 71, 69, 72, 70, 78], "target": 70, "better": "down", "unit": "일", "digits": 0 }
+  ],
+  "opsFocus": "평균 영업 주기",
+  "tokens": {
+    "main": { "--bg": "#FFFFFF" },
+    "support": { "--bg": "#FFFFFF" }
+  }
+}
+</script>
+<script>
+  (() => {
+    const D = JSON.parse(document.getElementById('data').textContent);
+    const SVG = 'http://www.w3.org/2000/svg';
+    const sum = (a) => a.reduce((s, v) => s + v, 0);
+    const r1 = (v) => Math.round(v * 10) / 10;
+    const fmt = (n, d = 0) => n.toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const mk = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+
+    // 분기 합계: 월별 신규 계약액에서 계산(25년 2분기부터 26년 3분기까지)
+    const b25 = D.bookings['2025'], b26 = D.bookings['2026'];
+    const q = (arr, i) => r1(sum(arr.slice(i * 3, i * 3 + 3)));
+    const qBookings = [q(b25, 1), q(b25, 2), q(b25, 3), q(b26, 0), q(b26, 1), q(b26, 2)];
+    const avgDeal = qBookings.map((v, i) => Math.round(v * 10000 / D.deals[i]));   // 만 원
+    const winRate = D.deals.map((v, i) => r1(v / D.proposals[i] * 100));
+    const now = 5, prevYear = 1;
+    // 누적: 2026년 실적과 계획(1월부터)
+    const cumOf = (arr) => arr.reduce((acc, v) => { acc.push(r1((acc.length ? acc[acc.length - 1] : 0) + v)); return acc; }, []);
+    const cum26 = cumOf(b26), cumPlan = cumOf(D.plan2026).slice(0, b26.length);
+
+    // 숫자 맞춤 검사
+    const segNow = r1(sum(D.segments.map((s) => s.value))), segPrev = r1(sum(D.segments.map((s) => s.prev)));
+    const fn = D.funnel;
+    [
+      ['부문 합 = 3분기 계약액', segNow, qBookings[now]],
+      ['부문 전년 합 = 작년 3분기 계약액', segPrev, qBookings[prevYear]],
+      ['깔때기 계약 = 계약 건수', fn[fn.length - 1].value, D.deals[now]],
+      ['깔때기 제안 = 제안 건수', fn[2].value, D.proposals[now]],
+      ['깔때기 리드 = 표 신규 리드', fn[0].value, D.ops[1].values[now]],
+      ['월별 계획 합 = 연간 계획', r1(sum(D.plan2026)), D.planTotal],
+    ].forEach(([name, a, b]) => { if (a !== b) console.error('데이터 불일치: ' + name + ' ' + a + ' != ' + b); });
+
+    // 제목 줄
+    const h1 = document.getElementById('title');
+    h1.append(document.createTextNode(D.titleLead + ' '), mk('em', '', D.titleEm));
+    document.getElementById('foot').textContent = D.foot;
+    const filters = document.getElementById('filters');
+    D.filters.forEach(([k, v]) => {
+      const c = mk('span', 'chip');
+      c.append(document.createTextNode(k + ' '), mk('b', '', v));
+      const s = document.createElementNS(SVG, 'svg'); s.setAttribute('viewBox', '0 0 10 10');
+      const p = document.createElementNS(SVG, 'path'); p.setAttribute('d', 'M2 3.5 L5 6.5 L8 3.5'); s.appendChild(p);
+      c.appendChild(s); filters.appendChild(c);
+    });
+
+    // 지표 띠: 라벨 + 숫자 + 전년 동기 비교 + 6분기 막대(이번 분기만 진하게)
+    const pctChange = (a, b) => r1((a - b) / b * 100);
+    const kpis = [
+      { label: '신규 계약액', value: fmt(qBookings[now], 1), unit: '억 원', series: qBookings,
+        delta: pctChange(qBookings[now], qBookings[prevYear]), deltaUnit: '%', ref: '전년 동기 ' + fmt(qBookings[prevYear], 1) + '억' },
+      { label: '계약 건수', value: fmt(D.deals[now]), unit: '건', series: D.deals,
+        delta: D.deals[now] - D.deals[prevYear], deltaUnit: '건', ref: '전년 동기 ' + D.deals[prevYear] + '건' },
+      { label: '평균 계약액', value: fmt(avgDeal[now]), unit: '만 원', series: avgDeal,
+        delta: pctChange(avgDeal[now], avgDeal[prevYear]), deltaUnit: '%', ref: '전년 동기 ' + fmt(avgDeal[prevYear]) + '만' },
+      { label: '성사율', value: fmt(winRate[now], 1), unit: '%', series: winRate,
+        delta: r1(winRate[now] - winRate[prevYear]), deltaUnit: '%p', ref: '전년 동기 ' + fmt(winRate[prevYear], 1) + '%' },
+    ];
+    const box = document.getElementById('kpis');
+    kpis.forEach((k) => {
+      const t = mk('div', 'kpi');
+      t.appendChild(mk('div', 'kpi-label', k.label));
+      const v = mk('div', 'kpi-value', k.value); v.appendChild(mk('small', '', k.unit)); t.appendChild(v);
+      // 막대 스파크: 0이 아닌 바닥(최솟값의 85%)에서 시작해 분기 간 차이가 보이게
+      const s = document.createElementNS(SVG, 'svg'); s.setAttribute('class', 'kpi-spark'); s.setAttribute('viewBox', '0 0 92 50');
+      const lo = Math.min(...k.series) * 0.85, hi = Math.max(...k.series);
+      const bw = 11, step = 16;
+      k.series.forEach((val, i) => {
+        const h = 6 + (val - lo) / (hi - lo) * 44;
+        const r = document.createElementNS(SVG, 'rect');
+        r.setAttribute('x', i * step); r.setAttribute('y', 50 - h); r.setAttribute('width', bw); r.setAttribute('height', h); r.setAttribute('rx', 2);
+        r.setAttribute('class', 'bar' + (i === now ? ' now' : ''));
+        const tt = document.createElementNS(SVG, 'title'); tt.textContent = D.quarters[i] + ' ' + val; r.appendChild(tt);
+        s.appendChild(r);
+      });
+      t.appendChild(s);
+      const c = mk('div', 'kpi-cmp');
+      const up = k.delta >= 0;
+      c.appendChild(mk('span', up ? 'up' : 'down', (up ? '▲ ' : '▼ ') + (k.deltaUnit === '건' ? Math.abs(k.delta) : fmt(Math.abs(k.delta), 1)) + k.deltaUnit));
+      c.appendChild(document.createTextNode(k.ref));
+      t.appendChild(c);
+      box.appendChild(t);
+    });
+
+    // 칸 라벨
+    const labels = {
+      trend: ['누적 신규 계약액과 연간 계획', '2026년 1월부터 9월까지, 억 원'],
+      segment: ['부문별 신규 계약액', '3분기, 전년 동기 대비'],
+      funnel: ['영업 단계별 건수', '3분기'],
+      table: ['영업 운영 지표', '최근 6분기와 3분기 값'],
+    };
+    Object.entries(labels).forEach(([k, [main, sub]]) => {
+      const h = document.querySelector('[data-label="' + k + '"]');
+      h.append(document.createTextNode(main), mk('span', '', sub));
+    });
+
+    // 조각별 데이터
+    const pieces = {
+      trend: ['line-actual-vs-plan', 'main', {
+        unit: '억', planText: '계획', actualText: '실적', gapText: '계획보다 앞섬',
+        rows: b26.map((v, i) => ({ label: D.months[i], value: cum26[i], plan: cumPlan[i] })),
+      }],
+      segment: ['bar-overlap-prior-period', 'support', {
+        unit: '억', prevText: '전년 동기', focus: '엔터프라이즈',
+        rows: D.segments.map((s) => ({ label: s.label, prev: s.prev, value: s.value })),
+      }],
+      funnel: ['funnel-stage-bars', 'support', {
+        unit: '건', stages: D.funnel.map((f) => ({ label: f.label, value: f.value })),
+      }],
+      table: ['spark-table-metrics', 'support', {
+        span: '25년 2분기부터 26년 3분기까지', lastLabel: '3분기', focus: D.opsFocus,
+        headers: ['운영 지표', '최근 6분기 흐름', '3분기'], digits: 0,
+        rows: D.ops.map((o) => ({ label: o.label, values: o.values, target: o.target, better: o.better, unit: o.unit, digits: o.digits })),
+      }],
+    };
+
+    // 같은 예시 안 조각은 fintech 하나. 주인공 칸만 강조 면 그라디언트, 보조 칸은 calm=1(회청색 단색 면, 큰 숫자 60%)
+    const still = new URLSearchParams(location.search).get('static') === '1';
+    Object.entries(pieces).forEach(([slot, [slug, tone, body]]) => {
+      const data = Object.assign({ tokens: D.tokens[tone] }, body);
+      const qs = 'embed=1&bare=1&theme=fintech' + (tone === 'support' ? '&calm=1' : '') + (still ? '&static=1' : '');
+      document.querySelector('[data-piece="' + slot + '"]').src =
+        '../../pieces/' + slug + '/index.html?' + qs + '#data=' + encodeURIComponent(JSON.stringify(data));
+    });
+
+    // 무대 1280x720을 창에 맞춰 비율 유지로 늘림
+    const stage = document.querySelector('.stage');
+    function fit() {
+      const s = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+      stage.style.transform = 'translate(-50%, -50%) scale(' + s + ')';
+    }
+    window.addEventListener('resize', fit);
+    fit();
+  })();
+</script>
+</body>
+</html>

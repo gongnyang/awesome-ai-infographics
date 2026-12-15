@@ -1,0 +1,23 @@
+{
+  "kicker": "월 반품 건수, 올해와 작년",
+  "title": "올해 월 반품이 5월부터 작년 같은 달보다 많아짐",
+  "titleEm": "5월부터 작년 같은 달보다 많아짐",
+  "note": "가상 쇼핑몰의 월 반품 접수. 예시 데이터(지어낸 수치)",
+  "unit": "건",
+  "thisLabel": "올해",
+  "prevLabel": "작년",
+  "rows": [
+    { "label": "1월", "value": 3480, "prev": 3620 },
+    { "label": "2월", "value": 3250, "prev": 3410 },
+    { "label": "3월", "value": 3020, "prev": 3180 },
+    { "label": "4월", "value": 3060, "prev": 3140 },
+    { "label": "5월", "value": 3520, "prev": 3260 },
+    { "label": "6월", "value": 3980, "prev": 3190 },
+    { "label": "7월", "value": 4350, "prev": 3080 },
+    { "label": "8월", "value": 4700, "prev": 3150 },
+    { "label": "9월", "value": 4980, "prev": 3330 },
+    { "label": "10월", "value": 5260, "prev": 3410 },
+    { "label": "11월", "value": 5520, "prev": 3380 },
+    { "label": "12월", "value": 5780, "prev": 3460 }
+  ]
+}

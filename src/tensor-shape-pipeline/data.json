@@ -1,0 +1,14 @@
+{
+  "kicker": "GPT-2에 여섯 토큰짜리 문장을 넣었을 때 단계별 텐서 모양",
+  "title": "마지막 단계에서 토큰마다 어휘 수만큼의 점수 칸이 생김",
+  "titleEm": "어휘 수만큼의 점수 칸",
+  "note": "실측. GPT-2, torch 2.14.0, CPU, 2026-11-07, 1회. 모양은 [묶음, 토큰, 칸]. 캡슐 길이는 칸 수에 비례하지 않음",
+  "tokens": ["The", "capital", "of", "South", "Korea", "is"],
+  "stages": [
+    { "name": "토큰 6개", "en": "input ids", "shape": [1, 6] },
+    { "name": "벡터 768칸", "en": "embedding", "shape": [1, 6, 768] },
+    { "name": "블록 12개", "en": "transformer blocks", "shape": [1, 6, 768], "repeat": 12 },
+    { "name": "어휘별 점수", "en": "logits", "shape": [1, 6, 50257] }
+  ],
+  "accent": -1
+}

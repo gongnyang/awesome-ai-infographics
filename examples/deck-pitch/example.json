@@ -1,0 +1,32 @@
+{
+  "slug": "deck-pitch",
+  "kind": "deck",
+  "route": "pitch",
+  "ko": "사업 소개 덱: 물류 최적화 스타트업 시리즈 A",
+  "en": "Pitch deck: logistics optimization startup, Series A",
+  "oneLiner": "가상 물류 최적화 스타트업 루트폴드의 투자자용 소개 7장. 표지, 한 숫자, 시장, 작동 방식, 성장 추이, 일정, 요청 순서로 장마다 조각 하나가 주인공이고 같은 제목·각주·쪽 자리를 지키는 발광 다크 덱.",
+  "theme": "glow",
+  "slides": [
+    { "n": 1, "slide": "cover", "pieces": ["bar-stacked-periods"] },
+    { "n": 2, "slide": "one-number", "pieces": ["kpi-card-hero", "segmented-share-bar"] },
+    { "n": 3, "slide": "market", "pieces": ["marimekko-two-ratios"] },
+    { "n": 4, "slide": "how-it-works", "pieces": ["before-after-steps"] },
+    { "n": 5, "slide": "traction", "pieces": ["bar-columns-period"] },
+    { "n": 6, "slide": "plan", "pieces": ["timeline-intervals"] },
+    { "n": 7, "slide": "ask", "pieces": ["pie-few-parts"] }
+  ],
+  "uses": {
+    "pieces": [
+      "bar-stacked-periods",
+      "kpi-card-hero",
+      "segmented-share-bar",
+      "marimekko-two-ratios",
+      "before-after-steps",
+      "bar-columns-period",
+      "timeline-intervals",
+      "pie-few-parts"
+    ],
+    "layouts": [],
+    "recipes": []
+  }
+}

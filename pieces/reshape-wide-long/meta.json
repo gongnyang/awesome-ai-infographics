@@ -1,0 +1,38 @@
+{
+  "slug": "reshape-wide-long",
+  "family": "infographic",
+  "kind": "넓은 꼴 ↔ 긴 꼴(melt·pivot)",
+  "ko": "넓은 표 + 긴 표, 같은 값 칸 짝 강조",
+  "en": "Wide and long table forms side by side with one value cell traced across both",
+  "oneLiner": "실제 값이 든 넓은 표(행 = 지점, 열 = 달)와 긴 표(지점·달·값 세 열)를 나란히 두고, 넓은 표의 한 줄에서 남색 가는 선 네 가닥이 긴 표의 그 지점 네 줄로 퍼지는 모양 바꾸기 도해. 열 이름 하나(1월)는 긴 표 달 열의 값이 되고, 같은 값 칸 1개를 넓은 표에서는 짙은 테 칸으로, 긴 표에서는 그 줄의 값 칸 하나를 강조 면으로 키워 큰 숫자로 넣음. 좁은 칸에서는 긴 표를 두 단으로. melt·pivot 이름은 작은 고정폭 글자",
+  "question": "개념 비교",
+  "shape": "matrix",
+  "answers": [
+    "개념 비교",
+    "과정·구조"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "표식 안 숫자",
+    "실제 값 표",
+    "띠로 줄 추적"
+  ],
+  "dataShape": "{kicker, title, titleEm, note, columns: [달 이름 1-4개], keyName, varName, valueName, wideName, longName, meltTag, pivotTag(빈 글이면 꼬리표 없음), focusRow: 지점 이름, focusCol: 열 이름(없으면 첫 줄·첫 열), rows: [{label, values: [수]}]} 1-3행 × 1-4열(긴 표 최대 12줄). 수가 아닌 값은 NaN 칸. 긴 표는 지점 순 → 열 순으로 놓음(melt 결과를 지점으로 정렬한 순서). 칸이 모자라면 꼬리표 줄, 강조 줄 배율 순으로 줄임",
+  "useWhen": "데이터 분석 입문 강의에서 melt·pivot이 표 모양만 바꾸고 값은 그대로라는 것, 넓은 꼴의 열 이름이 긴 꼴의 값이 된다는 것을 실제 값으로 보일 때",
+  "avoid": "긴 표가 13줄 이상이 될 때(3행 × 4열 초과), 열 층·행 인덱스 층이 자리를 바꾸는 stack·unstack, 값 크기의 비교가 결론일 때",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ]
+}

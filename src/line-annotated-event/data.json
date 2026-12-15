@@ -1,0 +1,16 @@
+{
+  "kicker": "월 이용, 만 건",
+  "title": "대여소를 늘린 뒤 넉 달 만에 월 이용이 50% 늘어남",
+  "titleEm": "월 이용이 50% 늘어남",
+  "note": "가상 도시의 공유 자전거. 예시 데이터(지어낸 수치)",
+  "unit": "만 건",
+  "from": "7월",
+  "deltaText": "7월보다 늘어난 월 이용",
+  "rows": [
+    { "label": "1월", "value": 14.8 }, { "label": "2월", "value": 15.1 }, { "label": "3월", "value": 16.4 },
+    { "label": "4월", "value": 16.2 }, { "label": "5월", "value": 15.6 }, { "label": "6월", "value": 13.1 },
+    { "label": "7월", "value": 12.4 }, { "label": "8월", "value": 13.9 }, { "label": "9월", "value": 15.8 },
+    { "label": "10월", "value": 17.2 }, { "label": "11월", "value": 17.9 }, { "label": "12월", "value": 18.6 }
+  ],
+  "events": [ { "at": "8월", "text": "대여소 60곳 추가" } ]
+}

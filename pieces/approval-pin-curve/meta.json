@@ -1,0 +1,33 @@
+{
+  "slug": "approval-pin-curve",
+  "family": "infographic",
+  "kind": "approval checkpoint",
+  "ko": "승인 지점이 있는 길",
+  "en": "Approval checkpoint on a curved route",
+  "oneLiner": "상영 시간과 상영관을 검토한 편성안이 책임자의 승인으로 확정되는 과정을 보여 줌",
+  "answers": [
+    "과정·구조",
+    "흐름"
+  ],
+  "expression": [
+    "곡선 경로",
+    "승인 핀",
+    "확정 체크"
+  ],
+  "dataShape": "{kicker,title,titleAccent,note,start,points:[지점] 2–4개,approval,end}. 각 지점은 {label,detail}",
+  "useWhen": "검토 지점과 최종 승인 주체를 함께 보여 줄 때",
+  "avoid": "여러 승인자가 병렬로 결정할 때",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "question": "과정·구조/흐름",
+  "shape": "steps",
+  "focus_device": "승인 핀과 체크",
+  "track": "deck",
+  "themes": []
+}

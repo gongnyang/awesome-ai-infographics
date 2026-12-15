@@ -1,0 +1,31 @@
+{
+  "slug": "matrix-2x2-position",
+  "family": "infographic",
+  "kind": "2x2 매트릭스",
+  "ko": "추천 항목 강조 2x2 매트릭스",
+  "en": "2x2 positioning matrix with one recommended item",
+  "oneLiner": "두 기준 축으로 나눈 네 칸 위에 항목 4-10개를 놓고 사분면 이름과 함께 추천 항목 하나를 강조하는 도해",
+  "answers": [
+    "개념 비교",
+    "관계"
+  ],
+  "expression": [
+    "한 색 강조",
+    "사분면 이름",
+    "직접 라벨",
+    "겹침 피한 이름표"
+  ],
+  "dataShape": "{kicker, title, note, x: {name, low, high}, y: {name, low, high}, quadrants?: [왼쪽 위, 오른쪽 위, 왼쪽 아래, 오른쪽 아래], items: [{label, x: 0-100, y: 0-100, focus?}] 4-10개}",
+  "useWhen": "선택지를 두 기준으로 나눠 어느 칸에 드는지 보이고 그중 하나를 고르라고 말할 때",
+  "avoid": "실측 수치의 정확한 위치나 상관이 요점일 때(산점도), 항목이 11개 이상, 기준이 셋 이상",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "legacy",
+  "themes": []
+}

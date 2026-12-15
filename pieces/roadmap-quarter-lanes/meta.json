@@ -1,0 +1,36 @@
+{
+  "slug": "roadmap-quarter-lanes",
+  "family": "chart",
+  "kind": "타임라인(구간 막대)",
+  "ko": "주제 줄 × 분기 칸 로드맵",
+  "en": "Quarter-lane roadmap with the current quarter column as the focus",
+  "oneLiner": "주제마다 한 줄, 분기마다 한 칸을 두고 항목을 분기 칸에 걸친 막대로 놓는 로드맵. 이번 분기 열 하나를 넓은 강조 면으로 세워 열 머리에 진행 항목 수를 넣고, 그 열을 지나는 막대는 면 위 밝은 칩으로 이어 그림. 지난 분기 막대는 채움, 다음 분기 막대는 점선 윤곽",
+  "question": "일정",
+  "shape": "intervals",
+  "answers": [
+    "일정"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "직접 라벨",
+    "상태 채움·윤곽"
+  ],
+  "dataShape": "{kicker, title, titleEm, note, now: 이번 분기 번호(선택), rows: [{lane, label, from, to}]} 1-16행. from·to는 분기 번호 1-8, 열 수는 4 또는 가장 늦은 분기. 같은 lane은 한 줄에 모이고 기간이 겹치면 줄 안 아래 칸으로. now가 없으면 걸친 항목이 가장 많은 분기를 강조",
+  "useWhen": "분기 단위로 굵게 잡은 제품·사업 계획에서 이번 분기에 무엇이 몰리는지가 결론일 때",
+  "avoid": "정확한 날짜와 진행 상태가 결론이면 timeline-intervals, 항목 17개 이상, 주제 7줄 이상",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ]
+}

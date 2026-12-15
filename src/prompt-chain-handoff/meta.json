@@ -1,0 +1,20 @@
+{
+  "slug": "prompt-chain-handoff",
+  "family": "infographic",
+  "kind": "프롬프트 체인(산출 카드 넘김)",
+  "ko": "단계마다 산출 카드가 선 위로 넘어가는 프롬프트 체인과 끝까지 번진 오류",
+  "en": "Prompt chain with output cards riding the handoff line, red from the step where an error enters",
+  "oneLiner": "왼쪽에서 오른쪽으로 흐르는 남색 선 하나 위에 단계 역(흰 고리 마디)이 서고, 단계 사이 선 위에는 앞 단계가 만든 산출 문서 카드(흰 면 + 가는 테, 요약과 길이만큼의 글줄, 길이)가 얹혀 다음 단계로 넘어감. 선 굵기와 카드 높이는 산출 길이. 틀린 산출이 생긴 역부터 선이 붉게 바뀌어 끝까지 이어지고 그 뒤 카드마다 같은 틀린 조각이 붉은 칩으로 실려 감. 선 끝에는 최종본 카드와 그 아래 강조 받침, 받침 안에 최종본에 남은 틀린 값",
+  "question": "과정·구조,흐름",
+  "shape": "steps",
+  "answers": ["과정·구조", "흐름"],
+  "expression": ["한 곳 강조", "직접 라벨", "표식 안 숫자", "굵기 = 양", "오류 번짐"],
+  "dataShape": "{kicker, title, titleEm, note, unit, wrongValue, valueUnit, valueLabel, sub, focus, rows: [{label, input, output, length, wrong, flag}]} 단계 2-6행(7행부터 잘림), 왼쪽부터 차례. label 단계 이름, input 그 단계가 받는 것(역 이름 아래 옅게), output 산출 요약(카드 안, 마지막 단계 것은 강조 카드 머리), length 산출 길이(unit 기준, 선 굵기와 카드 높이). 틀린 산출이 처음 생긴 단계는 focus(단계 이름|번호) 또는 wrong: true 첫 행, 그 단계부터 선이 붉음. flag는 그 카드에 실려 간 틀린 조각(붉은 칩, 붉은 구간 카드에만). 강조 숫자는 wrongValue(+ valueUnit, 이름 valueLabel, 딸린 글 sub), 없으면 틀린 산출을 이어받은 단계 수. focus가 none이면 붉은 선 없이 최종 산출 길이",
+  "useWhen": "여러 프롬프트·에이전트를 차례로 이을 때 앞 단계 산출이 그대로 다음 입력이 된다는 원리, 특히 한 단계의 실수가 끝까지 번진다는 것이 결론일 때(체인 설계 설명, 검증 단계를 넣어야 하는 이유, 실습 안내)",
+  "avoid": "단계가 6개를 넘을 때, 단계 사이 산출보다 단계 자체가 결론이면 process-steps-linear, 같은 일을 되풀이하는 순환이면 agent-tool-loop-spiral, 지휘 에이전트가 나눠 주고 모으면 orchestrator-fanout-return",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": { "type": "original", "from": "" },
+  "license": "MIT",
+  "credits": []
+}

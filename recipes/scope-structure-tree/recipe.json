@@ -1,0 +1,42 @@
+{
+  "slug": "scope-structure-tree",
+  "ko": "범위 구조와 이번에 다루는 곳",
+  "en": "Scope tree and this phase",
+  "oneLiner": "위 띠에 전체 범위의 갈래별 몫을 한 줄로 깔고, 아래에 범위를 가운데 주제에서 갈래로 펼쳐 이번 차수가 다루는 갈래 하나만 강조 면으로 뻗어 항목까지 담는 한 장.",
+  "says": "전체 범위는 이렇게 생겼고, 이번에는 이 갈래만 다룸.",
+  "layout": "kpi-row-hero-below",
+  "steps": [
+    {
+      "slot": "kpi-band",
+      "piece": "segmented-share-bar",
+      "role": "보조",
+      "note": "전체 범위를 문서량으로 한 줄에 나눠 이번 갈래가 전체에서 얼마인지 먼저 세움. 강조는 가라앉힘."
+    },
+    {
+      "slot": "hero",
+      "piece": "mindmap-branches",
+      "role": "주인공",
+      "note": "전체 범위를 가운데 주제에서 갈래로 펼치고 이번 차수가 다루는 갈래 하나만 강조 면으로 뻗어 항목을 담음."
+    }
+  ],
+  "useWhen": "프로젝트 착수 보고에서 전체 범위의 모양을 먼저 보이고 이번 차수가 그중 어디를 다루는지 정할 때 고름.",
+  "avoid": "범위가 갈래 없이 한 줄 목록이면 쓰지 않고, 일정이 결론이면 plan 장의 조합을 씀. 범위 안과 밖 경계를 따로 밝혀야 하면 window-boundary-in-out을 옆 장에 둠.",
+  "slides": [
+    "scope-structure"
+  ],
+  "routes": [
+    "project"
+  ],
+  "theme": "fintech",
+  "alternates": {
+    "hero": [
+      "tree-dendrogram",
+      "folder-tree-indent",
+      "sunburst-levels",
+      "nest-concentric-scope"
+    ],
+    "kpi-band": [
+      "treemap-flat"
+    ]
+  }
+}

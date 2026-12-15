@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>table-one-wide</title>
+<style>
+  :root {
+    --bg: #F6F9FC;
+    --ink: #0A2540;
+    --muted: #5E6E84;
+    --label: #425466;
+    --accent: #111111;
+    --accent-2: #333333;
+    --panel: #FFFFFF;
+    --line: 1px;
+    --font: "Pretendard Variable", "Pretendard", "Noto Sans CJK KR", system-ui, sans-serif;
+    --pad: 56px;
+    --gap: 24px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; overflow: hidden; background: #DFE6EF; }
+  body { font-family: var(--font); color: var(--ink); -webkit-font-smoothing: antialiased; font-feature-settings: "tnum"; }
+
+  /* stage: 1280x720 무대, 창에 비율 유지로 맞춤 */
+  .stage {
+    position: absolute; left: 50%; top: 50%;
+    width: 1280px; height: 720px; overflow: hidden;
+    transform: translate(-50%, -50%); transform-origin: 50% 50%;
+    background: var(--bg);
+  }
+
+  /* layout: 조합이 그대로 가져다 쓰는 grid 정의. 표 칸은 좌우 판 끝까지 붙는 띠 */
+  .stage {
+    display: grid;
+    grid-template-columns: var(--pad) minmax(0, 1fr) 420px var(--pad);
+    grid-template-rows: 40px auto 26px 20px minmax(0, 1fr) auto 20px 24px;
+    grid-template-areas:
+      ".     .        .    ."
+      ".     title    title ."
+      ".     .        .    ."
+      ".     subtitle .    ."
+      "table table    table table"
+      ".     read     read ."
+      ".     foot     foot ."
+      ".     .        .    .";
+  }
+  [data-slot] { min-width: 0; min-height: 0; position: relative; }
+  [data-slot="title"] { grid-area: title; }
+  [data-slot="subtitle"] { grid-area: subtitle; }
+  [data-slot="table"] { grid-area: table; }
+  [data-slot="read"] { grid-area: read; }
+  [data-slot="foot"] { grid-area: foot; }
+
+  /* 채운 화면: 핵심 지표 5개 표 */
+  [data-slot="title"] h2 { font-size: 36px; line-height: 1.2; font-weight: 300; letter-spacing: -0.025em; color: var(--muted); white-space: nowrap; }
+  [data-slot="title"] h2 em { font-style: normal; font-weight: 600; color: var(--ink); }
+  [data-slot="subtitle"] { display: flex; align-items: center; gap: 10px; font-size: 16px; color: var(--muted); }
+  [data-slot="subtitle"] i { width: 12px; height: 12px; border-radius: 3px; flex: none;
+    background: linear-gradient(135deg, var(--accent), #222222 55%, var(--accent-2)); }
+  [data-slot="subtitle"] b { font-weight: 600; color: var(--ink); }
+  [data-slot="table"] { margin-top: 16px; background: var(--panel); padding: 10px 32px; display: flex;
+    box-shadow: 0 24px 48px -30px rgba(50, 50, 93, .25), 0 0 0 1px rgba(10, 37, 64, .04); }
+  [data-slot="table"] iframe { flex: 1; width: 100%; min-height: 0; border: 0; display: block; }
+  [data-slot="read"] { display: flex; align-items: baseline; gap: 16px; padding: 20px 0 0; }
+  [data-slot="read"] b { flex: none; font-size: 15px; font-weight: 600; padding: 3px 10px; border-radius: 999px; color: #FFFFFF;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+  [data-slot="read"] span { font-size: 18px; line-height: 1.45; color: var(--ink); }
+  [data-slot="foot"] { align-self: end; font-size: 14px; line-height: 1.35; color: var(--muted); }
+
+  /* placeholder: ?slots=1 일 때 칸 이름·비율·들어갈 것을 보임. 조합은 이 절을 가져가지 않음 */
+  .ph { display: none; }
+  html.slots [data-slot] > :not(.ph) { visibility: hidden; }
+  html.slots [data-slot] { outline: var(--line) dashed color-mix(in srgb, var(--muted) 70%, var(--bg)); outline-offset: -1px; background: transparent; box-shadow: none; }
+  html.slots [data-slot][data-role="주인공"] { outline: 2px solid var(--accent); background: color-mix(in srgb, var(--accent) 8%, var(--bg)); }
+  html.slots .ph { position: absolute; left: 12px; top: 10px; display: flex; gap: 10px; font-size: 12px; color: var(--muted); }
+  .ph b { color: var(--ink); background: none !important; padding: 0 !important; font-size: 12px !important; }
+  .ph span { font-size: 12px !important; color: var(--muted) !important; }
+</style>
+</head>
+<body>
+<main class="stage" data-layout="table-one-wide">
+  <div data-slot="title" data-role="글">
+    <h2><span data-k="title-1"></span> <em data-k="title-2"></em></h2>
+    <span class="ph"><b>title</b><span>글 · 1168:44</span><span>결론 문장 1줄</span></span>
+  </div>
+  <div data-slot="subtitle" data-role="글">
+    <i></i><span data-k="subtitle"></span>
+    <span class="ph"><b>subtitle</b><span>글 · 748:20</span><span>표 이름 · 기간 · 단위</span></span>
+  </div>
+  <div data-slot="table" data-role="주인공">
+    <div data-fill="table"></div>
+    <span class="ph"><b>table</b><span>주인공 · 1280:484</span><span>넓은 표 1개, 좌우 판 끝까지</span></span>
+  </div>
+  <div data-slot="read" data-role="글">
+    <b>읽는 법</b><span data-k="read"></span>
+    <span class="ph"><b>read</b><span>글 · 1168:47</span><span>표 읽는 법 한 줄</span></span>
+  </div>
+  <p data-slot="foot" data-role="글">
+    <span data-k="foot"></span>
+    <span class="ph"><b>foot</b><span>글 · 1168:20</span><span>정의 · 출처 각주</span></span>
+  </p>
+</main>
+
+<!-- 데이터는 이 블록 한 곳. 화면 숫자는 아래 스크립트가 여기서 계산함 -->
+<script type="application/json" id="data">
+{
+  "company": "가상 구독 서비스",
+  "theme": "fintech",
+  "pieceTokens": { "--bg": "#FFFFFF" },
+  "quarters": ["25.2Q", "25.3Q", "25.4Q", "26.1Q", "26.2Q", "26.3Q"],
+  "revenue": {
+    "개인": [58, 61, 64, 67, 70, 73],
+    "가족": [26, 29, 32, 35, 38, 41],
+    "기업": [12, 14, 16, 19, 22, 28]
+  },
+  "subscribers": {
+    "개인": [52, 54.5, 57, 58, 60, 59],
+    "가족": [14, 16, 18, 19.2, 21.4, 23],
+    "기업": [3, 3.5, 4, 4.8, 5.6, 8]
+  },
+  "subscribersBefore": 64,
+  "newSubs": [10.7, 11.2, 11.6, 10, 12.3, 12.5],
+  "churn": [5.7, 6.2, 6.6, 7, 7.3, 9.5],
+  "churnTargetRate": 2.9
+}
+</script>
+<script>
+(() => {
+  const D = JSON.parse(document.getElementById('data').textContent);
+  const q = new URLSearchParams(location.search);
+  if (q.get('slots') === '1') document.documentElement.classList.add('slots');
+  const still = q.get('static') !== '0';
+  const sum = (a) => a.reduce((s, v) => s + v, 0);
+  const r1 = (v) => Math.round(v * 10) / 10;
+  const err = (m) => console.error('데이터 불일치: ' + m);
+  const plans = Object.keys(D.revenue);
+  const Q = D.quarters, last = Q.length - 1;
+  const rev = Q.map((_, i) => sum(plans.map((p) => D.revenue[p][i])));
+  const subs = Q.map((_, i) => r1(sum(plans.map((p) => D.subscribers[p][i]))));
+  const prev = [D.subscribersBefore].concat(subs.slice(0, -1));
+  subs.forEach((s, i) => { if (Math.abs(prev[i] + D.newSubs[i] - D.churn[i] - s) > 0.01) err(Q[i] + ' 구독자 증감'); });
+  const avg = Q.map((_, i) => (prev[i] + subs[i]) / 2);
+  const churnRate = Q.map((_, i) => r1(D.churn[i] / avg[i] / 3 * 100));
+  const arpu = Q.map((_, i) => Math.round(rev[i] * 1e8 / (avg[i] * 1e4) / 3));
+  const ql = (s) => '20' + s.slice(0, 2) + '년 ' + s.slice(3, 4) + '분기';
+
+  const put = (k, t) => document.querySelectorAll('[data-k="' + k + '"]').forEach((e) => { e.textContent = t; });
+  put('title-1', '핵심 지표 5개 중');
+  put('title-2', '월 해지율만 목표를 벗어남');
+  const st = document.querySelector('[data-k="subtitle"]');
+  const sb = document.createElement('b'); sb.textContent = '핵심 지표 5개';
+  st.append(sb, document.createTextNode(' · ' + ql(Q[0]) + '부터 ' + ql(Q[last]) + '까지 6분기 · 끝 칸은 3분기 값과 단위'));
+  put('read', '줄마다 왼쪽에서 오른쪽으로 6분기 흐름, 점선은 목표. 색을 칠한 칸이 목표를 벗어난 지표.');
+  put('foot', '예시 데이터, ' + D.company + '. 월 해지율 = 분기 해지 수 ÷ 평균 유료 구독자 ÷ 3. 구독자당 월 매출 = 분기 매출 ÷ 평균 유료 구독자 ÷ 3.');
+
+  const frame = (slot, slug, body, calm) => {
+    const f = document.createElement('iframe');
+    f.title = slug;
+    const data = Object.assign({ tokens: D.pieceTokens }, body);
+    f.src = '../../pieces/' + slug + '/index.html?embed=1&bare=1' + (still ? '&static=1' : '') + '&theme=' + D.theme +
+      (calm ? '&calm=1' : '') + '#data=' + encodeURIComponent(JSON.stringify(data));
+    document.querySelector('[data-fill="' + slot + '"]').replaceWith(f);
+  };
+  frame('table', 'spark-table-metrics', {
+    span: Q[0] + '부터 ' + Q[last] + '까지', lastLabel: '3분기', focus: '월 해지율',
+    rows: [
+      { label: '매출', unit: '억 원', digits: 0, better: 'up', values: rev },
+      { label: '유료 구독자', unit: '만 명', digits: 1, better: 'up', values: subs },
+      { label: '구독자당 월 매출', unit: '원', digits: 0, better: 'up', values: arpu },
+      { label: '신규 유료 가입', unit: '만 명', digits: 1, better: 'up', values: D.newSubs },
+      { label: '월 해지율', unit: '%', digits: 1, better: 'down', target: D.churnTargetRate, values: churnRate },
+    ],
+  });
+})();
+</script>
+<script>
+  // 무대 1280x720을 창에 맞춰 비율 유지로 늘림
+  (() => {
+    const stage = document.querySelector('.stage');
+    function fit() {
+      const s = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+      stage.style.transform = 'translate(-50%, -50%) scale(' + s + ')';
+    }
+    window.addEventListener('resize', fit);
+    fit();
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+{
+  "slug": "timeline-intervals",
+  "family": "chart",
+  "kind": "타임라인(구간 막대)",
+  "ko": "묶음 줄별 기간 막대 + 상태",
+  "en": "Grouped interval timeline with today marker",
+  "oneLiner": "항목마다 시작과 끝을 가로 막대로 묶음 줄에 놓고 오늘 선에 걸친 막대 하나를 굵은 강조 면으로 키워 그 안에 이름과 끝 날짜를 넣는 기간 타임라인. 끝난 막대는 채움, 예정 막대는 옅은 면에 점선 윤곽",
+  "question": "일정",
+  "shape": "intervals",
+  "answers": [
+    "일정"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "직접 라벨",
+    "오늘 선",
+    "상태 채움·윤곽"
+  ],
+  "dataShape": "{kicker, title, titleEm, note, year, today, focus, rows: [{group, label, start, end, status}]} 1-16행. start·end·today는 'MM-DD' 또는 'YYYY-MM-DD'(year가 없으면 2026). 해를 넘는 축은 첫 눈금과 1월 눈금에 연도. status: 끝남|진행 중|예정(없으면 today로 판단). 예정은 옅은 면 + 점선 윤곽. 같은 group이 이어진 행끼리 묶음. focus는 이름|번호, 없으면 오늘 선에 걸친 막대. 강조 막대에 이름·시작일이 안 들어가면 막대 옆 빈자리, 그것도 없으면 막대를 낮추고 그 위에 둠",
+  "useWhen": "여러 일·캠페인의 기간이 한 해 안에서 어떻게 놓이고 지금 무엇이 돌고 있는지가 결론일 때",
+  "avoid": "분기 칸 단위 계획(roadmap-quarter-lanes), 기간 없는 시점 사건(timeline-milestones), 항목 17개 이상",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "slug": "table-tree-rollup",
+  "family": "chart",
+  "kind": "계층별 비용표",
+  "ko": "예산 구성",
+  "en": "Tree Rollup",
+  "question": "어느 비용 항목이 예산에서 가장 큰가?",
+  "shape": "들여쓴 계층 표와 부모 구간 안에 이어지는 구성비 캡슐",
+  "oneLiner": "부모 합계 · 들여쓴 자식 · 접힘 표시와 부모 구간 안에서 이어지는 구성비 캡슐",
+  "answers": [
+    "비교",
+    "구성"
+  ],
+  "expression": [
+    "직접 라벨",
+    "한 곳 강조"
+  ],
+  "dataShape": "nodes[{id, parent, name, value, collapsed?}], headers[], focus, totalLabel?, digits",
+  "useWhen": "예산 총액을 세부 항목까지 따라갈 때",
+  "avoid": "항목이 여러 부모에 중복 귀속될 때",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": []
+}

@@ -1,0 +1,20 @@
+{
+  "slug": "histogram-threshold-tail",
+  "family": "chart",
+  "kind": "히스토그램",
+  "ko": "기준선 넘은 꼬리 구간 강조",
+  "en": "Histogram with the tail past a threshold gathered and accented",
+  "oneLiner": "구간별 분포를 히스토그램으로 세우고 기준선 오른쪽 구역을 옅게 깐 뒤 꼬리 막대만 강조색으로 칠함. 꼬리 막대를 같은 눈금으로 한 기둥에 모아 구역 끝에 세우고 그 기둥 안에 꼬리 몫을 넣는 히스토그램",
+  "question": ["분포", "편차"],
+  "shape": "sample",
+  "answers": ["분포", "편차"],
+  "expression": ["기준선", "한 곳 강조"],
+  "dataShape": "{kicker, title, titleEm, note, threshold(기준값, 필수), thresholdText(기준선 이름표, 없으면 '기준 n'), binUnit(눈금 단위), tailLabel(기둥 안 이름, 없으면 'n 넘김'), total(전체 건수, 있으면 'n건 중 m건' 딸린 글), totalUnit(기본 '건'), sumText(기둥 아래 이름, 없으면 '꼬리 구간 합', 빈 글이면 숨김), digits(꼬리 몫·봉우리 몫 소수 자리 수, 기본 0), rows: [{from, to, value}] 2-40구간(41구간부터 잘림)}. value는 구간 몫이나 건수. from이 threshold 이상인 구간이 꼬리. 꼬리 몫 = 꼬리 합 / 전체 합",
+  "useWhen": "분포에서 기준(약속 기한, 한도, 합격선)을 넘긴 꼬리의 몫이 결론일 때",
+  "avoid": "분포 가운데(중앙값·봉우리)가 결론이면 histogram-median, 구간이 2개 이하이거나 범주가 순서 없는 이름일 때(bar-single-accent)",
+  "motion": "등장",
+  "motionRef": ["bar-grow"],
+  "origin": { "type": "original", "from": "" },
+  "license": "MIT",
+  "credits": []
+}

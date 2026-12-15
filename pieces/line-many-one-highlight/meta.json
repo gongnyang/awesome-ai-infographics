@@ -1,0 +1,31 @@
+{
+  "slug": "line-many-one-highlight",
+  "family": "chart",
+  "kind": "선",
+  "ko": "여러 선 중 한 선 강조",
+  "en": "Many lines, one highlighted",
+  "oneLiner": "회색 선 여러 개 사이에서 한 선만 강조색으로 띄워 그 항목의 흐름이 나머지와 어떻게 다른지 보여 주는 선 차트",
+  "answers": [
+    "추이",
+    "비교"
+  ],
+  "expression": [
+    "한 색 강조",
+    "끝 이름 직접 라벨",
+    "이름표 밀어내기",
+    "범례 없음"
+  ],
+  "dataShape": "{kicker, title, note, unit, labels: [시점 이름], series: [{name, values: [labels와 같은 길이], focus?}] 5-10개. focus가 없으면 첫 선을 강조",
+  "useWhen": "여러 항목의 흐름 가운데 한 항목만 다르게 움직이는 것이 결론일 때",
+  "avoid": "두 선 이상을 똑같이 비교해야 할 때, 선이 4개 이하라 모두 색을 줘도 읽힐 때, 시점이 3개 이하일 때",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "legacy",
+  "themes": []
+}

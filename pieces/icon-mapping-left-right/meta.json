@@ -1,0 +1,32 @@
+{
+  "slug": "icon-mapping-left-right",
+  "family": "infographic",
+  "ko": "옮겨 붙이기",
+  "kind": "left-right mapping",
+  "en": "Left-to-right task mapping",
+  "oneLiner": "한 부서의 업무 방식을 다른 부서에서 활용할 수 있는 짝으로 연결함",
+  "answers": [
+    "연결",
+    "개념 비교"
+  ],
+  "expression": [
+    "아이콘 대응",
+    "강조 짝 화살표"
+  ],
+  "dataShape": "leftTitle, rightTitle, pairs:[{icon:calendar|checklist|tag, left, right}] 3–5개, focus: 강조 짝 인덱스, focusLabel",
+  "useWhen": "기존 업무 방식을 옮겨 쓸 새 업무를 하나씩 짚을 때",
+  "avoid": "여러 업무가 하나로 합쳐질 때",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "extracted",
+    "from": "시각화 덱"
+  },
+  "license": "MIT",
+  "credits": [],
+  "question": "연결/개념 비교",
+  "shape": "links",
+  "focus_device": "강조 짝 화살표",
+  "track": "deck",
+  "themes": []
+}

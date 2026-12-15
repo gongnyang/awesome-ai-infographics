@@ -1,0 +1,36 @@
+{
+  "slug": "cover-statement-figure",
+  "ko": "결론 문장 표지",
+  "en": "Cover: one statement, one figure",
+  "oneLiner": "위 한 줄에 회사·자리·날짜, 왼쪽에 덱 전체의 결론 한 문장을 큰 글자로, 오른쪽에 그 문장이 나온 현상을 그림 하나로 보이는 표지 한 장.",
+  "says": "이 덱이 말하려는 것은 이 한 문장이고, 그 근거 현상은 이것임.",
+  "layout": "statement-beside-figure",
+  "steps": [
+    {
+      "slot": "figure",
+      "piece": "bar-columns-period",
+      "role": "주인공",
+      "note": "문장이 짚는 시간·기간 하나를 focus로 넓혀 그 막대 안에 값을 넣음. deltaText에 왜 그 칸이 중요한지 짧게. 왼쪽 문장에는 숫자를 넣지 않음."
+    }
+  ],
+  "useWhen": "사업 소개·제안·키노트 덱의 첫 장에서 결론을 먼저 말하고 그 말이 나온 현상 하나를 바로 보여 줄 때 고름.",
+  "avoid": "표지에 숫자 하나만 세우려면 block-cover-number를 쓰고, 그림이 문장을 받치지 않는 장식이면 그림 칸을 비우지 말고 다른 표지를 씀.",
+  "slides": [
+    "cover"
+  ],
+  "routes": [
+    "pitch",
+    "proposal",
+    "keynote",
+    "exec-report"
+  ],
+  "theme": "glow",
+  "alternates": {
+    "figure": [
+      "line-annotated-event",
+      "kpi-card-hero",
+      "calendar-heatmap-days",
+      "block-cover-number"
+    ]
+  }
+}

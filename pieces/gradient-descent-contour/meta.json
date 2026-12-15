@@ -1,0 +1,41 @@
+{
+  "slug": "gradient-descent-contour",
+  "family": "chart",
+  "kind": "경사 하강(등고선 경로)",
+  "ko": "손실 등고선 위를 내려가는 경사 하강 경로와 도착 손실",
+  "en": "Gradient descent path stepping down a loss contour map, arrival loss in the basin",
+  "oneLiner": "손실 골짜기의 등고선을 가는 남색 선과 안쪽일수록 짙어지는 옅은 톤으로 그리고, 가중치 두 개를 고쳐 간 걸음 경로를 흰 고리 마디와 지그재그 선으로 이은 뒤, 도착점에서 내린 가는 줄기 끝 받침 안에 도착 손실과 걸음 수를 넣는 경사 하강 도해. 걸음 폭이 바닥에 가까울수록 짧아지는 것이 마디 간격으로 보임",
+  "question": "과정·구조",
+  "shape": "field",
+  "answers": [
+    "과정·구조",
+    "공간"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "표식 안 숫자",
+    "한글 풀이 + 영어 꼬리표",
+    "선 그리기 등장",
+    "등고선"
+  ],
+  "dataShape": "{kicker, title, titleEm, note, bowl: {cx, cy, a, b, min} (손실 = min + a·(x−cx)² + b·(y−cy)², a·b는 양수), levels: 등고선 손실 값 목록(최대 8개, min보다 큰 값만), focusLevel: 강조할 바닥 고리의 손실 값(없으면 levels 가장 작은 값), rows: [{x, y, value?}] 2-60행 = 출발점부터 걸음 순서대로의 가중치 자리(value가 없으면 bowl로 계산)} 마지막 행이 도착점. 선택 글자: label·sub(강조 숫자 위 이름·딸린 글, 기본 「n걸음 뒤 손실」, 자리가 좁으면 「n걸음 뒤」, 더 좁으면 숫자만), startLabel·startTag(출발점 이름과 영어 꼬리표), xName·yName(축 이름), levelName(고리 이름 앞말). 가로·세로 축척 차이는 1.6배까지만 둠. 빈 글자를 주면 그 글을 뺌",
+  "useWhen": "경사 하강이 기울기 반대쪽으로 걸음을 옮겨 손실 바닥으로 가는 과정, 학습률이 커서 골짜기를 가로질러 지그재그로 가는 모습을 처음 배우는 사람에게 보여 줄 때",
+  "avoid": "손실 지형이 그릇 모양(이차식)이 아닌 실제 신경망 손실면, 최적화 방법 여러 개의 경로 비교(경로 하나만 그림), 회차별 손실 값의 변화가 결론이면 loss-curve-epochs",
+  "motion": "등장",
+  "motionRef": [
+    "line-draw"
+  ],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ]
+}

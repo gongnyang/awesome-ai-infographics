@@ -1,0 +1,37 @@
+{
+  "slug": "oss-echarts-radar",
+  "family": "chart",
+  "kind": "레이더",
+  "ko": "레이더",
+  "en": "Radar",
+  "oneLiner": "여러 지표를 방사 축에 놓고 이어 두 대상의 모양을 견주는 기본 레이더 차트",
+  "answers": [
+    "비교"
+  ],
+  "expression": [
+    "방사 축",
+    "두 계열",
+    "범례",
+    "툴팁"
+  ],
+  "dataShape": "{kicker, title, note, axes: [{name, max}], series: [{name, values: [수]}]} 축 4-8개, 계열 1-3개",
+  "useWhen": "여러 지표에서 두 대상의 강약 모양을 견줄 때",
+  "avoid": "지표 단위가 서로 달라 같은 축척이 맞지 않을 때",
+  "motion": "등장",
+  "origin": {
+    "type": "original",
+    "from": "Apache ECharts 기본 예제 꼴"
+  },
+  "license": "MIT",
+  "credits": [
+    {
+      "title": "Apache ECharts 6.1.0",
+      "url": "https://github.com/apache/echarts",
+      "license": "Apache-2.0"
+    }
+  ],
+  "track": "base",
+  "engine": "echarts",
+  "themes": [],
+  "motionRef": []
+}

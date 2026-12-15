@@ -1,0 +1,32 @@
+{
+  "slug": "unit-blocks-two-languages",
+  "family": "infographic",
+  "kind": "unit blocks compare",
+  "ko": "단위 칸 비교",
+  "en": "One message split into different units",
+  "oneLiner": "같은 안내 문구를 낱말과 음절로 나누고 필요한 칸 수의 배율을 표시함",
+  "answers": [
+    "비교"
+  ],
+  "expression": [
+    "동일 폭 단위 칸",
+    "문구 분할",
+    "끝 칸 배율 배지"
+  ],
+  "dataShape": "{title, titleAccent, kicker, note, message, rows:[{label,cells:[문구 조각]}] 2–3개, focus:강조 줄 인덱스, unit, ratioUnit}",
+  "useWhen": "같은 내용을 서로 다른 단위로 나눈 결과를 비교할 때",
+  "avoid": "칸마다 나타내는 양이 다를 때",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "question": "비교",
+  "shape": "category-value",
+  "focus_device": "강조 줄 칸",
+  "track": "deck",
+  "themes": []
+}

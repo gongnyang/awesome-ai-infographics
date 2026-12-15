@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>운영비 절반 이상이 모델 호출 층에 몰림</title>
+<style>
+:root {
+  --bg:#FFFFFF; --ink:#0D0D0F; --accent:#FFD60A; --accent-2:#1F4FD8;
+  --muted:#59595d; --surface:color-mix(in srgb,var(--ink) 7%,var(--bg)); --line:1px;
+  --font:Pretendard,"Pretendard Variable","Noto Sans CJK KR",system-ui,sans-serif;
+}
+* { box-sizing:border-box }
+html, body { margin:0; height:100%; background:var(--bg); color:var(--ink); overflow:hidden }
+body { display:grid; place-items:center; font-family:var(--font) }
+.stage { width:min(100vw,177.77778vh); aspect-ratio:16/9 }
+[data-embed] .stage { width:100vw; height:100vh; aspect-ratio:auto }
+svg { display:block; width:100%; height:100%; overflow:hidden }
+text { font-family:var(--font); letter-spacing:-.035em; font-variant-numeric:lining-nums }
+</style>
+<script data-tokens-override>
+/* #data= 안의 tokens 객체({"--accent":"#..."})를 :root에 덮어씀. 조합·예시가 조각 색을 한 체계로 맞출 때 씀 */
+(function(){function apply(){try{var m=location.hash.match(/(?:^#|&)data=([^&]*)/);if(!m)return;var d=JSON.parse(decodeURIComponent(m[1]));var t=d&&d.tokens;if(!t||typeof t!=="object")return;var s=document.documentElement.style;Object.keys(t).forEach(function(k){if(/^--[a-z0-9-]+$/.test(k))s.setProperty(k,String(t[k]));});}catch(e){}}apply();addEventListener("hashchange",apply);})();
+</script>
+</head>
+<body>
+<main class="stage"><svg role="img" aria-labelledby="heading summary"><title id="heading"></title><desc id="summary"></desc><g id="art"></g></svg></main>
+<script type="application/json" id="data">
+{
+  "kicker": "가상 AI 상담 서비스  /  월 운영비를 구조 층별로 나눔",
+  "title": "운영비 절반 이상이 모델 호출 층에 몰림",
+  "note": "월 운영비 기준 · 층 높이는 비용 몫에 비례, 위가 사용자 쪽 · 가상 AI 서비스 예시 데이터",
+  "unit": "만 원",
+  "layers": [
+    { "label": "앱·API 서버", "parts": "상담 화면, 인증, 요청 관문", "value": 1120 },
+    { "label": "모델 호출", "parts": "답변 생성, 요약, 분류 호출", "value": 4880 },
+    { "label": "검색·벡터 저장소", "parts": "상담 기록 색인, 문서 검색", "value": 1360 },
+    { "label": "로그·모니터링", "parts": "호출 기록, 품질 대시보드", "value": 640 }
+  ]
+}
+</script>
+<script>
+(() => {
+  const root = document.documentElement;
+  const options = new URLSearchParams(location.search);
+  for (const key of ['embed','bare','static']) root.toggleAttribute('data-' + key, options.get(key) === '1');
+  const svg = document.querySelector('svg');
+  const art = document.querySelector('#art');
+  const defaults = JSON.parse(document.querySelector('#data').textContent);
+  function element(tag, attrs, container = art) {
+    const node = document.createElementNS(svg.namespaceURI, tag);
+    for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+    container.append(node);
+    return node;
+  }
+  function box(x, y, width, height, fill) {
+    return element('rect', {x, y, width, height, fill});
+  }
+  function lettering(x, y, content, size, weight, color, maxWidth) {
+    const node = element('text', {x, y, 'font-size':size, 'font-weight':weight, fill:color});
+    node.textContent = content;
+    const measured = node.getComputedTextLength();
+    if (maxWidth && measured > maxWidth) node.setAttribute('font-size', size * maxWidth / measured);
+    return node;
+  }
+  function draw() {
+    const data = {...defaults};
+    try {
+      const encoded = location.hash.match(/(?:^#|&)data=([^&]*)/);
+      if (encoded) Object.assign(data, JSON.parse(decodeURIComponent(encoded[1])));
+    } catch {}
+    const embed = root.hasAttribute('data-embed');
+    const bare = root.hasAttribute('data-bare');
+    const w = embed ? Math.min(1280, Math.max(640, innerWidth)) : 1280;
+    const h = embed ? innerHeight * w / innerWidth : 720;
+    const small = w < 900;
+    const inset = small ? 24 : 44;
+    const y0 = bare ? 0 : small ? 100 : 139;
+    const end = bare ? h : h - (small ? 38 : 45);
+    svg.setAttribute('viewBox', [0, 0, w, h].join(' '));
+    art.replaceChildren();
+    document.title = document.querySelector('#heading').textContent = data.title;
+    if (!bare) {
+      lettering(inset, small ? 31 : 43, data.kicker, small ? 18 : 19, 650, 'var(--muted)', w-2*inset);
+      lettering(inset, small ? 79 : 105, data.title, small ? 35 : 53, 850, 'var(--ink)', w-2*inset);
+      lettering(inset, h-14, data.note, small ? 18 : 15, 500, 'var(--muted)', w-2*inset);
+    }
+
+    const layers = data.layers;
+    const total = layers.reduce((a, l) => a + l.value, 0);
+    let focus = 0;
+    layers.forEach((l, i) => { if (l.value > layers[focus].value) focus = i; });
+    const gut = small ? 5 : 7;
+    const room = end - y0 - gut*(layers.length-1);
+    const minSize = small ? 18 : 20;
+    // 층 높이 = 몫. 얇은 층이 글자 한 줄보다 얇아지면 그 층만 한 줄 높이로 받치고 나머지에서 같은 비율로 덜어 냄
+    const floorH = minSize * 1.7;
+    let heights = layers.map(l => room * l.value / total);
+    const thin = heights.map(v => v < floorH);
+    const lifted = thin.reduce((a, t) => a + (t ? floorH : 0), 0);
+    const restShare = layers.reduce((a, l, i) => a + (thin[i] ? 0 : l.value), 0);
+    heights = heights.map((v, i) => thin[i] ? floorH : (room - lifted) * layers[i].value / restShare);
+    const palette = ['var(--ink)', 'var(--accent-2)'];
+    const fmt = v => Number(v).toLocaleString('ko-KR');
+    const pct = v => Math.round(v * 100) + '%';
+    let y = y0, other = 0;
+    layers.forEach((l, i) => {
+      const lh = heights[i];
+      const hero = i === focus;
+      const fill = hero ? 'var(--accent)' : palette[other++ % palette.length];
+      const ink = hero ? 'var(--ink)' : 'var(--bg)';
+      box(0, y, w, lh, fill);
+      const share = pct(l.value / total);
+      const money = '월 ' + fmt(l.value) + data.unit;
+      if (hero) {
+        // 초점 층: 이름 위, 몫은 층 높이에 맞춘 큰 숫자, 오른쪽 아래에 금액, 오른쪽 위에 구성
+        const pad = small ? 18 : 30;
+        const nameSize = small ? 26 : 40;
+        lettering(inset, y + pad + nameSize*.8, l.label, nameSize, 850, ink, w*.5);
+        const bigRoom = lh - (pad + nameSize*1.15) - pad;
+        const big = lettering(inset - (small ? 3 : 6), y + lh - pad, share, Math.min(small ? 170 : 260, bigRoom * 1.25), 850, ink, w*.55);
+        const right = w - inset;
+        const m = lettering(0, y + lh - pad, money, small ? 22 : 34, 800, ink);
+        m.setAttribute('x', right - m.getComputedTextLength());
+        if (l.parts && lh > (small ? 120 : 150)) {
+          const p = lettering(0, y + pad + nameSize*.8, l.parts, minSize, 650, ink);
+          const pw = p.getComputedTextLength();
+          if (right - pw > inset + w*.3) p.setAttribute('x', right - pw); else p.remove();
+        }
+        if (+big.getAttribute('x') + big.getComputedTextLength() + 24 > +m.getAttribute('x')) m.remove();
+      } else {
+        // 다른 층: 한 줄이면 이름과 몫을 나란히, 두 줄 자리가 나면 구성을 이름 아래에
+        const size = Math.max(minSize, Math.min(small ? 24 : 30, lh * .5));
+        const mid = y + lh/2 + size*.36;
+        const two = l.parts && lh > size * 3.4 && !small;
+        const base = two ? mid - size*.55 : mid;
+        const nm = lettering(inset, base, l.label, size, 800, ink);
+        const sh = lettering(inset + nm.getComputedTextLength() + size*.5, base, share, size, 850, ink);
+        if (two) lettering(inset, base + size*1.15, l.parts, minSize, 550, ink);
+        const m = lettering(0, mid, money, Math.max(small ? minSize : 14, size*.85), 700, ink);
+        const mx = w - inset - m.getComputedTextLength();
+        m.setAttribute('x', mx);
+        if (+sh.getAttribute('x') + sh.getComputedTextLength() + 20 > mx) m.remove();
+      }
+      y += lh + gut;
+    });
+    document.querySelector('#summary').textContent = [...art.querySelectorAll('text')].map(el => el.textContent).join(' · ');
+  }
+  addEventListener('resize',draw);
+  addEventListener('hashchange',draw);
+  draw();
+})();
+</script>
+</body>
+</html>

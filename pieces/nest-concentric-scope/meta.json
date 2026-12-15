@@ -1,0 +1,33 @@
+{
+  "slug": "nest-concentric-scope",
+  "family": "infographic",
+  "kind": "concentric-scope",
+  "ko": "포함 동심원",
+  "en": "Concentric scope map",
+  "oneLiner": "포함 범위를 바깥 원부터 좁혀 가장 안쪽 업무를 짚는다.",
+  "answers": [
+    "위계",
+    "개념 비교"
+  ],
+  "expression": [
+    "포함 원",
+    "중심 범위 강조",
+    "겹별 풀이"
+  ],
+  "dataShape": "{kicker, title, titleAccent?, note, layers:[{label,detail}] 바깥부터 3–5개, scopeLabel}",
+  "useWhen": "전체 업무 중 이번에 다룰 범위를 한정할 때",
+  "avoid": "겹 사이에 교집합만 있고 완전한 포함 관계가 없을 때",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "question": "위계/개념 비교",
+  "shape": "blocks",
+  "focus_device": "가장 안쪽 채운 원",
+  "track": "deck",
+  "themes": []
+}

@@ -1,0 +1,18 @@
+{
+  "kicker": "이번 분기 지점별 신규 계약, 상위 8곳",
+  "title": "강남점이 신규 계약 1위를 지키고 2위와 격차를 벌림",
+  "titleEm": "2위와 격차를 벌림",
+  "note": "단위: 건. 막대 위 세로 눈금은 지난 분기 값. 예시 데이터(지어낸 수치)",
+  "unit": "건",
+  "compareLabel": "지난 분기",
+  "rows": [
+    { "label": "강남점", "value": 412, "compare": 356 },
+    { "label": "판교점", "value": 318, "compare": 330 },
+    { "label": "여의도점", "value": 291, "compare": 262 },
+    { "label": "잠실점", "value": 254, "compare": 241 },
+    { "label": "성수점", "value": 236, "compare": 198 },
+    { "label": "마곡점", "value": 188, "compare": 205 },
+    { "label": "광교점", "value": 162, "compare": 150 },
+    { "label": "송도점", "value": 131, "compare": 139 }
+  ]
+}

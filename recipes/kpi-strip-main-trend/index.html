@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>지표 띠와 작년선 주 추이 · kpi-strip-main-trend</title>
+<style>
+  /* 색은 kit/themes/glow.css 변수 값을 옮겨 씀 */
+  :root {
+    --bg: #010102;
+    --panel: #0F1011;
+    --ink: #F7F8F8;
+    --muted: #8A8F98;
+    --label: #D0D6E0;
+    --mark: #383B44;
+    --good: #4CC38A;
+    --bad: #FF6B70;
+    --panel-shadow: 0 0 0 1px rgba(247, 248, 248, .07);
+    --title-weight: 400;
+    --em-weight: 600;
+    --font: "Pretendard Variable", "Pretendard", "Noto Sans CJK KR", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; overflow: hidden; background: var(--bg); }
+  body { font-family: var(--font); color: var(--ink); -webkit-font-smoothing: antialiased; }
+
+  /* stage: 1280x720 무대, 창에 비율 유지로 맞춤 */
+  .stage {
+    position: absolute; left: 50%; top: 50%;
+    width: 1280px; height: 720px;
+    transform: translate(-50%, -50%); transform-origin: 50% 50%;
+    background: var(--bg);
+  }
+
+  /* layout: layouts/dash-kpi-main-side 의 grid. 옆 칸 폭을 340에서 420으로, 지표 띠를 104에서 96으로, 옆 두 칸 높이를 0.9:1.1로(작은 칸에서는 조각이 이름을 숨김) */
+  .stage {
+    display: grid; padding: 30px 48px 24px; gap: 18px;
+    grid-template-columns: minmax(0, 1fr) 420px;
+    grid-template-rows: 56px 96px minmax(0, 0.9fr) minmax(0, 1.1fr) 20px;
+    grid-template-areas:
+      "title title"
+      "kpi-band kpi-band"
+      "hero side-1"
+      "hero side-2"
+      "foot foot";
+  }
+  [data-slot="title"] { grid-area: title; }
+  [data-slot="kpi-band"] { grid-area: kpi-band; }
+  [data-slot="hero"] { grid-area: hero; }
+  [data-slot="side-1"] { grid-area: side-1; }
+  [data-slot="side-2"] { grid-area: side-2; }
+  [data-slot="foot"] { grid-area: foot; }
+
+  /* recipe: 칸 안 내용 */
+  [data-slot] { min-width: 0; min-height: 0; }
+  [data-slot="title"] { display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; }
+  .kicker { font-size: 14px; line-height: 18px; font-weight: 500; color: var(--muted); white-space: nowrap; }
+  h1 { font-size: 28px; line-height: 1.22; font-weight: var(--title-weight); letter-spacing: -0.025em; color: var(--muted); white-space: nowrap; }
+  h1 em { font-style: normal; font-weight: var(--em-weight); color: var(--ink); }
+  [data-slot="foot"] { display: flex; align-items: center; }
+  [data-slot="foot"] p { font-size: 14px; line-height: 20px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cell { display: flex; flex-direction: column; background: var(--panel); border-radius: 8px; box-shadow: var(--panel-shadow); padding: 12px 16px 8px; }
+  .cell h2 { flex: none; font-size: 15px; line-height: 20px; font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cell h2 span { font-weight: 400; color: var(--muted); margin-left: 8px; font-size: 14px; }
+  .cell iframe { display: block; flex: 1 1 auto; min-height: 0; width: 100%; border: 0; margin-top: 4px; background: var(--panel); }
+  [data-slot="side-1"].cell, [data-slot="side-2"].cell { padding: 8px 14px 4px; }
+  [data-slot="side-1"].cell h2, [data-slot="side-2"].cell h2 { line-height: 18px; }
+  .cell iframe { margin-top: 2px; }
+  .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; background: var(--panel); border-radius: 8px; box-shadow: var(--panel-shadow); padding: 14px 24px; }
+  .kpi { display: grid; grid-template-columns: minmax(0, 1fr) 92px; grid-template-rows: auto 1fr auto; column-gap: 12px; }
+  .kpi-label { grid-column: 1 / 3; font-size: 14px; font-weight: 500; color: var(--label); white-space: nowrap; }
+  .kpi-value { grid-column: 1; align-self: end; font-size: 34px; font-weight: 600; letter-spacing: -0.04em; line-height: 1; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .kpi-value small { font-size: 15px; font-weight: 500; letter-spacing: -0.01em; margin-left: 4px; color: var(--label); }
+  .kpi-spark { grid-column: 2; grid-row: 2 / 4; align-self: end; width: 92px; height: 46px; display: block; }
+  .kpi-spark rect { fill: var(--mark); }
+  .kpi-spark rect.now { fill: var(--label); }
+  .kpi-cmp { grid-column: 1; margin-top: 8px; font-size: 14px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .kpi-cmp .good { color: var(--good); font-weight: 600; margin-right: 6px; }
+  .kpi-cmp .bad { color: var(--bad); font-weight: 600; margin-right: 6px; }
+</style>
+</head>
+<body>
+<main class="stage" data-layout="dash-kpi-main-side" data-recipe="kpi-strip-main-trend">
+  <div data-slot="title"><p class="kicker">가상 전기차 충전 사업자 · 2026년 11월 운영 지표</p><h1>월 충전량이 <em>1월부터 11월까지 매달 작년 같은 달을 넘음</em></h1></div>
+  <section data-slot="kpi-band" class="kpis" id="kpis" aria-label="11월 운영 지표 4개"></section>
+  <section data-slot="hero" class="cell"><h2>월별 충전량<span>2026년과 2025년, MWh</span></h2><iframe data-piece="line-yoy-overlay" title="월별 충전량, 2026년과 2025년" loading="lazy"></iframe></section>
+  <section data-slot="side-1" class="cell"><h2>권역별 충전량<span>11월, MWh</span></h2><iframe data-piece="lollipop-many-categories" title="권역별 11월 충전량" loading="lazy"></iframe></section>
+  <section data-slot="side-2" class="cell"><h2>충전기 종류별 몫<span>11월, MWh</span></h2><iframe data-piece="segmented-share-bar" title="충전기 종류별 11월 충전량 몫" loading="lazy"></iframe></section>
+  <div data-slot="foot"><p>가상 회사 예시 데이터(지어낸 수치). 충전량 단위 MWh. 가동률 = 충전 중인 시간 ÷ 운영 시간. 지표 띠 비교는 작년 11월, 막대는 최근 6개월(오른쪽 끝이 11월).</p></div>
+</main>
+<script type="application/json" id="data">
+{
+  "theme": "glow",
+  "tokens": {
+    "main": {
+      "--bg": "#0F1011",
+      "--stage-deco": "none"
+    },
+    "support": {
+      "--bg": "#0F1011",
+      "--stage-deco": "none",
+      "--focus-style": "solid",
+      "--mark-focus": "#4A4D57",
+      "--focus-shadow": "none",
+      "--focus-1": "#4A4D57",
+      "--focus-2": "#4A4D57",
+      "--focus-3": "#4A4D57",
+      "--focus-4": "#4A4D57",
+      "--focus-5": "#4A4D57",
+      "--focus-edge": "transparent",
+      "--focus-soft": "rgba(247, 248, 248, .08)",
+      "--line-focus": "#D0D6E0",
+      "--on-focus-hi": "#F7F8F8",
+      "--accent": "#D0D6E0"
+    }
+  },
+  "slots": {
+    "hero": {
+      "piece": "line-yoy-overlay",
+      "tone": "main",
+      "data": {
+        "unit": "MWh",
+        "thisLabel": "2026년",
+        "prevLabel": "2025년",
+        "rows": [
+          {
+            "label": "1월",
+            "prev": 2480,
+            "value": 3010
+          },
+          {
+            "label": "2월",
+            "prev": 2390,
+            "value": 2890
+          },
+          {
+            "label": "3월",
+            "prev": 2650,
+            "value": 3240
+          },
+          {
+            "label": "4월",
+            "prev": 2720,
+            "value": 3380
+          },
+          {
+            "label": "5월",
+            "prev": 2860,
+            "value": 3560
+          },
+          {
+            "label": "6월",
+            "prev": 2950,
+            "value": 3720
+          },
+          {
+            "label": "7월",
+            "prev": 3120,
+            "value": 4010
+          },
+          {
+            "label": "8월",
+            "prev": 3210,
+            "value": 4150
+          },
+          {
+            "label": "9월",
+            "prev": 3330,
+            "value": 4280
+          },
+          {
+            "label": "10월",
+            "prev": 3490,
+            "value": 4560
+          },
+          {
+            "label": "11월",
+            "prev": 3680,
+            "value": 4820
+          },
+          {
+            "label": "12월",
+            "prev": 3860
+          }
+        ]
+      }
+    },
+    "side-1": {
+      "piece": "lollipop-many-categories",
+      "tone": "support",
+      "data": {
+        "unit": "MWh",
+        "focus": "수도권",
+        "rows": [
+          {
+            "label": "수도권",
+            "value": 2140
+          },
+          {
+            "label": "영남",
+            "value": 1010
+          },
+          {
+            "label": "충청",
+            "value": 720
+          },
+          {
+            "label": "호남",
+            "value": 520
+          },
+          {
+            "label": "강원·제주",
+            "value": 430
+          }
+        ]
+      }
+    },
+    "side-2": {
+      "piece": "segmented-share-bar",
+      "tone": "support",
+      "data": {
+        "unit": "MWh",
+        "focus": "급속",
+        "rows": [
+          {
+            "label": "급속",
+            "value": 2170
+          },
+          {
+            "label": "초급속",
+            "value": 1590
+          },
+          {
+            "label": "완속",
+            "value": 1060
+          }
+        ]
+      }
+    }
+  },
+  "kpis": [
+    {
+      "label": "11월 충전량",
+      "value": "4,820",
+      "unit": "MWh",
+      "delta": "▲ 31.0%",
+      "tone": "good",
+      "ref": "작년 3,680",
+      "series": [
+        3720,
+        4010,
+        4150,
+        4280,
+        4560,
+        4820
+      ]
+    },
+    {
+      "label": "충전 건수",
+      "value": "21.4",
+      "unit": "만 건",
+      "delta": "▲ 23.7%",
+      "tone": "good",
+      "ref": "작년 17.3만",
+      "series": [
+        17.0,
+        18.1,
+        18.9,
+        19.6,
+        20.5,
+        21.4
+      ]
+    },
+    {
+      "label": "평균 가동률",
+      "value": "38",
+      "unit": "%",
+      "delta": "▲ 4%p",
+      "tone": "good",
+      "ref": "작년 34%",
+      "series": [
+        33,
+        35,
+        36,
+        36,
+        37,
+        38
+      ]
+    },
+    {
+      "label": "고장 충전기 수리 대기",
+      "value": "3.2",
+      "unit": "시간",
+      "delta": "▼ 1.1시간",
+      "tone": "good",
+      "ref": "작년 4.3시간",
+      "series": [
+        4.6,
+        4.2,
+        3.9,
+        3.7,
+        3.4,
+        3.2
+      ]
+    }
+  ]
+}
+</script>
+<script>
+  (() => {
+    const D = JSON.parse(document.getElementById('data').textContent);
+    const SVG = 'http://www.w3.org/2000/svg';
+    const sum = (a) => a.reduce((s, v) => s + v, 0);
+    const mk = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+    const rows = D.slots.hero.data.rows, nov = rows[10];
+    window.__checks = [
+      ['띠 충전량 = 추이 11월', Number(D.kpis[0].value.replace(',', '')), nov.value],
+      ['띠 증감률', Number(D.kpis[0].delta.replace(/[^0-9.]/g, '')), Math.round((nov.value / nov.prev - 1) * 1000) / 10],
+      ['권역 합 = 11월 충전량', sum(D.slots['side-1'].data.rows.map((r) => r.value)), nov.value],
+      ['종류 합 = 11월 충전량', sum(D.slots['side-2'].data.rows.map((r) => r.value)), nov.value],
+      ['띠 막대 끝 = 11월', D.kpis[0].series[5], nov.value],
+    ];
+    // 지표 띠: 이름 + 숫자 + 작년 같은 달 비교 + 최근 6개월 막대(끝 달만 밝게). 강조색은 쓰지 않음
+    const box = document.getElementById('kpis');
+    D.kpis.forEach((k) => {
+      const t = mk('div', 'kpi');
+      t.appendChild(mk('div', 'kpi-label', k.label));
+      const v = mk('div', 'kpi-value', k.value); v.appendChild(mk('small', '', k.unit)); t.appendChild(v);
+      const s = document.createElementNS(SVG, 'svg'); s.setAttribute('class', 'kpi-spark'); s.setAttribute('viewBox', '0 0 92 46');
+      const lo = Math.min(...k.series) * 0.85, hi = Math.max(...k.series);
+      k.series.forEach((val, i) => {
+        const h = 6 + (val - lo) / (hi - lo) * 40;
+        const r = document.createElementNS(SVG, 'rect');
+        r.setAttribute('x', i * 16); r.setAttribute('y', 46 - h); r.setAttribute('width', 11); r.setAttribute('height', h); r.setAttribute('rx', 2);
+        if (i === k.series.length - 1) r.setAttribute('class', 'now');
+        s.appendChild(r);
+      });
+      t.appendChild(s);
+      const c = mk('div', 'kpi-cmp');
+      c.appendChild(mk('span', k.tone, k.delta));
+      c.appendChild(document.createTextNode(k.ref));
+      t.appendChild(c);
+      box.appendChild(t);
+    });
+  })();
+  (() => {
+    const D = JSON.parse(document.getElementById('data').textContent);
+    // 숫자 맞춤 검사: 칸끼리 같은 수를 말하는지. 어긋나면 콘솔 오류
+    const near = (a, b) => Math.abs(a - b) < 0.051;
+    (window.__checks || []).forEach(([name, a, b]) => { if (!near(a, b)) console.error('데이터 불일치: ' + name + ' ' + a + ' != ' + b); });
+    // 칸마다 조각 주소: embed + bare + static + theme, #data=<칸 데이터 + 칸 tone의 tokens>
+    document.querySelectorAll('[data-slot] iframe[data-piece]').forEach((f) => {
+      const slot = f.closest('[data-slot]').getAttribute('data-slot');
+      const s = D.slots[slot];
+      if (!s) return;
+      const data = Object.assign({ tokens: D.tokens[s.tone] }, s.data);
+      f.src = '../../pieces/' + s.piece + '/index.html?embed=1&bare=1&static=1&theme=' + D.theme + '#data=' + encodeURIComponent(JSON.stringify(data));
+    });
+    // 무대 1280x720을 창에 맞춰 비율 유지로 늘림
+    const stage = document.querySelector('.stage');
+    function fit() {
+      const k = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+      stage.style.transform = 'translate(-50%, -50%) scale(' + k + ')';
+    }
+    window.addEventListener('resize', fit);
+    fit();
+  })();
+</script>
+</body>
+</html>

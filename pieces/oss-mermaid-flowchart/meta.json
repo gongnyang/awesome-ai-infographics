@@ -1,0 +1,37 @@
+{
+  "slug": "oss-mermaid-flowchart",
+  "family": "infographic",
+  "kind": "흐름도(flowchart)",
+  "ko": "Mermaid 순서도",
+  "en": "Mermaid flowchart",
+  "oneLiner": "Mermaid flowchart 문법으로 판단 마름모와 두 갈래가 있는 업무 순서를 그린 기본 순서도",
+  "answers": [
+    "흐름",
+    "과정·구조"
+  ],
+  "expression": [
+    "도형 마디",
+    "화살표 연결",
+    "선 이름"
+  ],
+  "dataShape": "{kicker, title, note, code: Mermaid 원문, labels: 그린 뒤 글자를 바꿀 이름 표(선택, 생키 문법이 한글을 못 읽어 씀), codeNarrow: 좁은 판(520px 미만)용 원문(선택), maxScale: 확대 상한(기본 1.5)}",
+  "useWhen": "판단 한두 개가 끼는 짧은 업무 순서를 글로 적어 두고 그대로 그릴 때",
+  "avoid": "마디가 15개를 넘을 때, 시간 길이가 중요할 때",
+  "motion": "없음",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": "Mermaid 기본 예제 꼴"
+  },
+  "license": "MIT",
+  "credits": [
+    {
+      "title": "Mermaid 12.4.1",
+      "url": "https://github.com/mermaid-js/mermaid",
+      "license": "MIT"
+    }
+  ],
+  "track": "base",
+  "engine": "mermaid",
+  "themes": []
+}

@@ -1,0 +1,41 @@
+{
+  "slug": "tensor-shape-pipeline",
+  "family": "infographic",
+  "kind": "텐서 모양 흐름",
+  "ko": "입력부터 출력까지 단계별 텐서 모양 흐름",
+  "en": "Tensor shape pipeline from tokens to logits",
+  "oneLiner": "단계마다 세로 칸 하나를 두고 토큰마다 한 줄씩 흰 토큰 칩, 가는 벡터 캡슐, 얇은 블록 층 12장을 가로지르는 남색 선, 점수 캡슐로 이어 그린 뒤, 아래 줄에 단계별 모양 칩 [1, 6, 768]을 두고 강조 단계(기본 마지막) 아래에만 강조 표식을 놓아 마지막 차원(칸 수)을 크게 넣는 원리 도식. 강조 단계로 들어가는 선만 그라디언트, 캡슐 길이는 칸 수의 로그",
+  "question": [
+    "과정·구조",
+    "단일 수치"
+  ],
+  "shape": "flow",
+  "answers": [
+    "과정·구조",
+    "단일 수치"
+  ],
+  "expression": [
+    "강조 면",
+    "표식 안 숫자",
+    "줄 맞춘 흐름",
+    "코드 꼬리표"
+  ],
+  "dataShape": "{kicker, title, titleEm, note, tokens: [토큰 글](선택, 없으면 #1..), stages: [{name: 한글 이름, en: 영어 꼬리표(선택), shape: [수], repeat: 같은 층 반복 수(선택, 2 이상이면 세로 층으로 그림)}] 1-6, accent: 강조 단계 번호(음수는 뒤에서, 기본 -1)|이름}. 줄 수는 shape 둘째 값(토큰 수), 8줄(좁은 판 6줄)을 넘으면 '외 n개'. 모양이 2개 값 이하인 단계는 토큰 칩, 3개 이상은 가는 캡슐",
+  "useWhen": "언어 모델 안에서 텐서 모양이 어떻게 바뀌는지, 마지막 출력이 왜 어휘 수만큼의 점수인지 처음 배우는 사람에게 실측 모양으로 보일 때",
+  "avoid": "단계가 7개 이상인 전체 구조도, 축 길이 비교가 결론이 아닌 연산 순서 설명, 배열 값 자체를 보여야 할 때(numpy-broadcasting)",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ]
+}

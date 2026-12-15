@@ -1,0 +1,28 @@
+.fc-group { fill: var(--ink); font-weight: 700; letter-spacing: -0.02em; }
+.fc-prod { fill: var(--ink); font-weight: 700; letter-spacing: -0.02em; }
+.fc-sub { fill: var(--tick-ink); font-weight: 500; }
+.fc-count { fill: var(--ink); font-weight: 650; }
+.fc-num { fill: var(--ink); font-weight: 600; }
+.fc-text { fill: var(--label-ink); font-weight: 500; }
+.fc-legend { fill: var(--tick-ink); font-weight: 500; }
+.fc-yes { fill: var(--ink); }
+.fc-chk { fill: none; stroke: var(--bg); stroke-width: 1.8px; stroke-linecap: round; stroke-linejoin: round; }
+.fc-ring { fill: none; stroke: var(--ink); stroke-width: 1.5px; }
+.fc-half { fill: var(--ink); }
+.fc-no { stroke: var(--tick-ink); stroke-width: 2px; stroke-linecap: round; }
+.fc-m.on-focus .fc-yes, .fc-m.on-focus .fc-half { fill: var(--on-focus); }
+.fc-m.on-focus .fc-ring { stroke: var(--on-focus); }
+.fc-m.on-focus .fc-no { stroke: var(--on-focus-sub); stroke-opacity: .7; }
+.fc-m.on-focus .fc-chk { stroke: var(--mark-focus); }
+.fc-m.on-focus.on-hi .fc-yes, .fc-m.on-focus.on-hi .fc-half { fill: var(--on-focus-hi); }
+.fc-m.on-focus.on-hi .fc-ring { stroke: var(--on-focus-hi); }
+.fc-m.on-focus.on-hi .fc-no { stroke: var(--on-focus-hi); }
+.fc-m.on-focus.on-hi .fc-chk { stroke: var(--on-focus); }
+.fc-on { fill: var(--on-focus); }
+.fc-on.on-hi { fill: var(--on-focus-hi); }
+.fc-on-sub { fill: var(--on-focus-sub); }
+.fc-on-sub.on-hi { fill: var(--on-focus-hi); }
+.fc-m .fc-yes, .fc-m .fc-half { fill: var(--ink-ramp-3); }
+.fc-m .fc-ring { stroke: var(--ink-ramp-3); }
+.fc-m.is-pick .fc-yes, .fc-m.is-pick .fc-half { fill: var(--ink-ramp-1); }
+.fc-m.is-pick .fc-ring { stroke: var(--ink-ramp-1); stroke-width: 1.8px; }

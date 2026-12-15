@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>스파크라인 표와 상위 항목 · detail-table-with-sparks</title>
+<style>
+  /* 색은 kit/themes/glow.css 변수 값을 옮겨 씀 */
+  :root {
+    --bg: #010102;
+    --panel: #0F1011;
+    --ink: #F7F8F8;
+    --muted: #8A8F98;
+    --label: #D0D6E0;
+    --mark: #383B44;
+    --good: #4CC38A;
+    --bad: #FF6B70;
+    --panel-shadow: 0 0 0 1px rgba(247, 248, 248, .07);
+    --title-weight: 400;
+    --em-weight: 600;
+    --font: "Pretendard Variable", "Pretendard", "Noto Sans CJK KR", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; overflow: hidden; background: var(--bg); }
+  body { font-family: var(--font); color: var(--ink); -webkit-font-smoothing: antialiased; }
+
+  /* stage: 1280x720 무대, 창에 비율 유지로 맞춤 */
+  .stage {
+    position: absolute; left: 50%; top: 50%;
+    width: 1280px; height: 720px;
+    transform: translate(-50%, -50%); transform-origin: 50% 50%;
+    background: var(--bg);
+  }
+
+  /* layout: layouts/dash-filter-table-chart 의 grid 정의 그대로 */
+  .stage {
+    display: grid; padding: 36px 48px 24px; gap: 18px;
+    grid-template-columns: 200px minmax(0, 1.3fr) minmax(0, 1fr);
+    grid-template-rows: 56px minmax(0, 1fr) 20px;
+    grid-template-areas:
+      "title title title"
+      "filter table chart"
+      "foot foot foot";
+  }
+  [data-slot="title"] { grid-area: title; }
+  [data-slot="filter"] { grid-area: filter; }
+  [data-slot="table"] { grid-area: table; }
+  [data-slot="chart"] { grid-area: chart; }
+  [data-slot="foot"] { grid-area: foot; }
+
+  /* recipe: 칸 안 내용 */
+  [data-slot] { min-width: 0; min-height: 0; }
+  [data-slot="title"] { display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; }
+  .kicker { font-size: 14px; line-height: 18px; font-weight: 500; color: var(--muted); white-space: nowrap; }
+  h1 { font-size: 28px; line-height: 1.22; font-weight: var(--title-weight); letter-spacing: -0.025em; color: var(--muted); white-space: nowrap; }
+  h1 em { font-style: normal; font-weight: var(--em-weight); color: var(--ink); }
+  [data-slot="foot"] { display: flex; align-items: center; }
+  [data-slot="foot"] p { font-size: 14px; line-height: 20px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cell { display: flex; flex-direction: column; background: var(--panel); border-radius: 8px; box-shadow: var(--panel-shadow); padding: 12px 16px 8px; }
+  .cell h2 { flex: none; font-size: 15px; line-height: 20px; font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cell h2 span { font-weight: 400; color: var(--muted); margin-left: 8px; font-size: 14px; }
+  .cell iframe { display: block; flex: 1 1 auto; min-height: 0; width: 100%; border: 0; margin-top: 4px; background: var(--panel); }
+  .filter { display: flex; flex-direction: column; gap: 18px; padding: 16px 18px; background: var(--panel); border-radius: 8px; box-shadow: var(--panel-shadow); }
+  .filter h2 { font-size: 15px; line-height: 20px; font-weight: 600; color: var(--ink); }
+  .filter dl { display: flex; flex-direction: column; gap: 16px; }
+  .filter dt { font-size: 14px; line-height: 18px; color: var(--muted); }
+  .filter dd { margin-top: 4px; font-size: 16px; line-height: 22px; font-weight: 600; color: var(--label); word-break: keep-all; }
+</style>
+</head>
+<body>
+<main class="stage" data-layout="dash-filter-table-chart" data-recipe="detail-table-with-sparks">
+  <div data-slot="title"><p class="kicker">가상 비즈니스 호텔 체인 · 운영 지표 상세, 2026년 1월부터 11월까지</p><h1>운영 지표 다섯 가운데 체크인 대기 시간만 목표를 벗어났고, <em>부산역점이 가장 김</em></h1></div>
+  <section data-slot="filter" class="filter" aria-label="거르기 조건"><h2>거르기 조건</h2><dl><div><dt>기간</dt><dd>2026년 1월부터 11월</dd></div><div><dt>권역</dt><dd>전국</dd></div><div><dt>지점</dt><dd>비즈니스 호텔 12곳</dd></div><div><dt>비교 기준</dt><dd>올해 월 목표</dd></div></dl></section>
+  <section data-slot="table" class="cell"><h2>운영 지표<span>체인 평균, 1월부터 11월</span></h2><iframe data-piece="spark-table-metrics" title="운영 지표 5개, 1월부터 11월까지" loading="lazy"></iframe></section>
+  <section data-slot="chart" class="cell"><h2>지점별 체크인 대기<span>11월, 분</span></h2><iframe data-piece="lollipop-many-categories" title="지점별 11월 체크인 대기 시간" loading="lazy"></iframe></section>
+  <div data-slot="foot"><p>가상 회사 예시 데이터(지어낸 수치). 체크인 대기 = 도착 뒤 객실 키를 받기까지 걸린 시간의 월 평균. 표 끝 칸 체인 평균 = 지점 12곳의 단순 평균.</p></div>
+</main>
+<script type="application/json" id="data">
+{
+  "theme": "glow",
+  "tokens": {
+    "main": {
+      "--bg": "#0F1011",
+      "--stage-deco": "none"
+    },
+    "support": {
+      "--bg": "#0F1011",
+      "--stage-deco": "none",
+      "--focus-style": "solid",
+      "--mark-focus": "#4A4D57",
+      "--focus-shadow": "none",
+      "--focus-1": "#4A4D57",
+      "--focus-2": "#4A4D57",
+      "--focus-3": "#4A4D57",
+      "--focus-4": "#4A4D57",
+      "--focus-5": "#4A4D57",
+      "--focus-edge": "transparent",
+      "--focus-soft": "rgba(247, 248, 248, .08)",
+      "--line-focus": "#D0D6E0",
+      "--on-focus-hi": "#F7F8F8"
+    }
+  },
+  "slots": {
+    "table": {
+      "piece": "spark-table-metrics",
+      "tone": "main",
+      "data": {
+        "span": "1월부터 11월까지",
+        "lastLabel": "11월",
+        "focus": "체크인 대기 시간",
+        "rows": [
+          {
+            "label": "객실 점유율",
+            "values": [
+              71,
+              73,
+              76,
+              78,
+              80,
+              83,
+              88,
+              90,
+              84,
+              81,
+              79
+            ],
+            "target": 78,
+            "better": "up",
+            "unit": "%",
+            "digits": 0
+          },
+          {
+            "label": "평균 객실 단가",
+            "values": [
+              12.4,
+              12.1,
+              12.8,
+              13.0,
+              13.4,
+              14.2,
+              15.8,
+              16.1,
+              14.6,
+              13.9,
+              13.5
+            ],
+            "target": 13.0,
+            "better": "up",
+            "unit": "만 원",
+            "digits": 1
+          },
+          {
+            "label": "재방문 고객 비율",
+            "values": [
+              34,
+              35,
+              35,
+              36,
+              36,
+              37,
+              36,
+              35,
+              37,
+              38,
+              38
+            ],
+            "target": 35,
+            "better": "up",
+            "unit": "%",
+            "digits": 0
+          },
+          {
+            "label": "체크인 대기 시간",
+            "values": [
+              5.2,
+              5.4,
+              5.9,
+              6.1,
+              6.6,
+              7.0,
+              8.3,
+              8.8,
+              8.6,
+              9.0,
+              9.4
+            ],
+            "target": 6,
+            "better": "down",
+            "unit": "분",
+            "digits": 1
+          },
+          {
+            "label": "고객 평점",
+            "values": [
+              4.4,
+              4.4,
+              4.5,
+              4.5,
+              4.4,
+              4.4,
+              4.3,
+              4.3,
+              4.3,
+              4.3,
+              4.2
+            ],
+            "target": 4.2,
+            "better": "up",
+            "unit": "점",
+            "digits": 1
+          }
+        ]
+      }
+    },
+    "chart": {
+      "piece": "lollipop-many-categories",
+      "tone": "support",
+      "data": {
+        "unit": "분",
+        "focus": "부산역점",
+        "rows": [
+          {
+            "label": "부산역점",
+            "value": 18.2
+          },
+          {
+            "label": "서울역점",
+            "value": 13.5
+          },
+          {
+            "label": "해운대점",
+            "value": 11.8
+          },
+          {
+            "label": "강남점",
+            "value": 10.9
+          },
+          {
+            "label": "명동점",
+            "value": 9.6
+          },
+          {
+            "label": "대전점",
+            "value": 8.4
+          },
+          {
+            "label": "광주점",
+            "value": 7.9
+          },
+          {
+            "label": "제주공항점",
+            "value": 7.6
+          },
+          {
+            "label": "수원점",
+            "value": 6.8
+          },
+          {
+            "label": "송도점",
+            "value": 6.2
+          },
+          {
+            "label": "대구점",
+            "value": 6.1
+          },
+          {
+            "label": "여의도점",
+            "value": 5.8
+          }
+        ]
+      }
+    }
+  }
+}
+</script>
+<script>
+  (() => {
+    const D = JSON.parse(document.getElementById('data').textContent);
+    const b = D.slots.chart.data.rows.map((r) => r.value);
+    const row = D.slots.table.data.rows.find((r) => r.label === '체크인 대기 시간');
+    window.__checks = [
+      ['지점 단순 평균 = 표 11월 값', Math.round(b.reduce((s, v) => s + v, 0) / b.length * 10) / 10, row.values[row.values.length - 1]],
+    ];
+  })();
+  (() => {
+    const D = JSON.parse(document.getElementById('data').textContent);
+    // 숫자 맞춤 검사: 칸끼리 같은 수를 말하는지. 어긋나면 콘솔 오류
+    const near = (a, b) => Math.abs(a - b) < 0.051;
+    (window.__checks || []).forEach(([name, a, b]) => { if (!near(a, b)) console.error('데이터 불일치: ' + name + ' ' + a + ' != ' + b); });
+    // 칸마다 조각 주소: embed + bare + static + theme, #data=<칸 데이터 + 칸 tone의 tokens>
+    document.querySelectorAll('[data-slot] iframe[data-piece]').forEach((f) => {
+      const slot = f.closest('[data-slot]').getAttribute('data-slot');
+      const s = D.slots[slot];
+      if (!s) return;
+      const data = Object.assign({ tokens: D.tokens[s.tone] }, s.data);
+      f.src = '../../pieces/' + s.piece + '/index.html?embed=1&bare=1&static=1&theme=' + D.theme + '#data=' + encodeURIComponent(JSON.stringify(data));
+    });
+    // 무대 1280x720을 창에 맞춰 비율 유지로 늘림
+    const stage = document.querySelector('.stage');
+    function fit() {
+      const k = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+      stage.style.transform = 'translate(-50%, -50%) scale(' + k + ')';
+    }
+    window.addEventListener('resize', fit);
+    fit();
+  })();
+</script>
+</body>
+</html>

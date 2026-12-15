@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>diverging-bar-baseline</title>
+<style>
+  :root {
+    --bg: #FFFFFF;
+    --surface: color-mix(in srgb, var(--bg) 94%, var(--ink));
+    --ink: #0E2226;
+    --muted: #84979B;
+    --accent: #00897B;
+    --accent-2: #00897B;
+    --line: 1.5px;
+    --font: "Pretendard", "Pretendard Variable", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; overflow: hidden; background: var(--bg); }
+  body { font-family: var(--font); color: var(--ink); -webkit-font-smoothing: antialiased; }
+
+  .stage {
+    position: absolute; left: 50%; top: 50%;
+    width: 1280px; height: 720px;
+    transform: translate(-50%, -50%);
+    transform-origin: 50% 50%;
+    background: var(--bg);
+    display: grid; grid-template-rows: auto 1fr auto;
+    padding: 58px 88px 38px;
+    overflow: hidden;
+  }
+  html[data-embed] .stage { left: 0; top: 0; transform-origin: 0 0; padding: 26px 30px 18px; }
+  html[data-bare] .head, html[data-bare] .foot { display: none; }
+  html[data-bare] .stage { grid-template-rows: 1fr; padding: 34px 56px; }
+  html[data-bare][data-embed] .stage { padding: 14px 18px; }
+
+  .head { margin-bottom: 26px; }
+  html[data-embed] .head { margin-bottom: 14px; }
+  .kicker {
+    font-size: 17px; font-weight: 500; letter-spacing: -0.005em;
+    color: color-mix(in srgb, var(--ink) 55%, var(--bg));
+  }
+  .title {
+    margin-top: 10px;
+    font-size: 40px; font-weight: 700; line-height: 1.25; letter-spacing: -0.025em;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .plot { position: relative; min-height: 0; }
+  .plot svg { position: absolute; inset: 0; display: block; overflow: visible; }
+  .foot {
+    margin-top: 20px; padding-top: 12px;
+    border-top: 1px solid color-mix(in srgb, var(--muted) 30%, var(--bg));
+    font-size: 14px; color: color-mix(in srgb, var(--ink) 50%, var(--bg));
+  }
+
+  svg text { font-family: var(--font); font-variant-numeric: tabular-nums; }
+  .side { fill: color-mix(in srgb, var(--ink) 55%, var(--bg)); font-weight: 600; }
+  .basetag { fill: var(--ink); font-weight: 700; }
+  .baseline { stroke: var(--ink); stroke-width: calc(var(--line) * 1.6); }
+  .stripe { fill: color-mix(in srgb, var(--muted) 7%, var(--bg)); }
+  .pos { fill: color-mix(in srgb, var(--muted) 62%, var(--bg)); }
+  .neg { fill: var(--bg); stroke: color-mix(in srgb, var(--muted) 92%, var(--ink)); stroke-width: var(--line); }
+  .pos.is-focus { fill: var(--accent); }
+  .neg.is-focus { fill: color-mix(in srgb, var(--accent) 12%, var(--bg)); stroke: var(--accent); stroke-width: calc(var(--line) * 1.8); }
+  .lab { fill: color-mix(in srgb, var(--ink) 70%, var(--bg)); font-weight: 500; }
+  .lab.is-focus { fill: var(--ink); font-weight: 700; }
+  .val { fill: color-mix(in srgb, var(--ink) 60%, var(--bg)); font-weight: 600; }
+  .val.is-focus { fill: var(--accent); font-weight: 800; letter-spacing: -0.02em; }
+</style>
+<script data-tokens-override>
+/* #data= 안의 tokens 객체({"--accent":"#..."})를 :root에 덮어씀. 조합·예시가 조각 색을 한 체계로 맞출 때 씀 */
+(function(){function apply(){try{var m=location.hash.match(/(?:^#|&)data=([^&]*)/);if(!m)return;var d=JSON.parse(decodeURIComponent(m[1]));var t=d&&d.tokens;if(!t||typeof t!=="object")return;var s=document.documentElement.style;Object.keys(t).forEach(function(k){if(/^--[a-z0-9-]+$/.test(k))s.setProperty(k,String(t[k]));});}catch(e){}}apply();addEventListener("hashchange",apply);})();
+</script>
+</head>
+<body>
+<main class="stage">
+  <header class="head">
+    <p class="kicker" id="kicker"></p>
+    <h1 class="title" id="title"></h1>
+  </header>
+  <div class="plot" id="plot"><svg id="chart" role="img"></svg></div>
+  <footer class="foot" id="note"></footer>
+</main>
+
+<script type="application/json" id="data">
+{
+  "kicker": "올해 월별 강수량, 평년과 비교",
+  "title": "7월 비가 평년보다 절반 가까이 더 내림",
+  "note": "단위: %. 평년 강수량 대비 차이. 예시 데이터(지어낸 수치)",
+  "unit": "%",
+  "baseLabel": "평년",
+  "negLabel": "평년보다 적음",
+  "posLabel": "평년보다 많음",
+  "rows": [
+    { "label": "1월", "value": -12 },
+    { "label": "2월", "value": -31 },
+    { "label": "3월", "value": 8 },
+    { "label": "4월", "value": 15 },
+    { "label": "5월", "value": -6 },
+    { "label": "6월", "value": 22 },
+    { "label": "7월", "value": 46, "focus": true },
+    { "label": "8월", "value": -19 }
+  ]
+}
+</script>
+<!--
+  데이터 꼴
+  rows      {label, value, focus?} 5-10행. value는 기준(0)에서 벗어난 양. 음수는 왼쪽 빈 막대, 양수는 오른쪽 채운 막대
+            focus가 없으면 절댓값이 가장 큰 행을 강조
+  unit      값 뒤 단위(선택). baseLabel 기준선 이름, negLabel·posLabel 좌우 방향 이름(선택)
+  highlight false면 강조색 없이 모두 중립색(선택, 보조 칸용)
+-->
+<script>
+(() => {
+  const stage = document.querySelector('.stage');
+  const plot = document.getElementById('plot');
+  const svg = document.getElementById('chart');
+  const NS = svg.namespaceURI;
+  const params = new URLSearchParams(location.search);
+  const FLAG = { embed: params.get('embed') === '1', bare: params.get('bare') === '1', static: params.get('static') === '1' };
+  for (const k in FLAG) if (FLAG[k]) document.documentElement.setAttribute('data-' + k, '');
+
+  // embed: 그리는 폭 W = clamp(창 폭, 640, 1280), H = 창 높이 x (W / 창 폭), 배율 = 창 폭 / W
+  let lastW = 0, lastH = 0, NARROW = false;
+  function fit() {
+    let w = 1280, h = 720, s;
+    if (FLAG.embed) {
+      w = Math.max(640, Math.min(1280, window.innerWidth)); s = window.innerWidth / w; h = window.innerHeight / s;
+      stage.style.transform = 'scale(' + s + ')';
+    } else {
+      s = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+      stage.style.transform = 'translate(-50%, -50%) scale(' + s + ')';
+    }
+    stage.style.width = w + 'px';
+    stage.style.height = h + 'px';
+    // 좁은 판: W < 900이면 보조 글자를 줄이고 글자는 18px 아래로 내리지 않음
+    NARROW = FLAG.embed && w < 900;
+    document.documentElement.toggleAttribute('data-narrow', NARROW);
+    const changed = Math.abs(w - lastW) > 0.5 || Math.abs(h - lastH) > 0.5;
+    lastW = w; lastH = h;
+    return changed;
+  }
+
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  const fmt = (v) => Number(v).toLocaleString('ko-KR', { maximumFractionDigits: 2 });
+  const signed = (v, unit) => (v > 0 ? '+' : v < 0 ? '−' : '') + fmt(Math.abs(v)) + (unit || '');
+
+  function readData() {
+    let raw;
+    try { raw = JSON.parse(document.getElementById('data').textContent); } catch (e) { raw = {}; }
+    raw = Array.isArray(raw) ? { rows: raw } : (raw || {});
+    // #data=<encodeURIComponent(JSON)>: 데이터 블록 위에 얕게 덮어씀. 파싱 실패면 무시
+    { const m = /^#data=(.*)$/.exec(location.hash);
+      if (m) { try { const o = JSON.parse(decodeURIComponent(m[1])); if (o && typeof o === 'object' && !Array.isArray(o)) raw = Object.assign({}, raw, o); } catch (e) {} } }
+    const d = raw;
+    d.rows = (Array.isArray(d.rows) ? d.rows : [])
+      .filter((r) => r && r.label != null && isFinite(Number(r.value)))
+      .map((r) => Object.assign({}, r, { label: String(r.label), value: Number(r.value) }));
+    d.unit = d.unit ? String(d.unit) : '';
+    return d;
+  }
+
+  // 강조 행: focus가 true인 첫 행, 없으면 기준에서 가장 멀리 벗어난 행(highlight:false면 강조 없음)
+  function focusIndex(rows) {
+    const i = rows.findIndex((r) => r.focus === true);
+    if (i >= 0) return i;
+    let m = 0;
+    rows.forEach((r, k) => { if (Math.abs(r.value) > Math.abs(rows[m].value)) m = k; });
+    return m;
+  }
+
+  function el(name, attrs, parent) {
+    const e = document.createElementNS(NS, name);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+
+  function measure(text, cls, size) {
+    const t = el('text', { class: cls, x: 0, y: -999 }, svg);
+    t.style.fontSize = size + 'px';
+    t.textContent = text;
+    const w = t.getComputedTextLength();
+    svg.removeChild(t);
+    return w;
+  }
+
+  function clip(text, cls, size, maxW) {
+    if (measure(text, cls, size) <= maxW) return text;
+    let s = text;
+    while (s.length > 1 && measure(s + '…', cls, size) > maxW) s = s.slice(0, -1);
+    return s + '…';
+  }
+
+  function setText(id, text) {
+    const node = document.getElementById(id);
+    node.textContent = text || '';
+    node.style.display = text ? '' : 'none';
+  }
+
+  function fitTitle(node, max, min) {
+    let size = max;
+    node.style.fontSize = size + 'px';
+    while (node.scrollWidth > node.clientWidth && size > min) {
+      size -= 1;
+      node.style.fontSize = size + 'px';
+    }
+  }
+
+  function render() {
+    const d = readData();
+    setText('kicker', d.kicker);
+    setText('title', d.title);
+    setText('note', d.note);
+    fitTitle(document.getElementById('title'), FLAG.embed ? 30 : 40, 20);
+
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    const W = plot.clientWidth;
+    const H = plot.clientHeight;
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    svg.setAttribute('width', W);
+    svg.setAttribute('height', H);
+    svg.setAttribute('aria-label', d.title || '');
+
+    const rows = d.rows;
+    const n = rows.length;
+    if (!n) return;
+    // highlight가 false면 강조 없이 모두 중립색(보조 칸용). 방향과 채움·윤곽 구분은 그대로
+    const fi = d.highlight === false ? -1 : focusIndex(rows);
+
+    // 머리 줄(기준 이름과 좌우 방향), 행 높이, 글자 크기
+    const fsS = NARROW ? 18 : Math.round(clamp(H * 0.03, 15, 16));
+    const headH = Math.round(fsS * 2.6);
+    const band = Math.min((H - headH) / n, 76);
+    const top = headH + (H - headH - band * n) / 2;
+    const barH = clamp(band * 0.58, 8, 40);
+    const fs = NARROW ? 18 : Math.round(clamp(band * 0.36, 12, 20));
+    const fsF = Math.round(fs * 1.3);
+    const cx = W / 2;
+
+    // 값 글자 폭을 재서 막대가 쓸 반쪽 길이를 정함
+    const valW = Math.max(...rows.map((r, i) => measure(signed(r.value, d.unit), 'val' + (i === fi ? ' is-focus' : ''), i === fi ? fsF : fs)));
+    const half = Math.max(30, cx - valW - 14);
+    const maxAbs = Math.max(...rows.map((r) => Math.abs(r.value))) || 1;
+    const k = half / maxAbs;
+
+    // 짝수 행 옅은 띠로 줄을 따라 읽기 쉽게 함
+    rows.forEach((_, i) => { if (i % 2 === 1) el('rect', { class: 'stripe', x: 0, y: top + band * i, width: W, height: band }, svg); });
+
+    // 머리 줄
+    const tag = el('text', { class: 'basetag', x: cx, y: fsS * 0.9, 'text-anchor': 'middle', 'dominant-baseline': 'central' }, svg);
+    tag.style.fontSize = Math.round(fsS * 1.08) + 'px';
+    tag.textContent = d.baseLabel || '기준';
+    const room = cx - measure(tag.textContent, 'basetag', Math.round(fsS * 1.08)) / 2 - 18;
+    if (d.negLabel) {
+      const t = el('text', { class: 'side', x: cx - 16, y: headH - fsS * 0.55, 'text-anchor': 'end', 'dominant-baseline': 'central' }, svg);
+      t.style.fontSize = fsS + 'px';
+      t.textContent = '← ' + clip(d.negLabel, 'side', fsS, room);
+    }
+    if (d.posLabel) {
+      const t = el('text', { class: 'side', x: cx + 16, y: headH - fsS * 0.55, 'text-anchor': 'start', 'dominant-baseline': 'central' }, svg);
+      t.style.fontSize = fsS + 'px';
+      t.textContent = clip(d.posLabel, 'side', fsS, room) + ' →';
+    }
+
+    // 행: 양수는 오른쪽 채운 막대, 음수는 왼쪽 빈 막대. 이름은 기준선 건너편에
+    const labMax = half - 10;
+    rows.forEach((r, i) => {
+      const isF = i === fi;
+      const cy = top + band * i + band / 2;
+      const len = Math.abs(r.value) * k;
+      const pos = r.value >= 0;
+      const sw = isF ? 2.7 : 1.5;
+      if (len > 0) {
+        if (pos) el('rect', { class: 'pos' + (isF ? ' is-focus' : ''), x: cx, y: cy - barH / 2, width: Math.max(len, 1.5), height: barH }, svg);
+        else el('rect', { class: 'neg' + (isF ? ' is-focus' : ''), x: cx - len + sw / 2, y: cy - barH / 2 + sw / 2, width: Math.max(len - sw, 1), height: barH - sw }, svg);
+      }
+      const lab = el('text', {
+        class: 'lab' + (isF ? ' is-focus' : ''), x: pos ? cx - 14 : cx + 14, y: cy,
+        'text-anchor': pos ? 'end' : 'start', 'dominant-baseline': 'central'
+      }, svg);
+      lab.style.fontSize = fs + 'px';
+      lab.textContent = clip(r.label, 'lab is-focus', fs, labMax);
+      const val = el('text', {
+        class: 'val' + (isF ? ' is-focus' : ''), x: pos ? cx + len + 10 : cx - len - 10, y: cy,
+        'text-anchor': pos ? 'start' : 'end', 'dominant-baseline': 'central'
+      }, svg);
+      val.style.fontSize = (isF ? fsF : fs) + 'px';
+      val.textContent = signed(r.value, d.unit);
+    });
+
+    // 기준선 0은 맨 위에 그어 막대 끝을 덮음
+    el('line', { class: 'baseline', x1: cx, x2: cx, y1: fsS * 2.15, y2: top + band * n }, svg);
+  }
+
+  fit();
+  window.addEventListener('resize', () => { if (fit()) render(); });
+  window.addEventListener('hashchange', render);
+  const ready = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+  ready.then(render, render);
+})();
+</script>
+</body>
+</html>

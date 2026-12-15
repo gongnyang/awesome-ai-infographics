@@ -1,0 +1,40 @@
+{
+  "slug": "question-band-pair",
+  "ko": "장면 둘과 질문 띠",
+  "en": "Two scenes over a question band",
+  "oneLiner": "왼쪽 넓은 주인공 장면과 오른쪽 좁은 보조 장면을 나란히 두고, 아래 전체 폭 띠에 그 장면이 던지는 질문 1문장을 크게 두는 배치.",
+  "slots": [
+    {
+      "name": "title",
+      "role": "글",
+      "ratio": "1184:56"
+    },
+    {
+      "name": "hero",
+      "role": "주인공",
+      "ratio": "760:400"
+    },
+    {
+      "name": "side",
+      "role": "보조",
+      "ratio": "400:400"
+    },
+    {
+      "name": "question",
+      "role": "글",
+      "ratio": "1184:76"
+    },
+    {
+      "name": "foot",
+      "role": "글",
+      "ratio": "1184:20"
+    }
+  ],
+  "useWhen": "강의 첫머리에서 이상해 보이는 현상 두 장면을 먼저 보이고 그 현상이 남기는 질문 하나로 수업을 열 때 고름.",
+  "avoid": "답을 이미 말하는 장이거나 장면이 하나뿐이면 쓰지 않고 full-bleed-one을 씀.",
+  "fitsFamilies": [
+    "chart",
+    "infographic",
+    "scene"
+  ]
+}

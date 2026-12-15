@@ -1,0 +1,20 @@
+{
+  "slug": "mermaid-diagram-adapter",
+  "family": "diagram",
+  "kind": "흐름도(flowchart)",
+  "ko": "Mermaid 글을 테마 입힌 도해로",
+  "en": "Mermaid flowchart text drawn as a themed diagram with the marked node enlarged into the focus",
+  "oneLiner": "Mermaid flowchart 글을 그대로 넣으면 직접 읽어 가로 층 흐름도로 그리는 출구 조각. 글에서 class focus로 지정한 마디를 판 높이 절반의 강조 면으로 키워 그 안에 숫자를 넣고, 그 마디를 지나는 가장 긴 길을 가운데 등뼈로, 갈래 마디는 강조 면 아래 줄에, 되돌아가는 선은 맨 아래 길로 돌림. mermaid 꾸러미는 넣지 않고 같은 꼴을 직접 그림",
+  "question": "과정·구조",
+  "shape": "steps",
+  "answers": ["과정·구조"],
+  "expression": ["직접 라벨", "한 곳 강조", "표식 안 숫자"],
+  "dataShape": "{kicker, title, titleEm, note, unit, value: 강조 마디 안 숫자(선택), focus: 마디 id|이름(선택), mermaid: flowchart 글} 읽는 문법: 머리 flowchart|graph(방향과 무관하게 가로로 그림), 마디 id[글] id(글) id([글]) id[[글]] id[(글)] id((글)) id{글} id{{글}} id>글], 마디 글의 <br> 뒤는 딸린 줄, 선 --> --- -.-> ==> ~~~, 선 이름 -->|이름| 또는 -- 이름 -->, A & B, class id focus 또는 id:::focus. subgraph·classDef·style·click은 건너뜀. 마디 16개까지, 칸이 모자라면 강조 마디에서 먼 층부터 접어 「앞·뒤 n단계」. 강조 마디는 focus, class focus, 연결이 가장 많은 마디 순",
+  "useWhen": "이미 Mermaid로 적어 둔 흐름·절차가 있고, 그 가운데 한 마디가 시간·비용·위험을 다 먹는다는 것이 결론일 때. 손 조각에 없는 도해의 출구",
+  "avoid": "갈림길 판단이 결론이면 flowchart-decision, 곧은 단계 줄이면 process-one-manual·process-steps-linear, 마디 17개 이상, 시퀀스·클래스·간트 등 flowchart 밖 Mermaid 문법(읽지 못함)",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": { "type": "original", "from": "" },
+  "license": "MIT",
+  "credits": ["Mermaid flowchart 문법 일부를 읽음(Mermaid, MIT, https://github.com/mermaid-js/mermaid). 코드는 옮기지 않고 직접 구현"]
+}

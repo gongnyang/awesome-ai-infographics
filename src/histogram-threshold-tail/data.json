@@ -1,0 +1,28 @@
+{
+  "kicker": "가상 택배사 한 달 주문, 주문 접수에서 도착까지 걸린 날 수(반나절 구간)",
+  "title": "주문 일곱 건 중 한 건꼴로 약속한 3일을 넘겨 도착함",
+  "titleEm": "약속한 3일을 넘겨 도착함",
+  "note": "가상 택배사 한 달 주문 12,000건. 막대 높이는 구간별 주문 몫. 예시 데이터(지어낸 수치)",
+  "unit": "%",
+  "threshold": 3,
+  "thresholdText": "약속 3일",
+  "binUnit": "일",
+  "tailLabel": "3일 넘김",
+  "total": 12000,
+  "totalUnit": "건",
+  "sumText": "넘긴 주문 합",
+  "rows": [
+    { "from": 0, "to": 0.5, "value": 3 },
+    { "from": 0.5, "to": 1, "value": 9 },
+    { "from": 1, "to": 1.5, "value": 17 },
+    { "from": 1.5, "to": 2, "value": 22 },
+    { "from": 2, "to": 2.5, "value": 19 },
+    { "from": 2.5, "to": 3, "value": 16 },
+    { "from": 3, "to": 3.5, "value": 6 },
+    { "from": 3.5, "to": 4, "value": 3.5 },
+    { "from": 4, "to": 4.5, "value": 2 },
+    { "from": 4.5, "to": 5, "value": 1.2 },
+    { "from": 5, "to": 5.5, "value": 0.8 },
+    { "from": 5.5, "to": 6, "value": 0.5 }
+  ]
+}

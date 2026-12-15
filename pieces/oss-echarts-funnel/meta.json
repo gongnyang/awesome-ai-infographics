@@ -1,0 +1,38 @@
+{
+  "slug": "oss-echarts-funnel",
+  "family": "chart",
+  "kind": "깔때기",
+  "ko": "깔때기",
+  "en": "Funnel",
+  "oneLiner": "단계마다 남는 양을 좁아지는 띠로 쌓아 전환을 보이는 기본 깔때기 차트",
+  "answers": [
+    "과정·구조",
+    "비교"
+  ],
+  "expression": [
+    "좁아지는 띠",
+    "칸 안 라벨",
+    "회색 단계",
+    "툴팁"
+  ],
+  "dataShape": "{kicker, title, note, rows: [{label, value}]} 3-7단계, 값이 줄어드는 순",
+  "useWhen": "단계를 지나며 양이 얼마나 줄어드는지 보일 때",
+  "avoid": "단계 사이 값이 늘어나기도 할 때",
+  "motion": "등장",
+  "origin": {
+    "type": "original",
+    "from": "Apache ECharts 기본 예제 꼴"
+  },
+  "license": "MIT",
+  "credits": [
+    {
+      "title": "Apache ECharts 6.1.0",
+      "url": "https://github.com/apache/echarts",
+      "license": "Apache-2.0"
+    }
+  ],
+  "track": "base",
+  "engine": "echarts",
+  "themes": [],
+  "motionRef": []
+}

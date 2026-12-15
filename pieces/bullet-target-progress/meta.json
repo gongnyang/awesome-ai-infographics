@@ -1,0 +1,31 @@
+{
+  "slug": "bullet-target-progress",
+  "family": "chart",
+  "kind": "불릿 그래프",
+  "ko": "목표 대비 달성 불릿 그래프",
+  "en": "Bullet graph of progress against target",
+  "oneLiner": "행마다 음영 구간 위에 실제 값 막대와 목표 표시선을 겹쳐 목표에 얼마나 닿았는지 보여 주고, 목표를 넘긴 한 행만 강조색으로 짚는 불릿 그래프",
+  "answers": [
+    "편차",
+    "단일 수치"
+  ],
+  "expression": [
+    "한 색 강조",
+    "직접 라벨",
+    "목표 표시선",
+    "구간 음영"
+  ],
+  "dataShape": "{kicker, title, note, unit?, max?, highlight?, bands?: [목표 비율 1-2개], rows: [{label, value, target, sub?, ranges?, focus?}] 3-5행}. bands 기본 [0.6, 0.9]. 행의 ranges(절대값 1-2개)가 있으면 그 값으로 음영을 끊음. focus가 없으면 목표를 넘긴 행 가운데 달성률 최고 행을 강조. max?: 축 최댓값(없으면 가장 큰 값·목표의 1.1배를 보기 좋은 수로 올림), highlight?: false면 강조 행 없음",
+  "useWhen": "KPI 몇 개를 목표와 함께 보여 줄 때. 게이지나 도넛 대신 좁은 자리에 목표 대비 달성 정도를 나란히 비교할 때",
+  "avoid": "목표가 없는 값일 때(막대 차트를 씀), 행이 6개 이상일 때, 시간에 따른 달성 추이가 요점일 때",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "legacy",
+  "themes": []
+}

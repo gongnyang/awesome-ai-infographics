@@ -1,0 +1,33 @@
+{
+  "slug": "object-pipeline-fail-step",
+  "family": "infographic",
+  "ko": "실물 노드 공정",
+  "kind": "object pipeline",
+  "en": "Object pipeline with a failed step",
+  "oneLiner": "점토가 찻잔으로 바뀌는 과정에서 균열이 난 단계를 표시함",
+  "answers": [
+    "흐름",
+    "과정·구조"
+  ],
+  "expression": [
+    "실물 실루엣",
+    "실패 테두리",
+    "완성 견본"
+  ],
+  "dataShape": "{kicker,title,titleAccent,note,failure:실패 단계 인덱스,stages:[{label,detail,object:clay|greenware|bisque|glazed}] 4–7개}",
+  "useWhen": "재료의 형태 변화와 불량이 생긴 지점을 함께 설명할 때",
+  "avoid": "공정별 불량률을 정량 비교할 때",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "question": "흐름/과정·구조",
+  "shape": "steps",
+  "focus_device": "실패 단계(빨강 테두리)",
+  "track": "deck",
+  "themes": []
+}

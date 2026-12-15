@@ -1,0 +1,36 @@
+{
+  "slug": "wiring-orthogonal-board",
+  "family": "infographic",
+  "kind": "배선도(직교 배선판)",
+  "ko": "직각으로 꺾이는 배선판, 막힌 선 1개",
+  "en": "Orthogonal wiring board with one blocked signal line and its part enlarged into the focus",
+  "oneLiner": "부품을 칸 좌표에 놓고 신호선을 부품 사이 골로만 직각으로 꺾어 잇는 배선도. 엇갈리는 곳은 가로선이 반원으로 건너뛰고, 정상선은 호출 수만큼 굵은 남색. 막힌 선 1개만 강조색 굵은 선으로 부품 앞에서 끊기고, 그 부품만 보통 부품의 1.5배 높이 강조 면으로 칠해 멈춘 호출 수를 넣음",
+  "question": "과정·구조,연결",
+  "shape": "links",
+  "answers": [
+    "과정·구조",
+    "연결"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "직접 라벨"
+  ],
+  "dataShape": "{kicker, title, titleEm, note, unit, parts: [{label, col, row, short?, kind?}] 2-16개(열은 6, 줄은 4까지 그림), wires: [{from, to, value?, status?, reason?}] 1-24개} col·row는 0 이상 칸 좌표(순위로 눌러 담음, 같은 칸 두 번째 부품은 뺌). status가 blocked(또는 막힘·실패)인 첫 선이 강조, 없으면 value가 가장 큰 선. 강조 선이 닿는 부품 안에 그 선의 value와 reason. short는 좁은 판에서 이름 대신",
+  "useWhen": "에이전트·시스템 배선 가운데 한 줄이 막혀 흐름이 멈췄다는 것이 결론일 때(권한 만료, 연결 끊김, 실패 단계)",
+  "avoid": "호출이 한 곳으로 몰리는 병목이 결론이면 architecture-components, 층 구분이 결론이면 layered-architecture, 부품 17개 이상",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ]
+}

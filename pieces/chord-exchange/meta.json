@@ -1,0 +1,36 @@
+{
+  "slug": "chord-exchange",
+  "family": "chart",
+  "kind": "코드 다이어그램",
+  "ko": "그룹 간 주고받은 양",
+  "en": "Elliptical chord diagram with the heaviest pair stretched across the stage",
+  "oneLiner": "그룹마다 바깥 고리에 나간 양만큼 호를 두고 그룹 쌍마다 양 끝 폭이 방향별 양인 띠로 잇되, 가장 굵은 쌍을 타원 판의 왼쪽·오른쪽 끝에 마주 놓아 판을 가로지르는 강조 띠 안에 쌍 합계를, 양 끝 호 위에 방향별 값을 넣는 코드 다이어그램",
+  "question": "흐름,연결",
+  "shape": "links",
+  "answers": [
+    "흐름",
+    "연결"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "직접 라벨"
+  ],
+  "dataShape": "{kicker, title, titleEm, note, unit, rows: [{label: 그룹 이름, values: [그룹 순서대로 보낸 양]}]} 정방 행렬, 그룹 2-10(10개 안쪽 권장). 자기 칸·음수·빈 값은 0. 강조는 두 방향 합이 가장 큰 쌍, 더 많이 보낸 쪽이 왼쪽",
+  "useWhen": "그룹 여러 개가 서로 주고받은 양(인력 이동, 고객 이탈 전환, 부서 간 요청) 가운데 한 쌍 사이가 가장 많다는 것이 결론일 때",
+  "avoid": "그룹이 10개를 넘을 때, 흐름의 방향과 단계가 핵심일 때(sankey-two-column-shift), 값이 비슷비슷해 굵기 차이가 안 보일 때",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ]
+}

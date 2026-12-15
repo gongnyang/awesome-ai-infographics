@@ -1,0 +1,34 @@
+{
+  "id": "P140",
+  "slug": "unit-checklist-progress",
+  "track": "unit",
+  "family": "chart",
+  "kind": "칸반",
+  "ko": "과제 점 줄, 끝난 점 채움",
+  "en": "Checklist progress lanes",
+  "oneLiner": "영역마다 과제 하나를 점 하나로 쌓아 끝난 점은 채우고, 빈 점이 가장 많이 남은 영역을 키워 그 무리 안에 끝난 수/전체 수를 넣는다.",
+  "answers": [
+    "일정",
+    "과정·구조"
+  ],
+  "expression": [
+    "채움과 윤곽",
+    "한 곳 강조"
+  ],
+  "dataShape": "{title, kicker, note, key, unit, areas:[{label, total, done}] 2-6영역(합 60개 안쪽), focus(선택: 영역 이름. 없으면 남은 과제가 가장 많은 영역)}",
+  "useWhen": "출시·행사 점검표처럼 영역별 과제 수가 적고 어디에 남은 일이 몰렸는지 보일 때",
+  "avoid": "과제가 60개를 넘을 때, 진행률만 있고 과제 수가 없을 때",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "question": "일정,과정·구조",
+  "shape": "steps",
+  "focus_device": "빈 점이 가장 많이 남은 영역",
+  "domain": "project",
+  "themes": []
+}

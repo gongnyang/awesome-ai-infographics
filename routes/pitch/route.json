@@ -1,0 +1,197 @@
+{
+  "slug": "pitch",
+  "ko": "사업·서비스 소개 덱",
+  "reader": "투자자, 파트너",
+  "themes": [
+    "a-glow",
+    "d-block"
+  ],
+  "slides": [
+    {
+      "slide": "cover",
+      "ko": "표지: 덱의 결론 한 문장",
+      "recipes": [
+        "cover-statement-figure"
+      ],
+      "layouts": [
+        "cover-title-visual"
+      ],
+      "pieces": [
+        "block-cover-number",
+        "kpi-card-hero",
+        "number-with-proof-chips",
+        "raw-table-row-flag",
+        "definition-box",
+        "oss-echarts-gauge"
+      ],
+      "examples": [
+        {
+          "slug": "deck-pitch",
+          "href": "examples/deck-pitch/index.html"
+        }
+      ]
+    },
+    {
+      "slide": "statement",
+      "ko": "한 문장: 큰 문장 하나와 근거 띠",
+      "recipes": [],
+      "layouts": [
+        "statement-only"
+      ],
+      "pieces": [
+        "kpi-strip-status",
+        "number-with-proof-chips",
+        "scale-contrast-small-vs-large",
+        "block-cover-number",
+        "document-pile-scale",
+        "oss-echarts-gauge"
+      ],
+      "examples": []
+    },
+    {
+      "slide": "one-number",
+      "ko": "한 숫자와 근거",
+      "recipes": [
+        "one-number-proof",
+        "oss-member-return"
+      ],
+      "layouts": [
+        "statement-only"
+      ],
+      "pieces": [
+        "kpi-card-hero",
+        "kpi-strip-status",
+        "number-with-proof-chips",
+        "unit-pictograph-one-in-n",
+        "raw-table-row-flag",
+        "oss-plot-waffle"
+      ],
+      "examples": [
+        {
+          "slug": "deck-pitch",
+          "href": "examples/deck-pitch/index.html"
+        }
+      ]
+    },
+    {
+      "slide": "market",
+      "ko": "시장 규모",
+      "recipes": [
+        "market-size-nested"
+      ],
+      "layouts": [],
+      "pieces": [
+        "marimekko-two-ratios",
+        "block-share-carveout",
+        "block-mosaic-two-ratios",
+        "block-treemap-slabs",
+        "circle-packing",
+        "oss-echarts-treemap"
+      ],
+      "examples": [
+        {
+          "slug": "deck-pitch",
+          "href": "examples/deck-pitch/index.html"
+        }
+      ]
+    },
+    {
+      "slide": "how-it-works",
+      "ko": "작동 방식",
+      "recipes": [
+        "how-it-works",
+        "structure-then-sequence",
+        "oss-order-record"
+      ],
+      "layouts": [],
+      "pieces": [
+        "etl-pipeline-stages",
+        "flow-steps-loop",
+        "gate-pipeline-stages",
+        "object-pipeline-fail-step",
+        "process-steps-linear",
+        "oss-dagre-flow"
+      ],
+      "examples": [
+        {
+          "slug": "deck-pitch",
+          "href": "examples/deck-pitch/index.html"
+        }
+      ]
+    },
+    {
+      "slide": "traction",
+      "ko": "성장 추이",
+      "recipes": [
+        "oss-activity-calendar",
+        "traction-growth-proof"
+      ],
+      "layouts": [],
+      "pieces": [
+        "bar-columns-period",
+        "bar-stacked-periods",
+        "line-short-points",
+        "loss-curve-epochs",
+        "unit-retention-dots",
+        "oss-chartist-line"
+      ],
+      "examples": [
+        {
+          "slug": "deck-pitch",
+          "href": "examples/deck-pitch/index.html"
+        }
+      ]
+    },
+    {
+      "slide": "plan",
+      "ko": "일정",
+      "recipes": [
+        "ask-number-plan",
+        "schedule-and-status",
+        "oss-release-plan"
+      ],
+      "layouts": [],
+      "pieces": [
+        "timeline-intervals",
+        "block-agenda-steps",
+        "gantt-today-progress",
+        "oss-mermaid-gantt",
+        "rising-path-agenda",
+        "table-gantt-grid"
+      ],
+      "examples": [
+        {
+          "slug": "deck-pitch",
+          "href": "examples/deck-pitch/index.html"
+        }
+      ]
+    },
+    {
+      "slide": "ask",
+      "ko": "요청",
+      "recipes": [
+        "ask-number-plan"
+      ],
+      "layouts": [
+        "closing-ask"
+      ],
+      "pieces": [
+        "pie-few-parts",
+        "block-split-two",
+        "block-cover-number",
+        "kpi-card-hero",
+        "block-columns-share",
+        "oss-chartist-pie"
+      ],
+      "examples": [
+        {
+          "slug": "deck-pitch",
+          "href": "examples/deck-pitch/index.html"
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "deck-pitch"
+  ]
+}

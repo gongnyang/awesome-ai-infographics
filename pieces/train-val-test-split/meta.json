@@ -1,0 +1,39 @@
+{
+  "slug": "train-val-test-split",
+  "family": "infographic",
+  "kind": "학습·검증·시험 나누기(train/validation/test split)",
+  "ko": "데이터 띠를 세 몫으로 나누고 시험 몫은 끝까지 잠가 두는 도해",
+  "en": "Train, validation and test split with the test share locked until the final evaluation",
+  "oneLiner": "가는 눈금 하나가 표본 몇 개인 표본 띠를 학습·검증·시험 몫대로 나누고, 그 아래 일하는 순서(모형 맞추기, 설정 고르기, 마지막 채점)대로 단계 줄을 놓는 도해. 단계마다 쓰는 몫은 띄운 흰 면, 앞에서 쓴 몫은 옅은 톤, 아직 안 쓴 몫은 점선 테. 시험 몫 자리는 앞 단계 내내 점선으로 잠겨 있다가 마지막 단계에서 그 칸 바로 아래로 이어 붙어 왼쪽으로 펼쳐지는 받침 면이 되어 표본 수를 넣음. train·validation·test·fit 같은 영어 이름은 작은 꼬리표",
+  "question": "과정·구조",
+  "shape": "part-whole",
+  "answers": [
+    "과정·구조",
+    "구성"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "표식 안 숫자",
+    "표본 띠",
+    "단계 줄",
+    "영어 꼬리표"
+  ],
+  "dataShape": "{kicker, title, titleEm, note, total: 전체 표본 수(선택, 없으면 강조 숫자는 몫 %), unit(기본 개), focus: 끝까지 잠그는 몫 이름(기본 마지막 행), lockText: 잠긴 칸 글(선택, 기본 안 봄, 빈 글이면 없음), rows: [{label, tag, value: 몫, stage: 그 몫을 쓰는 단계 이름, stageTag, use: 그 단계에서 하는 일, reuse: 뒤 단계에서 다시 쓸 때 글(선택)}]} 1-4행, value는 합이 아무 수여도 됨(비율로 나눔). 단계 줄은 강조 몫을 뺀 행 순서, 마지막 단계가 강조 몫",
+  "useWhen": "머신러닝 입문 강의에서 데이터를 학습·검증·시험으로 나누는 까닭과 시험 몫을 마지막에 한 번만 쓴다는 것을 보일 때",
+  "avoid": "교차 검증처럼 검증 칸이 돌아가며 옮겨 가는 것이 결론일 때, 몫이 5개 이상일 때, 시간 순서대로 자르는 나눔이 결론일 때",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ]
+}

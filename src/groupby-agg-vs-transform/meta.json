@@ -1,0 +1,28 @@
+{
+  "slug": "groupby-agg-vs-transform",
+  "family": "infographic",
+  "kind": "묶음 집계와 행별 변환",
+  "ko": "팀별 합계는 같고 원본 행을 유지하는 쪽은 transform",
+  "en": "Group totals reduced or broadcast to original rows",
+  "oneLiner": "같은 매출 합계를 팀 단위로 줄일 때와 원래 행에 붙일 때의 차이를 설명할 때",
+  "question": "과정·구조",
+  "shape": "matrix",
+  "answers": [
+    "과정·구조"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "한글 풀이 + 영어 꼬리표"
+  ],
+  "dataShape": "rows: 팀 이름 label과 매출 value",
+  "useWhen": "같은 매출 합계를 팀 단위로 줄일 때와 원래 행에 붙일 때의 차이를 설명할 때",
+  "avoid": "팀별 매출 순위가 관심사일 때",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": []
+}

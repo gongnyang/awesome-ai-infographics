@@ -1,0 +1,42 @@
+{
+  "slug": "kpi-strip-status",
+  "family": "chart",
+  "kind": "큰 숫자 카드(KPI 카드)",
+  "question": "단일 수치",
+  "shape": "single",
+  "ko": "지표 띠, 증감·추이·목표 미달 표시",
+  "en": "KPI strip with deltas, sparklines and off-target status",
+  "oneLiner": "지표 3-6칸을 가로(또는 세로)로 늘어놓고 칸마다 이름, 큰 값과 단위, 증감 칩과 비교 기준 1줄, 마지막 점을 진하게 찍은 작은 추이, 목표 미달 붉은 점을 넣은 뒤 지정한 1칸만 강조 면으로 칠하는 지표 띠. 낮은 칸은 글 왼쪽·추이 오른쪽, 높은 칸은 글 위·추이 아래",
+  "answers": [
+    "단일 수치",
+    "추이"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "큰 숫자",
+    "직접 라벨",
+    "차례 등장"
+  ],
+  "roles": [
+    "kpi",
+    "strip"
+  ],
+  "dataShape": "{kicker, title, titleEm, note, source, unit, focus, direction, items: [{label, value, unit?, delta?, deltaDir?, deltaUnit?, better?, compare?, series?, spark?, status?, statusText?}]} 1-6칸(7칸부터 잘림). delta: 증감 수(기본 %), deltaDir: up|down(화살표 방향을 정함, 없으면 delta 부호), deltaUnit: '%p' 등(없으면 %), better: up|down(칩 색, 기본 up), compare: 칩 옆 기준 글('전년 동기 30.5억'), series: 추이 수 목록(2개 이상이면 그림), spark: line|bar(기본 line), status: bad|warn|ok(bad는 붉은 점과 '목표 미달'), statusText: 상태 글. focus: 칸 이름|0부터 번호, 없으면 강조 면 없음. direction: row(기본)|column",
+  "useWhen": "대시보드 맨 위 지표 띠(1240x110)나 옆 세로 띠(200x560)에서 지표 3-6개의 값, 전 기간 대비, 흐름, 목표 미달을 한 번에 보일 때",
+  "avoid": "지표 하나가 결론일 때(kpi-card-hero), 지표가 7개 이상이거나 기간 흐름을 자세히 읽혀야 할 때(spark-table-metrics)",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ]
+}

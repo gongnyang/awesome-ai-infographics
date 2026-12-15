@@ -1,0 +1,35 @@
+{
+  "id": "P113",
+  "slug": "unit-venn-dots",
+  "track": "unit",
+  "family": "chart",
+  "kind": "벤",
+  "ko": "겹침 영역 안 점",
+  "en": "Two-set Venn with one dot per person",
+  "oneLiner": "고객 한 명을 점 하나로 두 집합 원 안에 나눠 담고, 겹친 영역의 점 무리만 칠해 그 아래에 인원을 넣는다.",
+  "answers": [
+    "구성",
+    "관계"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "면적 비례 원",
+    "차례 등장"
+  ],
+  "dataShape": "{title, kicker, note, key, unit, sets:[{label, only}] 2개, both, bothLabel, neither, neitherLabel} 합 300명 안쪽",
+  "useWhen": "두 집합에 동시에 속한 사람 수를 실제 인원으로 보일 때",
+  "avoid": "집합이 3개 이상이거나 인원이 300명을 넘을 때(venn-sets-overlap)",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "question": "구성,관계",
+  "shape": "part-whole",
+  "focus_device": "겹친 영역 안 점 무리",
+  "domain": "marketing",
+  "themes": []
+}

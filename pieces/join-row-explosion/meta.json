@@ -1,0 +1,35 @@
+{
+  "slug": "join-row-explosion",
+  "family": "infographic",
+  "kind": "중복 키의 일대다 행 확장",
+  "ko": "중복 키의 일대다 행 확장",
+  "oneLiner": "중복 키에 닿은 주문 한 행의 세 갈래 확장",
+  "question": "과정·구조",
+  "shape": "flow",
+  "answers": [
+    "과정·구조"
+  ],
+  "useWhen": "주문과 출고 기록의 내부 조인",
+  "avoid": "키마다 하나의 기록만 고르는 경우",
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "expression": [
+    "한 곳 강조",
+    "직접 라벨"
+  ],
+  "dataShape": "title, titleEm, kicker, note, rows[{label,value,item}], shipments[{key,label}], leftName, rightName",
+  "en": "Join row explosion",
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ],
+  "motion": "none",
+  "motionRef": []
+}

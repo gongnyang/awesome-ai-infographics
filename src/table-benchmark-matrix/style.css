@@ -1,0 +1,7 @@
+.bm-strong { fill: var(--ink); }
+.bm-soft { fill: var(--muted); }
+.bm-test { fill: var(--ink); }
+.bm-track { stroke: var(--ink-ramp-5); }
+.bm-dot { fill: var(--ink-ramp-4); }
+.bm-dot.is-ours { fill: var(--ink-ramp-1); }
+.bm-reach { stroke: var(--ink-ramp-3); stroke-width: 1.5px; }

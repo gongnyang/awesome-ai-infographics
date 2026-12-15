@@ -1,0 +1,37 @@
+{
+  "slug": "oss-plot-difference",
+  "family": "chart",
+  "kind": "두 선 사이 채움",
+  "ko": "두 선 사이 앞뒤 채움",
+  "en": "Difference chart",
+  "oneLiner": "두 시계열 사이를 채우되 어느 쪽이 위인지에 따라 진한 면과 옅은 면으로 나눠 칠한 차이 그림",
+  "answers": [
+    "편차",
+    "추이"
+  ],
+  "expression": [
+    "위아래 바뀜에 따라 면 색 교대(differenceY)",
+    "두 선",
+    "흑백 기본"
+  ],
+  "dataShape": "{kicker, title, note, xLabel, yLabel, aLabel, bLabel, rows: [{w, a, b}] 10-200행}",
+  "useWhen": "두 계열이 서로 앞서거니 뒤서거니 할 때 앞선 구간을 보일 때",
+  "avoid": "계열이 셋 이상일 때",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": "Observable Plot 기본 예제 꼴"
+  },
+  "license": "MIT",
+  "credits": [
+    {
+      "title": "Observable Plot 0.6.19",
+      "url": "https://github.com/observablehq/plot",
+      "license": "ISC"
+    }
+  ],
+  "track": "base",
+  "engine": "plot",
+  "themes": []
+}

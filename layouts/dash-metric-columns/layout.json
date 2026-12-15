@@ -1,0 +1,25 @@
+{
+  "slug": "dash-metric-columns",
+  "ko": "대시보드 지표별 세로 열",
+  "en": "Dashboard metric columns",
+  "oneLiner": "같은 폭 세로 열 3개를 나란히 두고 열마다 머리 숫자, 올해·작년 추이, 항목별 분해를 같은 높이에 맞춘 대시보드 배치(R4 D 꼴). 열 머리 숫자가 곧 지표 띠.",
+  "slots": [
+    { "name": "title", "role": "글", "area": "1행, 왼쪽 2열 폭", "ratio": "820:58", "holds": "결론 문장 1줄 + 작은 머리 1줄", "pieces": [] },
+    { "name": "filter", "role": "글", "area": "1행, 오른쪽 열", "ratio": "405:58", "holds": "필터 칩 2-3개(기간, 범위, 비교 기준)", "pieces": [] },
+    { "name": "head-1", "role": "보조", "area": "2행, 1열", "ratio": "405:96", "holds": "열 지표 1칸: 값, 작년 대비 증감, 작은 추이", "pieces": ["kpi-strip-status"] },
+    { "name": "head-2", "role": "보조", "area": "2행, 2열", "ratio": "405:96", "holds": "열 지표 1칸", "pieces": ["kpi-strip-status"] },
+    { "name": "head-3", "role": "보조", "area": "2행, 3열", "ratio": "405:96", "holds": "열 지표 1칸", "pieces": ["kpi-strip-status"] },
+    { "name": "trend-1", "role": "보조", "area": "3행, 1열", "ratio": "405:250", "holds": "그 지표의 월별 추이, 올해와 작년", "pieces": ["line-yoy-overlay", "bar-columns-period"] },
+    { "name": "trend-2", "role": "보조", "area": "3행, 2열", "ratio": "405:250", "holds": "그 지표의 월별 추이", "pieces": ["line-yoy-overlay", "bar-columns-period"] },
+    { "name": "trend-3", "role": "보조", "area": "3행, 3열", "ratio": "405:250", "holds": "그 지표의 월별 추이", "pieces": ["line-yoy-overlay", "bar-columns-period"] },
+    { "name": "rank-1", "role": "보조", "area": "4행, 1열", "ratio": "405:250", "holds": "그 지표의 항목별 분해(지역, 채널, 상품)", "pieces": ["bar-ranked-top-n", "lollipop-many-categories"] },
+    { "name": "rank-2", "role": "주인공", "area": "4행, 2열", "ratio": "405:250", "holds": "결론이 걸린 열의 항목별 분해. 화면에서 유일한 강조, 열 바탕도 강조색", "pieces": ["bar-ranked-top-n", "lollipop-many-categories"] },
+    { "name": "rank-3", "role": "보조", "area": "4행, 3열", "ratio": "405:250", "holds": "그 지표의 항목별 분해", "pieces": ["bar-ranked-top-n", "lollipop-many-categories"] },
+    { "name": "foot", "role": "글", "area": "5행 전폭", "ratio": "1240:16", "holds": "지표 정의, 비교 기준 각주 1줄", "pieces": [] }
+  ],
+  "useWhen": "마케팅·채널·배달처럼 같은 무게의 지표 3개를 같은 순서(숫자, 추이, 분해)로 나란히 읽혀 지표 사이를 가로로 견줄 때 고름. 주인공은 결론이 걸린 열의 분해 칸 1곳.",
+  "avoid": "지표가 4개 이상이면 열 폭이 380px 아래로 줄어 조각 이름표가 빠지므로 쓰지 않음. 지표 하나만 깊게 볼 때는 kpi-row-hero-below를 씀.",
+  "slides": ["kpi-row", "main-trend", "breakdown"],
+  "routes": ["dashboard"],
+  "fitsFamilies": ["chart"]
+}

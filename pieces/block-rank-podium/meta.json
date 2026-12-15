@@ -1,0 +1,35 @@
+{
+  "slug": "block-rank-podium",
+  "id": "P016",
+  "ko": "상위 3개 블록 높이 순위",
+  "en": "Podium blocks ranked by height",
+  "kind": "정렬 막대",
+  "answers": [
+    "순위",
+    "비교"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "큰 숫자",
+    "직접 라벨"
+  ],
+  "shape": "category-value",
+  "domain": "marketing",
+  "focus_device": "판 바닥에서 솟은 1위 노랑 블록",
+  "dataShape": "{title,kicker,note,unit,rows:[{label,value}] 3~5개} · 양수, 정렬은 조각이 함",
+  "oneLiner": "항목을 시상대처럼 1위를 가운데에 두고 바깥으로 갈수록 낮은 등수를 세워 블록 높이로 값을 나타낸다.",
+  "useWhen": "3~5개 항목에서 1위가 무엇인지가 결론일 때",
+  "avoid": "같은 기준의 크기 비교가 결론이면 block-bars-bleed, 6개 넘으면 bar-ranked-top-n 사용",
+  "track": "block",
+  "family": "chart",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "question": "순위",
+  "themes": []
+}

@@ -1,0 +1,33 @@
+{
+  "slug": "blocked-input-gate",
+  "family": "infographic",
+  "kind": "blocked input",
+  "ko": "넣지 말 것 차단",
+  "en": "Blocked input gate",
+  "oneLiner": "개인정보가 상담 메모에 닿기 전 같은 차단 막대에서 멈춘다.",
+  "answers": [
+    "개념 비교",
+    "과정·구조"
+  ],
+  "expression": [
+    "합류 경로",
+    "차단 막대",
+    "입력창"
+  ],
+  "dataShape": "{kicker,title,titleAccent,note,items:[{icon:card|contact|health|lock|file,label}] 3–5개,gate,input,placeholder}",
+  "useWhen": "입력하기 전 걸러야 할 정보 범주를 설명할 때",
+  "avoid": "항목별 차단 건수를 비교할 때",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "question": "개념 비교/과정·구조",
+  "shape": "options",
+  "focus_device": "차단 표시",
+  "track": "deck",
+  "themes": []
+}

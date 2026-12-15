@@ -1,0 +1,33 @@
+{
+  "slug": "container-agent-tools",
+  "family": "infographic",
+  "kind": "container to tools",
+  "ko": "묶음 → 실행자 → 도구",
+  "en": "Bundle to operator to tools",
+  "oneLiner": "음원 묶음을 받은 편집기가 작업에 맞는 도구를 고르는 흐름",
+  "answers": [
+    "흐름",
+    "연결"
+  ],
+  "expression": [
+    "도구 아이콘",
+    "분기 연결",
+    "실행자 강조"
+  ],
+  "dataShape": "{bundle, agent, tools:[{label, icon}] 3–5개, kicker, title, titleAccent, note}",
+  "useWhen": "입력 묶음과 실행자, 사용 가능한 도구의 역할을 설명할 때",
+  "avoid": "도구별 사용 빈도를 비교할 때",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "question": "흐름/연결",
+  "shape": "links",
+  "focus_device": "실행자 노드",
+  "track": "deck",
+  "themes": []
+}

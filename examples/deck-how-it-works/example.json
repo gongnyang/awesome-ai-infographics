@@ -1,0 +1,24 @@
+{
+  "slug": "deck-how-it-works",
+  "kind": "deck",
+  "ko": "구조와 과정 설명 덱: 도서관 예약 대출 서비스",
+  "en": "How-it-works deck: library hold service",
+  "oneLiner": "가상 도서관의 예약 대출 서비스를 흐름, 구조, 요청 순서, 담당 넘김, 방식 비교, 도입 일정 순서로 7장에 풀어 처음 듣는 사람이 장마다 한 가지씩 이해하게 한 덱.",
+  "uses": {
+    "pieces": [
+      "flow-steps-loop",
+      "layered-architecture",
+      "sequence-two-lifelines",
+      "swimlane-handoff",
+      "compare-two-columns",
+      "timeline-milestones"
+    ],
+    "layouts": [
+      "big-number-with-proof",
+      "hero-left-note-right",
+      "full-bleed-one",
+      "note-left-hero-right",
+      "hero-top-three-below"
+    ]
+  }
+}

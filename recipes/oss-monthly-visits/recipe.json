@@ -1,0 +1,40 @@
+{
+  "slug": "oss-monthly-visits",
+  "ko": "월별 방문과 유입 경로",
+  "en": "Monthly visits by source",
+  "oneLiner": "월별 방문 규모를 선으로 잇는다. 6월 첫 방문 경로별 비율을 표시한다. 같은 경로를 방문자 수 순으로 정렬한다.",
+  "says": "6월 방문자는 1만 명이고 절반은 검색으로 들어온다",
+  "layout": "hero-left-stack-right",
+  "steps": [
+    {
+      "slot": "hero",
+      "piece": "oss-echarts-line",
+      "role": "주인공",
+      "note": "월별 방문 규모를 선으로 잇는다."
+    },
+    {
+      "slot": "note",
+      "piece": "oss-echarts-donut",
+      "role": "보조",
+      "note": "6월 첫 방문 경로별 비율을 표시한다."
+    },
+    {
+      "slot": "support",
+      "piece": "oss-echarts-bar-horizontal",
+      "role": "보조",
+      "note": "같은 경로를 방문자 수 순으로 정렬한다."
+    }
+  ],
+  "useWhen": "월간 규모와 마지막 달의 유입원을 함께 검토할 때.",
+  "avoid": "채널별 중복 방문자를 제거할 수 없을 때.",
+  "slides": [
+    "kpi-trend",
+    "main-trend",
+    "breakdown"
+  ],
+  "routes": [
+    "chart-report",
+    "dashboard",
+    "exec-report"
+  ]
+}

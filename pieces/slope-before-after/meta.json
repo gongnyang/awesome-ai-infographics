@@ -1,0 +1,31 @@
+{
+  "slug": "slope-before-after",
+  "family": "chart",
+  "kind": "슬로프 차트",
+  "ko": "가장 크게 오른 한 줄 강조 슬로프",
+  "en": "Before-after slope chart with one highlighted riser",
+  "oneLiner": "두 시점 사이 항목마다 기울기선을 긋고 가장 크게 오른 한 줄만 굵은 강조색과 큰 끝값, 변화량으로 짚는 슬로프 차트",
+  "answers": [
+    "비교",
+    "추이"
+  ],
+  "expression": [
+    "한 색 강조",
+    "직접 라벨",
+    "큰 끝값",
+    "종이 질감"
+  ],
+  "dataShape": "{kicker, title, note, periods: [전, 후], unit?, rows: [{label, sub?, before, after, focus?}] 4-8행}. 값은 0 이상, 세로축은 0부터. focus가 없으면 after-before가 가장 큰 행을 강조",
+  "useWhen": "두 시점 전후로 항목들이 오르고 내린 방향과 크기를 한눈에 비교하고, 그중 한 항목의 변화가 결론일 때",
+  "avoid": "시점이 셋 이상일 때(선 차트나 범프 차트를 씀), 항목이 9개 이상이라 선이 뭉칠 때, 음수 값이 있을 때",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "extracted",
+    "from": "GNWORKS 자체 제작"
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "legacy",
+  "themes": []
+}

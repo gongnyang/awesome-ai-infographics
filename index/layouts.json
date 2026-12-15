@@ -1,0 +1,2505 @@
+[
+  {
+    "slug": "agenda-tracker",
+    "ko": "덱 지도와 오늘의 질문",
+    "en": "Agenda tracker",
+    "oneLiner": "왼쪽 판 끝까지 붙은 짙은 띠에 덱 지도(지난 구간은 결론, 남은 구간은 질문)를 세우고 지금 위치 1곳만 키우며, 오른쪽에 오늘의 질문 2줄과 그 질문이 나온 그림 1개를 두는 순서 장 배치. 구간 머리마다 지금 위치만 바꿔 다시 씀.",
+    "slots": [
+      {
+        "name": "map",
+        "role": "주인공",
+        "ratio": "372:720",
+        "place": "왼쪽, 위·아래·왼쪽 판 끝까지",
+        "holds": "덱 지도 구간 3-6개. 지난 구간은 결론 한 줄, 지금 구간은 크게 + 지금 표시, 남은 구간은 질문 한 줄",
+        "pieces": [
+          "rising-path-agenda",
+          "level-stair-you-are-here"
+        ]
+      },
+      {
+        "name": "kicker",
+        "role": "글",
+        "ratio": "796:24",
+        "place": "오른쪽 위",
+        "holds": "질문 머리 한 줄",
+        "pieces": []
+      },
+      {
+        "name": "question",
+        "role": "글",
+        "ratio": "796:150",
+        "place": "kicker 아래",
+        "holds": "오늘의 질문 2줄. 숫자 없이 묻는 말",
+        "pieces": []
+      },
+      {
+        "name": "visual",
+        "role": "보조",
+        "ratio": "796:444",
+        "place": "question 아래",
+        "holds": "질문이 나온 그림 1개, 차분 모드",
+        "pieces": [
+          "line-short-points",
+          "bar-columns-period",
+          "bar-net-change-periods",
+          "line-annotated-event"
+        ]
+      },
+      {
+        "name": "foot",
+        "role": "글",
+        "ratio": "796:20",
+        "place": "오른쪽 맨 아래",
+        "holds": "출처·단위 각주",
+        "pieces": []
+      }
+    ],
+    "useWhen": "덱 앞에서 오늘 답할 질문과 순서를 함께 보이거나, 구간이 바뀔 때 지금 어디쯤인지 다시 짚을 때 고름.",
+    "avoid": "구간 이름과 시간만 늘어놓는 시간표, 구간이 2개 이하이거나 7개 넘는 덱이면 쓰지 않음.",
+    "fitsFamilies": [
+      "chart",
+      "infographic"
+    ],
+    "slides": [
+      "question",
+      "scope-structure"
+    ],
+    "routes": [
+      "lecture",
+      "project"
+    ],
+    "example": {
+      "theme": "fintech",
+      "data": "가상 구독 서비스 실적 보고 5구간, 지금 위치 원인"
+    },
+    "files": {
+      "html": "layouts/agenda-tracker/index.html",
+      "thumb": "layouts/agenda-tracker/thumb.png"
+    }
+  },
+  {
+    "slug": "big-number-with-proof",
+    "ko": "큰 숫자와 근거",
+    "en": "Big number with proof",
+    "oneLiner": "왼쪽에 큰 숫자 1개 칸, 오른쪽에 그 숫자를 받치는 조각을 두는 배치.",
+    "slots": [
+      {
+        "name": "title",
+        "role": "글",
+        "ratio": "1184:56"
+      },
+      {
+        "name": "number",
+        "role": "주인공",
+        "ratio": "480:500"
+      },
+      {
+        "name": "proof",
+        "role": "보조",
+        "ratio": "680:500"
+      },
+      {
+        "name": "foot",
+        "role": "글",
+        "ratio": "1184:20"
+      }
+    ],
+    "useWhen": "한 장의 결론이 숫자 하나이고 그 숫자가 어디서 나왔는지 같이 보일 때 고름.",
+    "avoid": "같은 무게의 숫자가 둘 이상이면 쓰지 않고 kpi-row-hero-below를 씀.",
+    "fitsFamilies": [
+      "chart",
+      "infographic",
+      "scene"
+    ],
+    "files": {
+      "html": "layouts/big-number-with-proof/index.html",
+      "thumb": "layouts/big-number-with-proof/thumb.png"
+    }
+  },
+  {
+    "slug": "closing-ask",
+    "ko": "맺음 요청 1문장과 숫자·기한, 다음 단계",
+    "en": "Closing ask",
+    "oneLiner": "왼쪽에 요청 1문장을 큰 글자 2줄로, 오른쪽에 예산·효과·기한 숫자 3개를 세로로 두고, 아래 좌우 판 끝까지 붙은 흰 띠에 승인부터 결과 보고까지 다음 단계 일정을 펼치는 맺음 장 배치.",
+    "slots": [
+      {
+        "name": "kicker",
+        "role": "글",
+        "ratio": "772:24",
+        "place": "왼쪽 위",
+        "holds": "장 이름 한 줄",
+        "pieces": []
+      },
+      {
+        "name": "ask",
+        "role": "주인공",
+        "ratio": "772:269",
+        "place": "왼쪽 가운데",
+        "holds": "요청 1문장, 큰 글자 2줄. 무엇을 승인하는지",
+        "pieces": []
+      },
+      {
+        "name": "sub",
+        "role": "글",
+        "ratio": "772:29",
+        "place": "ask 아래",
+        "holds": "요청이 막는 것과 착수·시행일 한 줄",
+        "pieces": []
+      },
+      {
+        "name": "numbers",
+        "role": "보조",
+        "ratio": "340:322",
+        "place": "오른쪽 위",
+        "holds": "예산 1개를 가장 크게, 효과·기한 숫자 2개",
+        "pieces": []
+      },
+      {
+        "name": "next",
+        "role": "보조",
+        "ratio": "1280:290",
+        "place": "아래, 좌우 판 끝까지",
+        "holds": "다음 단계 일정 막대, 오늘 선과 승인 막대 강조",
+        "pieces": [
+          "timeline-intervals",
+          "gantt-today-progress",
+          "roadmap-quarter-lanes",
+          "timeline-milestones"
+        ]
+      },
+      {
+        "name": "foot",
+        "role": "글",
+        "ratio": "1280:40",
+        "place": "맨 아래",
+        "holds": "추정 근거 각주·쪽 번호",
+        "pieces": []
+      }
+    ],
+    "useWhen": "덱 마지막 장에서 무엇을 언제까지 얼마로 승인해 달라는지 한 문장으로 말하고, 승인 뒤 일정을 같이 보일 때 고름.",
+    "avoid": "요청 없이 감사 인사로 끝나는 장, 선택지 비교가 아직 필요한 장이면 쓰지 않고 three-compare를 앞에 둠.",
+    "fitsFamilies": [
+      "chart",
+      "infographic"
+    ],
+    "slides": [
+      "decide",
+      "ask"
+    ],
+    "routes": [
+      "exec-report",
+      "proposal",
+      "pitch",
+      "project"
+    ],
+    "example": {
+      "theme": "fintech",
+      "data": "가상 구독 서비스 연간 할인 3.2억 원, 승인 기한 10월 16일"
+    },
+    "files": {
+      "html": "layouts/closing-ask/index.html",
+      "thumb": "layouts/closing-ask/thumb.png"
+    }
+  },
+  {
+    "slug": "cover-title-visual",
+    "ko": "표지 결론 문장과 판 끝 그림",
+    "en": "Cover, title and bleed visual",
+    "oneLiner": "왼쪽 아래에 덱 결론 문장 2-3줄과 숫자 부제, 발표 부서·날짜를 쌓고, 오른쪽 540 폭 칸에 그 결론이 나온 그림 1개를 위·아래·오른쪽 판 끝까지 붙인 표지 배치.",
+    "slots": [
+      {
+        "name": "kicker",
+        "role": "글",
+        "ratio": "628:24",
+        "place": "왼쪽 위",
+        "holds": "회사·보고 이름 한 줄",
+        "pieces": []
+      },
+      {
+        "name": "title",
+        "role": "글",
+        "ratio": "628:126",
+        "place": "왼쪽 아래, subtitle 위",
+        "holds": "덱 결론 문장 2-3줄. 앞 구는 옅게, 뒤 구는 진하게. 그림의 강조 숫자를 다시 쓰지 않음",
+        "pieces": []
+      },
+      {
+        "name": "subtitle",
+        "role": "글",
+        "ratio": "628:30",
+        "place": "title 아래",
+        "holds": "결론을 받치는 숫자 1-2개 한 줄",
+        "pieces": []
+      },
+      {
+        "name": "meta",
+        "role": "글",
+        "ratio": "628:22",
+        "place": "왼쪽 맨 아래",
+        "holds": "발표 부서·날짜",
+        "pieces": []
+      },
+      {
+        "name": "visual",
+        "role": "주인공",
+        "ratio": "540:720",
+        "place": "오른쪽, 위·아래·오른쪽 판 끝까지",
+        "holds": "결론이 나온 그림 1개와 그림 이름·각주 한 줄씩",
+        "pieces": [
+          "bar-columns-period",
+          "line-short-points",
+          "block-cover-number",
+          "bar-stacked-periods",
+          "area-stacked-total",
+          "kpi-card-hero"
+        ]
+      }
+    ],
+    "useWhen": "덱 첫 장에서 결론 문장을 크게 걸고 그 결론이 나온 숫자 그림 하나를 같이 보일 때 고름.",
+    "avoid": "그림 없이 이름만 거는 표지, 결론이 아직 없는 덱이면 쓰지 않음. 장 첫머리의 큰 문장과 그림은 statement-beside-figure.",
+    "fitsFamilies": [
+      "chart",
+      "infographic"
+    ],
+    "slides": [
+      "cover"
+    ],
+    "routes": [
+      "exec-report",
+      "proposal",
+      "pitch",
+      "keynote"
+    ],
+    "example": {
+      "theme": "fintech",
+      "data": "가상 구독 서비스 2026년 3분기, 분기 매출 6분기"
+    },
+    "files": {
+      "html": "layouts/cover-title-visual/index.html",
+      "thumb": "layouts/cover-title-visual/thumb.png"
+    }
+  },
+  {
+    "slug": "dash-filter-table-chart",
+    "ko": "대시보드 거르기, 표, 조각",
+    "en": "Dashboard filter, table, chart",
+    "oneLiner": "왼쪽 좁은 거르기 칸, 가운데 표·크로스탭 주인공, 오른쪽 선택 행 조각을 둔 탐색형 대시보드 배치.",
+    "slots": [
+      {
+        "name": "title",
+        "role": "글",
+        "ratio": "1184:56"
+      },
+      {
+        "name": "filter",
+        "role": "보조",
+        "ratio": "200:500"
+      },
+      {
+        "name": "table",
+        "role": "주인공",
+        "ratio": "529:500"
+      },
+      {
+        "name": "chart",
+        "role": "보조",
+        "ratio": "407:500"
+      },
+      {
+        "name": "foot",
+        "role": "글",
+        "ratio": "1184:20"
+      }
+    ],
+    "useWhen": "읽는 사람이 조건을 바꿔 개별 행까지 따라가 확인하는 상세 탭에서 고름.",
+    "avoid": "결론 한 줄을 보이는 요약 화면에는 쓰지 않음.",
+    "fitsFamilies": [
+      "chart",
+      "infographic"
+    ],
+    "files": {
+      "html": "layouts/dash-filter-table-chart/index.html",
+      "thumb": "layouts/dash-filter-table-chart/thumb.png"
+    }
+  },
+  {
+    "slug": "dash-kpi-main-side",
+    "ko": "대시보드 숫자 띠와 주인공, 옆 보조",
+    "en": "Dashboard KPI, main, side",
+    "oneLiner": "위 KPI 띠, 가운데 큰 주인공, 오른쪽 좁은 보조 2칸을 세로로 둔 대시보드 요약 화면 배치.",
+    "slots": [
+      {
+        "name": "title",
+        "role": "글",
+        "ratio": "1184:56"
+      },
+      {
+        "name": "kpi-band",
+        "role": "보조",
+        "ratio": "1184:104"
+      },
+      {
+        "name": "hero",
+        "role": "주인공",
+        "ratio": "820:372"
+      },
+      {
+        "name": "side-1",
+        "role": "보조",
+        "ratio": "340:174"
+      },
+      {
+        "name": "side-2",
+        "role": "보조",
+        "ratio": "340:174"
+      },
+      {
+        "name": "foot",
+        "role": "글",
+        "ratio": "1184:20"
+      }
+    ],
+    "useWhen": "대시보드 요약 화면에서 핵심 지표 띠와 주된 차트 하나, 곁들일 분포나 순위 둘을 한 화면에 둘 때 고름.",
+    "avoid": "옆 보조 칸이 주인공만큼 중요하면 쓰지 않고 화면을 나눔.",
+    "fitsFamilies": [
+      "chart",
+      "scene"
+    ],
+    "files": {
+      "html": "layouts/dash-kpi-main-side/index.html",
+      "thumb": "layouts/dash-kpi-main-side/thumb.png"
+    }
+  },
+  {
+    "slug": "dash-kpi-rail-left",
+    "ko": "대시보드 왼쪽 세로 지표 띠",
+    "en": "Dashboard KPI rail on the left",
+    "oneLiner": "왼쪽 세로 지표 띠 5칸, 가운데 주 단(위 주인공 + 아래 추이), 오른쪽 보조 단(위아래 2칸)을 둔 대시보드 배치. 지표 띠가 세로라 그림 칸이 위아래로 넓음.",
+    "slots": [
+      {
+        "name": "title",
+        "role": "글",
+        "area": "1행, 왼쪽 2단 폭",
+        "ratio": "784:52",
+        "holds": "작은 머리 1줄 + 결론 문장 1줄",
+        "pieces": []
+      },
+      {
+        "name": "filter",
+        "role": "글",
+        "area": "1행, 오른쪽 단",
+        "ratio": "432:52",
+        "holds": "필터 칩 2-3개(기간, 범위, 구분)",
+        "pieces": []
+      },
+      {
+        "name": "rail",
+        "role": "보조",
+        "area": "2-3행, 왼쪽 단",
+        "ratio": "224:576",
+        "holds": "세로 지표 띠 4-6칸. 칸마다 값, 증감, 비교 기준, 작은 추이, 목표 미달 표시",
+        "pieces": [
+          "kpi-strip-status"
+        ]
+      },
+      {
+        "name": "hero",
+        "role": "주인공",
+        "area": "2행, 가운데 단",
+        "ratio": "572:306",
+        "holds": "결론이 걸린 항목별 상세. 화면에서 유일한 강조",
+        "pieces": [
+          "spark-table-metrics",
+          "bar-ranked-top-n",
+          "heatmap-category-matrix"
+        ]
+      },
+      {
+        "name": "main-2",
+        "role": "보조",
+        "area": "3행, 가운데 단",
+        "ratio": "572:270",
+        "holds": "전체 지표의 월별 추이",
+        "pieces": [
+          "line-yoy-overlay",
+          "bar-grouped-series",
+          "bar-columns-period"
+        ]
+      },
+      {
+        "name": "side-1",
+        "role": "보조",
+        "area": "2행, 오른쪽 단",
+        "ratio": "432:306",
+        "holds": "주인공 항목의 원인·사유 순위",
+        "pieces": [
+          "bar-ranked-top-n",
+          "pareto-cumulative"
+        ]
+      },
+      {
+        "name": "side-2",
+        "role": "보조",
+        "area": "3행, 오른쪽 단",
+        "ratio": "432:270",
+        "holds": "유입 쪽 단계 흐름이나 구성",
+        "pieces": [
+          "funnel-stage-bars",
+          "bar-progress-to-target",
+          "donut-one-slice"
+        ]
+      },
+      {
+        "name": "foot",
+        "role": "글",
+        "area": "4행 전폭",
+        "ratio": "1240:16",
+        "holds": "지표 정의, 단위 각주 1줄",
+        "pieces": []
+      }
+    ],
+    "useWhen": "인사·회원·고객처럼 현황 지표 5개 안팎을 늘 옆에 두고, 가운데에서 한 항목의 상세와 추이, 오른쪽에서 원인과 유입 단계를 같이 볼 때 고름.",
+    "avoid": "지표가 3개 이하이면 세로 띠가 비므로 dash-kpi-main-side를 씀. 그림 칸이 넷 넘게 필요하면 쓰지 않음. 보조 단은 420px 아래로 줄이지 않음(조각 이름표가 빠짐).",
+    "slides": [
+      "kpi-row",
+      "detail-table",
+      "main-trend",
+      "cause",
+      "flow"
+    ],
+    "routes": [
+      "dashboard"
+    ],
+    "fitsFamilies": [
+      "chart"
+    ],
+    "files": {
+      "html": "layouts/dash-kpi-rail-left/index.html",
+      "thumb": "layouts/dash-kpi-rail-left/thumb.png"
+    }
+  },
+  {
+    "slug": "dash-kpi-three-cols-table",
+    "ko": "대시보드 지표 띠, 상세 3열, 아래 표",
+    "en": "Dashboard KPI band, three detail columns, table",
+    "oneLiner": "위 지표 띠 5-6칸, 가운데 같은 높이 상세 3열(추이, 단계, 순위), 아래 전폭 표를 쌓은 대시보드 배치. 실물 대시보드에 가장 흔한 판(R4 C 꼴).",
+    "slots": [
+      {
+        "name": "title",
+        "role": "글",
+        "area": "1행, 왼쪽 2열 폭",
+        "ratio": "820:50",
+        "holds": "작은 머리 1줄 + 결론 문장 1줄",
+        "pieces": []
+      },
+      {
+        "name": "filter",
+        "role": "글",
+        "area": "1행, 오른쪽 열",
+        "ratio": "420:50",
+        "holds": "필터 칩 2-3개(기간, 범위, 구분)",
+        "pieces": []
+      },
+      {
+        "name": "kpi-band",
+        "role": "보조",
+        "area": "2행 전폭",
+        "ratio": "1240:104",
+        "holds": "지표 4-6칸. 칸마다 값, 증감, 비교 기준, 작은 추이, 목표 미달 표시",
+        "pieces": [
+          "kpi-strip-status"
+        ]
+      },
+      {
+        "name": "col-1",
+        "role": "보조",
+        "area": "3행 왼쪽",
+        "ratio": "384:262",
+        "holds": "기간별 추이 1개",
+        "pieces": [
+          "bar-columns-period",
+          "line-yoy-overlay"
+        ]
+      },
+      {
+        "name": "col-2",
+        "role": "보조",
+        "area": "3행 가운데",
+        "ratio": "412:262",
+        "holds": "단계 흐름이나 구성 1개",
+        "pieces": [
+          "funnel-stage-bars",
+          "funnel-stage-drop",
+          "donut-one-slice"
+        ]
+      },
+      {
+        "name": "col-3",
+        "role": "주인공",
+        "area": "3행 오른쪽",
+        "ratio": "420:262",
+        "holds": "결론을 받치는 순위·분해 1개. 화면에서 유일한 강조",
+        "pieces": [
+          "bar-ranked-top-n",
+          "lollipop-many-categories"
+        ]
+      },
+      {
+        "name": "table",
+        "role": "보조",
+        "area": "4행 전폭",
+        "ratio": "1240:206",
+        "holds": "상위 항목 4-6줄 상세 표(기간 흐름 + 끝 값)",
+        "pieces": [
+          "spark-table-metrics"
+        ]
+      },
+      {
+        "name": "foot",
+        "role": "글",
+        "area": "5행 전폭",
+        "ratio": "1240:16",
+        "holds": "출처, 정의, 단위 각주 1줄",
+        "pieces": []
+      }
+    ],
+    "useWhen": "영업·판매·지원·재무처럼 지표 띠로 현황을 먼저 보이고, 추이·단계·순위 세 갈래 상세와 항목별 표까지 한 화면에서 따라 내려가게 할 때 고름.",
+    "avoid": "상세 칸이 둘뿐이면 dash-kpi-main-side를 쓰고, 표가 주인공이면 dash-filter-table-chart를 씀. 3열은 칸마다 폭 380px 아래로 줄이지 않음(조각 이름표가 빠짐).",
+    "slides": [
+      "kpi-row",
+      "main-trend",
+      "flow",
+      "breakdown",
+      "detail-table"
+    ],
+    "routes": [
+      "dashboard"
+    ],
+    "fitsFamilies": [
+      "chart"
+    ],
+    "files": {
+      "html": "layouts/dash-kpi-three-cols-table/index.html",
+      "thumb": "layouts/dash-kpi-three-cols-table/thumb.png"
+    }
+  },
+  {
+    "slug": "dash-map-focus",
+    "ko": "대시보드 지도 중심",
+    "en": "Dashboard with a large tile map, ranking and trend",
+    "oneLiner": "왼쪽에 큰 시도 타일 지도(주인공, 2행 높이), 오른쪽 위에 다른 기준 순위, 오른쪽 아래에 강조 지역의 추이를 둔 대시보드 배치(R4 B 꼴의 지도 칸을 키움).",
+    "slots": [
+      {
+        "name": "title",
+        "role": "글",
+        "area": "1행, 왼쪽 단",
+        "ratio": "700:52",
+        "holds": "작은 머리 1줄 + 결론 문장 1줄",
+        "pieces": []
+      },
+      {
+        "name": "filter",
+        "role": "글",
+        "area": "1행, 오른쪽 단",
+        "ratio": "528:52",
+        "holds": "필터 칩 2-3개(기간, 지역, 구분)",
+        "pieces": []
+      },
+      {
+        "name": "map",
+        "role": "주인공",
+        "area": "2-3행, 왼쪽 단",
+        "ratio": "700:590",
+        "holds": "시도별 값 1개 타일 지도, 강조 시도 1곳",
+        "pieces": [
+          "tile-grid-map",
+          "tile-map-sparklines",
+          "unit-tile-map-dots"
+        ]
+      },
+      {
+        "name": "rank",
+        "role": "보조",
+        "area": "2행, 오른쪽 단",
+        "ratio": "528:304",
+        "holds": "지도와 다른 기준(증감, 1대당 값)의 시도 순위",
+        "pieces": [
+          "bar-ranked-top-n",
+          "lollipop-many-categories"
+        ]
+      },
+      {
+        "name": "trend",
+        "role": "보조",
+        "area": "3행, 오른쪽 단",
+        "ratio": "528:274",
+        "holds": "강조 시도의 월별 추이, 올해와 작년",
+        "pieces": [
+          "line-yoy-overlay",
+          "line-many-one-highlight",
+          "bar-columns-period"
+        ]
+      },
+      {
+        "name": "foot",
+        "role": "글",
+        "area": "4행 전폭",
+        "ratio": "1240:16",
+        "holds": "지표 정의, 증감 기준 각주 1줄",
+        "pieces": []
+      }
+    ],
+    "useWhen": "충전·배송·매장처럼 시도별 값이 결론이고, 한 시도가 규모와 증가 모두에서 앞선다는 식으로 지도, 순위, 추이를 한 화면에 묶을 때 고름. 주인공은 지도.",
+    "avoid": "시군구처럼 지역이 20곳을 넘으면 tile-grid-map 칸이 잘리므로 쓰지 않음. 순위 자체가 결론이면 dash-kpi-main-side를 씀. 순위 칸에 지도와 같은 값을 다시 넣지 않음(같은 숫자 반복).",
+    "slides": [
+      "segment-compare",
+      "main-trend",
+      "breakdown"
+    ],
+    "routes": [
+      "dashboard"
+    ],
+    "fitsFamilies": [
+      "chart"
+    ],
+    "files": {
+      "html": "layouts/dash-map-focus/index.html",
+      "thumb": "layouts/dash-map-focus/thumb.png"
+    }
+  },
+  {
+    "slug": "dash-metric-columns",
+    "ko": "대시보드 지표별 세로 열",
+    "en": "Dashboard metric columns",
+    "oneLiner": "같은 폭 세로 열 3개를 나란히 두고 열마다 머리 숫자, 올해·작년 추이, 항목별 분해를 같은 높이에 맞춘 대시보드 배치(R4 D 꼴). 열 머리 숫자가 곧 지표 띠.",
+    "slots": [
+      {
+        "name": "title",
+        "role": "글",
+        "area": "1행, 왼쪽 2열 폭",
+        "ratio": "820:58",
+        "holds": "결론 문장 1줄 + 작은 머리 1줄",
+        "pieces": []
+      },
+      {
+        "name": "filter",
+        "role": "글",
+        "area": "1행, 오른쪽 열",
+        "ratio": "405:58",
+        "holds": "필터 칩 2-3개(기간, 범위, 비교 기준)",
+        "pieces": []
+      },
+      {
+        "name": "head-1",
+        "role": "보조",
+        "area": "2행, 1열",
+        "ratio": "405:96",
+        "holds": "열 지표 1칸: 값, 작년 대비 증감, 작은 추이",
+        "pieces": [
+          "kpi-strip-status"
+        ]
+      },
+      {
+        "name": "head-2",
+        "role": "보조",
+        "area": "2행, 2열",
+        "ratio": "405:96",
+        "holds": "열 지표 1칸",
+        "pieces": [
+          "kpi-strip-status"
+        ]
+      },
+      {
+        "name": "head-3",
+        "role": "보조",
+        "area": "2행, 3열",
+        "ratio": "405:96",
+        "holds": "열 지표 1칸",
+        "pieces": [
+          "kpi-strip-status"
+        ]
+      },
+      {
+        "name": "trend-1",
+        "role": "보조",
+        "area": "3행, 1열",
+        "ratio": "405:250",
+        "holds": "그 지표의 월별 추이, 올해와 작년",
+        "pieces": [
+          "line-yoy-overlay",
+          "bar-columns-period"
+        ]
+      },
+      {
+        "name": "trend-2",
+        "role": "보조",
+        "area": "3행, 2열",
+        "ratio": "405:250",
+        "holds": "그 지표의 월별 추이",
+        "pieces": [
+          "line-yoy-overlay",
+          "bar-columns-period"
+        ]
+      },
+      {
+        "name": "trend-3",
+        "role": "보조",
+        "area": "3행, 3열",
+        "ratio": "405:250",
+        "holds": "그 지표의 월별 추이",
+        "pieces": [
+          "line-yoy-overlay",
+          "bar-columns-period"
+        ]
+      },
+      {
+        "name": "rank-1",
+        "role": "보조",
+        "area": "4행, 1열",
+        "ratio": "405:250",
+        "holds": "그 지표의 항목별 분해(지역, 채널, 상품)",
+        "pieces": [
+          "bar-ranked-top-n",
+          "lollipop-many-categories"
+        ]
+      },
+      {
+        "name": "rank-2",
+        "role": "주인공",
+        "area": "4행, 2열",
+        "ratio": "405:250",
+        "holds": "결론이 걸린 열의 항목별 분해. 화면에서 유일한 강조, 열 바탕도 강조색",
+        "pieces": [
+          "bar-ranked-top-n",
+          "lollipop-many-categories"
+        ]
+      },
+      {
+        "name": "rank-3",
+        "role": "보조",
+        "area": "4행, 3열",
+        "ratio": "405:250",
+        "holds": "그 지표의 항목별 분해",
+        "pieces": [
+          "bar-ranked-top-n",
+          "lollipop-many-categories"
+        ]
+      },
+      {
+        "name": "foot",
+        "role": "글",
+        "area": "5행 전폭",
+        "ratio": "1240:16",
+        "holds": "지표 정의, 비교 기준 각주 1줄",
+        "pieces": []
+      }
+    ],
+    "useWhen": "마케팅·채널·배달처럼 같은 무게의 지표 3개를 같은 순서(숫자, 추이, 분해)로 나란히 읽혀 지표 사이를 가로로 견줄 때 고름. 주인공은 결론이 걸린 열의 분해 칸 1곳.",
+    "avoid": "지표가 4개 이상이면 열 폭이 380px 아래로 줄어 조각 이름표가 빠지므로 쓰지 않음. 지표 하나만 깊게 볼 때는 kpi-row-hero-below를 씀.",
+    "slides": [
+      "kpi-row",
+      "main-trend",
+      "breakdown"
+    ],
+    "routes": [
+      "dashboard"
+    ],
+    "fitsFamilies": [
+      "chart"
+    ],
+    "files": {
+      "html": "layouts/dash-metric-columns/index.html",
+      "thumb": "layouts/dash-metric-columns/thumb.png"
+    }
+  },
+  {
+    "slug": "dash-scorecard-rows",
+    "ko": "대시보드 영역별 성적표 줄",
+    "en": "Dashboard scorecard rows",
+    "oneLiner": "영역 4-5개를 한 줄씩 세워 줄마다 영역 이름, 지표 3칸(처리량, 핵심 지표와 12주 추이, 품질)을 같은 세로선에 맞추고, 아래에 목표를 넘긴 줄의 원인 그림 2칸을 둔 대시보드 배치(R4 F 꼴).",
+    "slots": [
+      {
+        "name": "title",
+        "role": "글",
+        "area": "1행, 왼쪽 2열 폭",
+        "ratio": "776:52",
+        "holds": "작은 머리 1줄 + 결론 문장 1줄",
+        "pieces": []
+      },
+      {
+        "name": "filter",
+        "role": "글",
+        "area": "1행, 오른쪽 열",
+        "ratio": "452:52",
+        "holds": "필터 칩 2-3개(기간, 범위, 비교 기준)",
+        "pieces": []
+      },
+      {
+        "name": "colhead",
+        "role": "글",
+        "area": "2행 전폭",
+        "ratio": "1240:16",
+        "holds": "성적표 열 머리(영역, 지표 묶음과 비교 기준)",
+        "pieces": []
+      },
+      {
+        "name": "name-1",
+        "role": "글",
+        "area": "3행 왼쪽 열, 줄마다 1칸(name-1..4)",
+        "ratio": "128:82",
+        "holds": "영역 이름 + 목표 달성 수. 미달 줄은 붉은 글자",
+        "pieces": []
+      },
+      {
+        "name": "metrics-1",
+        "role": "보조",
+        "area": "3행 오른쪽 2열, 줄마다 1칸(metrics-1..4)",
+        "ratio": "1100:82",
+        "holds": "그 영역 지표 3칸 띠. 핵심 지표 칸에 12주 추이, 목표 미달 칸만 강조 면",
+        "pieces": [
+          "kpi-strip-status"
+        ]
+      },
+      {
+        "name": "bottom-1",
+        "role": "주인공",
+        "area": "7행, 왼쪽 2열 폭",
+        "ratio": "776:236",
+        "holds": "목표를 넘긴 지표의 일별 흐름. 화면에서 유일한 강조",
+        "pieces": [
+          "line-control-band",
+          "line-actual-vs-plan",
+          "bar-columns-period"
+        ]
+      },
+      {
+        "name": "bottom-2",
+        "role": "보조",
+        "area": "7행, 오른쪽 열",
+        "ratio": "452:236",
+        "holds": "그 지표의 원인·유형 순위",
+        "pieces": [
+          "bar-ranked-top-n",
+          "pareto-cumulative"
+        ]
+      },
+      {
+        "name": "foot",
+        "role": "글",
+        "area": "8행 전폭",
+        "ratio": "1240:16",
+        "holds": "지표 정의, 관리 범위, 기간 각주 1줄",
+        "pieces": []
+      }
+    ],
+    "rows": {
+      "count": "4-5",
+      "slots": [
+        "name-n",
+        "metrics-n"
+      ],
+      "note": "줄 수를 늘리면 grid-template-rows 의 repeat 수와 grid-template-areas 줄을 같이 늘림. 줄 높이 78px 아래로는 지표 칩 줄이 잘림"
+    },
+    "useWhen": "운영·생산·물류처럼 영역마다 같은 지표 묶음을 주간 성적표로 보이고, 목표를 넘긴 한 줄의 원인을 아래에서 바로 풀 때 고름.",
+    "avoid": "영역이 6개 이상이면 줄 높이가 모자라 spark-table-metrics 표 한 칸으로 바꿈. 영역마다 지표가 다르면 줄 정렬이 깨지므로 쓰지 않음.",
+    "slides": [
+      "kpi-row",
+      "status",
+      "target-gap",
+      "cause"
+    ],
+    "routes": [
+      "dashboard"
+    ],
+    "fitsFamilies": [
+      "chart"
+    ],
+    "files": {
+      "html": "layouts/dash-scorecard-rows/index.html",
+      "thumb": "layouts/dash-scorecard-rows/thumb.png"
+    }
+  },
+  {
+    "slug": "dash-small-multiples",
+    "ko": "대시보드 같은 눈금 작은 그림 9칸",
+    "en": "Dashboard small multiples on a shared scale",
+    "oneLiner": "같은 크기 칸 3x3에 같은 조각을 같은 가로 눈금으로 반복해 지점·제품을 나란히 견주는 대시보드 배치. 다르게 움직인 1칸만 주인공, 나머지 8칸은 차분 모드.",
+    "slots": [
+      {
+        "name": "title",
+        "role": "글",
+        "area": "1행, 왼쪽 2열 폭",
+        "ratio": "820:52",
+        "holds": "작은 머리 1줄 + 결론 문장 1줄",
+        "pieces": []
+      },
+      {
+        "name": "filter",
+        "role": "글",
+        "area": "1행, 오른쪽 열",
+        "ratio": "405:52",
+        "holds": "필터 칩 2-3개(기간, 범위, 단위)",
+        "pieces": []
+      },
+      {
+        "name": "m-1",
+        "role": "보조",
+        "area": "2행, 1열",
+        "ratio": "405:184",
+        "holds": "단위 1곳의 같은 그림. 칸 제목에 이름과 합계. 칸 순서는 합계 순",
+        "pieces": [
+          "bar-ranked-top-n"
+        ]
+      },
+      {
+        "name": "m-2",
+        "role": "보조",
+        "area": "2행, 2열",
+        "ratio": "405:184",
+        "holds": "단위 1곳의 같은 그림",
+        "pieces": [
+          "bar-ranked-top-n"
+        ]
+      },
+      {
+        "name": "m-3",
+        "role": "보조",
+        "area": "2행, 3열",
+        "ratio": "405:184",
+        "holds": "단위 1곳의 같은 그림",
+        "pieces": [
+          "bar-ranked-top-n"
+        ]
+      },
+      {
+        "name": "m-4",
+        "role": "보조",
+        "area": "3행, 1열",
+        "ratio": "405:184",
+        "holds": "단위 1곳의 같은 그림. 예시에서는 이 칸이 주인공(합계 순서상 자리)",
+        "pieces": [
+          "bar-ranked-top-n"
+        ]
+      },
+      {
+        "name": "m-5",
+        "role": "보조",
+        "area": "3행, 2열",
+        "ratio": "405:184",
+        "holds": "단위 1곳의 같은 그림",
+        "pieces": [
+          "bar-ranked-top-n"
+        ]
+      },
+      {
+        "name": "m-6",
+        "role": "보조",
+        "area": "3행, 3열",
+        "ratio": "405:184",
+        "holds": "단위 1곳의 같은 그림",
+        "pieces": [
+          "bar-ranked-top-n"
+        ]
+      },
+      {
+        "name": "m-7",
+        "role": "보조",
+        "area": "4행, 1열",
+        "ratio": "405:184",
+        "holds": "단위 1곳의 같은 그림",
+        "pieces": [
+          "bar-ranked-top-n"
+        ]
+      },
+      {
+        "name": "m-8",
+        "role": "보조",
+        "area": "4행, 2열",
+        "ratio": "405:184",
+        "holds": "단위 1곳의 같은 그림",
+        "pieces": [
+          "bar-ranked-top-n"
+        ]
+      },
+      {
+        "name": "m-9",
+        "role": "보조",
+        "area": "4행, 3열",
+        "ratio": "405:184",
+        "holds": "단위 1곳의 같은 그림",
+        "pieces": [
+          "bar-ranked-top-n"
+        ]
+      },
+      {
+        "name": "foot",
+        "role": "글",
+        "area": "5행 전폭",
+        "ratio": "1240:16",
+        "holds": "같은 눈금 범위, 비교 표시 뜻, 칸 순서 기준 각주 1줄",
+        "pieces": []
+      }
+    ],
+    "useWhen": "지점·제품·부문 6-9곳을 같은 그림과 같은 눈금으로 반복해 한 곳만 꼴이 다르다는 것이 결론일 때 고름. 주인공은 다른 꼴을 보인 1칸만, 칸마다 max를 같은 값으로 넘겨 눈금을 맞춤.",
+    "avoid": "단위가 5곳 이하이면 칸이 비므로 dash-metric-columns나 hero-top-three-below를 씀. 단위마다 눈금이 달라야 읽히는 값(규모 차이가 10배 이상)이면 쓰지 않음. 칸에 넣을 조각은 고정 눈금(max)을 받는 것만 씀.",
+    "slides": [
+      "segment-compare",
+      "compare",
+      "breakdown"
+    ],
+    "routes": [
+      "dashboard"
+    ],
+    "fitsFamilies": [
+      "chart"
+    ],
+    "files": {
+      "html": "layouts/dash-small-multiples/index.html",
+      "thumb": "layouts/dash-small-multiples/thumb.png"
+    }
+  },
+  {
+    "slug": "dash-table-first",
+    "ko": "대시보드 표 우선 판",
+    "en": "Dashboard table-first with detail of the picked row",
+    "oneLiner": "제목 아래 전폭 필터 줄, 왼쪽 넓은 표(주인공), 오른쪽에 표에서 고른 줄 1개의 상세 그림 2칸을 둔 대시보드 배치. 필터 줄 끝 칩이 고른 줄을 밝힘.",
+    "slots": [
+      {
+        "name": "title",
+        "role": "글",
+        "area": "1행 전폭",
+        "ratio": "1240:52",
+        "holds": "작은 머리 1줄 + 결론 문장 1줄",
+        "pieces": []
+      },
+      {
+        "name": "filter",
+        "role": "글",
+        "area": "2행 전폭",
+        "ratio": "1240:34",
+        "holds": "왼쪽 필터 칩 3-4개(기간, 범위, 구분, 정렬), 오른쪽 끝 고른 줄 칩 1개",
+        "pieces": []
+      },
+      {
+        "name": "table",
+        "role": "주인공",
+        "area": "3-4행, 왼쪽 단",
+        "ratio": "808:540",
+        "holds": "항목 6-10줄 표. 줄마다 기간 흐름과 마지막 값, 고른 줄만 강조",
+        "pieces": [
+          "spark-table-metrics",
+          "heatmap-category-matrix"
+        ]
+      },
+      {
+        "name": "detail-1",
+        "role": "보조",
+        "area": "3행, 오른쪽 단",
+        "ratio": "420:264",
+        "holds": "고른 줄의 긴 추이(올해와 작년)",
+        "pieces": [
+          "line-yoy-overlay",
+          "bar-columns-period",
+          "line-annotated-event"
+        ]
+      },
+      {
+        "name": "detail-2",
+        "role": "보조",
+        "area": "4행, 오른쪽 단",
+        "ratio": "420:264",
+        "holds": "고른 줄의 원인·사유 순위나 구성",
+        "pieces": [
+          "bar-ranked-top-n",
+          "pareto-cumulative",
+          "funnel-stage-bars"
+        ]
+      },
+      {
+        "name": "foot",
+        "role": "글",
+        "area": "5행 전폭",
+        "ratio": "1240:16",
+        "holds": "지표 정의, 목표, 집계 기준 각주 1줄",
+        "pieces": []
+      }
+    ],
+    "useWhen": "호텔·매장·상품처럼 항목 6-10개를 한 표로 훑고, 표에서 목표를 벗어난 한 줄을 골라 그 줄의 추이와 원인을 옆에서 바로 볼 때 고름. 주인공은 표.",
+    "avoid": "항목이 5개 이하이면 표가 비므로 dash-kpi-rail-left를 씀. 지표 여러 개를 큰 숫자로 먼저 보여야 하면 dash-kpi-three-cols-table을 씀. 상세 단은 420px 아래로 줄이지 않음(조각 이름표가 빠짐).",
+    "slides": [
+      "detail-table",
+      "main-trend",
+      "cause"
+    ],
+    "routes": [
+      "dashboard"
+    ],
+    "fitsFamilies": [
+      "chart"
+    ],
+    "files": {
+      "html": "layouts/dash-table-first/index.html",
+      "thumb": "layouts/dash-table-first/thumb.png"
+    }
+  },
+  {
+    "slug": "dash-target-subunits",
+    "ko": "대시보드 목표 대비 전체 + 하위 단위 줄",
+    "en": "Dashboard target vs plan with sub-unit row",
+    "oneLiner": "위 1줄은 전체의 누적 실적과 계획(전폭), 아래 1줄은 하위 단위 4곳을 같은 꼴 게이지로 나란히 둔 대시보드 배치(R4 E 꼴). 모자란 양이 가장 큰 1곳만 주인공.",
+    "slots": [
+      {
+        "name": "title",
+        "role": "글",
+        "area": "1행, 왼쪽 3열 폭",
+        "ratio": "924:58",
+        "holds": "결론 문장 1줄 + 작은 머리 1줄",
+        "pieces": []
+      },
+      {
+        "name": "filter",
+        "role": "글",
+        "area": "1행, 오른쪽 열",
+        "ratio": "301:58",
+        "holds": "필터 칩 2-3개(기간, 범위, 단위)",
+        "pieces": []
+      },
+      {
+        "name": "total",
+        "role": "보조",
+        "area": "2행 전폭",
+        "ratio": "1240:330",
+        "holds": "전체의 누적 실적과 계획, 끝 시점 격차. 칸 제목 오른쪽에 계획 대비 %",
+        "pieces": [
+          "line-actual-vs-plan",
+          "bullet-target-progress"
+        ]
+      },
+      {
+        "name": "sub-1",
+        "role": "보조",
+        "area": "3행, 1열",
+        "ratio": "301:236",
+        "holds": "하위 단위 1곳의 목표 대비 게이지. 칸 제목에 연 계획과 모자란 양",
+        "pieces": [
+          "gauge-arc-target"
+        ]
+      },
+      {
+        "name": "sub-2",
+        "role": "보조",
+        "area": "3행, 2열",
+        "ratio": "301:236",
+        "holds": "하위 단위 1곳. 예시에서는 이 칸이 주인공",
+        "pieces": [
+          "gauge-arc-target"
+        ]
+      },
+      {
+        "name": "sub-3",
+        "role": "보조",
+        "area": "3행, 3열",
+        "ratio": "301:236",
+        "holds": "하위 단위 1곳",
+        "pieces": [
+          "gauge-arc-target"
+        ]
+      },
+      {
+        "name": "sub-4",
+        "role": "보조",
+        "area": "3행, 4열",
+        "ratio": "301:236",
+        "holds": "하위 단위 1곳",
+        "pieces": [
+          "gauge-arc-target"
+        ]
+      },
+      {
+        "name": "foot",
+        "role": "글",
+        "area": "4행 전폭",
+        "ratio": "1240:16",
+        "holds": "누적·달성률 정의, 세로축 시작 각주 1줄",
+        "pieces": []
+      }
+    ],
+    "useWhen": "발전소·부서·지점 4곳의 연 계획 대비 진척을 보이고, 전체 모자란 양이 어느 한 곳에 몰렸다는 것이 결론일 때 고름. 하위 칸은 모두 같은 조각, 주인공은 모자란 양이 가장 큰 1칸.",
+    "avoid": "하위 단위가 5곳 이상이면 칸이 300px 아래로 줄어 게이지 숫자가 작아지므로 dash-scorecard-rows를 씀. 목표가 없는 값이면 쓰지 않음. 하위 칸에 line-actual-vs-plan을 넣지 않음(300px 칸에서 격차 판 글이 빠져 빈 판만 남음).",
+    "slides": [
+      "target-gap",
+      "kpi-trend",
+      "segment-compare"
+    ],
+    "routes": [
+      "dashboard"
+    ],
+    "fitsFamilies": [
+      "chart"
+    ],
+    "files": {
+      "html": "layouts/dash-target-subunits/index.html",
+      "thumb": "layouts/dash-target-subunits/thumb.png"
+    }
+  },
+  {
+    "slug": "dash-timeline-detail",
+    "ko": "대시보드 추이와 구간 상세",
+    "en": "Dashboard timeline with detail",
+    "oneLiner": "위에 전체 폭 긴 추이, 가운데 선택 구간 라벨, 아래에 그 구간의 상세 2칸을 두는 대시보드 배치.",
+    "slots": [
+      {
+        "name": "title",
+        "role": "글",
+        "ratio": "1184:56"
+      },
+      {
+        "name": "hero",
+        "role": "주인공",
+        "ratio": "1184:236"
+      },
+      {
+        "name": "range",
+        "role": "글",
+        "ratio": "1184:28"
+      },
+      {
+        "name": "detail-1",
+        "role": "보조",
+        "ratio": "580:188"
+      },
+      {
+        "name": "detail-2",
+        "role": "보조",
+        "ratio": "580:188"
+      },
+      {
+        "name": "foot",
+        "role": "글",
+        "ratio": "1184:20"
+      }
+    ],
+    "useWhen": "시간 흐름에서 한 구간을 골라 그 구간의 원인이나 구성을 아래로 풀어 보일 때 고름.",
+    "avoid": "시간축이 없거나 아래 상세가 특정 구간에 묶이지 않으면 쓰지 않음.",
+    "fitsFamilies": [
+      "chart",
+      "motion"
+    ],
+    "files": {
+      "html": "layouts/dash-timeline-detail/index.html",
+      "thumb": "layouts/dash-timeline-detail/thumb.png"
+    }
+  },
+  {
+    "slug": "dash-two-by-two-lead",
+    "ko": "대시보드 큰 칸 있는 2x2",
+    "en": "Dashboard 2x2 with lead",
+    "oneLiner": "2x2 격자에서 왼쪽 위 칸을 두 배로 키워 주인공을 정하고 나머지 3칸을 보조로 둔 대시보드 배치.",
+    "slots": [
+      {
+        "name": "title",
+        "role": "글",
+        "ratio": "1184:56"
+      },
+      {
+        "name": "hero",
+        "role": "주인공",
+        "ratio": "773:317"
+      },
+      {
+        "name": "side-1",
+        "role": "보조",
+        "ratio": "387:317"
+      },
+      {
+        "name": "side-2",
+        "role": "보조",
+        "ratio": "773:159"
+      },
+      {
+        "name": "side-3",
+        "role": "보조",
+        "ratio": "387:159"
+      },
+      {
+        "name": "foot",
+        "role": "글",
+        "ratio": "1184:20"
+      }
+    ],
+    "useWhen": "지표 넷을 한 화면에 두되 먼저 읽을 지표가 정해진 대시보드에서 고름.",
+    "avoid": "네 지표의 무게가 같아 주인공을 못 고르면 쓰지 않음.",
+    "fitsFamilies": [
+      "chart"
+    ],
+    "files": {
+      "html": "layouts/dash-two-by-two-lead/index.html",
+      "thumb": "layouts/dash-two-by-two-lead/thumb.png"
+    }
+  },
+  {
+    "slug": "exec-summary",
+    "ko": "결론 1문장과 근거 3줄",
+    "en": "Executive summary",
+    "oneLiner": "위에 결론 1문장을 걸고 아래 3줄에 근거를 쌓되, 줄마다 왼쪽에 굵은 첫 구 + 한 줄, 오른쪽에 그 근거의 작은 그림을 붙인 요약 장 배치. 결론을 가장 세게 받치는 줄 1개만 강조색.",
+    "slots": [
+      {
+        "name": "kicker",
+        "role": "글",
+        "ratio": "1168:24",
+        "place": "맨 위",
+        "holds": "보고 이름 한 줄",
+        "pieces": []
+      },
+      {
+        "name": "title",
+        "role": "글",
+        "ratio": "1168:59",
+        "place": "kicker 아래",
+        "holds": "결론 1문장, 한 줄",
+        "pieces": []
+      },
+      {
+        "name": "point-1",
+        "role": "글",
+        "ratio": "660:160",
+        "place": "근거 1줄째 왼쪽",
+        "holds": "굵은 첫 구 + 한 줄",
+        "pieces": []
+      },
+      {
+        "name": "proof-1",
+        "role": "보조",
+        "ratio": "468:160",
+        "place": "근거 1줄째 오른쪽",
+        "holds": "근거 1의 작은 그림, 차분 모드",
+        "pieces": [
+          "bar-columns-period",
+          "bar-stacked-periods",
+          "kpi-strip-status"
+        ]
+      },
+      {
+        "name": "point-2",
+        "role": "글",
+        "ratio": "660:160",
+        "place": "근거 2줄째 왼쪽",
+        "holds": "굵은 첫 구 + 한 줄. 강조 줄",
+        "pieces": []
+      },
+      {
+        "name": "proof-2",
+        "role": "주인공",
+        "ratio": "468:160",
+        "place": "근거 2줄째 오른쪽",
+        "holds": "결론을 가장 세게 받치는 작은 그림",
+        "pieces": [
+          "line-short-points",
+          "bar-progress-to-target",
+          "gauge-arc-target"
+        ]
+      },
+      {
+        "name": "point-3",
+        "role": "글",
+        "ratio": "660:160",
+        "place": "근거 3줄째 왼쪽",
+        "holds": "굵은 첫 구 + 한 줄",
+        "pieces": []
+      },
+      {
+        "name": "proof-3",
+        "role": "보조",
+        "ratio": "468:160",
+        "place": "근거 3줄째 오른쪽",
+        "holds": "근거 3의 작은 그림, 차분 모드",
+        "pieces": [
+          "pareto-cumulative",
+          "bar-ranked-top-n",
+          "segmented-share-bar"
+        ]
+      },
+      {
+        "name": "foot",
+        "role": "글",
+        "ratio": "1168:20",
+        "place": "맨 아래",
+        "holds": "정의·출처 각주",
+        "pieces": []
+      }
+    ],
+    "useWhen": "보고 첫머리에서 결론 1문장과 그 근거 3개를 한 장에 보이고, 근거마다 숫자 그림으로 바로 확인시키려 할 때 고름.",
+    "avoid": "근거가 2개 이하이거나 4개를 넘을 때, 근거마다 그림을 크게 읽어야 할 때는 쓰지 않고 장을 나눔.",
+    "fitsFamilies": [
+      "chart"
+    ],
+    "slides": [
+      "finding",
+      "big-statement-proof"
+    ],
+    "routes": [
+      "analysis",
+      "keynote"
+    ],
+    "example": {
+      "theme": "fintech",
+      "data": "가상 구독 서비스 3분기, 매출·월 해지율·해지 사유"
+    },
+    "files": {
+      "html": "layouts/exec-summary/index.html",
+      "thumb": "layouts/exec-summary/thumb.png"
+    }
+  },
+  {
+    "slug": "full-bleed-one",
+    "ko": "조각 하나 전면",
+    "en": "Full-bleed single piece",
+    "oneLiner": "제목 한 줄 아래 조각 1개가 화면 전체를 차지하는 배치.",
+    "slots": [
+      {
+        "name": "title",
+        "role": "글",
+        "ratio": "1184:56"
+      },
+      {
+        "name": "hero",
+        "role": "주인공",
+        "ratio": "1184:500"
+      },
+      {
+        "name": "foot",
+        "role": "글",
+        "ratio": "1184:20"
+      }
+    ],
+    "useWhen": "한 장이 그림 하나로 결론을 다 말하고 덧붙일 글이 없을 때 고름.",
+    "avoid": "결론을 받치는 숫자나 설명 칸이 따로 필요하면 쓰지 않음.",
+    "fitsFamilies": [
+      "chart",
+      "infographic",
+      "motion",
+      "scene"
+    ],
+    "files": {
+      "html": "layouts/full-bleed-one/index.html",
+      "thumb": "layouts/full-bleed-one/thumb.png"
+    }
+  },
+  {
+    "slug": "grid-four-equal",
+    "ko": "같은 크기 4칸 격자, 1칸 강조",
+    "en": "Four equal grid",
+    "oneLiner": "결론 제목 아래 같은 크기 2x2 칸에 칸마다 이름 + 한 줄 + 같은 조각·같은 눈금 그림을 두고, 결론이 가리키는 칸 1개만 흰 판을 깔고 강조색으로 남기며 나머지 3칸은 판 없이 차분 모드로 낮추는 비교 배치.",
+    "slots": [
+      {
+        "name": "title",
+        "role": "글",
+        "ratio": "1168:44",
+        "place": "맨 위",
+        "holds": "결론 문장 1줄, 강조 칸 이름 포함",
+        "pieces": []
+      },
+      {
+        "name": "cell-1",
+        "role": "주인공",
+        "ratio": "566:262",
+        "place": "왼쪽 위",
+        "holds": "이름 + 한 줄 + 같은 조각·같은 눈금 그림. 강조 칸이면 흰 판",
+        "pieces": [
+          "donut-one-slice",
+          "gauge-arc-target",
+          "waffle-percent",
+          "bar-single-accent",
+          "pie-few-parts"
+        ]
+      },
+      {
+        "name": "cell-2",
+        "role": "보조",
+        "ratio": "566:262",
+        "place": "오른쪽 위",
+        "holds": "이름 + 한 줄 + 같은 조각, 차분 모드",
+        "pieces": [
+          "donut-one-slice",
+          "gauge-arc-target",
+          "waffle-percent",
+          "bar-single-accent",
+          "pie-few-parts"
+        ]
+      },
+      {
+        "name": "cell-3",
+        "role": "보조",
+        "ratio": "566:262",
+        "place": "왼쪽 아래",
+        "holds": "이름 + 한 줄 + 같은 조각, 차분 모드",
+        "pieces": [
+          "donut-one-slice",
+          "gauge-arc-target",
+          "waffle-percent",
+          "bar-single-accent",
+          "pie-few-parts"
+        ]
+      },
+      {
+        "name": "cell-4",
+        "role": "보조",
+        "ratio": "566:262",
+        "place": "오른쪽 아래",
+        "holds": "이름 + 한 줄 + 같은 조각, 차분 모드",
+        "pieces": [
+          "donut-one-slice",
+          "gauge-arc-target",
+          "waffle-percent",
+          "bar-single-accent",
+          "pie-few-parts"
+        ]
+      },
+      {
+        "name": "foot",
+        "role": "글",
+        "ratio": "1168:20",
+        "place": "맨 아래",
+        "holds": "같은 전체·같은 눈금 근거와 출처 각주",
+        "pieces": []
+      }
+    ],
+    "useWhen": "같은 기준으로 잰 4개(사유, 부문, 사례)를 같은 조각·같은 눈금으로 나란히 보이고 그중 1칸이 결론일 때 고름. 강조 칸은 데이터의 focus 하나로 정하고 칸 순서는 바꾸지 않음.",
+    "avoid": "칸마다 다른 조각이나 다른 눈금을 써야 할 때, 칸이 3개면 three-compare, 2개면 two-compare. 5개 이상이거나 강조할 칸이 없으면 쓰지 않음.",
+    "fitsFamilies": [
+      "chart",
+      "infographic"
+    ],
+    "slides": [
+      "segment-compare",
+      "compare",
+      "breakdown"
+    ],
+    "routes": [
+      "lecture",
+      "proposal",
+      "analysis"
+    ],
+    "example": {
+      "theme": "fintech",
+      "data": "가상 구독 서비스 3분기 해지 사유 4묶음, 같은 전체 9.5만 명 대비 몫"
+    },
+    "files": {
+      "html": "layouts/grid-four-equal/index.html",
+      "thumb": "layouts/grid-four-equal/thumb.png"
+    }
+  },
+  {
+    "slug": "hero-left-note-right",
+    "ko": "왼쪽 주인공 오른쪽 글",
+    "en": "Hero left, note right",
+    "oneLiner": "왼쪽 큰 조각이 주인공이고 오른쪽 좁은 칸에 결론 1문장과 근거 3줄을 두는 배치.",
+    "slots": [
+      {
+        "name": "title",
+        "role": "글",
+        "ratio": "1184:56"
+      },
+      {
+        "name": "hero",
+        "role": "주인공",
+        "ratio": "800:500"
+      },
+      {
+        "name": "note",
+        "role": "글",
+        "ratio": "360:500"
+      },
+      {
+        "name": "foot",
+        "role": "글",
+        "ratio": "1184:20"
+      }
+    ],
+    "useWhen": "그림을 먼저 보이고 읽는 법을 옆 칸에서 짚어 줄 때 고름.",
+    "avoid": "옆 글이 근거 3줄을 넘거나 그림 없이도 말이 통하면 쓰지 않음.",
+    "fitsFamilies": [
+      "chart",
+      "infographic"
+    ],
+    "files": {
+      "html": "layouts/hero-left-note-right/index.html",
+      "thumb": "layouts/hero-left-note-right/thumb.png"
+    }
+  },
+  {
+    "slug": "hero-left-stack-right",
+    "ko": "왼쪽 주인공, 오른쪽 글과 보조",
+    "en": "Hero left, note over support right",
+    "oneLiner": "왼쪽 큰 조각이 주인공이고 오른쪽 칸을 위아래로 나눠 위에 정의·요지 1문장, 아래에 그것을 받치는 작은 조각을 두는 배치.",
+    "slots": [
+      {
+        "name": "title",
+        "role": "글",
+        "ratio": "1184:56"
+      },
+      {
+        "name": "hero",
+        "role": "주인공",
+        "ratio": "700:500"
+      },
+      {
+        "name": "note",
+        "role": "글",
+        "ratio": "460:150"
+      },
+      {
+        "name": "support",
+        "role": "보조",
+        "ratio": "460:326"
+      },
+      {
+        "name": "foot",
+        "role": "글",
+        "ratio": "1184:20"
+      }
+    ],
+    "useWhen": "구조 하나를 크게 보이면서 그 구조의 정의 한 문장과 그것이 놓인 자리나 다음 순서를 옆에서 같이 짚을 때 고름.",
+    "avoid": "옆 조각이 주인공만큼 중요하거나 오른쪽 글이 두 문장을 넘으면 쓰지 않음.",
+    "fitsFamilies": [
+      "chart",
+      "infographic"
+    ],
+    "files": {
+      "html": "layouts/hero-left-stack-right/index.html",
+      "thumb": "layouts/hero-left-stack-right/thumb.png"
+    }
+  },
+  {
+    "slug": "hero-top-support-note",
+    "ko": "위 주인공, 아래 보조와 글",
+    "en": "Hero top, support and note below",
+    "oneLiner": "위 전체 폭에 긴 흐름 조각을 주인공으로 두고, 아래 왼쪽에 그 흐름의 양을 보이는 보조 조각, 오른쪽에 판정 기준 같은 글 3줄을 두는 배치.",
+    "slots": [
+      {
+        "name": "title",
+        "role": "글",
+        "ratio": "1184:56"
+      },
+      {
+        "name": "hero",
+        "role": "주인공",
+        "ratio": "1184:256"
+      },
+      {
+        "name": "support",
+        "role": "보조",
+        "ratio": "760:220"
+      },
+      {
+        "name": "note",
+        "role": "글",
+        "ratio": "400:220"
+      },
+      {
+        "name": "foot",
+        "role": "글",
+        "ratio": "1184:20"
+      }
+    ],
+    "useWhen": "가로로 긴 과정을 먼저 보이고 그 안 한 지점의 양과 기준을 아래에서 함께 풀 때 고름.",
+    "avoid": "과정이 세로로 길거나 아래 두 칸이 위 흐름과 따로 노는 내용이면 쓰지 않음.",
+    "fitsFamilies": [
+      "chart",
+      "infographic"
+    ],
+    "files": {
+      "html": "layouts/hero-top-support-note/index.html",
+      "thumb": "layouts/hero-top-support-note/thumb.png"
+    }
+  },
+  {
+    "slug": "hero-top-three-below",
+    "ko": "위 주인공 아래 보조 셋",
+    "en": "Hero top, three below",
+    "oneLiner": "위쪽 전체 폭 큰 조각 아래에 같은 크기 보조 칸 3개를 두는 배치.",
+    "slots": [
+      {
+        "name": "title",
+        "role": "글",
+        "ratio": "1184:56"
+      },
+      {
+        "name": "hero",
+        "role": "주인공",
+        "ratio": "1184:317"
+      },
+      {
+        "name": "support-1",
+        "role": "보조",
+        "ratio": "379:159"
+      },
+      {
+        "name": "support-2",
+        "role": "보조",
+        "ratio": "379:159"
+      },
+      {
+        "name": "support-3",
+        "role": "보조",
+        "ratio": "379:159"
+      },
+      {
+        "name": "foot",
+        "role": "글",
+        "ratio": "1184:20"
+      }
+    ],
+    "useWhen": "전체 그림 하나와 그것을 세 갈래로 쪼갠 사례나 구성 요소를 한 장에 보일 때 고름.",
+    "avoid": "아래 세 칸끼리 서로 비교하는 장이거나 보조 거리가 셋이 아니면 쓰지 않음.",
+    "fitsFamilies": [
+      "chart",
+      "infographic",
+      "scene"
+    ],
+    "files": {
+      "html": "layouts/hero-top-three-below/index.html",
+      "thumb": "layouts/hero-top-three-below/thumb.png"
+    }
+  },
+  {
+    "slug": "kpi-row-hero-below",
+    "ko": "숫자 띠 아래 주인공",
+    "en": "KPI row over hero",
+    "oneLiner": "위에 숫자 타일 3-4개 띠, 아래에 그 숫자의 흐름이나 구성을 보이는 큰 조각을 두는 배치.",
+    "slots": [
+      {
+        "name": "title",
+        "role": "글",
+        "ratio": "1184:56"
+      },
+      {
+        "name": "kpi-band",
+        "role": "보조",
+        "ratio": "1184:112"
+      },
+      {
+        "name": "hero",
+        "role": "주인공",
+        "ratio": "1184:364"
+      },
+      {
+        "name": "foot",
+        "role": "글",
+        "ratio": "1184:20"
+      }
+    ],
+    "useWhen": "요약 숫자 몇 개를 먼저 보이고 그중 하나의 추이나 구성을 크게 풀 때 고름.",
+    "avoid": "숫자 하나만 강조하는 장이면 쓰지 않고 big-number-with-proof를 씀.",
+    "fitsFamilies": [
+      "chart",
+      "scene"
+    ],
+    "files": {
+      "html": "layouts/kpi-row-hero-below/index.html",
+      "thumb": "layouts/kpi-row-hero-below/thumb.png"
+    }
+  },
+  {
+    "slug": "note-left-hero-right",
+    "ko": "왼쪽 글 오른쪽 주인공",
+    "en": "Note left, hero right",
+    "oneLiner": "왼쪽 좁은 칸의 주장을 먼저 읽히고 오른쪽 큰 조각으로 증명하는 배치.",
+    "slots": [
+      {
+        "name": "title",
+        "role": "글",
+        "ratio": "1184:56"
+      },
+      {
+        "name": "note",
+        "role": "글",
+        "ratio": "360:500"
+      },
+      {
+        "name": "hero",
+        "role": "주인공",
+        "ratio": "800:500"
+      },
+      {
+        "name": "foot",
+        "role": "글",
+        "ratio": "1184:20"
+      }
+    ],
+    "useWhen": "결론을 먼저 알아야 그림을 제대로 읽는 주장형 장에서 고름.",
+    "avoid": "그림만 봐도 결론이 바로 보이면 쓰지 않고 hero-left-note-right를 씀.",
+    "fitsFamilies": [
+      "chart",
+      "infographic"
+    ],
+    "files": {
+      "html": "layouts/note-left-hero-right/index.html",
+      "thumb": "layouts/note-left-hero-right/thumb.png"
+    }
+  },
+  {
+    "slug": "question-band-pair",
+    "ko": "장면 둘과 질문 띠",
+    "en": "Two scenes over a question band",
+    "oneLiner": "왼쪽 넓은 주인공 장면과 오른쪽 좁은 보조 장면을 나란히 두고, 아래 전체 폭 띠에 그 장면이 던지는 질문 1문장을 크게 두는 배치.",
+    "slots": [
+      {
+        "name": "title",
+        "role": "글",
+        "ratio": "1184:56"
+      },
+      {
+        "name": "hero",
+        "role": "주인공",
+        "ratio": "760:400"
+      },
+      {
+        "name": "side",
+        "role": "보조",
+        "ratio": "400:400"
+      },
+      {
+        "name": "question",
+        "role": "글",
+        "ratio": "1184:76"
+      },
+      {
+        "name": "foot",
+        "role": "글",
+        "ratio": "1184:20"
+      }
+    ],
+    "useWhen": "강의 첫머리에서 이상해 보이는 현상 두 장면을 먼저 보이고 그 현상이 남기는 질문 하나로 수업을 열 때 고름.",
+    "avoid": "답을 이미 말하는 장이거나 장면이 하나뿐이면 쓰지 않고 full-bleed-one을 씀.",
+    "fitsFamilies": [
+      "chart",
+      "infographic",
+      "scene"
+    ],
+    "files": {
+      "html": "layouts/question-band-pair/index.html",
+      "thumb": "layouts/question-band-pair/thumb.png"
+    }
+  },
+  {
+    "slug": "quote-attribution",
+    "ko": "인용문과 받치는 숫자",
+    "en": "Quote with attribution",
+    "oneLiner": "왼쪽 넓은 칸에 세로 강조 표식을 세우고 인용문 2-3줄을 따옴표 없이 큰 글로, 그 아래 말한 이의 역할과 출처를 두며, 오른쪽 위·아래·오른쪽 판 끝까지 붙은 흰 칸에 그 말이 몇 명의 말인지 보이는 수치 그림 1개를 두는 인용 장 배치.",
+    "slots": [
+      {
+        "name": "kicker",
+        "role": "글",
+        "ratio": "680:24",
+        "place": "왼쪽 위",
+        "holds": "회사·구간 이름 한 줄",
+        "pieces": []
+      },
+      {
+        "name": "quote",
+        "role": "주인공",
+        "ratio": "680:250",
+        "place": "왼쪽 가운데 높이",
+        "holds": "인용문 2-3줄. 따옴표 없이 왼쪽 세로 표식과 큰 글로 구별, 핵심 줄만 굵게",
+        "pieces": []
+      },
+      {
+        "name": "who",
+        "role": "글",
+        "ratio": "680:60",
+        "place": "quote 아래",
+        "holds": "말한 이의 역할 한 줄 + 출처 한 줄. 실존 인물 이름 대신 역할",
+        "pieces": []
+      },
+      {
+        "name": "side",
+        "role": "보조",
+        "ratio": "488:720",
+        "place": "오른쪽, 위·아래·오른쪽 판 끝까지",
+        "holds": "인용을 받치는 수치 그림 1개 + 머리 두 줄(무엇의 몫인지)",
+        "pieces": [
+          "waffle-percent",
+          "donut-one-slice",
+          "line-short-points",
+          "bar-columns-period",
+          "gauge-arc-target"
+        ]
+      },
+      {
+        "name": "foot",
+        "role": "글",
+        "ratio": "680:20",
+        "place": "왼쪽 맨 아래",
+        "holds": "인용 출처·정의 각주",
+        "pieces": []
+      }
+    ],
+    "useWhen": "고객·현장 한 사람의 말로 문제를 체감시키고, 그 말이 한 사람의 의견이 아니라 숫자로 큰 몫임을 같은 장에서 보일 때 고름.",
+    "avoid": "인용이 4줄을 넘을 때, 받칠 숫자가 없을 때, 실존 인물의 이름·사진을 허락 없이 쓰게 될 때는 쓰지 않음.",
+    "fitsFamilies": [
+      "chart",
+      "infographic"
+    ],
+    "slides": [
+      "proof",
+      "problem",
+      "finding"
+    ],
+    "routes": [
+      "keynote",
+      "lecture",
+      "proposal",
+      "exec-report"
+    ],
+    "example": {
+      "theme": "fintech",
+      "data": "가상 구독 서비스 해지 고객 인터뷰 한 줄, 3분기 해지 중 요금 인상 부담 몫"
+    },
+    "files": {
+      "html": "layouts/quote-attribution/index.html",
+      "thumb": "layouts/quote-attribution/thumb.png"
+    }
+  },
+  {
+    "slug": "section-tracker",
+    "ko": "구간 표지와 진행 띠",
+    "en": "Section tracker",
+    "oneLiner": "짙은 판 맨 위 전체 폭에 덱 진행 띠(지난 구간은 결론, 남은 구간은 질문)를 깔고 지금 구간 1칸만 밝히며, 아래 왼쪽에 구간 이름을 가장 크게, 그 아래 이 구간이 답할 질문 1문장, 오른쪽 흰 판에 이 구간의 핵심 그림 1개를 미리 보이는 구간 넘김 배치. 구간마다 now 와 미리보기만 바꿔 다시 씀.",
+    "slots": [
+      {
+        "name": "progress",
+        "role": "보조",
+        "ratio": "1168:84",
+        "place": "맨 위, 좌우 여백 안 전체 폭",
+        "holds": "덱 이름 한 줄 + 구간 3-6칸 진행 띠. 지난 구간은 결론 한 줄, 지금 구간은 밝은 띠 + 지금 표시, 남은 구간은 질문 한 줄",
+        "pieces": []
+      },
+      {
+        "name": "section",
+        "role": "주인공",
+        "ratio": "572:118",
+        "place": "왼쪽, 가운데 선 위",
+        "holds": "지금 구간 이름. 판에서 가장 큰 글",
+        "pieces": []
+      },
+      {
+        "name": "question",
+        "role": "글",
+        "ratio": "572:200",
+        "place": "section 아래",
+        "holds": "이 구간이 답할 질문 1문장, 2줄. 숫자 없이 묻는 말",
+        "pieces": []
+      },
+      {
+        "name": "preview",
+        "role": "보조",
+        "ratio": "540:460",
+        "place": "오른쪽, section·question 두 줄에 걸침",
+        "holds": "이 구간의 핵심 그림 1개 미리보기, 차분 모드. 머리 한 줄에 그림 이름과 단위",
+        "pieces": [
+          "bar-progress-to-target",
+          "waffle-percent",
+          "pareto-cumulative",
+          "line-short-points",
+          "bar-columns-period"
+        ]
+      },
+      {
+        "name": "foot",
+        "role": "글",
+        "ratio": "1168:20",
+        "place": "맨 아래",
+        "holds": "정의·출처 각주",
+        "pieces": []
+      }
+    ],
+    "useWhen": "덱이 3-6구간으로 나뉘고 구간이 바뀌는 자리에서 지금 위치, 이 구간이 답할 질문, 그 답을 낼 그림을 한 장에 먼저 보일 때 고름. 덱 첫머리 질문 장은 agenda-tracker.",
+    "avoid": "구간 이름만 크게 두는 빈 표지, 구간이 2개 이하이거나 7개 넘는 덱, 미리 보일 그림이 아직 없는 구간에는 쓰지 않음.",
+    "fitsFamilies": [
+      "chart",
+      "infographic"
+    ],
+    "slides": [
+      "question",
+      "scope-structure"
+    ],
+    "routes": [
+      "lecture",
+      "keynote",
+      "exec-report",
+      "project"
+    ],
+    "example": {
+      "theme": "fintech",
+      "data": "가상 구독 서비스 실적 보고 5구간, 지금 구간 대안, 세 안이 막는 초과 해지 몫"
+    },
+    "files": {
+      "html": "layouts/section-tracker/index.html",
+      "thumb": "layouts/section-tracker/thumb.png"
+    }
+  },
+  {
+    "slug": "statement-beside-figure",
+    "ko": "왼쪽 큰 문장 오른쪽 그림",
+    "en": "Statement beside figure",
+    "oneLiner": "위 한 줄에 회사·행사 이름, 왼쪽 좁은 칸에 결론 한 문장을 큰 글자로, 오른쪽 넓은 칸에 그 문장을 받치는 그림 1개를 두는 표지 배치.",
+    "slots": [
+      {
+        "name": "kicker",
+        "role": "글",
+        "ratio": "1184:24"
+      },
+      {
+        "name": "statement",
+        "role": "글",
+        "ratio": "440:556"
+      },
+      {
+        "name": "figure",
+        "role": "주인공",
+        "ratio": "720:556"
+      },
+      {
+        "name": "foot",
+        "role": "글",
+        "ratio": "1184:20"
+      }
+    ],
+    "useWhen": "덱 표지나 장 첫머리에서 결론 문장 하나를 크게 걸고 그 말이 무엇에서 나왔는지 그림 하나로 바로 보일 때 고름.",
+    "avoid": "문장이 4줄을 넘거나 그림 없이 문장만 세우는 표지면 쓰지 않음.",
+    "fitsFamilies": [
+      "chart",
+      "infographic",
+      "scene"
+    ],
+    "files": {
+      "html": "layouts/statement-beside-figure/index.html",
+      "thumb": "layouts/statement-beside-figure/thumb.png"
+    }
+  },
+  {
+    "slug": "statement-only",
+    "ko": "큰 문장 한 장과 근거 띠",
+    "en": "Statement only",
+    "oneLiner": "판 가운데 높이에 결론 문장 1줄을 판에서 가장 큰 굵은 글로 세우고 바로 아래 풀이 1줄을 옅게 붙인 뒤, 문장과 같은 왼쪽 끝선에 그 문장을 받치는 숫자 1개짜리 근거 띠를 두는 주장 장 배치. 숫자는 문장에 넣지 않고 근거 띠로 미룸.",
+    "slots": [
+      {
+        "name": "kicker",
+        "role": "글",
+        "ratio": "1168:24",
+        "place": "맨 위",
+        "holds": "회사·구간 이름 한 줄",
+        "pieces": []
+      },
+      {
+        "name": "statement",
+        "role": "주인공",
+        "ratio": "1168:225",
+        "place": "판 가운데 높이, 왼쪽 끝선",
+        "holds": "결론 문장 1줄(판에서 가장 큰 글) + 풀이 1줄. 숫자 없이",
+        "pieces": []
+      },
+      {
+        "name": "proof",
+        "role": "보조",
+        "ratio": "780:168",
+        "place": "statement 아래, 같은 왼쪽 끝선",
+        "holds": "문장을 받치는 숫자 1개 또는 작은 그림 1개. 흰 판 위 띠 꼴",
+        "pieces": [
+          "segmented-share-bar",
+          "number-with-proof-chips",
+          "sparkline-strip",
+          "bar-progress-to-target",
+          "kpi-strip-status"
+        ]
+      },
+      {
+        "name": "foot",
+        "role": "글",
+        "ratio": "1168:20",
+        "place": "맨 아래",
+        "holds": "정의·출처 각주",
+        "pieces": []
+      }
+    ],
+    "useWhen": "한 장에 주장 1개만 남기고 그 주장을 숫자 1개로 바로 받칠 때 고름. 그림을 크게 읽혀야 하면 statement-over-figure, 숫자가 주인공이면 big-number-with-proof.",
+    "avoid": "문장이 3줄을 넘거나 근거가 2개 이상일 때, 근거 숫자 없이 글만 두게 될 때는 쓰지 않음.",
+    "fitsFamilies": [
+      "chart"
+    ],
+    "slides": [
+      "big-statement-proof",
+      "finding",
+      "one-number"
+    ],
+    "routes": [
+      "keynote",
+      "pitch",
+      "exec-report"
+    ],
+    "example": {
+      "theme": "fintech",
+      "data": "가상 구독 서비스 3분기 해지 사유, 상위 세 사유 몫"
+    },
+    "files": {
+      "html": "layouts/statement-only/index.html",
+      "thumb": "layouts/statement-only/thumb.png"
+    }
+  },
+  {
+    "slug": "statement-over-figure",
+    "ko": "큰 문장 아래 판 끝까지 그림",
+    "en": "Statement over full-bleed figure",
+    "oneLiner": "위에 큰 문장 2줄을 세우고 아래 그림 1개를 판 양끝까지 닿게 펼치는 키노트 배치.",
+    "slots": [
+      {
+        "name": "kicker",
+        "role": "글",
+        "ratio": "1184:24"
+      },
+      {
+        "name": "statement",
+        "role": "글",
+        "ratio": "1184:150"
+      },
+      {
+        "name": "figure",
+        "role": "주인공",
+        "ratio": "1280:358"
+      },
+      {
+        "name": "foot",
+        "role": "글",
+        "ratio": "1184:20"
+      }
+    ],
+    "useWhen": "객석이 멀리서 보는 키노트에서 문장 하나가 장의 결론이고 근거 그림 하나를 포스터처럼 크게 붙일 때 고름.",
+    "avoid": "문장이 2줄을 넘거나 근거가 그림 둘 이상이어야 하면 쓰지 않음.",
+    "fitsFamilies": [
+      "chart",
+      "infographic"
+    ],
+    "files": {
+      "html": "layouts/statement-over-figure/index.html",
+      "thumb": "layouts/statement-over-figure/thumb.png"
+    }
+  },
+  {
+    "slug": "steps-strip",
+    "ko": "단계 띠",
+    "en": "Steps strip",
+    "oneLiner": "가로로 이어지는 단계 칸 중 짚을 단계 하나를 넓히고 아래에 과정 요약 1줄을 두는 배치.",
+    "slots": [
+      {
+        "name": "title",
+        "role": "글",
+        "ratio": "1184:56"
+      },
+      {
+        "name": "step-1",
+        "role": "보조",
+        "ratio": "247:412"
+      },
+      {
+        "name": "step-2",
+        "role": "주인공",
+        "ratio": "371:412"
+      },
+      {
+        "name": "step-3",
+        "role": "보조",
+        "ratio": "247:412"
+      },
+      {
+        "name": "step-4",
+        "role": "보조",
+        "ratio": "247:412"
+      },
+      {
+        "name": "summary",
+        "role": "글",
+        "ratio": "1184:64"
+      },
+      {
+        "name": "foot",
+        "role": "글",
+        "ratio": "1184:20"
+      }
+    ],
+    "useWhen": "과정을 순서대로 보이면서 그중 한 단계를 짚어 설명할 때 고르고, 단계 수는 3-5칸으로 열과 칸을 함께 더하고 뺌.",
+    "avoid": "단계 사이에 갈림길이나 되돌림이 있으면 쓰지 않고 흐름 도해 1개를 full-bleed-one에 넣음.",
+    "fitsFamilies": [
+      "infographic",
+      "motion",
+      "scene"
+    ],
+    "files": {
+      "html": "layouts/steps-strip/index.html",
+      "thumb": "layouts/steps-strip/thumb.png"
+    }
+  },
+  {
+    "slug": "table-one-wide",
+    "ko": "넓은 표 1장과 읽는 법",
+    "en": "One wide table",
+    "oneLiner": "결론 제목과 표 이름·기간 줄 아래에 좌우 판 끝까지 붙은 흰 띠로 넓은 표 1개를 펼치고, 표 바로 밑에 읽는 법 한 줄과 각주를 두는 표 장 배치.",
+    "slots": [
+      {
+        "name": "title",
+        "role": "글",
+        "ratio": "1168:44",
+        "place": "맨 위",
+        "holds": "결론 문장 1줄",
+        "pieces": []
+      },
+      {
+        "name": "subtitle",
+        "role": "글",
+        "ratio": "748:20",
+        "place": "title 아래",
+        "holds": "표 이름·기간·끝 칸 뜻",
+        "pieces": []
+      },
+      {
+        "name": "table",
+        "role": "주인공",
+        "ratio": "1280:484",
+        "place": "가운데, 좌우 판 끝까지",
+        "holds": "넓은 표 조각 1개. 행 5-10줄, 강조 줄 1개",
+        "pieces": [
+          "spark-table-metrics",
+          "heatmap-category-matrix",
+          "compare-weighted-scores",
+          "cohort-retention-grid",
+          "compare-numbers-board"
+        ]
+      },
+      {
+        "name": "read",
+        "role": "글",
+        "ratio": "1168:47",
+        "place": "표 바로 아래",
+        "holds": "읽는 법 한 줄: 줄·열·선·색이 무엇인지",
+        "pieces": []
+      },
+      {
+        "name": "foot",
+        "role": "글",
+        "ratio": "1168:20",
+        "place": "맨 아래",
+        "holds": "정의·출처 각주",
+        "pieces": []
+      }
+    ],
+    "useWhen": "지표 여러 개나 대상 여러 개를 같은 기준으로 한 번에 훑게 하고, 표 읽는 법을 한 줄로 짚어 줄 때 고름.",
+    "avoid": "줄이 4개 이하라 막대나 숫자 하나로 말이 통하거나, 표가 10줄을 넘어 글자가 14px 밑으로 줄 때는 쓰지 않음.",
+    "fitsFamilies": [
+      "chart"
+    ],
+    "slides": [
+      "one-number",
+      "detail-table",
+      "segment-compare"
+    ],
+    "routes": [
+      "exec-report",
+      "analysis",
+      "dashboard"
+    ],
+    "example": {
+      "theme": "fintech",
+      "data": "가상 구독 서비스 핵심 지표 5개, 6분기"
+    },
+    "files": {
+      "html": "layouts/table-one-wide/index.html",
+      "thumb": "layouts/table-one-wide/thumb.png"
+    }
+  },
+  {
+    "slug": "three-compare",
+    "ko": "같은 무게 3단 비교, 권하는 단 강조",
+    "en": "Three-way compare",
+    "oneLiner": "결론 제목 아래 같은 폭 3단에 안 이름, 같은 조각·같은 눈금 그림, 같은 기준 숫자 3개를 맞춰 세우고, 권하는 단 1개만 흰 판을 깔고 강조색으로 남기며 나머지 2단은 차분 모드로 낮추는 비교 배치.",
+    "slots": [
+      {
+        "name": "title",
+        "role": "글",
+        "ratio": "1168:44",
+        "place": "맨 위",
+        "holds": "결론 문장 1줄, 권하는 안 이름 포함",
+        "pieces": []
+      },
+      {
+        "name": "head-1",
+        "role": "글",
+        "ratio": "368:64",
+        "place": "1단 위",
+        "holds": "안 이름 + 한 줄. 권하는 단이면 권하는 안 표시",
+        "pieces": []
+      },
+      {
+        "name": "head-2",
+        "role": "글",
+        "ratio": "368:64",
+        "place": "2단 위",
+        "holds": "안 이름 + 한 줄",
+        "pieces": []
+      },
+      {
+        "name": "head-3",
+        "role": "글",
+        "ratio": "368:64",
+        "place": "3단 위",
+        "holds": "안 이름 + 한 줄",
+        "pieces": []
+      },
+      {
+        "name": "col-1",
+        "role": "주인공",
+        "ratio": "368:415",
+        "place": "1단 가운데",
+        "holds": "같은 조각, 권하는 단은 강조",
+        "pieces": [
+          "waffle-percent",
+          "gauge-arc-target",
+          "unit-dots-people-share",
+          "block-target-fill"
+        ]
+      },
+      {
+        "name": "col-2",
+        "role": "보조",
+        "ratio": "368:415",
+        "place": "2단 가운데",
+        "holds": "같은 조각, 차분 모드",
+        "pieces": [
+          "waffle-percent",
+          "gauge-arc-target",
+          "unit-dots-people-share",
+          "block-target-fill"
+        ]
+      },
+      {
+        "name": "col-3",
+        "role": "보조",
+        "ratio": "368:415",
+        "place": "3단 가운데",
+        "holds": "같은 조각, 차분 모드",
+        "pieces": [
+          "waffle-percent",
+          "gauge-arc-target",
+          "unit-dots-people-share",
+          "block-target-fill"
+        ]
+      },
+      {
+        "name": "fact-1",
+        "role": "글",
+        "ratio": "368:54",
+        "place": "1단 아래",
+        "holds": "같은 기준 숫자 2-3개",
+        "pieces": []
+      },
+      {
+        "name": "fact-2",
+        "role": "글",
+        "ratio": "368:54",
+        "place": "2단 아래",
+        "holds": "같은 기준 숫자 2-3개",
+        "pieces": []
+      },
+      {
+        "name": "fact-3",
+        "role": "글",
+        "ratio": "368:54",
+        "place": "3단 아래",
+        "holds": "같은 기준 숫자 2-3개",
+        "pieces": []
+      },
+      {
+        "name": "foot",
+        "role": "글",
+        "ratio": "1168:20",
+        "place": "맨 아래",
+        "holds": "추정 근거·출처 각주",
+        "pieces": []
+      }
+    ],
+    "useWhen": "대안 3개를 같은 기준과 같은 눈금으로 나란히 보이고 그중 1개를 권할 때 고름. 권하는 단은 pick 판(--pick: 1-3)이 3줄을 걸쳐 덮음.",
+    "avoid": "대안이 2개면 two-compare, 4개 이상이면 쓰지 않음. 단마다 다른 조각을 써야 하거나 권하는 안이 없으면 쓰지 않음.",
+    "fitsFamilies": [
+      "chart",
+      "infographic"
+    ],
+    "slides": [
+      "compare",
+      "segment-compare",
+      "decide"
+    ],
+    "routes": [
+      "proposal",
+      "lecture",
+      "analysis",
+      "exec-report",
+      "project"
+    ],
+    "example": {
+      "theme": "fintech",
+      "data": "가상 구독 서비스 해지 방어 3안, 초과 해지 1.8만 명 기준"
+    },
+    "files": {
+      "html": "layouts/three-compare/index.html",
+      "thumb": "layouts/three-compare/thumb.png"
+    }
+  },
+  {
+    "slug": "two-compare",
+    "ko": "둘 나란히 비교",
+    "en": "Two-up compare",
+    "oneLiner": "같은 크기 두 칸을 가운데 구분선 양쪽에 두고 위에 라벨을 다는 전후, A 대 B 배치.",
+    "slots": [
+      {
+        "name": "title",
+        "role": "글",
+        "ratio": "1184:56"
+      },
+      {
+        "name": "label-a",
+        "role": "글",
+        "ratio": "568:36"
+      },
+      {
+        "name": "label-b",
+        "role": "글",
+        "ratio": "568:36"
+      },
+      {
+        "name": "side-a",
+        "role": "보조",
+        "ratio": "568:440"
+      },
+      {
+        "name": "side-b",
+        "role": "주인공",
+        "ratio": "568:440"
+      },
+      {
+        "name": "foot",
+        "role": "글",
+        "ratio": "1184:20"
+      }
+    ],
+    "useWhen": "같은 척도의 두 상태를 나란히 놓아 차이를 보일 때 고르고, 강조할 쪽을 오른쪽 주인공 칸에 둠.",
+    "avoid": "비교 대상이 셋 이상이거나 두 칸의 척도와 단위가 다르면 쓰지 않음.",
+    "fitsFamilies": [
+      "chart",
+      "infographic",
+      "scene"
+    ],
+    "files": {
+      "html": "layouts/two-compare/index.html",
+      "thumb": "layouts/two-compare/thumb.png"
+    }
+  }
+]

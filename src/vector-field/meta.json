@@ -1,0 +1,26 @@
+{
+  "slug": "vector-field",
+  "family": "chart",
+  "kind": "평면 유속 벡터장",
+  "ko": "평면 유속 벡터장",
+  "en": "Velocity vector field",
+  "oneLiner": "가상 수조의 동서·남북 유속. 화살 길이는 속력, 가는 선은 흐름이 지나는 길.",
+  "shape": "grid",
+  "question": "흐름",
+  "answers": [
+    "흐름"
+  ],
+  "expression": [
+    "한 곳 강조"
+  ],
+  "useWhen": "흐름의 방향과 정체점을 함께 볼 때",
+  "avoid": "입자 하나의 이동 경로를 추적할 때",
+  "dataShape": "rows[].u와 v는 같은 위치의 동쪽·북쪽 속도 성분(m/s)",
+  "motion": "등장",
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": []
+}

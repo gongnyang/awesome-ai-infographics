@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>가장 많은 과제가 나흘째에 끝남</title>
+<style>
+:root{--bg:#F1F2F4;--ink:#121316;--muted:#5F636C;--accent:#EE3F22;--accent-2:#2448F5;--surface:color-mix(in srgb,var(--ink) 18%,var(--bg));--line:2px;--font:"Pretendard","Pretendard Variable","Noto Sans CJK KR",sans-serif}
+*{box-sizing:border-box}body{margin:0;display:grid;place-items:center;height:100dvh;background:var(--bg);font-family:var(--font)}
+.stage{width:min(100vw,177.77778dvh);aspect-ratio:16/9} [data-embed] .stage{width:100vw;height:100dvh;aspect-ratio:auto}
+svg{display:block;width:100%;height:100%;font-family:var(--font);letter-spacing:-.045em}
+@media(prefers-reduced-motion:no-preference){html:not([data-static]) .arrive{animation:rise .32s both;animation-delay:var(--delay)}}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+</style>
+<script data-tokens-override>
+/* #data= 안의 tokens 객체({"--accent":"#..."})를 :root에 덮어씀. 조합·예시가 조각 색을 한 체계로 맞출 때 씀 */
+(function(){function apply(){try{var m=location.hash.match(/(?:^#|&)data=([^&]*)/);if(!m)return;var d=JSON.parse(decodeURIComponent(m[1]));var t=d&&d.tokens;if(!t||typeof t!=="object")return;var s=document.documentElement.style;Object.keys(t).forEach(function(k){if(/^--[a-z0-9-]+$/.test(k))s.setProperty(k,String(t[k]));});}catch(e){}}apply();addEventListener("hashchange",apply);})();
+</script>
+</head><body><main class="stage"><svg role="img"></svg></main>
+<script type="application/json" id="data">
+{
+  "kicker": "프로젝트   /   과제별 처리 일수",
+  "title": "가장 많은 과제가 나흘째에 끝남",
+  "note": "가상 프로젝트 과제 120개 · 착수일부터 완료일까지 처리 일수",
+  "key": "표식 하나 = 과제 1개",
+  "unit": "건",
+  "bins": [
+    {"label": "1일", "value": 4},
+    {"label": "2일", "value": 9},
+    {"label": "3일", "value": 17},
+    {"label": "4일", "value": 24},
+    {"label": "5일", "value": 19},
+    {"label": "6일", "value": 14},
+    {"label": "7일", "value": 10},
+    {"label": "8일", "value": 8},
+    {"label": "9일", "value": 6},
+    {"label": "10일", "value": 4},
+    {"label": "11일", "value": 3},
+    {"label": "12일", "value": 2}
+  ],
+  "reference": {"after": 5, "label": "목표 기한 5일을 넘긴 구간"}
+}
+</script>
+<script>
+(() => {
+  const root = document.documentElement;
+  const query = new URLSearchParams(location.search);
+  for (const key of ['embed','bare','static']) root.toggleAttribute('data-'+key, query.get(key)==='1');
+  const svg = document.querySelector('svg');
+  const defaults = JSON.parse(document.querySelector('#data').textContent);
+  const ink='var(--ink)', muted='var(--muted)', accent='var(--accent)', grey='var(--surface)';
+  function element(tag,attrs,container=svg){
+    const node=document.createElementNS('http://www.w3.org/2000/svg',tag);
+    for(const [key,value] of Object.entries(attrs)) node.setAttribute(key,value);
+    container.append(node);
+    return node;
+  }
+  function label(x,y,value,size,weight=600,color=ink,anchor='start',maxWidth=Infinity){
+    const node=element('text',{x,y,'font-size':size,'font-weight':weight,fill:color,'text-anchor':anchor});
+    node.textContent=value;
+    if(node.getComputedTextLength()>maxWidth){
+      node.setAttribute('textLength',maxWidth);
+      node.setAttribute('lengthAdjust','spacingAndGlyphs');
+    }
+    return node;
+  }
+  function halo(node,color,width){
+    node.setAttribute('paint-order','stroke');
+    node.setAttribute('stroke',color);
+    node.setAttribute('stroke-width',width);
+    node.setAttribute('stroke-linejoin','round');
+  }
+  function draw(){
+    let d=defaults;
+    try { const encoded=location.hash.match(/(?:^#|&)data=([^&]*)/);
+      if(encoded) d={...defaults,...JSON.parse(decodeURIComponent(encoded[1]))};
+    } catch {}
+    const embed=root.hasAttribute('data-embed'), bare=root.hasAttribute('data-bare');
+    const w=embed?Math.min(1280,Math.max(innerWidth,640)):1280;
+    const h=embed?innerHeight*w/innerWidth:720;
+    const narrow=w<900, pad=narrow?26:56;
+    const yStart=bare?pad:(narrow?94:146), bottom=h-(bare?pad:narrow?44:68);
+    const width=w-2*pad;
+    svg.replaceChildren(); svg.setAttribute('viewBox',[0,0,w,h].join(' '));
+    svg.setAttribute('aria-label',d.title);
+    document.title=d.title;
+    if(!bare){
+      label(pad,narrow?28:44,d.kicker,narrow?18:16,650,muted,'start',width);
+      label(pad,narrow?72:110,d.title,narrow?32:50,850,ink,'start',width);
+      label(pad,h-(narrow?12:21),d.note,narrow?18:14,500,muted,'start',width);
+    }
+
+    const bins=(d.bins||[]).filter(b=>b&&b.value>=0);
+    if(!bins.length) return;
+    const n=bins.length;
+    let focus=0; bins.forEach((b,i)=>{ if(b.value>bins[focus].value) focus=i; });
+    const peak=Math.max(1,bins[focus].value);
+
+    const keySize=narrow?18:17, axisSize=narrow?18:17;
+    const plotTop=yStart+(narrow?28:34);
+    const axisH=axisSize*2.1;
+    const floor=bottom-axisH;
+    const availH=floor-plotTop;
+    const gapRatio=.7;
+    // 기둥 하나를 몇 줄 폭으로 쌓을지: 표식이 가장 커지는 폭을 고름
+    let best={pitch:0,k:1};
+    for(let k=1;k<=4;k++){
+      const rows=Math.ceil(peak/k);
+      const pitch=Math.min(availH/rows, width/(n*k+(n-1)*gapRatio));
+      if(pitch>best.pitch*1.04) best={pitch,k};
+    }
+    const {pitch,k}=best;
+    const colW=k*pitch, gap=pitch*gapRatio;
+    const span=n*colW+(n-1)*gap;
+    const left=pad+(width-span)/2;
+    const colX=i=>left+i*(colW+gap);
+
+    // 기준선: 목표 기한을 넘긴 구간을 옅은 면으로 깔고 왼쪽 가장자리가 기준선
+    const ref=d.reference;
+    if(ref && ref.after>0 && ref.after<n){
+      const xRef=colX(ref.after)-gap/2;
+      const zoneTop=plotTop-(narrow?6:10);
+      element('rect',{x:xRef,y:zoneTop,width:left+span+gap/2-xRef+(narrow?4:12),height:floor-zoneTop+axisH*.9,rx:narrow?10:16,
+        fill:'color-mix(in srgb,var(--ink) 6%,var(--bg))'});
+      element('rect',{x:xRef-1.25,y:zoneTop,width:2.5,height:floor-zoneTop+axisH*.9,fill:muted});
+      label(xRef+(narrow?12:18),zoneTop+(narrow?24:30),ref.label,narrow?18:18,700,muted,'start',left+span-xRef-24);
+    }
+
+    label(pad,yStart+(narrow?14:18),d.key,keySize,600,muted,'start',narrow?width*.5:width*.4);
+
+    const size=pitch*.84, rx=pitch*.2;
+    // 가장 높은 기둥 꼭대기 몇 줄은 한 덩어리로 붙여 결론 숫자가 들어갈 면을 만듦(면적은 표식 수 그대로)
+    const fb=bins[focus], rowsF=Math.ceil(fb.value/k);
+    const numSize=Math.min(colW*.88/(.6*String(fb.value).length), narrow?60:84);
+    const unitSize=Math.max(narrow?18:17,Math.min(numSize*.34,26));
+    const capRows=Math.min(rowsF,Math.ceil((numSize*1.02+unitSize*1.5+pitch*.5)/pitch));
+    bins.forEach((b,i)=>{
+      const isFocus=i===focus;
+      const x0=colX(i);
+      for(let j=0;j<b.value;j++){
+        const row=Math.floor(j/k), c=j%k;
+        if(isFocus && row>=rowsF-capRows) continue;
+        const s=isFocus?pitch*.9:size;
+        const cx=x0+(c+.5)*pitch, cy=floor-(row+.5)*pitch;
+        const mark=element('rect',{x:cx-s/2,y:cy-s/2,width:s,height:s,rx,fill:isFocus?accent:grey});
+        mark.classList.add('arrive'); mark.style.setProperty('--delay',(i*.04+row*.012)+'s');
+      }
+      const lab=label(x0+colW/2,floor+axisSize*1.45,b.label,isFocus?axisSize+2:axisSize,isFocus?850:600,isFocus?accent:muted,'middle',colW+gap*.9);
+      lab.classList.add('arrive'); lab.style.setProperty('--delay','0s');
+    });
+
+    // 결론 숫자: 가장 높은 기둥의 꼭대기 덩어리 면 안
+    const x0=colX(focus), inset=pitch*.05;
+    const colTop=floor-rowsF*pitch;
+    const capH=capRows*pitch-2*inset;
+    const cap=element('rect',{x:x0+inset,y:colTop+inset,width:colW-2*inset,height:capH,rx:rx*1.4,fill:accent});
+    cap.classList.add('arrive'); cap.style.setProperty('--delay',(focus*.04+(rowsF-capRows)*.012)+'s');
+    const cx=x0+colW/2, block=numSize*.74+unitSize*1.3;
+    const ny=colTop+inset+(capH-block)/2+numSize*.74;
+    const num=label(cx,ny,String(fb.value),numSize,900,'var(--bg)','middle',colW*.9);
+    const unit=label(cx,ny+unitSize*1.3,d.unit,unitSize,800,'var(--bg)','middle',colW*.9);
+    for(const node of [num,unit]){node.classList.add('arrive'); node.style.setProperty('--delay',(focus*.04+rowsF*.012)+'s');}
+  }
+  draw();
+  addEventListener('resize',draw); addEventListener('hashchange',draw);
+})();
+</script></body></html>

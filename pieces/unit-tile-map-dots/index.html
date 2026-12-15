@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>사고가 가장 많이 난 곳은 경남 사업장</title>
+<style>
+:root{--bg:#F1F2F4;--ink:#121316;--muted:#5F636C;--accent:#EE3F22;--surface:color-mix(in srgb,var(--ink) 18%,var(--bg));--line:2px;--font:"Pretendard","Pretendard Variable","Noto Sans CJK KR",sans-serif}
+*{box-sizing:border-box}body{margin:0;display:grid;place-items:center;height:100dvh;background:var(--bg);font-family:var(--font)}
+.stage{width:min(100vw,177.77778dvh);aspect-ratio:16/9} [data-embed] .stage{width:100vw;height:100dvh;aspect-ratio:auto}
+svg{display:block;width:100%;height:100%;font-family:var(--font);letter-spacing:-.045em}
+@media(prefers-reduced-motion:no-preference){html:not([data-static]) .arrive{animation:appear .34s both;animation-delay:var(--delay)}}
+@keyframes appear{from{opacity:0}to{opacity:1}}
+</style>
+<script data-tokens-override>
+/* #data= 안의 tokens 객체({"--accent":"#..."})를 :root에 덮어씀. 조합·예시가 조각 색을 한 체계로 맞출 때 씀 */
+(function(){function apply(){try{var m=location.hash.match(/(?:^#|&)data=([^&]*)/);if(!m)return;var d=JSON.parse(decodeURIComponent(m[1]));var t=d&&d.tokens;if(!t||typeof t!=="object")return;var s=document.documentElement.style;Object.keys(t).forEach(function(k){if(/^--[a-z0-9-]+$/.test(k))s.setProperty(k,String(t[k]));});}catch(e){}}apply();addEventListener("hashchange",apply);})();
+</script>
+</head><body><main class="stage"><svg role="img"></svg></main>
+<script type="application/json" id="data">
+{
+  "kicker": "안전   /   시도별 사업장 사고",
+  "title": "사고가 가장 많이 난 곳은 경남 사업장",
+  "note": "가상 회사 사업장 · 한 해 사고 건수 · 칸 배치는 시도의 대략적 위치",
+  "key": "점 하나 = 사고 1건",
+  "unit": "건",
+  "cols": 4,
+  "rows": 5,
+  "regions": [
+    {"label": "인천", "col": 0, "row": 0, "value": 5},
+    {"label": "서울", "col": 1, "row": 0, "value": 2},
+    {"label": "경기", "col": 2, "row": 0, "value": 9},
+    {"label": "강원", "col": 3, "row": 0, "value": 1},
+    {"label": "충남", "col": 0, "row": 1, "value": 7},
+    {"label": "세종", "col": 1, "row": 1, "value": 0},
+    {"label": "충북", "col": 2, "row": 1, "value": 4},
+    {"label": "경북", "col": 3, "row": 1, "value": 6},
+    {"label": "전북", "col": 0, "row": 2, "value": 3},
+    {"label": "대전", "col": 1, "row": 2, "value": 1},
+    {"label": "대구", "col": 2, "row": 2, "value": 3},
+    {"label": "울산", "col": 3, "row": 2, "value": 8},
+    {"label": "광주", "col": 0, "row": 3, "value": 2},
+    {"label": "전남", "col": 1, "row": 3, "value": 4},
+    {"label": "경남", "col": 2, "row": 3, "value": 13},
+    {"label": "부산", "col": 3, "row": 3, "value": 5},
+    {"label": "제주", "col": 0, "row": 4, "value": 0}
+  ]
+}
+</script>
+<script>
+(() => {
+  const root = document.documentElement;
+  const query = new URLSearchParams(location.search);
+  for (const key of ['embed','bare','static']) root.toggleAttribute('data-'+key, query.get(key)==='1');
+  const svg = document.querySelector('svg');
+  const defaults = JSON.parse(document.querySelector('#data').textContent);
+  const ink='var(--ink)', muted='var(--muted)', accent='var(--accent)', grey='var(--surface)', bg='var(--bg)';
+  function element(tag,attrs,container=svg){
+    const node=document.createElementNS('http://www.w3.org/2000/svg',tag);
+    for(const [key,value] of Object.entries(attrs)) node.setAttribute(key,value);
+    container.append(node);
+    return node;
+  }
+  function label(x,y,value,size,weight=600,color=ink,anchor='start',maxWidth=Infinity,container=svg){
+    const node=element('text',{x,y,'font-size':size,'font-weight':weight,fill:color,'text-anchor':anchor},container);
+    node.textContent=value;
+    if(node.getComputedTextLength()>maxWidth){
+      node.setAttribute('textLength',maxWidth);
+      node.setAttribute('lengthAdjust','spacingAndGlyphs');
+    }
+    return node;
+  }
+  function wrapped(x,y,value,size,weight,color,maxWidth,lineHeight){
+    const words=String(value).split(' '), lines=[];
+    let line='';
+    const probe=element('text',{'font-size':size,'font-weight':weight});
+    for(const word of words){
+      const next=line?line+' '+word:word;
+      probe.textContent=next;
+      if(line && probe.getComputedTextLength()>maxWidth){lines.push(line); line=word;} else line=next;
+    }
+    if(line) lines.push(line);
+    probe.remove();
+    lines.forEach((text,i)=>label(x,y+i*lineHeight,text,size,weight,color,'start',maxWidth));
+    return lines.length;
+  }
+  function halo(node,color,width){
+    node.setAttribute('paint-order','stroke');
+    node.setAttribute('stroke',color);
+    node.setAttribute('stroke-width',width);
+    node.setAttribute('stroke-linejoin','round');
+  }
+  function draw(){
+    let d=defaults;
+    try { const encoded=location.hash.match(/(?:^#|&)data=([^&]*)/);
+      if(encoded) d={...defaults,...JSON.parse(decodeURIComponent(encoded[1]))};
+    } catch {}
+    const embed=root.hasAttribute('data-embed'), bare=root.hasAttribute('data-bare');
+    const w=embed?Math.min(1280,Math.max(innerWidth,640)):1280;
+    const h=embed?innerHeight*w/innerWidth:720;
+    const narrow=w<900, pad=narrow?26:56;
+    const width=w-2*pad;
+    svg.replaceChildren(); svg.setAttribute('viewBox',[0,0,w,h].join(' '));
+    svg.setAttribute('aria-label',d.title);
+    document.title=d.title;
+    const regions=d.regions.map(r=>({...r,value:Math.max(0,Math.min(15,Math.round(r.value)))}));
+    const total=regions.reduce((s,r)=>s+r.value,0);
+    const cols=d.cols||Math.max(...regions.map(r=>r.col))+1, rows=d.rows||Math.max(...regions.map(r=>r.row))+1;
+    const focus=regions.reduce((best,r,i)=>r.value>regions[best].value?i:best,0);
+
+    // 판 나누기: 넓은 판은 왼쪽 글 단, 오른쪽 지도. 좁은 판은 위 글, 아래 지도
+    const side=!bare&&!narrow;
+    let mapLeft=pad, mapRight=w-pad, mapTop=pad, mapBottom=h-pad;
+    if(!bare){
+      if(side){
+        const colW=Math.min(420,width*.34);
+        label(pad,44,d.kicker,16,650,muted,'start',colW);
+        wrapped(pad,140,d.title,70,850,ink,colW,86);
+        label(pad,h-21,d.note,14,500,muted,'start',colW);
+        // 범례: 견본 점 하나와 합계
+        const ky=h-68;
+        element('circle',{cx:pad+9,cy:ky-7,r:9,fill:ink});
+        label(pad+28,ky,d.key+'   /   '+regions.length+'개 시도 '+total+d.unit,19,600,muted,'start',colW-28);
+        mapLeft=pad+colW+40; mapTop=36; mapBottom=h-36;
+      } else {
+        label(pad,28,d.kicker,18,650,muted,'start',width);
+        label(pad,72,d.title,32,850,ink,'start',width);
+        label(pad,h-12,d.note,18,500,muted,'start',width);
+        mapTop=94; mapBottom=h-44;
+      }
+    }
+    const gap=narrow?6:10;
+    const th=(mapBottom-mapTop-gap*(rows-1))/rows;
+    const tw=Math.min((mapRight-mapLeft-gap*(cols-1))/cols, th*(narrow?2.4:1.62));
+    const gridW=tw*cols+gap*(cols-1), gridH=th*rows+gap*(rows-1);
+    const x0=side?mapRight-gridW:mapLeft+(mapRight-mapLeft-gridW)/2;
+    const y0=mapTop+(mapBottom-mapTop-gridH)/2;
+    if(!side){
+      const keyNode=label(w-pad,mapTop+(narrow?14:18),d.key,narrow?18:19,600,muted,'end');
+      if(keyNode.getBBox().x<x0+gridW+12) keyNode.remove();
+    }
+
+    regions.forEach((r,i)=>{
+      const isFocus=i===focus;
+      const x=x0+r.col*(tw+gap), y=y0+r.row*(th+gap);
+      const tileFill=isFocus?accent:'color-mix(in srgb,var(--ink) 4%,var(--bg))';
+      const tile=element('rect',{x,y,width:tw,height:th,rx:Math.min(14,tw*.1)});
+      tile.style.fill=tileFill;
+      if(r.value===0){tile.style.fill='none'; tile.setAttribute('stroke','var(--surface)'); tile.setAttribute('stroke-width',2); tile.setAttribute('stroke-dasharray','6 5');}
+      const ip=Math.max(8,tw*.08);
+      const nameSize=narrow?18:Math.max(18,Math.min(24,th*.19));
+      label(x+ip,y+ip+nameSize*.8,r.label,nameSize,isFocus?850:700,isFocus?ink:(r.value?ink:muted),'start',tw-2*ip);
+      // 점: 5열 3줄, 왼쪽 위부터
+      const dotTop=y+ip+nameSize*1.1, dotBottom=y+th-ip;
+      // 점 칸: 5열 3줄과 8열 2줄 중 점이 더 커지는 쪽
+      const numCol=tw*.27;
+      const layouts=[5,8].map(c=>({c,p:Math.min((tw-2*ip-numCol)/c,(dotBottom-dotTop)/Math.ceil(15/c))}));
+      const best=layouts[0].p>=layouts[1].p?layouts[0]:layouts[1];
+      const pitch=best.p, perRow=best.c;
+      const rad=pitch*.38;
+      const g=element('g',{});
+      // 15칸 자리 중 사고 수만큼 채움. 빈 자리는 옅은 고리
+      for(let k=0;k<15;k++){
+        const c=k%perRow, rr=Math.floor(k/perRow);
+        const cx=x+ip+(c+.5)*pitch, cy=dotTop+(rr+.5)*pitch;
+        if(k<r.value) element('circle',{cx,cy,r:rad,fill:isFocus?bg:ink},g);
+        else {
+          const ring=element('circle',{cx,cy,r:rad*.82,fill:'none','stroke-width':Math.max(1.2,rad*.2)});
+          ring.style.stroke=isFocus?'color-mix(in srgb,var(--bg) 45%,var(--accent))':'var(--surface)';
+        }
+      }
+      g.classList.add('arrive'); g.style.setProperty('--delay',(r.row*.06+r.col*.03)+'s');
+      // 칸 오른쪽 아래의 수
+      if(isFocus){
+        const size=Math.max(narrow?24:30,Math.min(th*.42,tw*.36));
+        const t=label(x+tw-ip*.8,y+th-ip*.75,String(r.value),size,900,ink,'end',tw*.5);
+        halo(t,accent,Math.max(4,pitch*.5));
+      } else if(!narrow || th>70){
+        const t=label(x+tw-ip,y+th-ip*.9,String(r.value),narrow?18:Math.max(18,Math.min(22,th*.18)),750,muted,'end');
+        
+      }
+    });
+  }
+  draw();
+  addEventListener('resize',draw); addEventListener('hashchange',draw);
+})();
+</script></body></html>

@@ -1,0 +1,36 @@
+{
+  "slug": "swot-four-lists",
+  "family": "infographic",
+  "kind": "비교판(대조표)",
+  "ko": "SWOT 네 칸 목록",
+  "en": "SWOT four lists as a weighted mosaic, with a focus plate beside the deciding quadrant",
+  "oneLiner": "강점·약점(위), 기회·위협(아래) 자리를 지키면서 칸 넓이를 항목 무게(득표·점수) 합에 비례하게 나눈 SWOT 모자이크. 칸 안 항목은 무게만큼의 높이로 쌓은 흰 상자이고 칸마다 가장 무거운 항목만 한 단 짙음. 결론이 걸린 칸 하나는 항목 옆(좁으면 아래)에 강조 받침 면을 붙여 그 안에 전체 중 몫(%)을 넣음. 무게가 없으면 항목 수로 나눔",
+  "question": "개념 비교",
+  "shape": "matrix",
+  "answers": [
+    "개념 비교"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "표식 안 숫자",
+    "직접 라벨"
+  ],
+  "dataShape": "{kicker, title, titleEm, note, unit, focus: 'S'|'W'|'O'|'T' 또는 칸 이름(선택, 없으면 무게 합이 가장 큰 칸), focusSub: 강조 숫자 위 근거 글(선택), names: {S, W, O, T} 칸 이름 바꾸기(선택, 기본 강점·약점·기회·위협), S: [], W: [], O: [], T: []} 항목은 문자열 또는 {label, value}. 모든 항목에 0보다 큰 value가 있을 때만 값으로 넓이를 나누고, 아니면 항목 1개 = 1. 칸마다 자리가 모자라면 무거운 항목부터 남기고 칸 머리에 외 n개",
+  "useWhen": "전략·사업 진단에서 강점·약점·기회·위협을 한 판에 놓고, 그중 어느 칸이 결론(가장 무겁거나 먼저 손댈 칸)인지가 말하려는 것일 때",
+  "avoid": "두 축 위 위치가 결론이면 matrix-2x2-position, 한 안의 장단점 무게 비교는 compare-pros-cons, 칸마다 항목이 10개 넘게 길 때",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": "SWOT 4칸 목록 꼴(AntV compare-swot 이름만 참고, 그림·코드 안 옮김)"
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ]
+}

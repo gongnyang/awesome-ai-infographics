@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>swimlane-handoff</title>
+<style>
+  :root {
+    --bg: #FFFFFF;
+    --ink: #123A63;
+    --muted: #8593A3;
+    --accent: #C2662E;
+    --accent-2: #3378AD;
+    --surface: color-mix(in srgb, var(--bg) 95%, var(--ink));
+    --line: 1.3px;
+    --font: "Pretendard", "Pretendard Variable", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; overflow: hidden; background: var(--bg); }
+  body { font-family: var(--font); color: var(--ink); -webkit-font-smoothing: antialiased; }
+  .stage {
+    position: absolute; left: 50%; top: 50%;
+    width: 1280px; height: 720px;
+    transform: translate(-50%, -50%); transform-origin: 50% 50%;
+    background: var(--bg); color: var(--ink);
+    display: grid; grid-template-rows: auto 1fr auto;
+    padding: 56px 80px 34px;
+  }
+  html[data-embed] .stage { left: 0; top: 0; transform-origin: 0 0; padding: 36px 44px 24px; }
+  html[data-bare] .stage { padding: 22px 26px; grid-template-rows: 1fr; }
+  html[data-bare] .head, html[data-bare] .foot { display: none; }
+  .head { margin-bottom: 22px; }
+  .kicker { font-size: 17px; font-weight: 500; color: color-mix(in srgb, var(--ink) 58%, var(--bg)); }
+  .title {
+    margin-top: 8px; font-size: 38px; font-weight: 700; line-height: 1.25; letter-spacing: -0.025em;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .plot { position: relative; min-height: 0; }
+  .plot svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; }
+  .foot {
+    margin-top: 18px; padding-top: 12px;
+    border-top: var(--line) solid color-mix(in srgb, var(--muted) 30%, var(--bg));
+    font-size: 14px; color: color-mix(in srgb, var(--ink) 50%, var(--bg));
+  }
+  svg text { font-family: var(--font); }
+  .lane-odd { fill: var(--surface); }
+  .lane-even { fill: var(--bg); }
+  .rule { stroke: color-mix(in srgb, var(--ink) 16%, var(--bg)); stroke-width: 1; }
+  .frame { fill: none; stroke: color-mix(in srgb, var(--ink) 38%, var(--bg)); stroke-width: 1; }
+  .lane-t { fill: var(--ink); font-weight: 700; }
+  .box { fill: var(--bg); stroke: color-mix(in srgb, var(--ink) 70%, var(--bg)); stroke-width: var(--line); }
+  .box-t { fill: var(--ink); font-weight: 600; }
+  .box.is-focus { fill: var(--accent); stroke: none; }
+  .box-t.is-focus { fill: var(--bg); font-weight: 700; }
+  .time { fill: color-mix(in srgb, var(--ink) 55%, var(--bg)); font-weight: 500; font-variant-numeric: tabular-nums; }
+  .time.is-focus { fill: var(--accent); font-weight: 800; }
+  .flow { fill: none; stroke: var(--ink); stroke-width: var(--line); }
+  .flow-head { fill: var(--ink); }
+  .tag { paint-order: stroke; stroke: var(--bg); stroke-width: 5px; stroke-linejoin: round; }
+  .seq { fill: color-mix(in srgb, var(--ink) 45%, var(--bg)); font-weight: 600; font-variant-numeric: tabular-nums; }
+</style>
+<script data-tokens-override>
+/* #data= 안의 tokens 객체({"--accent":"#..."})를 :root에 덮어씀. 조합·예시가 조각 색을 한 체계로 맞출 때 씀 */
+(function(){function apply(){try{var m=location.hash.match(/(?:^#|&)data=([^&]*)/);if(!m)return;var d=JSON.parse(decodeURIComponent(m[1]));var t=d&&d.tokens;if(!t||typeof t!=="object")return;var s=document.documentElement.style;Object.keys(t).forEach(function(k){if(/^--[a-z0-9-]+$/.test(k))s.setProperty(k,String(t[k]));});}catch(e){}}apply();addEventListener("hashchange",apply);})();
+</script>
+</head>
+<body>
+<main class="stage">
+  <header class="head">
+    <p class="kicker" id="kicker"></p>
+    <h1 class="title" id="title"></h1>
+  </header>
+  <div class="plot" id="plot"><svg id="fig" role="img" preserveAspectRatio="xMidYMid meet"></svg></div>
+  <footer class="foot" id="note"></footer>
+</main>
+
+<script type="application/json" id="data">
+{
+  "kicker": "현장 체험학습 신청부터 확정까지, 담당별",
+  "title": "체험학습 신청은 행정실 예산 확인에서 가장 오래 멈춤",
+  "note": "단위: 근무일. 예시 데이터(지어낸 학교와 기간)",
+  "unit": "일",
+  "lanes": ["학부모", "담임 교사", "행정실", "교감"],
+  "steps": [
+    { "lane": "학부모", "label": "신청서 제출", "time": 1 },
+    { "lane": "담임 교사", "label": "일정 확인", "time": 1 },
+    { "lane": "행정실", "label": "예산·보험 확인", "time": 4 },
+    { "lane": "교감", "label": "최종 승인", "time": 2 },
+    { "lane": "담임 교사", "label": "안내문 발송", "time": 1 },
+    { "lane": "학부모", "label": "동의서 회신", "time": 2 },
+    { "lane": "행정실", "label": "버스 예약", "time": 1 }
+  ]
+}
+</script>
+<!--
+  데이터 꼴
+  lanes  담당 이름 2-4개(위에서 아래)
+  steps  [{lane, label, time, focus?}] 4-9개, 일 순서대로. lane은 담당 이름이나 0부터 센 번호
+         time은 걸린 시간(숫자), unit은 그 단위 글자. 강조는 focus:true인 단계, 없으면 time이 가장 큰 단계
+  담당이 바뀌는 곳의 화살표가 레인을 가로지름
+-->
+<script>
+(() => {
+  'use strict';
+  const NS = 'http://www.w3.org/2000/svg';
+  const q = new URLSearchParams(location.search);
+  const root = document.documentElement;
+  ['embed', 'bare', 'static'].forEach((k) => { if (q.get(k) === '1') root.setAttribute('data-' + k, ''); });
+  const embed = q.get('embed') === '1';
+  const still = q.get('static') === '1' ||
+    (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const stage = document.querySelector('.stage');
+  const plot = document.getElementById('plot');
+  const svg = document.getElementById('fig');
+
+  // 무대 1280x720을 창에 맞춤. embed: 그리는 폭 W = 창 폭을 640-1280으로 자른 값,
+  // 높이 = 창 높이 x (W / 창 폭), 배율 = 창 폭 / W
+  let NARROW = false;
+  function fit() {
+    const W = window.innerWidth, H = window.innerHeight;
+    NARROW = false;
+    if (embed) {
+      const sw = Math.max(640, Math.min(1280, W)), s = W / sw;
+      NARROW = sw < 900;
+      stage.style.width = sw + 'px';
+      stage.style.height = (H / s) + 'px';
+      stage.style.transform = 'scale(' + s + ')';
+    } else {
+      stage.style.transform = 'translate(-50%, -50%) scale(' + Math.min(W / 1280, H / 720) + ')';
+    }
+    if (NARROW) root.setAttribute('data-narrow', ''); else root.removeAttribute('data-narrow');
+  }
+  // 주소 끝 #data=<encodeURIComponent(JSON)>: 데이터 블록 위에 얕게 덮어씀. 실패하면 무시
+  function hashData() {
+    const m = /^#data=([\s\S]*)$/.exec(location.hash);
+    if (!m) return null;
+    try {
+      const o = JSON.parse(decodeURIComponent(m[1]));
+      return o && typeof o === 'object' && !Array.isArray(o) ? o : null;
+    } catch (e) { return null; }
+  }
+  function el(name, attrs, parent) {
+    const e = document.createElementNS(NS, name);
+    for (const k in attrs) if (attrs[k] != null) e.setAttribute(k, attrs[k]);
+    (parent || svg).appendChild(e);
+    return e;
+  }
+  function measure(str, size, weight) {
+    const t = el('text', { x: 0, y: -9999 });
+    t.style.fontSize = size + 'px';
+    t.style.fontWeight = weight || 400;
+    t.textContent = str;
+    const w = t.getComputedTextLength();
+    t.remove();
+    return w;
+  }
+  function fitText(str, size, weight, maxW) {
+    str = String(str == null ? '' : str);
+    if (measure(str, size, weight) <= maxW) return str;
+    let s = str;
+    while (s.length > 1 && measure(s + '…', size, weight) > maxW) s = s.slice(0, -1);
+    return s.trimEnd() + '…';
+  }
+  function wrap(str, size, weight, maxW, maxLines) {
+    const words = String(str == null ? '' : str).split(/\s+/).filter(Boolean);
+    const lines = [];
+    let cur = '';
+    words.forEach((w) => {
+      const t = cur ? cur + ' ' + w : w;
+      if (!cur || measure(t, size, weight) <= maxW) cur = t;
+      else { lines.push(cur); cur = w; }
+    });
+    if (cur) lines.push(cur);
+    if (lines.length > maxLines) {
+      const rest = lines.slice(maxLines - 1).join(' ');
+      lines.length = maxLines - 1;
+      lines.push(fitText(rest, size, weight, maxW));
+    }
+    return lines.map((l) => fitText(l, size, weight, maxW));
+  }
+  function text(parent, x, y, str, o) {
+    const t = el('text', { x: x, y: y, 'text-anchor': o.anchor || 'start', class: o.cls }, parent);
+    t.style.fontSize = o.size + 'px';
+    t.textContent = str;
+    return t;
+  }
+  function setText(id, s) {
+    const n = document.getElementById(id);
+    n.textContent = s || '';
+    n.style.display = s ? '' : 'none';
+  }
+  function fitTitle(node, max, min) {
+    let s = max;
+    node.style.fontSize = s + 'px';
+    while (node.scrollWidth > node.clientWidth && s > min) { s -= 1; node.style.fontSize = s + 'px'; }
+  }
+  // 그릴 자리가 최소 크기보다 작으면 같은 비율로 좌표계를 키워 전체를 줄여 보임(embed는 무대가 이미 다시 배치되므로 줄이지 않음)
+  function frame(W, H, minW, minH) {
+    const k = embed ? 1 : Math.max(1, minW / Math.max(W, 1), minH / Math.max(H, 1));
+    const VW = W * k, VH = H * k;
+    svg.setAttribute('viewBox', '0 0 ' + VW + ' ' + VH);
+    return [VW, VH];
+  }
+  function appear(node, delay, dur, dy) {
+    node.animate([
+      { opacity: 0, transform: 'translate(0px,' + (dy || 0) + 'px)' },
+      { opacity: 1, transform: 'translate(0px,0px)' }
+    ], { duration: dur || 420, delay: delay, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' });
+  }
+  function drawOn(path, delay, dur) {
+    path.setAttribute('pathLength', 1);
+    path.animate([
+      { strokeDasharray: '1 1', strokeDashoffset: 1 },
+      { strokeDasharray: '1 1', strokeDashoffset: 0 }
+    ], { duration: dur || 500, delay: delay, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'backwards' });
+  }
+
+  function draw(d, W, H) {
+    const lanes = (Array.isArray(d.lanes) ? d.lanes : []).slice(0, 4).map(String);
+    const L = lanes.length;
+    if (!L) return;
+    const who = (v) => (typeof v === 'number' ? (v >= 0 && v < L ? v : -1) : lanes.indexOf(String(v)));
+    const steps = (Array.isArray(d.steps) ? d.steps : []).slice(0, 9)
+      .map((s) => ({ lane: who(s.lane), label: String(s.label || ''), time: Number(s.time), focus: s.focus === true }))
+      .filter((s) => s.lane >= 0);
+    const n = steps.length;
+    if (!n) return;
+    let fi = steps.findIndex((s) => s.focus);
+    if (fi < 0) {
+      fi = 0;
+      steps.forEach((s, i) => { if ((s.time || 0) > (steps[fi].time || 0)) fi = i; });
+    }
+    const unit = d.unit == null ? '' : String(d.unit);
+
+    const [VW, VH] = frame(W, H, 860, L * 100);
+    const LW = Math.max(104, Math.min(150, VW * 0.12));
+    const laneH = VH / L;
+    const colW = (VW - LW) / n;
+    // 좁은 판: 글자 18px 아래로 내리지 않음. 상자 글은 강조 단계만, 차례 번호와 보조 시간은 뺌
+    const FS = NARROW ? 18 : colW < 118 ? 15 : 16.5;
+    const bw = Math.min(176, colW - 20);
+    const bh = Math.max(40, Math.min(64, laneH * 0.46));
+
+    // 레인 띠, 구분선, 이름
+    const gBase = el('g', {});
+    lanes.forEach((name, i) => {
+      el('rect', { class: i % 2 ? 'lane-odd' : 'lane-even', x: 0, y: i * laneH, width: VW, height: laneH }, gBase);
+      if (i) el('line', { class: 'rule', x1: 0, x2: VW, y1: i * laneH, y2: i * laneH }, gBase);
+      const lines = wrap(name, 18, 700, LW - 28, 2);
+      lines.forEach((ln, j) => text(gBase, 16, i * laneH + laneH / 2 - (lines.length - 1) * 12 + j * 24 + 6, ln, { cls: 'lane-t', size: 18 }));
+    });
+    el('line', { class: 'rule', x1: LW, x2: LW, y1: 0, y2: VH }, gBase);
+    el('rect', { class: 'frame', x: 0.5, y: 0.5, width: VW - 1, height: VH - 1 }, gBase);
+
+    // 단계 자리: 열은 순서, 행은 담당
+    const pos = steps.map((s, i) => ({
+      cx: LW + colW * (i + 0.5),
+      cy: s.lane * laneH + laneH * 0.44
+    }));
+
+    // 넘김 화살표: 같은 레인은 가로, 다른 레인은 오른쪽으로 나와 꺾여 다음 상자 위·아래로 들어감
+    const gFlow = el('g', {});
+    const HEAD = 9;
+    for (let i = 0; i < n - 1; i++) {
+      const a = pos[i], b = pos[i + 1];
+      const xs = a.cx + bw / 2;
+      let dPath, tip, dir;
+      if (steps[i].lane === steps[i + 1].lane) {
+        const xe = b.cx - bw / 2;
+        dPath = 'M' + xs + ',' + a.cy + ' H' + (xe - HEAD);
+        tip = 'M' + xe + ',' + a.cy + ' l' + (-HEAD) + ',-4.5 l0,9 z';
+      } else {
+        dir = b.cy > a.cy ? 1 : -1;
+        const ye = b.cy - dir * bh / 2;
+        const r = Math.min(10, Math.abs(b.cx - xs));
+        dPath = 'M' + xs + ',' + a.cy + ' H' + (b.cx - r) + ' Q' + b.cx + ',' + a.cy + ' ' + b.cx + ',' + (a.cy + dir * r) +
+          ' V' + (ye - dir * HEAD);
+        tip = 'M' + b.cx + ',' + ye + ' l-4.5,' + (-dir * HEAD) + ' l9,0 z';
+      }
+      el('path', { class: 'flow', d: dPath }, gFlow);
+      el('path', { class: 'flow-head', d: tip }, gFlow);
+    }
+
+    // 상자와 걸린 시간
+    const gBox = el('g', {});
+    steps.forEach((s, i) => {
+      const p = pos[i];
+      const foc = i === fi ? ' is-focus' : '';
+      el('rect', { class: 'box' + foc, x: p.cx - bw / 2, y: p.cy - bh / 2, width: bw, height: bh, rx: 8 }, gBox);
+      const maxL = bh >= 54 ? 2 : 1;
+      let lines = wrap(s.label, FS, foc ? 700 : 600, bw - 18, maxL);
+      if (NARROW) {
+        if (!foc) lines = [];
+        else if (lines.join(' ') !== s.label.split(/\s+/).filter(Boolean).join(' ')) {
+          // 상자가 좁아 강조 단계 이름이 안 들어가면 상자 아래에 이름과 시간을 한 줄로
+          lines = [];
+          const tag = s.label + (isFinite(s.time) ? ' ' + s.time.toLocaleString('ko-KR') + unit : '');
+          const tw = measure(tag, FS, 800);
+          const tx = Math.max(LW + 6 + tw / 2, Math.min(VW - 6 - tw / 2, p.cx));
+          text(gBox, tx, p.cy + bh / 2 + FS + 4, fitText(tag, FS, 800, VW - LW - 12), { cls: 'time is-focus tag', size: FS, anchor: 'middle' });
+          return;
+        }
+      }
+      const lh = FS * 1.28;
+      lines.forEach((ln, j) => text(gBox, p.cx, p.cy - (lines.length - 1) * lh / 2 + j * lh + FS * 0.36, ln,
+        { cls: 'box-t' + foc, size: FS, anchor: 'middle' }));
+      if (!NARROW) text(gBox, p.cx - bw / 2 + 2, p.cy - bh / 2 - 8, String(i + 1).padStart(2, '0'), { cls: 'seq', size: 12 });
+      if (NARROW && !foc) return;
+      if (isFinite(s.time)) {
+        const t = s.time.toLocaleString('ko-KR') + unit;
+        text(gBox, p.cx - bw / 2 + 2, p.cy + bh / 2 + (foc ? 24 : 21), t, { cls: 'time' + foc, size: foc ? 19 : 15 });
+      }
+    });
+  }
+
+  let played = false;
+  function render() {
+    let d;
+    try { d = JSON.parse(document.getElementById('data').textContent) || {}; } catch (e) { d = {}; }
+    d = Object.assign({}, d, hashData() || {});
+    setText('kicker', d.kicker);
+    setText('title', d.title);
+    setText('note', d.note);
+    fitTitle(document.getElementById('title'), 38, 24);
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    svg.setAttribute('aria-label', d.title || '');
+    const PW = plot.clientWidth, PH = plot.clientHeight;
+    if (PW < 40 || PH < 40) return;   // 창 크기가 아직 0이면 크기가 잡힌 뒤 다시 그림
+    draw(d, PW, PH, !still && !played);
+    played = true;
+  }
+  fit();
+  let rt = 0, lastW = -1, lastH = -1;
+  function onSize() {
+    const w = window.innerWidth, h = window.innerHeight;
+    if (w === lastW && h === lastH) return;
+    lastW = w; lastH = h;
+    fit(); clearTimeout(rt); rt = setTimeout(render, 120);
+  }
+  window.addEventListener('resize', onSize);
+  window.addEventListener('hashchange', render);
+  if (window.ResizeObserver) new ResizeObserver(onSize).observe(document.documentElement);
+  const ready = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+  ready.then(render, render);
+})();
+</script>
+</body>
+</html>

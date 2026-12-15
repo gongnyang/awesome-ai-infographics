@@ -1,0 +1,33 @@
+{
+  "slug": "hub-ring-roles",
+  "family": "infographic",
+  "kind": "hub with ring",
+  "ko": "가운데 원과 둘레 일",
+  "en": "Roles around a central hub",
+  "oneLiner": "도감 한 호의 제작 업무를 맡은 편집실과 담당 범위를 연결함",
+  "answers": [
+    "연결",
+    "위계"
+  ],
+  "expression": [
+    "중심 원",
+    "방사형 연결",
+    "직접 라벨"
+  ],
+  "dataShape": "{title, titleAccent?, kicker, note, hub:{label,task,metric}, roles:[{label,detail}] 3–6개}",
+  "useWhen": "여러 일을 한 주체가 직접 맡을 때",
+  "avoid": "각 일의 진행 순서를 나타낼 때",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "question": "연결/위계",
+  "shape": "blocks",
+  "focus_device": "가운데 원",
+  "track": "deck",
+  "themes": []
+}

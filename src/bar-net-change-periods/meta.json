@@ -1,0 +1,20 @@
+{
+  "slug": "bar-net-change-periods",
+  "family": "chart",
+  "kind": "발산 막대",
+  "ko": "기간별 순증감 ± 막대",
+  "en": "Net change by period, diverging columns",
+  "oneLiner": "0 기준선 위아래로 기간별 순증감 막대를 세우고 가장 깊게 내려간 음수 막대(또는 지정 기간)만 넓혀 그 끝쪽 안에 부호 값을 넣는 발산 막대. 다른 막대도 끝쪽에 부호 값, 기간 이름은 기준선 건너편이라 바깥 축이 없음",
+  "answers": ["편차", "추이"],
+  "question": ["편차", "추이"],
+  "shape": "time-series",
+  "expression": ["기준선", "한 곳 강조", "직접 라벨"],
+  "dataShape": "{kicker, title, titleEm, note, source, unit, focus: 기간 이름|0부터 번호(없으면 가장 작은 값), rows: [{label, value(음수 가능)}] 1-18기간(19기간부터 잘림), deltaText: 강조 값 위 딸린 글(없으면 '앞 기간보다 ±차이')}",
+  "useWhen": "가입 − 해지, 입고 − 출고처럼 들고 난 것을 뺀 순증감이 기간마다 오르내리고, 가장 크게 빠진(또는 늘어난) 한 기간이 결론일 때",
+  "avoid": "범주끼리 기준 대비 편차일 때(diverging-bar-baseline), 값이 모두 양수인 합계일 때(bar-columns-period), 19기간 이상일 때",
+  "motion": "등장",
+  "motionRef": ["bar-grow"],
+  "origin": { "type": "original", "from": "" },
+  "license": "MIT",
+  "credits": []
+}

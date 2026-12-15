@@ -1,0 +1,33 @@
+{
+  "slug": "branch-rails-diverge",
+  "family": "infographic",
+  "ko": "갈라지는 두 레일",
+  "kind": "diverging rails",
+  "en": "Diverging decision rails",
+  "oneLiner": "같은 입고 절차가 건조 상태에서 갈라져 서로 다른 보관 시점으로 이어짐",
+  "answers": [
+    "개념 비교",
+    "흐름"
+  ],
+  "expression": [
+    "공통 진입선",
+    "분기 표식",
+    "곡선 레일"
+  ],
+  "dataShape": "{start, checkLabel, decision, branches:[{when,result}] 2–3개}",
+  "useWhen": "하나의 판정이 어떤 후속 조치를 결정하는지 설명할 때",
+  "avoid": "각 갈래의 처리량을 비교할 때",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "question": "개념 비교/흐름",
+  "shape": "tree",
+  "focus_device": "갈림 지점",
+  "track": "deck",
+  "themes": []
+}

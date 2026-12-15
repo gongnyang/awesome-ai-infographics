@@ -1,0 +1,18 @@
+{
+  "slug": "handoff-bottleneck",
+  "ko": "담당 사이 넘김과 병목",
+  "en": "Handoff bottleneck",
+  "oneLiner": "담당별 레인 위로 일이 넘어가는 길과 단계별 소요 시간을 전면에 깔고 가장 오래 걸린 단계를 강조하는 한 장.",
+  "says": "일이 담당 사이를 이렇게 넘어가고, 여기서 가장 오래 걸림",
+  "layout": "full-bleed-one",
+  "steps": [
+    {
+      "slot": "hero",
+      "piece": "swimlane-handoff",
+      "role": "주인공",
+      "note": "담당 2-4개, 단계 4-9개. time 최댓값 단계가 강조됨"
+    }
+  ],
+  "useWhen": "여러 담당을 거치는 업무에서 어디서 넘어가고 어디서 가장 오래 멈추는지를 한 장으로 보일 때 고름.",
+  "avoid": "분기·반려 경로가 여럿이거나 담당이 5곳 이상이면 쓰지 않음."
+}

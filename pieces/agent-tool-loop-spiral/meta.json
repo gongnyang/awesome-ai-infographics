@@ -1,0 +1,38 @@
+{
+  "slug": "agent-tool-loop-spiral",
+  "family": "infographic",
+  "kind": "순환·루프",
+  "ko": "에이전트 도구 순환 나선",
+  "en": "Agent tool-call loop drawn as an outward track spiral",
+  "oneLiner": "에이전트가 도구를 부르고 결과를 보는 순환을 바퀴마다 바깥으로 감기는 트랙 나선으로 그림. 위 곧은 길에 부른 도구와 토큰, 아래 곧은 길에 결과, 선 굵기와 짙기는 바퀴마다 쓴 토큰. 답이 나온 마지막 바퀴만 위 길을 따라 밖으로 빠져나가 강조 선으로 답 면에 들어가고, 그 면 안에 답과 답까지 쌓인 토큰 합",
+  "question": "과정·구조,흐름",
+  "shape": "steps",
+  "answers": [
+    "과정·구조",
+    "흐름"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "표식 안 숫자",
+    "선 굵기 = 양",
+    "직접 라벨"
+  ],
+  "dataShape": "{kicker, title, titleEm, note, unit(기본 토큰), question, answer, rows: [{tool, tokens, result, think}]} 1-8바퀴(9바퀴부터 잘림). tool은 그 바퀴에 부른 도구 이름, tokens는 0 이상 그 바퀴에 쓴 토큰, result는 결과 한 줄(선택), think는 그 바퀴의 생각(선택, 그림에는 안 나옴). 마지막 행이 답이 나온 바퀴",
+  "useWhen": "에이전트가 생각 → 도구 호출 → 결과 보기를 몇 바퀴 돈 뒤에 답을 냈다는 것, 바퀴가 돌수록 쌓이는 양이 결론일 때(원리 설명, 교재 개념 장)",
+  "avoid": "바퀴가 9개 이상이거나 갈래(여러 도구를 동시에 부름)가 있을 때, 바퀴끼리 수치 비교가 결론일 때",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ]
+}

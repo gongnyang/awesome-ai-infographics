@@ -1,0 +1,19 @@
+{
+  "kicker": "4분기 손익, 예산 대비 실적",
+  "title": "광고선전비 초과로 영업이익이 예산에 못 미침",
+  "titleEm": "영업이익이 예산에 못 미침",
+  "note": "가상 회사의 분기 손익. 괄호는 음수, 붉은 글은 불리한 차이. 예시 데이터(지어낸 수치)",
+  "unit": "억 원",
+  "digits": 1,
+  "rows": [
+    { "account": "매출액", "budget": 1200.0, "actual": 1236.4 },
+    { "account": "매출원가", "budget": 780.0, "actual": 812.5, "better": "down" },
+    { "account": "매출총이익", "kind": "subtotal", "budget": 420.0, "actual": 423.9 },
+    { "account": "인건비", "level": 1, "budget": 150.0, "actual": 148.2, "better": "down" },
+    { "account": "광고선전비", "level": 1, "budget": 60.0, "actual": 79.6, "better": "down" },
+    { "account": "임차료", "level": 1, "budget": 32.0, "actual": 32.0, "better": "down" },
+    { "account": "기타 판관비", "level": 1, "budget": 28.0, "actual": 30.7, "better": "down" },
+    { "account": "판매관리비 계", "kind": "subtotal", "budget": 270.0, "actual": 290.5, "better": "down" },
+    { "account": "영업이익", "kind": "total", "budget": 150.0, "actual": 133.4 }
+  ]
+}

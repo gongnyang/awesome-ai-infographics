@@ -1,0 +1,32 @@
+{
+  "slug": "cone-funnel-select-one",
+  "family": "infographic",
+  "ko": "선별 원뿔",
+  "kind": "selection cone",
+  "en": "Selection cone",
+  "oneLiner": "후보 음원이 심사 기준을 거쳐 하나의 안내음으로 좁혀지는 과정",
+  "answers": [
+    "흐름",
+    "분포"
+  ],
+  "expression": [
+    "원뿔 단면",
+    "끝점 강조"
+  ],
+  "dataShape": "{start, unit, pool, criteria:기준 2–4개, winner, duration, timeLabel, resultLabel}",
+  "useWhen": "여러 기준을 통과한 최종 후보를 소개할 때",
+  "avoid": "단계별 탈락률을 정확히 비교할 때",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "question": "흐름/분포",
+  "shape": "category-value",
+  "focus_device": "원뿔 끝 남은 점",
+  "track": "deck",
+  "themes": []
+}

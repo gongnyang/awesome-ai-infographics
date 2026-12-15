@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>분포와 기준선 너머 꼬리 · distribution-with-threshold</title>
+<style>
+  :root {
+    --bg: #FFFFFF;
+    --ink: #0D2B33;
+    --muted: #5A6E74;
+    --accent: #C81E5B;
+    --line: 1px;
+    --font: "Pretendard", "Pretendard Variable", system-ui, sans-serif;
+    --pad: 48px;
+    --gap: 24px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; overflow: hidden; background: var(--bg); }
+  body { font-family: var(--font); color: var(--ink); -webkit-font-smoothing: antialiased; }
+
+  /* stage: 1280x720 무대, 창에 비율 유지로 맞춤 */
+  .stage {
+    position: absolute; left: 50%; top: 50%;
+    width: 1280px; height: 720px;
+    transform: translate(-50%, -50%); transform-origin: 50% 50%;
+    background: var(--bg);
+  }
+
+  /* layout: layouts/dash-two-by-two-lead 의 grid 정의 그대로 */
+  .stage {
+    display: grid; padding: var(--pad); gap: var(--gap);
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    grid-template-rows: 56px minmax(0, 2fr) minmax(0, 1fr) 20px;
+    grid-template-areas:
+      "title title"
+      "hero side-1"
+      "side-2 side-3"
+      "foot foot";
+  }
+  [data-slot] { min-width: 0; min-height: 0; }
+  [data-slot="title"] { grid-area: title; }
+  [data-slot="hero"] { grid-area: hero; }
+  [data-slot="side-1"] { grid-area: side-1; }
+  [data-slot="side-2"] { grid-area: side-2; }
+  [data-slot="side-3"] { grid-area: side-3; }
+  [data-slot="foot"] { grid-area: foot; }
+
+  /* recipe: 칸 안 내용 */
+  [data-slot="title"] { display: flex; align-items: flex-end; }
+  [data-slot="title"] h1 { font-size: 32px; font-weight: 700; line-height: 1.25; letter-spacing: -0.02em; word-break: keep-all; }
+  [data-slot="foot"] { display: flex; align-items: center; }
+  [data-slot="foot"] p { font-size: 14px; line-height: 20px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .frame { display: flex; flex-direction: column; gap: 6px; }
+  .frame .cap { flex: none; font-size: 14px; line-height: 18px; font-weight: 600; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .frame iframe { display: block; flex: 1 1 auto; min-height: 0; width: 100%; height: 100%; border: 0; border-radius: 8px; background: var(--bg); }
+
+</style>
+</head>
+<body>
+<main class="stage" data-layout="dash-two-by-two-lead" data-recipe="distribution-with-threshold">
+  <div data-slot="title"><h1>첫 응답이 24시간을 넘는 문의는 열에 하나, 9월 들어 그 몫이 커짐</h1></div>
+  <div data-slot="hero" class="frame"><p class="cap">첫 응답까지 걸린 시간별 문의 건수</p><iframe data-piece="histogram-threshold-tail" title="첫 응답 시간 분포와 24시간 기준 너머 꼬리" loading="lazy"></iframe></div>
+  <div data-slot="side-1" class="frame"><p class="cap">같은 문의의 누적 몫, 95%가 응답받기까지</p><iframe data-piece="ecdf-cumulative" title="첫 응답 시간 누적 몫과 95% 지점" loading="lazy"></iframe></div>
+  <div data-slot="side-2" class="frame"><p class="cap">24시간 넘긴 455건의 문의 유형</p><iframe data-piece="segmented-share-bar" title="꼬리 문의의 유형 구성" loading="lazy"></iframe></div>
+  <div data-slot="side-3" class="frame"><p class="cap">주별 꼬리 몫(%)</p><iframe data-piece="sparkline-strip" title="주별 24시간 넘김 몫 추이" loading="lazy"></iframe></div>
+  <div data-slot="foot"><p>단위: 건, 시간. 2026년 7-9월 첫 응답 4,820건, 4시간 구간. 가상 온라인 가구몰 고객센터 예시 데이터(지어낸 수치).</p></div>
+</main>
+<script type="application/json" id="data">
+{
+  "theme": "news",
+  "tokens": {
+    "--bg": "#FFFFFF",
+    "--ink": "#0D2B33",
+    "--muted": "#5A6E74",
+    "--accent": "#C81E5B",
+    "--accent-2": "#C81E5B"
+  },
+  "slots": {
+    "hero": {
+      "piece": "histogram-threshold-tail",
+      "data": {
+        "threshold": 24,
+        "thresholdText": "기준 24시간",
+        "binUnit": "시간",
+        "tailLabel": "24시간 넘김",
+        "total": 4820,
+        "totalUnit": "건",
+        "sumText": "꼬리 구간 합",
+        "rows": [
+          {
+            "from": 0,
+            "to": 4,
+            "value": 1210
+          },
+          {
+            "from": 4,
+            "to": 8,
+            "value": 1050
+          },
+          {
+            "from": 8,
+            "to": 12,
+            "value": 790
+          },
+          {
+            "from": 12,
+            "to": 16,
+            "value": 560
+          },
+          {
+            "from": 16,
+            "to": 20,
+            "value": 410
+          },
+          {
+            "from": 20,
+            "to": 24,
+            "value": 345
+          },
+          {
+            "from": 24,
+            "to": 28,
+            "value": 180
+          },
+          {
+            "from": 28,
+            "to": 32,
+            "value": 120
+          },
+          {
+            "from": 32,
+            "to": 36,
+            "value": 70
+          },
+          {
+            "from": 36,
+            "to": 40,
+            "value": 45
+          },
+          {
+            "from": 40,
+            "to": 44,
+            "value": 25
+          },
+          {
+            "from": 44,
+            "to": 48,
+            "value": 15
+          }
+        ]
+      }
+    },
+    "side-1": {
+      "piece": "ecdf-cumulative",
+      "tokens": {
+        "--accent": "#1C5563",
+        "--accent-2": "#4F8592",
+        "--mark-focus": "#1C5563",
+        "--line-focus": "#1C5563",
+        "--focus-soft": "#DCE8EA",
+        "--focus-style": "solid"
+      },
+      "data": {
+        "unit": "시간",
+        "target": 0.95,
+        "focusLabel": "95%가 응답받기까지",
+        "countUnit": "건",
+        "rows": [
+          {
+            "value": 4,
+            "count": 1210
+          },
+          {
+            "value": 8,
+            "count": 1050
+          },
+          {
+            "value": 12,
+            "count": 790
+          },
+          {
+            "value": 16,
+            "count": 560
+          },
+          {
+            "value": 20,
+            "count": 410
+          },
+          {
+            "value": 24,
+            "count": 345
+          },
+          {
+            "value": 28,
+            "count": 180
+          },
+          {
+            "value": 32,
+            "count": 120
+          },
+          {
+            "value": 36,
+            "count": 70
+          },
+          {
+            "value": 40,
+            "count": 45
+          },
+          {
+            "value": 44,
+            "count": 25
+          },
+          {
+            "value": 48,
+            "count": 15
+          }
+        ]
+      }
+    },
+    "side-2": {
+      "piece": "segmented-share-bar",
+      "tokens": {
+        "--accent": "#1C5563",
+        "--accent-2": "#4F8592",
+        "--mark-focus": "#1C5563",
+        "--line-focus": "#1C5563",
+        "--focus-soft": "#DCE8EA",
+        "--focus-style": "solid"
+      },
+      "data": {
+        "unit": "건",
+        "focus": "환불·반품",
+        "rows": [
+          {
+            "label": "환불·반품",
+            "value": 246
+          },
+          {
+            "label": "배송 지연",
+            "value": 104
+          },
+          {
+            "label": "제품 불량",
+            "value": 68
+          },
+          {
+            "label": "기타",
+            "value": 37
+          }
+        ]
+      }
+    },
+    "side-3": {
+      "piece": "sparkline-strip",
+      "tokens": {
+        "--accent": "#1C5563",
+        "--accent-2": "#4F8592",
+        "--mark-focus": "#1C5563",
+        "--line-focus": "#1C5563",
+        "--focus-soft": "#DCE8EA",
+        "--focus-style": "solid"
+      },
+      "data": {
+        "unit": "%",
+        "rows": [
+          {
+            "label": "7/6",
+            "value": 5.4
+          },
+          {
+            "label": "7/13",
+            "value": 6.1
+          },
+          {
+            "label": "7/20",
+            "value": 6.5
+          },
+          {
+            "label": "7/27",
+            "value": 6.3
+          },
+          {
+            "label": "8/3",
+            "value": 7.4
+          },
+          {
+            "label": "8/10",
+            "value": 8.2
+          },
+          {
+            "label": "8/17",
+            "value": 8.8
+          },
+          {
+            "label": "8/24",
+            "value": 9.5
+          },
+          {
+            "label": "8/31",
+            "value": 10.6
+          },
+          {
+            "label": "9/7",
+            "value": 11.9
+          },
+          {
+            "label": "9/14",
+            "value": 12.6
+          },
+          {
+            "label": "9/21",
+            "value": 13.4
+          },
+          {
+            "label": "9/28",
+            "value": 15.5
+          }
+        ],
+        "endLabel": "9월 28일 주",
+        "deltaText": "7월 첫 주 5.4%에서"
+      }
+    }
+  }
+}
+</script>
+<script>
+  (() => {
+    // 칸마다 조각 주소를 데이터 블록에서 만듦: embed + bare + static + theme + #data=<JSON>.
+    // 장의 tokens를 모든 조각에 넘기고, 칸에 tokens가 있으면 그 위에 덮어 보조 조각의 강조를 가라앉힘
+    let cfg = { slots: {} };
+    try { cfg = JSON.parse(document.getElementById('data').textContent); } catch (e) { /* 빈 칸으로 둠 */ }
+    document.querySelectorAll('[data-slot] > iframe[data-piece]').forEach((f) => {
+      const slot = f.parentElement.getAttribute('data-slot');
+      const s = cfg.slots[slot];
+      if (!s) return;
+      const q = 'embed=1&bare=1&static=1&theme=' + encodeURIComponent(cfg.theme || 'fintech');
+      const tokens = Object.assign({}, cfg.tokens, s.tokens || {});
+      f.src = '../../pieces/' + s.piece + '/index.html?' + q + '#data=' + encodeURIComponent(JSON.stringify(Object.assign({ tokens: tokens }, s.data)));
+    });
+    // 무대 1280x720을 창에 맞춰 비율 유지로 늘림
+    const stage = document.querySelector('.stage');
+    function fit() {
+      const k = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+      stage.style.transform = 'translate(-50%, -50%) scale(' + k + ')';
+    }
+    window.addEventListener('resize', fit);
+    fit();
+  })();
+</script>
+</body>
+</html>

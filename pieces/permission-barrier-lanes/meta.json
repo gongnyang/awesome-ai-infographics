@@ -1,0 +1,33 @@
+{
+  "slug": "permission-barrier-lanes",
+  "family": "infographic",
+  "kind": "permission barrier",
+  "ko": "권한 경계 통과",
+  "en": "File actions at a permission boundary",
+  "oneLiner": "파일 작업별 경로가 권한 경계를 통과하거나 확인을 기다리거나 차단되는 모습을 나타냄",
+  "answers": [
+    "개념 비교",
+    "과정·구조"
+  ],
+  "expression": [
+    "행동별 경로",
+    "공통 권한 경계",
+    "차단 팔각 표식"
+  ],
+  "dataShape": "{kicker,title,titleAccent,note,boundary,actions:[{icon:read|edit|run,label,detail,state:allow|review|block,result}] 2–4개}",
+  "useWhen": "같은 파일에서도 행동에 따라 달라지는 권한을 설명할 때",
+  "avoid": "사용자 그룹별 세부 권한을 교차 조회할 때",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "question": "개념 비교/과정·구조",
+  "shape": "options",
+  "focus_device": "차단 표식",
+  "track": "deck",
+  "themes": []
+}

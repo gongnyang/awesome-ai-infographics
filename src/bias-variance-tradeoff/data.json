@@ -1,0 +1,30 @@
+{
+  "kicker": "가상 회귀 모델 10개, 같은 데이터에 복잡도만 한 단계씩 올림",
+  "title": "복잡도가 알맞을 때 두 오차의 합이 가장 낮음",
+  "titleEm": "합이 가장 낮음",
+  "note": "편향²는 모델이 너무 단순해 정답을 비켜 가는 정도, 분산은 학습 데이터가 바뀔 때 예측이 흔들리는 정도. 위 선은 두 면을 쌓은 합(잡음 오차는 뺌). 예시 데이터(지어낸 수치)",
+  "yLabel": "오차(평균 제곱 오차)",
+  "xName": "복잡도",
+  "stepUnit": "단계",
+  "biasText": "단순해서 생기는 오차",
+  "biasTag": "편향² · bias²",
+  "varText": "예민해서 생기는 오차",
+  "varTag": "분산 · variance",
+  "totalText": "전체 오차 = 두 오차의 합",
+  "totalTag": "total error",
+  "numText": "가장 낮은 전체 오차",
+  "underText": "← 단순: 덜 맞춤 underfit",
+  "overText": "복잡: 지나치게 맞춤 overfit →",
+  "rows": [
+    { "label": "1", "bias": 0.60, "variance": 0.02 },
+    { "label": "2", "bias": 0.38, "variance": 0.03 },
+    { "label": "3", "bias": 0.24, "variance": 0.045 },
+    { "label": "4", "bias": 0.15, "variance": 0.065 },
+    { "label": "5", "bias": 0.09, "variance": 0.09 },
+    { "label": "6", "bias": 0.06, "variance": 0.13 },
+    { "label": "7", "bias": 0.045, "variance": 0.19 },
+    { "label": "8", "bias": 0.035, "variance": 0.27 },
+    { "label": "9", "bias": 0.03, "variance": 0.37 },
+    { "label": "10", "bias": 0.026, "variance": 0.49 }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "slug": "three-trees-scope",
+  "family": "infographic",
+  "ko": "세 나무 범위",
+  "kind": "three option trees",
+  "en": "Three trees of scope",
+  "oneLiner": "가지가 많은 나무부터 외줄기까지 세 범위를 비교하고 알맞은 교정 대상을 강조함",
+  "answers": [
+    "개념 비교",
+    "비교"
+  ],
+  "expression": [
+    "가지 밀도",
+    "수관 강조",
+    "직접 라벨"
+  ],
+  "dataShape": "{options:[{name,detail,scope:wide|balanced|narrow}] 3개, recommended:추천 인덱스, recommendLabel}",
+  "useWhen": "포함 대상을 지나치게 넓히거나 좁힐 때 생기는 차이를 설명할 때",
+  "avoid": "대상별 비용을 정량 비교할 때",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "question": "개념 비교/비교",
+  "shape": "options",
+  "focus_device": "가운데 추천 나무",
+  "track": "deck",
+  "themes": []
+}

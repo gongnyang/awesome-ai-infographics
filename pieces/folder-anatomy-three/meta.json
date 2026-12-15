@@ -1,0 +1,33 @@
+{
+  "slug": "folder-anatomy-three",
+  "family": "infographic",
+  "ko": "폴더 해부",
+  "kind": "folder anatomy",
+  "en": "Anatomy of a working folder",
+  "oneLiner": "낭독 편집 폴더에서 작업 지침, 음량 조정 스크립트, 공간음 파일이 갈라지는 구조",
+  "answers": [
+    "과정·구조",
+    "구성"
+  ],
+  "expression": [
+    "열린 폴더",
+    "가지선",
+    "파일 유형 아이콘"
+  ],
+  "dataShape": "{kicker,title,titleAccent,note,folder,directory,files:[{type:guide|script|audio,name,role}] 3–5개}",
+  "useWhen": "폴더 안의 파일을 역할별로 소개할 때",
+  "avoid": "여러 깊이의 하위 디렉터리 전체를 탐색할 때",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "question": "과정·구조/구성",
+  "shape": "blocks",
+  "focus_device": "열린 폴더",
+  "track": "deck",
+  "themes": []
+}

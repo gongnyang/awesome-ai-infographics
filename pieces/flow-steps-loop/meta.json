@@ -1,0 +1,34 @@
+{
+  "slug": "flow-steps-loop",
+  "family": "infographic",
+  "kind": "순환 흐름도",
+  "ko": "한 단계 강조 순환 흐름도",
+  "en": "Loop flow with one highlighted step",
+  "oneLiner": "방향이 있는 고리 안에 재검토 횟수를 담고 단계별 설명을 나란히 배치한 순환도",
+  "answers": [
+    "과정·구조",
+    "흐름"
+  ],
+  "expression": [
+    "구간형 고리",
+    "횟수 비례 굵기",
+    "직접 라벨"
+  ],
+  "dataShape": "{center?, focus?, steps:[{name,desc,focus?,count?}]} 3–8단계. count는 강조 구간의 되돌림 횟수",
+  "useWhen": "반복되는 업무·운영 주기를 보이면서 그 가운데 한 단계를 이 장의 주제로 짚을 때",
+  "avoid": "시작과 끝이 있는 단방향 과정이나 여러 갈래로 분기하는 흐름",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "question": "과정·구조",
+  "shape": "steps",
+  "focus_device": "고리 위 켜진 단계",
+  "domain": "product",
+  "track": "base",
+  "themes": []
+}

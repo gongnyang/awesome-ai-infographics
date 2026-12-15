@@ -1,0 +1,25 @@
+{
+  "kicker": "가상 회사 월별 수주 금액, 1-12월",
+  "title": "이번 달 수주가 한 해 가운데 가장 많음",
+  "titleEm": "한 해 가운데 가장 많음",
+  "note": "단위: 억 원, 계약 금액 기준. 가상 회사. 예시 데이터(지어낸 수치)",
+  "unit": "억 원",
+  "label": "이번 달 수주",
+  "sub": "12월, 계약 금액 기준",
+  "compare": "전월 대비",
+  "totalText": "1-12월 누적",
+  "rows": [
+    { "label": "1월", "value": 31 },
+    { "label": "2월", "value": 28.5 },
+    { "label": "3월", "value": 34 },
+    { "label": "4월", "value": 33 },
+    { "label": "5월", "value": 36.5 },
+    { "label": "6월", "value": 35 },
+    { "label": "7월", "value": 38 },
+    { "label": "8월", "value": 36 },
+    { "label": "9월", "value": 40.5 },
+    { "label": "10월", "value": 41 },
+    { "label": "11월", "value": 42.8 },
+    { "label": "12월", "value": 48 }
+  ]
+}

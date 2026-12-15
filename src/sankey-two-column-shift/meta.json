@@ -1,0 +1,20 @@
+{
+  "slug": "sankey-two-column-shift",
+  "family": "chart",
+  "kind": "생키",
+  "ko": "두 열 사이 옮겨 간 양",
+  "en": "Two-column sankey with one accented crossing flow",
+  "oneLiner": "앞 시점 분류와 뒤 시점 분류를 양 끝 기둥으로 세우고 그 사이를 양만큼 굵은 띠로 이어, 같은 칸에 머문 띠는 옅게, 다른 칸으로 건너간 가장 굵은 띠 하나를 강조 면으로 칠해 내려앉는 오른쪽 끝에 옮긴 양을 넣는 생키",
+  "question": "흐름,편차",
+  "shape": "links",
+  "answers": ["흐름", "편차"],
+  "expression": ["한 곳 강조", "직접 라벨", "표식 안 숫자", "흐르는 등장"],
+  "dataShape": "{kicker, title, titleEm, note, unit, fromName, toName, sub, focus, links: [{from, to, value}]} 1-40행(41행부터 잘림). value는 0 이상, 같은 from·to 는 합침. 왼쪽 순서는 from이 처음 나온 순서, 오른쪽은 왼쪽과 같은 이름 먼저 새 이름은 뒤. focus는 「from → to」 이름|번호, 없으면 다른 칸으로 건너간 띠 가운데 가장 굵은 것. sub: 강조 숫자 옆 근거 글(없으면 출발 칸 대비 %)",
+  "useWhen": "두 시점·두 분류 사이에서 양이 어디서 어디로 옮겨 갔는지, 특히 한 갈래로 크게 건너간 양이 결론일 때",
+  "avoid": "단계가 셋 이상이면 sankey-stages, 몫의 변화만 보면 되면 composition-shift-two, 분류가 열 개를 넘어 띠가 실처럼 가늘어질 때",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": { "type": "original", "from": "" },
+  "license": "MIT",
+  "credits": []
+}

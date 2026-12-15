@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>아차사고가 가장 많이 쌓인 곳은 용접 라인</title>
+<style>
+:root{--bg:#F1F2F4;--ink:#121316;--muted:#5F636C;--accent:#EE3F22;--accent-2:#2448F5;--surface:color-mix(in srgb,var(--ink) 18%,var(--bg));--line:2px;--font:"Pretendard","Pretendard Variable","Noto Sans CJK KR",system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;display:grid;place-items:center;height:100dvh;background:var(--bg);font-family:var(--font)}
+.stage{width:min(100vw,177.77778dvh);aspect-ratio:16/9} [data-embed] .stage{width:100vw;height:100dvh;aspect-ratio:auto}
+svg{display:block;width:100%;height:100%;font-family:var(--font);letter-spacing:-.04em}
+@media(prefers-reduced-motion:no-preference){html:not([data-static]) .arrive{animation:appear .3s both;animation-delay:var(--delay)}}
+@keyframes appear{from{opacity:0}to{opacity:1}}
+</style>
+<script data-tokens-override>
+/* #data= 안의 tokens 객체({"--accent":"#..."})를 :root에 덮어씀. 조합·예시가 조각 색을 한 체계로 맞출 때 씀 */
+(function(){function apply(){try{var m=location.hash.match(/(?:^#|&)data=([^&]*)/);if(!m)return;var d=JSON.parse(decodeURIComponent(m[1]));var t=d&&d.tokens;if(!t||typeof t!=="object")return;var s=document.documentElement.style;Object.keys(t).forEach(function(k){if(/^--[a-z0-9-]+$/.test(k))s.setProperty(k,String(t[k]));});}catch(e){}}apply();addEventListener("hashchange",apply);})();
+</script>
+</head><body><main class="stage"><svg role="img"></svg></main>
+<script type="application/json" id="data">
+{
+  "kicker": "안전   /   라인별 사고 등급 건수",
+  "title": "아차사고가 가장 많이 쌓인 곳은 용접 라인",
+  "note": "가상 공장 4개 라인 · 상반기 안전 보고 건수 기준",
+  "key": "삼각형 하나 = 1건",
+  "unit": "건",
+  "focusLabel": "가장 많은 칸",
+  "capacity": 20,
+  "rows": ["프레스 라인", "용접 라인", "도장 라인", "조립 라인"],
+  "cols": ["아차사고", "경상", "중상"],
+  "values": [
+    [8, 5, 1],
+    [17, 6, 2],
+    [6, 3, 0],
+    [11, 4, 1]
+  ]
+}
+</script>
+<script>
+(() => {
+  const root = document.documentElement;
+  const query = new URLSearchParams(location.search);
+  for (const key of ['embed','bare','static']) root.toggleAttribute('data-'+key, query.get(key)==='1');
+  const svg = document.querySelector('svg');
+  const defaults = JSON.parse(document.querySelector('#data').textContent);
+  const ink='var(--ink)', muted='var(--muted)', accent='var(--accent)', bg='var(--bg)';
+  const ghost='color-mix(in srgb,var(--surface) 55%,var(--bg))';
+  const tint='color-mix(in srgb,var(--accent) 13%,var(--bg))';
+  function element(tag,attrs,container=svg){
+    const node=document.createElementNS('http://www.w3.org/2000/svg',tag);
+    for(const [key,value] of Object.entries(attrs)) node.setAttribute(key,value);
+    container.append(node);
+    return node;
+  }
+  function label(x,y,value,size,weight=600,color=ink,anchor='start',maxWidth=Infinity){
+    const node=element('text',{x,y,'font-size':size,'font-weight':weight,fill:color,'text-anchor':anchor});
+    node.textContent=value;
+    if(node.getComputedTextLength()>maxWidth){
+      node.setAttribute('textLength',maxWidth);
+      node.setAttribute('lengthAdjust','spacingAndGlyphs');
+    }
+    return node;
+  }
+  function measure(value,size,weight){
+    const node=label(0,-999,value,size,weight);
+    const width=node.getComputedTextLength();
+    node.remove();
+    return width;
+  }
+  function warning(x,y,size,color){
+    // 둥근 꼭짓점 경고 삼각형
+    const half=size*.5;
+    return element('path',{d:`M${x} ${y-half*.98}L${x+half*1.08} ${y+half*.86}L${x-half*1.08} ${y+half*.86}Z`,
+      fill:color,stroke:color,'stroke-width':size*.16,'stroke-linejoin':'round'});
+  }
+  function draw(){
+    let d=defaults;
+    try { const encoded=location.hash.match(/(?:^#|&)data=([^&]*)/);
+      if(encoded) d={...defaults,...JSON.parse(decodeURIComponent(encoded[1]))};
+    } catch {}
+    const embed=root.hasAttribute('data-embed'), bare=root.hasAttribute('data-bare');
+    const w=embed?Math.min(1280,Math.max(innerWidth,640)):1280;
+    const h=embed?innerHeight*w/innerWidth:720;
+    const narrow=w<900, pad=narrow?26:56;
+    const yStart=bare?pad:(narrow?94:146), bottom=h-(bare?pad:narrow?44:68);
+    const height=bottom-yStart, width=w-2*pad;
+    svg.replaceChildren(); svg.setAttribute('viewBox',[0,0,w,h].join(' '));
+    svg.setAttribute('aria-label',d.title);
+    document.title=d.title;
+    if(!bare){
+      label(pad,narrow?28:44,d.kicker,narrow?18:16,650,muted,'start',width);
+      label(pad,narrow?72:110,d.title,narrow?32:50,850,ink,'start',width);
+      label(pad,h-(narrow?12:21),d.note,narrow?18:14,500,muted,'start',width);
+    }
+
+    const rowNames=d.rows||[], colNames=d.cols||[];
+    const values=rowNames.map((_,row)=>colNames.map((__,col)=>Math.max(0,Math.round(Number((d.values[row]||[])[col])||0))));
+    const capacity=Math.max(1,Math.round(d.capacity||20));
+    let focusRow=0, focusCol=0;
+    values.forEach((line,row)=>line.forEach((value,col)=>{if(value>values[focusRow][focusCol]){focusRow=row;focusCol=col}}));
+    const peak=values[focusRow]?.[focusCol]??0;
+
+    const rowFont=narrow?18:21, headFont=18;
+    const rowLabelWidth=Math.max(...rowNames.map(name=>measure(name,rowFont,800)))+(narrow?14:28);
+    const headHeight=narrow?30:40;
+    const gapX=narrow?10:16, gapY=narrow?6:10;
+    const gridLeft=pad+rowLabelWidth, gridTop=yStart+headHeight;
+    const cellW=(w-pad-gridLeft-gapX*(colNames.length-1))/colNames.length;
+    const cellH=(bottom-gridTop-gapY*(rowNames.length-1))/rowNames.length;
+    const insetX=narrow?8:14, insetY=narrow?6:9;
+
+    // 강조 칸 숫자(큰 숫자 + 작은 단위) 크기를 먼저 정하고 남은 폭에 삼각형 칸 격자를 맞춤
+    const digits=String(peak);
+    let peakSize=Math.min(cellH*.62,narrow?56:68);
+    const unitSize=()=>Math.max(narrow?18:17,peakSize*.4);
+    const numberRoom=()=>measure(digits,peakSize,900)+measure(d.unit,unitSize(),850)+4+insetX*1.6;
+    while(peakSize>(narrow?26:30)&&numberRoom()>cellW*.4) peakSize-=1;
+    const room=numberRoom();
+    let best={pitch:0,cols:1,rows:capacity};
+    for(let cols=3;cols<=capacity;cols++){
+      const rows=Math.ceil(capacity/cols);
+      const pitch=Math.min((cellW-insetX*2-room)/cols,(cellH-insetY*2)/rows);
+      if(pitch>best.pitch+.01) best={pitch,cols,rows};
+    }
+    const {pitch,rows:slotRows}=best;
+    const mark=pitch*.84;
+    // 등급이 무거울수록 진한 회색. 강조 칸만 주황빨강
+    const toneOf=col=>`color-mix(in srgb,var(--ink) ${colNames.length>1?34+36*col/(colNames.length-1):50}%,var(--bg))`;
+
+    colNames.forEach((name,col)=>{
+      const x=gridLeft+col*(cellW+gapX)+insetX;
+      const icon=narrow?13:15, baseline=yStart+headHeight*.62;
+      warning(x+icon*.55,baseline-icon*.42,icon,col===focusCol?accent:toneOf(col));
+      label(x+icon*1.5,baseline,name,headFont,col===focusCol?850:650,col===focusCol?ink:muted,'start',cellW-insetX-icon*1.5);
+    });
+    rowNames.forEach((name,row)=>{
+      const y=gridTop+row*(cellH+gapY);
+      label(pad,y+cellH/2+rowFont*.36,name,rowFont,row===focusRow?850:700,row===focusRow?ink:muted,'start',rowLabelWidth-8);
+      colNames.forEach((_,col)=>{
+        const x=gridLeft+col*(cellW+gapX);
+        const value=values[row][col];
+        const isFocus=row===focusRow&&col===focusCol;
+        if(isFocus) element('rect',{x,y,width:cellW,height:cellH,rx:narrow?10:16,fill:tint});
+        const blockBottom=y+cellH-insetY, blockLeft=x+insetX;
+        for(let slot=0;slot<capacity;slot++){
+          const column=Math.floor(slot/slotRows), level=slot%slotRows;
+          const cx=blockLeft+(column+.5)*pitch, cy=blockBottom-(level+.5)*pitch;
+          const on=slot<value;
+          const node=warning(cx,cy+mark*.04,mark,on?(isFocus?accent:toneOf(col)):ghost);
+          if(on){node.classList.add('arrive');node.style.setProperty('--delay',(row*.08+column*.03)+'s')}
+        }
+        const right=x+cellW-insetX, base=blockBottom-pitch*.08;
+        if(isFocus){
+          const unitWidth=measure(d.unit,unitSize(),850);
+          label(right,base,d.unit,unitSize(),850,accent,'end');
+          label(right-unitWidth-4,base,digits,peakSize,900,accent,'end');
+          if(cellH-insetY*2>peakSize*1.05+20&&measure(d.focusLabel||'가장 많음',narrow?18:17,800)<=room-insetX) label(right,base-peakSize*.86,d.focusLabel||'가장 많음',narrow?18:17,800,ink,'end');
+        } else {
+          label(right,base,value+d.unit,narrow?18:19,700,value?muted:toneOf(0),'end');
+        }
+      });
+    });
+    if(!narrow) label(w-pad,yStart+headHeight*.62,d.key,18,600,muted,'end');
+  }
+  draw();
+  addEventListener('resize',draw); addEventListener('hashchange',draw);
+})();
+</script></body></html>

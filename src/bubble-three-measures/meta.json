@@ -1,0 +1,20 @@
+{
+  "slug": "bubble-three-measures",
+  "family": "chart",
+  "kind": "버블",
+  "ko": "크기까지 세 값",
+  "en": "Bubble chart with one standout circle",
+  "oneLiner": "항목마다 가로·세로 두 값으로 자리를 잡고 원 크기로 셋째 값을 보여, 큰 원 가운데 자리가 튀는 하나를 강조 면 원으로 칠해 그 안에 이름과 크기 값을 넣는 버블 차트",
+  "question": "관계,비교",
+  "shape": "xy",
+  "answers": ["관계", "비교"],
+  "expression": ["직접 라벨", "한 곳 강조", "표식 안 숫자"],
+  "dataShape": "{kicker, title, titleEm, note, unit, xName, yName, xUnit, yUnit, sub, focus, rows: [{label, x, y, size}]} 1-20행(21행부터 잘림, 「외 n개」). x·y는 음수 가능, size는 0 이상(원 넓이가 값에 비례). focus는 이름|번호|max|min, 없으면 size 최댓값. sub: 강조 숫자 위 근거 글(없으면 x·y 값). 이름이 원에 안 들어가면 원 옆 빈 자리, 자리가 없으면 뺌(마우스를 올리면 이름과 값)",
+  "useWhen": "항목 5-20개를 두 지표로 놓고 셋째 지표(규모)까지 함께 볼 때, 큰 항목 가운데 자리가 튀는 하나가 결론일 때",
+  "avoid": "크기를 정밀하게 비교해야 할 때(bar-single-accent), 지표가 둘뿐일 때, 항목이 21개 이상일 때",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": { "type": "original", "from": "" },
+  "license": "MIT",
+  "credits": []
+}

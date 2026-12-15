@@ -1,0 +1,22 @@
+{
+  "slug": "deck-keynote",
+  "kind": "deck",
+  "route": "keynote",
+  "ko": "연례 행사 기조 발표 덱: 온라인 교육 회사의 한 해",
+  "en": "Keynote deck: an online education company's annual event",
+  "oneLiner": "가상 교육 회사 솔길배움의 연례 행사 기조 발표 7장. 흰 바탕에 노랑·파랑·검정 블록 포스터 조각을 장마다 왼쪽 끝까지 닿는 큰 판으로 세우고, 수료생 표지, 목표 대비, 완주율 전후, 상승 요인, 코치 과정 몫, 과제 제출 전후, 분야별 완주율 순서로 결론 한 줄씩 말하는 덱.",
+  "theme": "d-block",
+  "uses": {
+    "pieces": [
+      "block-cover-number",
+      "block-target-fill",
+      "block-before-after-halves",
+      "block-bars-bleed",
+      "block-share-carveout",
+      "block-period-shift",
+      "block-grouped-poster"
+    ],
+    "layouts": ["hero-left-note-right"],
+    "recipes": []
+  }
+}

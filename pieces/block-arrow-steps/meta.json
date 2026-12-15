@@ -1,0 +1,33 @@
+{
+  "slug": "block-arrow-steps",
+  "id": "P121",
+  "ko": "화살 꼴 단계 블록",
+  "en": "Interlocking process arrows",
+  "kind": "과정 흐름도",
+  "answers": [
+    "과정·구조"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "큰 숫자"
+  ],
+  "shape": "steps",
+  "domain": "operations",
+  "focus_device": "노랑 화살 블록 단계",
+  "dataShape": "{title,kicker,note,focus:강조할 단계의 0 기준 순번,steps:[{label,who,value,unit}] 3~5개}",
+  "oneLiner": "맞물린 화살촉으로 진행 순서를 잇고 강조 단계 안에 소요 시간을 크게 담는다.",
+  "useWhen": "단계별 담당과 한 단계의 처리 시간이 중요할 때",
+  "avoid": "단계별 시간을 길이로 비교해야 할 때",
+  "track": "block",
+  "family": "infographic",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "question": "과정·구조",
+  "themes": []
+}

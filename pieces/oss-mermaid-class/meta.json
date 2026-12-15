@@ -1,0 +1,38 @@
+{
+  "slug": "oss-mermaid-class",
+  "family": "infographic",
+  "kind": "클래스 다이어그램",
+  "ko": "Mermaid 클래스 다이어그램",
+  "en": "Mermaid class diagram",
+  "oneLiner": "클래스 셋의 속성·메서드 칸과 연관·합성 관계선을 그린 Mermaid 기본 클래스 다이어그램",
+  "answers": [
+    "관계",
+    "위계",
+    "과정·구조"
+  ],
+  "expression": [
+    "칸 나눈 상자",
+    "관계 표기",
+    "다중도"
+  ],
+  "dataShape": "{kicker, title, note, code: Mermaid 원문, labels: 그린 뒤 글자를 바꿀 이름 표(선택, 생키 문법이 한글을 못 읽어 씀), codeNarrow: 좁은 판(520px 미만)용 원문(선택), maxScale: 확대 상한(기본 1.5)}",
+  "useWhen": "객체의 속성과 서로의 관계를 함께 보일 때",
+  "avoid": "클래스가 8개를 넘을 때, 실행 순서를 보일 때",
+  "motion": "없음",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": "Mermaid 기본 예제 꼴"
+  },
+  "license": "MIT",
+  "credits": [
+    {
+      "title": "Mermaid 12.4.1",
+      "url": "https://github.com/mermaid-js/mermaid",
+      "license": "MIT"
+    }
+  ],
+  "track": "base",
+  "engine": "mermaid",
+  "themes": []
+}

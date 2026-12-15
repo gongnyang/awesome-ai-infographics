@@ -1,0 +1,11 @@
+/* 정밀 표식: 칸 단계 톤(남색 잉크를 흰 면에 옅게), 단계 눈금, 없음 점선 */
+.pm-l1 { fill: var(--box-fill); }
+.pm-l2 { fill: color-mix(in srgb, var(--ink-ramp-5) 55%, var(--box-fill)); }
+.pm-l3 { fill: var(--ink-ramp-5); }
+.pm-none { fill: none; stroke: var(--ink-ramp-4); stroke-width: 1px; stroke-dasharray: 3 4; }
+.pm-off { fill: var(--tick-ink); }
+.pm-txt { fill: var(--ink); }
+.pm-pip { fill: none; stroke: var(--ink-ramp-4); stroke-width: 1px; }
+.pm-pip.is-on { fill: var(--ink-ramp-2); stroke: none; }
+.pm-pip.is-on.is-focus { fill: var(--ink-ramp-1); }
+.pm-pip-on-off { fill: none; stroke: var(--on-focus); stroke-opacity: .55; stroke-width: 1px; }

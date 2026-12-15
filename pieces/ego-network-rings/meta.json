@@ -1,0 +1,39 @@
+{
+  "slug": "ego-network-rings",
+  "family": "chart",
+  "kind": "자아 네트워크(1촌·2촌 동심)",
+  "ko": "중심에서 몇 단계 떨어졌나, 동심 띠 자아 네트워크",
+  "en": "Ego network on concentric bands: 1-hop and 2-hop rings, one well-connected 2-hop node enlarged",
+  "oneLiner": "흰 고리 마디의 크기는 연결 수를, 중심에서 떨어진 띠는 촌수를 나타낸다. 오른쪽 강조 마디에는 연결 수가 표시되고 그 마디로 들어오는 관계 하나가 강조된다.",
+  "question": "연결,관계",
+  "shape": "links",
+  "answers": [
+    "연결",
+    "관계"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "직접 라벨",
+    "표식 안 숫자",
+    "거리 = 띠",
+    "굵기·진하기 = 띠 건넘"
+  ],
+  "dataShape": "{kicker, title, titleEm, note, unit, center: 중심 이름, focus, sub, rows: [{label, ring, links}]} 2-24행. ring은 1(중심과 직접 이어짐, 중심 연결은 따로 안 적음) 또는 2(1촌을 거쳐 닿음, 2 이상은 2로 봄). links는 이어진 다른 행 이름 목록(한쪽에만 적어도 됨, 없는 이름은 뺌). 연결 수는 1촌이면 중심 연결 포함. focus는 이름, 없으면 2촌 가운데 연결이 가장 많은 노드(2촌이 없으면 1촌). sub: 강조 숫자 위 딸린 글(없으면 1촌과 2촌 연결 수). 이름표가 들어갈 빈 곳이 없는 노드는 이름을 빼고 점만(마우스를 올리면 보임)",
+  "useWhen": "한 주체(팀, 사람, 제품)를 중심으로 이해관계자가 몇 단계 떨어져 있는지와, 직접 닿지 않는 곳 가운데 영향력이 큰 하나가 결론일 때(이해관계자 지도, 영향 범위, 소개 경로)",
+  "avoid": "군집 사이를 잇는 다리 노드가 결론이면 network-clusters, 한 곳에 연결이 몰리는 바퀴살이면 network-hub, 거리 단계가 셋 이상이거나 노드가 25개 이상, 연결 방향(누가 누구에게)이 중요하면 unit-people-network",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": "자아 네트워크(ego network) 동심 배치 분류를 참고해 새로 그림"
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ]
+}

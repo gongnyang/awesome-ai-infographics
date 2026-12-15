@@ -1,0 +1,32 @@
+{
+  "slug": "oss-outreach-response",
+  "ko": "상담 횟수와 신청 건수",
+  "en": "Outreach and applications",
+  "oneLiner": "지점별 관측값과 전체 회귀선을 겹친다. 같은 지점을 권역별로 나눠 상담 횟수 순으로 잇는다.",
+  "says": "네 권역 모두 상담 횟수가 많은 지점에서 신청도 많다",
+  "layout": "two-compare",
+  "steps": [
+    {
+      "slot": "side-a",
+      "piece": "oss-plot-regression",
+      "role": "주인공",
+      "note": "지점별 관측값과 전체 회귀선을 겹친다."
+    },
+    {
+      "slot": "side-b",
+      "piece": "oss-plot-facet",
+      "role": "보조",
+      "note": "같은 지점을 권역별로 나눠 상담 횟수 순으로 잇는다."
+    }
+  ],
+  "useWhen": "전체 지점의 관계가 권역 안에서도 나타나는지 볼 때.",
+  "avoid": "상담의 인과 효과를 추정할 때.",
+  "slides": [
+    "relation",
+    "segment-compare"
+  ],
+  "routes": [
+    "chart-report",
+    "analysis"
+  ]
+}

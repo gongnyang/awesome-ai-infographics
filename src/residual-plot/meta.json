@@ -1,0 +1,20 @@
+{
+  "slug": "residual-plot",
+  "family": "chart",
+  "kind": "잔차 그림(residual plot)",
+  "ko": "잔차 그림, 깔때기처럼 벌어지는 구간 강조",
+  "en": "Residual plot of predicted value versus residual with a zero line, a light symmetric funnel band of per-zone spread with hairline edges and ring dots, the widest zone edged in gradient and measured by a slim focus caliper with an attached number plinth",
+  "oneLiner": "예측값마다 잔차(실제 − 예측)를 찍고 잔차 0을 점선으로 그은 뒤, 예측값 범위를 같은 폭 구간으로 나눠 구간별 잔차 폭(제곱평균제곱근의 2배)을 옅은 톤과 가는 테의 위아래 대칭 깔때기 띠로 깖(점은 흰 고리). 폭이 가장 넓은 구간은 띠 테를 그라디언트로 칠하고 그림 오른쪽에 그 ±폭만큼 선 가는 강조 캘리퍼와 이어 붙은 받침 면 안에 ±폭, 딸린 글에 가장 좁은 구간의 폭을 넣는 모형 진단 산점도. 가장 좁은 구간은 가는 남색 캘리퍼",
+  "question": "분포,관계",
+  "shape": "xy",
+  "answers": ["분포", "관계"],
+  "expression": ["한 곳 강조", "기준선", "표식 안 숫자", "한글 풀이 + 영어 꼬리표"],
+  "dataShape": "{kicker, title, titleEm, note, unit(값 단위), xLabel(가로 축 이름, 기본 '예측값'), xTag(가로 축 영어 꼬리표), yLabel(세로 축 이름, 기본 '잔차'), yTag(세로 축 영어 꼬리표), zeroText(0선 이름, 빈 글이면 숨김), spreadLabel(숫자 위 이름 끝말, 기본 '잔차 폭'), zones(구간 수 2-6, 기본 4), focus(강조 구간 0부터 번호, 없으면 폭이 가장 넓은 구간), rows: [{x: 예측값, y: 잔차}] 3-200점(201점부터 잘림)}. 구간은 예측값 최소-최대를 같은 폭으로 나눔",
+  "useWhen": "회귀 모형의 오차가 예측값 크기에 따라 고르지 않은지(이분산) 데이터 분석을 배우는 사람이나 보고 받는 사람에게 보일 때",
+  "avoid": "실제값과 예측값을 바로 맞대는 것이 결론이면 prediction-error-diagonal, 잔차가 정규분포를 따르는지가 결론이면 qq-plot-normal, 두 변수의 관계 자체가 결론이면 regression-ci-band",
+  "motion": "등장",
+  "motionRef": ["fade-in"],
+  "origin": { "type": "original", "from": "" },
+  "license": "MIT",
+  "credits": []
+}

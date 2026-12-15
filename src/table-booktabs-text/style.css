@@ -1,0 +1,2 @@
+/* 3선 표 선: 남색 잉크(짙기 2), 머리 아래는 viz-hair */
+.bt-rule { stroke: var(--ink-ramp-2); fill: none; }

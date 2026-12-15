@@ -1,0 +1,37 @@
+{
+  "slug": "oss-echarts-pie",
+  "family": "chart",
+  "kind": "파이",
+  "ko": "파이",
+  "en": "Pie",
+  "oneLiner": "전체를 부채꼴로 나눠 몫의 크기를 보이는 기본 파이 차트",
+  "answers": [
+    "구성"
+  ],
+  "expression": [
+    "부채꼴",
+    "바깥 라벨",
+    "회색 단계",
+    "툴팁"
+  ],
+  "dataShape": "{kicker, title, note, rows: [{label, value}]} 2-6행",
+  "useWhen": "몫이 서너 개이고 합이 전체일 때",
+  "avoid": "몫이 비슷해 크기 차이를 읽기 어려울 때, 7개를 넘을 때",
+  "motion": "등장",
+  "origin": {
+    "type": "original",
+    "from": "Apache ECharts 기본 예제 꼴"
+  },
+  "license": "MIT",
+  "credits": [
+    {
+      "title": "Apache ECharts 6.1.0",
+      "url": "https://github.com/apache/echarts",
+      "license": "Apache-2.0"
+    }
+  ],
+  "track": "base",
+  "engine": "echarts",
+  "themes": [],
+  "motionRef": []
+}

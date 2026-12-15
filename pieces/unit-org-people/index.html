@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>빈 자리가 가장 많은 팀은 플랫폼개발팀</title>
+<style>
+:root{--bg:#F1F2F4;--ink:#121316;--muted:#5F636C;--accent:#EE3F22;--accent-2:#2448F5;--surface:color-mix(in srgb,var(--ink) 18%,var(--bg));--line:2px;--font:"Pretendard","Pretendard Variable","Noto Sans CJK KR",sans-serif}
+*{box-sizing:border-box}body{margin:0;display:grid;place-items:center;height:100dvh;background:var(--bg);font-family:var(--font)}
+.stage{width:min(100vw,177.77778dvh);aspect-ratio:16/9} [data-embed] .stage{width:100vw;height:100dvh;aspect-ratio:auto}
+svg{display:block;width:100%;height:100%;font-family:var(--font);letter-spacing:-.04em}
+@media(prefers-reduced-motion:no-preference){html:not([data-static]) .arrive{animation:appear .3s both;animation-delay:var(--delay)}html:not([data-static]) .lift{animation:lift .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--delay)}}
+@keyframes appear{from{opacity:0}to{opacity:1}}
+@keyframes lift{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+</style>
+<script data-tokens-override>
+/* #data= 안의 tokens 객체({"--accent":"#..."})를 :root에 덮어씀. 조합·예시가 조각 색을 한 체계로 맞출 때 씀 */
+(function(){function apply(){try{var m=location.hash.match(/(?:^#|&)data=([^&]*)/);if(!m)return;var d=JSON.parse(decodeURIComponent(m[1]));var t=d&&d.tokens;if(!t||typeof t!=="object")return;var s=document.documentElement.style;Object.keys(t).forEach(function(k){if(/^--[a-z0-9-]+$/.test(k))s.setProperty(k,String(t[k]));});}catch(e){}}apply();addEventListener("hashchange",apply);})();
+</script>
+</head><body><main class="stage"><svg role="img"></svg></main>
+<script type="application/json" id="data">
+{
+  "kicker": "인력   /   본부별 팀 인원과 정원",
+  "title": "빈 자리가 가장 많은 팀은 플랫폼개발팀",
+  "note": "가상 회사 · 이번 달 1일 기준 재직 인원과 승인된 정원",
+  "root": "가상 회사",
+  "key": "점 하나 = 1명",
+  "staffLabel": "재직",
+  "openLabel": "공석",
+  "divisions": [
+    {"label": "제품본부", "teams": [
+      {"label": "플랫폼개발팀", "staff": 11, "cap": 18},
+      {"label": "모바일팀", "staff": 12, "cap": 14},
+      {"label": "디자인팀", "staff": 9, "cap": 10}
+    ]},
+    {"label": "영업본부", "teams": [
+      {"label": "기업영업팀", "staff": 15, "cap": 16},
+      {"label": "파트너팀", "staff": 8, "cap": 9},
+      {"label": "고객성공팀", "staff": 10, "cap": 12}
+    ]},
+    {"label": "경영지원본부", "teams": [
+      {"label": "재무팀", "staff": 8, "cap": 8},
+      {"label": "인사팀", "staff": 6, "cap": 7},
+      {"label": "법무팀", "staff": 4, "cap": 5}
+    ]}
+  ]
+}
+</script>
+<script>
+(() => {
+  const root = document.documentElement;
+  const query = new URLSearchParams(location.search);
+  for (const key of ['embed','bare','static']) root.toggleAttribute('data-'+key, query.get(key)==='1');
+  const svg = document.querySelector('svg');
+  const defaults = JSON.parse(document.querySelector('#data').textContent);
+  const ink='var(--ink)', muted='var(--muted)', accent='var(--accent)', bg='var(--bg)';
+  const boxFill='color-mix(in srgb,var(--ink) 6%,var(--bg))';
+  const staffFill='color-mix(in srgb,var(--ink) 62%,var(--bg))';
+  const openStroke='color-mix(in srgb,var(--ink) 40%,var(--bg))';
+  const wire='color-mix(in srgb,var(--ink) 26%,var(--bg))';
+  const focusStaff='color-mix(in srgb,var(--ink) 38%,var(--accent))';
+  function element(tag,attrs,container=svg){
+    const node=document.createElementNS('http://www.w3.org/2000/svg',tag);
+    for(const [key,value] of Object.entries(attrs)) node.setAttribute(key,value);
+    container.append(node);
+    return node;
+  }
+  function label(x,y,value,size,weight=600,color=ink,anchor='start',maxWidth=Infinity,container=svg){
+    const node=element('text',{x,y,'font-size':size,'font-weight':weight,fill:color,'text-anchor':anchor},container);
+    node.textContent=value;
+    if(node.getComputedTextLength()>maxWidth){
+      node.setAttribute('textLength',maxWidth);
+      node.setAttribute('lengthAdjust','spacingAndGlyphs');
+    }
+    return node;
+  }
+  function draw(){
+    let d=defaults;
+    try { const encoded=location.hash.match(/(?:^#|&)data=([^&]*)/);
+      if(encoded) d={...defaults,...JSON.parse(decodeURIComponent(encoded[1]))};
+    } catch {}
+    const embed=root.hasAttribute('data-embed'), bare=root.hasAttribute('data-bare');
+    const w=embed?Math.min(1280,Math.max(innerWidth,640)):1280;
+    const h=embed?innerHeight*w/innerWidth:720;
+    const narrow=w<900, pad=narrow?26:56;
+    const yStart=bare?pad:(narrow?94:146), bottom=h-(bare?pad:narrow?44:68);
+    svg.replaceChildren(); svg.setAttribute('viewBox',[0,0,w,h].join(' '));
+    svg.setAttribute('aria-label',d.title);
+    document.title=d.title;
+    if(!bare){
+      label(pad,narrow?28:44,d.kicker,narrow?18:16,650,muted,'start',w-2*pad);
+      label(pad,narrow?72:110,d.title,narrow?32:50,850,ink,'start',w-2*pad);
+      label(pad,h-(narrow?12:21),d.note,narrow?18:14,500,muted,'start',w-2*pad);
+    }
+
+    const divisions=d.divisions||[];
+    let focus=null, most=-1;
+    divisions.forEach(div=>div.teams.forEach(team=>{const open=team.cap-team.staff; if(open>most){most=open;focus=team;}}));
+
+    // 범례: 실제 표식으로 그림
+    const keySize=narrow?18:16, keyY=yStart+(narrow?14:12);
+    const keyRight=w-pad;
+    const keyText=label(keyRight,keyY,d.key,keySize,600,muted,'end');
+    let kx=keyRight-keyText.getComputedTextLength()-22;
+    const openText=label(kx,keyY,d.openLabel,keySize,650,muted,'end');
+    kx-=openText.getComputedTextLength()+14;
+    element('circle',{cx:kx,cy:keyY-keySize*.34,r:keySize*.36,fill:'none',stroke:openStroke,'stroke-width':2});
+    kx-=keySize*.36+16;
+    const staffText=label(kx,keyY,d.staffLabel,keySize,650,muted,'end');
+    kx-=staffText.getComputedTextLength()+14;
+    element('circle',{cx:kx,cy:keyY-keySize*.34,r:keySize*.4,fill:staffFill});
+
+    // 나무 윗부분: 회사 → 본부
+    const tall=(bottom-yStart)>380;
+    const gap=narrow?14:30, indent=narrow?14:24;
+    const colW=(w-2*pad-gap*(divisions.length-1))/divisions.length;
+    const rootY=yStart+(narrow?14:12);
+    const busY=tall?rootY+(narrow?22:26):null;
+    const divSize=narrow?19:21;
+    const divY=(tall?busY+(narrow?30:34):yStart+(narrow?40:46));
+    if(tall){
+      label(pad,rootY,d.root,narrow?18:17,750,muted,'start');
+      const spines=divisions.map((_,i)=>pad+i*(colW+gap)+6);
+      const last=spines[spines.length-1], r=10;
+      let path=`M${spines[0]} ${rootY+8} V${divY-divSize*.95} M${spines[0]} ${busY} H${last-r} Q${last} ${busY} ${last} ${busY+r} V${divY-divSize*.95}`;
+      for(const sx of spines.slice(1,-1)) path+=` M${sx} ${busY} V${divY-divSize*.95}`;
+      element('path',{d:path,fill:'none',stroke:wire,'stroke-width':1.6,'stroke-linecap':'round'});
+    }
+
+    // 팀 상자 크기: 가장 긴 본부 칸이 남은 높이에 맞는 가장 큰 점 간격
+    const boxTop=divY+(narrow?14:18), boxGap=narrow?8:14, inner=narrow?8:12;
+    const headH=narrow?34:44, focusHead=narrow?40:56;
+    const boxW=colW-indent;
+    const avail=bottom-boxTop;
+    let pitch=narrow?14:16, cols=1;
+    for(let p=narrow?30:40;p>=10;p-=1){
+      const c=Math.max(1,Math.floor((boxW-2*inner)/p));
+      const need=Math.max(...divisions.map(div=>div.teams.reduce((sum,team)=>
+        sum+(team===focus?focusHead:headH)+Math.ceil(team.cap/c)*p+inner*.7,0)+boxGap*(div.teams.length-1)));
+      if(need<=avail){pitch=p;cols=c;break;}
+      pitch=p;cols=c;
+    }
+
+    let order=0;
+    divisions.forEach((div,di)=>{
+      const x0=pad+di*(colW+gap);
+      label(x0,divY,div.label,divSize,800,ink,'start',colW);
+      let y=boxTop;
+      const ticks=[];
+      div.teams.forEach(team=>{
+        const isFocus=team===focus;
+        const hh=isFocus?focusHead:headH;
+        const rows=Math.ceil(team.cap/cols);
+        const bh=hh+rows*pitch+inner*.7;
+        const bx=x0+indent, g=element('g',{class:'lift'});
+        g.style.setProperty('--delay',(order++)*.05+'s');
+        element('rect',{x:bx,y,width:boxW,height:bh,rx:narrow?10:14,fill:isFocus?accent:boxFill},g);
+        ticks.push(y+hh*.5);
+        const nameSize=narrow?18:(isFocus?20:17);
+        const numText=team.staff+'/'+team.cap;
+        if(isFocus){
+          const numSize=narrow?24:34;
+          const num=label(bx+boxW-inner,y+hh*.5+numSize*.36,numText,numSize,900,ink,'end',boxW*.5,g);
+          const room=boxW-2*inner-num.getComputedTextLength()-10;
+          label(bx+inner,y+hh*.5+nameSize*.36,team.label,nameSize,850,ink,'start',room,g);
+        } else {
+          const showNum=!narrow;
+          let room=boxW-2*inner;
+          if(showNum){
+            const num=label(bx+boxW-inner,y+hh*.5+6,numText,16,700,muted,'end',boxW*.4,g);
+            room-=num.getComputedTextLength()+10;
+          }
+          label(bx+inner,y+hh*.5+nameSize*.36,team.label,nameSize,700,ink,'start',room,g);
+        }
+        const gx=bx+inner, gy=y+hh;
+        for(let i=0;i<team.cap;i++){
+          const cx=gx+(i%cols+.5)*pitch, cy=gy+(Math.floor(i/cols)+.5)*pitch;
+          const filled=i<team.staff;
+          if(filled){
+            element('circle',{cx,cy,r:pitch*.39,fill:isFocus?focusStaff:staffFill},g);
+          } else {
+            const sw=isFocus?Math.max(2.2,pitch*.11):Math.max(1.6,pitch*.08);
+            element('circle',{cx,cy,r:pitch*.39-sw/2,fill:'none',stroke:isFocus?bg:openStroke,'stroke-width':sw},g);
+          }
+        }
+        y+=bh+boxGap;
+      });
+      const sx=x0+6;
+      element('path',{d:`M${sx} ${divY+8} V${ticks[ticks.length-1]-10} Q${sx} ${ticks[ticks.length-1]} ${sx+10} ${ticks[ticks.length-1]} H${x0+indent}`+
+        ticks.slice(0,-1).map(ty=>` M${sx} ${ty} H${x0+indent}`).join(''),fill:'none',stroke:wire,'stroke-width':1.6,'stroke-linecap':'round'});
+    });
+  }
+  draw();
+  addEventListener('resize',draw); addEventListener('hashchange',draw);
+})();
+</script></body></html>

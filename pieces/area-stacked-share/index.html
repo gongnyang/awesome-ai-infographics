@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>area-stacked-share</title>
+<style>
+  :root {
+    --bg: #E3E6DF;
+    --surface: color-mix(in srgb, var(--bg) 90%, var(--ink));
+    --ink: #1B231F;
+    --muted: #7B857E;
+    --accent: #08806B;
+    --accent-2: #08806B;
+    --line: 1px;
+    --font: "Pretendard", "Pretendard Variable", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; overflow: hidden; background: var(--bg); }
+  body { font-family: var(--font); color: var(--ink); -webkit-font-smoothing: antialiased; }
+
+  .stage {
+    position: absolute; left: 50%; top: 50%;
+    width: 1280px; height: 720px;
+    transform: translate(-50%, -50%);
+    transform-origin: 50% 50%;
+    background: var(--bg);
+    display: grid; grid-template-rows: auto 1fr auto;
+    padding: 60px 84px 40px;
+  }
+  /* 종이 결: 고정 씨앗 잡음 한 장을 옅게 얹음 */
+  .stage::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    opacity: .12;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='7' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+  /* texture:false 이거나 tokens로 --bg를 덮어쓰면 종이 결을 끔 */
+  html[data-no-texture] .stage::before { display: none; }
+  html[data-bare] .head, html[data-bare] .foot { display: none; }
+  html[data-bare] .stage { padding: 28px 32px; grid-template-rows: 1fr; }
+  .head { margin-bottom: 28px; }
+  .kicker {
+    font-size: 16px; font-weight: 600; letter-spacing: 0.04em;
+    color: color-mix(in srgb, var(--ink) 55%, var(--bg));
+  }
+  .title {
+    margin-top: 10px;
+    font-size: 40px; font-weight: 700; line-height: 1.25; letter-spacing: -0.025em;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .plot { position: relative; min-height: 0; }
+  .plot svg { position: absolute; inset: 0; display: block; overflow: visible; }
+  .foot {
+    margin-top: 22px; padding-top: 12px;
+    border-top: calc(var(--line) * 2) solid color-mix(in srgb, var(--ink) 80%, var(--bg));
+    font-size: 14px; color: color-mix(in srgb, var(--ink) 55%, var(--bg));
+  }
+
+  svg text { font-family: var(--font); font-variant-numeric: tabular-nums; }
+  .layer { stroke: var(--bg); stroke-width: calc(var(--line) * 1.5); stroke-linejoin: round; }
+  .layer.is-focus { fill: var(--accent); }
+  .tick { fill: color-mix(in srgb, var(--ink) 50%, var(--bg)); font-weight: 500; }
+  .gridv { stroke: color-mix(in srgb, var(--bg) 60%, transparent); stroke-width: var(--line); }
+  .name { fill: color-mix(in srgb, var(--ink) 78%, var(--bg)); font-weight: 600; }
+  .name.out { fill: color-mix(in srgb, var(--ink) 60%, var(--bg)); font-weight: 500; }
+  .name.is-focus { fill: var(--bg); font-weight: 750; }
+  .name.is-focus.out { fill: var(--accent); }
+  .share { fill: var(--accent); font-weight: 800; letter-spacing: -0.02em; }
+  .share-in { fill: color-mix(in srgb, var(--bg) 85%, var(--accent)); font-weight: 600; }
+  .lead { stroke: color-mix(in srgb, var(--ink) 35%, var(--bg)); stroke-width: var(--line); fill: none; }
+</style>
+<script data-tokens-override>
+/* #data= 안의 tokens 객체({"--accent":"#..."})를 :root에 덮어씀. 조합·예시가 조각 색을 한 체계로 맞출 때 씀 */
+(function(){function apply(){try{var m=location.hash.match(/(?:^#|&)data=([^&]*)/);if(!m)return;var d=JSON.parse(decodeURIComponent(m[1]));var t=d&&d.tokens;if(!t||typeof t!=="object")return;var s=document.documentElement.style;Object.keys(t).forEach(function(k){if(/^--[a-z0-9-]+$/.test(k))s.setProperty(k,String(t[k]));});}catch(e){}}apply();addEventListener("hashchange",apply);})();
+</script>
+</head>
+<body>
+<main class="stage">
+  <header class="head">
+    <p class="kicker" id="kicker"></p>
+    <h1 class="title" id="title"></h1>
+  </header>
+  <div class="plot" id="plot"><svg id="chart" role="img"></svg></div>
+  <footer class="foot" id="note"></footer>
+</main>
+
+<script type="application/json" id="data">
+{
+  "kicker": "동네 빵집 월 매출의 판매 경로별 비중",
+  "title": "예약 포장 비중이 한 해 동안 두 배로 커짐",
+  "note": "단위: %(월 매출 대비). 경로별 매출을 월마다 100으로 맞춤. 예시 데이터(지어낸 수치)",
+  "labels": ["1월", "2월", "3월", "4월", "5월", "6월", "7월", "8월", "9월", "10월", "11월", "12월"],
+  "layers": [
+    { "name": "매장 방문", "values": [62, 61, 60, 58, 57, 55, 54, 53, 52, 50, 49, 48] },
+    { "name": "예약 포장", "focus": true, "values": [12, 13, 14, 15, 16, 18, 19, 20, 21, 23, 24, 25] },
+    { "name": "배달 앱", "values": [19, 19, 19, 20, 20, 20, 21, 21, 21, 21, 21, 21] },
+    { "name": "단체 주문", "values": [7, 7, 7, 7, 7, 7, 6, 6, 6, 6, 6, 6] }
+  ]
+}
+</script>
+
+<script>
+(() => {
+  const stage = document.querySelector('.stage');
+  const plot = document.getElementById('plot');
+  const svg = document.getElementById('chart');
+  const NS = svg.namespaceURI;
+  const root = document.documentElement;
+  const params = new URLSearchParams(location.search);
+  ['embed', 'bare', 'static'].forEach((k) => { if (params.get(k) === '1') root.setAttribute('data-' + k, '1'); });
+
+  // 보통은 1280x720 무대를 비율 유지로 늘림.
+  // embed면 그리는 폭 W = 창 폭을 640-1280으로 자른 값, 높이 H = 창 높이 x (W / 창 폭), 배율 = 창 폭 / W
+  let stageW = 0, stageH = 0, narrow = false;
+  function fit() {
+    const iw = window.innerWidth, ih = window.innerHeight;
+    let w = 1280, h = 720, s;
+    if (root.hasAttribute('data-embed')) {
+      w = Math.max(640, Math.min(1280, iw));
+      s = iw / w;
+      h = ih / s;
+    } else {
+      s = Math.min(iw / 1280, ih / 720);
+    }
+    stage.style.width = w + 'px';
+    stage.style.height = h + 'px';
+    stage.style.transform = 'translate(-50%, -50%) scale(' + s + ')';
+    // 좁은 판: embed에서 그리는 폭이 900보다 작음
+    narrow = root.hasAttribute('data-embed') && w < 900;
+    if (narrow) root.setAttribute('data-narrow', ''); else root.removeAttribute('data-narrow');
+    const changed = Math.abs(w - stageW) > 0.5 || Math.abs(h - stageH) > 0.5;
+    stageW = w; stageH = h;
+    return changed;
+  }
+
+  const pct = (v) => Math.round(v) + '%';
+
+  // 주소 끝 #data=<encodeURIComponent(JSON)> 를 데이터 블록 위에 얕게 덮어씀. 파싱 실패면 무시
+  function hashData() {
+    const m = /^#data=([\s\S]*)$/.exec(location.hash);
+    if (!m) return null;
+    try {
+      const o = JSON.parse(decodeURIComponent(m[1]));
+      return o && typeof o === 'object' && !Array.isArray(o) ? o : null;
+    } catch (e) { return null; }
+  }
+
+  function readData() {
+    let raw;
+    try { raw = JSON.parse(document.getElementById('data').textContent); } catch (e) { raw = {}; }
+    const d = Object.assign({}, raw && !Array.isArray(raw) ? raw : {}, hashData());
+    d.layers = (Array.isArray(d.layers) ? d.layers : [])
+      .filter((l) => l && Array.isArray(l.values))
+      .map((l) => ({ name: String(l.name != null ? l.name : ''), focus: l.focus === true, values: l.values.map((v) => Math.max(0, Number(v) || 0)) }));
+    const n = Math.min.apply(null, d.layers.map((l) => l.values.length).concat([Infinity]));
+    d.n = isFinite(n) ? n : 0;
+    d.labels = (Array.isArray(d.labels) ? d.labels.map(String) : []).slice(0, d.n);
+    while (d.labels.length < d.n) d.labels.push(String(d.labels.length + 1));
+    return d;
+  }
+
+  function el(name, attrs, parent) {
+    const e = document.createElementNS(NS, name);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+
+  function measure(text, cls, size) {
+    const t = el('text', { class: cls }, svg);
+    t.style.fontSize = size + 'px';
+    t.textContent = text;
+    const w = t.getComputedTextLength();
+    svg.removeChild(t);
+    return w;
+  }
+
+  function clip(text, cls, size, maxW) {
+    if (measure(text, cls, size) <= maxW) return text;
+    let s = text;
+    while (s.length > 1 && measure(s + '…', cls, size) > maxW) s = s.slice(0, -1);
+    return s + '…';
+  }
+
+  function setText(id, text) {
+    const node = document.getElementById(id);
+    node.textContent = text || '';
+    node.style.display = text ? '' : 'none';
+  }
+
+  function fitTitle(node, max, min) {
+    let size = max;
+    node.style.fontSize = size + 'px';
+    while (node.scrollWidth > node.clientWidth && size > min) {
+      size -= 1;
+      node.style.fontSize = size + 'px';
+    }
+  }
+
+  function spread(items, gap, top, bottom) {
+    items.sort((a, b) => a.want - b.want);
+    items.forEach((it) => { it.y = it.want; });
+    for (let pass = 0; pass < 40; pass++) {
+      let moved = false;
+      for (let i = 1; i < items.length; i++) {
+        const over = items[i - 1].y + gap - items[i].y;
+        if (over > 0.01) { items[i - 1].y -= over / 2; items[i].y += over / 2; moved = true; }
+      }
+      if (items.length && items[0].y < top) { const s = top - items[0].y; items.forEach((it) => { it.y += s; }); moved = true; }
+      if (items.length && items[items.length - 1].y > bottom) {
+        items[items.length - 1].y = bottom;
+        for (let i = items.length - 2; i >= 0; i--) items[i].y = Math.min(items[i].y, items[i + 1].y - gap);
+        moved = true;
+      }
+      if (!moved) break;
+    }
+  }
+
+  function render() {
+    const d = readData();
+    // 종이 결: texture가 false이거나 --bg를 덮어쓴 쪽(제 바탕을 원함)이면 끔
+    const bgOverride = root.style.getPropertyValue('--bg').trim() !== '';
+    root.toggleAttribute('data-no-texture', d.texture === false || bgOverride);
+    setText('kicker', d.kicker);
+    setText('title', d.title);
+    setText('note', d.note);
+    fitTitle(document.getElementById('title'), 40, 24);
+
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    const W = plot.clientWidth;
+    const H = plot.clientHeight;
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    svg.setAttribute('width', W);
+    svg.setAttribute('height', H);
+    svg.setAttribute('aria-label', d.title || '');
+
+    const L = d.layers, n = d.n;
+    if (!L.length || n < 2) return;
+    let fi = L.findIndex((l) => l.focus);
+    if (fi < 0) fi = 0;
+    // 좁은 판은 글자를 18px 아래로 내리지 않음
+    const fs = narrow ? 18 : 15, fsName = 18, fsShare = 26;
+    const fsOut = narrow ? fsName : fsName - 2;
+
+    // 시점마다 합을 100으로 맞추고 아래층부터 쌓음
+    const share = L.map(() => []);
+    for (let i = 0; i < n; i++) {
+      const sum = L.reduce((a, l) => a + l.values[i], 0) || 1;
+      L.forEach((l, k) => { share[k][i] = l.values[i] / sum * 100; });
+    }
+    const lo = L.map(() => []), hi = L.map(() => []);
+    for (let i = 0; i < n; i++) {
+      let acc = 0;
+      L.forEach((l, k) => { lo[k][i] = acc; acc += share[k][i]; hi[k][i] = acc; });
+    }
+
+    const tickW = measure('100%', 'tick', fs);
+    const x0 = Math.ceil(tickW) + 12;
+    const yTop = 6, yBot = H - (fs + 16);
+    const yAt = (v) => yBot - (yBot - yTop) * v / 100;
+    const endShare = pct(share[fi][n - 1]);
+    const shareW = measure(endShare, 'share', fsShare);
+
+    function layout(x1) {
+      const xAt = (i) => x0 + (x1 - x0) * i / (n - 1);
+      // x 위치에서 층의 위아래 가장자리(화면 y)
+      const edge = (arr, x) => {
+        const t = (x - x0) / (x1 - x0) * (n - 1);
+        const i = Math.max(0, Math.min(n - 2, Math.floor(t)));
+        const f = Math.max(0, Math.min(1, t - i));
+        return yAt(arr[i] + (arr[i + 1] - arr[i]) * f);
+      };
+      const place = L.map((l, k) => {
+        const isF = k === fi;
+        const cls = 'name' + (isF ? ' is-focus' : '');
+        const text = l.name;
+        const w = measure(text, cls, fsName);
+        const h = fsName + 8;
+        let best = null;
+        for (let s = 1; s < 2 * (n - 1); s++) {
+          const cx = x0 + (x1 - x0) * s / (2 * (n - 1));
+          const a = cx - w / 2 - 10, b = cx + w / 2 + 10;
+          if (a < x0 + (isF ? 64 : 4) || b > x1 - 4) continue;
+          let top = -Infinity, bot = Infinity;
+          for (let j = 0; j <= 8; j++) {
+            const x = a + (b - a) * j / 8;
+            top = Math.max(top, edge(hi[k], x));
+            bot = Math.min(bot, edge(lo[k], x));
+          }
+          const slack = bot - top - h;
+          if (slack >= 0 && (!best || slack > best.slack)) best = { cx: cx, cy: (top + bot) / 2, slack: slack };
+        }
+        return { k: k, text: text, w: w, inside: best, xAt: xAt };
+      });
+      return { xAt: xAt, place: place };
+    }
+
+    let x1 = W - shareW - 22;
+    let lay = layout(x1);
+    if (lay.place.some((p) => !p.inside)) {
+      const outW = Math.max.apply(null, L.map((l, k) => measure(l.name, 'name out' + (k === fi ? ' is-focus' : ''), fsOut)));
+      x1 = Math.max(x0 + 120, W - Math.max(shareW, outW) - 34);
+      lay = layout(x1);
+    }
+    const xAt = lay.xAt;
+
+    const g = el('g', {}, svg);
+    // 층: 강조층만 강조색, 나머지는 회색 단계
+    const others = L.map((l, k) => k).filter((k) => k !== fi);
+    L.forEach((l, k) => {
+      let dd = '';
+      for (let i = 0; i < n; i++) dd += (i ? 'L' : 'M') + xAt(i).toFixed(1) + ' ' + yAt(hi[k][i]).toFixed(1);
+      for (let i = n - 1; i >= 0; i--) dd += 'L' + xAt(i).toFixed(1) + ' ' + yAt(lo[k][i]).toFixed(1);
+      const p = el('path', { class: 'layer' + (k === fi ? ' is-focus' : ''), d: dd + 'Z' }, g);
+      if (k !== fi) {
+        const r = others.indexOf(k);
+        const mix = 62 - r * (40 / Math.max(1, others.length - 1));
+        p.style.fill = 'color-mix(in srgb, var(--muted) ' + Math.round(mix) + '%, var(--bg))';
+      }
+    });
+
+    // 세로 눈금선(층 위에 바탕색으로 가늘게)과 눈금 글자
+    const lw = Math.max.apply(null, d.labels.map((s) => measure(s, 'tick', fs))) + 14;
+    const every = Math.max(1, Math.ceil(lw / ((x1 - x0) / (n - 1))));
+    d.labels.forEach((s, i) => {
+      if (i > 0 && i < n - 1) el('line', { class: 'gridv', x1: xAt(i), x2: xAt(i), y1: yTop, y2: yBot }, g);
+      // 좁은 판은 양 끝 시점만
+      if (narrow ? (i > 0 && i < n - 1) : i % every !== 0) return;
+      const anchor = narrow ? (i === 0 ? 'start' : 'end') : 'middle';
+      const t = el('text', { class: 'tick', x: xAt(i), y: H - 2, 'text-anchor': anchor }, g);
+      t.style.fontSize = fs + 'px';
+      t.textContent = s;
+    });
+    (narrow ? [0, 100] : [0, 50, 100]).forEach((v) => {
+      const t = el('text', { class: 'tick', x: x0 - 10, y: yAt(v), 'text-anchor': 'end', 'dominant-baseline': 'central' }, g);
+      t.style.fontSize = fs + 'px';
+      t.textContent = v + '%';
+    });
+
+    // 층 이름: 면 안에 들어가면 안에, 아니면 오른쪽 끝
+    const outs = [];
+    lay.place.forEach((p) => {
+      const isF = p.k === fi;
+      if (p.inside) {
+        const t = el('text', { class: 'name' + (isF ? ' is-focus' : ''), x: p.inside.cx, y: p.inside.cy, 'text-anchor': 'middle', 'dominant-baseline': 'central' }, g);
+        t.style.fontSize = fsName + 'px';
+        t.textContent = p.text;
+      } else {
+        outs.push({ k: p.k, want: (yAt(lo[p.k][n - 1]) + yAt(hi[p.k][n - 1])) / 2, text: p.text });
+      }
+    });
+
+    // 강조층: 처음 비중은 면 안 왼쪽, 끝 비중은 오른쪽 끝에 크게
+    const fMidEnd = (yAt(lo[fi][n - 1]) + yAt(hi[fi][n - 1])) / 2;
+    const fThick0 = yAt(lo[fi][0]) - yAt(hi[fi][0]);
+    if (fThick0 >= fs + 6) {
+      const t = el('text', { class: 'share-in', x: x0 + 10, y: (yAt(lo[fi][0]) + yAt(hi[fi][0])) / 2, 'dominant-baseline': 'central' }, g);
+      t.style.fontSize = (fs + 1) + 'px';
+      t.textContent = pct(share[fi][0]);
+    }
+    const right = outs.concat([{ k: -1, want: fMidEnd, text: endShare }]);
+    spread(right, fsName + 6, yTop + fsShare / 2, yBot - 4);
+    right.forEach((it) => {
+      if (it.k === -1) {
+        const t = el('text', { class: 'share', x: x1 + 12, y: it.y, 'dominant-baseline': 'central' }, g);
+        t.style.fontSize = fsShare + 'px';
+        t.textContent = it.text;
+      } else {
+        const isF = it.k === fi;
+        const t = el('text', { class: 'name out' + (isF ? ' is-focus' : ''), x: x1 + 14, y: it.y, 'dominant-baseline': 'central' }, g);
+        t.style.fontSize = fsOut + 'px';
+        t.textContent = clip(it.text, 'name out', fsOut, Math.max(30, W - x1 - 16));
+        if (Math.abs(it.y - it.want) > 2) el('path', { class: 'lead', d: 'M' + (x1 + 2) + ' ' + it.want + 'L' + (x1 + 10) + ' ' + it.y }, g);
+      }
+    });
+  }
+
+  fit();
+  window.addEventListener('resize', () => { if (fit()) render(); });
+  window.addEventListener('hashchange', () => render());
+  const ready = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+  ready.then(render, render);
+})();
+</script>
+</body>
+</html>

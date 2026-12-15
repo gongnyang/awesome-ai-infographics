@@ -1,0 +1,35 @@
+{
+  "slug": "table-checklist-status",
+  "family": "chart",
+  "kind": "상태 점검표",
+  "ko": "상태 점검표",
+  "en": "Checklist Status",
+  "oneLiner": "완료 항목은 옅게 두고 기한을 날짜 띠의 점으로 찍어 다음 결정 항목의 상태 칩만 강조함",
+  "question": "구성",
+  "shape": "matrix",
+  "answers": [
+    "구성"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "직접 라벨"
+  ],
+  "dataShape": "headers[], items[{no, text, owner, due, status}], done: 완료 상태명, focus: 항목 번호 · 기한은 「6월 12일」 꼴 · 최대 8행 표시",
+  "useWhen": "점검 안건의 담당과 마감일을 같이 볼 때",
+  "avoid": "작업 사이의 복잡한 의존 관계를 분석할 때",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ]
+}

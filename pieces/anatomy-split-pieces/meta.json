@@ -1,0 +1,33 @@
+{
+  "slug": "anatomy-split-pieces",
+  "family": "infographic",
+  "kind": "decomposition anatomy",
+  "ko": "단계 해부도",
+  "en": "Anatomy of a request",
+  "oneLiner": "요청 문장의 각 구절을 문서 필드에 대응시키고 끝에서 항목 수를 셈",
+  "answers": [
+    "과정·구조",
+    "구성"
+  ],
+  "expression": [
+    "절취선 모양 조각",
+    "문서 필드 대응",
+    "끝 배지"
+  ],
+  "dataShape": "{kicker, title, titleAccent?, note, source, sourceLabel, fields:[{value,label}] 4–12개, groups:[{label,start}] 2–3개(0부터 시작하는 필드 위치), countLabel}",
+  "useWhen": "한 문장을 양식으로 옮길 때 어떤 구절이 어느 필드에 들어가는지 설명할 때",
+  "avoid": "구절이 서로 중복되거나 여러 문서를 비교할 때",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "question": "과정·구조/구성",
+  "shape": "blocks",
+  "focus_device": "쪼갠 조각 줄",
+  "track": "deck",
+  "themes": []
+}

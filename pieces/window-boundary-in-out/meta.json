@@ -1,0 +1,32 @@
+{
+  "slug": "window-boundary-in-out",
+  "family": "infographic",
+  "ko": "창 안과 밖",
+  "kind": "window boundary",
+  "en": "Inside and outside the budget window",
+  "oneLiner": "예산선 안의 집행 항목과 다음 회차로 밀린 항목을 보여 줌",
+  "answers": [
+    "위계",
+    "공간"
+  ],
+  "expression": [
+    "타원 경계",
+    "중심 강조"
+  ],
+  "dataShape": "{boundary, outsideLabel, inside:[이름] 3–6개, outside:[이름] 2–4개, focus:강조 인덱스}",
+  "useWhen": "한정된 범위 안에서 우선 확보한 항목을 설명할 때",
+  "avoid": "각 항목의 지출액을 비교할 때",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "question": "위계/공간",
+  "shape": "blocks",
+  "focus_device": "창 안 강조 항목",
+  "track": "deck",
+  "themes": []
+}

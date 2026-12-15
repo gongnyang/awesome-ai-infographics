@@ -1,0 +1,18 @@
+{
+  "kicker": "가상 IT 회사 정규직 인원, 연령대·성별",
+  "title": "30대 여성이 회사에서 가장 큰 연령 구간",
+  "titleEm": "가장 큰 연령 구간",
+  "note": "가상 회사 정규직 기준. 양쪽 막대는 같은 눈금. 예시 데이터(지어낸 수치)",
+  "unit": "명",
+  "leftName": "남성",
+  "rightName": "여성",
+  "focusSide": "right",
+  "focus": "30대",
+  "rows": [
+    { "label": "20대", "left": 38, "right": 52 },
+    { "label": "30대", "left": 61, "right": 104 },
+    { "label": "40대", "left": 57, "right": 49 },
+    { "label": "50대", "left": 33, "right": 21 },
+    { "label": "60대 이상", "left": 9, "right": 4 }
+  ]
+}

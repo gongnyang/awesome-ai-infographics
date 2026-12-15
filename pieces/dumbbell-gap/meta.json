@@ -1,0 +1,31 @@
+{
+  "slug": "dumbbell-gap",
+  "family": "chart",
+  "kind": "덤벨 차트",
+  "ko": "간격 강조 덤벨 차트",
+  "en": "Dumbbell chart with the widest gap highlighted",
+  "oneLiner": "한 줄에 두 값을 빈 원과 채운 원으로 찍고 사이를 이어 간격을 선 위에 적으며, 간격이 가장 큰 행만 굵은 강조 띠와 큰 숫자로 짚는 덤벨 차트",
+  "answers": [
+    "비교",
+    "편차"
+  ],
+  "expression": [
+    "한 색 강조",
+    "직접 라벨",
+    "간격 숫자",
+    "굵은 띠"
+  ],
+  "dataShape": "{kicker, title, note, unit?, series: [a 이름, b 이름], rows: [{label, a, b, focus?}] 5-9행}. 값은 0 이상. 간격 글자는 b - a. focus가 없으면 |b - a|가 가장 큰 행을 강조",
+  "useWhen": "항목마다 두 조건(전후, 두 집단, 두 시간대)의 값 차이가 요점이고, 그 차이가 가장 큰 한 항목이 결론일 때",
+  "avoid": "값이 셋 이상일 때, 두 값의 합이나 구성이 요점일 때(누적 막대를 씀), 행이 10개 이상일 때",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "extracted",
+    "from": "GNWORKS 자체 제작"
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "legacy",
+  "themes": []
+}

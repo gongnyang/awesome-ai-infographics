@@ -1,0 +1,36 @@
+{
+  "slug": "oss-echarts-line",
+  "family": "chart",
+  "kind": "선",
+  "ko": "선",
+  "en": "Line",
+  "oneLiner": "시간 순서로 점을 이어 한 값의 오르내림을 보이는 기본 선 차트",
+  "answers": [
+    "추이"
+  ],
+  "expression": [
+    "한 계열",
+    "점 표시",
+    "툴팁"
+  ],
+  "dataShape": "{kicker, title, note, labels: [시점], values: [수]} 4-24점",
+  "useWhen": "한 지표가 시간에 따라 어떻게 바뀌는지 보일 때",
+  "avoid": "시점이 서너 개뿐이거나 순서가 없는 범주일 때",
+  "motion": "등장",
+  "origin": {
+    "type": "original",
+    "from": "Apache ECharts 기본 예제 꼴"
+  },
+  "license": "MIT",
+  "credits": [
+    {
+      "title": "Apache ECharts 6.1.0",
+      "url": "https://github.com/apache/echarts",
+      "license": "Apache-2.0"
+    }
+  ],
+  "track": "base",
+  "engine": "echarts",
+  "themes": [],
+  "motionRef": []
+}

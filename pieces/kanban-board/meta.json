@@ -1,0 +1,36 @@
+{
+  "slug": "kanban-board",
+  "family": "infographic",
+  "kind": "칸반",
+  "ko": "상태 열 × 카드",
+  "en": "Kanban board with the bottleneck column turned into the focus pillar",
+  "oneLiner": "상태 열마다 머리에 이름과 카드 수를 두고 카드를 쌓은 작업판. 카드가 쌓인 병목 열 하나는 넓은 기둥 전체를 강조 면으로 칠해 위에 큰 카드 수와 평균 대기 일수, 아래에 그 열 카드를 두 줄로 빽빽이 채워 더미가 보이게 함",
+  "question": "과정·구조,일정",
+  "shape": "steps",
+  "answers": [
+    "과정·구조",
+    "일정"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "표식 안 숫자"
+  ],
+  "dataShape": "{kicker, title, titleEm, note, unit(기본 장), cols(열 순서 목록, 선택), sub(강조 숫자 위 근거 글, 없으면 그 열 평균 대기 일수), focus, rows: [{label, col, tag, days}]} 1-40행, 열 6개까지. col은 열 이름(cols에 없으면 처음 나온 순서로 뒤에 붙음), tag는 카드 아래 꼬리표(팀·종류), days는 그 열에 머문 일수. focus는 열 이름|열 순서 번호|max, 없으면 카드가 가장 많은 열. 카드가 판보다 많으면 열 끝에 「외 n장」",
+  "useWhen": "작업판의 상태 열 가운데 한 열에 카드가 몰려 흐름이 막혔다는 것이 결론일 때. 카드 20장 안쪽",
+  "avoid": "진행 비율만 요점이면 segmented-share-bar, 단계별 소요 시간이 결론이면 process-one-manual, 카드가 40장을 넘을 때",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ]
+}

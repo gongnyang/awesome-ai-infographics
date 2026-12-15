@@ -1,0 +1,28 @@
+{
+  "slug": "table-changelog",
+  "family": "chart",
+  "kind": "변경 이력표",
+  "ko": "변경 이력표",
+  "en": "Table Changelog",
+  "oneLiner": "판마다 줄기 위 마디와 앞 판과의 간격 일수로 배포 주기를 보이고 최신판 이름만 강조함",
+  "question": "일정",
+  "shape": "matrix",
+  "answers": [
+    "일정"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "직접 라벨"
+  ],
+  "dataShape": "entries[{version,date(YYYY.MM.DD),change,author}], headers[4], focus(판 또는 행 인덱스). 최신판이 위. 8행 상한",
+  "useWhen": "판마다 바뀐 기능과 담당을 함께 확인할 때",
+  "avoid": "여러 판의 기능 지원 여부를 직접 비교할 때",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": []
+}

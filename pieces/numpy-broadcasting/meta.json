@@ -1,0 +1,36 @@
+{
+  "slug": "numpy-broadcasting",
+  "family": "infographic",
+  "kind": "배열 연산(브로드캐스팅)",
+  "ko": "모양이 다른 두 배열이 늘어나 맞춰지는 도해",
+  "en": "NumPy broadcasting with arrows for expansion and dashed outlines around repeated values",
+  "oneLiner": "두 입력 배열과 덧셈 결과가 나란히 놓인다. 화살표는 값이 반복되는 방향을, 점선 칸은 반복되는 값을 나타낸다. 아래에는 행과 열이 각각 늘어나는 예와 축 길이가 맞지 않아 덧셈이 불가능한 예가 있다.",
+  "question": "과정·구조",
+  "shape": "matrix",
+  "answers": [
+    "과정·구조"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "칸 안 값",
+    "코드 꼬리표"
+  ],
+  "dataShape": "{kicker, title, titleEm, note, focus: 크게 그릴 사례 label|번호, rows: [{label: 사례 이름, a: 2차원 [[..]] 또는 1차원 [..] 또는 수, b: 같은 꼴}]} 사례 1-3, 축 길이 1-6. 결과 값(a + b)과 오류는 그림이 계산. focus가 없으면 첫 사례",
+  "useWhen": "모양이 다른 배열끼리 계산할 때 어느 축이 늘어나 맞춰지는지를 실제 값으로 처음 배우는 사람에게 보일 때",
+  "avoid": "3차원 이상 배열, 축 길이가 7 이상인 큰 배열, 연산 결과의 수치 비교가 결론일 때",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ]
+}

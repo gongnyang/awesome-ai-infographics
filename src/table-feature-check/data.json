@@ -1,0 +1,33 @@
+{
+  "kicker": "가상 회의록 AI 도구 4종, 팀 요금제 기준 기능 비교",
+  "title": "녹음 데이터를 국내에 보관하는 회의록 도구는 노트봇 하나",
+  "titleEm": "노트봇 하나",
+  "note": "가상 제품과 지어낸 기능 표. 월 기록 한도는 사용자 1명 기준. 예시 데이터(지어낸 수치)",
+  "headers": {"feature": "기능", "count": "지원 항목"},
+  "pick": "노트봇",
+  "digits": 0,
+  "products": [
+    {"name": "노트봇", "sub": "월 12,000원"},
+    {"name": "회의메이트", "sub": "월 9,000원"},
+    {"name": "보이스로그", "sub": "월 15,000원"},
+    {"name": "미팅캡처", "sub": "무료"}
+  ],
+  "groups": [
+    { "name": "기록", "features": [
+      {"name": "실시간 받아쓰기", "marks": ["yes", "yes", "yes", "yes"]},
+      {"name": "화자 구분", "marks": ["yes", "yes", "yes", "partial"]},
+      {"name": "한국어·영어 섞인 말", "marks": ["yes", "partial", "yes", "no"]},
+      {"name": "요약과 할 일 뽑기", "marks": ["yes", "yes", "partial", "no"]},
+      {"name": "월 기록 한도", "unit": "시간", "marks": [600, 300, 1200, 30]}
+    ] },
+    { "name": "연동", "features": [
+      {"name": "캘린더 회의 자동 참여", "marks": ["yes", "yes", "no", "yes"]},
+      {"name": "슬랙·팀즈로 공유", "marks": ["yes", "partial", "yes", "no"]}
+    ] },
+    { "name": "보안", "features": [
+      {"name": "데이터 국내 보관", "marks": ["yes", "no", "no", "no"]},
+      {"name": "SSO 로그인", "marks": ["yes", "no", "yes", "no"]},
+      {"name": "접근 기록 내려받기", "marks": ["partial", "no", "yes", "no"]}
+    ] }
+  ]
+}

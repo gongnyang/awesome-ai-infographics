@@ -1,0 +1,38 @@
+{
+  "slug": "oss-echarts-area-stacked",
+  "family": "chart",
+  "kind": "누적 면",
+  "ko": "누적 면",
+  "en": "Stacked area",
+  "oneLiner": "계열을 위로 쌓아 합계 흐름과 구성 변화를 함께 보이는 기본 누적 면 차트",
+  "answers": [
+    "추이",
+    "구성"
+  ],
+  "expression": [
+    "계열 쌓기",
+    "회색 단계 계열",
+    "범례",
+    "툴팁"
+  ],
+  "dataShape": "{kicker, title, note, labels: [시점], series: [{name, values: [수]}]} 계열 2-5개",
+  "useWhen": "합계의 흐름과 그 안 구성을 함께 보일 때",
+  "avoid": "가운데 계열의 변화를 정확히 읽어야 할 때",
+  "motion": "등장",
+  "origin": {
+    "type": "original",
+    "from": "Apache ECharts 기본 예제 꼴"
+  },
+  "license": "MIT",
+  "credits": [
+    {
+      "title": "Apache ECharts 6.1.0",
+      "url": "https://github.com/apache/echarts",
+      "license": "Apache-2.0"
+    }
+  ],
+  "track": "base",
+  "engine": "echarts",
+  "themes": [],
+  "motionRef": []
+}

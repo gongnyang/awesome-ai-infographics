@@ -1,0 +1,20 @@
+.sc-area { fill: var(--ink); font-weight: 700; letter-spacing: -0.02em; }
+.sc-val { fill: var(--ink); font-weight: 650; letter-spacing: -0.01em; }
+.sc-unit { fill: var(--label-ink); font-weight: 500; }
+.sc-tgt { fill: var(--tick-ink); font-weight: 500; }
+.sc-rate { fill: var(--value-ink); font-weight: 600; }
+.sc-bar { fill: var(--ink-ramp-3); }
+.sc-bar.is-focus { fill: var(--ink-ramp-1); }
+.sc-tick { stroke: var(--ink); stroke-width: 1.5px; }
+.sc-st { --st: var(--flat); }
+.sc-st.is-good { --st: var(--good); }
+.sc-st.is-warn { --st: color-mix(in oklch, var(--bad) 58%, var(--good)); }
+.sc-st.is-bad { --st: var(--bad); }
+.sc-st .sc-mk { fill: var(--st); }
+.sc-txt { font-weight: 650; }
+.sc-st .sc-txt { fill: var(--st); }
+.sc-spark { fill: none; stroke: var(--line-ink); stroke-width: 1.6px; stroke-linejoin: round; stroke-linecap: round; }
+.sc-spark.is-focus { stroke: var(--line-focus); stroke-width: 2.2px; }
+.sc-end { fill: var(--line-ink); }
+.sc-end.is-focus { fill: var(--line-focus); }
+.sc-more { fill: var(--tick-ink); font-weight: 600; }

@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>실물 변환 흐름</title>
+<style>
+:root{--bg:#faf9f6;--ink:#111111;--muted:#6B6B6B;--accent:#111111;--accent-2:#111111;--surface:color-mix(in srgb,var(--bg) 94%,var(--ink));--line:2;--font:"Pretendard","Pretendard Variable",system-ui,sans-serif;--pale:color-mix(in srgb,var(--ink) 17%,var(--bg));--mid:color-mix(in srgb,var(--ink) 35%,var(--bg));--paper:#fff;--sheet:color-mix(in srgb,var(--bg) 88%,var(--ink))}
+*{box-sizing:border-box}html,body{height:100%;margin:0;background:var(--bg);color:var(--ink);font-family:var(--font)}body{display:grid;place-items:center}.stage{position:relative}svg{width:100%;height:100%;display:block}text{letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+</style>
+<script data-tokens-override>
+/* #data= 안의 tokens 객체({"--accent":"#..."})를 :root에 덮어씀. 조합·예시가 조각 색을 한 체계로 맞출 때 씀 */
+(function(){function apply(){try{var m=location.hash.match(/(?:^#|&)data=([^&]*)/);if(!m)return;var d=JSON.parse(decodeURIComponent(m[1]));var t=d&&d.tokens;if(!t||typeof t!=="object")return;var s=document.documentElement.style;Object.keys(t).forEach(function(k){if(/^--[a-z0-9-]+$/.test(k))s.setProperty(k,String(t[k]));});}catch(e){}}apply();addEventListener("hashchange",apply);})();
+</script>
+</head>
+<body>
+<main class="stage" data-screen><svg role="img"></svg></main>
+<script type="application/json" id="data">
+{
+  "kicker": "공간 운영 회의  /  기록의 변환",
+  "title": "대관 회의 발언을 모아 확정한 운영 결정문",
+  "titleAccent": "운영 결정문",
+  "note": "가상 연습실의 대관 회의 · 분량은 각 단계에서 남긴 기록 기준",
+  "artifacts": [
+    {
+      "type": "audio",
+      "label": "회의 녹음",
+      "quantity": "78분"
+    },
+    {
+      "type": "memo",
+      "label": "발언 메모",
+      "quantity": "55건"
+    },
+    {
+      "type": "table",
+      "label": "쟁점표",
+      "quantity": "6항목"
+    },
+    {
+      "type": "document",
+      "label": "운영 결정문",
+      "quantity": "12쪽"
+    }
+  ]
+}
+</script>
+<script>
+(() => {
+'use strict';
+const root=document.documentElement, stage=document.querySelector('.stage'), svg=stage.querySelector('svg');
+const query=new URLSearchParams(location.search);
+for(const flag of ['static','embed','bare']) root.toggleAttribute('data-'+flag,query.get(flag)==='1');
+const initial=JSON.parse(document.querySelector('#data').textContent);
+const ink='var(--ink)', muted='var(--muted)', surface='var(--surface)', pale='var(--pale)', mid='var(--mid)', bg='var(--bg)', white='var(--paper)', accent='url(#highlight)';
+function element(tag,attrs,container=svg){
+  const node=document.createElementNS('http://www.w3.org/2000/svg',tag);
+  for(const [key,value] of Object.entries(attrs)) node.setAttribute(key,value);
+  container.append(node);
+  return node;
+}
+function label(x,y,value,size,weight=600,fill=ink,anchor='start',room=0){
+  const t=element('text',{x,y,fill,'font-size':size,'font-weight':weight,'text-anchor':anchor});
+  t.textContent=String(value ?? '');
+  const measured=t.getComputedTextLength();
+  if(room>0 && measured>room)t.setAttribute('transform',`translate(${x} 0) scale(${room/measured} 1) translate(${-x} 0)`);
+  return t;
+}
+function rect(x,y,width,height,fill,rx=0){return element('rect',{x,y,width,height,rx,fill})}
+function path(d,fill='none',stroke='none',width='var(--line)'){return element('path',{d,fill,stroke,'stroke-width':width,'stroke-linejoin':'round','stroke-linecap':'round'})}
+function circle(cx,cy,r,fill){return element('circle',{cx,cy,r,fill})}
+
+function render(){
+  let data=initial;
+  try{const m=location.hash.match(/(?:^#|&)data=([^&]*)/);if(m)data={...initial,...JSON.parse(decodeURIComponent(m[1]))}}catch{}
+  const embed=root.hasAttribute('data-embed'), bare=root.hasAttribute('data-bare');
+  const W=embed?Math.max(640,Math.min(1280,innerWidth)):1280;
+  const scale=embed?innerWidth/W:Math.min(innerWidth/W,innerHeight/720);
+  const H=embed?innerHeight/scale:720, small=W<900;
+  stage.style.width=W*scale+'px';stage.style.height=H*scale+'px';
+  svg.replaceChildren();svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('aria-label',data.title);
+  const defs=element('defs',{}), gradient=element('linearGradient',{id:'highlight',x1:0,y1:1,x2:1,y2:0,gradientUnits:'objectBoundingBox'},defs);
+  for(const [offset,color] of [['0%','var(--accent)'],['48%','var(--accent)'],['100%','var(--accent-2)']])element('stop',{offset,'stop-color':color},gradient);
+  const M=small?22:52;
+  if(!bare){
+    label(M,small?24:50,data.kicker,small?18:16,680,muted);
+    const fs=small?30:51;
+    const heading=label(M,small?65:117,'',fs,780);
+    const split=data.titleAccent && data.title.endsWith(data.titleAccent)?data.title.length-data.titleAccent.length:data.title.length;
+    element('tspan',{fill:muted,'xml:space':'preserve'},heading).textContent=data.title.slice(0,split);
+    element('tspan',{fill:ink},heading).textContent=data.title.slice(split);
+    if(heading.getComputedTextLength()>W-2*M){heading.setAttribute('textLength',W-2*M);heading.setAttribute('lengthAdjust','spacingAndGlyphs')}
+    label(M,H-16,data.note,small?18:14,500,muted,'start',W-2*M);
+  }
+  const X=M,Y=bare?(small?16:28):(small?80:158),w=W-2*M,h=H-Y-(bare?Y:(small?46:63));
+
+  const items=data.artifacts, n=items.length, wrap=W<720, gap=small?26:42;
+  const cols=wrap?Math.ceil(n/2):n, firstRow=wrap?cols:n;
+  const unit=(w-(cols-1)*gap)/(wrap?cols:cols+.32);
+  const nodes=items.map((item,i)=>{
+    const last=i===n-1, lower=wrap&&i>=firstRow;
+    const col=lower?cols-1-(i-firstRow):i;
+    const bw=unit*(last&&!wrap?1.32:1);
+    const x=X+col*(unit+gap), center=wrap?Y+h*(lower?.755:.244):Y+h*(.355+.065*i);
+    const bh=wrap?h*(last?.42:.33):h*({audio:.36,memo:.50,table:.51,document:.77}[item.type]||.50);
+    return {x,y:center-bh/2,bw,bh,center,lower};
+  });
+  // Elbow connectors follow the artifacts when the narrow stage folds the sequence.
+  for(let i=1;i<n;i++){
+    const a=nodes[i-1], b=nodes[i];
+    if(a.lower!==b.lower){
+      const x=a.x+a.bw/2,end=b.y-6;
+      path(`M${x} ${a.y+a.bh+4}V${end}`,'none',muted,2.5);
+      path(`M${x-5} ${end-7}l5 7 5 -7`,'none',muted,2.5);
+    }else{
+      const dir=b.lower?-1:1, start=dir>0?a.x+a.bw+4:a.x-3;
+      const end=dir>0?b.x-8:b.x+b.bw+7, bend=(start+end)/2;
+      path(`M${start} ${a.center}H${bend}V${b.center}H${end}`,'none',muted,2.5);
+      path(`M${end-dir*6} ${b.center-5}l${dir*6} 5 ${-dir*6} 5`,'none',muted,2.5);
+    }
+  }
+  items.forEach((item,i)=>{
+    const {x,y,bw,bh}=nodes[i], last=i===n-1, pad=Math.min(18,bw*.09), inner=bw-2*pad;
+    const fg=last?white:ink, sub=last?white:muted;
+    if(last){
+      for(const d of [8,4])rect(x+d,y+d,bw-d,bh,pale,4);
+      const fold=Math.min(bw*.20,bh*.18);
+      path(`M${x} ${y}H${x+bw-fold}l${fold} ${fold}V${y+bh}H${x}Z`,accent).setAttribute('data-f1','');
+      path(`M${x+bw-fold} ${y}v${fold}h${fold}Z`,white).setAttribute('opacity','.58');
+      for(const [j,ratio] of [.65,.49,.57].entries())rect(x+pad,y+bh*(.16+j*.055),inner*ratio,3,white,1).setAttribute('opacity','.8');
+    }else if(item.type==='audio'){
+      rect(x,y,bw,bh,ink,Math.min(bh*.18,20));
+      for(let j=0;j<39;j++){
+        const v=Math.abs(Math.sin(j*.49)*Math.cos(j*.27)+.22*Math.sin(j*1.34)), hh=bh*(.035+.26*v);
+        rect(x+pad+j*(inner/39),y+bh*.28-hh/2,Math.max(2,inner/61),hh,white,1.4);
+      }
+    }else if(item.type==='table'){
+      rect(x,y,bw,bh,surface,4);
+      const rowH=bh*.075,colW=inner/3;
+      for(let r=0;r<5;r++)for(let c=0;c<3;c++)rect(x+pad+c*colW,y+bh*.09+r*rowH,colW-2,rowH-2,r===0?ink:(c===0?mid:pale),1);
+    }else{
+      rect(x+8,y-6,bw-8,bh,pale,5);rect(x+4,y-2,bw-7,bh,mid,4);
+      rect(x,y+3,bw-7,bh-3,surface,4);
+      for(let j=0;j<3;j++){
+        circle(x+pad+3,y+bh*(.17+j*.095),3,muted);
+        rect(x+pad+14,y+bh*(.17+j*.095)-2,inner*[.68,.53,.61][j],4,mid,2);
+      }
+    }
+    const audio=item.type==='audio'&&!last;
+    label(x+pad,y+bh*(last?.56:.67),item.label,small?(last?30:23):(last?43:31),740,audio?white:fg,'start',inner-3);
+    label(x+pad,y+bh*.91,item.quantity,small?(last?43:22):(last?68:28),last?780:620,audio?white:sub,'start',inner);
+  });
+}
+render();
+addEventListener('resize',render);addEventListener('hashchange',render);document.fonts.ready.then(render);
+})();
+</script>
+</body>
+</html>
+

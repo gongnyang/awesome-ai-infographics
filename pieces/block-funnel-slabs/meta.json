@@ -1,0 +1,34 @@
+{
+  "slug": "block-funnel-slabs",
+  "id": "P096",
+  "ko": "폭이 줄어드는 단계 블록",
+  "en": "Block funnel with dropped slabs",
+  "kind": "퍼널",
+  "answers": [
+    "흐름",
+    "비교"
+  ],
+  "expression": [
+    "큰 숫자",
+    "한 곳 강조"
+  ],
+  "shape": "steps",
+  "domain": "sales",
+  "focus_device": "가장 크게 잘려 나간 노랑 틈",
+  "dataShape": "{title,kicker,note,unit,steps:[{label,value}] 3-5개} · 단계마다 줄어드는 양수 건수",
+  "oneLiner": "단계마다 남은 건수를 왼쪽 블록 폭으로, 빠진 건수를 바닥까지 떨어진 면으로 그리고 가장 크게 빠진 틈 안에 이탈률을 세운다.",
+  "useWhen": "3-5단계 전환에서 어느 구간에서 가장 많이 빠지는지 보일 때",
+  "avoid": "6단계 이상이면 funnel-stage-drop, 단계가 늘었다 줄었다 하면 쓰지 않음",
+  "track": "block",
+  "family": "chart",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "question": "흐름",
+  "themes": []
+}

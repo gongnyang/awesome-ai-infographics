@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dash-kpi-three-cols-table</title>
+<style>
+  /* 색: kit/themes/fintech.css 값 그대로 */
+  :root {
+    --bg: #F6F9FC;
+    --panel: #FFFFFF;
+    --ink: #0A2540;
+    --muted: #5E6E84;
+    --label: #425466;
+    --accent: #111111;
+    --accent-2: #111111;
+    --line: 1px;
+    --panel-shadow: 0 14px 32px -18px rgba(50, 50, 93, .22), 0 0 0 1px rgba(10, 37, 64, .05);
+    --font: "Pretendard Variable", "Pretendard", "Noto Sans CJK KR", system-ui, sans-serif;
+    --pad: 20px;
+    --gap: 12px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; overflow: hidden; background: var(--bg); }
+  body { font-family: var(--font); color: var(--ink); -webkit-font-smoothing: antialiased; }
+
+  /* stage: 1280x720 무대, 창에 비율 유지로 맞춤 */
+  .stage {
+    position: absolute; left: 50%; top: 50%;
+    width: 1280px; height: 720px;
+    transform: translate(-50%, -50%); transform-origin: 50% 50%;
+    background: var(--bg);
+  }
+
+  /* layout: 조합이 그대로 가져다 쓰는 grid 정의. 지표 띠 / 3열 384·412·420px / 전폭 표. 조각 글자가 서는 칸 폭 400px 안팎 */
+  .stage {
+    display: grid; padding: var(--pad) 20px 14px; gap: var(--gap);
+    grid-template-columns: 384px 412px minmax(0, 1fr);
+    grid-template-rows: 50px 104px minmax(0, 1fr) 206px 16px;
+    grid-template-areas:
+      "title title filter"
+      "kpi-band kpi-band kpi-band"
+      "col-1 col-2 col-3"
+      "table table table"
+      "foot foot foot";
+  }
+  [data-slot] { min-width: 0; min-height: 0; }
+  [data-slot="title"] { grid-area: title; }
+  [data-slot="filter"] { grid-area: filter; }
+  [data-slot="kpi-band"] { grid-area: kpi-band; }
+  [data-slot="col-1"] { grid-area: col-1; }
+  [data-slot="col-2"] { grid-area: col-2; }
+  [data-slot="col-3"] { grid-area: col-3; }
+  [data-slot="table"] { grid-area: table; }
+  [data-slot="foot"] { grid-area: foot; }
+
+  /* 제목 줄: 결론 문장 + 필터 칩 */
+  [data-slot="title"] { display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; }
+  .kicker { font-size: 13px; font-weight: 500; color: var(--muted); }
+  h1 { font-size: 25px; line-height: 1.2; letter-spacing: -0.025em; font-weight: 600; white-space: nowrap; }
+  [data-slot="filter"] { display: flex; justify-content: flex-end; align-items: flex-end; gap: 8px; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border-radius: 15px;
+    background: var(--panel); box-shadow: 0 0 0 1px rgba(10, 37, 64, .10); font-size: 13px; color: var(--label); white-space: nowrap; }
+  .chip b { font-weight: 600; color: var(--ink); }
+  .chip.on { background: var(--ink); box-shadow: none; color: rgba(255, 255, 255, .72); }
+  .chip.on b { color: #FFFFFF; }
+
+  /* 칸: 흰 판 + 칸 제목 + 조각 */
+  .cell { background: var(--panel); border-radius: 8px; box-shadow: var(--panel-shadow);
+    display: flex; flex-direction: column; padding: 12px 6px 4px; }
+  .cell h2 { padding: 0 12px; font-size: 13px; font-weight: 400; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cell h2 b { font-size: 14px; font-weight: 600; color: var(--ink); margin-right: 6px; }
+  .cell[data-role="주인공"] { box-shadow: 0 18px 36px -18px rgba(17, 17, 17, .35), 0 0 0 1.5px rgba(17, 17, 17, .55); }
+  .cell[data-role="주인공"] h2 b { color: var(--accent); font-size: 15px; }
+  [data-slot="kpi-band"] { padding: 0; }
+  iframe { flex: 1; width: 100%; min-height: 0; border: 0; display: block; background: transparent; }
+
+  [data-slot="foot"] { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+</style>
+</head>
+<body>
+<main class="stage" data-layout="dash-kpi-three-cols-table">
+  <header data-slot="title" data-role="글">
+    <p class="kicker" id="kicker"></p>
+    <h1 id="title"></h1>
+  </header>
+  <nav data-slot="filter" data-role="글" id="filters" aria-label="필터"></nav>
+  <section data-slot="kpi-band" data-role="보조" class="cell"><iframe data-piece="kpi-band" title="11월 핵심 지표 5개"></iframe></section>
+  <section data-slot="col-1" data-role="보조" class="cell"><h2 data-label="col-1"></h2><iframe data-piece="col-1" title="월별 매출"></iframe></section>
+  <section data-slot="col-2" data-role="보조" class="cell"><h2 data-label="col-2"></h2><iframe data-piece="col-2" title="구매 단계 깔때기"></iframe></section>
+  <section data-slot="col-3" data-role="주인공" class="cell"><h2 data-label="col-3"></h2><iframe data-piece="col-3" title="분야별 매출 순위"></iframe></section>
+  <section data-slot="table" data-role="보조" class="cell"><h2 data-label="table"></h2><iframe data-piece="table" title="강의별 월 결제 건수 표"></iframe></section>
+  <footer data-slot="foot" data-role="글" id="foot"></footer>
+</main>
+
+<!-- 데이터는 이 블록 한 곳. 지표 띠와 조각별 #data= 는 아래 스크립트가 여기서 계산해 만듦 -->
+<script type="application/json" id="data">
+{
+  "theme": "fintech",
+  "kicker": "가상 온라인 강의 플랫폼 판매팀, 2026년 11월 판매 현황",
+  "title": "11월 매출은 연중 최고 4.61억 원, 늘어난 매출의 95%가 데이터·AI 분야",
+  "foot": "예시 데이터, 가상 온라인 강의 플랫폼. 매출은 환불 전 결제 금액. 결제 완료율 = 결제 완료 ÷ 결제 시작. 객단가 = 매출 ÷ 결제 건수. 강의 표는 11월 결제 상위 5개.",
+  "filters": [["기간", "2026년 11월", true], ["분야", "전체 6개"], ["결제 수단", "전체"]],
+  "months": ["1월", "2월", "3월", "4월", "5월", "6월", "7월", "8월", "9월", "10월", "11월"],
+  "revenue": [35200, 33800, 37100, 36400, 38000, 37700, 39500, 38800, 40200, 41600, 46100],
+  "orders": [3010, 2900, 3150, 3080, 3200, 3170, 3290, 3240, 3330, 3520, 3840],
+  "completion": [41.2, 40.8, 41.5, 40.1, 39.8, 38.9, 37.5, 36.2, 34.8, 33.1, 30.0],
+  "completionTarget": 45,
+  "refund": [2.8, 2.9, 2.7, 3.0, 2.9, 3.1, 3.0, 2.9, 3.1, 3.0, 3.2],
+  "fields": {
+    "데이터·AI": [14200, 18460],
+    "개발": [12400, 12880],
+    "디자인": [6500, 6240],
+    "마케팅": [4100, 4310],
+    "외국어": [3050, 2950],
+    "재테크": [1350, 1260]
+  },
+  "funnel": [
+    { "label": "맛보기", "value": 52000 },
+    { "label": "장바구니", "value": 21000 },
+    { "label": "결제 시작", "value": 12800 },
+    { "label": "결제 완료", "value": 3840 }
+  ],
+  "courses": {
+    "span": ["6월", "7월", "8월", "9월", "10월", "11월"],
+    "rows": [
+      { "label": "생성형 AI 업무 자동화", "values": [120, 165, 210, 260, 310, 402], "target": 300 },
+      { "label": "파이썬 데이터 분석", "values": [298, 305, 312, 320, 335, 342], "target": 300 },
+      { "label": "실무 SQL 첫걸음", "values": [210, 224, 236, 251, 262, 318], "target": 280 },
+      { "label": "리액트 실전 프로젝트", "values": [260, 248, 240, 232, 221, 205], "target": 250 },
+      { "label": "UX 리서치 기초", "values": [140, 138, 150, 146, 152, 160], "target": 150 }
+    ]
+  },
+  "tokens": { "--bg": "#FFFFFF", "--surface": "#FFFFFF", "--panel": "#FFFFFF", "--panel-shadow": "none" }
+}
+</script>
+<script>
+  (() => {
+    const D = JSON.parse(document.getElementById('data').textContent);
+    const sum = (a) => a.reduce((s, v) => s + v, 0);
+    const r1 = (v) => Math.round(v * 10) / 10;
+    const last = (a) => a[a.length - 1];
+    const prev = (a) => a[a.length - 2];
+    const fmt = (n, d) => n.toLocaleString('ko-KR', { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 });
+    const pct = (a, b) => r1((a / b - 1) * 100);
+
+    // 숫자 맞춤: 분야 합 = 월 매출, 깔때기 끝 = 결제 건수, 완료율 = 완료 ÷ 시작, 상위 강의 합 <= 결제 건수
+    const F = Object.entries(D.fields);
+    const stages = D.funnel;
+    const checks = [
+      ['10월 분야 합', sum(F.map(([, v]) => v[0])), prev(D.revenue)],
+      ['11월 분야 합', sum(F.map(([, v]) => v[1])), last(D.revenue)],
+      ['깔때기 끝', last(stages).value, last(D.orders)],
+      ['결제 완료율', r1(last(stages).value / stages[stages.length - 2].value * 100), last(D.completion)],
+      ['데이터·AI 증가 몫 95%', Math.round((D.fields['데이터·AI'][1] - D.fields['데이터·AI'][0]) / (last(D.revenue) - prev(D.revenue)) * 100), 95],
+      ['상위 강의 합 이하', sum(D.courses.rows.map((r) => last(r.values))) <= last(D.orders), true],
+    ];
+    checks.forEach(([n, a, b]) => { if (a !== b) console.error('데이터 불일치: ' + n + ' ' + a + ' != ' + b); });
+
+    // 제목 줄
+    document.getElementById('kicker').textContent = D.kicker;
+    document.getElementById('title').textContent = D.title;
+    document.getElementById('foot').textContent = D.foot;
+    const nav = document.getElementById('filters');
+    D.filters.forEach(([k, v, on]) => {
+      const c = document.createElement('span'); c.className = 'chip' + (on ? ' on' : '');
+      const b = document.createElement('b'); b.textContent = v;
+      c.append(document.createTextNode(k), b); nav.appendChild(c);
+    });
+
+    // 칸 제목
+    const labels = {
+      'col-1': ['월별 매출', '6-11월, 억 원'],
+      'col-2': ['구매 단계', '11월, 명'],
+      'col-3': ['분야별 매출', '11월, 만 원, 눈금은 10월'],
+      'table': ['강의별 월 결제 건수', '11월 상위 5개, 점선은 월 목표'],
+    };
+    Object.entries(labels).forEach(([k, [b, rest]]) => {
+      const h = document.querySelector('[data-label="' + k + '"]');
+      const t = document.createElement('b'); t.textContent = b; h.append(t, document.createTextNode(rest));
+    });
+
+    // 파생 값
+    const aov = D.revenue.map((v, i) => r1(v / D.orders[i]));          // 만 원
+    const eok = D.revenue.map((v) => Math.round(v / 100) / 100);         // 억 원
+
+    const pieces = {
+      'kpi-band': ['kpi-strip-status', false, {
+        focus: '매출',
+        items: [
+          { label: '매출', value: last(eok), unit: '억 원', delta: pct(last(D.revenue), prev(D.revenue)), compare: '전월 대비', series: eok },
+          { label: '결제 건수', value: last(D.orders), unit: '건', delta: pct(last(D.orders), prev(D.orders)), compare: '전월 대비', series: D.orders, spark: 'bar' },
+          { label: '객단가', value: last(aov), unit: '만 원', delta: pct(last(aov), prev(aov)), compare: '전월 대비', series: aov },
+          { label: '결제 완료율', value: last(D.completion), unit: '%', delta: r1(last(D.completion) - prev(D.completion)), deltaUnit: '%p',
+            compare: '목표 ' + D.completionTarget + '%', series: D.completion, status: 'bad' },
+          { label: '환불률', value: last(D.refund), unit: '%', delta: r1(last(D.refund) - prev(D.refund)), deltaUnit: '%p', better: 'down',
+            compare: '전월 대비', series: D.refund },
+        ],
+      }],
+      'col-1': ['bar-columns-period', false, {
+        unit: '억 원', digits: 2,
+        rows: D.months.slice(-6).map((m, i) => ({ label: m, value: eok.slice(-6)[i] })),
+      }],
+      'col-2': ['funnel-stage-bars', false, { unit: '명', stages }],
+      'col-3': ['bar-ranked-top-n', true, {
+        unit: '만 원', compareLabel: '10월',
+        rows: F.map(([label, v]) => ({ label, value: v[1], compare: v[0] })),
+      }],
+      'table': ['spark-table-metrics', false, {
+        headers: ['강의', '6-11월 결제 건수', '11월'], digits: 0,
+        rows: D.courses.rows.map((r) => ({ label: r.label, values: r.values, target: r.target, better: 'up', unit: '건', digits: 0 })),
+      }],
+    };
+
+    Object.entries(pieces).forEach(([slot, [slug, hero, body]]) => {
+      const data = Object.assign({ tokens: D.tokens }, body);
+      const q = 'embed=1&bare=1&static=1&theme=' + D.theme + (hero ? '' : '&calm=1');
+      document.querySelector('[data-piece="' + slot + '"]').src =
+        '../../pieces/' + slug + '/index.html?' + q + '#data=' + encodeURIComponent(JSON.stringify(data));
+    });
+
+    // 무대 1280x720을 창에 맞춰 비율 유지로 늘림
+    const stage = document.querySelector('.stage');
+    function fit() {
+      const s = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+      stage.style.transform = 'translate(-50%, -50%) scale(' + s + ')';
+    }
+    window.addEventListener('resize', fit);
+    fit();
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "kicker": "일 불량률, 최근 30일",
+  "title": "30일 가운데 이틀, 불량률이 관리 상한을 벗어남",
+  "titleEm": "관리 상한을 벗어남",
+  "note": "가상 공장의 조립 라인. 띠는 관리 하한 0.8%에서 상한 2.4%까지, 가운데 점선은 평균 1.6%. 예시 데이터(지어낸 수치)",
+  "unit": "%",
+  "upper": 2.4,
+  "lower": 0.8,
+  "center": 1.6,
+  "upperText": "상한",
+  "lowerText": "하한",
+  "valueText": "불량률",
+  "rows": [
+    { "label": "1일", "value": 1.5 }, { "label": "2일", "value": 1.7 }, { "label": "3일", "value": 1.4 },
+    { "label": "4일", "value": 1.9 }, { "label": "5일", "value": 1.6 }, { "label": "6일", "value": 1.2 },
+    { "label": "7일", "value": 1.5 }, { "label": "8일", "value": 1.8 }, { "label": "9일", "value": 2.0 },
+    { "label": "10일", "value": 1.6 }, { "label": "11일", "value": 1.3 }, { "label": "12일", "value": 1.1 },
+    { "label": "13일", "value": 1.5 }, { "label": "14일", "value": 1.7 }, { "label": "15일", "value": 1.9 },
+    { "label": "16일", "value": 1.6 }, { "label": "17일", "value": 1.8 }, { "label": "18일", "value": 2.2 },
+    { "label": "19일", "value": 4.1 }, { "label": "20일", "value": 2.1 }, { "label": "21일", "value": 1.7 },
+    { "label": "22일", "value": 1.4 }, { "label": "23일", "value": 1.6 }, { "label": "24일", "value": 1.9 },
+    { "label": "25일", "value": 2.2 }, { "label": "26일", "value": 2.8 }, { "label": "27일", "value": 1.8 },
+    { "label": "28일", "value": 1.5 }, { "label": "29일", "value": 1.3 }, { "label": "30일", "value": 1.6 }
+  ]
+}

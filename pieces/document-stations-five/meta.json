@@ -1,0 +1,33 @@
+{
+  "slug": "document-stations-five",
+  "family": "infographic",
+  "kind": "document through stations",
+  "ko": "문서가 지나는 자리",
+  "en": "Document through five stations",
+  "oneLiner": "열람 신청서에 접수인과 서명이 쌓여 최종 승인을 받는 과정을 보여 줌",
+  "answers": [
+    "과정·구조",
+    "흐름"
+  ],
+  "expression": [
+    "누적 표식",
+    "접힌 문서",
+    "승인 인장"
+  ],
+  "dataShape": "{title,titleAccent,kicker,note,document,stages:[{label,mark}] 4–6개}",
+  "useWhen": "같은 문서에 처리 흔적이 쌓이는 경로를 설명할 때",
+  "avoid": "서로 다른 문서를 나란히 비교할 때",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "question": "과정·구조/흐름",
+  "shape": "steps",
+  "focus_device": "마지막 체크 표시 문서",
+  "track": "deck",
+  "themes": []
+}

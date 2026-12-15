@@ -1,0 +1,25 @@
+{
+  "slug": "deck-proposal",
+  "kind": "deck",
+  "route": "proposal",
+  "ko": "제안 덱: 유통사 문의 응대 자동화",
+  "en": "Proposal deck: customer inquiry automation for a retailer",
+  "oneLiner": "가상 컨설팅사가 가상 생활용품 유통사에 배송 조회와 주문 변경 문의를 자동 응답으로 넘기자고 제안하는 7장 덱. 표지, 문제, 전후 비교, 작동 방식, 일정, 근거 사례, 결정 요청 순서로 장마다 그림 1개와 결론 1줄을 둠.",
+  "theme": "fintech",
+  "uses": {
+    "pieces": [
+      "block-split-two",
+      "histogram-threshold-tail",
+      "before-after-steps",
+      "architecture-components",
+      "timeline-intervals",
+      "bar-columns-period",
+      "compare-weighted-scores"
+    ],
+    "layouts": [
+      "note-left-hero-right",
+      "hero-left-note-right"
+    ],
+    "recipes": []
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "slug": "schedule-and-status",
+  "ko": "일정과 항목별 진척",
+  "en": "Schedule and status",
+  "oneLiner": "위에 담당별 일정과 오늘 위치를 길게 두고 아래 두 칸에 지금 구간의 항목별 진척과 구성을 보이는 한 장.",
+  "says": "일정은 여기까지 왔고, 항목별 진척은 이럼",
+  "layout": "dash-timeline-detail",
+  "steps": [
+    {
+      "slot": "hero",
+      "piece": "gantt-lanes",
+      "role": "주인공",
+      "note": "레인 3-4개. 칸 높이가 낮아 마일스톤은 비우고 마감은 막대 글에 넣음. range 칸에 구간 이름과 아래 두 칸의 측정 항목. 강조색은 아래 가장 늦은 항목 한 곳에만 두므로 오늘 선은 tokens로 글자색"
+    },
+    {
+      "slot": "detail-1",
+      "piece": "bar-single-accent",
+      "role": "보조",
+      "note": "항목별 진척률. 가장 늦은 항목에 focus"
+    },
+    {
+      "slot": "detail-2",
+      "piece": "stacked-bar-100",
+      "role": "보조",
+      "note": "같은 항목의 상태 구성비. 강조 구간은 tokens로 글자색 계열로 낮춤. range 칸에 구간 순서를 글로 적음"
+    }
+  ],
+  "useWhen": "진행 중인 프로젝트의 일정 위치와 항목별 진척을 한 장으로 보고할 때 고름.",
+  "avoid": "선후 의존 화살표가 요점이거나 아래 두 칸이 지금 구간과 묶이지 않으면 쓰지 않음."
+}

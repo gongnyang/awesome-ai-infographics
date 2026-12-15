@@ -1,0 +1,35 @@
+{
+  "id": "P134",
+  "slug": "unit-incident-dots",
+  "track": "unit",
+  "family": "chart",
+  "kind": "연표형 타임라인",
+  "ko": "시간축 위 사건 점 하나 = 1건",
+  "en": "Incident dots stacked on a weekly timeline",
+  "oneLiner": "사건 하나를 점 하나로 주마다 쌓고 등급을 채움·옅음·고리로 나눠 점이 몰린 주를 칠한다.",
+  "answers": [
+    "일정",
+    "분포"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "주석",
+    "차례 등장"
+  ],
+  "dataShape": "{title, kicker, note, unit, key, grades:[3개], months:[{label, weeks}], focusNote, weeks:[[등급별 건수]] 주 수만큼}, 사건 200건 안쪽",
+  "useWhen": "한 분기·한 해 사건이 언제 몰렸는지와 등급을 같이 보일 때",
+  "avoid": "사건이 수백 건을 넘을 때, 추이 선이 필요할 때",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "question": "일정,분포",
+  "shape": "time-series",
+  "focus_device": "점이 몰린 주",
+  "domain": "risk",
+  "themes": []
+}

@@ -1,0 +1,20 @@
+{
+  "slug": "sunburst-levels",
+  "family": "chart",
+  "kind": "선버스트",
+  "ko": "2-3단 고리",
+  "en": "Two- or three-level sunburst with one outer slice widened into the focus face",
+  "oneLiner": "안쪽 고리부터 묶음·화면·기능을 각도로 나눈 2-3단 선버스트. 결론 기능(바깥 고리 한 조각)을 3시 방향으로 돌려 놓고 그 조각을 판 오른쪽 끝까지 넓힌 강조 면 안에 값과 이름·경로를, 그 조각이 든 묶음·화면은 옅은 강조 면으로, 나머지 조각은 칸 안에 이름(바깥 고리는 이름과 값)을 넣음",
+  "question": ["위계", "구성"],
+  "shape": "tree",
+  "answers": ["위계", "구성"],
+  "expression": ["한 곳 강조", "직접 라벨", "표식 안 숫자", "경로 옅은 강조"],
+  "dataShape": "{kicker, title, titleEm, note, unit, focus, sub, rows: [{group, screen, label, value}]} 1-20행(21행부터 잘림), value는 0 이상(0은 그리지 않음). screen이 한 행이라도 있으면 3단(묶음 → 화면 → 기능), 없으면 2단(묶음 → 기능). 같은 경로는 값을 더함. 고리마다 큰 순서. focus는 기능 이름|0부터 번호(묶음·화면·값 큰 순서로 정렬한 뒤)|max|min, 없으면 최댓값. sub: 강조 숫자 위 근거 글(없으면 「묶음 › 화면 · 전체의 n%」). 칸에 안 들어가는 이름은 생략하고 마우스를 올리면 경로와 값",
+  "useWhen": "2-3단 위계에서 바깥 고리 잎 하나가 전체에서 차지하는 몫과 그 잎이 어느 갈래에 들었는지가 함께 결론일 때(잎 20개 이하)",
+  "avoid": "비중 비교 자체가 요점이면 treemap-nested, 위계가 한 단이면 donut-one-slice·treemap-flat, 잎이 21개 이상이거나 비슷한 크기 잎끼리 비교해야 할 때",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": { "type": "original", "from": "" },
+  "license": "MIT",
+  "credits": []
+}

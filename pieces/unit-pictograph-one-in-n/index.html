@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 도구를 일과에 들인 직원은 소수</title>
+<style>
+:root{--bg:#F1F2F4;--ink:#121316;--muted:#5F636C;--accent:#EE3F22;--surface:color-mix(in srgb,var(--ink) 18%,var(--bg));--line:2px;--font:"Pretendard","Pretendard Variable","Noto Sans CJK KR",sans-serif}
+*{box-sizing:border-box}body{margin:0;display:grid;place-items:center;height:100dvh;background:var(--bg);font-family:var(--font)}
+.stage{width:min(100vw,177.77778dvh);aspect-ratio:16/9} [data-embed] .stage{width:100vw;height:100dvh;aspect-ratio:auto}
+svg{display:block;width:100%;height:100%;font-family:var(--font);letter-spacing:-.045em}
+@media(prefers-reduced-motion:no-preference){html:not([data-static]) .arrive{animation:appear .34s both;animation-delay:var(--delay)}}
+@keyframes appear{from{opacity:0}to{opacity:1}}
+</style>
+<script data-tokens-override>
+/* #data= 안의 tokens 객체({"--accent":"#..."})를 :root에 덮어씀. 조합·예시가 조각 색을 한 체계로 맞출 때 씀 */
+(function(){function apply(){try{var m=location.hash.match(/(?:^#|&)data=([^&]*)/);if(!m)return;var d=JSON.parse(decodeURIComponent(m[1]));var t=d&&d.tokens;if(!t||typeof t!=="object")return;var s=document.documentElement.style;Object.keys(t).forEach(function(k){if(/^--[a-z0-9-]+$/.test(k))s.setProperty(k,String(t[k]));});}catch(e){}}apply();addEventListener("hashchange",apply);})();
+</script>
+</head><body><main class="stage"><svg role="img"></svg></main>
+<script type="application/json" id="data">
+{
+  "kicker": "사람   /   직원의 AI 도구 이용",
+  "title": "AI 도구를 일과에 들인 직원은 소수",
+  "note": "가상 사내 설문 · 최근 한 달간 업무용 AI 도구 이용 빈도",
+  "total": 10,
+  "value": 3,
+  "focusLabel": "매일 이용",
+  "baseLabel": "응답 직원"
+}
+</script>
+<script>
+(() => {
+  const root = document.documentElement;
+  const query = new URLSearchParams(location.search);
+  for (const key of ['embed','bare','static']) root.toggleAttribute('data-'+key, query.get(key)==='1');
+  const svg = document.querySelector('svg');
+  const defaults = JSON.parse(document.querySelector('#data').textContent);
+  const ink='var(--ink)', muted='var(--muted)', accent='var(--accent)', grey='var(--surface)', bg='var(--bg)';
+  function element(tag,attrs,container=svg){
+    const node=document.createElementNS('http://www.w3.org/2000/svg',tag);
+    for(const [key,value] of Object.entries(attrs)) node.setAttribute(key,value);
+    container.append(node);
+    return node;
+  }
+  function label(x,y,value,size,weight=600,color=ink,anchor='start',maxWidth=Infinity){
+    const node=element('text',{x,y,'font-size':size,'font-weight':weight,fill:color,'text-anchor':anchor});
+    node.textContent=value;
+    if(node.getComputedTextLength()>maxWidth){
+      node.setAttribute('textLength',maxWidth);
+      node.setAttribute('lengthAdjust','spacingAndGlyphs');
+    }
+    return node;
+  }
+  function draw(){
+    let d=defaults;
+    try { const encoded=location.hash.match(/(?:^#|&)data=([^&]*)/);
+      if(encoded) d={...defaults,...JSON.parse(decodeURIComponent(encoded[1]))};
+    } catch {}
+    const embed=root.hasAttribute('data-embed'), bare=root.hasAttribute('data-bare');
+    const box=svg.getBoundingClientRect();
+    if(!box.width || !box.height) return;
+    const w=embed?Math.min(1280,Math.max(box.width,640)):1280;
+    const h=embed?box.height*w/box.width:720;
+    const narrow=w<900, pad=narrow?26:56;
+    const yStart=bare?pad:(narrow?94:146), bottom=h-(bare?pad:narrow?44:68);
+    const height=bottom-yStart, width=w-2*pad;
+    svg.replaceChildren(); svg.setAttribute('viewBox',[0,0,w,h].join(' '));
+    svg.setAttribute('aria-label',d.title);
+    document.title=d.title;
+    if(!bare){
+      label(pad,narrow?28:44,d.kicker,narrow?18:16,650,muted,'start',width);
+      label(pad,narrow?72:110,d.title,narrow?32:50,850,ink,'start',width);
+      label(pad,h-(narrow?12:21),d.note,narrow?18:14,500,muted,'start',width);
+    }
+    
+    const cols=narrow && w/h<1.65?5:10, rows=Math.max(1,Math.ceil(d.total/cols));
+    const pitch=width/cols, band=height/rows;
+    const figureW=Math.min(pitch*.92,(band-(rows>1?38:60))/2.95);
+    const figureH=figureW*2.95;
+    for(let i=0;i<d.total;i++){
+      const cx=pad+(i%cols+.5)*pitch;
+      const foot=bottom-(rows-1-Math.floor(i/cols))*band;
+      const g=element('g',{transform:'translate('+(cx-figureW/2)+' '+(foot-figureH)+') scale('+figureW/100+')',fill:i<d.value?accent:grey});
+      element('circle',{cx:50,cy:24,r:24},g);
+      element('path',{d:'M33 54H67Q90 54 94 79L100 153Q101 164 91 165Q81 166 80 155L74 99V281Q74 295 61 295Q50 295 51 281V183H47V281Q48 295 36 295Q24 295 24 281V99L18 155Q17 166 8 165Q-1 164 0 153L6 79Q9 54 33 54Z'},g);
+    }
+    const count=Math.max(0,Math.min(cols,d.total,d.value));
+    const span=count>0?(count-1)*pitch:0;
+    const firstX=pad+pitch/2;
+    const headY=bottom-(rows-1)*band-figureH;
+    const unit=figureW/100;
+    if(count>1){
+      element('rect',{x:firstX,y:headY+80*unit,width:span,height:81*unit,fill:accent});
+    }
+    const center=firstX+span/2;
+    const single=count<=1;
+    label(center,headY+(single?141:156)*unit,d.value,(single?64:70)*unit,900,count?bg:ink,'middle',single?figureW*.49:span);
+    label(center,headY+(single?-9:100)*unit,d.focusLabel,single?18:22*unit,700,single?ink:bg,'middle',single?pitch:span);
+    const endY=bottom-figureH-8;
+    label(w-pad,endY,d.baseLabel+'  /'+d.total,narrow?22:24,650,muted,'end',width*.45);
+  }
+  draw();
+  new ResizeObserver(draw).observe(svg);
+  addEventListener('resize',draw); addEventListener('hashchange',draw);
+})();
+</script></body></html>

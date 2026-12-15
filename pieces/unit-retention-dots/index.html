@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>둘째 주와 넷째 주 사이에 가장 많이 빠진 수강생</title>
+<style>
+:root{--bg:#F1F2F4;--ink:#121316;--muted:#5F636C;--accent:#EE3F22;--accent-2:#2448F5;--surface:color-mix(in srgb,var(--ink) 18%,var(--bg));--line:2px;--font:"Pretendard","Pretendard Variable","Noto Sans CJK KR",system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;display:grid;place-items:center;height:100dvh;background:var(--bg);font-family:var(--font)}
+.stage{width:min(100vw,177.77778dvh);aspect-ratio:16/9} [data-embed] .stage{width:100vw;height:100dvh;aspect-ratio:auto}
+svg{display:block;width:100%;height:100%;font-family:var(--font);letter-spacing:-.04em}
+@media(prefers-reduced-motion:no-preference){html:not([data-static]) .arrive{animation:fade .4s both;animation-delay:var(--delay)}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+</style>
+<script data-tokens-override>
+/* #data= 안의 tokens 객체({"--accent":"#..."})를 :root에 덮어씀. 조합·예시가 조각 색을 한 체계로 맞출 때 씀 */
+(function(){function apply(){try{var m=location.hash.match(/(?:^#|&)data=([^&]*)/);if(!m)return;var d=JSON.parse(decodeURIComponent(m[1]));var t=d&&d.tokens;if(!t||typeof t!=="object")return;var s=document.documentElement.style;Object.keys(t).forEach(function(k){if(/^--[a-z0-9-]+$/.test(k))s.setProperty(k,String(t[k]));});}catch(e){}}apply();addEventListener("hashchange",apply);})();
+</script>
+</head><body><main class="stage"><svg role="img"></svg></main>
+<script type="application/json" id="data">
+{
+  "kicker": "교육   /   한 기수 100명의 주차별 남은 인원",
+  "title": "둘째 주와 넷째 주 사이에 가장 많이 빠진 수강생",
+  "note": "가상 온라인 과정 · 등록 100명 기준, 각 주차에 남아 있는 수강생 수",
+  "steps": [
+    {"label": "등록", "value": 100},
+    {"label": "1주차", "value": 91},
+    {"label": "2주차", "value": 80},
+    {"label": "4주차", "value": 49},
+    {"label": "8주차", "value": 41}
+  ],
+  "unit": "명",
+  "focusLabel": "이탈",
+  "keepLabel": "남은 수강생",
+  "leftLabel": "빠진 수강생",
+  "key": "점 하나 = 1명"
+}
+</script>
+<script>
+(() => {
+  const root = document.documentElement;
+  const query = new URLSearchParams(location.search);
+  for (const key of ['embed','bare','static']) root.toggleAttribute('data-'+key, query.get(key)==='1');
+  const svg = document.querySelector('svg');
+  const defaults = JSON.parse(document.querySelector('#data').textContent);
+  const ink='var(--ink)', muted='var(--muted)', accent='var(--accent)', bg='var(--bg)';
+  const keepFill='color-mix(in srgb,var(--ink) 40%,var(--bg))';
+  const faceTint='color-mix(in srgb,var(--accent) 14%,var(--bg))';
+  const ringSoft='color-mix(in srgb,var(--ink) 34%,var(--bg))';
+  function element(tag,attrs,container=svg){
+    const node=document.createElementNS('http://www.w3.org/2000/svg',tag);
+    for(const [key,value] of Object.entries(attrs)) node.setAttribute(key,value);
+    container.append(node);
+    return node;
+  }
+  function label(x,y,value,size,weight=600,color=ink,anchor='start',maxWidth=Infinity,container=svg){
+    const node=element('text',{x,y,'font-size':size,'font-weight':weight,fill:color,'text-anchor':anchor},container);
+    node.textContent=value;
+    if(node.getComputedTextLength()>maxWidth){
+      node.setAttribute('textLength',maxWidth);
+      node.setAttribute('lengthAdjust','spacingAndGlyphs');
+    }
+    return node;
+  }
+  function draw(){
+    let d=defaults;
+    try { const encoded=location.hash.match(/(?:^#|&)data=([^&]*)/);
+      if(encoded) d={...defaults,...JSON.parse(decodeURIComponent(encoded[1]))};
+    } catch {}
+    const embed=root.hasAttribute('data-embed'), bare=root.hasAttribute('data-bare');
+    const w=embed?Math.min(1280,Math.max(innerWidth,640)):1280;
+    const h=embed?innerHeight*w/innerWidth:720;
+    const narrow=w<900, pad=narrow?26:56;
+    const yStart=bare?pad:(narrow?94:146), bottom=h-(bare?pad:narrow?44:68);
+    const width=w-2*pad;
+    svg.replaceChildren(); svg.setAttribute('viewBox',[0,0,w,h].join(' '));
+    svg.setAttribute('aria-label',d.title);
+    document.title=d.title;
+    if(!bare){
+      label(pad,narrow?28:44,d.kicker,narrow?18:16,650,muted,'start',width);
+      label(pad,narrow?72:110,d.title,narrow?32:50,850,ink,'start',width);
+      label(pad,h-(narrow?12:21),d.note,narrow?18:14,500,muted,'start',width);
+    }
+
+    const steps=(d.steps||[]).map(s=>({label:s.label,value:Math.max(0,s.value|0)}));
+    if(steps.length<2) return;
+    const n=steps.length, gaps=n-1;
+    const maxV=Math.max(...steps.map(s=>s.value));
+    /* 가장 많이 빠진 구간 */
+    let focus=1;
+    for(let i=1;i<n;i++) if(steps[i-1].value-steps[i].value>steps[focus-1].value-steps[focus].value) focus=i;
+
+    const keyH=narrow?30:36, countH=narrow?30:34, nameH=narrow?32:40;
+    const gridBottom=bottom-nameH;
+    const availH=gridBottom-(yStart+keyH+countH);
+    /* 한 열 폭(점 개수) k: 열 n개 + 틈 n-1개가 모두 k칸 폭. 점이 가장 커지는 k */
+    let k=5, p=0;
+    for(let kk=3;kk<=10;kk++){
+      const pp=Math.min(width/((n+gaps)*kk+(n+gaps-1)*.6), availH/Math.ceil(maxV/kk));
+      if(pp>p){p=pp;k=kk;}
+    }
+    const block=k*p;
+    const margin=Math.min(2.2*p,(width-(n+gaps)*block)/(n+gaps-1));
+    const used=(n+gaps)*block+(n+gaps-1)*margin;
+    const x0=pad+(width-used)/2;
+    const colX=i=>x0+i*2*(block+margin);
+    const gapX=i=>colX(i-1)+block+margin;           /* i-1열과 i열 사이 */
+    const cell=(x,j)=>({cx:x+(j%k+.5)*p, cy:gridBottom-(Math.floor(j/k)+.5)*p});
+
+    /* 빠진 사람: 앞 열에서 사라진 자리 그대로 틈으로 밀려난 빈 고리 */
+    for(let i=1;i<n;i++){
+      const hot=i===focus, from=steps[i].value, to=steps[i-1].value;
+      if(to<=from) continue;
+      const gx=gapX(i);
+      if(hot){
+        const rTop=Math.floor((to-1)/k), rBot=Math.floor(from/k);
+        const face=element('rect',{x:gx-p*.28,y:gridBottom-(rTop+1)*p-p*.28,width:block+p*.56,height:(rTop-rBot+1)*p+p*.56,
+          rx:p*.7,fill:faceTint});
+        face.classList.add('arrive'); face.style.setProperty('--delay',(.25+i*.18)+'s');
+      }
+      for(let j=from;j<to;j++){
+        const {cx,cy}=cell(gx,j);
+        const sw=hot?Math.max(2,p*.16):Math.max(1.4,p*.09);
+        const ring=element('circle',{cx,cy,r:p*.42-sw/2,fill:hot?faceTint:'none',stroke:hot?accent:ringSoft,'stroke-width':sw});
+        ring.classList.add('arrive'); ring.style.setProperty('--delay',(.3+i*.18+(j-from)*.006)+'s');
+      }
+    }
+    /* 남은 사람: 채운 점 */
+    steps.forEach((s,i)=>{
+      const cxl=colX(i);
+      for(let j=0;j<s.value;j++){
+        const {cx,cy}=cell(cxl,j);
+        const dot=element('circle',{cx,cy,r:p*.42,fill:keepFill});
+        dot.classList.add('arrive'); dot.style.setProperty('--delay',(i*.18)+'s');
+      }
+      /* 열 이름(아래), 남은 수(맨 위 점 옆) */
+      label(cxl+block/2,gridBottom+(narrow?24:30),s.label,narrow?18:18,i===focus?850:650,i===focus?ink:muted,'middle',block+margin*1.6);
+      const topRow=Math.max(0,Math.ceil(s.value/k)-1);
+      const ty=gridBottom-(topRow+1)*p-(narrow?8:10);
+      const t=label(cxl,ty,`${s.value}${d.unit}`,narrow?18:20,800,i===focus?ink:'color-mix(in srgb,var(--ink) 75%,var(--bg))','start',block+margin);
+      t.classList.add('arrive'); t.style.setProperty('--delay',(i*.18+.1)+'s');
+    });
+
+    /* 결론 숫자: 가장 많이 빠진 고리 무리 면 안 */
+    {
+      const from=steps[focus].value, to=steps[focus-1].value, drop=to-from;
+      if(drop>0){
+        const gx=gapX(focus);
+        const fullLo=Math.ceil(from/k), fullHi=Math.floor(to/k)-1;
+        const lo=fullHi>=fullLo?fullLo:Math.floor(from/k), hi=fullHi>=fullLo?fullHi:Math.floor((to-1)/k);
+        const cy=gridBottom-((lo+hi+1)/2)*p, faceH=(hi-lo+1)*p;
+        const grp=element('g',{});
+        grp.classList.add('arrive'); grp.style.setProperty('--delay',(.5+focus*.18)+'s');
+        let size=Math.min(narrow?44:60,faceH*.5);
+        const num=label(gx+block/2,0,`${drop}${d.unit}`,size,900,ink,'middle',Infinity,grp);
+        while(num.getComputedTextLength()>block*.98 && size>18){size-=1;num.setAttribute('font-size',size);}
+        const capSize=Math.max(18,Math.min(22,size*.38));
+        const both=size*.74+capSize*1.25;
+        num.setAttribute('y',cy-both/2+size*.74);
+        const cap=label(gx+block/2,cy-both/2+size*.74+capSize*1.25,d.focusLabel,capSize,800,ink,'middle',block,grp);
+        /* 글자 둘레를 무리 바탕색으로 두껍게 칠해 고리 위에서도 읽히게 함 */
+        for(const [node,sz] of [[num,size],[cap,capSize]]){
+          node.setAttribute('paint-order','stroke'); node.setAttribute('stroke',faceTint);
+          node.setAttribute('stroke-width',Math.max(6,sz*.42)); node.setAttribute('stroke-linejoin','round');
+        }
+      }
+    }
+
+    /* 범례: 오른쪽 위 */
+    const ky=yStart+(narrow?18:20), fs=narrow?18:16, rr=narrow?7:7.5;
+    let kx=w-pad;
+    const kt=label(kx,ky,d.key,fs,600,muted,'end');
+    kx-=kt.getComputedTextLength()+(narrow?16:26);
+    if(!narrow||w>=760){
+      for(const [text,kind] of [[d.leftLabel,'ring'],[d.keepLabel,'dot']]){
+        const t=label(kx,ky,text,fs,600,muted,'end');
+        kx-=t.getComputedTextLength()+rr+8;
+        if(kind==='dot') element('circle',{cx:kx,cy:ky-fs*.33,r:rr,fill:keepFill});
+        else element('circle',{cx:kx,cy:ky-fs*.33,r:rr-1.2,fill:'none',stroke:accent,'stroke-width':2.4});
+        kx-=rr+(narrow?16:24);
+      }
+    }
+  }
+  draw();
+  addEventListener('resize',draw); addEventListener('hashchange',draw);
+})();
+</script></body></html>

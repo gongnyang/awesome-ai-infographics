@@ -1,0 +1,21 @@
+{
+  "kicker": "학습 곡선: 표본 수에 따른 정확도, 검증 점수는 5번 나눠 잰 평균",
+  "title": "표본을 4,000개까지 늘려도 학습·검증 점수 사이 틈이 크게 남음",
+  "titleEm": "학습·검증 점수 사이 틈이 크게 남음",
+  "note": "띠는 5번 잰 점수의 ±1 표준편차. 틈이 크면 모형이 학습 데이터에 지나치게 맞춰졌다는 신호. 예시 데이터(지어낸 점수)",
+  "unit": "%",
+  "xName": "학습에 쓴 표본 수",
+  "trainName": "학습 점수",
+  "trainTag": "train score",
+  "valName": "검증 점수",
+  "valTag": "validation score",
+  "gapName": "남은 틈",
+  "rows": [
+    {"n": 500, "train": 99.2, "trainSd": 0.5, "val": 66.0, "valSd": 4.8},
+    {"n": 1200, "train": 98.6, "trainSd": 0.5, "val": 72.4, "valSd": 4.0},
+    {"n": 1900, "train": 98.3, "trainSd": 0.4, "val": 76.1, "valSd": 3.3},
+    {"n": 2600, "train": 98.1, "trainSd": 0.4, "val": 78.6, "valSd": 2.8},
+    {"n": 3300, "train": 97.9, "trainSd": 0.3, "val": 80.5, "valSd": 2.4},
+    {"n": 4000, "train": 97.8, "trainSd": 0.3, "val": 81.8, "valSd": 2.1}
+  ]
+}

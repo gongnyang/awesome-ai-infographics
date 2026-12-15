@@ -1,0 +1,38 @@
+{
+  "slug": "confusion-matrix-counts",
+  "family": "chart",
+  "kind": "혼동 행렬(2×2)",
+  "ko": "혼동 행렬 칸마다 건수, 놓친 칸 강조, 정밀도·재현율 곁들임",
+  "en": "2x2 confusion matrix with counts, one widened error cell and precision/recall bars attached to the row and column they divide",
+  "oneLiner": "실제 정답(행) × 모델 예측(열) 2×2 칸에 건수를 넣고, 강조할 칸(기본 놓친 칸 FN)이 든 행과 열을 넓혀 그 칸을 강조 면으로 칠한 뒤 건수를 넣는 혼동 행렬. 재현율은 실제 양성 행 끝에, 정밀도는 양성 예측 열 아래에 비율 막대로 붙어 어느 줄로 나누는지가 자리로 보임",
+  "question": "구성,개념 비교",
+  "shape": "matrix",
+  "answers": [
+    "구성",
+    "개념 비교"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "칸 안 값",
+    "한글 풀이 + 영어 꼬리표",
+    "계산값 곁들임"
+  ],
+  "dataShape": "{kicker, title, titleEm, note, unit, classes: [양성 이름, 음성 이름], counts: {tp, fn, fp, tn} (0 이상 수), focus: 'tp'|'fn'|'fp'|'tn'(기본 'fn'), names: {tp, fn, fp, tn}(선택, 칸 이름 한글 풀이. 기본 맞게 잡음·놓침·헛경보·맞게 넘김)} 재현율 = tp ÷ (tp + fn), 정밀도 = tp ÷ (tp + fp)는 그림이 계산. 건수가 없거나 음수면 빈 상태",
+  "useWhen": "분류 모델이 어느 쪽으로 틀리는지와 그 틀림이 정밀도·재현율 중 무엇을 깎는지를 머신러닝을 처음 배우는 사람에게 보일 때",
+  "avoid": "부류가 3개 이상인 다중 분류(heatmap-category-matrix), 임계값을 바꿔 가며 비교할 때(roc-pr-curves), 정확도 하나만 말할 때",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ]
+}

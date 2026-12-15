@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>두 지표의 관계와 벗어난 곳 · relation-scatter-outliers</title>
+<style>
+  :root {
+    --bg: #F6F9FC;
+    --ink: #0A2540;
+    --muted: #5E6E84;
+    --accent: #111111;
+    --line: 1px;
+    --font: "Pretendard", "Pretendard Variable", system-ui, sans-serif;
+    --pad: 48px;
+    --gap: 24px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; overflow: hidden; background: var(--bg); }
+  body { font-family: var(--font); color: var(--ink); -webkit-font-smoothing: antialiased; }
+
+  /* stage: 1280x720 무대, 창에 비율 유지로 맞춤 */
+  .stage {
+    position: absolute; left: 50%; top: 50%;
+    width: 1280px; height: 720px;
+    transform: translate(-50%, -50%); transform-origin: 50% 50%;
+    background: var(--bg);
+  }
+
+  /* layout: layouts/hero-top-three-below 의 grid 정의 그대로 */
+  .stage {
+    display: grid; padding: var(--pad); gap: var(--gap);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: 56px minmax(0, 2fr) minmax(0, 1fr) 20px;
+    grid-template-areas:
+      "title title title"
+      "hero hero hero"
+      "support-1 support-2 support-3"
+      "foot foot foot";
+  }
+  [data-slot] { min-width: 0; min-height: 0; }
+  [data-slot="title"] { grid-area: title; }
+  [data-slot="hero"] { grid-area: hero; }
+  [data-slot="support-1"] { grid-area: support-1; }
+  [data-slot="support-2"] { grid-area: support-2; }
+  [data-slot="support-3"] { grid-area: support-3; }
+  [data-slot="foot"] { grid-area: foot; }
+
+  /* recipe: 칸 안 내용 */
+  [data-slot="title"] { display: flex; align-items: flex-end; }
+  [data-slot="title"] h1 { font-size: 32px; font-weight: 700; line-height: 1.25; letter-spacing: -0.02em; word-break: keep-all; }
+  [data-slot="foot"] { display: flex; align-items: center; }
+  [data-slot="foot"] p { font-size: 14px; line-height: 20px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .frame { display: flex; flex-direction: column; gap: 6px; }
+  .frame .cap { flex: none; font-size: 14px; line-height: 18px; font-weight: 600; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .frame iframe { display: block; flex: 1 1 auto; min-height: 0; width: 100%; height: 100%; border: 0; border-radius: 8px; background: var(--bg); }
+
+</style>
+</head>
+<body>
+<main class="stage" data-layout="hero-top-three-below" data-recipe="relation-scatter-outliers">
+  <div data-slot="title"><h1>처리량이 많을수록 건당 비용이 낮아지는 흐름에서 김해센터만 크게 벗어남</h1></div>
+  <div data-slot="hero" class="frame"><p class="cap">센터 24곳의 하루 처리량과 건당 처리비</p><iframe data-piece="scatter-trend-outliers" title="센터별 처리량과 건당 처리비 산점도, 추세에서 벗어난 김해" loading="lazy"></iframe></div>
+  <div data-slot="support-1" class="frame"><p class="cap">김해 건당 처리비, 월별</p><iframe data-piece="sparkline-strip" title="김해센터 건당 처리비 월별 추이" loading="lazy"></iframe></div>
+  <div data-slot="support-2" class="frame"><p class="cap">739원 구성: 정규 인력, 임시 인력, 설비·기타</p><iframe data-piece="segmented-share-bar" title="김해센터 건당 처리비 구성" loading="lazy"></iframe></div>
+  <div data-slot="support-3" class="frame"><p class="cap">김해 자동 분류기 가동률</p><iframe data-piece="gauge-arc-target" title="김해센터 자동 분류기 가동률과 목표" loading="lazy"></iframe></div>
+  <div data-slot="foot"><p>단위: 하루 처리량 천 건, 건당 처리비 원(2026년 11월). 가상 물류 회사 센터 24곳 예시 데이터(지어낸 수치).</p></div>
+</main>
+<script type="application/json" id="data">
+{
+  "theme": "fintech",
+  "tokens": {
+    "--bg": "#F6F9FC",
+    "--ink": "#0A2540",
+    "--muted": "#5E6E84",
+    "--accent": "#111111",
+    "--accent-2": "#111111"
+  },
+  "slots": {
+    "hero": {
+      "piece": "scatter-trend-outliers",
+      "data": {
+        "unit": "원",
+        "xLabel": "하루 처리량(천 건)",
+        "yLabel": "건당 처리비(원)",
+        "focus": "김해",
+        "diffText": "추세 대비",
+        "rows": [
+          {
+            "label": "평택",
+            "x": 52,
+            "y": 372
+          },
+          {
+            "label": "이천",
+            "x": 48,
+            "y": 401
+          },
+          {
+            "label": "용인",
+            "x": 45,
+            "y": 418
+          },
+          {
+            "label": "안성",
+            "x": 43,
+            "y": 452
+          },
+          {
+            "label": "김포",
+            "x": 41,
+            "y": 430
+          },
+          {
+            "label": "인천",
+            "x": 39,
+            "y": 466
+          },
+          {
+            "label": "부천",
+            "x": 37,
+            "y": 470
+          },
+          {
+            "label": "화성",
+            "x": 36,
+            "y": 489
+          },
+          {
+            "label": "김해",
+            "x": 34,
+            "y": 739
+          },
+          {
+            "label": "양산",
+            "x": 33,
+            "y": 521
+          },
+          {
+            "label": "대구",
+            "x": 31,
+            "y": 540
+          },
+          {
+            "label": "칠곡",
+            "x": 30,
+            "y": 532
+          },
+          {
+            "label": "청주",
+            "x": 29,
+            "y": 560
+          },
+          {
+            "label": "천안",
+            "x": 28,
+            "y": 551
+          },
+          {
+            "label": "대전",
+            "x": 26,
+            "y": 585
+          },
+          {
+            "label": "세종",
+            "x": 25,
+            "y": 571
+          },
+          {
+            "label": "광주",
+            "x": 23,
+            "y": 612
+          },
+          {
+            "label": "전주",
+            "x": 22,
+            "y": 603
+          },
+          {
+            "label": "원주",
+            "x": 20,
+            "y": 640
+          },
+          {
+            "label": "춘천",
+            "x": 18,
+            "y": 655
+          },
+          {
+            "label": "순천",
+            "x": 16,
+            "y": 672
+          },
+          {
+            "label": "포항",
+            "x": 15,
+            "y": 690
+          },
+          {
+            "label": "강릉",
+            "x": 12,
+            "y": 712
+          },
+          {
+            "label": "제주",
+            "x": 10,
+            "y": 748
+          }
+        ]
+      }
+    },
+    "support-1": {
+      "piece": "sparkline-strip",
+      "tokens": {
+        "--accent": "#425466",
+        "--accent-2": "#7F95B8",
+        "--mark-focus": "#425466",
+        "--line-focus": "#425466",
+        "--focus-style": "solid",
+        "--focus-1": "#425466",
+        "--focus-2": "#425466",
+        "--focus-3": "#425466",
+        "--focus-4": "#425466",
+        "--focus-5": "#425466",
+        "--focus-o1": "#425466",
+        "--focus-o2": "#425466",
+        "--focus-shadow": "none",
+        "--focus-soft": "#E3E8EF"
+      },
+      "data": {
+        "unit": "원",
+        "rows": [
+          {
+            "label": "25.12",
+            "value": 505
+          },
+          {
+            "label": "26.1",
+            "value": 498
+          },
+          {
+            "label": "26.2",
+            "value": 512
+          },
+          {
+            "label": "26.3",
+            "value": 507
+          },
+          {
+            "label": "26.4",
+            "value": 520
+          },
+          {
+            "label": "26.5",
+            "value": 690
+          },
+          {
+            "label": "26.6",
+            "value": 735
+          },
+          {
+            "label": "26.7",
+            "value": 748
+          },
+          {
+            "label": "26.8",
+            "value": 752
+          },
+          {
+            "label": "26.9",
+            "value": 741
+          },
+          {
+            "label": "26.10",
+            "value": 738
+          },
+          {
+            "label": "26.11",
+            "value": 739
+          }
+        ],
+        "endLabel": "26년 11월",
+        "deltaText": "작년 12월 505원에서"
+      }
+    },
+    "support-2": {
+      "piece": "segmented-share-bar",
+      "tokens": {
+        "--accent": "#425466",
+        "--accent-2": "#7F95B8",
+        "--mark-focus": "#425466",
+        "--line-focus": "#425466",
+        "--focus-style": "solid",
+        "--focus-1": "#425466",
+        "--focus-2": "#425466",
+        "--focus-3": "#425466",
+        "--focus-4": "#425466",
+        "--focus-5": "#425466",
+        "--focus-o1": "#425466",
+        "--focus-o2": "#425466",
+        "--focus-shadow": "none",
+        "--focus-soft": "#E3E8EF"
+      },
+      "data": {
+        "unit": "원",
+        "focus": "임시 인력",
+        "rows": [
+          {
+            "label": "정규 인력",
+            "value": 286
+          },
+          {
+            "label": "임시 인력",
+            "value": 262
+          },
+          {
+            "label": "설비·기타",
+            "value": 191
+          }
+        ]
+      }
+    },
+    "support-3": {
+      "piece": "gauge-arc-target",
+      "tokens": {
+        "--accent": "#425466",
+        "--accent-2": "#7F95B8",
+        "--mark-focus": "#425466",
+        "--line-focus": "#425466",
+        "--focus-style": "solid",
+        "--focus-1": "#425466",
+        "--focus-2": "#425466",
+        "--focus-3": "#425466",
+        "--focus-4": "#425466",
+        "--focus-5": "#425466",
+        "--focus-o1": "#425466",
+        "--focus-o2": "#425466",
+        "--focus-shadow": "none",
+        "--focus-soft": "#E3E8EF"
+      },
+      "data": {
+        "unit": "%",
+        "value": 58,
+        "target": 90,
+        "label": "11월 가동률",
+        "targetLabel": "목표 90%"
+      }
+    }
+  }
+}
+</script>
+<script>
+  (() => {
+    // 칸마다 조각 주소를 데이터 블록에서 만듦: embed + bare + static + theme + #data=<JSON>.
+    // 장의 tokens를 모든 조각에 넘기고, 칸에 tokens가 있으면 그 위에 덮어 보조 조각의 강조를 가라앉힘
+    let cfg = { slots: {} };
+    try { cfg = JSON.parse(document.getElementById('data').textContent); } catch (e) { /* 빈 칸으로 둠 */ }
+    document.querySelectorAll('[data-slot] > iframe[data-piece]').forEach((f) => {
+      const slot = f.parentElement.getAttribute('data-slot');
+      const s = cfg.slots[slot];
+      if (!s) return;
+      const q = 'embed=1&bare=1&static=1&theme=' + encodeURIComponent(cfg.theme || 'fintech');
+      const tokens = Object.assign({}, cfg.tokens, s.tokens || {});
+      f.src = '../../pieces/' + s.piece + '/index.html?' + q + '#data=' + encodeURIComponent(JSON.stringify(Object.assign({ tokens: tokens }, s.data)));
+    });
+    // 무대 1280x720을 창에 맞춰 비율 유지로 늘림
+    const stage = document.querySelector('.stage');
+    function fit() {
+      const k = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+      stage.style.transform = 'translate(-50%, -50%) scale(' + k + ')';
+    }
+    window.addEventListener('resize', fit);
+    fit();
+  })();
+</script>
+</body>
+</html>

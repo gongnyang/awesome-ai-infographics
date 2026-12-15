@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>기간 경과를 따라가지 못하는 구축 진척</title>
+<style>
+:root {
+  --bg:#FFFFFF; --ink:#0D0D0F; --accent:#FFD60A; --accent-2:#1F4FD8;
+  --muted:#59595d; --surface:color-mix(in srgb,var(--ink) 7%,var(--bg)); --line:1px;
+  --font:Pretendard,"Pretendard Variable","Noto Sans CJK KR",system-ui,sans-serif;
+}
+* { box-sizing:border-box }
+html, body { margin:0; height:100%; background:var(--bg); color:var(--ink); overflow:hidden }
+body { display:grid; place-items:center; font-family:var(--font) }
+.stage { width:min(100vw,177.77778vh); aspect-ratio:16/9 }
+[data-embed] .stage { width:100vw; height:100vh; aspect-ratio:auto }
+svg { display:block; width:100%; height:100%; overflow:hidden }
+text { font-family:var(--font); letter-spacing:-.035em; font-variant-numeric:lining-nums }
+</style>
+<script data-tokens-override>
+/* #data= 안의 tokens 객체({"--accent":"#..."})를 :root에 덮어씀. 조합·예시가 조각 색을 한 체계로 맞출 때 씀 */
+(function(){function apply(){try{var m=location.hash.match(/(?:^#|&)data=([^&]*)/);if(!m)return;var d=JSON.parse(decodeURIComponent(m[1]));var t=d&&d.tokens;if(!t||typeof t!=="object")return;var s=document.documentElement.style;Object.keys(t).forEach(function(k){if(/^--[a-z0-9-]+$/.test(k))s.setProperty(k,String(t[k]));});}catch(e){}}apply();addEventListener("hashchange",apply);})();
+</script>
+</head>
+<body>
+<main class="stage"><svg role="img" aria-labelledby="heading summary"><title id="heading"></title><desc id="summary"></desc><g id="art"></g></svg></main>
+<script type="application/json" id="data">
+{
+  "kicker": "시스템 구축 사업  /  기간 경과율과 진척률",
+  "title": "기간 경과를 따라가지 못하는 구축 진척",
+  "note": "가상 구축 사업 예시 · 판 높이 전체가 사업 기간 · 파랑은 지난 기간, 노랑은 진척, 검정은 남은 기간",
+  "elapsed": { "label": "사업 기간 경과", "value": 70 },
+  "progress": { "label": "구축 진척", "value": 52 },
+  "remainLabel": "남은 사업 기간",
+  "gapLabel": "진척이 기간보다 뒤처진 폭"
+}
+</script>
+<script>
+(() => {
+  const root = document.documentElement;
+  const options = new URLSearchParams(location.search);
+  for (const key of ['embed','bare','static']) root.toggleAttribute('data-' + key, options.get(key) === '1');
+  const svg = document.querySelector('svg');
+  const art = document.querySelector('#art');
+  const defaults = JSON.parse(document.querySelector('#data').textContent);
+  function element(tag, attrs, container = art) {
+    const node = document.createElementNS(svg.namespaceURI, tag);
+    for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+    container.append(node);
+    return node;
+  }
+  function box(x, y, width, height, fill) {
+    return element('rect', {x, y, width, height, fill});
+  }
+  function lettering(x, y, content, size, weight, fill, maxWidth, anchor) {
+    const node = element('text', {x, y, 'font-size':size, 'font-weight':weight, fill});
+    if (anchor) node.setAttribute('text-anchor', anchor);
+    node.textContent = content;
+    const measured = node.getComputedTextLength();
+    if (maxWidth && measured > maxWidth) node.setAttribute('font-size', size * maxWidth / measured);
+    return node;
+  }
+  // 숫자 + 작은 % 를 한 덩어리로. 오른쪽 끝(xr)에 맞추고 윗변(yTop)에 매달림
+  function percent(xr, yTop, value, size, fill, maxWidth) {
+    const node = element('text', {x:xr, y:0, 'font-weight':900, fill, 'text-anchor':'end', 'letter-spacing':'-.05em'});
+    const digits = element('tspan', {'font-size':size}, node);
+    digits.textContent = String(value);
+    const sign = element('tspan', {'font-size':size*.42, dx:size*.03}, node);
+    sign.textContent = '%';
+    let scale = 1;
+    const measured = node.getComputedTextLength();
+    if (maxWidth && measured > maxWidth) scale = maxWidth / measured;
+    digits.setAttribute('font-size', size*scale);
+    sign.setAttribute('font-size', size*.42*scale);
+    sign.setAttribute('dx', size*.03*scale);
+    node.setAttribute('y', yTop + size*scale*.73);
+    return {node, size:size*scale};
+  }
+  function draw() {
+    const data = {...defaults};
+    try {
+      const encoded = location.hash.match(/(?:^#|&)data=([^&]*)/);
+      if (encoded) Object.assign(data, JSON.parse(decodeURIComponent(encoded[1])));
+    } catch {}
+    const embed = root.hasAttribute('data-embed');
+    const bare = root.hasAttribute('data-bare');
+    const w = embed ? Math.min(1280, Math.max(640, innerWidth)) : 1280;
+    const h = embed ? innerHeight * w / innerWidth : 720;
+    const small = w < 900;
+    const inset = small ? 24 : 44;
+    const y0 = bare ? 0 : small ? 100 : 139;
+    const end = bare ? h : h - (small ? 38 : 45);
+    const plate = end - y0;
+    svg.setAttribute('viewBox', [0, 0, w, h].join(' '));
+    art.replaceChildren();
+    document.title = document.querySelector('#heading').textContent = data.title;
+    if (!bare) {
+      lettering(inset, small ? 31 : 43, data.kicker, small ? 18 : 19, 650, 'var(--muted)', w-2*inset);
+      lettering(inset, small ? 79 : 105, data.title, small ? 35 : 53, 850, 'var(--ink)', w-2*inset);
+    }
+
+    const pad = small ? 18 : 34;
+    const lift = v => end - plate * v / 100;
+    const elapsedTop = lift(data.elapsed.value);
+    const progressTop = lift(data.progress.value);
+    const laneW = Math.round(w * .62);
+
+    // 판 전체 = 사업 기간. 아래에서 위로 시간이 흐름
+    box(0, y0, w, elapsedTop - y0, 'var(--ink)');
+    box(0, elapsedTop, w, end - elapsedTop, 'var(--accent-2)');
+    box(0, progressTop, laneW, end - progressTop, 'var(--accent)');
+
+    // 남은 기간(검정)
+    const remainH = elapsedTop - y0;
+    const remainSize = Math.min(small ? 24 : 32, remainH * .34);
+    if (remainH > 30) {
+      const midY = y0 + remainH/2 + remainSize*.36;
+      lettering(pad, midY, data.remainLabel, Math.max(18, remainSize), 750, 'var(--bg)', laneW - 2*pad);
+      lettering(w - pad, midY, (100 - data.elapsed.value) + '%', Math.max(18, remainSize*1.25), 850, 'var(--bg)', w - laneW - 2*pad, 'end');
+    }
+
+    // 뒤처진 폭(파랑 띠 중 노랑 위 구간)
+    const gapH = progressTop - elapsedTop;
+    if (gapH > 26) {
+      const gapSize = Math.min(small ? 22 : 28, gapH * .38);
+      const gy = elapsedTop + gapH/2 + gapSize*.36;
+      const label = lettering(pad, gy, data.gapLabel, Math.max(18, gapSize), 650, 'var(--bg)', laneW*.62);
+      const lx = pad + label.getComputedTextLength() + gapSize*.6;
+      lettering(lx, gy, (data.elapsed.value - data.progress.value) + '%p', Math.max(18, gapSize*1.35), 850, 'var(--bg)', laneW - lx - pad);
+    }
+
+    // 경과율: 파랑 오른쪽 기둥 윗변에 매달림
+    const colW = w - laneW;
+    const yellowH = end - progressTop;
+    const bigCap = Math.min((yellowH - (small ? 54 : 84)) / .76, small ? 260 : 330);
+    const eSize = Math.min(bigCap * .5, (end - elapsedTop) * .5);
+    const elapsedNum = percent(w - pad, elapsedTop + pad*.8, data.elapsed.value, eSize, 'var(--bg)', colW - 2*pad);
+    lettering(w - pad, elapsedTop + pad*.8 + elapsedNum.size*.73 + (small ? 30 : 44), data.elapsed.label, small ? 20 : 28, 750, 'var(--bg)', colW - 2*pad, 'end');
+
+    // 진척률: 노랑 띠 윗변 끝에 매달린 가장 큰 숫자
+    const progressNum = percent(laneW - pad, progressTop + pad*.7, data.progress.value, bigCap, 'var(--ink)', laneW*.72);
+    const labelSize = small ? 24 : 40;
+    const numBottom = progressTop + pad*.7 + progressNum.size*.74;
+    const below = end - pad*.9 - labelSize*.75 > numBottom + 8;
+    const labelRoom = below ? laneW - 2*pad : laneW - progressNum.node.getComputedTextLength() - 3*pad;
+    lettering(pad, end - pad*.9, data.progress.label, labelSize, 850, 'var(--ink)', labelRoom);
+
+    if (!bare) {
+      box(0, end, w, h-end, 'var(--bg)');
+      lettering(inset, h-14, data.note, small ? 18 : 15, 500, 'var(--muted)', w-2*inset);
+    }
+    document.querySelector('#summary').textContent = [...art.querySelectorAll('text')].map(el => el.textContent).join(' · ');
+  }
+  addEventListener('resize', draw);
+  addEventListener('hashchange', draw);
+  draw();
+})();
+</script>
+</body>
+</html>

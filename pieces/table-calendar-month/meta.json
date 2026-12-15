@@ -1,0 +1,35 @@
+{
+  "slug": "table-calendar-month",
+  "family": "chart",
+  "kind": "월간 발행 달력",
+  "ko": "월간 발행 달력",
+  "en": "Monthly editorial calendar",
+  "oneLiner": "요일과 주를 기준으로 일정을 캡슐로 놓고 마감일 칸 하나를 강조한다.",
+  "question": "일정",
+  "shape": "calendar",
+  "answers": [
+    "일정"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "시간축"
+  ],
+  "dataShape": "month(YYYY-MM), today, focus(YYYY-MM-DD), headers[일요일부터], events[{date,title,kind}]",
+  "useWhen": "편집 일정의 마감일과 전후 작업을 전달할 때",
+  "avoid": "하루의 세션 길이를 비교할 때",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ]
+}

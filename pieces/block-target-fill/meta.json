@@ -1,0 +1,35 @@
+{
+  "slug": "block-target-fill",
+  "id": "P018",
+  "ko": "목표 블록 안에 찬 달성분",
+  "en": "Target block filled to attainment",
+  "kind": "불릿",
+  "answers": [
+    "편차",
+    "단일 수치"
+  ],
+  "expression": [
+    "큰 숫자",
+    "한 곳 강조"
+  ],
+  "shape": "single",
+  "domain": "sales",
+  "focus_device": "판 폭 목표 블록 안에 차오른 노랑 달성분",
+  "number_in": "노랑 면 안에 달성률, 빈 면 안에 남은 양",
+  "dataShape": "{title,kicker,note,unit,target:{label,value},actual:{label,value},remainLabel} · 값 1개와 목표 1개, 양수",
+  "oneLiner": "판 폭 전체를 목표로 두고 실적만큼 노랑으로 채워 달성률과 남은 양을 한 블록에서 읽게 한다.",
+  "useWhen": "값 하나가 목표에 얼마나 다가섰는지와 남은 양을 한 장에 보일 때",
+  "avoid": "기간 경과와 같이 보려면 block-progress-cover. 항목이 여럿이면 block-columns-share",
+  "track": "block",
+  "family": "chart",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "question": "편차,단일 수치",
+  "themes": []
+}

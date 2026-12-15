@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>방문 경로와 신청 전환</title>
+<style>
+  :root { --bg: #111111; --ink: #FFFFFF; --muted: #E3E8EF; --font: Pretendard, system-ui, sans-serif; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); color: var(--ink); font-family: var(--font); }
+  .stage { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    width: 1280px; height: 720px; padding: 44px 48px 32px; display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto; gap: 24px; }
+  h1, h2, p { margin: 0; word-break: keep-all; }
+  h1 { font-size: 38px; line-height: 1.28; letter-spacing: -.035em; }
+  .panels { display: grid; gap: 18px; grid-template-columns: 1fr 1fr; grid-template-areas: "side-a side-b"; grid-auto-rows: minmax(0, 1fr); }
+  .frame { background: var(--ink); color: var(--bg); display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+  h2 { padding: 16px 20px 8px; font-size: 20px; }
+  iframe { flex: 1; width: 100%; min-height: 0; border: 0; }
+  footer { color: var(--muted); font-size: 16px; }
+</style>
+</head>
+<body>
+<main class="stage" data-layout="two-compare" data-recipe="oss-visit-conversion">
+  <header data-slot="title"><h1>방문자 100명 중 80명이 안내를 열고 32명이 신청한다</h1></header>
+  <div class="panels">
+  <section class="frame" data-slot="side-a" style="grid-area:side-a"><h2>유입원별 이동 인원</h2><iframe data-piece="oss-echarts-sankey" title="유입원별 이동 인원"></iframe></section>
+  <section class="frame" data-slot="side-b" style="grid-area:side-b"><h2>단계별 도달 인원</h2><iframe data-piece="oss-echarts-funnel" title="단계별 도달 인원"></iframe></section>
+  </div>
+  <footer data-slot="foot">신청 안내 페이지 · 첫 방문자 100명 · 가상 자료</footer>
+</main>
+<script type="application/json" id="data">
+{
+  "tokens": {
+    "--bg": "#FFFFFF",
+    "--ink": "#111111",
+    "--accent": "#111111",
+    "--accent-2": "#111111",
+    "--muted": "#6B7480",
+    "--surface": "#FFFFFF",
+    "--hair": "#E3E8EF",
+    "--focus-style": "solid",
+    "--mark-focus": "#111111",
+    "--focus-1": "#111111",
+    "--focus-2": "#111111"
+  },
+  "slots": {
+    "side-a": {
+      "piece": "oss-echarts-sankey",
+      "data": {
+        "nodes": [
+          {
+            "name": "검색"
+          },
+          {
+            "name": "직접"
+          },
+          {
+            "name": "열람"
+          },
+          {
+            "name": "신청"
+          },
+          {
+            "name": "종료"
+          }
+        ],
+        "links": [
+          {
+            "source": "검색",
+            "target": "열람",
+            "value": 55
+          },
+          {
+            "source": "검색",
+            "target": "종료",
+            "value": 15
+          },
+          {
+            "source": "직접",
+            "target": "열람",
+            "value": 25
+          },
+          {
+            "source": "직접",
+            "target": "종료",
+            "value": 5
+          },
+          {
+            "source": "열람",
+            "target": "신청",
+            "value": 32
+          },
+          {
+            "source": "열람",
+            "target": "종료",
+            "value": 48
+          }
+        ]
+      }
+    },
+    "side-b": {
+      "piece": "oss-echarts-funnel",
+      "data": {
+        "rows": [
+          {
+            "label": "방문",
+            "value": 100
+          },
+          {
+            "label": "열람",
+            "value": 80
+          },
+          {
+            "label": "신청",
+            "value": 32
+          }
+        ]
+      }
+    }
+  }
+}
+</script>
+<script>
+  const config = JSON.parse(document.getElementById('data').textContent);
+  const still = new URLSearchParams(location.search).get('static') === '1';
+  for (const frame of document.querySelectorAll('iframe[data-piece]')) {
+    const slot = config.slots[frame.parentElement.dataset.slot];
+    const payload = { ...slot.data, tokens: config.tokens };
+    frame.src = '../../pieces/' + slot.piece + '/index.html?embed=1&bare=1'
+      + (still ? '&static=1' : '') + '#data=' + encodeURIComponent(JSON.stringify(payload));
+  }
+  const stage = document.querySelector('.stage');
+  function fit() {
+    const scale = Math.min(innerWidth / 1280, innerHeight / 720);
+    stage.style.transform = 'translate(-50%, -50%) scale(' + scale + ')';
+  }
+  addEventListener('resize', fit);
+  fit();
+</script>
+</body>
+</html>

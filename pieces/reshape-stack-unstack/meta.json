@@ -1,0 +1,35 @@
+{
+  "slug": "reshape-stack-unstack",
+  "family": "infographic",
+  "kind": "열과 행의 층 이동",
+  "ko": "시간대를 행으로 쌓으면 두 품목 열만 유지",
+  "en": "One column level stacked into the row index",
+  "oneLiner": "두 단계 열 이름 가운데 한 층이 행 인덱스가 되는 과정을 보여줄 때",
+  "question": "과정·구조",
+  "shape": "matrix",
+  "answers": [
+    "과정·구조"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "한글 풀이 + 영어 꼬리표"
+  ],
+  "dataShape": "rows: 요일 label 및 품목 다음 시간대 순서의 values",
+  "useWhen": "두 단계 열 이름 가운데 한 층이 행 인덱스가 되는 과정을 보여줄 때",
+  "avoid": "여러 관측값을 집계하는 피벗이 필요할 때",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ]
+}

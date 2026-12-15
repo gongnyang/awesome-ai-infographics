@@ -1,0 +1,31 @@
+{
+  "slug": "waterfall-bridge",
+  "family": "chart",
+  "kind": "폭포",
+  "ko": "끝값 강조 폭포 차트",
+  "en": "Waterfall bridge with accent end bar",
+  "oneLiner": "시작값에서 늘어난 몫(칠한 막대)과 줄어든 몫(빗금 막대)을 차례로 거쳐 끝값(강조색)에 닿는 과정을 가는 점선으로 이은 폭포 차트",
+  "answers": [
+    "구성",
+    "편차"
+  ],
+  "expression": [
+    "한 색 강조",
+    "빗금 감소",
+    "점선 연결",
+    "직접 라벨"
+  ],
+  "dataShape": "{kicker, title, note, start: {label, value}, steps: [{label, value(±)}] 3-6개, end: {label}} 끝값은 start + steps 합으로 계산",
+  "useWhen": "한 값이 무엇 때문에 얼마나 늘고 줄어 지금 값이 됐는지 항목별로 쪼개 말할 때",
+  "avoid": "증감 항목이 7개 이상이거나 단계 사이 순서가 의미 없을 때, 시간 추이를 보일 때",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "extracted",
+    "from": "GNWORKS 자체 제작"
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "legacy",
+  "themes": []
+}

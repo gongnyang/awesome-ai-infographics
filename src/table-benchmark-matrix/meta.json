@@ -1,0 +1,27 @@
+{
+  "slug": "table-benchmark-matrix",
+  "family": "chart",
+  "kind": "시험별 모델 성능",
+  "ko": "시험별 모델 성능",
+  "en": "Benchmark Matrix",
+  "oneLiner": "시험마다 같은 척도의 점 띠, 고리는 시험별 최고점",
+  "question": "비교",
+  "shape": "options",
+  "answers": [
+    "비교"
+  ],
+  "useWhen": "같은 척도로 측정한 여러 시험에서 모델별 강점을 비교할 때",
+  "avoid": "시험마다 점수의 방향이나 단위가 다를 때",
+  "dataShape": "models, tests, scores, ours, headers{model,best,unit}, digits",
+  "motion": "등장",
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "expression": [
+    "한 곳 강조",
+    "직접 라벨"
+  ]
+}

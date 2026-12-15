@@ -1,0 +1,35 @@
+{
+  "id": "P021",
+  "slug": "unit-dots-before-after",
+  "track": "unit",
+  "family": "chart",
+  "kind": "전후 비교(before/after)",
+  "ko": "같은 100칸 점 중 상태 바뀐 점",
+  "en": "Same hundred units, before and after",
+  "oneLiner": "같은 문의 100건을 두 시점 격자로 놓고, 개선 전 윤곽이던 칸이 개선 후 강조색으로 채워진 무리와 그 수를 보인다.",
+  "answers": [
+    "편차",
+    "구성"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "채움과 윤곽",
+    "직접 라벨"
+  ],
+  "dataShape": "{title, kicker, note, total(칸 수), columns, before:{label,value}, after:{label,value}, unit, valueLabel, focusLabel, baseLabel, restLabel, key}. after.value ≥ before.value",
+  "useWhen": "같은 모집단이 두 시점 사이에 상태가 바뀐 몫을 셀 때",
+  "avoid": "서로 다른 두 집단을 비교할 때(unit-dots-two-groups), 값이 줄어든 경우",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "question": "편차,구성",
+  "shape": "two-points",
+  "focus_device": "전후 두 격자에서 색이 바뀐 점 무리",
+  "domain": "customer",
+  "themes": []
+}

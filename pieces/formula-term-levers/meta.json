@@ -1,0 +1,32 @@
+{
+  "slug": "formula-term-levers",
+  "family": "infographic",
+  "kind": "formula decomposition",
+  "ko": "식 분해",
+  "en": "Multiplicative cost levers",
+  "oneLiner": "월 지출을 곱셈 항으로 나누고 각 항의 현재값과 목표값을 경사면으로 연결한다.",
+  "answers": [
+    "관계",
+    "구성"
+  ],
+  "expression": [
+    "항별 경사면",
+    "변화율 직접 표시"
+  ],
+  "dataShape": "{kicker, title, titleAccent?, note, result, resultUnit, terms:[{label,unit,value,target,focus?}] 3–6개}",
+  "useWhen": "서로 다른 단위의 항이 전체 비용에 미치는 영향을 비교할 때",
+  "avoid": "비용을 더하는 항목별 구성비를 보여 줄 때",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "question": "관계/구성",
+  "shape": "blocks",
+  "focus_device": "강조 항 칸",
+  "track": "deck",
+  "themes": []
+}

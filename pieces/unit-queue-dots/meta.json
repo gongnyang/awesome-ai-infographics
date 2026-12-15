@@ -1,0 +1,34 @@
+{
+  "id": "P135",
+  "slug": "unit-queue-dots",
+  "track": "unit",
+  "family": "chart",
+  "kind": "과정 흐름도",
+  "ko": "단계 앞에 줄 선 점",
+  "en": "Queue dots in front of each process step",
+  "oneLiner": "처리 단계를 접힌 통로 위 창구로 놓고, 창구마다 기다리는 건을 점 하나씩 줄 세워 가장 길게 밀린 줄 끝에 대기 건수를 붙인다.",
+  "answers": [
+    "흐름",
+    "과정·구조"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "흐르는 등장"
+  ],
+  "dataShape": "{title, kicker, note, key, unit, focusLabel, entryLabel, exitLabel, stages:[{label, value}] 2-6단계, 단계별 대기 0-60, 합 200 안쪽}",
+  "useWhen": "여러 단계를 거치는 처리에서 어느 단계 앞에 일이 쌓였는지 건수로 보일 때",
+  "avoid": "단계별 대기가 수백 건 이상일 때(막대나 흐름 폭 도해), 단계가 갈라지거나 되돌아갈 때",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "question": "흐름,과정·구조",
+  "shape": "steps",
+  "focus_device": "가장 길게 밀린 대기 줄",
+  "domain": "customer",
+  "themes": []
+}

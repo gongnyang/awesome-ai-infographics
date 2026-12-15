@@ -1,0 +1,84 @@
+{
+  "title": "제작비가 전시 예산의 절반 이상",
+  "titleEm": "전시 예산의 절반 이상",
+  "digits": 0,
+  "kicker": "기획전 예산",
+  "note": "가상 예산 · 부모 줄은 하위 항목 합계 · 구성비는 전체 예산 기준",
+  "headers": [
+    "비용 항목",
+    "예산 (만원)",
+    "구성비 (%)"
+  ],
+  "focus": "make",
+  "nodes": [
+    {
+      "id": "make",
+      "parent": null,
+      "name": "제작비"
+    },
+    {
+      "id": "build",
+      "parent": "make",
+      "name": "공간 시공"
+    },
+    {
+      "id": "wood",
+      "parent": "build",
+      "name": "목공·가벽",
+      "value": 2100
+    },
+    {
+      "id": "light",
+      "parent": "build",
+      "name": "조명·전기",
+      "value": 1500
+    },
+    {
+      "id": "graphics",
+      "parent": "make",
+      "name": "그래픽 제작"
+    },
+    {
+      "id": "panel",
+      "parent": "graphics",
+      "name": "패널 출력",
+      "value": 1500
+    },
+    {
+      "id": "video",
+      "parent": "graphics",
+      "name": "영상 콘텐츠",
+      "value": 900
+    },
+    {
+      "id": "run",
+      "parent": null,
+      "name": "운영비"
+    },
+    {
+      "id": "crew",
+      "parent": "run",
+      "name": "현장 인력",
+      "collapsed": true
+    },
+    {
+      "id": "guide",
+      "parent": "crew",
+      "name": "안내 인력",
+      "value": 1400
+    },
+    {
+      "id": "safety",
+      "parent": "crew",
+      "name": "보안·청소",
+      "value": 1100
+    },
+    {
+      "id": "rent",
+      "parent": "run",
+      "name": "장비 임차",
+      "value": 1500
+    }
+  ],
+  "totalLabel": "총 예산"
+}

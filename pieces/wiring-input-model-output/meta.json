@@ -1,0 +1,33 @@
+{
+  "slug": "wiring-input-model-output",
+  "family": "infographic",
+  "kind": "input-process-output wiring",
+  "ko": "원리 배선도",
+  "en": "Input to ranked routing candidates",
+  "oneLiner": "접수 문장을 분류기에 넣고 후보별 확률을 거쳐 담당 창구 하나에 배정한다.",
+  "answers": [
+    "흐름",
+    "과정·구조"
+  ],
+  "expression": [
+    "S자 분기",
+    "후보 막대",
+    "선택 경로"
+  ],
+  "dataShape": "{kicker, title, titleAccent?, note, inputLabel, input:[문장 줄], model, candidateLabel, candidates:[{label,percent}] 2–5개, selected(인덱스), outputLabel, output}",
+  "useWhen": "처리 중 생긴 여러 후보가 하나의 결과로 좁혀지는 과정을 설명할 때",
+  "avoid": "여러 결과가 동시에 선택되는 과정일 때",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "question": "흐름/과정·구조",
+  "shape": "steps",
+  "focus_device": "처리 장치(진한 원)와 뽑힌 후보 1개",
+  "track": "deck",
+  "themes": []
+}

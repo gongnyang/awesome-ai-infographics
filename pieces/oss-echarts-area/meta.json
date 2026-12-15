@@ -1,0 +1,36 @@
+{
+  "slug": "oss-echarts-area",
+  "family": "chart",
+  "kind": "면",
+  "ko": "면",
+  "en": "Area",
+  "oneLiner": "선 아래를 옅게 채워 양의 크기와 흐름을 함께 보이는 기본 면 차트",
+  "answers": [
+    "추이"
+  ],
+  "expression": [
+    "한 계열",
+    "옅은 채움",
+    "툴팁"
+  ],
+  "dataShape": "{kicker, title, note, labels: [시점], values: [수]} 4-30점",
+  "useWhen": "누적량이나 규모의 흐름을 강조 없이 보일 때",
+  "avoid": "여러 계열을 겹쳐 그릴 때",
+  "motion": "등장",
+  "origin": {
+    "type": "original",
+    "from": "Apache ECharts 기본 예제 꼴"
+  },
+  "license": "MIT",
+  "credits": [
+    {
+      "title": "Apache ECharts 6.1.0",
+      "url": "https://github.com/apache/echarts",
+      "license": "Apache-2.0"
+    }
+  ],
+  "track": "base",
+  "engine": "echarts",
+  "themes": [],
+  "motionRef": []
+}

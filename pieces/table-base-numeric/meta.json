@@ -1,0 +1,34 @@
+{
+  "slug": "table-base-numeric",
+  "family": "chart",
+  "kind": "숫자 표 기본형",
+  "ko": "이름 × 숫자 열 표",
+  "en": "Numeric table with one highlighted row or cell",
+  "oneLiner": "숫자 열 2~6개는 열마다 자릿수를 맞춰 오른쪽에 정렬하고, 행은 가는 선과 여백으로 구분한다. 강조 행에는 흰 바탕과 가는 테를 두르고, 강조 칸의 숫자를 크게 표시한다.",
+  "answers": [
+    "단일 수치",
+    "비교"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "직접 라벨"
+  ],
+  "dataShape": "{kicker, title, titleEm, note, columns: [{key, label, unit, digits, type: text?}] 3-7열(첫 열은 이름), rows: [{<key>: 값}] 1-12줄(받는 범위 4-12), headers: [열 머리 글](선택, columns의 label+unit보다 앞섬), digits: 모든 숫자 열 소수 자릿수(열 digits가 앞섬, 없으면 정수 열 0·아니면 1, 자릿수는 채워 씀), focus: 강조 줄 이름 또는 번호, focusCol: 강조 열 key(없으면 끝 숫자 열), focusMode: cell(기본, 칸 1개) | row(줄 1개)}. 숫자 아닌 값은 –, 음수는 −. 좁은 칸은 줄을 빼지 않고 글자·줄 높이를 줄임(화면 11.5px 하한). 12줄을 넘으면 앞 12줄과 「외 n개」, 7열을 넘으면 앞 7열",
+  "useWhen": "항목 4-12개의 여러 숫자를 한 표로 보이면서 그중 한 줄이나 한 칸이 결론일 때. 덱 표 장, 대시보드 표 칸(B08)",
+  "avoid": "증감이 결론일 때(table-delta-arrows), 소계·합계가 있는 계정 표(table-financial-subtotals), 추이가 결론일 때(spark-table-metrics), 강조할 곳이 여럿일 때",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ]
+}

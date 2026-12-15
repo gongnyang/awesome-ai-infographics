@@ -1,0 +1,41 @@
+{
+  "slug": "attention-heatmap",
+  "family": "chart",
+  "kind": "어텐션 히트맵",
+  "ko": "어텐션 히트맵(낱말 × 낱말)",
+  "en": "Token attention heatmap with cell shading for weights and an enlarged focus cell",
+  "oneLiner": "행은 지금 읽는 낱말, 열은 참조하는 낱말이다. 가중치가 클수록 칸의 남색이 짙다. 강조한 행과 열이 만나는 칸은 높이와 폭을 넓혀 가중치를 크게 표시하고, 값이 없는 칸은 비워 둔다.",
+  "question": [
+    "관계",
+    "연결"
+  ],
+  "shape": "matrix",
+  "answers": [
+    "관계",
+    "연결"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "표식 안 숫자",
+    "짙기 단계",
+    "칸 안 기둥"
+  ],
+  "dataShape": "{kicker, title, titleEm, note, unit(기본 '%'), focus(강조 줄 낱말|0부터 번호. 그 줄의 가장 큰 칸을 강조. 없으면 자기 자신이 아닌 칸 가운데 가장 큰 칸), focusCol(강조 칸 낱말|번호, 선택), weightLabel(숫자 위 딸린 글, 기본 '어텐션 가중치', 빈 글이면 뺌), cornerText(강조 줄 이름 위 글, 기본 '읽는 낱말', 빈 글이면 모서리 글 둘 다 뺌), rows: [{label(낱말), values(앞 낱말부터 가중치 목록, 비거나 짧으면 그 칸 비움)}] 1-12줄(13줄부터 잘림)}. 칸 이름은 줄 이름과 같은 순서",
+  "useWhen": "언어 모델이 한 낱말을 읽을 때 앞 낱말 가운데 어디를 가장 많이 보는지(대명사가 가리키는 말 등) 어텐션 원리를 처음 배우는 사람에게 보일 때",
+  "avoid": "낱말이 13개 이상인 긴 문장, 헤드·층 여러 개를 함께 비교할 때(작은 그림 여러 장), 두 범주 표의 건수 비교면 heatmap-category-matrix",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ]
+}

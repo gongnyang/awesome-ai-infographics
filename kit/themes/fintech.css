@@ -1,0 +1,61 @@
+/* theme: fintech (핀테크 정밀, 기본). 옅은 청회색 바탕 위 흰 판,
+   두 톤 제목(앞 가늘고 옅게, 뒤 진하게), 강조는 검정 단색 면, 나머지는 회색 명도 5단(2026-12-15 흑백 전환).
+   규칙: 선택자는 전부 html[data-theme="fintech"] 로 시작. */
+html[data-theme="fintech"] {
+  --bg: #F4F4F2;
+  --ink: #111111;
+  --muted: #6B6B6B;
+  --accent: #111111;
+  --surface: #FFFFFF;
+  --font: "Pretendard Variable", "Pretendard", "Noto Sans CJK KR", system-ui, sans-serif;
+  --title-weight: 300;
+  --title-tracking: -0.025em;
+  --kicker-ink: #6B6B6B;
+  --note-ink: #6B6B6B;
+  --rule-ink: transparent;
+  --label-ink: #3D3D3D;
+  --value-ink: #111111;
+  --tick-ink: #6B6B6B;
+  --axis-ink: rgba(17, 17, 17, .45);
+  --mark-radius: 3px;
+  --mark-fill: #C4C4C4;
+  --mark-focus: #111111;
+  --mark-s1: #8C8C8C; --mark-s2: #A6A6A6; --mark-s3: #C0C0C0; --mark-s4: #D6D6D6; --mark-s5: #E6E6E6;
+  --on-s1: #111111; --on-s2: #111111; --on-s3: #111111; --on-s4: #111111; --on-s5: #111111;
+  --focus-style: solid;
+  --focus-1: #111111; --focus-2: #1A1A1A; --focus-3: #222222; --focus-4: #2B2B2B; --focus-5: #333333;
+  --focus-o1: rgba(51, 51, 51, .95); --focus-o2: #333333;
+  --focus-shadow: drop-shadow(0 8px 12px rgba(0, 0, 0, .22));
+  --on-focus: #FFFFFF; --on-focus-hi: #FFFFFF; --on-focus-sub: rgba(255, 255, 255, .92);
+  --num-weight: 300; --num-tracking: -0.05em; --num-unit-weight: 300; --num-unit-opacity: 1;
+  --num-max: 200; --num-unit-ratio: 0.36; --num-align: bl; --num-label-size: 24;
+  --label-layout: stack; --in-label-size: 16;
+  --line-ink: #111111; --line-focus: #111111; --line-width: 1.6px;
+  --dot-off: #D6D6D6; --dot-on: rgba(255, 255, 255, .22);
+  --panel: #FFFFFF;
+  --panel-radius: 8px;
+  --panel-shadow: 0 30px 60px -30px rgba(0, 0, 0, .22), 0 0 0 1px rgba(0, 0, 0, .06);
+  --focus-soft: #E2E2E2; --outline-ink: #8C8C8C; --row-fill: #EFEFEF;
+  --good: #111111; --bad: #111111;
+  /* v1.4 정밀 표식: 남색 잉크 짙기 5단, 가는 테, 띄운 그림자, 주의 */
+  --hair: #D9D9D9;
+  --ink-ramp-1: #1F1F1F; --ink-ramp-2: #4A4A4A; --ink-ramp-3: #7A7A7A; --ink-ramp-4: #ABABAB; --ink-ramp-5: #D9D9D9;
+  --lift-shadow: drop-shadow(0 1px 1.5px rgba(0, 0, 0, .16)) drop-shadow(0 6px 14px rgba(0, 0, 0, .09));
+  --warn: #111111;
+}
+html[data-theme="fintech"]:not([data-embed]) { --title-size: 44px; }
+html[data-theme="fintech"] .title { color: #6B6B6B; }
+html[data-theme="fintech"] .title .t-em { color: #111111; font-weight: 400; }
+html[data-theme="fintech"] .kicker { font-size: 16px; }
+html[data-theme="fintech"]:not([data-embed]) .head { margin-bottom: 52px; }
+html[data-theme="fintech"]:not([data-embed]) .foot { margin-top: 40px; padding-top: 0; }
+html[data-theme="fintech"][data-bare] .plot::before { display: none; }
+/* v1.3 bare: 강조 면 그림자를 그림 칸 여백 안으로(iframe 끝에서 잘리지 않게) */
+html[data-theme="fintech"][data-bare] { --focus-shadow: drop-shadow(0 6px 7px rgba(0, 0, 0, .22)); }
+/* v1.3 차분 모드: 그물 그라디언트 대신 회청색 단색 면, 그림자 없음 */
+html[data-theme="fintech"][data-calm] {
+  --focus-style: solid; --mark-focus: #6B6B6B; --accent: #6B6B6B; --accent-2: #6B6B6B;
+  --focus-shadow: none; --focus-o1: transparent; --focus-o2: transparent;
+  --focus-soft: #E3E9F1; --line-focus: #425466;
+  --on-focus: #FFFFFF; --on-focus-hi: #FFFFFF; --on-focus-sub: rgba(255, 255, 255, .92);
+}

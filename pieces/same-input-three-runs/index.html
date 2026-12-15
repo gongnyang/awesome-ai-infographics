@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>같은 입력 세 번</title>
+<style>
+:root{--bg:#fafaf8;--ink:#111111;--muted:#6B6B6B;--accent:#111111;--accent-2:#111111;--surface:color-mix(in srgb,var(--bg) 94%,var(--ink));--line:2;--font:"Pretendard","Pretendard Variable",system-ui,sans-serif;--pale:color-mix(in srgb,var(--ink) 17%,var(--bg));--mid:color-mix(in srgb,var(--ink) 35%,var(--bg));--paper:#fff}
+*{box-sizing:border-box}html,body{height:100%;margin:0;background:var(--bg);color:var(--ink);font-family:var(--font)}body{display:grid;place-items:center}.stage{position:relative}svg{width:100%;height:100%;display:block}text{letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+</style>
+<script data-tokens-override>
+/* #data= 안의 tokens 객체({"--accent":"#..."})를 :root에 덮어씀. 조합·예시가 조각 색을 한 체계로 맞출 때 씀 */
+(function(){function apply(){try{var m=location.hash.match(/(?:^#|&)data=([^&]*)/);if(!m)return;var d=JSON.parse(decodeURIComponent(m[1]));var t=d&&d.tokens;if(!t||typeof t!=="object")return;var s=document.documentElement.style;Object.keys(t).forEach(function(k){if(/^--[a-z0-9-]+$/.test(k))s.setProperty(k,String(t[k]));});}catch(e){}}apply();addEventListener("hashchange",apply);})();
+</script>
+</head>
+<body>
+<main class="stage" data-screen><svg role="img"></svg></main>
+<script type="application/json" id="data">
+{
+  "kicker": "오르골 작곡 실험  /  반복 연주",
+  "title": "같은 시작음에서 갈라지는 변주",
+  "titleAccent": "갈라지는 변주",
+  "note": "가상 오르골 실험 · 음표의 높이는 음높이를 나타냄",
+  "inputLabel": "공통 시작음",
+  "input": "도",
+  "methods": [
+    {
+      "name": "고정 선율",
+      "results": [
+        {
+          "label": "도 미 솔",
+          "pitch": [
+            0,
+            2,
+            4
+          ]
+        },
+        {
+          "label": "도 미 솔",
+          "pitch": [
+            0,
+            2,
+            4
+          ]
+        },
+        {
+          "label": "도 미 솔",
+          "pitch": [
+            0,
+            2,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "name": "즉흥 변주",
+      "results": [
+        {
+          "label": "도 레 미",
+          "pitch": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "label": "도 솔 레",
+          "pitch": [
+            0,
+            4,
+            1
+          ]
+        },
+        {
+          "label": "도 미 도",
+          "pitch": [
+            0,
+            2,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "focus": 1
+}
+</script>
+<script>
+(() => {
+'use strict';
+const root=document.documentElement, stage=document.querySelector('.stage'), svg=stage.querySelector('svg');
+const query=new URLSearchParams(location.search);
+for(const flag of ['static','embed','bare']) root.toggleAttribute('data-'+flag,query.get(flag)==='1');
+const initial=JSON.parse(document.querySelector('#data').textContent);
+const ink='var(--ink)', muted='var(--muted)', surface='var(--surface)', pale='var(--pale)', mid='var(--mid)', bg='var(--bg)', white='var(--paper)', accent='url(#highlight)';
+function element(tag,attrs,container=svg){
+  const node=document.createElementNS('http://www.w3.org/2000/svg',tag);
+  for(const [key,value] of Object.entries(attrs)) node.setAttribute(key,value);
+  container.append(node);
+  return node;
+}
+function label(x,y,value,size,weight=600,fill=ink,anchor='start',room=0){
+  const t=element('text',{x,y,fill,'font-size':size,'font-weight':weight,'text-anchor':anchor});
+  t.textContent=String(value ?? '');
+  const measured=t.getComputedTextLength();
+  if(room>0 && measured>room)t.setAttribute('transform',`translate(${x} 0) scale(${room/measured} 1) translate(${-x} 0)`);
+  return t;
+}
+function rect(x,y,width,height,fill,rx=0){return element('rect',{x,y,width,height,rx,fill})}
+function path(d,fill='none',stroke='none',width='var(--line)'){return element('path',{d,fill,stroke,'stroke-width':width,'stroke-linejoin':'round','stroke-linecap':'round'})}
+function circle(cx,cy,r,fill){return element('circle',{cx,cy,r,fill})}
+function render(){
+  let data=initial;
+  try{const m=location.hash.match(/(?:^#|&)data=([^&]*)/);if(m)data={...initial,...JSON.parse(decodeURIComponent(m[1]))}}catch{}
+  const embed=root.hasAttribute('data-embed'), bare=root.hasAttribute('data-bare');
+  const W=embed?Math.max(640,Math.min(1280,innerWidth)):1280;
+  const scale=embed?innerWidth/W:Math.min(innerWidth/W,innerHeight/720);
+  const H=embed?innerHeight/scale:720, small=W<900;
+  stage.style.width=W*scale+'px';stage.style.height=H*scale+'px';
+  svg.replaceChildren();svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('aria-label',data.title);
+  const defs=element('defs',{}), gradient=element('linearGradient',{id:'highlight',x1:0,y1:1,x2:1,y2:0,gradientUnits:'objectBoundingBox'},defs);
+  for(const [offset,color] of [['0%','var(--accent)'],['48%','var(--accent)'],['100%','var(--accent-2)']])element('stop',{offset,'stop-color':color},gradient);
+  const M=small?22:52;
+  if(!bare){
+    label(M,small?24:50,data.kicker,small?18:16,680,muted);
+    const fs=small?30:51;
+    const heading=label(M,small?65:117,'',fs,780);
+    const split=data.titleAccent && data.title.endsWith(data.titleAccent)?data.title.length-data.titleAccent.length:data.title.length;
+    element('tspan',{fill:muted,'xml:space':'preserve'},heading).textContent=data.title.slice(0,split);
+    element('tspan',{fill:ink},heading).textContent=data.title.slice(split);
+    if(heading.getComputedTextLength()>W-2*M){heading.setAttribute('textLength',W-2*M);heading.setAttribute('lengthAdjust','spacingAndGlyphs')}
+    label(M,H-16,data.note,small?18:14,500,muted,'start',W-2*M);
+  }
+  const X=M,Y=bare?(small?16:28):(small?80:158),w=W-2*M,h=H-Y-(bare?Y:(small?46:63));
+
+
+  const splitX=X+w*.23, sourceX=X+w*.085, sourceY=Y+h*.5;
+  const radius=Math.min(w*.077,h*.18), panelW=X+w-splitX;
+  data.methods.forEach((method,i)=>{
+    const chosen=i===data.focus;
+    const rowH=h*(chosen?.49:.39);
+    const rowY=i===0?Y+h*.025:Y+h*.975-rowH, cy=rowY+rowH/2;
+    const branch=path(`M${sourceX} ${sourceY} C${splitX} ${sourceY} ${sourceX+w*.09} ${cy} ${splitX+14} ${cy}`,'none',pale);
+    branch.setAttribute('stroke-width',small?10:16);
+    rect(splitX,rowY,panelW,rowH,chosen?accent:surface,small?12:18);
+    const pad=small?15:28, fg=chosen?white:ink;
+    label(splitX+pad,rowY+(small?32:42),method.name,small?24:32,740,fg);
+    const colW=(panelW-2*pad)/method.results.length;
+    method.results.forEach((run,j)=>{
+      const cx=splitX+pad+(j+.5)*colW;
+      const span=Math.min(colW*.30,rowH*.32);
+      const stepY=rowH*.052, stem=rowH*.15;
+      const points=run.pitch.map((n,k)=>[cx+(k-1)*span,rowY+rowH*.73-n*stepY]);
+      const r=Math.min(10,colW*.041);
+      for(const [x,y] of points){
+        const head=element('ellipse',{cx:x,cy:y,rx:r*1.3,ry:r*.9,fill:fg,transform:`rotate(-18 ${x} ${y})`});
+        path(`M${x+r} ${y} v-${stem}`,'none',fg,small?2.5:3.5);
+      }
+      path(points.map(([x,y],k)=>(k?'L':'M')+(x+r)+' '+(y-stem)).join(' '),'none',fg,small?5:7);
+      label(cx,rowY+rowH-12,run.label,small?19:24,620,fg,'middle',colW-8);
+    });
+  });
+  circle(sourceX,sourceY,radius,ink);
+  label(sourceX,sourceY-radius*.28,data.inputLabel,small?18:19,560,white,'middle',radius*1.72);
+  label(sourceX,sourceY+radius*.51,data.input,small?40:64,760,white,'middle',radius*1.55);
+}
+render();
+addEventListener('resize',render);addEventListener('hashchange',render);document.fonts.ready.then(render);
+})();
+</script>
+</body>
+</html>
+
+

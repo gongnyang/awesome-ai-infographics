@@ -1,0 +1,109 @@
+{
+  "slug": "exec-summary",
+  "ko": "결론 1문장과 근거 3줄",
+  "en": "Executive summary",
+  "oneLiner": "위에 결론 1문장을 걸고 아래 3줄에 근거를 쌓되, 줄마다 왼쪽에 굵은 첫 구 + 한 줄, 오른쪽에 그 근거의 작은 그림을 붙인 요약 장 배치. 결론을 가장 세게 받치는 줄 1개만 강조색.",
+  "slots": [
+    {
+      "name": "kicker",
+      "role": "글",
+      "ratio": "1168:24",
+      "place": "맨 위",
+      "holds": "보고 이름 한 줄",
+      "pieces": []
+    },
+    {
+      "name": "title",
+      "role": "글",
+      "ratio": "1168:59",
+      "place": "kicker 아래",
+      "holds": "결론 1문장, 한 줄",
+      "pieces": []
+    },
+    {
+      "name": "point-1",
+      "role": "글",
+      "ratio": "660:160",
+      "place": "근거 1줄째 왼쪽",
+      "holds": "굵은 첫 구 + 한 줄",
+      "pieces": []
+    },
+    {
+      "name": "proof-1",
+      "role": "보조",
+      "ratio": "468:160",
+      "place": "근거 1줄째 오른쪽",
+      "holds": "근거 1의 작은 그림, 차분 모드",
+      "pieces": [
+        "bar-columns-period",
+        "bar-stacked-periods",
+        "kpi-strip-status"
+      ]
+    },
+    {
+      "name": "point-2",
+      "role": "글",
+      "ratio": "660:160",
+      "place": "근거 2줄째 왼쪽",
+      "holds": "굵은 첫 구 + 한 줄. 강조 줄",
+      "pieces": []
+    },
+    {
+      "name": "proof-2",
+      "role": "주인공",
+      "ratio": "468:160",
+      "place": "근거 2줄째 오른쪽",
+      "holds": "결론을 가장 세게 받치는 작은 그림",
+      "pieces": [
+        "line-short-points",
+        "bar-progress-to-target",
+        "gauge-arc-target"
+      ]
+    },
+    {
+      "name": "point-3",
+      "role": "글",
+      "ratio": "660:160",
+      "place": "근거 3줄째 왼쪽",
+      "holds": "굵은 첫 구 + 한 줄",
+      "pieces": []
+    },
+    {
+      "name": "proof-3",
+      "role": "보조",
+      "ratio": "468:160",
+      "place": "근거 3줄째 오른쪽",
+      "holds": "근거 3의 작은 그림, 차분 모드",
+      "pieces": [
+        "pareto-cumulative",
+        "bar-ranked-top-n",
+        "segmented-share-bar"
+      ]
+    },
+    {
+      "name": "foot",
+      "role": "글",
+      "ratio": "1168:20",
+      "place": "맨 아래",
+      "holds": "정의·출처 각주",
+      "pieces": []
+    }
+  ],
+  "useWhen": "보고 첫머리에서 결론 1문장과 그 근거 3개를 한 장에 보이고, 근거마다 숫자 그림으로 바로 확인시키려 할 때 고름.",
+  "avoid": "근거가 2개 이하이거나 4개를 넘을 때, 근거마다 그림을 크게 읽어야 할 때는 쓰지 않고 장을 나눔.",
+  "fitsFamilies": [
+    "chart"
+  ],
+  "slides": [
+    "finding",
+    "big-statement-proof"
+  ],
+  "routes": [
+    "analysis",
+    "keynote"
+  ],
+  "example": {
+    "theme": "fintech",
+    "data": "가상 구독 서비스 3분기, 매출·월 해지율·해지 사유"
+  }
+}

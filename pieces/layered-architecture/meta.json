@@ -1,0 +1,31 @@
+{
+  "slug": "layered-architecture",
+  "family": "infographic",
+  "kind": "층 구조도",
+  "ko": "한 층 강조 계층 구조도",
+  "en": "Layered architecture with one highlighted layer",
+  "oneLiner": "3-5층으로 쌓인 시스템이나 조직의 구조를 층마다 칸 1-4개와 층 사이 연결선으로 보이고 한 층을 강조하는 도해",
+  "answers": [
+    "과정·구조",
+    "위계"
+  ],
+  "expression": [
+    "한 층 강조",
+    "왼쪽 층 이름",
+    "직각 연결선",
+    "직접 라벨"
+  ],
+  "dataShape": "{kicker, title, note, focus?, layers: [{name, desc?, items: [칸 1-4개], focus?}] 3-5층, links?: [[보내는 칸, 받는 칸]] 바로 위아래 층 사이만}",
+  "useWhen": "앱·서비스·조직이 어떤 층으로 나뉘고 요청이 어느 층을 거쳐 내려가는지, 그중 한 층이 이 장의 요점일 때",
+  "avoid": "층을 건너뛰는 연결이 많을 때(관계도나 배선도), 칸이 한 층에 5개 이상, 시간 순서가 요점일 때",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "extracted",
+    "from": "GNWORKS 자체 제작"
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "legacy",
+  "themes": []
+}

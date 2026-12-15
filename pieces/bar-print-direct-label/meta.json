@@ -1,0 +1,31 @@
+{
+  "slug": "bar-print-direct-label",
+  "family": "chart",
+  "kind": "막대",
+  "ko": "인쇄물 질감 직접 라벨 막대",
+  "en": "Print-style direct-label bar",
+  "oneLiner": "회청색 종이 바탕과 얇은 괘선 위에 축 눈금 없이 막대마다 이름과 값을 직접 적은 가로 막대 차트",
+  "answers": [
+    "순위",
+    "비교"
+  ],
+  "expression": [
+    "인쇄물 질감",
+    "직접 라벨",
+    "괘선",
+    "한 색 강조"
+  ],
+  "dataShape": "{kicker, title, note, rows: [{label, value, focus?}]} 3-12행. rows 배열만 넣어도 됨. focus가 없으면 최댓값 행을 강조",
+  "useWhen": "보고서나 지면처럼 차분하게 순위를 읽혀야 할 때. 항목 이름이 길어 왼쪽 이름 칸이 비좁을 때",
+  "avoid": "화면 발표에서 빠르게 대비를 보여야 할 때, 시간 흐름을 보일 때, 음수 값이 있을 때",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "legacy",
+  "themes": []
+}

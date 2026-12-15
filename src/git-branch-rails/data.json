@@ -1,0 +1,26 @@
+{
+  "kicker": "가상 앱 팀의 2주 스프린트 git 이력, 날짜별 커밋",
+  "title": "충돌은 main을 한 번도 받지 않고 오래 간 로그인 개편 줄기의 합류에서 남",
+  "titleEm": "로그인 개편 줄기의 합류에서 남",
+  "note": "줄기마다 높이가 다른 레일, 점은 커밋, 속 빈 고리는 합친 커밋. 갈라지고 합치는 선은 곡선, 붉은 마디는 충돌이 난 합류. 예시 데이터(지어낸 수치)",
+  "unit": "개",
+  "timeUnit": "일",
+  "branches": ["main", "결제 수정", "로그인 개편", "문서 정리"],
+  "rows": [
+    { "id": "m1", "branch": "main", "t": 1, "parents": [] },
+    { "id": "m2", "branch": "main", "t": 2, "parents": ["m1"] },
+    { "id": "p1", "branch": "결제 수정", "t": 3, "parents": ["m2"] },
+    { "id": "l1", "branch": "로그인 개편", "t": 3, "parents": ["m2"] },
+    { "id": "p2", "branch": "결제 수정", "t": 4, "parents": ["p1"] },
+    { "id": "m3", "branch": "main", "t": 5, "parents": ["m2", "p2"] },
+    { "id": "l2", "branch": "로그인 개편", "t": 5, "parents": ["l1"] },
+    { "id": "d1", "branch": "문서 정리", "t": 6, "parents": ["m3"] },
+    { "id": "m4", "branch": "main", "t": 7, "parents": ["m3"] },
+    { "id": "l3", "branch": "로그인 개편", "t": 7, "parents": ["l2"] },
+    { "id": "d2", "branch": "문서 정리", "t": 8, "parents": ["d1"] },
+    { "id": "m5", "branch": "main", "t": 9, "parents": ["m4", "d2"] },
+    { "id": "l4", "branch": "로그인 개편", "t": 10, "parents": ["l3"] },
+    { "id": "m6", "branch": "main", "t": 11, "parents": ["m5", "l4"], "conflicts": 7 },
+    { "id": "m7", "branch": "main", "t": 12, "parents": ["m6"] }
+  ]
+}

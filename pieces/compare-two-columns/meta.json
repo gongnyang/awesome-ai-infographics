@@ -1,0 +1,31 @@
+{
+  "slug": "compare-two-columns",
+  "family": "infographic",
+  "kind": "두 대안 비교판",
+  "ko": "가운데 기준 두 대안 비교판",
+  "en": "Two-option comparison with a centre criteria spine",
+  "oneLiner": "두 대안을 같은 기준 3-6개로 나란히 놓고, 가운데 기준 줄의 꺾쇠로 행마다 나은 쪽을 가리키며 결론 쪽 열 머리만 강조하는 도해",
+  "answers": [
+    "개념 비교",
+    "비교"
+  ],
+  "expression": [
+    "결론 열 강조",
+    "가운데 기준 줄",
+    "우세 꺾쇠",
+    "종이 결"
+  ],
+  "dataShape": "{kicker, title, note, left: {name, sub?}, right: {name, sub?}, pick: left|right, rows: [{criterion, left, right, win?: left|right}] 3-6행, texture?(선택): false면 종이 결 점무늬를 끔. tokens로 --bg를 덮어써도 자동으로 끔}",
+  "useWhen": "두 선택지를 여러 기준으로 따져 한쪽을 고르는 결론을 보일 때. 값이 숫자와 글로 섞여 있을 때",
+  "avoid": "대안이 셋 이상(비교 표나 2x2 판), 기준마다 수치 크기를 정확히 견줘야 할 때(막대), 기준이 7개 이상",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "legacy",
+  "themes": []
+}

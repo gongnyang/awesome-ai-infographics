@@ -1,0 +1,31 @@
+{
+  "slug": "number-with-proof-chips",
+  "family": "infographic",
+  "kind": "number with evidence",
+  "ko": "숫자 한 장",
+  "en": "Number with proof chips",
+  "oneLiner": "상자별 온도 칩과 입고 기준을 충족한 상자 수를 함께 표시함",
+  "answers": [
+    "단일 수치"
+  ],
+  "expression": [
+    "근거 칩",
+    "분모를 붙인 분수"
+  ],
+  "dataShape": "{values:온도 5–12개, limit, unit, rule, ruleEnd, evidence, result, title, kicker, note}",
+  "useWhen": "기준을 통과한 개수를 개별 측정값과 대조할 때",
+  "avoid": "측정 시각 사이의 변화까지 읽어야 할 때",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "question": "단일 수치",
+  "shape": "single",
+  "focus_device": "큰 숫자",
+  "track": "deck",
+  "themes": []
+}

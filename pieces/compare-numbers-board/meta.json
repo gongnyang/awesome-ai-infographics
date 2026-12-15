@@ -1,0 +1,40 @@
+{
+  "slug": "compare-numbers-board",
+  "family": "chart",
+  "kind": "수치 비교판",
+  "question": "비교,개념 비교",
+  "shape": "options",
+  "ko": "대상 2-3 × 같은 지표, 지표별 막대",
+  "en": "Numbers board: options by metrics with per-metric winner",
+  "oneLiner": "대상 2-3개를 행, 지표를 열로 놓고 지표마다 눈금을 따로 둔 짧은 막대로 비교해, 지표마다 이긴 막대만 강조 면으로 칠하고 그 끝 안에 값을 넣는 비교판",
+  "answers": [
+    "비교",
+    "개념 비교"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "직접 라벨",
+    "지표별 눈금",
+    "범례 없음"
+  ],
+  "dataShape": "{kicker, title, titleEm, note, focus, focusMetric, digits, models: [{label, sub}], metrics: [{label, desc, unit, better}], rows: [{label, metric, value}]} rows는 대상×지표 한 칸에 한 행(대상 3, 지표 4까지 처음 나온 차례). models·metrics는 선택(이름 아래 글, 지표 뜻·단위). better: 'low'면 작은 값이 이김. focus: 이름을 굵게 할 대상. focusMetric: 지표 이름|0부터 번호. 주면 그 열의 focus 대상 칸(focus 없으면 그 열에서 이긴 칸) 하나만 강조 면이고 다른 열의 이긴 값은 굵은 글자로만(결정 요청 장). 진 칸을 강조하면 1위와의 차이를 딸린 글로. digits: 값 소수 자리 수(없으면 정수는 0, 100 미만 소수는 1)",
+  "useWhen": "선택지 2-3개를 단위가 다른 지표 여러 개로 나란히 놓고 지표마다 누가 이기는지가 결론일 때",
+  "avoid": "대상이 4개 이상이거나 지표가 5개 이상일 때, 지표를 하나의 점수로 합쳐야 할 때, 시간 흐름",
+  "motion": "등장",
+  "motionRef": [
+    "bar-grow"
+  ],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ]
+}

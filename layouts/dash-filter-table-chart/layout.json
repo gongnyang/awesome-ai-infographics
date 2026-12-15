@@ -1,0 +1,39 @@
+{
+  "slug": "dash-filter-table-chart",
+  "ko": "대시보드 거르기, 표, 조각",
+  "en": "Dashboard filter, table, chart",
+  "oneLiner": "왼쪽 좁은 거르기 칸, 가운데 표·크로스탭 주인공, 오른쪽 선택 행 조각을 둔 탐색형 대시보드 배치.",
+  "slots": [
+    {
+      "name": "title",
+      "role": "글",
+      "ratio": "1184:56"
+    },
+    {
+      "name": "filter",
+      "role": "보조",
+      "ratio": "200:500"
+    },
+    {
+      "name": "table",
+      "role": "주인공",
+      "ratio": "529:500"
+    },
+    {
+      "name": "chart",
+      "role": "보조",
+      "ratio": "407:500"
+    },
+    {
+      "name": "foot",
+      "role": "글",
+      "ratio": "1184:20"
+    }
+  ],
+  "useWhen": "읽는 사람이 조건을 바꿔 개별 행까지 따라가 확인하는 상세 탭에서 고름.",
+  "avoid": "결론 한 줄을 보이는 요약 화면에는 쓰지 않음.",
+  "fitsFamilies": [
+    "chart",
+    "infographic"
+  ]
+}

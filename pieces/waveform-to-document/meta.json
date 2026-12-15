@@ -1,0 +1,34 @@
+{
+  "slug": "waveform-to-document",
+  "family": "infographic",
+  "ko": "실물 변환 흐름",
+  "kind": "artifact transformation",
+  "en": "From recording to decision paper",
+  "oneLiner": "대관 회의 녹음이 발언 메모와 쟁점표를 거쳐 운영 결정문이 되는 흐름",
+  "answers": [
+    "흐름",
+    "과정·구조"
+  ],
+  "expression": [
+    "오디오 파형",
+    "메모 묶음",
+    "쟁점표",
+    "결정문 표지"
+  ],
+  "dataShape": "{title,titleAccent,kicker,note,artifacts:[{type:audio|memo|table|document,label,quantity}] 3–5개, 마지막은 document}",
+  "useWhen": "한 기록이 단계마다 어떤 형식과 분량으로 바뀌는지 보일 때",
+  "avoid": "단계별 수치가 같은 단위로 누적되는 양을 비교할 때",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "question": "흐름/과정·구조",
+  "shape": "steps",
+  "focus_device": "끝 산출 문서",
+  "track": "deck",
+  "themes": []
+}

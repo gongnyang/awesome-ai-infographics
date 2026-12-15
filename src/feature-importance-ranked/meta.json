@@ -1,0 +1,32 @@
+{
+  "slug": "feature-importance-ranked",
+  "family": "chart",
+  "kind": "특성 중요도 순위(순열 중요도 퍼짐 + MDI)",
+  "ko": "특성 중요도: 순열 중요도 평균 막대와 섞기 반복 점, 1위 특성 줄 강조, 불순도 감소(MDI) 막대 곁들임",
+  "en": "Ranked feature importance: permutation-importance mean bars with one dot per shuffle repeat, the top feature row enlarged as the focus bar with its mean inside, and a narrow impurity-based (MDI) bar column alongside",
+  "oneLiner": "특성을 순열 중요도 평균 순으로 위에서 아래로 세우고, 줄마다 0부터 평균까지 가는 캡슐과 섞기 반복마다 남색 점 하나를 찍어 퍼짐을 보이는 중요도 차트. 1위 줄만 0에서 평균까지 가는 강조 줄기와 이름 자리 받침이 한 몸인 표식으로 그려 받침 안에 평균과 이름을 넣음. 오른쪽 좁은 열의 불순도 감소(MDI) 캡슐과 나란히 놓여 두 잣대가 어긋나는 특성이 같은 줄에서 보임",
+  "question": "순위",
+  "shape": "category-value",
+  "answers": [
+    "순위",
+    "분포"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "표식 안 숫자",
+    "한글 풀이 + 영어 꼬리표",
+    "막대 끝 값",
+    "반복 점 퍼짐"
+  ],
+  "dataShape": "{kicker, title, titleEm, note, metric: 주 잣대 이름(기본 '순열 중요도'), metricTag, metricSub: 주 잣대 풀이(선택), mdiName, mdiTag(선택), rows: [{label: 특성 이름, tag: 영어 열 이름(선택), repeats: [섞기 반복별 정확도 하락 수], mdi: 불순도 감소 몫(선택)}]} 특성 1-12. 줄 순서·평균은 그림이 계산(평균 내림차순). 반복 값 중 수가 아닌 것은 뺌. 줄이 칸에 안 들어가면 아래 줄부터 빼고 「외 n개」. mdi가 하나도 없으면 오른쪽 열을 안 그림",
+  "useWhen": "학습한 모델이 어느 특성에 가장 크게 기대는지와 그 값이 반복마다 얼마나 흔들리는지를 머신러닝을 처음 배우는 사람에게 보일 때, 불순도 기반 중요도와 순열 중요도가 어긋나는 열을 짚을 때",
+  "avoid": "특성 값에 따라 예측이 어떻게 바뀌는지가 결론일 때(partial-dependence-ice), 모델 여러 개의 점수 비교(bar-single-accent), 특성이 13개 이상일 때",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": []
+}

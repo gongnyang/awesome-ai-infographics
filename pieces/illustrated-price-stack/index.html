@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>삽화 전후 대비</title>
+<style>
+:root{--bg:#faf9f6;--ink:#111111;--muted:#6B6B6B;--accent:#111111;--accent-2:#111111;--surface:color-mix(in srgb,var(--bg) 94%,var(--ink));--line:2;--font:"Pretendard","Pretendard Variable",system-ui,sans-serif;--pale:color-mix(in srgb,var(--ink) 17%,var(--bg));--mid:color-mix(in srgb,var(--ink) 35%,var(--bg));--paper:#fff}
+*{box-sizing:border-box}html,body{height:100%;margin:0;background:var(--bg);color:var(--ink);font-family:var(--font)}body{display:grid;place-items:center}.stage{position:relative}svg{width:100%;height:100%;display:block}text{letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+</style>
+<script data-tokens-override>
+/* #data= 안의 tokens 객체({"--accent":"#..."})를 :root에 덮어씀. 조합·예시가 조각 색을 한 체계로 맞출 때 씀 */
+(function(){function apply(){try{var m=location.hash.match(/(?:^#|&)data=([^&]*)/);if(!m)return;var d=JSON.parse(decodeURIComponent(m[1]));var t=d&&d.tokens;if(!t||typeof t!=="object")return;var s=document.documentElement.style;Object.keys(t).forEach(function(k){if(/^--[a-z0-9-]+$/.test(k))s.setProperty(k,String(t[k]));});}catch(e){}}apply();addEventListener("hashchange",apply);})();
+</script>
+</head>
+<body>
+<main class="stage" data-screen><svg role="img"></svg></main>
+<script type="application/json" id="data">
+{
+  "kicker": "제본 공방  /  제작 단가",
+  "title": "공동 인쇄로 낮아진 수첩 한 권 값",
+  "titleAccent": "수첩 한 권 값",
+  "note": "가상 제작 견적 · 같은 규격과 부수 기준 · 책등 높이는 권당 가격에 비례",
+  "before": {
+    "label": "개별 인쇄",
+    "value": 12000
+  },
+  "after": {
+    "label": "공동 인쇄",
+    "value": 9000
+  },
+  "unit": "원",
+  "layers": [
+    "표지",
+    "내지",
+    "제본"
+  ]
+}
+</script>
+<script>
+(() => {
+'use strict';
+const root=document.documentElement, stage=document.querySelector('.stage'), svg=stage.querySelector('svg');
+const query=new URLSearchParams(location.search);
+for(const flag of ['static','embed','bare']) root.toggleAttribute('data-'+flag,query.get(flag)==='1');
+const initial=JSON.parse(document.querySelector('#data').textContent);
+const ink='var(--ink)', muted='var(--muted)', surface='var(--surface)', pale='var(--pale)', mid='var(--mid)', bg='var(--bg)', white='var(--paper)', accent='url(#highlight)';
+function element(tag,attrs,container=svg){
+  const node=document.createElementNS('http://www.w3.org/2000/svg',tag);
+  for(const [key,value] of Object.entries(attrs)) node.setAttribute(key,value);
+  container.append(node);
+  return node;
+}
+function label(x,y,value,size,weight=600,fill=ink,anchor='start',room=0){
+  const t=element('text',{x,y,fill,'font-size':size,'font-weight':weight,'text-anchor':anchor});
+  t.textContent=String(value ?? '');
+  const measured=t.getComputedTextLength();
+  if(room>0 && measured>room)t.setAttribute('transform',`translate(${x} 0) scale(${room/measured} 1) translate(${-x} 0)`);
+  return t;
+}
+function rect(x,y,width,height,fill,rx=0){return element('rect',{x,y,width,height,rx,fill})}
+function path(d,fill='none',stroke='none',width='var(--line)'){return element('path',{d,fill,stroke,'stroke-width':width,'stroke-linejoin':'round','stroke-linecap':'round'})}
+function circle(cx,cy,r,fill){return element('circle',{cx,cy,r,fill})}
+function render(){
+  let data=initial;
+  try{const m=location.hash.match(/(?:^#|&)data=([^&]*)/);if(m)data={...initial,...JSON.parse(decodeURIComponent(m[1]))}}catch{}
+  const embed=root.hasAttribute('data-embed'), bare=root.hasAttribute('data-bare');
+  const W=embed?Math.max(640,Math.min(1280,innerWidth)):1280;
+  const scale=embed?innerWidth/W:Math.min(innerWidth/W,innerHeight/720);
+  const H=embed?innerHeight/scale:720, small=W<900;
+  stage.style.width=W*scale+'px';stage.style.height=H*scale+'px';
+  svg.replaceChildren();svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('aria-label',data.title);
+  const defs=element('defs',{}), gradient=element('linearGradient',{id:'highlight',x1:0,y1:1,x2:1,y2:0,gradientUnits:'objectBoundingBox'},defs);
+  for(const [offset,color] of [['0%','var(--accent)'],['48%','var(--accent)'],['100%','var(--accent-2)']])element('stop',{offset,'stop-color':color},gradient);
+  const M=small?22:52;
+  if(!bare){
+    label(M,small?24:50,data.kicker,small?18:16,680,muted);
+    const fs=small?30:51;
+    const heading=label(M,small?65:117,'',fs,780);
+    const split=data.titleAccent && data.title.endsWith(data.titleAccent)?data.title.length-data.titleAccent.length:data.title.length;
+    element('tspan',{fill:muted,'xml:space':'preserve'},heading).textContent=data.title.slice(0,split);
+    element('tspan',{fill:ink},heading).textContent=data.title.slice(split);
+    if(heading.getComputedTextLength()>W-2*M){heading.setAttribute('textLength',W-2*M);heading.setAttribute('lengthAdjust','spacingAndGlyphs')}
+    label(M,H-16,data.note,small?18:14,500,muted,'start',W-2*M);
+  }
+
+  const y0=bare?14:small?90:157, bottom=H-(bare?20:small?46:60);
+  const plotH=bottom-y0, bookW=wRatio(.265), left=M, right=M+wRatio(.51);
+  function wRatio(f){return (W-2*M)*f}
+  const skew=bookW*.12, cover=bookW*.09, highest=Math.max(data.before.value,data.after.value);
+  const cap=plotH*.59, pageH=Math.min(bookW*.14,plotH*.115);
+  function stack(x,item,first){
+    const height=cap*item.value/highest, y=bottom-height-pageH;
+    const side=first?muted:ink;
+    // The fore edge, cover and spine share the same vanishing direction.
+    path(`M${x} ${bottom} h${bookW} l${skew} ${-cover} v${-height} l${-skew} ${cover} h${-bookW} Z`,side);
+    rect(x,bottom-height,bookW,height,first?muted:ink,4);
+    rect(x,y,bookW,pageH,pale,4);
+    for(const f of [.28,.58,.82]) path(`M${x+bookW*.07} ${y+pageH*f} h${bookW*.9}`,'none',mid,1);
+    path(`M${x+bookW} ${y} l${skew} ${-cover} v${pageH} l${-skew} ${cover} Z`,mid);
+    path(`M${x} ${y} l${skew} ${-cover} h${bookW} l${-skew} ${cover} Z`,side);
+    path(`M${x+bookW*.75} ${y+pageH*.08} h${bookW*.09} v${pageH*1.32} l${-bookW*.045} ${-pageH*.25} l${-bookW*.045} ${pageH*.25} Z`,ink);
+    label(x+bookW*.07,bottom-height*.65,item.label,small?20:25,610,white,'start',bookW*.88);
+    label(x+bookW*.07,bottom-height*.28,item.value.toLocaleString('ko-KR')+data.unit,small?36:54,750,white,'start',bookW*.88);
+    if(first)label(x,y-cover-16,data.layers.join(' · '),small?18:22,620,muted,'start',bookW+skew);
+  }
+  stack(left,data.before,true);stack(right,data.after,false);
+  const ax=left+bookW+skew+7, aw=right-ax-6, ay=y0+plotH*.55, ah=Math.min(plotH*.24,aw*.63);
+  path(`M${ax} ${ay-ah*.36} H${ax+aw*.72} V${ay-ah*.59} L${ax+aw} ${ay} L${ax+aw*.72} ${ay+ah*.59} V${ay+ah*.36} H${ax} Z`,accent);
+  const rate=100*(data.after.value/data.before.value-1);
+  const pct=(rate<0?'−':rate>0?'+':'')+Math.abs(rate).toLocaleString('ko-KR',{maximumFractionDigits:1})+'%';
+  label(ax+aw*.41,ay+ah*.17,pct,Math.min(aw*.32,ah*.55),800,white,'middle',aw*.73);
+  // A bookbinder in a crossed apron holds a folded signature.
+  const figure=element('g',{transform:`translate(${M+wRatio(.812)} ${bottom}) scale(${Math.min(wRatio(.192)/174,plotH*.86/293)})`});
+  function shape(d,fill,stroke='none',sw=2){element('path',{d,fill,stroke,'stroke-width':sw,'stroke-linejoin':'round','stroke-linecap':'round'},figure)}
+  shape('M52 -210 Q31 -201 26 -176 L9 -119 Q8 -108 23 -103 L48 -106 40 0 155 0 145 -150 Q142 -189 115 -210 Z',pale,ink,3);
+  shape('M65 -221 L63 -202 Q75 -184 94 -201 L93 -233 Z',white,ink,3);
+  shape('M57 -274 Q83 -294 108 -267 L107 -244 Q101 -229 89 -221 Q71 -214 58 -231 L48 -242 54 -247 Z',white,ink,3);
+  shape('M49 -261 Q43 -283 66 -289 Q101 -301 113 -276 Q120 -265 112 -246 L101 -236 95 -253 Q89 -253 82 -269 Q67 -260 49 -261 Z',ink);
+  shape('M79 -257 q-5 -3 -9 0 M66 -249 l-3 7 5 1 M72 -233 q6 2 11 -3','none',ink,2.5);
+  shape('M58 -207 L69 -195 89 -171 105 -204 115 -199 100 -160 122 -142 143 0 41 0 54 -148 77 -169 Z',muted,ink,3);
+  shape('M32 -161 L57 -152 87 -129 77 -115 31 -130 19 -142 Z',white,ink,3);
+  shape('M27 -175 L52 -164 44 -138 15 -149 Z',pale,ink,3);
+  shape('M52 -146 L81 -161 103 -146 77 -128 Z',white,ink,3);
+  shape('M140 -155 Q147 -136 136 -125 L91 -108 Q78 -104 74 -113 Q70 -122 84 -127 L112 -141 116 -159 Z',white,ink,3);
+  shape('M137 -183 Q149 -172 149 -150 L116 -144 111 -162','var(--pale)',ink,3);
+  shape('M67 -87 Q83 -81 100 -87 L98 -62 Q81 -50 66 -63 Z','none',pale,2);
+
+}
+render();
+addEventListener('resize',render);addEventListener('hashchange',render);document.fonts.ready.then(render);
+})();
+</script>
+</body>
+</html>
+
+

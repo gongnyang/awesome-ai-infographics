@@ -1,0 +1,45 @@
+{
+  "slug": "hero-top-three-below",
+  "ko": "위 주인공 아래 보조 셋",
+  "en": "Hero top, three below",
+  "oneLiner": "위쪽 전체 폭 큰 조각 아래에 같은 크기 보조 칸 3개를 두는 배치.",
+  "slots": [
+    {
+      "name": "title",
+      "role": "글",
+      "ratio": "1184:56"
+    },
+    {
+      "name": "hero",
+      "role": "주인공",
+      "ratio": "1184:317"
+    },
+    {
+      "name": "support-1",
+      "role": "보조",
+      "ratio": "379:159"
+    },
+    {
+      "name": "support-2",
+      "role": "보조",
+      "ratio": "379:159"
+    },
+    {
+      "name": "support-3",
+      "role": "보조",
+      "ratio": "379:159"
+    },
+    {
+      "name": "foot",
+      "role": "글",
+      "ratio": "1184:20"
+    }
+  ],
+  "useWhen": "전체 그림 하나와 그것을 세 갈래로 쪼갠 사례나 구성 요소를 한 장에 보일 때 고름.",
+  "avoid": "아래 세 칸끼리 서로 비교하는 장이거나 보조 거리가 셋이 아니면 쓰지 않음.",
+  "fitsFamilies": [
+    "chart",
+    "infographic",
+    "scene"
+  ]
+}

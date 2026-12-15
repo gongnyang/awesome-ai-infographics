@@ -1,0 +1,25 @@
+{
+  "slug": "dash-small-multiples",
+  "ko": "대시보드 같은 눈금 작은 그림 9칸",
+  "en": "Dashboard small multiples on a shared scale",
+  "oneLiner": "같은 크기 칸 3x3에 같은 조각을 같은 가로 눈금으로 반복해 지점·제품을 나란히 견주는 대시보드 배치. 다르게 움직인 1칸만 주인공, 나머지 8칸은 차분 모드.",
+  "slots": [
+    { "name": "title", "role": "글", "area": "1행, 왼쪽 2열 폭", "ratio": "820:52", "holds": "작은 머리 1줄 + 결론 문장 1줄", "pieces": [] },
+    { "name": "filter", "role": "글", "area": "1행, 오른쪽 열", "ratio": "405:52", "holds": "필터 칩 2-3개(기간, 범위, 단위)", "pieces": [] },
+    { "name": "m-1", "role": "보조", "area": "2행, 1열", "ratio": "405:184", "holds": "단위 1곳의 같은 그림. 칸 제목에 이름과 합계. 칸 순서는 합계 순", "pieces": ["bar-ranked-top-n"] },
+    { "name": "m-2", "role": "보조", "area": "2행, 2열", "ratio": "405:184", "holds": "단위 1곳의 같은 그림", "pieces": ["bar-ranked-top-n"] },
+    { "name": "m-3", "role": "보조", "area": "2행, 3열", "ratio": "405:184", "holds": "단위 1곳의 같은 그림", "pieces": ["bar-ranked-top-n"] },
+    { "name": "m-4", "role": "보조", "area": "3행, 1열", "ratio": "405:184", "holds": "단위 1곳의 같은 그림. 예시에서는 이 칸이 주인공(합계 순서상 자리)", "pieces": ["bar-ranked-top-n"] },
+    { "name": "m-5", "role": "보조", "area": "3행, 2열", "ratio": "405:184", "holds": "단위 1곳의 같은 그림", "pieces": ["bar-ranked-top-n"] },
+    { "name": "m-6", "role": "보조", "area": "3행, 3열", "ratio": "405:184", "holds": "단위 1곳의 같은 그림", "pieces": ["bar-ranked-top-n"] },
+    { "name": "m-7", "role": "보조", "area": "4행, 1열", "ratio": "405:184", "holds": "단위 1곳의 같은 그림", "pieces": ["bar-ranked-top-n"] },
+    { "name": "m-8", "role": "보조", "area": "4행, 2열", "ratio": "405:184", "holds": "단위 1곳의 같은 그림", "pieces": ["bar-ranked-top-n"] },
+    { "name": "m-9", "role": "보조", "area": "4행, 3열", "ratio": "405:184", "holds": "단위 1곳의 같은 그림", "pieces": ["bar-ranked-top-n"] },
+    { "name": "foot", "role": "글", "area": "5행 전폭", "ratio": "1240:16", "holds": "같은 눈금 범위, 비교 표시 뜻, 칸 순서 기준 각주 1줄", "pieces": [] }
+  ],
+  "useWhen": "지점·제품·부문 6-9곳을 같은 그림과 같은 눈금으로 반복해 한 곳만 꼴이 다르다는 것이 결론일 때 고름. 주인공은 다른 꼴을 보인 1칸만, 칸마다 max를 같은 값으로 넘겨 눈금을 맞춤.",
+  "avoid": "단위가 5곳 이하이면 칸이 비므로 dash-metric-columns나 hero-top-three-below를 씀. 단위마다 눈금이 달라야 읽히는 값(규모 차이가 10배 이상)이면 쓰지 않음. 칸에 넣을 조각은 고정 눈금(max)을 받는 것만 씀.",
+  "slides": ["segment-compare", "compare", "breakdown"],
+  "routes": ["dashboard"],
+  "fitsFamilies": ["chart"]
+}

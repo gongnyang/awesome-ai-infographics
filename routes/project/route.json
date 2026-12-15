@@ -1,0 +1,176 @@
+{
+  "slug": "project",
+  "ko": "프로젝트 착수·진행 보고",
+  "reader": "프로젝트 관계자",
+  "themes": [
+    "b-fintech",
+    "c-news"
+  ],
+  "slides": [
+    {
+      "slide": "agenda",
+      "ko": "목차: 덱 지도와 지금 위치, 오늘 답할 질문",
+      "recipes": [],
+      "layouts": [
+        "agenda-tracker"
+      ],
+      "pieces": [
+        "rising-path-agenda",
+        "level-stair-you-are-here",
+        "journey-map",
+        "document-stations-five",
+        "token-autoregressive-stair",
+        "oss-mermaid-journey"
+      ],
+      "examples": []
+    },
+    {
+      "slide": "scope-structure",
+      "ko": "범위 구조",
+      "recipes": [
+        "scope-structure-tree",
+        "structure-then-sequence"
+      ],
+      "layouts": [
+        "agenda-tracker"
+      ],
+      "pieces": [
+        "block-share-carveout",
+        "unit-org-people",
+        "folder-tree-indent",
+        "oss-echarts-treemap",
+        "tree-dendrogram",
+        "nest-concentric-scope"
+      ],
+      "examples": [
+        {
+          "slug": "deck-project",
+          "href": "examples/deck-project/index.html"
+        }
+      ]
+    },
+    {
+      "slide": "plan",
+      "ko": "일정",
+      "recipes": [
+        "ask-number-plan",
+        "oss-release-plan",
+        "schedule-and-status"
+      ],
+      "layouts": [],
+      "pieces": [
+        "block-agenda-steps",
+        "block-phase-timeline",
+        "gantt-today-progress",
+        "oss-mermaid-gantt",
+        "rising-path-agenda",
+        "table-gantt-grid"
+      ],
+      "examples": [
+        {
+          "slug": "deck-project",
+          "href": "examples/deck-project/index.html"
+        }
+      ]
+    },
+    {
+      "slide": "handoff",
+      "ko": "담당 넘김",
+      "recipes": [
+        "handoff-lanes-owner",
+        "oss-order-record",
+        "oss-release-plan",
+        "handoff-bottleneck"
+      ],
+      "layouts": [],
+      "pieces": [
+        "oss-mermaid-sequence",
+        "sequence-multi-party",
+        "kanban-board",
+        "retrieval-two-lanes-merge",
+        "unit-checklist-progress",
+        "agent-tool-loop-spiral"
+      ],
+      "examples": [
+        {
+          "slug": "deck-project",
+          "href": "examples/deck-project/index.html"
+        }
+      ]
+    },
+    {
+      "slide": "status",
+      "ko": "진척 현황",
+      "recipes": [
+        "status-progress-risk",
+        "schedule-and-status"
+      ],
+      "layouts": [],
+      "pieces": [
+        "gantt-today-progress",
+        "block-progress-cover",
+        "level-stair-you-are-here",
+        "unit-checklist-progress",
+        "kanban-board",
+        "oss-mermaid-gantt"
+      ],
+      "examples": [
+        {
+          "slug": "deck-project",
+          "href": "examples/deck-project/index.html"
+        }
+      ]
+    },
+    {
+      "slide": "risk",
+      "ko": "위험",
+      "recipes": [
+        "status-progress-risk"
+      ],
+      "layouts": [],
+      "pieces": [
+        "attention-heatmap",
+        "heatmap-category-matrix",
+        "unit-matrix-dots",
+        "block-quadrant-areas",
+        "permission-barrier-lanes",
+        "oss-mermaid-quadrant"
+      ],
+      "examples": [
+        {
+          "slug": "deck-project",
+          "href": "examples/deck-project/index.html"
+        }
+      ]
+    },
+    {
+      "slide": "decide",
+      "ko": "결정 요청",
+      "recipes": [
+        "decide-two-options",
+        "decide-with-matrix"
+      ],
+      "layouts": [
+        "closing-ask",
+        "three-compare"
+      ],
+      "pieces": [
+        "block-two-option-verdict",
+        "compare-pros-cons",
+        "block-quadrant-areas",
+        "compare-numbers-board",
+        "branch-rails-diverge",
+        "oss-mermaid-quadrant"
+      ],
+      "examples": [
+        {
+          "slug": "deck-project",
+          "href": "examples/deck-project/index.html"
+        }
+      ]
+    }
+  ],
+  "examples": [
+    "deck-project"
+  ]
+}

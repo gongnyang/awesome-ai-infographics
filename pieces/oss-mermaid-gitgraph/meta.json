@@ -1,0 +1,37 @@
+{
+  "slug": "oss-mermaid-gitgraph",
+  "family": "infographic",
+  "kind": "git 그래프(줄기 레일)",
+  "ko": "Mermaid 깃 그래프",
+  "en": "Mermaid git graph",
+  "oneLiner": "주 줄기에서 갈라진 기능 갈래가 커밋 둘 뒤 다시 합쳐지는 Mermaid 기본 깃 그래프",
+  "answers": [
+    "흐름",
+    "일정"
+  ],
+  "expression": [
+    "줄기 레일",
+    "커밋 점",
+    "합침 선"
+  ],
+  "dataShape": "{kicker, title, note, code: Mermaid 원문, labels: 그린 뒤 글자를 바꿀 이름 표(선택, 생키 문법이 한글을 못 읽어 씀), codeNarrow: 좁은 판(520px 미만)용 원문(선택), maxScale: 확대 상한(기본 1.5)}",
+  "useWhen": "갈래를 나눠 작업하고 합치는 순서를 보일 때",
+  "avoid": "갈래가 5개를 넘을 때",
+  "motion": "없음",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": "Mermaid 기본 예제 꼴"
+  },
+  "license": "MIT",
+  "credits": [
+    {
+      "title": "Mermaid 12.4.1",
+      "url": "https://github.com/mermaid-js/mermaid",
+      "license": "MIT"
+    }
+  ],
+  "track": "base",
+  "engine": "mermaid",
+  "themes": []
+}

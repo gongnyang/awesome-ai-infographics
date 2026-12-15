@@ -1,0 +1,29 @@
+{
+  "kicker": "가상 배달 앱, 시도별 지난달 주문 수를 인구 1천 명당으로 나눈 값",
+  "title": "인구 대비 배달 주문이 가장 많은 시도는 세종",
+  "titleEm": "세종",
+  "note": "칸 색이 짙을수록 인구 1천 명당 주문이 많음, 단계는 오른쪽 구간표. 칸 자리는 대략의 위치이고 칸 크기는 면적과 무관함. 예시 데이터(지어낸 수치)",
+  "unit": "건",
+  "format": "integer",
+  "legend": "인구 1천 명당 월 주문",
+  "sub": "인구 1천 명당 월 주문",
+  "rows": [
+    { "label": "서울", "value": 388 },
+    { "label": "부산", "value": 279 },
+    { "label": "대구", "value": 287 },
+    { "label": "인천", "value": 336 },
+    { "label": "광주", "value": 301 },
+    { "label": "대전", "value": 318 },
+    { "label": "울산", "value": 296 },
+    { "label": "세종", "value": 412 },
+    { "label": "경기", "value": 351 },
+    { "label": "강원", "value": 188 },
+    { "label": "충북", "value": 231 },
+    { "label": "충남", "value": 238 },
+    { "label": "전북", "value": 201 },
+    { "label": "전남", "value": 172 },
+    { "label": "경북", "value": 194 },
+    { "label": "경남", "value": 226 },
+    { "label": "제주", "value": 262 }
+  ]
+}

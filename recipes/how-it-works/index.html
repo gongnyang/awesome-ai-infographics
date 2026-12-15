@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>순환 과정과 짚을 단계</title>
+<style>
+  :root {
+    --bg: #0E1217;
+    --ink: #EEF1F5;
+    --muted: #7D8694;
+    --accent: #3DDC97;
+    --line: 1px;
+    --font: "Pretendard", "Pretendard Variable", system-ui, sans-serif;
+    --pad: 48px;
+    --gap: 24px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; overflow: hidden; background: var(--bg); }
+  body { font-family: var(--font); color: var(--ink); -webkit-font-smoothing: antialiased; word-break: keep-all; }
+
+  /* stage: 1280x720 무대, 창에 비율 유지로 맞춤 */
+  .stage {
+    position: absolute; left: 50%; top: 50%;
+    width: 1280px; height: 720px;
+    transform: translate(-50%, -50%); transform-origin: 50% 50%;
+    background: var(--bg);
+  }
+
+  /* layout: 조합이 그대로 가져다 쓰는 grid 정의 */
+  .stage {
+    display: grid; padding: var(--pad); gap: var(--gap);
+    grid-template-columns: minmax(0, 1fr) 360px;
+    grid-template-rows: 56px minmax(0, 1fr) 20px;
+    grid-template-areas:
+      "title title"
+      "hero note"
+      "foot foot";
+  }
+  [data-slot] { min-width: 0; min-height: 0; }
+  [data-slot="title"] { grid-area: title; }
+  [data-slot="hero"] { grid-area: hero; }
+  [data-slot="note"] { grid-area: note; }
+  [data-slot="foot"] { grid-area: foot; }
+
+  /* recipe: 칸 안 글과 조각 */
+  [data-slot] iframe { display: block; width: 100%; height: 100%; border: 0; background: transparent; }
+  [data-slot="title"] { display: flex; align-items: center; }
+  [data-slot="title"] h1 { font-size: 30px; font-weight: 700; line-height: 1.25; letter-spacing: -0.015em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  [data-slot="foot"] { font-size: 14px; line-height: 20px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  [data-slot="note"] { display: flex; flex-direction: column; justify-content: center; gap: 32px; }
+  .lead { font-size: 26px; font-weight: 700; line-height: 1.42; letter-spacing: -0.015em; }
+  .points { list-style: none; display: flex; flex-direction: column; gap: 24px; border-top: var(--line) solid color-mix(in srgb, var(--muted) 45%, var(--bg)); padding-top: 28px; }
+  .points li { font-size: 19px; line-height: 1.5; color: color-mix(in srgb, var(--ink) 84%, var(--bg)); }
+  .points b { display: block; font-size: 16px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+
+</style>
+</head>
+<body>
+<main class="stage" data-recipe="how-it-works" data-layout="hero-left-note-right">
+  <div data-slot="title"><h1>주간 메뉴는 다섯 단계로 돌고, 이번에 손볼 곳은 후기 집계임</h1></div>
+  <div data-slot="hero"><iframe data-key="hero" title="주간 메뉴 운영 순환도" loading="lazy"></iframe></div>
+  <div data-slot="note">
+    <p class="lead">후기 집계가 늦으면 다음 주 메뉴가 지난 감으로 정해짐.</p>
+    <ul class="points">
+      <li><b>지금</b>금요일에 손으로 모아 월요일 메뉴 회의에 겨우 맞춤</li>
+      <li><b>바꿀 점</b>배송 다음 날 후기를 자동으로 모아 주말 전에 정리함</li>
+    </ul>
+  </div>
+  <div data-slot="foot">예시 데이터. 가상 밀키트 구독 서비스의 주간 운영 주기. 초록 단계가 이 장에서 짚는 곳</div>
+</main>
+<script type="application/json" id="recipe-data">
+{
+  "hero": {
+    "piece": "flow-steps-loop",
+    "data": {
+      "tokens": {
+        "--bg": "#0E1217",
+        "--ink": "#EEF1F5",
+        "--muted": "#7D8694",
+        "--accent": "#3DDC97"
+      },
+      "title": "주간 메뉴는 다섯 단계로 돌고, 이번에 손볼 곳은 후기 집계임",
+      "note": "예시 데이터. 가상 밀키트 구독 서비스",
+      "center": "한 주의 메뉴 운영",
+      "focus": 4,
+      "steps": [
+        {
+          "name": "메뉴 기획",
+          "desc": "다음 주에 낼 메뉴 6가지를 정함"
+        },
+        {
+          "name": "재료 발주",
+          "desc": "협력 농가에 메뉴별 수량을 넘김"
+        },
+        {
+          "name": "조리·포장",
+          "desc": "공장에서 하루 안에 끝냄"
+        },
+        {
+          "name": "배송",
+          "desc": "새벽에 구독자 문 앞까지 보냄"
+        },
+        {
+          "name": "후기 집계",
+          "desc": "별점과 남긴 양을 모음"
+        }
+      ]
+    }
+  }
+}
+</script>
+<script>
+  (() => {
+    // 칸마다 조각 주소를 데이터 블록에서 만듦. ?static=1 이면 조각에도 넘김
+    const isStatic = new URLSearchParams(location.search).get('static') === '1';
+    const frames = JSON.parse(document.getElementById('recipe-data').textContent);
+    document.querySelectorAll('iframe[data-key]').forEach((f) => {
+      const c = frames[f.dataset.key];
+      if (!c) return;
+      f.src = '../../pieces/' + c.piece + '/index.html?embed=1&bare=1' + (isStatic ? '&static=1' : '') +
+        '#data=' + encodeURIComponent(JSON.stringify(c.data));
+    });
+    // 무대 1280x720을 창에 맞춰 비율 유지로 늘림
+    const stage = document.querySelector('.stage');
+    function fit() {
+      const s = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+      stage.style.transform = 'translate(-50%, -50%) scale(' + s + ')';
+    }
+    window.addEventListener('resize', fit);
+    fit();
+  })();
+</script>
+</body>
+</html>

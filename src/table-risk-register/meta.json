@@ -1,0 +1,20 @@
+{
+  "slug": "table-risk-register",
+  "family": "chart",
+  "kind": "위험 등록부",
+  "ko": "위험·가능성·영향·점수·대응·담당 표",
+  "en": "Risk register table with in-cell score bars and the top risk row highlighted",
+  "oneLiner": "위험마다 가능성·영향(1-5)과 그 곱인 점수, 대응, 담당, 상태를 한 줄에 놓은 위험 등록부. 칠한 띠 없이 가는 줄과 여백으로 줄을 나누고, 점수 칸은 가는 막대(길이와 짙기 모두 점수)와 오른쪽 정렬 숫자로 보임. 점수가 가장 큰 위험 줄 하나만 흰 면 상자로 띄우고 그 점수 칸 숫자 면 하나에만 강조색을 넣어 키움",
+  "question": "순위",
+  "shape": "category-value",
+  "answers": ["순위", "비교"],
+  "expression": ["한 곳 강조", "칸 안 막대", "칸 안 값"],
+  "dataShape": "{kicker, title, titleEm, note, headers: {name, p, i, score, action, owner, status}, scaleMax(가능성·영향 최대, 기본 5), sort: 'desc'(점수 큰 순), focus: 위험 이름 또는 번호 | 'none', risks: [{name, p, i, action?, owner?, status?}]} 위험 1-12줄(넘는 몫은 「위험 외 n개」). 점수 = p × i(계산, 최대 scaleMax²). 막대 길이와 짙기(5단계) 모두 점수 / 최대 점수. 막대 자리는 글자 크기의 6.5배가 상한이고 남는 폭은 위험·대응 열로. 대응·담당·상태 열은 값이 하나라도 있을 때만. 강조 줄은 focus, 없으면 점수가 가장 큰 위험(같으면 앞). 머리 글은 headers로 바꾸고 빈 글이면 비움. 위험·대응 글 칸은 2줄로 접고, 넘치면 표 전체 글자를 줄임(말줄임 없음). 좁은 칸은 줄을 빼지 않고 글자·줄 여백을 줄이고, 화면 11.5px 하한에서도 안 들어갈 때만 뒤쪽 위험을 빼고 「위험 외 n개」",
+  "useWhen": "프로젝트 착수·중간 보고·제안의 위험 장에서 위험 4-10개를 가능성·영향 점수와 대응·담당까지 한 표로 보이고, 가장 큰 위험 하나를 짚을 때",
+  "avoid": "위험의 위치(가능성 × 영향 칸)가 결론일 때(matrix-2x2-position, 히트맵), 대응 진척이 결론일 때(table-scorecard-rag), 위험이 2-3개뿐일 때(글로 씀)",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": { "type": "original", "from": "" },
+  "license": "MIT",
+  "credits": []
+}

@@ -1,0 +1,43 @@
+{
+  "slug": "cause-bridge-then-rank",
+  "ko": "증감 다리와 큰 원인 순위",
+  "en": "Bridge, then rank the biggest cause",
+  "oneLiner": "왼쪽 증감 다리로 시작값이 요인별로 깎이고 더해져 끝값에 닿는 길을 보이고, 오른쪽에서 가장 크게 깎은 요인 하나를 하위 항목 순위로 쪼개 첫째 항목을 강조하는 한 장.",
+  "says": "값이 이렇게 바뀌었고, 가장 큰 원인은 이것이며 그 안에서는 이 항목이 첫째임.",
+  "layout": "two-compare",
+  "steps": [
+    {
+      "slot": "side-a",
+      "piece": "waterfall-bridge",
+      "role": "보조",
+      "note": "시작값, 요인 3-6개, 끝값. 끝값은 조각이 계산하므로 끝값을 따로 넣지 않고 label-a에 시작과 끝을 글로 적음. 강조는 오른쪽에만 두어 tokens로 --accent를 회청색으로 낮춤."
+    },
+    {
+      "slot": "side-b",
+      "piece": "pareto-cumulative",
+      "role": "주인공",
+      "note": "다리에서 가장 큰 감소 요인 하나를 하위 항목 4-8개로 쪼갬. 항목 합 = 다리의 그 요인 값. 조각이 값을 정수로만 적으므로 소수가 생기면 단위를 한 단계 내림(억 → 백만 원). cut을 첫 항목 누적 몫 바로 위로 두어 첫째 항목만 강조 묶음이 되게 함."
+    }
+  ],
+  "useWhen": "이익·비용·건수가 왜 바뀌었는지 요인별로 쪼개 보이고, 가장 큰 요인 하나를 다시 쪼개 무엇부터 손볼지 짚을 때 고름.",
+  "avoid": "요인이 7개 이상이거나 가장 큰 요인을 더 쪼갤 하위 자료가 없으면 쓰지 않고 다리 하나를 full-bleed-one에 넣음.",
+  "note": "가운데 구분선은 긋지 않고 틈으로만 둠(덧선 금지).",
+  "slides": [
+    "cause"
+  ],
+  "routes": [
+    "exec-report",
+    "analysis"
+  ],
+  "theme": "fintech",
+  "alternates": {
+    "side-a": [
+      "block-bridge-steps"
+    ],
+    "side-b": [
+      "bar-single-accent",
+      "lollipop-many-categories",
+      "treemap-flat"
+    ]
+  }
+}

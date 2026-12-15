@@ -1,0 +1,61 @@
+/* theme: blue (남색 바탕 + 블루 단색 강조). 옅은 청회색 바탕 위 흰 판,
+   두 톤 제목(앞 가늘고 옅게, 뒤 진하게), 강조는 보라-분홍-주황 그물형 그라디언트, 나머지는 남색 명도 5단.
+   규칙: 선택자는 전부 html[data-theme="blue"] 로 시작. */
+html[data-theme="blue"] {
+  --bg: #F6F9FC;
+  --ink: #0A2540;
+  --muted: #5E6E84;
+  --accent: #1F4FE0;
+  --surface: #FFFFFF;
+  --font: "Pretendard Variable", "Pretendard", "Noto Sans CJK KR", system-ui, sans-serif;
+  --title-weight: 300;
+  --title-tracking: -0.025em;
+  --kicker-ink: #5E6E84;
+  --note-ink: #5E6E84;
+  --rule-ink: transparent;
+  --label-ink: #425466;
+  --value-ink: #0A2540;
+  --tick-ink: #5E6E84;
+  --axis-ink: rgba(10, 37, 64, .45);
+  --mark-radius: 3px;
+  --mark-fill: #B1C0D6;
+  --mark-focus: #1F4FE0;
+  --mark-s1: #7F95B8; --mark-s2: #98ABC7; --mark-s3: #B1C0D6; --mark-s4: #C9D4E3; --mark-s5: #DCE3ED;
+  --on-s1: #0A2540; --on-s2: #0A2540; --on-s3: #0A2540; --on-s4: #0A2540; --on-s5: #0A2540;
+  --focus-style: solid;
+  --focus-1: #111111; --focus-2: #111111; --focus-3: #222222; --focus-4: #222222; --focus-5: #333333;
+  --focus-o1: rgba(255, 93, 200, .95); --focus-o2: #333333;
+  --focus-shadow: drop-shadow(0 10px 14px rgba(31, 79, 224, .28));
+  --on-focus: #FFFFFF; --on-focus-hi: #FFFFFF; --on-focus-sub: rgba(255, 255, 255, .92);
+  --num-weight: 300; --num-tracking: -0.05em; --num-unit-weight: 300; --num-unit-opacity: 1;
+  --num-max: 200; --num-unit-ratio: 0.36; --num-align: bl; --num-label-size: 24;
+  --label-layout: stack; --in-label-size: 16;
+  --line-ink: #0A2540; --line-focus: #0A2540; --line-width: 1.6px;
+  --dot-off: #C9D4E3; --dot-on: rgba(255, 255, 255, .22);
+  --panel: #FFFFFF;
+  --panel-radius: 8px;
+  --panel-shadow: 0 50px 100px -20px rgba(50, 50, 93, .20), 0 30px 60px -30px rgba(0, 0, 0, .22), 0 0 0 1px rgba(10, 37, 64, .05);
+  --focus-soft: #DDE6FF; --outline-ink: #7F95B8; --row-fill: #EEF2F7;
+  --good: #0E8A5F; --bad: #DF1B41;
+  /* v1.4 정밀 표식: 남색 잉크 짙기 5단, 가는 테, 띄운 그림자, 주의 */
+  --hair: #D3DCE8;
+  --ink-ramp-1: #16307F; --ink-ramp-2: #2F4FA8; --ink-ramp-3: #6480C8; --ink-ramp-4: #9DB0DE; --ink-ramp-5: #D2DBF1;
+  --lift-shadow: drop-shadow(0 1px 1.5px rgba(10, 37, 64, .16)) drop-shadow(0 6px 14px rgba(10, 37, 64, .09));
+  --warn: #C46A00;
+}
+html[data-theme="blue"]:not([data-embed]) { --title-size: 44px; }
+html[data-theme="blue"] .title { color: #5E6E84; }
+html[data-theme="blue"] .title .t-em { color: #0A2540; font-weight: 400; }
+html[data-theme="blue"] .kicker { font-size: 16px; }
+html[data-theme="blue"]:not([data-embed]) .head { margin-bottom: 52px; }
+html[data-theme="blue"]:not([data-embed]) .foot { margin-top: 40px; padding-top: 0; }
+html[data-theme="blue"][data-bare] .plot::before { display: none; }
+/* v1.3 bare: 강조 면 그림자를 그림 칸 여백 안으로(iframe 끝에서 잘리지 않게) */
+html[data-theme="blue"][data-bare] { --focus-shadow: drop-shadow(0 6px 7px rgba(31, 79, 224, .26)); }
+/* v1.3 차분 모드: 그물 그라디언트 대신 회청색 단색 면, 그림자 없음 */
+html[data-theme="blue"][data-calm] {
+  --focus-style: solid; --mark-focus: #5E6E84; --accent: #5E6E84; --accent-2: #5E6E84;
+  --focus-shadow: none; --focus-o1: transparent; --focus-o2: transparent;
+  --focus-soft: #E3E9F1; --line-focus: #425466;
+  --on-focus: #FFFFFF; --on-focus-hi: #FFFFFF; --on-focus-sub: rgba(255, 255, 255, .92);
+}

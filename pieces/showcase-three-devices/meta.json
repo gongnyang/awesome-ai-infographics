@@ -1,0 +1,32 @@
+{
+  "slug": "showcase-three-devices",
+  "family": "infographic",
+  "kind": "device showcase",
+  "ko": "세 기기 전시",
+  "en": "Three-format field guide",
+  "oneLiner": "가상의 모래곶 답사 기록을 웹 지도와 인쇄 도감, 모바일 수첩에 담아 나란히 보여 줌",
+  "answers": [
+    "개념 비교"
+  ],
+  "expression": [
+    "기기 실루엣",
+    "해안선 삽화",
+    "책 표지 강조"
+  ],
+  "dataShape": "{title,titleAccent?,kicker,note,devices:[{label,headline},{label,headline,subtitle},{label,headline}]}",
+  "useWhen": "같은 주제의 제작물을 매체별로 전시할 때",
+  "avoid": "기기 성능을 수치로 비교할 때",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "question": "개념 비교",
+  "shape": "blocks",
+  "focus_device": "가운데 틀",
+  "track": "deck",
+  "themes": []
+}

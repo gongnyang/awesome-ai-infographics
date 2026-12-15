@@ -1,0 +1,35 @@
+{
+  "slug": "table-timetable",
+  "family": "chart",
+  "kind": "트랙별 행사 시간표",
+  "ko": "트랙별 행사 시간표",
+  "en": "Parallel session timetable",
+  "oneLiner": "세션의 시작과 끝을 시간 눈금에 맞추고 선택한 트랙의 진행 중 세션 안에 남은 시간을 넣는다.",
+  "question": "일정",
+  "shape": "timeline",
+  "answers": [
+    "일정"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "시간축"
+  ],
+  "dataShape": "slots[HH:MM], tracks[이름], sessions[{track,start,end,title,who}], now, focus(트랙명), headers",
+  "useWhen": "동시에 열리는 행사의 장소와 시간을 찾을 때",
+  "avoid": "한 달에 흩어진 마감일을 볼 때",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ]
+}

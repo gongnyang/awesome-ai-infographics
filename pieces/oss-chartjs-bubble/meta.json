@@ -1,0 +1,38 @@
+{
+  "slug": "oss-chartjs-bubble",
+  "family": "chart",
+  "kind": "버블",
+  "ko": "Chart.js 기본 거품",
+  "en": "Chart.js basic bubble",
+  "oneLiner": "가로·세로 위치와 원 크기로 세 수량을 함께 보이는 Chart.js 기본 거품 차트",
+  "answers": [
+    "관계",
+    "비교"
+  ],
+  "expression": [
+    "라이브러리 기본 꼴",
+    "흑백",
+    "범례",
+    "캔버스"
+  ],
+  "dataShape": "{kicker, title, note, type, xLabel, yLabel, series: [{name, points: [{x, y, r}]}]} 1-3계열, r은 화면 반지름(px)",
+  "useWhen": "항목마다 세 수량이 있고 그 셋의 관계를 한눈에 볼 때",
+  "avoid": "원 크기를 정확히 읽어야 할 때, 항목이 서른을 넘을 때",
+  "motion": "등장",
+  "origin": {
+    "type": "original",
+    "from": "Chart.js 기본 예제 꼴"
+  },
+  "license": "MIT",
+  "credits": [
+    {
+      "title": "Chart.js 4.6.3",
+      "url": "https://github.com/chartjs/Chart.js",
+      "license": "MIT"
+    }
+  ],
+  "track": "base",
+  "engine": "chartjs",
+  "themes": [],
+  "motionRef": []
+}

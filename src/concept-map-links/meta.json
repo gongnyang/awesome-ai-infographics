@@ -1,0 +1,31 @@
+{
+  "slug": "concept-map-links",
+  "family": "infographic",
+  "kind": "개념 지도(동사 선)",
+  "ko": "선 위 동사로 문장이 되는 개념 지도와 핵심 명제 동사 받침",
+  "en": "Concept map whose links carry verb labels, the key proposition as a highlighted verb plinth",
+  "oneLiner": "개념은 흰 이름 칸, 두 개념 사이 선 가운데 틈에 동사를 끼워 「개념 → 동사 → 개념」이 한 문장으로 읽히는 개념 지도. 핵심 명제 하나는 판 가운데 줄 양 끝에 두 개념을 띄운 상자로 두고, 사이 강조 관 위 동사 받침에 동사를 크게 넣으며 딸린 글에 그 명제 값. 나머지 개념은 위·아래 줄(많으면 양옆)에 선이 짧고 덜 엇갈리는 자리로 놓고, 남색 선의 굵기·짙기는 명제 값, 이어진 선이 많은 칸은 테가 짙음",
+  "question": "과정·구조,연결",
+  "shape": "links",
+  "answers": [
+    "과정·구조",
+    "연결"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "직접 라벨",
+    "표식 안 결론 낱말",
+    "굵기 = 양"
+  ],
+  "dataShape": "{kicker, title, titleEm, note, unit, focus, sub, rows: [{from, verb, to, value}]} 명제 1-14행(15행부터 잘림). from·to는 개념 이름, verb는 선 위 동사(화살 방향으로 읽음). 같은 두 개념 사이(방향 무관)는 첫 명제만, 개념은 강조 띠 두 개를 빼고 판 폭에 따라 4-12개(이어진 선이 많은 순). value는 선 굵기와 딸린 글(없으면 굵기 같음). focus는 동사|순서 번호|max, 없으면 value가 가장 큰 명제(value가 없으면 첫 명제). sub: 강조 동사 딸린 글(없으면 「n{unit}에서 다룸」). 동사가 들어갈 틈이 없으면 그 선의 동사를 빼고 툴팁에 문장을 남김",
+  "useWhen": "교재·강의의 개념 여럿이 어떤 관계로 이어지는지 문장으로 보이면서, 그중 강의 핵심 명제 하나가 결론일 때(교재 개념 장, 강의 첫 장 개념 정리, 용어 관계 설명)",
+  "avoid": "관계에 동사가 없고 연결 수만 중요하면 network-clusters·arc-ordered-links, 포함 관계면 venn-concept·circle-packing, 중심 하나에서 퍼지는 갈래면 mindmap-branches, 개념이 14개를 넘을 때",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": []
+}

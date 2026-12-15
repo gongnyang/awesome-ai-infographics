@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>지원자 대부분은 서류 단계에서 빠짐</title>
+<style>
+:root{--bg:#F1F2F4;--ink:#121316;--muted:#5F636C;--accent:#EE3F22;--accent-2:#2448F5;--surface:color-mix(in srgb,var(--ink) 18%,var(--bg));--line:2px;--font:"Pretendard","Pretendard Variable","Noto Sans CJK KR",sans-serif}
+*{box-sizing:border-box}body{margin:0;display:grid;place-items:center;height:100dvh;background:var(--bg);font-family:var(--font)}
+.stage{width:min(100vw,177.77778dvh);aspect-ratio:16/9} [data-embed] .stage{width:100vw;height:100dvh;aspect-ratio:auto}
+svg{display:block;width:100%;height:100%;font-family:var(--font);letter-spacing:-.045em}
+@media(prefers-reduced-motion:no-preference){html:not([data-static]) .arrive{animation:appear .32s both;animation-delay:var(--delay)}}
+@keyframes appear{from{opacity:0}to{opacity:1}}
+</style>
+<script data-tokens-override>
+/* #data= 안의 tokens 객체({"--accent":"#..."})를 :root에 덮어씀. 조합·예시가 조각 색을 한 체계로 맞출 때 씀 */
+(function(){function apply(){try{var m=location.hash.match(/(?:^#|&)data=([^&]*)/);if(!m)return;var d=JSON.parse(decodeURIComponent(m[1]));var t=d&&d.tokens;if(!t||typeof t!=="object")return;var s=document.documentElement.style;Object.keys(t).forEach(function(k){if(/^--[a-z0-9-]+$/.test(k))s.setProperty(k,String(t[k]));});}catch(e){}}apply();addEventListener("hashchange",apply);})();
+</script>
+</head><body><main class="stage"><svg role="img"></svg></main>
+<script type="application/json" id="data">
+{
+  "kicker": "채용   /   가상 공채 1회 단계별 인원",
+  "title": "지원자 대부분은 서류 단계에서 빠짐",
+  "note": "가상 채용 1회 · 채운 사람 = 그 단계에 남은 사람, 빈 사람 = 바로 앞 단계에서 빠진 사람",
+  "key": "사람 하나 = 2명",
+  "per": 2,
+  "unit": "명",
+  "stages": [
+    {"label": "지원", "value": 200},
+    {"label": "면접", "value": 40, "dropLabel": "서류에서 빠짐"},
+    {"label": "합격", "value": 6, "dropLabel": "면접에서 빠짐"}
+  ]
+}
+</script>
+<script>
+(() => {
+  const root = document.documentElement;
+  const query = new URLSearchParams(location.search);
+  for (const key of ['embed','bare','static']) root.toggleAttribute('data-'+key, query.get(key)==='1');
+  const svg = document.querySelector('svg');
+  const defaults = JSON.parse(document.querySelector('#data').textContent);
+  const ink='var(--ink)', muted='var(--muted)', accent='var(--accent)', paper='var(--bg)';
+  const kept='color-mix(in srgb,var(--ink) 60%,var(--bg))';
+  const gone='color-mix(in srgb,var(--muted) 60%,var(--bg))';
+  function element(tag,attrs,container=svg){
+    const node=document.createElementNS('http://www.w3.org/2000/svg',tag);
+    for(const [key,value] of Object.entries(attrs)) node.setAttribute(key,value);
+    container.append(node);
+    return node;
+  }
+  function label(x,y,value,size,weight=600,color=ink,anchor='start',maxWidth=Infinity,container=svg){
+    const node=element('text',{x,y,'font-size':size,'font-weight':weight,fill:color,'text-anchor':anchor},container);
+    node.textContent=value;
+    if(node.getComputedTextLength()>maxWidth){
+      node.setAttribute('textLength',maxWidth);
+      node.setAttribute('lengthAdjust','spacingAndGlyphs');
+    }
+    return node;
+  }
+  const RATIO=1.7;
+  // 사람 표식: 칸 p x 1.7p 안에 머리와 어깨. style: kept(채움) | focus(강조 빈 고리) | gone(빈 고리)
+  function person(x,y,p,style,container){
+    const cx=x+p/2, r=p*.24, hy=y+p*.36;
+    const x0=cx-p*.38, x1=cx+p*.38, yt=y+p*.72, yb=y+p*1.6, rr=p*.3;
+    const body=`M${x0},${yb}L${x0},${yt+rr}Q${x0},${yt} ${x0+rr},${yt}L${x1-rr},${yt}Q${x1},${yt} ${x1},${yt+rr}L${x1},${yb}Z`;
+    if(style==='kept'){
+      element('circle',{cx,cy:hy,r,fill:kept},container);
+      element('path',{d:body,fill:kept},container);
+      return;
+    }
+    const sw=p*(style==='focus'?.1:.075);
+    const stroke=style==='focus'?accent:gone;
+    const fill=style==='focus'?'color-mix(in srgb,var(--accent) 16%,var(--bg))':'none';
+    const inset=sw/2;
+    element('circle',{cx,cy:hy,r:r-inset,fill,stroke,'stroke-width':sw},container);
+    const bodyIn=`M${x0+inset},${yb-inset}L${x0+inset},${yt+rr}Q${x0+inset},${yt+inset} ${x0+rr},${yt+inset}L${x1-rr},${yt+inset}Q${x1-inset},${yt+inset} ${x1-inset},${yt+rr}L${x1-inset},${yb-inset}Z`;
+    element('path',{d:bodyIn,fill,stroke,'stroke-width':sw,'stroke-linejoin':'round'},container);
+  }
+  function draw(){
+    let d=defaults;
+    try { const encoded=location.hash.match(/(?:^#|&)data=([^&]*)/);
+      if(encoded) d={...defaults,...JSON.parse(decodeURIComponent(encoded[1]))};
+    } catch {}
+    const embed=root.hasAttribute('data-embed'), bare=root.hasAttribute('data-bare');
+    const w=embed?Math.min(1280,Math.max(innerWidth,640)):1280;
+    const h=embed?innerHeight*w/innerWidth:720;
+    const narrow=w<900, pad=narrow?26:56;
+    const yStart=bare?pad:(narrow?94:146), bottom=h-(bare?pad:narrow?44:68);
+    const width=w-2*pad;
+    svg.replaceChildren(); svg.setAttribute('viewBox',[0,0,w,h].join(' '));
+    svg.setAttribute('aria-label',d.title);
+    document.title=d.title;
+    if(!bare){
+      label(pad,narrow?28:44,d.kicker,narrow?18:16,650,muted,'start',width);
+      label(pad,narrow?72:110,d.title,narrow?32:50,850,ink,'start',width);
+      label(pad,h-(narrow?12:21),d.note,narrow?18:14,500,muted,'start',width);
+    }
+
+    const per=Math.max(1,d.per||1);
+    const stages=(d.stages||[]).filter(s=>s&&s.value>=0);
+    if(!stages.length) return;
+    // 줄마다: 남은 사람(채움) + 바로 앞 단계에서 빠진 사람(빈 고리)
+    const rows=stages.map((s,i)=>{
+      const keptN=Math.round(s.value/per);
+      const prev=i>0?Math.round(stages[i-1].value/per):keptN;
+      return {stage:s,kept:keptN,gone:Math.max(0,prev-keptN),dropped:i>0?stages[i-1].value-s.value:0};
+    });
+    let focus=-1; rows.forEach((r,i)=>{ if(i>0 && (focus<0 || r.dropped>rows[focus].dropped)) focus=i; });
+    const maxN=Math.max(...rows.map(r=>r.kept+r.gone));
+
+    const stageSize=narrow?20:24, countSize=18;
+    const labelW=narrow?84:118;
+    const pillW=narrow?168:236;
+    const plotTop=yStart+(narrow?26:36);
+    const rowGap=narrow?16:30;
+    const availW=width-labelW-pillW-(narrow?14:24);
+    const availH=bottom-plotTop-(rows.length-1)*rowGap;
+    // 한 줄에 몇 명씩 놓을지: 사람 표식이 가장 커지는 줄 수
+    let best={p:0,C:maxN};
+    for(let L=1;L<=10;L++){
+      const C=Math.ceil(maxN/L);
+      const lines=rows.reduce((a,r)=>a+Math.max(1,Math.ceil((r.kept+r.gone)/C)),0);
+      const p=Math.min(availW/C, availH/(lines*RATIO));
+      if(p>best.p) best={p,C};
+    }
+    const {p,C}=best, lineH=p*RATIO;
+    const used=rows.reduce((a,r)=>a+Math.max(1,Math.ceil((r.kept+r.gone)/C))*lineH,0)+(rows.length-1)*rowGap;
+    let y=plotTop+Math.max(0,(bottom-plotTop-used)/2);
+    const x0=pad+labelW;
+
+    label(w-pad,yStart+(narrow?14:18),d.key,narrow?18:17,600,muted,'end');
+
+    rows.forEach((r,i)=>{
+      const n=r.kept+r.gone, lines=Math.max(1,Math.ceil(n/C)), rh=lines*lineH;
+      const g=element('g',{}); g.classList.add('arrive'); g.style.setProperty('--delay',(i*.28)+'s');
+      // 단계 이름과 남은 인원
+      const mid=y+rh/2;
+      label(pad,mid-(narrow?2:4),r.stage.label,stageSize,850,ink,'start',labelW-10,g);
+      label(pad,mid+countSize*1.15,r.stage.value+(d.unit||''),countSize,650,muted,'start',labelW-10,g);
+      for(let j=0;j<n;j++){
+        const col=Math.floor(j/lines), line=j%lines;
+        const style=j<r.kept?'kept':(i===focus?'focus':'gone');
+        person(x0+col*p,y+line*lineH,p,style,g);
+      }
+      // 강조 줄 끝: 빠진 무리 바로 옆에 붙은 면 안에 인원
+      if(i===focus){
+        const cols=Math.ceil(n/lines);
+        const px=x0+cols*p+p*.3;
+        const ph=Math.max(rh-p*.1, narrow?70:96);
+        const py=mid-ph/2;
+        const pw=Math.min(pillW, w-pad-px);
+        const numSize=Math.min(ph*.44, narrow?44:68);
+        const subSize=narrow?18:19;
+        element('rect',{x:px,y:py,width:pw,height:ph,rx:Math.min(ph/2,p*.9),fill:accent},g);
+        const block=numSize*.74+subSize*1.5;
+        const ny=py+(ph-block)/2+numSize*.74;
+        const t=label(px+pw/2,ny,String(r.dropped),numSize,900,paper,'middle',pw*.86,g);
+        const u=element('tspan',{'font-size':numSize*.45,'font-weight':800,dx:numSize*.04},t);
+        u.textContent=d.unit||'';
+        label(px+pw/2,ny+subSize*1.5,r.stage.dropLabel||'',subSize,750,paper,'middle',pw*.86,g);
+      }
+      y+=rh+rowGap;
+    });
+  }
+  draw();
+  addEventListener('resize',draw); addEventListener('hashchange',draw);
+})();
+</script></body></html>

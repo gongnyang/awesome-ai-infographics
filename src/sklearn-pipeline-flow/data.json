@@ -1,0 +1,28 @@
+{
+  "kicker": "scikit-learn 파이프라인: 빈칸 채우기 → 크기 맞추기 → 분류기",
+  "title": "파이프라인은 학습 데이터로 맞춘 값을 시험 데이터에 그대로 씀",
+  "titleEm": "시험 데이터에 그대로 씀",
+  "note": "빈칸은 학습 데이터의 열 평균으로 채우고, 크기는 학습 데이터의 평균·표준편차로 맞춤. 칸 안은 예시 값(지어낸 고객 기록)",
+  "columns": ["나이", "방문 수"],
+  "trainName": "학습 데이터",
+  "trainTag": "fit",
+  "testName": "시험 데이터",
+  "testTag": "predict",
+  "steps": [
+    {"label": "빈칸 채우기", "tag": "SimpleImputer"},
+    {"label": "크기 맞추기", "tag": "StandardScaler"},
+    {"label": "분류기", "tag": "LogisticRegression", "learned": "규칙을 익힘"}
+  ],
+  "train": [
+    {"values": [34, 8]},
+    {"values": [null, 15]},
+    {"values": [41, 11]},
+    {"values": [29, null]},
+    {"values": [44, 14]}
+  ],
+  "test": [
+    {"values": [52, 6], "pred": "해지"},
+    {"values": [null, 13], "pred": "유지"},
+    {"values": [31, null], "pred": "유지"}
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "slug": "state-machine-exception",
+  "family": "infographic",
+  "kind": "state machine",
+  "ko": "상태 전이",
+  "en": "Booking review with a correction loop",
+  "oneLiner": "대관 신청이 심사에서 시간 조정으로 빠졌다가 정정 제출 후 같은 심사로 돌아옴",
+  "answers": [
+    "과정·구조"
+  ],
+  "expression": [
+    "상태 경로",
+    "정정 루프",
+    "예외 테두리"
+  ],
+  "dataShape": "{states:상태명 3–6개, transitions:인접 전이명, branchAt:분기 상태 인덱스, exception, outLabel, backLabel, title, titleAccent, kicker, note}",
+  "useWhen": "정정 뒤 어느 단계로 돌아오는지 밝혀야 할 때",
+  "avoid": "여러 예외가 서로 다른 복귀 지점을 가질 때",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "question": "과정·구조",
+  "shape": "steps",
+  "focus_device": "예외 상태(주황 테두리)",
+  "track": "deck",
+  "themes": []
+}

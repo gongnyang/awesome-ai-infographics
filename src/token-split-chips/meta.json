@@ -1,0 +1,20 @@
+{
+  "slug": "token-split-chips",
+  "family": "infographic",
+  "kind": "토큰 분해 칩",
+  "ko": "글자·바이트·토큰 분해 칩",
+  "en": "Characters to bytes to tokens split chips",
+  "oneLiner": "한 문장을 글자 줄, UTF-8 바이트 줄, 토큰 줄 세 단으로 같은 바이트 눈금에 맞춰 쌓고 가는 선으로 어느 바이트가 어느 토큰으로 가는지 이어 어디서 쪼개지는지 보이는 원리 도식. 글자 하나가 통째로 든 토큰은 흰 칩, 글자를 가른 바이트 조각 토큰은 점선 칩. 토큰 줄 오른쪽 끝에 붙은 강조 받침 면 안에 토큰 수",
+  "question": ["과정·구조", "단일 수치"],
+  "shape": "steps",
+  "answers": ["과정·구조", "단일 수치"],
+  "expression": ["강조 면", "표식 안 숫자", "같은 눈금 정렬", "점선 칩"],
+  "dataShape": "{kicker, title, titleEm, note, text, chars: [글자], bytes: [[16진수 2자리]](글자별, 없거나 글자 수와 안 맞으면 UTF-8로 직접 셈), tokens: [{text(칩 글, 없으면 글자나 바이트로 채움), span: [시작, 끝)(바이트 번호, 0부터), id(토큰 ID, 선택)}] 1-24개, tokenizer(숫자 아래 딸린 글), tokenLabel(숫자 위 이름, 기본 '토큰')}. 바이트 24개(좁은 판 16개)를 넘는 글자는 뒤에서 덜고 '외 n자'. 겹치는 구간의 토큰은 뺌",
+  "useWhen": "토큰이 무엇인지, 같은 글자 수라도 언어마다 토큰 수가 왜 다른지, 비용이 왜 늘어나는지 설명하는 원리·비용 장",
+  "avoid": "여러 문장의 토큰 수를 비교하는 것이 결론이면 bar-single-accent, 바이트가 수십 개를 넘는 긴 문단",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": { "type": "original", "from": "" },
+  "license": "MIT",
+  "credits": []
+}

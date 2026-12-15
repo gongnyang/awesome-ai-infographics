@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>사진 검색에서만 안드로이드 사용자가 iOS를 앞섬</title>
+<style>
+:root {
+  --bg:#FFFFFF; --ink:#0D0D0F; --accent:#FFD60A; --accent-2:#1F4FD8;
+  --muted:#59595d; --surface:color-mix(in srgb,var(--ink) 7%,var(--bg)); --line:1px;
+  --font:Pretendard,"Pretendard Variable","Noto Sans CJK KR",system-ui,sans-serif;
+}
+* { box-sizing:border-box }
+html, body { margin:0; height:100%; background:var(--bg); color:var(--ink); overflow:hidden }
+body { display:grid; place-items:center; font-family:var(--font) }
+.stage { width:min(100vw,177.77778vh); aspect-ratio:16/9 }
+[data-embed] .stage { width:100vw; height:100vh; aspect-ratio:auto }
+svg { display:block; width:100%; height:100%; overflow:hidden }
+text { font-family:var(--font); letter-spacing:-.035em; font-variant-numeric:lining-nums }
+</style>
+<script data-tokens-override>
+/* #data= 안의 tokens 객체({"--accent":"#..."})를 :root에 덮어씀. 조합·예시가 조각 색을 한 체계로 맞출 때 씀 */
+(function(){function apply(){try{var m=location.hash.match(/(?:^#|&)data=([^&]*)/);if(!m)return;var d=JSON.parse(decodeURIComponent(m[1]));var t=d&&d.tokens;if(!t||typeof t!=="object")return;var s=document.documentElement.style;Object.keys(t).forEach(function(k){if(/^--[a-z0-9-]+$/.test(k))s.setProperty(k,String(t[k]));});}catch(e){}}apply();addEventListener("hashchange",apply);})();
+</script>
+</head>
+<body>
+<main class="stage"><svg role="img" aria-labelledby="heading summary"><title id="heading"></title><desc id="summary"></desc><g id="art"></g></svg></main>
+<script type="application/json" id="data">
+{
+  "kicker": "쇼핑 앱  /  기능별 주간 사용자, iOS 대 안드로이드",
+  "title": "사진 검색에서만 안드로이드 사용자가 iOS를 앞섬",
+  "note": "주간 활성 사용자 기준 · 단위 만 명 · 열 높이는 사용자 수에 비례, 초점 범주는 폭을 넓힘 · 가상 쇼핑 앱 예시 데이터",
+  "unit": "만 명",
+  "series": ["iOS", "안드로이드"],
+  "categories": [
+    { "label": "장바구니", "values": [46.0, 31.7] },
+    { "label": "사진 검색", "values": [38.9, 52.4] },
+    { "label": "간편 결제", "values": [41.3, 27.5] }
+  ]
+}
+</script>
+<script>
+(() => {
+  const root = document.documentElement;
+  const options = new URLSearchParams(location.search);
+  for (const key of ['embed','bare','static']) root.toggleAttribute('data-' + key, options.get(key) === '1');
+  const svg = document.querySelector('svg');
+  const art = document.querySelector('#art');
+  const defaults = JSON.parse(document.querySelector('#data').textContent);
+  function element(tag, attrs, container = art) {
+    const node = document.createElementNS(svg.namespaceURI, tag);
+    for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+    container.append(node);
+    return node;
+  }
+  function box(x, y, width, height, fill) {
+    return element('rect', {x, y, width, height, fill});
+  }
+  function lettering(x, y, content, size, weight, color, maxWidth) {
+    const node = element('text', {x, y, 'font-size':size, 'font-weight':weight, fill:color});
+    node.textContent = content;
+    const measured = node.getComputedTextLength();
+    if (maxWidth && measured > maxWidth) node.setAttribute('font-size', size * maxWidth / measured);
+    return node;
+  }
+  function draw() {
+    const data = {...defaults};
+    try {
+      const encoded = location.hash.match(/(?:^#|&)data=([^&]*)/);
+      if (encoded) Object.assign(data, JSON.parse(decodeURIComponent(encoded[1])));
+    } catch {}
+    const embed = root.hasAttribute('data-embed');
+    const bare = root.hasAttribute('data-bare');
+    const w = embed ? Math.min(1280, Math.max(640, innerWidth)) : 1280;
+    const h = embed ? innerHeight * w / innerWidth : 720;
+    const small = w < 900;
+    const inset = small ? 24 : 44;
+    const y0 = bare ? 0 : small ? 100 : 139;
+    const end = bare ? h : h - (small ? 38 : 45);
+    svg.setAttribute('viewBox', [0, 0, w, h].join(' '));
+    art.replaceChildren();
+    document.title = document.querySelector('#heading').textContent = data.title;
+    if (!bare) {
+      lettering(inset, small ? 31 : 43, data.kicker, small ? 18 : 19, 650, 'var(--muted)', w-2*inset);
+      lettering(inset, small ? 79 : 105, data.title, small ? 35 : 53, 850, 'var(--ink)', w-2*inset);
+    }
+
+    const cats = data.categories;
+    // 노랑 계열(둘째)이 검정 계열(첫째)을 가장 크게 앞지른 범주 하나가 초점
+    let focus = 0, best = -Infinity;
+    cats.forEach((c, i) => { const lead = c.values[1] - c.values[0]; if (lead > best) { best = lead; focus = i; } });
+    const peak = Math.max(...cats.flatMap(c => c.values));
+    const left = bare ? 0 : inset;
+    const span = w - 2*left;
+    const gap = small ? 14 : 26;
+    // 초점 범주는 폭을 넓혀 큰 숫자가 들어갈 자리를 줌(폭은 값과 무관, 높이만 값)
+    const weights = cats.map((c, i) => i === focus ? 1.5 : 1);
+    const unitW = (span - gap*(cats.length-1)) / weights.reduce((a, b) => a + b, 0);
+    const plinth = small ? 50 : 74;
+    const floor = end - plinth;
+    const ceiling = y0 + (small ? 10 : 18);
+    const tall = floor - ceiling;
+    const tag = small ? 18 : 20;
+    const fmt = v => Number(v).toLocaleString('ko-KR', {minimumFractionDigits:1, maximumFractionDigits:1});
+
+    let gx = left;
+    cats.forEach((c, g) => {
+      const groupW = unitW * weights[g];
+      const colW = groupW / 2;
+      const pad = Math.max(10, Math.min(colW*.09, 24));
+      const room = colW - 2*pad;
+      const isFocus = g === focus;
+      // 받침: 파랑 면 안에 범주 이름
+      box(gx, floor, groupW, end-floor, 'var(--accent-2)');
+      lettering(gx+pad, floor + plinth/2 + (small ? 8 : 11), c.label, small ? 22 : 31, 800, 'var(--bg)', groupW-2*pad);
+
+      c.values.forEach((v, s) => {
+        const cx = gx + s*colW;
+        const ch = Math.max(tag*3.4, tall * v / peak);
+        const cy = floor - ch;
+        const yellow = s === 1;
+        const fill = yellow ? (isFocus ? 'var(--accent)' : 'color-mix(in srgb,var(--accent) 34%,var(--bg))') : 'var(--ink)';
+        const ink = yellow ? 'var(--ink)' : 'var(--bg)';
+        box(cx, cy, colW, ch, fill);
+        const hero = isFocus && yellow;
+        const want = hero ? Math.min(small ? 110 : 168, ch*.4) : (small ? 30 : 46);
+        const num = lettering(cx+pad, 0, fmt(v), want, 850, ink, room);
+        const size = +num.getAttribute('font-size');
+        const base = cy + pad*.7 + size*.78;
+        num.setAttribute('y', base);
+        // 계열 이름: 제 크기로 안 들어가면 초점 범주에만 남김(색이 계열을 알려 줌)
+        const seriesTag = lettering(cx+pad, base + tag + (hero ? 16 : 10), data.series[s], tag, 700, ink);
+        if (seriesTag.getComputedTextLength() > room) {
+          if (isFocus) seriesTag.setAttribute('font-size', tag * room / seriesTag.getComputedTextLength());
+          else seriesTag.remove();
+        }
+        if (hero && best > 0 && ch > size + tag*5) {
+          const lead = lettering(cx+pad, floor - pad, data.series[0] + '보다 ' + fmt(best) + data.unit + ' 많음', tag, 750, ink);
+          if (lead.getComputedTextLength() > room) lead.remove();
+        }
+      });
+      gx += groupW + gap;
+    });
+
+    if (!bare) lettering(inset, h-14, data.note, small ? 18 : 15, 500, 'var(--muted)', w-2*inset);
+    document.querySelector('#summary').textContent = [...art.querySelectorAll('text')].map(el => el.textContent).join(' · ');
+  }
+  addEventListener('resize',draw);
+  addEventListener('hashchange',draw);
+  draw();
+})();
+</script>
+</body>
+</html>

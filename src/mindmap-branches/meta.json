@@ -1,0 +1,20 @@
+{
+  "slug": "mindmap-branches",
+  "family": "diagram",
+  "kind": "마인드맵",
+  "ko": "중심 주제 + 가지",
+  "en": "Mind map: branches curve out left and right from a central topic, each carrying its items as leaves",
+  "oneLiner": "가운데 주제에서 가지가 좌우로 굽은 선으로 뻗는 마인드맵. 가지 끝 마디 안에 가지 이름과 항목 수, 가지 선 굵기도 항목 수이고, 가지마다 그 항목이 잎(점 + 이름)으로 달림. 강조 가지 하나는 선·잎을 강조색으로, 마디는 작은 강조 받침(이름·전체 대비 근거·항목 수)으로. 판이 좁으면 잎을 강조 가지만 남기거나 빼고 마디 안 항목 수로 대신함",
+  "question": "위계",
+  "shape": "tree",
+  "answers": ["위계"],
+  "expression": ["한 곳 강조", "직접 라벨", "표식 안 숫자"],
+  "dataShape": "{kicker, title, titleEm, note, center, unit, sub, focus, rows: [{label, items, value}]} 가지 1-8개(9개부터 잘리고 「외 n개」). items: 그 가지의 항목 이름 목록(잎으로 달림, 가지당 12개까지, 넘으면 11개 + 「외 n개」), value: 항목 수(없으면 items 개수). 이름이 같은 가지는 처음 것만. focus는 가지 label|순서 번호|max|min, 없으면 항목이 가장 많은 가지. center: 가운데 주제 이름. sub: 강조 받침 안 근거 글(없으면 「전체 n개 가운데」). 좌우 배치는 잎 수로 균형을 맞춤(강조 가지는 오른쪽)",
+  "useWhen": "한 주제를 갈래 몇 개로 나누고 갈래마다 든 항목까지 한눈에 보이면서, 한 갈래가 가장 크거나 지금 다룰 갈래라는 것이 결론일 때",
+  "avoid": "순서·인과가 있으면 process-steps-linear, 3단 이상 깊은 위계면 tree-dendrogram, 갈래별 값 비교가 결론이면 bar-single-accent",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": { "type": "original", "from": "" },
+  "license": "MIT",
+  "credits": []
+}

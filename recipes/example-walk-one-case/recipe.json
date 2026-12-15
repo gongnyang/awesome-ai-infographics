@@ -1,0 +1,34 @@
+{
+  "slug": "example-walk-one-case",
+  "ko": "사례 1건 따라가기",
+  "en": "Walk one case end to end",
+  "oneLiner": "실제 문장 1건이 분류기를 지나 유형별 확률을 거쳐 한 창구에 배정되기까지를 판 전체에 한 그림으로 따라가는 한 장.",
+  "says": "이 한 건은 이렇게 판단되어 여기에 닿음.",
+  "layout": "full-bleed-one",
+  "steps": [
+    {
+      "slot": "hero",
+      "piece": "wiring-input-model-output",
+      "role": "주인공",
+      "note": "실제 문장 한 건을 왼쪽에 그대로 싣고, 분류기를 지나 후보 확률을 거쳐 아래 배정 결과로 돌아오는 끝까지를 한 그림에 담음. 확률 합은 100, 고른 후보는 가장 큰 값, 결과 이름은 제목과 같은 말."
+    }
+  ],
+  "useWhen": "강의에서 원리를 설명한 뒤 실제 입력 1건이 처음부터 끝까지 어떻게 처리되는지 따라가 보여 줄 때 고름.",
+  "avoid": "사례가 여러 건이거나 결과 통계를 말하는 장이면 쓰지 않음. 처리 단계가 넷 이상이면 document-stations-five 같은 단계 조각으로 바꿈.",
+  "slides": [
+    "example-walk"
+  ],
+  "routes": [
+    "lecture",
+    "proposal"
+  ],
+  "theme": "plain",
+  "alternates": {
+    "hero": [
+      "waveform-to-document",
+      "document-stations-five",
+      "input-agent-checklist",
+      "anatomy-split-pieces"
+    ]
+  }
+}

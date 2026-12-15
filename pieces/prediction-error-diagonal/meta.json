@@ -1,0 +1,35 @@
+{
+  "slug": "prediction-error-diagonal",
+  "family": "chart",
+  "kind": "예측 오차 산점도",
+  "ko": "시간당 주문량",
+  "en": "Prediction error",
+  "oneLiner": "시간당 주문량에서 가장 큰 오차는 과소 예측",
+  "question": "편차",
+  "shape": "scatter",
+  "answers": [
+    "편차"
+  ],
+  "useWhen": "예측 오차의 방향과 크기를 비교할 때",
+  "avoid": "관측 시점의 순서가 중요할 때",
+  "dataShape": "actual, predicted",
+  "motion": "등장",
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "expression": [
+    "한 곳 강조",
+    "직접 라벨"
+  ],
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ],
+  "motionRef": []
+}

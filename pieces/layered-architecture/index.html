@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>layered-architecture</title>
+<style>
+  :root {
+    --bg: #F3F5F9;
+    --ink: #121826;
+    --muted: #6B7587;
+    --accent: #6E56CF;
+    --accent-2: #6E56CF;
+    --surface: color-mix(in srgb, var(--bg) 93%, var(--ink));
+    --line: 1.25px;
+    --font: "Pretendard", "Pretendard Variable", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; overflow: hidden; background: var(--bg); }
+  body { font-family: var(--font); color: var(--ink); -webkit-font-smoothing: antialiased; }
+  .stage {
+    position: absolute; left: 50%; top: 50%;
+    width: 1280px; height: 720px;
+    transform: translate(-50%, -50%); transform-origin: 50% 50%;
+    background: var(--bg); color: var(--ink);
+    display: grid; grid-template-rows: auto 1fr auto;
+    padding: 56px 80px 34px;
+  }
+  html[data-embed] .stage { padding: 36px 44px 24px; }
+  html[data-bare] .stage { padding: 22px 26px; grid-template-rows: 1fr; }
+  html[data-bare] .head, html[data-bare] .foot { display: none; }
+  .head { margin-bottom: 22px; }
+  .kicker { font-size: 17px; font-weight: 500; color: color-mix(in srgb, var(--ink) 58%, var(--bg)); }
+  .title {
+    margin-top: 8px; font-size: 38px; font-weight: 700; line-height: 1.25; letter-spacing: -0.025em;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .plot { position: relative; min-height: 0; }
+  .plot svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; }
+  .foot {
+    margin-top: 18px; padding-top: 12px;
+    border-top: var(--line) solid color-mix(in srgb, var(--muted) 30%, var(--bg));
+    font-size: 14px; color: color-mix(in srgb, var(--ink) 50%, var(--bg));
+  }
+  svg text { font-family: var(--font); }
+  .band { fill: var(--surface); }
+  .band.is-focus { fill: color-mix(in srgb, var(--accent) 9%, var(--bg)); stroke: var(--accent); stroke-width: calc(var(--line) * 1.4); }
+  .card { fill: var(--bg); stroke: color-mix(in srgb, var(--muted) 38%, var(--bg)); stroke-width: var(--line); }
+  .card.is-focus { fill: var(--bg); stroke: color-mix(in srgb, var(--accent) 70%, var(--bg)); stroke-width: calc(var(--line) * 1.2); }
+  .card-t { fill: var(--ink); font-weight: 600; }
+  .card-t.is-focus { fill: color-mix(in srgb, var(--accent) 80%, var(--ink)); }
+  .lname { fill: var(--ink); font-weight: 700; letter-spacing: -0.01em; }
+  .lname.is-focus { fill: var(--accent); }
+  .ldesc { fill: color-mix(in srgb, var(--ink) 55%, var(--bg)); }
+  .lidx { fill: color-mix(in srgb, var(--muted) 70%, var(--bg)); font-weight: 600; letter-spacing: 0.06em; }
+  .lidx.is-focus { fill: var(--accent); }
+  .tick { fill: var(--accent); }
+  .link { fill: none; stroke: color-mix(in srgb, var(--ink) 55%, var(--bg)); stroke-width: var(--line); }
+  .link-head { fill: color-mix(in srgb, var(--ink) 55%, var(--bg)); }
+  .port { fill: var(--bg); stroke: color-mix(in srgb, var(--ink) 55%, var(--bg)); stroke-width: var(--line); }
+</style>
+<script data-tokens-override>
+/* #data= 안의 tokens 객체({"--accent":"#..."})를 :root에 덮어씀. 조합·예시가 조각 색을 한 체계로 맞출 때 씀 */
+(function(){function apply(){try{var m=location.hash.match(/(?:^#|&)data=([^&]*)/);if(!m)return;var d=JSON.parse(decodeURIComponent(m[1]));var t=d&&d.tokens;if(!t||typeof t!=="object")return;var s=document.documentElement.style;Object.keys(t).forEach(function(k){if(/^--[a-z0-9-]+$/.test(k))s.setProperty(k,String(t[k]));});}catch(e){}}apply();addEventListener("hashchange",apply);})();
+</script>
+</head>
+<body>
+<main class="stage">
+  <header class="head">
+    <p class="kicker" id="kicker"></p>
+    <h1 class="title" id="title"></h1>
+  </header>
+  <div class="plot" id="plot"><svg id="fig" role="img" preserveAspectRatio="xMidYMid meet"></svg></div>
+  <footer class="foot" id="note"></footer>
+</main>
+
+<script type="application/json" id="data">
+{
+  "kicker": "동네 빵집 주문 앱의 구성",
+  "title": "모든 주문은 가운데 서비스 층을 거쳐 기록으로 넘어감",
+  "note": "예시 데이터. 층과 칸 이름은 지어낸 것이고, 선은 요청이 넘어가는 길",
+  "focus": 1,
+  "layers": [
+    { "name": "화면", "desc": "손님과 사장이 보는 곳", "items": ["손님 주문 앱", "매장 키오스크", "사장님 관리 화면"] },
+    { "name": "서비스", "desc": "요청을 받아 처리함", "items": ["주문 접수", "결제 처리", "재고 관리"] },
+    { "name": "데이터", "desc": "남겨 두는 기록", "items": ["주문 기록", "결제 내역", "메뉴·재고표"] },
+    { "name": "기반", "desc": "앱이 도는 자리", "items": ["웹 서버", "매일 백업"] }
+  ],
+  "links": [
+    ["손님 주문 앱", "주문 접수"],
+    ["매장 키오스크", "주문 접수"],
+    ["사장님 관리 화면", "재고 관리"],
+    ["주문 접수", "주문 기록"],
+    ["결제 처리", "결제 내역"],
+    ["재고 관리", "메뉴·재고표"],
+    ["주문 기록", "매일 백업"],
+    ["결제 내역", "매일 백업"]
+  ]
+}
+</script>
+<!--
+  데이터 꼴
+  layers  [{name, desc?, items:[칸 이름 1-4개], focus?}] 3-5층. 위에서 아래로 쌓임
+  focus   강조할 층 번호(0부터). 없으면 focus:true인 층, 그것도 없으면 강조 없음
+  links   [[보내는 칸 이름, 받는 칸 이름], ...] 선택. 바로 위아래 층 사이만 그림. 없으면 층 사이를 가운데 선 하나로 이음
+          칸 이름은 전체에서 겹치지 않게 씀
+-->
+<script>
+(() => {
+  'use strict';
+  const NS = 'http://www.w3.org/2000/svg';
+  const q = new URLSearchParams(location.search);
+  const root = document.documentElement;
+  ['embed', 'bare', 'static'].forEach((k) => { if (q.get(k) === '1') root.setAttribute('data-' + k, ''); });
+  const embed = q.get('embed') === '1';
+  const still = q.get('static') === '1' ||
+    (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const stage = document.querySelector('.stage');
+  const plot = document.getElementById('plot');
+  const svg = document.getElementById('fig');
+
+  let narrow = false;
+  function fit() {
+    const iw = window.innerWidth, ih = window.innerHeight;
+    let w = 1280, h = 720, s;
+    if (root.hasAttribute('data-embed')) {
+      w = Math.max(640, Math.min(1280, iw)); s = iw / w; h = ih / s;
+    } else {
+      s = Math.min(iw / 1280, ih / 720);
+    }
+    stage.style.width = w + 'px';
+    stage.style.height = h + 'px';
+    stage.style.transform = 'translate(-50%, -50%) scale(' + s + ')';
+    narrow = root.hasAttribute('data-embed') && w < 900;
+    if (narrow) root.setAttribute('data-narrow', '1'); else root.removeAttribute('data-narrow');
+  }
+
+  // 데이터 블록 위에 #data=<JSON> 을 얕게 덮어씀. 파싱 실패면 무시
+  function rawData() {
+    let raw;
+    try { raw = JSON.parse(document.getElementById('data').textContent); } catch (e) { raw = {}; }
+    if (raw == null || typeof raw !== 'object') raw = {};
+    const m = /^#data=(.*)$/.exec(location.hash);
+    if (m) {
+      try {
+        const o = JSON.parse(decodeURIComponent(m[1]));
+        if (o && typeof o === 'object' && !Array.isArray(o)) raw = Object.assign(Array.isArray(raw) ? {} : raw, o);
+      } catch (e) { /* 무시 */ }
+    }
+    return raw;
+  }
+
+  function el(name, attrs, parent) {
+    const e = document.createElementNS(NS, name);
+    for (const k in attrs) if (attrs[k] != null) e.setAttribute(k, attrs[k]);
+    (parent || svg).appendChild(e);
+    return e;
+  }
+  function measure(str, size, weight) {
+    const t = el('text', { x: 0, y: -9999 });
+    t.style.fontSize = size + 'px';
+    t.style.fontWeight = weight || 400;
+    t.textContent = str;
+    const w = t.getComputedTextLength();
+    t.remove();
+    return w;
+  }
+  function fitText(str, size, weight, maxW) {
+    str = String(str == null ? '' : str);
+    if (measure(str, size, weight) <= maxW) return str;
+    let s = str;
+    while (s.length > 1 && measure(s + '…', size, weight) > maxW) s = s.slice(0, -1);
+    return s.trimEnd() + '…';
+  }
+  function wrap(str, size, weight, maxW, maxLines) {
+    const words = String(str == null ? '' : str).split(/\s+/).filter(Boolean);
+    const lines = [];
+    let cur = '';
+    words.forEach((w) => {
+      const t = cur ? cur + ' ' + w : w;
+      if (!cur || measure(t, size, weight) <= maxW) cur = t;
+      else { lines.push(cur); cur = w; }
+    });
+    if (cur) lines.push(cur);
+    if (lines.length > maxLines) {
+      const rest = lines.slice(maxLines - 1).join(' ');
+      lines.length = maxLines - 1;
+      lines.push(fitText(rest, size, weight, maxW));
+    }
+    return lines.map((l) => fitText(l, size, weight, maxW));
+  }
+  function text(parent, x, y, str, o) {
+    const t = el('text', { x: x, y: y, 'text-anchor': o.anchor || 'start', class: o.cls }, parent);
+    t.style.fontSize = o.size + 'px';
+    t.textContent = str;
+    return t;
+  }
+  function setText(id, s) {
+    const n = document.getElementById(id);
+    n.textContent = s || '';
+    n.style.display = s ? '' : 'none';
+  }
+  function fitTitle(node, max, min) {
+    let s = max;
+    node.style.fontSize = s + 'px';
+    while (node.scrollWidth > node.clientWidth && s > min) { s -= 1; node.style.fontSize = s + 'px'; }
+  }
+  // 그릴 자리가 최소 크기보다 작으면 같은 비율로 좌표계를 키워 전체를 줄여 보임
+  function frame(W, H, minW, minH) {
+    const k = Math.max(1, minW / Math.max(W, 1), minH / Math.max(H, 1));
+    const VW = W * k, VH = H * k;
+    svg.setAttribute('viewBox', '0 0 ' + VW + ' ' + VH);
+    return [VW, VH];
+  }
+  function appear(node, delay, dur, dy) {
+    node.animate([
+      { opacity: 0, transform: 'translate(0px,' + (dy || 0) + 'px)' },
+      { opacity: 1, transform: 'translate(0px,0px)' }
+    ], { duration: dur || 420, delay: delay, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' });
+  }
+  function drawOn(path, delay, dur) {
+    path.setAttribute('pathLength', 1);
+    path.animate([
+      { strokeDasharray: '1 1', strokeDashoffset: 1 },
+      { strokeDasharray: '1 1', strokeDashoffset: 0 }
+    ], { duration: dur || 500, delay: delay, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'backwards' });
+  }
+
+  // 직각으로 꺾이는 연결선(모서리 둥글게)
+  function orth(xa, ya, ym, xb, yb, r) {
+    if (Math.abs(xa - xb) < 1) return 'M' + xa + ',' + ya + ' V' + yb;
+    const sx = Math.sign(xb - xa), s1 = Math.sign(ym - ya) || 1, s2 = Math.sign(yb - ym) || 1;
+    r = Math.min(r, Math.abs(xb - xa) / 2, Math.abs(ym - ya), Math.abs(yb - ym));
+    return 'M' + xa + ',' + ya + ' V' + (ym - s1 * r) + ' Q' + xa + ',' + ym + ' ' + (xa + sx * r) + ',' + ym +
+      ' H' + (xb - sx * r) + ' Q' + xb + ',' + ym + ' ' + xb + ',' + (ym + s2 * r) + ' V' + yb;
+  }
+
+  function draw(d, W, H) {
+    const raw = (Array.isArray(d.layers) ? d.layers : []).filter((l) => l && l.name != null).slice(0, 5);
+    const layers = raw.map((l) => ({
+      name: String(l.name), desc: l.desc ? String(l.desc) : '',
+      items: (Array.isArray(l.items) ? l.items : []).slice(0, 4).map(String)
+    }));
+    const n = layers.length;
+    if (!n) return;
+    let fi = typeof d.focus === 'number' ? d.focus : raw.findIndex((l) => l.focus === true);
+    if (!(fi >= 0 && fi < n)) fi = -1;
+
+    // 좁은 판: 좌표계를 키워 줄이지 않고 그리는 폭 그대로. 층 번호·설명은 숨기고 글자 18px 이상
+    const [VW, VH] = narrow ? frame(W, H, 0, n * 44 + (n - 1) * 22) : frame(W, H, 820, n * 86 + (n - 1) * 32);
+    const LW = narrow
+      ? Math.min(150, Math.max.apply(null, layers.map((L) => measure(L.name, 22, 700))) + 8)
+      : Math.max(140, Math.min(210, VW * 0.18));
+    const bx = LW + (narrow ? 14 : 22), bw = VW - bx;
+    const gap = narrow ? Math.max(22, Math.min(40, VH * 0.08)) : Math.max(32, Math.min(56, VH * 0.085));
+    const bh = (VH - gap * (n - 1)) / n;
+    const pad = Math.max(10, Math.min(18, bh * 0.15));
+    const ch = bh - pad * 2;
+    const FS = narrow ? 18 : ch < 50 ? 16.5 : 18.5;
+
+    const cards = {};
+    const gLinks = el('g', {});
+    layers.forEach((L, i) => {
+      const y = i * (bh + gap);
+      const foc = i === fi ? ' is-focus' : '';
+      const g = el('g', {});
+      el('rect', { class: 'band' + foc, x: bx, y: y, width: bw, height: bh, rx: 14 }, g);
+
+      // 왼쪽 층 이름
+      const dl = L.desc && !narrow ? wrap(L.desc, 15, 400, LW - 6, bh > 96 ? 2 : 1) : [];
+      const blockH = 15 + 8 + 24 + dl.length * 20;
+      let ty = y + bh / 2 - blockH / 2;
+      if (foc) el('rect', { class: 'tick', x: LW + (narrow ? 4 : 6), y: y + Math.min(14, bh * 0.2), width: 4, height: bh - 2 * Math.min(14, bh * 0.2), rx: 2 }, g);
+      if (narrow) {
+        text(g, 0, y + bh / 2 + 22 * 0.36, fitText(L.name, 22, 700, LW - 6), { cls: 'lname' + foc, size: 22 });
+      } else {
+        text(g, 0, ty + 12, String(i + 1).padStart(2, '0'), { cls: 'lidx' + foc, size: 13 });
+        text(g, 0, ty + 15 + 8 + 20, fitText(L.name, 24, 700, LW - 6), { cls: 'lname' + foc, size: 24 });
+      }
+      dl.forEach((ln, j) => text(g, 0, ty + 15 + 8 + 24 + (j + 1) * 20 - 3, ln, { cls: 'ldesc', size: 15 }));
+
+      // 칸
+      const k = Math.max(1, L.items.length);
+      const cg = narrow ? 10 : 14;
+      const cw = Math.min(280, (bw - pad * 2 - (k - 1) * cg) / k);
+      const total = k * cw + (k - 1) * cg;
+      const x0 = bx + (bw - total) / 2;
+      L.items.forEach((name, j) => {
+        const x = x0 + j * (cw + cg);
+        el('rect', { class: 'card' + foc, x: x, y: y + pad, width: cw, height: ch, rx: 10 }, g);
+        const lines = wrap(name, FS, 600, cw - (narrow ? 14 : 22), ch >= (narrow ? FS * 2.6 + 4 : 64) ? 2 : 1);
+        const lh = FS * 1.3;
+        lines.forEach((ln, m) => {
+          text(g, x + cw / 2, y + pad + ch / 2 - (lines.length - 1) * lh / 2 + m * lh + FS * 0.36, ln,
+            { cls: 'card-t' + foc, size: FS, anchor: 'middle' });
+        });
+        if (!(name in cards)) cards[name] = { layer: i, x: x, w: cw, top: y + pad, bot: y + pad + ch, outs: [], ins: [] };
+      });
+      layers[i].y = y;
+    });
+
+    // 연결: 바로 위아래 층 사이만
+    let links = (Array.isArray(d.links) ? d.links : [])
+      .map((p) => (Array.isArray(p) ? { a: cards[p[0]], b: cards[p[1]] } : null))
+      .filter((p) => p && p.a && p.b && Math.abs(p.a.layer - p.b.layer) === 1);
+    if (!links.length && !(Array.isArray(d.links) && d.links.length)) {
+      for (let i = 0; i < n - 1; i++) {
+        const y1 = layers[i].y + bh, y2 = layers[i + 1].y;
+        el('path', { class: 'link', d: 'M' + (bx + bw / 2) + ',' + (y1 + 4) + ' V' + (y2 - 10) }, gLinks);
+        el('path', { class: 'link-head', d: 'M' + (bx + bw / 2) + ',' + (y2 - 2) + ' l-5,-9 l10,0 z' }, gLinks);
+      }
+      return;
+    }
+    links.forEach((L) => {
+      const down = L.b.layer > L.a.layer;
+      L.down = down;
+      (down ? L.a.outs : L.a.ins).push(L);   // 위 칸의 아래쪽 이음점
+      (down ? L.b.ins : L.b.outs).push(L);   // 아래 칸의 위쪽 이음점
+    });
+    // 위 칸 아래쪽(outs 자리)과 아래 칸 위쪽(ins 자리)에 이음점을 고르게 나눔
+    Object.keys(cards).forEach((key) => {
+      const c = cards[key];
+      const lowerSide = c.outs, upperSide = c.ins;
+      const spread = (list, isBottom) => {
+        list.sort((p, q) => {
+          const op = isBottom ? (p.down ? p.b : p.a) : (p.down ? p.a : p.b);
+          const oq = isBottom ? (q.down ? q.b : q.a) : (q.down ? q.a : q.b);
+          return (op.x + op.w / 2) - (oq.x + oq.w / 2);
+        });
+        const step = Math.min(26, c.w / (list.length + 1));
+        list.forEach((L, j) => {
+          const px = c.x + c.w / 2 + (j - (list.length - 1) / 2) * step;
+          if (isBottom) L.xTop = px; else L.xBot = px;
+        });
+      };
+      spread(lowerSide, true);
+      spread(upperSide, false);
+    });
+    // 층 사이 틈마다 꺾이는 높이를 나눠 가로 구간이 겹치지 않게 함
+    // 오른쪽으로 꺾는 선은 오른쪽 것부터 위에, 왼쪽으로 꺾는 선은 왼쪽 것부터 위에 두어 서로 덜 가로지름
+    const key = (Lk) => (Lk.xBot > Lk.xTop ? -Lk.xTop : 1e5 + Lk.xTop);
+    for (let i = 0; i < n - 1; i++) {
+      const inGap = links.filter((L) => Math.min(L.a.layer, L.b.layer) === i);
+      const bent = inGap.filter((L) => Math.abs(L.xTop - L.xBot) >= 1).sort((p, q) => key(p) - key(q));
+      const g0 = layers[i].y + bh, g1 = layers[i + 1].y;
+      inGap.forEach((L) => { L.ym = (g0 + g1) / 2; });
+      bent.forEach((L, j) => { L.ym = g0 + (g1 - g0) * (j + 1) / (bent.length + 1); });
+      inGap.forEach((L) => {
+        const top = layers[i].y + bh - pad, bot = layers[i + 1].y + pad;
+        const xs = L.down ? L.xTop : L.xBot, xe = L.down ? L.xBot : L.xTop;
+        const ys = L.down ? top : bot, ye = L.down ? bot : top;
+        const dir = L.down ? 1 : -1;
+        el('path', { class: 'link', d: orth(xs, ys, L.ym, xe, ye - dir * 9, 7) }, gLinks);
+        el('path', { class: 'link-head', d: 'M' + xe + ',' + ye + ' l-4.5,' + (-dir * 9) + ' l9,0 z' }, gLinks);
+        el('circle', { class: 'port', cx: xs, cy: ys, r: 3 }, gLinks);
+      });
+    }
+    svg.appendChild(gLinks);
+  }
+
+  let played = false;
+  function render() {
+    let d = rawData();
+    if (Array.isArray(d)) d = {};
+    setText('kicker', d.kicker);
+    setText('title', d.title);
+    setText('note', d.note);
+    fitTitle(document.getElementById('title'), 38, 24);
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    svg.setAttribute('aria-label', d.title || '');
+    const PW = plot.clientWidth, PH = plot.clientHeight;
+    if (PW < 40 || PH < 40) return;   // 창 크기가 아직 0이면 크기가 잡힌 뒤 다시 그림
+    draw(d, PW, PH, !still && !played);
+    played = true;
+  }
+  fit();
+  let rt = 0, lastW = -1, lastH = -1;
+  function onSize() {
+    const w = window.innerWidth, h = window.innerHeight;
+    if (w === lastW && h === lastH) return;
+    lastW = w; lastH = h;
+    fit(); clearTimeout(rt); rt = setTimeout(render, 120);
+  }
+  window.addEventListener('resize', onSize);
+  window.addEventListener('hashchange', render);
+  if (window.ResizeObserver) new ResizeObserver(onSize).observe(document.documentElement);
+  const ready = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+  ready.then(render, render);
+})();
+</script>
+</body>
+</html>

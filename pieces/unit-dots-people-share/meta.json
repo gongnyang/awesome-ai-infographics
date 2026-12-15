@@ -1,0 +1,34 @@
+{
+  "id": "P064",
+  "slug": "unit-dots-people-share",
+  "track": "unit",
+  "family": "chart",
+  "kind": "와플(격자·반원 좌석)",
+  "ko": "점 하나 = 1명 격자, 몫 무리",
+  "en": "Course completion dot grid",
+  "oneLiner": "수강생 한 명을 점 하나로 놓고 완강한 무리의 인원과 비율을 괄호에 붙인다.",
+  "answers": [
+    "구성",
+    "단일 수치"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "차례 등장"
+  ],
+  "dataShape": "{title, kicker, note, total(1–1200), value(완강 인원), focusLabel, unit, key}",
+  "useWhen": "한 기수의 실제 인원과 완강 몫을 함께 셀 때",
+  "avoid": "인원 없이 비율만 주어질 때",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "question": "구성,단일 수치",
+  "shape": "part-whole",
+  "focus_device": "켜진 점 무리",
+  "domain": "education",
+  "themes": []
+}

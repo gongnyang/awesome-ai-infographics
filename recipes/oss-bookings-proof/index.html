@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>월간 수주와 계약 구성</title>
+<style>
+  :root { --bg: #111111; --ink: #FFFFFF; --muted: #E3E8EF; --font: Pretendard, system-ui, sans-serif; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); color: var(--ink); font-family: var(--font); }
+  .stage { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    width: 1280px; height: 720px; padding: 44px 48px 32px; display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto; gap: 24px; }
+  h1, h2, p { margin: 0; word-break: keep-all; }
+  h1 { font-size: 38px; line-height: 1.28; letter-spacing: -.035em; }
+  .panels { display: grid; gap: 18px; grid-template-columns: 480px 1fr; grid-template-areas: "number proof"; grid-auto-rows: minmax(0, 1fr); }
+  .frame { background: var(--ink); color: var(--bg); display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+  h2 { padding: 16px 20px 8px; font-size: 20px; }
+  iframe { flex: 1; width: 100%; min-height: 0; border: 0; }
+  footer { color: var(--muted); font-size: 16px; }
+</style>
+</head>
+<body>
+<main class="stage" data-layout="big-number-with-proof" data-recipe="oss-bookings-proof">
+  <header data-slot="title"><h1>6월 수주액 50억 원 중 30억 원은 갱신 계약이다</h1></header>
+  <div class="panels">
+  <section class="frame" data-slot="number" style="grid-area:number"><h2>6월 수주액과 전월 대비 변화</h2><iframe data-piece="kpi-card-hero" title="6월 수주액과 전월 대비 변화"></iframe></section>
+  <section class="frame" data-slot="proof" style="grid-area:proof"><h2>6월 계약 유형별 수주액 · 억 원</h2><iframe data-piece="oss-echarts-bar-horizontal" title="6월 계약 유형별 수주액 · 억 원"></iframe></section>
+  </div>
+  <footer data-slot="foot">상반기 수주액 · 계약 체결 월 기준 · 가상 자료</footer>
+</main>
+<script type="application/json" id="data">
+{
+  "tokens": {
+    "--bg": "#FFFFFF",
+    "--ink": "#111111",
+    "--accent": "#111111",
+    "--accent-2": "#111111",
+    "--muted": "#6B7480",
+    "--surface": "#FFFFFF",
+    "--hair": "#E3E8EF",
+    "--focus-style": "solid",
+    "--mark-focus": "#111111",
+    "--focus-1": "#111111",
+    "--focus-2": "#111111"
+  },
+  "slots": {
+    "number": {
+      "piece": "kpi-card-hero",
+      "data": {
+        "label": "6월 수주액",
+        "sub": "계약 체결 기준",
+        "unit": "억 원",
+        "compare": "전월 대비",
+        "totalText": "상반기 누적",
+        "rows": [
+          {
+            "label": "1월",
+            "value": 28
+          },
+          {
+            "label": "2월",
+            "value": 30
+          },
+          {
+            "label": "3월",
+            "value": 34
+          },
+          {
+            "label": "4월",
+            "value": 42
+          },
+          {
+            "label": "5월",
+            "value": 40
+          },
+          {
+            "label": "6월",
+            "value": 50
+          }
+        ]
+      }
+    },
+    "proof": {
+      "piece": "oss-echarts-bar-horizontal",
+      "data": {
+        "unit": "억 원",
+        "rows": [
+          {
+            "label": "갱신",
+            "value": 30
+          },
+          {
+            "label": "신규",
+            "value": 20
+          }
+        ]
+      }
+    }
+  }
+}
+</script>
+<script>
+  const config = JSON.parse(document.getElementById('data').textContent);
+  const still = new URLSearchParams(location.search).get('static') === '1';
+  for (const frame of document.querySelectorAll('iframe[data-piece]')) {
+    const slot = config.slots[frame.parentElement.dataset.slot];
+    const payload = { ...slot.data, tokens: config.tokens };
+    frame.src = '../../pieces/' + slot.piece + '/index.html?embed=1&bare=1'
+      + (still ? '&static=1' : '') + '#data=' + encodeURIComponent(JSON.stringify(payload));
+  }
+  const stage = document.querySelector('.stage');
+  function fit() {
+    const scale = Math.min(innerWidth / 1280, innerHeight / 720);
+    stage.style.transform = 'translate(-50%, -50%) scale(' + scale + ')';
+  }
+  addEventListener('resize', fit);
+  fit();
+</script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "slug": "dash-kpi-rail-left",
+  "ko": "대시보드 왼쪽 세로 지표 띠",
+  "en": "Dashboard KPI rail on the left",
+  "oneLiner": "왼쪽 세로 지표 띠 5칸, 가운데 주 단(위 주인공 + 아래 추이), 오른쪽 보조 단(위아래 2칸)을 둔 대시보드 배치. 지표 띠가 세로라 그림 칸이 위아래로 넓음.",
+  "slots": [
+    { "name": "title", "role": "글", "area": "1행, 왼쪽 2단 폭", "ratio": "784:52", "holds": "작은 머리 1줄 + 결론 문장 1줄", "pieces": [] },
+    { "name": "filter", "role": "글", "area": "1행, 오른쪽 단", "ratio": "432:52", "holds": "필터 칩 2-3개(기간, 범위, 구분)", "pieces": [] },
+    { "name": "rail", "role": "보조", "area": "2-3행, 왼쪽 단", "ratio": "224:576", "holds": "세로 지표 띠 4-6칸. 칸마다 값, 증감, 비교 기준, 작은 추이, 목표 미달 표시", "pieces": ["kpi-strip-status"] },
+    { "name": "hero", "role": "주인공", "area": "2행, 가운데 단", "ratio": "572:306", "holds": "결론이 걸린 항목별 상세. 화면에서 유일한 강조", "pieces": ["spark-table-metrics", "bar-ranked-top-n", "heatmap-category-matrix"] },
+    { "name": "main-2", "role": "보조", "area": "3행, 가운데 단", "ratio": "572:270", "holds": "전체 지표의 월별 추이", "pieces": ["line-yoy-overlay", "bar-grouped-series", "bar-columns-period"] },
+    { "name": "side-1", "role": "보조", "area": "2행, 오른쪽 단", "ratio": "432:306", "holds": "주인공 항목의 원인·사유 순위", "pieces": ["bar-ranked-top-n", "pareto-cumulative"] },
+    { "name": "side-2", "role": "보조", "area": "3행, 오른쪽 단", "ratio": "432:270", "holds": "유입 쪽 단계 흐름이나 구성", "pieces": ["funnel-stage-bars", "bar-progress-to-target", "donut-one-slice"] },
+    { "name": "foot", "role": "글", "area": "4행 전폭", "ratio": "1240:16", "holds": "지표 정의, 단위 각주 1줄", "pieces": [] }
+  ],
+  "useWhen": "인사·회원·고객처럼 현황 지표 5개 안팎을 늘 옆에 두고, 가운데에서 한 항목의 상세와 추이, 오른쪽에서 원인과 유입 단계를 같이 볼 때 고름.",
+  "avoid": "지표가 3개 이하이면 세로 띠가 비므로 dash-kpi-main-side를 씀. 그림 칸이 넷 넘게 필요하면 쓰지 않음. 보조 단은 420px 아래로 줄이지 않음(조각 이름표가 빠짐).",
+  "slides": ["kpi-row", "detail-table", "main-trend", "cause", "flow"],
+  "routes": ["dashboard"],
+  "fitsFamilies": ["chart"]
+}

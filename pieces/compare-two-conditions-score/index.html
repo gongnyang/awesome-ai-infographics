@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>포장 사진을 더한 조건에서 오류 식별률 상승</title>
+<style>
+:root {
+  --bg:#f8f9fd; --ink:#111111; --muted:#6B6B6B; --accent:#111111; --accent-2:#111111;
+  --violet:color-mix(in srgb,var(--accent) 79%,#222222);
+  --rose:color-mix(in srgb,var(--accent-2) 44%,#222222);
+  --surface:color-mix(in srgb,var(--bg) 91%,var(--ink));
+  --soft:color-mix(in srgb,var(--bg) 72%,var(--muted));
+  --track-focus:color-mix(in srgb,var(--accent) 50%,var(--on-focus)); --on-focus:#fff; --line:1.5px;
+  --font:"Pretendard","Pretendard Variable",system-ui,sans-serif;
+}
+* { box-sizing:border-box }
+html,body { height:100%; margin:0; overflow:hidden; background:var(--bg) }
+.stage { position:absolute; left:50%; top:50%; transform-origin:center }
+svg { display:block; width:100%; height:100%; font-family:var(--font); font-variant-numeric:tabular-nums }
+</style>
+<script data-tokens-override>
+/* #data= 안의 tokens 객체({"--accent":"#..."})를 :root에 덮어씀. 조합·예시가 조각 색을 한 체계로 맞출 때 씀 */
+(function(){function apply(){try{var m=location.hash.match(/(?:^#|&)data=([^&]*)/);if(!m)return;var d=JSON.parse(decodeURIComponent(m[1]));var t=d&&d.tokens;if(!t||typeof t!=="object")return;var s=document.documentElement.style;Object.keys(t).forEach(function(k){if(/^--[a-z0-9-]+$/.test(k))s.setProperty(k,String(t[k]));});}catch(e){}}apply();addEventListener("hashchange",apply);})();
+</script>
+</head>
+<body>
+<main class="stage"><svg xmlns="http://www.w3.org/2000/svg" role="img"></svg></main>
+<script type="application/json" id="data">
+{
+  "kicker": "작업 조건 비교  /  출고 검수",
+  "title": "포장 사진을 더한 조건에서 오류 식별률 상승",
+  "titleAccent": "오류 식별률 상승",
+  "note": "가상 검수 실험 · 두 조건에서 같은 포장 오류 사례를 한 번씩 판독",
+  "metric": "오류 식별 성공",
+  "conditions": [
+    {
+      "label": "명세서만 제공",
+      "details": [
+        "품목과 수량을 적은 명세서를 읽고",
+        "누락된 구성품을 판별"
+      ],
+      "value": 4,
+      "total": 12
+    },
+    {
+      "label": "포장 사진도 제공",
+      "details": [
+        "같은 명세서와 포장 직전 사진을 보고",
+        "누락된 구성품을 판별"
+      ],
+      "value": 10,
+      "total": 12,
+      "focus": true
+    }
+  ]
+}
+</script>
+<script>
+(() => {
+'use strict';
+function diagram() {
+  const gap = narrow?14:28, width = (plotW-gap)/2;
+  const inset = narrow?15:32;
+  d.conditions.forEach((c,i)=>{
+    const x = pad+i*(width+gap), tx=x+inset, room=width-2*inset;
+    const fold = y0+plotH*.46, foot = bottom-1;
+    rect(x,y0,width,plotH,surface,8);
+    label(tx,y0+plotH*.145,c.label,narrow?28:45,ink,650,'start',room);
+    const size = narrow?18:23;
+    c.details.forEach((line,k)=>label(tx,y0+plotH*.24+k*Math.min(size*1.4,plotH*.066),line,size,muted,450,'start',room));
+    const face = c.focus?mesh:soft, fg=c.focus?white:ink;
+    rect(x,fold,width,foot-fold,face,8);
+    const meterY=fold+(foot-fold)*.18, meterH=(foot-fold)*.14;
+    // 1칸은 판독 1건이다. 표본이 클 때는 같은 비율의 연속 막대로 바꾼다.
+    rect(tx,meterY,room,meterH,c.focus?'var(--track-focus)':paper,3);
+    rect(tx,meterY,room*c.value/c.total,meterH,fg,3);
+    if (c.total<=48) for(let tick=1;tick<c.total;tick++) {
+      rect(tx+tick*room/c.total-1,meterY,2,meterH,c.focus?'var(--violet)':soft);
+    }
+    const base=meterY+meterH+(foot-fold)*.43;
+    const group=label(tx,base,'',Math.min(narrow?83:132,(foot-fold)*.49),fg,550);
+    mark('tspan',{},group).textContent=String(c.value);
+    mark('tspan',{'font-size':narrow?28:43,'font-weight':450},group).textContent=' / '+c.total;
+    label(tx,foot-(foot-fold)*.08,d.metric,narrow?18:20,fg,550,'start',room);
+  });
+}
+
+const stage = document.querySelector('.stage');
+const svg = stage.querySelector('svg');
+const defaults = JSON.parse(document.getElementById('data').textContent);
+const ink = 'var(--ink)', muted = 'var(--muted)', paper = 'var(--bg)';
+const surface = 'var(--surface)', accent = 'var(--accent)', mesh = 'url(#focus)';
+const soft = 'var(--soft)', white = 'var(--on-focus)';
+let d, W, H, narrow, pad, y0, bottom, plotH, plotW;
+
+function mark(tag, attrs, parentNode = svg) {
+  const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const [key,value] of Object.entries(attrs)) node.setAttribute(key, value);
+  parentNode.appendChild(node);
+  return node;
+}
+function rect(x,y,width,height,fill,rx=0) {
+  return mark('rect',{x,y,width,height,fill,rx});
+}
+function circle(cx,cy,r,fill) { return mark('circle',{cx,cy,r,fill}); }
+function path(commands,fill,stroke='none',width=0) {
+  return mark('path',{d:commands,fill,stroke,'stroke-width':width,'stroke-linecap':'round','stroke-linejoin':'round'});
+}
+function label(x,y,value,size,fill=ink,weight=500,anchor='start',room=Infinity) {
+  const node = mark('text',{x,y,fill,'font-size':size,'font-weight':weight,'text-anchor':anchor});
+  node.textContent = String(value);
+  if (node.getComputedTextLength() > room) {
+    node.setAttribute('textLength',room);
+    node.setAttribute('lengthAdjust','spacingAndGlyphs');
+  }
+  return node;
+}
+function draw() {
+  let override = {};
+  try { override = JSON.parse(decodeURIComponent(location.hash.match(/(?:^#|&)data=([^&]*)/)[1])); } catch {}
+  d = {...defaults,...override};
+  const params = new URLSearchParams(location.search);
+  for (const key of ['embed','bare','static']) document.documentElement.dataset[key] = params.get(key) === '1' ? '1' : '0';
+  const embed = params.get('embed') === '1', bare = params.get('bare') === '1';
+  W = embed ? Math.max(640,Math.min(1280,innerWidth)) : 1280;
+  H = embed ? innerHeight * W / innerWidth : 720;
+  narrow = W < 900;
+  pad = bare ? 24 : narrow ? 26 : 64;
+  y0 = bare ? 18 : narrow ? 90 : 145;
+  bottom = H - (bare ? 18 : narrow ? 40 : 68);
+  plotW = W-2*pad; plotH = bottom-y0;
+  const scale = embed ? innerWidth/W : Math.min(innerWidth/W,innerHeight/H);
+  Object.assign(stage.style,{width:W+'px',height:H+'px',transform:'translate(-50%,-50%) scale('+scale+')'});
+  svg.replaceChildren();
+  svg.setAttribute('viewBox',[0,0,W,H].join(' '));
+  svg.setAttribute('aria-label',d.title);
+  document.title = d.title;
+  rect(0,0,W,H,paper);
+  const defs = mark('defs',{});
+  const gradient = mark('linearGradient',{id:'focus',x1:'0%',y1:'85%',x2:'100%',y2:'10%'},defs);
+  for (const [offset,color] of [['0%',accent],['51%','var(--violet)'],['83%','var(--rose)'],['100%','var(--accent-2)']])
+    mark('stop',{offset,'stop-color':color},gradient);
+  if (!bare) {
+    label(pad,narrow?26:44,d.kicker,narrow?18:15,muted,650);
+    const heading = label(pad,narrow?65:103,'',narrow?30:51,ink,650);
+    heading.setAttribute('xml:space','preserve');
+    const at = d.titleAccent && d.title.endsWith(d.titleAccent) ? d.title.length-d.titleAccent.length : 0;
+    mark('tspan',{fill:muted,'font-weight':400},heading).textContent = d.title.slice(0,at);
+    mark('tspan',{},heading).textContent = d.title.slice(at);
+    if (heading.getComputedTextLength()>plotW) {
+      heading.setAttribute('textLength',plotW); heading.setAttribute('lengthAdjust','spacingAndGlyphs');
+    }
+    label(pad,H-(narrow?12:24),d.note,narrow?18:14,muted,450,'start',plotW);
+  }
+  diagram();
+}
+draw();
+addEventListener('resize',draw);
+addEventListener('hashchange',draw);
+})();
+</script>
+</body>
+</html>

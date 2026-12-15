@@ -1,0 +1,8 @@
+.sp-bar { fill: var(--ink-ramp-4); }
+.sp-bar.is-sel { fill: var(--ink-ramp-2); }
+.sp-bar.is-sel.is-focus { fill: var(--ink-ramp-1); }
+.sp-ref { stroke: var(--ink-ramp-2); stroke-width: 1.5px; stroke-linecap: round; }
+.sp-strong { fill: var(--ink); }
+.sp-dim { fill: var(--ink); opacity: .72; }
+.sp-sel { fill: var(--ink); }
+.sp-off { fill: var(--ink); opacity: .6; }

@@ -1,0 +1,36 @@
+{
+  "slug": "oss-echarts-tree",
+  "family": "chart",
+  "kind": "트리·덴드로그램",
+  "ko": "나무",
+  "en": "Tree",
+  "oneLiner": "뿌리에서 가지로 마디를 이어 위계 구조를 펼쳐 보이는 기본 나무 그림",
+  "answers": [
+    "위계"
+  ],
+  "expression": [
+    "가로 펼침",
+    "굽은 가지",
+    "마디 라벨"
+  ],
+  "dataShape": "{kicker, title, note, tree: {name, children: [...]}} 3단 이하, 잎 20개 이하",
+  "useWhen": "조직·분류처럼 위계가 있는 구조를 보일 때",
+  "avoid": "마디가 수십 개를 넘어 글자가 겹칠 때",
+  "motion": "등장",
+  "origin": {
+    "type": "original",
+    "from": "Apache ECharts 기본 예제 꼴"
+  },
+  "license": "MIT",
+  "credits": [
+    {
+      "title": "Apache ECharts 6.1.0",
+      "url": "https://github.com/apache/echarts",
+      "license": "Apache-2.0"
+    }
+  ],
+  "track": "base",
+  "engine": "echarts",
+  "themes": [],
+  "motionRef": []
+}

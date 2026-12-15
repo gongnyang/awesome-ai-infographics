@@ -1,0 +1,20 @@
+{
+  "slug": "correlogram-matrix",
+  "family": "chart",
+  "kind": "상관 행렬(correlogram)",
+  "ko": "지표 쌍 상관 칸",
+  "en": "Lower-triangle correlogram with the strongest pair widened into the corner",
+  "oneLiner": "지표 이름을 대각선 계단에 놓고 아래 삼각 칸마다 상관 세기만큼 큰 원과 계수를 넣되, 가장 강한 쌍을 첫 열·끝 행으로 돌려 왼쪽 아래 모서리 칸을 넓힌 강조 면 안에 그 계수를 넣는 상관 행렬",
+  "question": "관계",
+  "shape": "matrix",
+  "answers": ["관계"],
+  "expression": ["한 곳 강조", "직접 라벨", "칸 안 값"],
+  "dataShape": "{kicker, title, titleEm, note, rows: [{label: 지표 이름, values: [앞 지표들과의 상관 계수(행 i는 i개)]}]} 지표 2-10개(4-10 권장). 계수는 −1에서 1(넘으면 자름), 빈 값은 null. 강조는 절댓값이 가장 큰 쌍. 음의 상관은 빈 원",
+  "useWhen": "지표 여러 개 가운데 어떤 쌍이 가장 강하게 함께 움직이는지가 결론일 때",
+  "avoid": "지표가 10개를 넘을 때, 두 지표 관계의 모양을 보여야 할 때(산점도), 인과를 말해야 할 때",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": { "type": "original", "from": "" },
+  "license": "MIT",
+  "credits": []
+}

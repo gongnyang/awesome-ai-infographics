@@ -1,0 +1,20 @@
+{
+  "slug": "rubric-score-levels",
+  "family": "infographic",
+  "kind": "판정표(루브릭)",
+  "ko": "0·1·2점 판정표, 이번 판정 칸 강조",
+  "en": "Scoring rubric: check items by score levels, each row filled up to its judged level, the focus item's judged cell filled with its level text and score",
+  "oneLiner": "점검 항목 행 × 0·1·2점 수준 열의 판정표. 항목마다 이번 판정 수준까지 칸을 옅은 톤으로 채워 채운 칸 수가 점수로 보이고, 판정 칸은 한 단 짙게, 못 미친 수준은 판정 문구가 든 점선 칸으로 남김. 머리 줄 화살촉은 다음 수준으로 가는 차례. 강조 항목 행을 높게 펼쳐 판정 칸 하나만 강조 면으로 칠하고 그 안에 판정 문구와 점수",
+  "question": "개념 비교,과정·구조",
+  "shape": "matrix",
+  "answers": ["개념 비교", "과정·구조"],
+  "expression": ["한 곳 강조", "표식 안 숫자", "채움과 윤곽"],
+  "dataShape": "{kicker, title, titleEm, note, levelNames: [수준 이름](선택, 열 머리 점수 옆), focus: 강조 항목 name(선택, 없으면 점수가 가장 낮은 첫 항목), areas: [{area: 영역 이름, items: [{name, levels: [0점 문구, 1점 문구, 2점 문구]}]}], current: {항목 name: 판정 점수(0부터 정수)}} 영역 1-6개, 수준 2-4개. current에 없는 항목은 전부 점선 칸. 판 높이가 모자라면 강조 항목을 남기고 뒤 항목부터 숨겨 머리에 외 n개",
+  "useWhen": "진단·준비도·성숙도 점검에서 항목별 판정 결과와 다음 수준의 기준을 함께 보이고, 그 가운데 한 칸(가장 먼저 메울 칸, 이번에 판정한 칸)이 결론일 때",
+  "avoid": "점수가 연속 수치(막대·bar-progress-to-target), 기준별 가중 합계로 대안을 가를 때(compare-weighted-scores), 항목이 10개를 넘을 때",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": { "type": "original", "from": "GNWORKS 자체 제작" },
+  "license": "MIT",
+  "credits": []
+}

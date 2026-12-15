@@ -1,0 +1,37 @@
+{
+  "slug": "oss-echarts-sunburst",
+  "family": "chart",
+  "kind": "선버스트",
+  "ko": "선버스트",
+  "en": "Sunburst",
+  "oneLiner": "안쪽 고리는 상위, 바깥 고리는 하위 항목으로 나눠 위계와 몫을 함께 보이는 기본 선버스트",
+  "answers": [
+    "위계",
+    "구성"
+  ],
+  "expression": [
+    "동심 고리",
+    "회색 단계",
+    "툴팁"
+  ],
+  "dataShape": "{kicker, title, note, tree: [{name, children: [{name, value}]}]} 2단, 상위 2-5개",
+  "useWhen": "두 단계 위계의 몫을 한 그림에 보일 때",
+  "avoid": "세 단계를 넘거나 작은 조각이 많을 때",
+  "motion": "등장",
+  "origin": {
+    "type": "original",
+    "from": "Apache ECharts 기본 예제 꼴"
+  },
+  "license": "MIT",
+  "credits": [
+    {
+      "title": "Apache ECharts 6.1.0",
+      "url": "https://github.com/apache/echarts",
+      "license": "Apache-2.0"
+    }
+  ],
+  "track": "base",
+  "engine": "echarts",
+  "themes": [],
+  "motionRef": []
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "dash-map-focus",
+  "ko": "대시보드 지도 중심",
+  "en": "Dashboard with a large tile map, ranking and trend",
+  "oneLiner": "왼쪽에 큰 시도 타일 지도(주인공, 2행 높이), 오른쪽 위에 다른 기준 순위, 오른쪽 아래에 강조 지역의 추이를 둔 대시보드 배치(R4 B 꼴의 지도 칸을 키움).",
+  "slots": [
+    { "name": "title", "role": "글", "area": "1행, 왼쪽 단", "ratio": "700:52", "holds": "작은 머리 1줄 + 결론 문장 1줄", "pieces": [] },
+    { "name": "filter", "role": "글", "area": "1행, 오른쪽 단", "ratio": "528:52", "holds": "필터 칩 2-3개(기간, 지역, 구분)", "pieces": [] },
+    { "name": "map", "role": "주인공", "area": "2-3행, 왼쪽 단", "ratio": "700:590", "holds": "시도별 값 1개 타일 지도, 강조 시도 1곳", "pieces": ["tile-grid-map", "tile-map-sparklines", "unit-tile-map-dots"] },
+    { "name": "rank", "role": "보조", "area": "2행, 오른쪽 단", "ratio": "528:304", "holds": "지도와 다른 기준(증감, 1대당 값)의 시도 순위", "pieces": ["bar-ranked-top-n", "lollipop-many-categories"] },
+    { "name": "trend", "role": "보조", "area": "3행, 오른쪽 단", "ratio": "528:274", "holds": "강조 시도의 월별 추이, 올해와 작년", "pieces": ["line-yoy-overlay", "line-many-one-highlight", "bar-columns-period"] },
+    { "name": "foot", "role": "글", "area": "4행 전폭", "ratio": "1240:16", "holds": "지표 정의, 증감 기준 각주 1줄", "pieces": [] }
+  ],
+  "useWhen": "충전·배송·매장처럼 시도별 값이 결론이고, 한 시도가 규모와 증가 모두에서 앞선다는 식으로 지도, 순위, 추이를 한 화면에 묶을 때 고름. 주인공은 지도.",
+  "avoid": "시군구처럼 지역이 20곳을 넘으면 tile-grid-map 칸이 잘리므로 쓰지 않음. 순위 자체가 결론이면 dash-kpi-main-side를 씀. 순위 칸에 지도와 같은 값을 다시 넣지 않음(같은 숫자 반복).",
+  "slides": ["segment-compare", "main-trend", "breakdown"],
+  "routes": ["dashboard"],
+  "fitsFamilies": ["chart"]
+}

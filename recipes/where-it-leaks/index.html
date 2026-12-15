@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>새는 단계 짚기 · where-it-leaks</title>
+<style>
+  :root {
+    --bg: #EAF1EE;
+    --ink: #13201B;
+    --muted: #5F6F68;
+    --accent: #C2185B;
+    --line: 1px;
+    --font: "Pretendard", "Pretendard Variable", system-ui, sans-serif;
+    --pad: 48px;
+    --gap: 24px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; overflow: hidden; background: var(--bg); }
+  body { font-family: var(--font); color: var(--ink); -webkit-font-smoothing: antialiased; }
+
+  /* stage: 1280x720 무대, 창에 비율 유지로 맞춤 */
+  .stage {
+    position: absolute; left: 50%; top: 50%;
+    width: 1280px; height: 720px;
+    transform: translate(-50%, -50%); transform-origin: 50% 50%;
+    background: var(--bg);
+  }
+
+  /* layout: layouts/note-left-hero-right 의 grid 정의 그대로 */
+  .stage {
+    display: grid; padding: var(--pad); gap: var(--gap);
+    grid-template-columns: 360px minmax(0, 1fr);
+    grid-template-rows: 56px minmax(0, 1fr) 20px;
+    grid-template-areas:
+      "title title"
+      "note hero"
+      "foot foot";
+  }
+  [data-slot] { min-width: 0; min-height: 0; }
+  [data-slot="title"] { grid-area: title; }
+  [data-slot="note"] { grid-area: note; }
+  [data-slot="hero"] { grid-area: hero; }
+  [data-slot="foot"] { grid-area: foot; }
+
+  /* recipe: 칸 안 내용 */
+  [data-slot="title"] { display: flex; align-items: flex-end; }
+  [data-slot="title"] h1 { font-size: 32px; font-weight: 700; line-height: 1.25; letter-spacing: -0.02em; word-break: keep-all; }
+  [data-slot="foot"] { display: flex; align-items: center; }
+  [data-slot="foot"] p { font-size: 14px; line-height: 20px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .frame { display: flex; flex-direction: column; gap: 6px; }
+  .frame .cap { flex: none; font-size: 14px; line-height: 18px; font-weight: 600; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .frame iframe { display: block; flex: 1 1 auto; min-height: 0; width: 100%; height: 100%; border: 0; border-radius: 0px; background: var(--bg); }
+  .note { display: flex; flex-direction: column; justify-content: center; gap: 22px; padding: 0 0px; }
+  .note .note-head { font-size: 14px; font-weight: 700; letter-spacing: 0.08em; color: var(--accent); }
+  .note .lead { font-size: 24px; line-height: 1.42; font-weight: 700; letter-spacing: -0.01em; word-break: keep-all; }
+  .note ol { list-style: none; display: flex; flex-direction: column; gap: 0; border-top: var(--line) solid color-mix(in srgb, var(--muted) 45%, var(--bg)); }
+  .note li { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 12px; padding: 14px 0; border-bottom: var(--line) solid color-mix(in srgb, var(--muted) 45%, var(--bg)); font-size: 17px; line-height: 1.45; word-break: keep-all; }
+  .note li b { font-weight: 700; color: var(--accent); }
+  .note li span { color: color-mix(in srgb, var(--ink) 86%, var(--bg)); }
+</style>
+</head>
+<body>
+<main class="stage" data-layout="note-left-hero-right" data-recipe="where-it-leaks">
+  <div data-slot="title"><h1>지원서를 쓰기 시작한 사람의 3분의 2가 이력서 첨부에서 멈춤</h1></div>
+  <div data-slot="hero" class="frame"><iframe data-piece="funnel-stage-drop" title="채용 공고 지원 과정 5단계, 이력서 첨부 구간 강조" loading="lazy"></iframe></div>
+  <div data-slot="note" class="note"><p class="note-head">새는 곳</p><p class="lead">작성 시작 9,400명 가운데 6,300명이 첨부 단계에서 빠짐</p><ol><li><b>할 일 1</b><span>첨부 없이 먼저 제출하고 나중에 올리는 길을 엶</span></li><li><b>할 일 2</b><span>저장해 둔 이력서를 한 번에 불러오게 함</span></li><li><b>할 일 3</b><span>첨부 화면 이탈을 주마다 다시 잼</span></li></ol></div>
+  <div data-slot="foot"><p>단위: 명. 가상 채용 플랫폼의 한 달 지원 과정. 단계 사이 숫자는 다음 단계로 못 간 비율. 예시 데이터(지어낸 수치).</p></div>
+</main>
+<script type="application/json" id="data">
+{
+  "tokens": {
+    "--bg": "#EAF1EE",
+    "--ink": "#13201B",
+    "--muted": "#5F6F68",
+    "--accent": "#C2185B",
+    "--accent-2": "#C2185B"
+  },
+  "slots": {
+    "hero": {
+      "piece": "funnel-stage-drop",
+      "data": {
+        "unit": "명",
+        "rows": [
+          {
+            "label": "공고 상세 조회",
+            "value": 24000
+          },
+          {
+            "label": "지원하기 누름",
+            "value": 11000
+          },
+          {
+            "label": "지원서 작성 시작",
+            "value": 9400
+          },
+          {
+            "label": "이력서 파일 첨부",
+            "value": 3100
+          },
+          {
+            "label": "지원 제출",
+            "value": 2800
+          }
+        ]
+      }
+    }
+  }
+}
+</script>
+<script>
+  (() => {
+    // 칸마다 조각 주소를 데이터 블록에서 만듦: embed + bare(+ static) + #data=<JSON>. 장의 tokens를 모든 조각에 같이 넘김
+    const still = new URLSearchParams(location.search).get('static') === '1';
+    let cfg = { slots: {} };
+    try { cfg = JSON.parse(document.getElementById('data').textContent); } catch (e) { /* 빈 칸으로 둠 */ }
+    document.querySelectorAll('[data-slot] > iframe[data-piece]').forEach((f) => {
+      const slot = f.parentElement.getAttribute('data-slot');
+      const s = cfg.slots[slot];
+      if (!s) return;
+      const q = 'embed=1&bare=1' + (still ? '&static=1' : '');
+      f.src = '../../pieces/' + s.piece + '/index.html?' + q + '#data=' + encodeURIComponent(JSON.stringify(Object.assign({ tokens: cfg.tokens }, s.data)));
+    });
+    // 무대 1280x720을 창에 맞춰 비율 유지로 늘림
+    const stage = document.querySelector('.stage');
+    function fit() {
+      const k = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+      stage.style.transform = 'translate(-50%, -50%) scale(' + k + ')';
+    }
+    window.addEventListener('resize', fit);
+    fit();
+  })();
+</script>
+</body>
+</html>

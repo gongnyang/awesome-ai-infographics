@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>점검 시간 분포</title>
+<style>
+  :root { --bg: #111111; --ink: #FFFFFF; --muted: #E3E8EF; --font: Pretendard, system-ui, sans-serif; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); color: var(--ink); font-family: var(--font); }
+  .stage { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    width: 1280px; height: 720px; padding: 44px 48px 32px; display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto; gap: 24px; }
+  h1, h2, p { margin: 0; word-break: keep-all; }
+  h1 { font-size: 38px; line-height: 1.28; letter-spacing: -.035em; }
+  .panels { display: grid; gap: 18px; grid-template-columns: 1fr 1fr; grid-template-areas: "side-a side-b"; grid-auto-rows: minmax(0, 1fr); }
+  .frame { background: var(--ink); color: var(--bg); display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+  h2 { padding: 16px 20px 8px; font-size: 20px; }
+  iframe { flex: 1; width: 100%; min-height: 0; border: 0; }
+  footer { color: var(--muted); font-size: 16px; }
+</style>
+</head>
+<body>
+<main class="stage" data-layout="two-compare" data-recipe="oss-service-time">
+  <header data-slot="title"><h1>정밀 점검은 일반 점검보다 소요 시간의 편차가 크다</h1></header>
+  <div class="panels">
+  <section class="frame" data-slot="side-a" style="grid-area:side-a"><h2>전체 점검 시간</h2><iframe data-piece="oss-plot-histogram" title="전체 점검 시간"></iframe></section>
+  <section class="frame" data-slot="side-b" style="grid-area:side-b"><h2>유형별 중앙값과 사분위 범위</h2><iframe data-piece="oss-plot-box" title="유형별 중앙값과 사분위 범위"></iframe></section>
+  </div>
+  <footer data-slot="foot">점검 24건 · 접수부터 완료까지 걸린 시간 · 가상 자료</footer>
+</main>
+<script type="application/json" id="data">
+{
+  "tokens": {
+    "--bg": "#FFFFFF",
+    "--ink": "#111111",
+    "--accent": "#111111",
+    "--accent-2": "#111111",
+    "--muted": "#6B7480",
+    "--surface": "#FFFFFF",
+    "--hair": "#E3E8EF",
+    "--focus-style": "solid",
+    "--mark-focus": "#111111",
+    "--focus-1": "#111111",
+    "--focus-2": "#111111"
+  },
+  "slots": {
+    "side-a": {
+      "piece": "oss-plot-histogram",
+      "data": {
+        "xLabel": "소요 시간(분)",
+        "yLabel": "점검 건수",
+        "values": [
+          5,
+          6,
+          6,
+          7,
+          8,
+          8,
+          9,
+          9,
+          10,
+          11,
+          12,
+          13,
+          12,
+          15,
+          16,
+          18,
+          19,
+          20,
+          22,
+          25,
+          28,
+          32,
+          36,
+          41
+        ]
+      }
+    },
+    "side-b": {
+      "piece": "oss-plot-box",
+      "data": {
+        "xLabel": "소요 시간(분)",
+        "rows": [
+          {
+            "g": "일반",
+            "v": 5
+          },
+          {
+            "g": "일반",
+            "v": 6
+          },
+          {
+            "g": "일반",
+            "v": 6
+          },
+          {
+            "g": "일반",
+            "v": 7
+          },
+          {
+            "g": "일반",
+            "v": 8
+          },
+          {
+            "g": "일반",
+            "v": 8
+          },
+          {
+            "g": "일반",
+            "v": 9
+          },
+          {
+            "g": "일반",
+            "v": 9
+          },
+          {
+            "g": "일반",
+            "v": 10
+          },
+          {
+            "g": "일반",
+            "v": 11
+          },
+          {
+            "g": "일반",
+            "v": 12
+          },
+          {
+            "g": "일반",
+            "v": 13
+          },
+          {
+            "g": "정밀",
+            "v": 12
+          },
+          {
+            "g": "정밀",
+            "v": 15
+          },
+          {
+            "g": "정밀",
+            "v": 16
+          },
+          {
+            "g": "정밀",
+            "v": 18
+          },
+          {
+            "g": "정밀",
+            "v": 19
+          },
+          {
+            "g": "정밀",
+            "v": 20
+          },
+          {
+            "g": "정밀",
+            "v": 22
+          },
+          {
+            "g": "정밀",
+            "v": 25
+          },
+          {
+            "g": "정밀",
+            "v": 28
+          },
+          {
+            "g": "정밀",
+            "v": 32
+          },
+          {
+            "g": "정밀",
+            "v": 36
+          },
+          {
+            "g": "정밀",
+            "v": 41
+          }
+        ]
+      }
+    }
+  }
+}
+</script>
+<script>
+  const config = JSON.parse(document.getElementById('data').textContent);
+  const still = new URLSearchParams(location.search).get('static') === '1';
+  for (const frame of document.querySelectorAll('iframe[data-piece]')) {
+    const slot = config.slots[frame.parentElement.dataset.slot];
+    const payload = { ...slot.data, tokens: config.tokens };
+    frame.src = '../../pieces/' + slot.piece + '/index.html?embed=1&bare=1'
+      + (still ? '&static=1' : '') + '#data=' + encodeURIComponent(JSON.stringify(payload));
+  }
+  const stage = document.querySelector('.stage');
+  function fit() {
+    const scale = Math.min(innerWidth / 1280, innerHeight / 720);
+    stage.style.transform = 'translate(-50%, -50%) scale(' + scale + ')';
+  }
+  addEventListener('resize', fit);
+  fit();
+</script>
+</body>
+</html>

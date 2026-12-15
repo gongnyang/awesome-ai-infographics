@@ -1,0 +1,33 @@
+{
+  "slug": "arch-dome-environment",
+  "family": "infographic",
+  "ko": "아치 안의 두뇌",
+  "kind": "arch environment",
+  "en": "Control core inside an arched workspace",
+  "oneLiner": "외부 관측망을 연결한 온실 제어실 안에서 생육 제어핵과 도구의 연결을 보여 줌",
+  "answers": [
+    "위계",
+    "과정·구조"
+  ],
+  "expression": [
+    "아치형 경계",
+    "중심 원",
+    "도구 아이콘"
+  ],
+  "dataShape": "outside, environment, center, tools:[{label,icon:probe|water|fan|light}] 2–4개",
+  "useWhen": "중심 제어기가 접근하는 도구와 작업 범위를 한눈에 보여 줄 때",
+  "avoid": "도구의 실행 순서나 소요 시간을 설명할 때",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "question": "위계/과정·구조",
+  "shape": "blocks",
+  "focus_device": "중심 원",
+  "track": "deck",
+  "themes": []
+}

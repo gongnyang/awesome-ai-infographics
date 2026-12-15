@@ -1,0 +1,36 @@
+{
+  "slug": "oss-chartjs-bar",
+  "family": "chart",
+  "kind": "막대",
+  "ko": "Chart.js 기본 세로 막대",
+  "en": "Chart.js basic bar",
+  "oneLiner": "한 계열의 월별 값을 세로 막대로 늘어놓은 Chart.js 기본 막대 차트",
+  "answers": [
+    "비교"
+  ],
+  "expression": [
+    "라이브러리 기본 꼴",
+    "흑백",
+    "캔버스"
+  ],
+  "dataShape": "{kicker, title, note, type, labels: [문자열], series: [{name, values: [수]}]} 1-3계열, 3-24칸",
+  "useWhen": "범주 몇 개의 크기를 나란히 볼 때",
+  "avoid": "범주가 30개를 넘을 때, 한 항목을 결론으로 짚어야 할 때",
+  "motion": "등장",
+  "origin": {
+    "type": "original",
+    "from": "Chart.js 기본 예제 꼴"
+  },
+  "license": "MIT",
+  "credits": [
+    {
+      "title": "Chart.js 4.6.3",
+      "url": "https://github.com/chartjs/Chart.js",
+      "license": "MIT"
+    }
+  ],
+  "track": "base",
+  "engine": "chartjs",
+  "themes": [],
+  "motionRef": []
+}

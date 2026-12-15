@@ -1,0 +1,36 @@
+{
+  "slug": "block-period-shift",
+  "id": "P048",
+  "ko": "사건 앞뒤 기간 평균 두 블록",
+  "en": "Before and after period average blocks",
+  "kind": "막대(세로·가로)",
+  "answers": [
+    "편차",
+    "추이"
+  ],
+  "expression": [
+    "큰 숫자",
+    "한 곳 강조",
+    "주석"
+  ],
+  "shape": "two-points",
+  "domain": "product",
+  "focus_device": "사건 뒤 코발트 블록의 높이",
+  "number_in": "사건 뒤 블록 안 위쪽에 증가율",
+  "dataShape": "{title,kicker,note,unit,valueLabel,before:{label,value},after:{label,value},event:{label,sub}} · 기간 평균 2개, 양수",
+  "oneLiner": "사건 앞뒤 기간 평균을 맞붙은 두 블록의 높이로 세우고 계단 모서리에 사건 표지를 얹는다.",
+  "useWhen": "한 사건 전후로 평균 수준이 얼마나 달라졌는지 한 숫자로 말할 때",
+  "avoid": "월별 모양이 결론이면 line-annotated-event",
+  "track": "block",
+  "family": "chart",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "question": "편차,추이",
+  "themes": []
+}

@@ -1,0 +1,29 @@
+{
+  "slug": "boxen-tails",
+  "family": "chart",
+  "kind": "꼬리 분위 상자",
+  "ko": "꼬리 분위 상자",
+  "en": "Boxen plot",
+  "oneLiner": "중앙값은 비슷해도 복합 검색의 상단 꼬리가 가장 김",
+  "question": [
+    "분포"
+  ],
+  "shape": "intervals",
+  "answers": [
+    "분포"
+  ],
+  "useWhen": "대규모 표본의 상위 분위수를 집단별로 비교할 때",
+  "avoid": "개별 관측값의 순서가 중요할 때",
+  "motion": "등장",
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "expression": [
+    "한 곳 강조",
+    "직접 라벨"
+  ],
+  "dataShape": "kicker, title, titleEm, note, rows[{label,n,q}]"
+}

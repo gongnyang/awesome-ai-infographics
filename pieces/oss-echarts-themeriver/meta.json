@@ -1,0 +1,38 @@
+{
+  "slug": "oss-echarts-themeriver",
+  "family": "chart",
+  "kind": "스트림그래프",
+  "ko": "테마리버",
+  "en": "Theme river",
+  "oneLiner": "가운데 축을 따라 계열 띠를 위아래로 쌓아 주제별 양의 흐름을 보이는 기본 테마리버",
+  "answers": [
+    "추이",
+    "구성"
+  ],
+  "expression": [
+    "가운데 기준 쌓기",
+    "회색 단계",
+    "범례",
+    "툴팁"
+  ],
+  "dataShape": "{kicker, title, note, rows: [[YYYY-MM-DD, 값, 계열 이름]]} 계열 2-6개",
+  "useWhen": "여러 주제의 양이 시간에 따라 부풀고 줄어드는 흐름을 볼 때",
+  "avoid": "값을 정확히 읽거나 합계가 핵심일 때",
+  "motion": "등장",
+  "origin": {
+    "type": "original",
+    "from": "Apache ECharts 기본 예제 꼴"
+  },
+  "license": "MIT",
+  "credits": [
+    {
+      "title": "Apache ECharts 6.1.0",
+      "url": "https://github.com/apache/echarts",
+      "license": "Apache-2.0"
+    }
+  ],
+  "track": "base",
+  "engine": "echarts",
+  "themes": [],
+  "motionRef": []
+}

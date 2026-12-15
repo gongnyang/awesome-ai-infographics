@@ -1,0 +1,38 @@
+{
+  "slug": "line-short-points",
+  "family": "chart",
+  "kind": "선",
+  "ko": "3-7점 짧은 선",
+  "en": "Short line with labeled points",
+  "oneLiner": "점 3-7개짜리 짧은 선 아래를 구간 판으로 나누고, 마지막 꺾임 구간 판을 강조해 그 안에 꺾인 폭을 넣는 선 차트. 점마다 위에 값, 끝 값만 굵게",
+  "answers": [
+    "추이"
+  ],
+  "shape": "time-series",
+  "expression": [
+    "직접 라벨",
+    "끝점 라벨",
+    "한 곳 강조"
+  ],
+  "dataShape": "{kicker, title, titleEm, note, source, unit, rows: [{label, value}] 2-8점(9점부터 잘림), deltaLabel: 강조 숫자 위 이름(없으면 '앞 기간 → 끝 기간'), deltaText: 강조 숫자 위 딸린 글}",
+  "useWhen": "비율·단가처럼 수준 값의 짧은 흐름에서 마지막 한 구간의 꺾임이 결론일 때",
+  "avoid": "점이 9개 이상일 때(line-annotated-event), 기간 합계(건수·금액)를 견줄 때(bar-columns-period), 계열이 둘 이상일 때",
+  "motion": "등장",
+  "motionRef": [
+    "bar-grow",
+    "line-draw"
+  ],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ]
+}

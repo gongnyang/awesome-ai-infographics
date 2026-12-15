@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>큰 문장과 근거 그림 · big-statement-proof</title>
+<style>
+  :root {
+    --bg: #FFFFFF;
+    --ink: #0D0D0F;
+    --muted: #59595D;
+    --accent: #1F4FD8;
+    --line: 1px;
+    --font: "Pretendard", "Pretendard Variable", system-ui, sans-serif;
+    --pad: 48px;
+    --gap: 24px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; overflow: hidden; background: var(--bg); }
+  body { font-family: var(--font); color: var(--ink); -webkit-font-smoothing: antialiased; }
+
+  /* stage: 1280x720 무대, 창에 비율 유지로 맞춤 */
+  .stage {
+    position: absolute; left: 50%; top: 50%;
+    width: 1280px; height: 720px;
+    transform: translate(-50%, -50%); transform-origin: 50% 50%;
+    background: var(--bg);
+  }
+
+  /* layout: layouts/statement-over-figure 의 grid 정의 그대로 */
+  .stage {
+    display: grid; padding: var(--pad); gap: var(--gap);
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 24px 150px minmax(0, 1fr) 20px;
+    grid-template-areas:
+      "kicker"
+      "statement"
+      "figure"
+      "foot";
+  }
+  [data-slot] { min-width: 0; min-height: 0; }
+  [data-slot="kicker"] { grid-area: kicker; }
+  [data-slot="statement"] { grid-area: statement; }
+  [data-slot="figure"] { grid-area: figure; }
+  [data-slot="foot"] { grid-area: foot; }
+  [data-slot="figure"] { margin: 0 calc(var(--pad) * -1); }
+
+  /* recipe: 칸 안 내용 */
+  [data-slot="title"] { display: flex; align-items: flex-end; }
+  [data-slot="title"] h1 { font-size: 32px; font-weight: 800; line-height: 1.25; letter-spacing: -0.02em; word-break: keep-all; white-space: nowrap; color: #0D0D0F; }
+  [data-slot="title"] h1 em { font-style: normal; font-weight: 800; color: var(--ink); }
+  [data-slot="foot"] { display: flex; align-items: center; }
+  [data-slot="foot"] p { font-size: 14px; line-height: 20px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .frame { display: flex; flex-direction: column; gap: 6px; }
+  .frame .cap { flex: none; font-size: 14px; line-height: 18px; font-weight: 600; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .frame iframe { display: block; flex: 1 1 auto; min-height: 0; width: 100%; height: 100%; border: 0; border-radius: 8px; background: var(--bg); }
+  [data-slot="kicker"] { display: flex; align-items: center; }
+  [data-slot="kicker"] p { font-size: 15px; font-weight: 600; letter-spacing: 0.01em; color: var(--muted); white-space: nowrap; }
+  [data-slot="statement"] { display: flex; align-items: center; }
+  [data-slot="statement"] h1 { font-size: 60px; line-height: 1.16; font-weight: 800; letter-spacing: -0.035em; word-break: keep-all; color: var(--ink); }
+  [data-slot="figure"] iframe { border-radius: 0; }
+
+</style>
+</head>
+<body>
+<main class="stage" data-layout="statement-over-figure" data-recipe="big-statement-proof">
+  <div data-slot="kicker"><p>가상 시립도서관 7곳 · 2026 연례 발표</p></div>
+  <div data-slot="statement"><h1>올해 가장 많이 빌린 책은<br>소설이 아니라 요리책</h1></div>
+  <div data-slot="figure" class="frame"><iframe data-piece="block-rank-podium" title="분야별 대출 권수 순위" loading="lazy"></iframe></div>
+  <div data-slot="foot"><p>2026년 1-11월 분야별 대출 권수, 단위 권. 가상 시립도서관 7곳 합계 예시 데이터(지어낸 수치).</p></div>
+</main>
+<script type="application/json" id="data">
+{
+  "tokens": {},
+  "slots": {
+    "figure": {
+      "piece": "block-rank-podium",
+      "data": {
+        "unit": "권",
+        "rows": [
+          {
+            "label": "요리",
+            "value": 18400
+          },
+          {
+            "label": "소설",
+            "value": 15900
+          },
+          {
+            "label": "여행",
+            "value": 11200
+          },
+          {
+            "label": "육아",
+            "value": 9600
+          },
+          {
+            "label": "만화",
+            "value": 8100
+          }
+        ]
+      }
+    }
+  }
+}
+</script>
+<script>
+  (() => {
+    // 칸마다 조각 주소를 데이터 블록에서 만듦: embed + bare + static + theme + #data=<JSON>. 장의 tokens를 모든 조각에 같이 넘기고, 칸 data.tokens가 있으면 그 칸만 덮음
+    let cfg = { slots: {} };
+    try { cfg = JSON.parse(document.getElementById('data').textContent); } catch (e) { /* 빈 칸으로 둠 */ }
+    document.querySelectorAll('[data-slot] iframe[data-piece]').forEach((f) => {
+      const slot = f.closest('[data-slot]').getAttribute('data-slot');
+      const s = cfg.slots[slot];
+      if (!s) return;
+      const q = 'embed=1&bare=1&static=1' + (cfg.theme ? '&theme=' + encodeURIComponent(cfg.theme) : '');
+      const tokens = Object.assign({}, cfg.tokens || {}, (s.data && s.data.tokens) || {});
+      const body = Object.assign({}, s.data, { tokens });
+      f.src = '../../pieces/' + s.piece + '/index.html?' + q + '#data=' + encodeURIComponent(JSON.stringify(body));
+    });
+    // 무대 1280x720을 창에 맞춰 비율 유지로 늘림
+    const stage = document.querySelector('.stage');
+    function fit() {
+      const k = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+      stage.style.transform = 'translate(-50%, -50%) scale(' + k + ')';
+    }
+    window.addEventListener('resize', fit);
+    fit();
+  })();
+</script>
+</body>
+</html>

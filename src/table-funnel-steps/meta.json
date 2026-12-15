@@ -1,0 +1,27 @@
+{
+  "slug": "table-funnel-steps",
+  "family": "chart",
+  "kind": "단계별 전환과 이탈",
+  "ko": "단계별 전환과 이탈",
+  "en": "Funnel Steps",
+  "oneLiner": "가는 막대로 단계별 도달 인원을 비교하고 가장 낮은 전환율을 강조하는 표",
+  "question": "흐름",
+  "shape": "stages",
+  "answers": [
+    "흐름"
+  ],
+  "useWhen": "같은 집단의 도달 인원과 직전 단계 대비 이탈을 함께 볼 때",
+  "avoid": "단계 간 신규 유입이나 중복 방문이 포함될 때",
+  "dataShape": "stages, headers, digits",
+  "motion": "등장",
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "expression": [
+    "한 곳 강조",
+    "직접 라벨"
+  ]
+}

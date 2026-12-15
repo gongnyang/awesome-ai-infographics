@@ -1,0 +1,39 @@
+{
+  "slug": "pie-few-parts",
+  "family": "chart",
+  "kind": "파이",
+  "ko": "2-4 조각 파이",
+  "en": "Pie with two to four slices, one dominant slice raised",
+  "oneLiner": "반을 넘는 결론 조각을 한쪽으로 펼쳐 살짝 떼어 내 강조 면으로 칠하고 그 조각 안에 몫을, 나머지 2-3 조각은 반대쪽에 모아 조각 안에 이름과 몫을 넣는 파이 차트",
+  "question": [
+    "구성"
+  ],
+  "shape": "part-whole",
+  "answers": [
+    "구성"
+  ],
+  "expression": [
+    "직접 라벨",
+    "한 곳 강조",
+    "범례 없음",
+    "표식 안 숫자"
+  ],
+  "dataShape": "{kicker, title, titleEm, note, unit, focus, sub, rows: [{label, value}]} 1-4행(5행부터 잘림), 값은 0 이상(0은 그리지 않음). 그림은 합계 대비 %. focus는 이름|0부터 번호|max|min, 없으면 최댓값. sub: 강조 숫자 위 근거 글(없으면 실제 값과 전체 합계)",
+  "useWhen": "전체를 2-4갈래로 나눈 몫 가운데 반을 넘는 한 갈래가 결론이고 합계 자체는 말하지 않을 때",
+  "avoid": "갈래가 5개 이상이거나 몫이 비슷해 크기 비교가 결론일 때, 합계도 함께 말해야 하면 donut-one-slice, 두 시점의 구성을 견줄 때",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ]
+}

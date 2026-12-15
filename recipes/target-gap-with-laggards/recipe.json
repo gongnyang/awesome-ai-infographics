@@ -1,0 +1,54 @@
+{
+  "slug": "target-gap-with-laggards",
+  "ko": "목표 대비와 뒤처진 항목",
+  "en": "Target gap with laggards",
+  "oneLiner": "왼쪽 위 큰 칸에 항목별 목표 달성률을 정렬해 가장 못 미친 항목을 강조하고, 오른쪽 위에 전체 달성률, 아래 넓은 띠에 모자란 양을 항목별 몫으로 나눠 미달 항목이 그 몫을 얼마나 차지하는지 보이는 한 장.",
+  "says": "전체는 목표에 이만큼 못 미쳤고, 모자란 몫은 대부분 이 항목들에서 나옴.",
+  "layout": "dash-two-by-two-lead",
+  "steps": [
+    {
+      "slot": "hero",
+      "piece": "bar-progress-to-target",
+      "role": "주인공",
+      "note": "항목 5-10개의 달성률. 가장 못 미친 항목에 focus, sub에 그 항목의 목표와 실적을 적음. 칸 높이가 330px 아래면 막대 이름이 숨으므로 위 줄을 키움."
+    },
+    {
+      "slot": "side-1",
+      "piece": "gauge-arc-target",
+      "role": "보조",
+      "note": "항목 합계의 달성률 하나. 주인공 항목 목표 합과 실적 합에서 계산해 맞춤. 게이지 값 글자도 강조색이라 tokens에 --accent를 회청색으로 넣음."
+    },
+    {
+      "slot": "side-2",
+      "piece": "segmented-share-bar",
+      "role": "보조",
+      "note": "모자란 양(목표 − 실적)을 항목별 몫으로 나눈 띠. 미달 항목 1-2개를 한 칸으로 묶어 focus, 나머지는 2-3칸으로 묶어 6칸 안에 둠. 칸 합 = 전체 모자란 양."
+    }
+  ],
+  "useWhen": "임원 실적 보고에서 목표 대비 전체 수준과 함께, 목표를 못 채운 원인이 특정 항목 몇 개에 몰려 있음을 한 장에 보일 때 고름.",
+  "avoid": "항목이 4개 이하이거나 모든 항목이 고르게 못 미쳐 몰림이 없으면 쓰지 않고 gap-to-target을 씀. 목표가 없는 값이면 쓰지 않음.",
+  "note": "배치 grid를 고침: 주인공 막대 이름이 숨지 않게 위아래 비율을 2:1에서 2.2:1로, 아래 보조 2칸은 넓은 띠 1칸(side-2)으로 합쳐 side-3을 비움. 작은 칸(387x159)에서는 계획·실적 선이 읽히지 않음.",
+  "slides": [
+    "target-gap"
+  ],
+  "routes": [
+    "exec-report",
+    "dashboard"
+  ],
+  "theme": "fintech",
+  "alternates": {
+    "hero": [
+      "bullet-target-progress",
+      "radial-bar-goals",
+      "block-kpi-fill"
+    ],
+    "side-1": [
+      "line-actual-vs-plan",
+      "block-target-fill"
+    ],
+    "side-2": [
+      "treemap-flat",
+      "pie-few-parts"
+    ]
+  }
+}

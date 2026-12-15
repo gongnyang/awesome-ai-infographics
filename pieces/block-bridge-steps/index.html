@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>월 지출 감소의 최대 요인은 인건비 조정</title>
+<style>
+:root {
+  --bg:#FFFFFF; --ink:#0D0D0F; --accent:#FFD60A; --accent-2:#1F4FD8;
+  --muted:#59595d; --surface:color-mix(in srgb,var(--ink) 7%,var(--bg)); --line:1px;
+  --font:Pretendard,"Pretendard Variable","Noto Sans CJK KR",system-ui,sans-serif;
+}
+* { box-sizing:border-box }
+html, body { margin:0; height:100%; background:var(--bg); color:var(--ink); overflow:hidden }
+body { display:grid; place-items:center; font-family:var(--font) }
+.stage { width:min(100vw,177.77778vh); aspect-ratio:16/9 }
+[data-embed] .stage { width:100vw; height:100vh; aspect-ratio:auto }
+svg { display:block; width:100%; height:100%; overflow:hidden }
+text { font-family:var(--font); letter-spacing:-.035em; font-variant-numeric:lining-nums }
+</style>
+<script data-tokens-override>
+/* #data= 안의 tokens 객체({"--accent":"#..."})를 :root에 덮어씀. 조합·예시가 조각 색을 한 체계로 맞출 때 씀 */
+(function(){function apply(){try{var m=location.hash.match(/(?:^#|&)data=([^&]*)/);if(!m)return;var d=JSON.parse(decodeURIComponent(m[1]));var t=d&&d.tokens;if(!t||typeof t!=="object")return;var s=document.documentElement.style;Object.keys(t).forEach(function(k){if(/^--[a-z0-9-]+$/.test(k))s.setProperty(k,String(t[k]));});}catch(e){}}apply();addEventListener("hashchange",apply);})();
+</script>
+</head>
+<body>
+<main class="stage"><svg role="img" aria-labelledby="heading summary"><title id="heading"></title><desc id="summary"></desc><g id="art"></g></svg></main>
+<script type="application/json" id="data">
+{
+  "kicker": "재무  /  월 지출 구조조정",
+  "title": "월 지출 감소의 최대 요인은 인건비 조정",
+  "note": "막대 길이는 월 지출액에 비례 · 옅은 칸은 앞 단계에서 넘어온 지출 · 가상 스타트업 예시 데이터",
+  "unit": "억",
+  "start": { "label": "조정 전 월 지출", "value": 8 },
+  "steps": [
+    { "label": "인건비 조정", "value": -2 },
+    { "label": "외주 계약 정리", "value": -1.5 },
+    { "label": "보안 장비 도입", "value": 0.5 }
+  ],
+  "end": { "label": "조정 후 월 지출" }
+}
+</script>
+<script>
+(() => {
+  const root = document.documentElement;
+  const options = new URLSearchParams(location.search);
+  for (const key of ['embed','bare','static']) root.toggleAttribute('data-' + key, options.get(key) === '1');
+  const svg = document.querySelector('svg');
+  const art = document.querySelector('#art');
+  const defaults = JSON.parse(document.querySelector('#data').textContent);
+  function element(tag, attrs, container = art) {
+    const node = document.createElementNS(svg.namespaceURI, tag);
+    for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+    container.append(node);
+    return node;
+  }
+  function box(x, y, width, height, color) {
+    return element('rect', {x, y, width:Math.max(0,width), height:Math.max(0,height), fill:color.startsWith('color-mix') ? color : 'var(--' + color + ')'});
+  }
+  function lettering(x, y, content, size, weight, color, maxWidth, anchor) {
+    const node = element('text', {x, y, 'font-size':size, 'font-weight':weight, fill:'var(--' + color + ')'});
+    if (anchor) node.setAttribute('text-anchor', anchor);
+    node.textContent = content;
+    const measured = node.getComputedTextLength();
+    if (maxWidth && measured > maxWidth) node.setAttribute('font-size', size * maxWidth / measured);
+    return node;
+  }
+  /* 큰 숫자 + 작은 단위. 폭이 모자라면 줄이고, 실제 글자 크기를 돌려줌 */
+  function figure(x, y, digits, unit, size, color, maxWidth, anchor) {
+    const node = element('text', {x, y, 'font-size':size, 'font-weight':850, fill:'var(--' + color + ')'});
+    if (anchor) node.setAttribute('text-anchor', anchor);
+    node.append(digits);
+    const tail = element('tspan', {'font-size':'.5em', 'font-weight':800, dx:size * .04}, node);
+    tail.textContent = unit;
+    const measured = node.getComputedTextLength();
+    const used = maxWidth && measured > maxWidth ? size * maxWidth / measured : size;
+    node.setAttribute('font-size', used);
+    tail.setAttribute('dx', used * .04);
+    return {node, used, width: Math.min(measured, maxWidth || measured)};
+  }
+  const number = value => (Math.round(Math.abs(value) * 10) / 10).toLocaleString('ko-KR');
+  function draw() {
+    const data = {...defaults};
+    try {
+      const encoded = location.hash.match(/(?:^#|&)data=([^&]*)/);
+      if (encoded) Object.assign(data, JSON.parse(decodeURIComponent(encoded[1])));
+    } catch {}
+    const embed = root.hasAttribute('data-embed');
+    const bare = root.hasAttribute('data-bare');
+    const w = embed ? Math.min(1280, Math.max(640, innerWidth)) : 1280;
+    const h = embed ? innerHeight * w / innerWidth : 720;
+    const small = w < 900;
+    const inset = small ? 24 : 44;
+    const y0 = bare ? 0 : small ? 100 : 139;
+    const end = bare ? h : h - (small ? 38 : 45);
+    const height = end - y0;
+    svg.setAttribute('viewBox', [0, 0, w, h].join(' '));
+    art.replaceChildren();
+    document.title = document.querySelector('#heading').textContent = data.title;
+    if (!bare) {
+      lettering(inset, small ? 31 : 43, data.kicker, small ? 18 : 19, 650, 'muted', w-2*inset);
+      lettering(inset, small ? 79 : 105, data.title, small ? 35 : 53, 850, 'ink', w-2*inset);
+    }
+
+    let level = data.start.value;
+    const rows = [{kind:'start', label:data.start.label, from:0, to:level, value:level}];
+    let deepest = -1;
+    data.steps.forEach((step, i) => {
+      rows.push({kind:'step', label:step.label, from:level, to:level + step.value, value:step.value});
+      if (step.value < 0 && (deepest < 0 || step.value < data.steps[deepest].value)) deepest = i;
+      level += step.value;
+    });
+    rows.push({kind:'end', label:data.end.label, from:0, to:level, value:level});
+    if (deepest >= 0) rows[deepest + 1].focus = true;
+    const most = Math.max(...rows.map(row => Math.max(row.from, row.to)));
+    const scale = w / most;
+    const weights = rows.map(row => row.focus ? 1.8 : row.kind === 'end' ? 1.35 : 1);
+    const gap = small ? 5 : 8;
+    const unitHeight = (height - gap * (rows.length - 1)) / weights.reduce((a, b) => a + b, 0);
+    const pad = small ? 16 : 26;
+    let y = y0;
+    rows.forEach((row, i) => {
+      const band = unitHeight * weights[i];
+      const middle = y + band / 2;
+      const lo = Math.min(row.from, row.to) * scale;
+      const hi = Math.max(row.from, row.to) * scale;
+      const labelSize = small ? (row.focus ? 24 : 19) : (row.focus ? 34 : 25);
+      if (row.kind === 'start' || row.kind === 'end') {
+        const paint = row.kind === 'start' ? 'accent-2' : 'accent';
+        const ink = row.kind === 'start' ? 'bg' : 'ink';
+        box(0, y, hi, band, paint);
+        const size = row.kind === 'end' ? Math.min(band * .78, small ? 120 : 150) : Math.min(band * .56, small ? 40 : 56);
+        const shown = figure(hi - pad, middle + size * .36, number(row.value), data.unit, size, ink, hi * .5, 'end');
+        lettering(pad, middle + labelSize * .36, row.label, labelSize, 800, ink, hi - shown.width - pad * 3);
+        if (row.kind === 'end' && row.value < data.start.value) {
+          const removed = (data.start.value - row.value) * scale;
+          box(hi, y, removed, band, 'surface');
+          const tagSize = small ? 23 : 24;
+          lettering(hi + pad, middle - tagSize * .25, '줄어든 지출', tagSize * .8, 700, 'muted', removed - pad * 2);
+          figure(hi + pad, middle + tagSize * 1.25, number(data.start.value - row.value), data.unit, tagSize * 1.45, 'muted', removed - pad * 2);
+        }
+      } else {
+        box(0, y, lo, band, 'surface');
+        box(lo, y, hi - lo, band, row.focus ? 'ink' : 'color-mix(in srgb, var(--accent-2) 26%, var(--bg))');
+        const ink = row.focus ? 'bg' : 'ink';
+        const digits = (row.value < 0 ? '−' : '+') + number(row.value);
+        const size = row.focus ? Math.min(band * .74, small ? 96 : 132) : Math.min(band * .5, small ? 30 : 40);
+        const inner = hi - lo - pad * 2;
+        const trial = figure(0, -999, digits, data.unit, size, ink);
+        const fits = row.focus || trial.width <= inner;
+        trial.node.remove();
+        let labelRoom = lo - pad * 2;
+        if (fits) {
+          figure(row.focus ? lo + pad : (lo + hi) / 2, middle + size * .36, digits, data.unit, size, ink, inner, row.focus ? null : 'middle');
+        } else {
+          const outside = figure(lo - pad * .7, middle + size * .36, digits, data.unit, size, 'ink', lo * .4, 'end');
+          labelRoom -= outside.width + pad;
+        }
+        lettering(pad, middle + labelSize * .36, row.label, labelSize, row.focus ? 850 : 750, 'ink', labelRoom);
+      }
+      y += band + gap;
+    });
+
+    if (!bare) {
+      box(0, end, w, h - end, 'bg');
+      lettering(inset, h - 14, data.note, small ? 18 : 15, 500, 'muted', w - 2 * inset);
+    }
+    document.querySelector('#summary').textContent = [...art.querySelectorAll('text')].map(el => el.textContent).join(' · ');
+  }
+  addEventListener('resize', draw);
+  addEventListener('hashchange', draw);
+  draw();
+})();
+</script>
+</body>
+</html>

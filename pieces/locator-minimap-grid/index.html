@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>위치 표시 미니맵</title>
+<style>
+:root{--bg:#faf9f6;--ink:#111111;--muted:#6B6B6B;--accent:#111111;--accent-2:#111111;--surface:color-mix(in srgb,var(--bg) 94%,var(--ink));--line:2;--font:"Pretendard","Pretendard Variable",system-ui,sans-serif;--pale:color-mix(in srgb,var(--ink) 17%,var(--bg));--mid:color-mix(in srgb,var(--ink) 35%,var(--bg));--paper:#fff}
+*{box-sizing:border-box}html,body{height:100%;margin:0;background:var(--bg);color:var(--ink);font-family:var(--font)}body{display:grid;place-items:center}.stage{position:relative}svg{width:100%;height:100%;display:block}text{letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+</style>
+<script data-tokens-override>
+/* #data= 안의 tokens 객체({"--accent":"#..."})를 :root에 덮어씀. 조합·예시가 조각 색을 한 체계로 맞출 때 씀 */
+(function(){function apply(){try{var m=location.hash.match(/(?:^#|&)data=([^&]*)/);if(!m)return;var d=JSON.parse(decodeURIComponent(m[1]));var t=d&&d.tokens;if(!t||typeof t!=="object")return;var s=document.documentElement.style;Object.keys(t).forEach(function(k){if(/^--[a-z0-9-]+$/.test(k))s.setProperty(k,String(t[k]));});}catch(e){}}apply();addEventListener("hashchange",apply);})();
+</script>
+</head>
+<body>
+<main class="stage" data-screen><svg role="img"></svg></main>
+<script type="application/json" id="data">
+{
+  "kicker": "업무 지도  /  출고 운영",
+  "title": "출고 전 마지막 확인은 포장 검수 담당",
+  "titleAccent": "포장 검수 담당",
+  "note": "가상 물류 작업장 · 출고 직무 지도",
+  "rows": [
+    "입고 접수",
+    "재고 관리",
+    "선반 배정",
+    "주문 확인",
+    "상품 집품",
+    "포장 검수",
+    "송장 발행",
+    "배차 조정",
+    "출고 인계"
+  ],
+  "active": 5,
+  "group": "출고 운영",
+  "detail": "완충재와 봉인 상태를 확인하고 출고를 승인",
+  "mapLabel": "직무 전체 지도",
+  "focusLabel": "현재 위치"
+}
+</script>
+<script>
+(() => {
+'use strict';
+const root=document.documentElement, stage=document.querySelector('.stage'), svg=stage.querySelector('svg');
+const query=new URLSearchParams(location.search);
+for(const flag of ['static','embed','bare']) root.toggleAttribute('data-'+flag,query.get(flag)==='1');
+const initial=JSON.parse(document.querySelector('#data').textContent);
+const ink='var(--ink)', muted='var(--muted)', surface='var(--surface)', pale='var(--pale)', mid='var(--mid)', bg='var(--bg)', white='var(--paper)', accent='url(#highlight)';
+function element(tag,attrs,container=svg){
+  const node=document.createElementNS('http://www.w3.org/2000/svg',tag);
+  for(const [key,value] of Object.entries(attrs)) node.setAttribute(key,value);
+  container.append(node);
+  return node;
+}
+function label(x,y,value,size,weight=600,fill=ink,anchor='start',room=0){
+  const t=element('text',{x,y,fill,'font-size':size,'font-weight':weight,'text-anchor':anchor});
+  t.textContent=String(value ?? '');
+  const measured=t.getComputedTextLength();
+  if(room>0 && measured>room)t.setAttribute('transform',`translate(${x} 0) scale(${room/measured} 1) translate(${-x} 0)`);
+  return t;
+}
+function rect(x,y,width,height,fill,rx=0){return element('rect',{x,y,width,height,rx,fill})}
+function path(d,fill='none',stroke='none',width='var(--line)'){return element('path',{d,fill,stroke,'stroke-width':width,'stroke-linejoin':'round','stroke-linecap':'round'})}
+function circle(cx,cy,r,fill){return element('circle',{cx,cy,r,fill})}
+function render(){
+  let data=initial;
+  try{const m=location.hash.match(/(?:^#|&)data=([^&]*)/);if(m)data={...initial,...JSON.parse(decodeURIComponent(m[1]))}}catch{}
+  const embed=root.hasAttribute('data-embed'), bare=root.hasAttribute('data-bare');
+  const W=embed?Math.max(640,Math.min(1280,innerWidth)):1280;
+  const scale=embed?innerWidth/W:Math.min(innerWidth/W,innerHeight/720);
+  const H=embed?innerHeight/scale:720, small=W<900;
+  stage.style.width=W*scale+'px';stage.style.height=H*scale+'px';
+  svg.replaceChildren();svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('aria-label',data.title);
+  const defs=element('defs',{}), gradient=element('linearGradient',{id:'highlight',x1:0,y1:1,x2:1,y2:0,gradientUnits:'objectBoundingBox'},defs);
+  for(const [offset,color] of [['0%','var(--accent)'],['48%','var(--accent)'],['100%','var(--accent-2)']])element('stop',{offset,'stop-color':color},gradient);
+  const M=small?22:52;
+  if(!bare){
+    label(M,small?24:50,data.kicker,small?18:16,680,muted);
+    const fs=small?30:51;
+    const heading=label(M,small?65:117,'',fs,780);
+    const split=data.titleAccent && data.title.endsWith(data.titleAccent)?data.title.length-data.titleAccent.length:data.title.length;
+    element('tspan',{fill:muted,'xml:space':'preserve'},heading).textContent=data.title.slice(0,split);
+    element('tspan',{fill:ink},heading).textContent=data.title.slice(split);
+    if(heading.getComputedTextLength()>W-2*M){heading.setAttribute('textLength',W-2*M);heading.setAttribute('lengthAdjust','spacingAndGlyphs')}
+    label(M,H-16,data.note,small?18:14,500,muted,'start',W-2*M);
+  }
+  const X=M,Y=bare?(small?16:28):(small?80:158),w=W-2*M,h=H-Y-(bare?Y:(small?46:63));
+  const cols=3, count=Math.ceil(data.rows.length/cols);
+  // 지도와 확대 면이 판 높이를 채움: 지도 이름 줄 아래로 칸을 늘리고, 확대 면은 판 위아래 끝까지
+  const labelGap=small?30:42;
+  const mapW=w*.38,cw=mapW/cols,mt=Y+labelGap,ch=(Y+h-mt)/count;
+  const fx=X+w*.48,fy=Y,fw=X+w-fx,fh=h;
+  const row=Math.floor(data.active/cols),col=data.active%cols,ax=X+(col+1)*cw,ay=mt+row*ch;
+  path(`M${ax} ${ay} L${fx} ${fy+fh*.18} V${fy+fh*.88} L${ax} ${ay+ch} Z`,surface);
+  label(X,mt-18,data.mapLabel,small?18:21,680,muted);
+  data.rows.forEach((role,i)=>{
+    const x=X+i%cols*cw,y=mt+Math.floor(i/cols)*ch;
+    rect(x,y,cw-3,ch-3,i===data.active?ink:pale,3);
+    label(x+(cw-3)/2,y+ch*.5+(small?6:8),role,small?18:22,i===data.active?760:650,i===data.active?white:ink,'middle',cw-10);
+  });
+  const notch=fh*.09;
+  path(`M${fx} ${fy+notch} V${fy} H${fx+fw*.42} L${fx+fw*.42+notch} ${fy+notch} H${fx+fw} V${fy+fh} H${fx} Z`,accent);
+  const pad=fw*.07;
+  label(fx+pad,fy+fh*.24,data.group+'  /  '+data.focusLabel,small?19:23,650,white,'start',fw-pad*2);
+  label(fx+pad,fy+fh*.64,data.rows[data.active],Math.min(small?64:112,fh*.24),790,white,'start',fw-pad*2);
+  label(fx+pad,fy+fh*.85,data.detail,small?18:22,590,white,'start',fw-pad*2);
+}
+render();
+addEventListener('resize',render);addEventListener('hashchange',render);document.fonts.ready.then(render);
+})();
+</script>
+</body>
+</html>
+

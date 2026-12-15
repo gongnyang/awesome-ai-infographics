@@ -1,0 +1,38 @@
+{
+  "slug": "rag-retrieve-attach",
+  "family": "infographic",
+  "kind": "원리 도해",
+  "ko": "RAG 뽑아 붙이기",
+  "en": "RAG retrieval: a pile of chunks, top-k linked to evidence rows bound under the question",
+  "oneLiner": "문서 조각 수백 개를 점 더미로 깔고 질문에서 가까울수록 유사도가 높게 놓은 뒤, 상위 k개만 흰 고리 점과 강조 선으로 오른쪽 근거 줄까지 이어 붙이는 RAG 도해. 오른쪽 열은 위부터 질문 상자, 유사도가 붙은 근거 줄, 근거 줄을 왼쪽에서 묶는 강조 줄기와 그 아래 받침 면, 답 상자. 받침 면 안에 붙인 조각 수",
+  "question": "과정·구조,관계",
+  "shape": "sample",
+  "answers": [
+    "과정·구조",
+    "관계"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "표식 안 숫자",
+    "점 더미",
+    "직접 라벨"
+  ],
+  "dataShape": "{kicker, title, titleEm, note, question, answer, k(기본 3, 1-5), rows: [{sim, label, doc}]} 조각 1-600개(601개부터 잘림). sim은 질문과의 유사도(숫자), label은 조각 글(상위 k개에만 있으면 됨), doc은 출처 문서 이름(선택). 상위 k개는 sim 큰 순, 같으면 앞 행",
+  "useWhen": "질문 하나에 문서 더미에서 몇 조각만 골라 붙여 답을 낸다는 RAG의 원리를 보일 때(원리 설명, 덱 개념 장)",
+  "avoid": "검색 품질 수치 비교(정확도·재현율)가 결론일 때, 조각이 10개 미만이라 더미로 안 보일 때, 여러 질문을 함께 보일 때",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ]
+}

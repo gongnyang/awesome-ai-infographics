@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>재방문 비율과 가입 시점</title>
+<style>
+  :root { --bg: #111111; --ink: #FFFFFF; --muted: #E3E8EF; --font: Pretendard, system-ui, sans-serif; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); color: var(--ink); font-family: var(--font); }
+  .stage { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    width: 1280px; height: 720px; padding: 44px 48px 32px; display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto; gap: 24px; }
+  h1, h2, p { margin: 0; word-break: keep-all; }
+  h1 { font-size: 38px; line-height: 1.28; letter-spacing: -.035em; }
+  .panels { display: grid; gap: 18px; grid-template-columns: 480px 1fr; grid-template-areas: "number proof"; grid-auto-rows: minmax(0, 1fr); }
+  .frame { background: var(--ink); color: var(--bg); display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+  h2 { padding: 16px 20px 8px; font-size: 20px; }
+  iframe { flex: 1; width: 100%; min-height: 0; border: 0; }
+  footer { color: var(--muted); font-size: 16px; }
+</style>
+</head>
+<body>
+<main class="stage" data-layout="big-number-with-proof" data-recipe="oss-member-return">
+  <header data-slot="title"><h1>가입자 10명 중 6명이 다음 달에 다시 방문한다</h1></header>
+  <div class="panels">
+  <section class="frame" data-slot="number" style="grid-area:number"><h2>전체 가입자 10명당 재방문자</h2><iframe data-piece="unit-pictograph-one-in-n" title="전체 가입자 10명당 재방문자"></iframe></section>
+  <section class="frame" data-slot="proof" style="grid-area:proof"><h2>가입 월별 재방문자 수 · 명</h2><iframe data-piece="oss-echarts-bar" title="가입 월별 재방문자 수 · 명"></iframe></section>
+  </div>
+  <footer data-slot="foot">1월부터 3월까지 매월 신규 가입자 100명 · 가입 다음 달 기준 · 가상 자료</footer>
+</main>
+<script type="application/json" id="data">
+{
+  "tokens": {
+    "--bg": "#FFFFFF",
+    "--ink": "#111111",
+    "--accent": "#111111",
+    "--accent-2": "#111111",
+    "--muted": "#6B7480",
+    "--surface": "#FFFFFF",
+    "--hair": "#E3E8EF",
+    "--focus-style": "solid",
+    "--mark-focus": "#111111",
+    "--focus-1": "#111111",
+    "--focus-2": "#111111"
+  },
+  "slots": {
+    "number": {
+      "piece": "unit-pictograph-one-in-n",
+      "data": {
+        "total": 10,
+        "value": 6,
+        "focusLabel": "재방문",
+        "baseLabel": "신규 가입자"
+      }
+    },
+    "proof": {
+      "piece": "oss-echarts-bar",
+      "data": {
+        "unit": "명",
+        "rows": [
+          {
+            "label": "1월",
+            "value": 52
+          },
+          {
+            "label": "2월",
+            "value": 60
+          },
+          {
+            "label": "3월",
+            "value": 68
+          }
+        ]
+      }
+    }
+  }
+}
+</script>
+<script>
+  const config = JSON.parse(document.getElementById('data').textContent);
+  const still = new URLSearchParams(location.search).get('static') === '1';
+  for (const frame of document.querySelectorAll('iframe[data-piece]')) {
+    const slot = config.slots[frame.parentElement.dataset.slot];
+    const payload = { ...slot.data, tokens: config.tokens };
+    frame.src = '../../pieces/' + slot.piece + '/index.html?embed=1&bare=1'
+      + (still ? '&static=1' : '') + '#data=' + encodeURIComponent(JSON.stringify(payload));
+  }
+  const stage = document.querySelector('.stage');
+  function fit() {
+    const scale = Math.min(innerWidth / 1280, innerHeight / 720);
+    stage.style.transform = 'translate(-50%, -50%) scale(' + scale + ')';
+  }
+  addEventListener('resize', fit);
+  fit();
+</script>
+</body>
+</html>

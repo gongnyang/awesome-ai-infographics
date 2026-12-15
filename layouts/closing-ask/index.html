@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>closing-ask</title>
+<style>
+  :root {
+    --bg: #F6F9FC;
+    --ink: #0A2540;
+    --muted: #5E6E84;
+    --label: #425466;
+    --accent: #111111;
+    --accent-2: #333333;
+    --band: #FFFFFF;
+    --line: 1px;
+    --font: "Pretendard Variable", "Pretendard", "Noto Sans CJK KR", system-ui, sans-serif;
+    --pad: 56px;
+    --gap: 24px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; overflow: hidden; background: #DFE6EF; }
+  body { font-family: var(--font); color: var(--ink); -webkit-font-smoothing: antialiased; font-feature-settings: "tnum"; }
+
+  /* stage: 1280x720 무대, 창에 비율 유지로 맞춤 */
+  .stage {
+    position: absolute; left: 50%; top: 50%;
+    width: 1280px; height: 720px; overflow: hidden;
+    transform: translate(-50%, -50%); transform-origin: 50% 50%;
+    background: var(--bg);
+  }
+
+  /* layout: 조합이 그대로 가져다 쓰는 grid 정의. 아래 다음 단계 띠는 좌우·아래 끝까지 붙음 */
+  .stage {
+    display: grid;
+    grid-template-columns: var(--pad) minmax(0, 1fr) 56px 340px var(--pad);
+    grid-template-rows: 40px 24px minmax(0, 1fr) auto 28px 290px 40px;
+    grid-template-areas:
+      ".    .      . .       ."
+      ".    kicker . numbers ."
+      ".    ask    . numbers ."
+      ".    sub    . numbers ."
+      ".    .      . .       ."
+      "next next   next next next"
+      "foot foot   foot foot foot";
+  }
+  [data-slot] { min-width: 0; min-height: 0; position: relative; }
+  [data-slot="kicker"] { grid-area: kicker; }
+  [data-slot="ask"] { grid-area: ask; }
+  [data-slot="sub"] { grid-area: sub; }
+  [data-slot="numbers"] { grid-area: numbers; }
+  [data-slot="next"] { grid-area: next; }
+  [data-slot="foot"] { grid-area: foot; }
+
+  /* 채운 화면: 결정 요청 */
+  [data-slot="kicker"] { display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 600; color: var(--muted); }
+  [data-slot="kicker"] i { width: 12px; height: 12px; border-radius: 3px; flex: none;
+    background: linear-gradient(135deg, var(--accent), #222222 55%, var(--accent-2)); }
+  [data-slot="ask"] { display: flex; align-items: center; }
+  [data-slot="ask"] h2 { font-size: 50px; line-height: 1.18; font-weight: 300; letter-spacing: -0.03em; color: var(--muted); word-break: keep-all; }
+  [data-slot="ask"] h2 em { display: block; font-style: normal; font-weight: 600; color: var(--ink); }
+  [data-slot="sub"] p { font-size: 19px; line-height: 1.5; color: var(--label); word-break: keep-all; }
+  [data-slot="numbers"] { display: flex; flex-direction: column; justify-content: center; gap: 22px; }
+  .num { display: flex; flex-direction: column; gap: 2px; }
+  .num small { font-size: 15px; font-weight: 500; color: var(--muted); }
+  .num strong { font-size: 30px; font-weight: 400; letter-spacing: -0.02em; color: var(--ink); line-height: 1.15; }
+  .num strong u { text-decoration: none; font-weight: 300; font-size: 64px; letter-spacing: -0.04em;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .num strong u + span { font-size: 26px; font-weight: 400; color: var(--accent-2); margin-left: 4px; }
+  [data-slot="next"] { background: var(--band); display: flex; flex-direction: column; padding: 20px calc(var(--pad) - 8px) 4px;
+    box-shadow: 0 -24px 48px -30px rgba(50, 50, 93, .25), 0 0 0 1px rgba(10, 37, 64, .04); }
+  .nhead { font-size: 16px; font-weight: 600; color: var(--ink); padding-left: 8px; }
+  .nhead span { font-weight: 400; color: var(--muted); }
+  [data-slot="next"] iframe { flex: 1; width: 100%; min-height: 0; border: 0; display: block; }
+  [data-slot="foot"] { padding: 0 var(--pad); display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    font-size: 14px; color: var(--muted); }
+
+  /* placeholder: ?slots=1 일 때 칸 이름·비율·들어갈 것을 보임. 조합은 이 절을 가져가지 않음 */
+  .ph { display: none; }
+  html.slots [data-slot] > :not(.ph) { visibility: hidden; }
+  html.slots [data-slot] { outline: var(--line) dashed color-mix(in srgb, var(--muted) 70%, var(--bg)); outline-offset: -1px; background: transparent; }
+  html.slots [data-slot][data-role="주인공"] { outline: 2px solid var(--accent); background: color-mix(in srgb, var(--accent) 8%, var(--bg)); }
+  html.slots .ph { position: absolute; left: 12px; top: 10px; display: flex; gap: 10px; font-size: 12px; color: var(--muted); }
+  .ph b { color: var(--ink); }
+</style>
+</head>
+<body>
+<main class="stage" data-layout="closing-ask">
+  <div data-slot="kicker" data-role="글">
+    <i></i><span data-k="kicker"></span>
+    <span class="ph"><b>kicker</b><span>글 · 772:24</span><span>장 이름 한 줄</span></span>
+  </div>
+  <div data-slot="ask" data-role="주인공">
+    <h2><span data-k="ask-1"></span> <em data-k="ask-2"></em></h2>
+    <span class="ph"><b>ask</b><span>주인공 · 772:269</span><span>요청 1문장, 큰 글자 2줄</span></span>
+  </div>
+  <div data-slot="sub" data-role="글">
+    <p data-k="sub"></p>
+    <span class="ph"><b>sub</b><span>글 · 772:29</span><span>요청이 막는 것 한 줄</span></span>
+  </div>
+  <div data-slot="numbers" data-role="보조" data-k="numbers">
+    <span class="ph"><b>numbers</b><span>보조 · 340:322</span><span>예산 · 효과 · 기한 숫자 3개</span></span>
+  </div>
+  <div data-slot="next" data-role="보조">
+    <p class="nhead" data-k="nhead"></p>
+    <div data-fill="next"></div>
+    <span class="ph"><b>next</b><span>보조 · 1280:290</span><span>다음 단계 일정 막대, 좌우 판 끝까지</span></span>
+  </div>
+  <p data-slot="foot" data-role="글">
+    <span data-k="foot"></span><span data-k="page"></span>
+    <span class="ph"><b>foot</b><span>글 · 1280:40</span><span>추정 근거 · 쪽 번호</span></span>
+  </p>
+</main>
+
+<!-- 데이터는 이 블록 한 곳. 화면 숫자는 아래 스크립트가 여기서 계산함 -->
+<script type="application/json" id="data">
+{
+  "company": "가상 구독 서비스",
+  "report": "2026년 3분기 실적 보고",
+  "theme": "fintech",
+  "nextTokens": { "--bg": "#FFFFFF" },
+  "churn": 9.5,
+  "churnTarget": 7.7,
+  "pick": { "label": "연간 할인", "cut": 1.4, "cost": 3.2, "weeks": 4 },
+  "deadline": { "month": 10, "day": 16 },
+  "start": { "month": 10, "day": 19 },
+  "today": "10-14",
+  "steps": [
+    { "group": "결정", "label": "예산 승인", "start": "10-14", "end": "deadline" },
+    { "group": "준비", "label": "화면·결제 설정", "start": "start", "end": "launch-1" },
+    { "group": "시행", "label": "연간 할인 제시", "start": "launch", "end": "12-31" },
+    { "group": "점검", "label": "효과 점검", "start": "12-14", "end": "12-31" },
+    { "group": "점검", "label": "4분기 실적 보고", "start": "2027-01-04", "end": "2027-01-08" }
+  ],
+  "page": [7, 7]
+}
+</script>
+<script>
+(() => {
+  const D = JSON.parse(document.getElementById('data').textContent);
+  const q = new URLSearchParams(location.search);
+  if (q.get('slots') === '1') document.documentElement.classList.add('slots');
+  const still = q.get('static') !== '0';
+  const r1 = (v) => Math.round(v * 10) / 10;
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const put = (k, t) => document.querySelectorAll('[data-k="' + k + '"]').forEach((e) => { e.textContent = t; });
+  const md = (m, d) => m + '월 ' + d + '일';
+  // 시행일 = 착수일 + 시행까지 주 수 (2026년 달력)
+  const launch = new Date(2026, D.start.month - 1, D.start.day + D.pick.weeks * 7);
+  const when = {
+    approve: md(D.deadline.month, D.deadline.day),
+    start: md(D.start.month, D.start.day),
+    launch: md(launch.getMonth() + 1, launch.getDate()),
+  };
+  const excess = r1(D.churn - D.churnTarget);
+
+  put('kicker', '결정 요청');
+  put('ask-1', '4분기 해지 방어로');
+  put('ask-2', D.pick.label + ' 시행 승인 요청');
+  put('sub', '초과 해지 ' + excess + '만 명 중 ' + D.pick.cut + '만 명을 막는 안, ' + when.start + ' 착수하면 ' + when.launch + ' 시행');
+  const box = document.querySelector('[data-k="numbers"]');
+  const nums = [
+    ['승인 요청 예산', String(D.pick.cost), '억 원', true],
+    ['분기 해지 감소 예상', D.pick.cut + '만 명'],
+    ['승인 기한', when.approve],
+  ];
+  nums.forEach(([k, v, unit, big]) => {
+    const d = el('div', 'num');
+    const s = el('strong');
+    if (big) { s.append(el('u', null, v), el('span', null, unit)); } else { s.textContent = v; }
+    d.append(el('small', null, k), s);
+    box.insertBefore(d, box.querySelector('.ph'));
+  });
+  const nh = document.querySelector('[data-k="nhead"]');
+  nh.append(document.createTextNode('다음 단계 '));
+  nh.append(el('span', null, '승인부터 4분기 결과 보고까지'));
+  put('foot', '예시 데이터, ' + D.company + '. 해지 감소 예상은 4분기 내부 추정, 비용은 할인 손실과 개발비 합계.');
+  put('page', D.report + '  ' + D.page[0] + ' / ' + D.page[1]);
+
+  const frame = (slot, slug, body, tokens, calm) => {
+    const f = document.createElement('iframe');
+    f.title = slug;
+    const data = Object.assign({ tokens }, body);
+    f.src = '../../pieces/' + slug + '/index.html?embed=1&bare=1' + (still ? '&static=1' : '') + '&theme=' + D.theme +
+      (calm ? '&calm=1' : '') + '#data=' + encodeURIComponent(JSON.stringify(data));
+    document.querySelector('[data-fill="' + slot + '"]').replaceWith(f);
+  };
+  const iso = (dt) => String(dt.getMonth() + 1).padStart(2, '0') + '-' + String(dt.getDate()).padStart(2, '0');
+  const at = {
+    deadline: iso(new Date(2026, D.deadline.month - 1, D.deadline.day)),
+    start: iso(new Date(2026, D.start.month - 1, D.start.day)),
+    launch: iso(launch),
+    'launch-1': iso(new Date(2026, launch.getMonth(), launch.getDate() - 3)),
+  };
+  frame('next', 'timeline-intervals', {
+    year: 2026, today: D.today, focus: 0,
+    rows: D.steps.map((s) => ({ group: s.group, label: s.label, start: at[s.start] || s.start, end: at[s.end] || s.end })),
+  }, D.nextTokens);
+})();
+</script>
+<script>
+  // 무대 1280x720을 창에 맞춰 비율 유지로 늘림
+  (() => {
+    const stage = document.querySelector('.stage');
+    function fit() {
+      const s = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+      stage.style.transform = 'translate(-50%, -50%) scale(' + s + ')';
+    }
+    window.addEventListener('resize', fit);
+    fit();
+  })();
+</script>
+</body>
+</html>

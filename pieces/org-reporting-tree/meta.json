@@ -1,0 +1,32 @@
+{
+  "slug": "org-reporting-tree",
+  "family": "infographic",
+  "ko": "보고선 계층",
+  "en": "Conservation studio reporting tree",
+  "kind": "reporting tree",
+  "oneLiner": "공방의 정기 보고선과 수선 담당의 긴급 직보선을 함께 보여 줌",
+  "answers": [
+    "위계"
+  ],
+  "expression": [
+    "분기 보고선",
+    "직보 점선",
+    "강조 명패"
+  ],
+  "dataShape": "{kicker,title,titleAccent,note,nodes:[{id,reportsTo,role,alias}] 4–9개,focus,dotted:[[from,to]] 0–2개,directLabel}",
+  "useWhen": "직속 상사와 별도 보고처를 함께 확인할 때",
+  "avoid": "순환 관계에 고정 위계가 없을 때",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "question": "위계",
+  "shape": "tree",
+  "focus_device": "강조 노드",
+  "track": "deck",
+  "themes": []
+}

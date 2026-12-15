@@ -1,0 +1,20 @@
+{
+  "slug": "horizon-many-series",
+  "family": "chart",
+  "kind": "호라이즌",
+  "question": "추이",
+  "shape": "time-series",
+  "ko": "계열 13-60개 접은 띠",
+  "en": "Horizon chart for many series with one widened row",
+  "oneLiner": "계열마다 얇은 띠 한 줄에 값을 일정 폭으로 접어 겹쳐 칠하고(높을수록 짙음) 가장 짙은 띠 구간이 있는 계열 한 줄만 넓게 펼쳐 그 구간을 강조 면으로, 구간 오른쪽 끝에 최고값을 넣는 범례 없는 호라이즌 차트",
+  "answers": ["추이"],
+  "expression": ["범례 없음", "한 곳 강조", "접은 띠", "묶음 이름"],
+  "dataShape": "{kicker, title, titleEm, note, unit, format, start, bandFrom, bandStep, bands, rows: [{group, label, values: [숫자…]}]} 1-60계열(넘으면 앞 60개), 값 2-48개. start: 첫 값의 시각(시, 기본 0). bandFrom·bandStep·bands: 띠 시작값·폭·개수(기본 값 범위를 4칸). 같은 group이 이어진 행끼리 묶음",
+  "useWhen": "계열 13개 이상(설비, 지점, 서버)의 시간 흐름을 한 판에 겹치지 않게 놓고 가장 높았던 한 구간을 짚을 때",
+  "avoid": "계열 12개 이하(small-multiples-lines), 계열 사이 값을 정확히 비교해야 할 때",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": { "type": "original", "from": "" },
+  "license": "MIT",
+  "credits": []
+}

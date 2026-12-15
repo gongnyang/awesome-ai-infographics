@@ -1,0 +1,50 @@
+{
+  "title": "키로 거른 주문과 시각으로 찾은 직전 결제",
+  "titleEm": "시각으로 찾은 직전 결제",
+  "kicker": "주문과 결제의 세 가지 결합 조건",
+  "note": "세미와 안티는 주문 키를 비교함. 시점 결합은 키와 무관하게 주문 시각 이하의 마지막 결제를 찾음.",
+  "rows": [
+    {
+      "label": "A",
+      "value": 1
+    },
+    {
+      "label": "B",
+      "value": 4
+    },
+    {
+      "label": "C",
+      "value": 6
+    },
+    {
+      "label": "D",
+      "value": 8
+    },
+    {
+      "label": "E",
+      "value": 10
+    },
+    {
+      "label": "F",
+      "value": 14
+    }
+  ],
+  "payments": [
+    {
+      "label": "A",
+      "value": 2
+    },
+    {
+      "label": "B",
+      "value": 5
+    },
+    {
+      "label": "D",
+      "value": 9
+    },
+    {
+      "label": "E",
+      "value": 12
+    }
+  ]
+}

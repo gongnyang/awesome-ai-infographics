@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>리드가 가장 많이 빠지는 구간은 첫 미팅 전</title>
+<style>
+:root {
+  --bg:#FFFFFF; --ink:#0D0D0F; --accent:#FFD60A; --accent-2:#1F4FD8;
+  --muted:#59595d; --surface:color-mix(in srgb,var(--ink) 7%,var(--bg)); --line:1px;
+  --font:Pretendard,"Pretendard Variable","Noto Sans CJK KR",system-ui,sans-serif;
+}
+* { box-sizing:border-box }
+html, body { margin:0; height:100%; background:var(--bg); color:var(--ink); overflow:hidden }
+body { display:grid; place-items:center; font-family:var(--font) }
+.stage { width:min(100vw,177.77778vh); aspect-ratio:16/9 }
+[data-embed] .stage { width:100vw; height:100vh; aspect-ratio:auto }
+svg { display:block; width:100%; height:100%; overflow:hidden }
+text { font-family:var(--font); letter-spacing:-.035em; font-variant-numeric:lining-nums }
+</style>
+<script data-tokens-override>
+/* #data= 안의 tokens 객체({"--accent":"#..."})를 :root에 덮어씀. 조합·예시가 조각 색을 한 체계로 맞출 때 씀 */
+(function(){function apply(){try{var m=location.hash.match(/(?:^#|&)data=([^&]*)/);if(!m)return;var d=JSON.parse(decodeURIComponent(m[1]));var t=d&&d.tokens;if(!t||typeof t!=="object")return;var s=document.documentElement.style;Object.keys(t).forEach(function(k){if(/^--[a-z0-9-]+$/.test(k))s.setProperty(k,String(t[k]));});}catch(e){}}apply();addEventListener("hashchange",apply);})();
+</script>
+</head>
+<body>
+<main class="stage"><svg role="img" aria-labelledby="heading summary"><title id="heading"></title><desc id="summary"></desc><g id="art"></g></svg></main>
+<script type="application/json" id="data">
+{
+  "kicker": "영업  /  분기 B2B 리드 전환",
+  "title": "리드가 가장 많이 빠지는 구간은 첫 미팅 전",
+  "note": "분기 유입 리드 기준 · 블록 폭은 단계에 남은 건수에 비례 · 가상 B2B 영업 예시 데이터",
+  "unit": "건",
+  "steps": [
+    { "label": "리드", "value": 480 },
+    { "label": "미팅", "value": 192 },
+    { "label": "제안", "value": 120 },
+    { "label": "계약", "value": 54 }
+  ]
+}
+</script>
+<script>
+(() => {
+  const root = document.documentElement;
+  const options = new URLSearchParams(location.search);
+  for (const key of ['embed','bare','static']) root.toggleAttribute('data-' + key, options.get(key) === '1');
+  const svg = document.querySelector('svg');
+  const art = document.querySelector('#art');
+  const defaults = JSON.parse(document.querySelector('#data').textContent);
+
+  function element(tag, attrs, container = art) {
+    const node = document.createElementNS(svg.namespaceURI, tag);
+    for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+    container.append(node);
+    return node;
+  }
+  function box(x, y, width, height, paint) {
+    return element('rect', {x, y, width:Math.max(0,width), height:Math.max(0,height), fill:paint});
+  }
+  function lettering(x, y, content, size, weight, paint, maxWidth) {
+    const node = element('text', {x, y, 'font-size':size, 'font-weight':weight, fill:paint});
+    node.textContent = content;
+    const measured = node.getComputedTextLength();
+    if (maxWidth && measured > maxWidth) node.setAttribute('font-size', size * maxWidth / measured);
+    return node;
+  }
+  function perEm(content, weight) {
+    const probe = lettering(0, -999, content, 100, weight, 'none');
+    const width = probe.getComputedTextLength() / 100;
+    probe.remove();
+    return width;
+  }
+
+  function draw() {
+    const data = {...defaults};
+    try {
+      const encoded = location.hash.match(/(?:^#|&)data=([^&]*)/);
+      if (encoded) Object.assign(data, JSON.parse(decodeURIComponent(encoded[1])));
+    } catch {}
+    const embed = root.hasAttribute('data-embed');
+    const bare = root.hasAttribute('data-bare');
+    const w = embed ? Math.min(1280, Math.max(640, innerWidth)) : 1280;
+    const h = embed ? innerHeight * w / innerWidth : 720;
+    const small = w < 900;
+    const inset = small ? 24 : 44;
+    const y0 = bare ? 0 : small ? 100 : 139;
+    const end = bare ? h : h - (small ? 38 : 45);
+    const minText = small ? 18 : 15;
+    svg.setAttribute('viewBox', [0, 0, w, h].join(' '));
+    art.replaceChildren();
+    document.title = document.querySelector('#heading').textContent = data.title;
+    if (!bare) {
+      lettering(inset, small ? 31 : 43, data.kicker, small ? 18 : 19, 650, 'var(--muted)', w - 2 * inset);
+      lettering(inset, small ? 79 : 105, data.title, small ? 35 : 53, 850, 'var(--ink)', w - 2 * inset);
+    }
+
+    const steps = data.steps.filter(s => s.value > 0);
+    const n = steps.length;
+    const first = steps[0].value;
+    const gap = small ? 3 : 4;
+    const rowH = (end - y0) / n;
+    const edge = v => w * v / first;
+    const unit = data.unit;
+    const fmt = v => v.toLocaleString('ko-KR') + unit;
+
+    /* 잘려 나간 몫: 단계 사이에서 빠진 건수. 가장 많이 빠진 틈이 노랑 초점 */
+    const cuts = steps.slice(1).map((s, k) => ({
+      from: steps[k], to: s, lost: steps[k].value - s.value, rate: 1 - s.value / steps[k].value, row: k + 1
+    }));
+    const focus = cuts.reduce((best, c) => c.lost > best.lost ? c : best, cuts[0]);
+
+    /* 남은 블록: 단계마다 한 줄, 왼쪽 끝에서 남은 건수만큼 */
+    steps.forEach((s, i) => {
+      const x = 0, y = y0 + i * rowH + (i ? gap / 2 : 0);
+      const bw = edge(s.value) - (i ? gap / 2 : 0);
+      const bh = rowH - (i ? gap / 2 : 0) - (i < n - 1 ? gap / 2 : 0);
+      const last = i === n - 1;
+      box(x, y, bw, bh, last ? 'var(--accent-2)' : 'var(--ink)');
+      const pad = Math.max(10, Math.min(bw * .1, bh * .16, small ? 20 : 28));
+      const room = bw - 2 * pad;
+      const nameSize = Math.max(minText, Math.min(small ? 22 : 28, bh * .22));
+      const name = lettering(pad, y + pad + nameSize * .8, s.label, nameSize, 800, 'var(--bg)', room);
+      if (+name.getAttribute('font-size') < minText) name.setAttribute('font-size', minText);
+      const valueRoom = bh - pad * 2 - nameSize - 6;
+      const vs = Math.max(minText + 4, Math.min(valueRoom / .74, room / perEm(fmt(s.value), 850), small ? 40 : 60));
+      lettering(pad, y + bh - pad, fmt(s.value), vs, 850, 'var(--bg)', room);
+    });
+
+    /* 잘린 면: 그 단계 줄에서 판 바닥까지 떨어진 블록 */
+    cuts.forEach(c => {
+      const isFocus = c === focus;
+      const x = edge(c.to.value) + gap / 2;
+      const right = edge(c.from.value) - (c.row > 1 ? gap / 2 : 0);
+      const cw = right - x;
+      const y = y0 + c.row * rowH + gap / 2;
+      const ch = end - y;
+      box(x, y, cw, ch, isFocus ? 'var(--accent)' : 'color-mix(in srgb,var(--accent) 30%,var(--bg))');
+      const pad = Math.max(10, Math.min(cw * .08, small ? 20 : 30));
+      const room = cw - 2 * pad;
+      const label = c.to.label + ' 전 이탈';
+      const labelSize = isFocus ? (small ? 24 : 32) : Math.max(minText, Math.min(small ? 20 : 24, room / perEm(label, 800)));
+      const tl = lettering(x + pad, y + pad + labelSize * .8, label, labelSize, 800, 'var(--ink)', room);
+      if (+tl.getAttribute('font-size') < minText) { tl.textContent = '이탈'; tl.setAttribute('font-size', minText); }
+      const lostSize = Math.max(minText, labelSize * .78);
+      lettering(x + pad, y + pad + labelSize * .8 + lostSize * 1.4, fmt(c.lost), lostSize, 550, 'var(--ink)', room);
+      const pct = Math.round(c.rate * 100);
+      const top = pad + labelSize + lostSize * 1.6;
+      if (isFocus) {
+        const size = Math.min((ch - top - pad) / .74, room / (perEm(String(pct), 900) + .4 * perEm('%', 850) + .03));
+        const nx = x + pad - size * .04;
+        const num = lettering(nx, y + ch - pad * .8, String(pct), size, 900, 'var(--ink)');
+        lettering(nx + num.getComputedTextLength() + size * .03, y + ch - pad * .8, '%', size * .4, 850, 'var(--ink)');
+      } else {
+        const size = Math.max(minText + 6, Math.min((ch - top - pad) / .74, room / perEm(pct + '%', 850), small ? 48 : 72));
+        lettering(x + pad, y + ch - pad, pct + '%', size, 850, 'var(--ink)', room);
+      }
+    });
+
+    if (!bare) lettering(inset, h - 14, data.note, small ? 18 : 15, 500, 'var(--muted)', w - 2 * inset);
+    document.querySelector('#summary').textContent = [...art.querySelectorAll('text')].map(el => el.textContent).join(' · ');
+  }
+  addEventListener('resize', draw);
+  addEventListener('hashchange', draw);
+  draw();
+})();
+</script>
+</body>
+</html>

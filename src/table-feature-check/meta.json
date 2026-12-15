@@ -1,0 +1,20 @@
+{
+  "slug": "table-feature-check",
+  "family": "chart",
+  "kind": "기능 체크 비교표",
+  "ko": "기능 × 제품·요금제 체크 비교표",
+  "en": "Feature check comparison table with grouped rows and one recommended column",
+  "oneLiner": "제품·요금제 3~5개의 기능별 지원 여부와 한도를 비교한다. 체크가 있는 원은 지원, 반만 채운 원은 일부 지원, 짧은 가로선은 미지원을 뜻한다. 추천 열은 가는 테두리로 구분하고 맨 위에 지원 항목 수를 크게 표시한다.",
+  "question": "개념 비교",
+  "shape": "options",
+  "answers": ["개념 비교"],
+  "expression": ["한 곳 강조", "상태 표식", "칸 안 값"],
+  "dataShape": "{kicker, title, titleEm, note, headers: {feature, count}, legend: {yes, partial, no}, digits, pick, products: [글 | {name, sub}], groups: [{name, features: [{name, unit, digits, marks: [products 차례대로]}]}]} 제품 1-6열(넘는 몫은 「제품 외 n개」), 기능은 묶음 여럿에 걸쳐 몇 개든. marks 값: true·'yes'·'지원' = 지원, 'partial'·'일부'·'부분' = 일부, false·null·'no'·'없음' = 없음, 수 = 수치 칸(unit을 붙이고 digits 자릿수로 채워 씀, 모든 열에서 같은 오른쪽 끝), 그 밖의 글 = 글 칸. 지원 항목 수 = 지원 + 글 칸 + 0보다 큰 수치(일부는 빼고 셈). pick: 제품 이름이나 번호, 없으면 지원 항목이 가장 많은 열('none'이면 강조 없음). headers.feature = 기능 열 머리(기본 '기능'), headers.count = 수 줄 이름(기본 '지원 항목'), 빈 글이면 그 칸을 비움. 묶음 이름은 칸이 넉넉하면 묶음 머리 줄, 낮으면 왼쪽 묶음 띠로 바뀜. 좁은 칸에서는 줄을 빼지 않고 글자·줄 높이·머리 높이를 줄이고, 화면 11.5px 하한에서도 안 들어갈 때만 뒤쪽 기능을 빼고 「기능 외 n개」",
+  "useWhen": "제안·피치에서 우리 제품이나 권하는 요금제를 경쟁 3-5개와 기능 8-15개로 견주고, 권하는 열 하나가 결론일 때",
+  "avoid": "가중치를 매긴 점수 합이 결론일 때(compare-weighted-scores), 두 대안만 장단점으로 견줄 때(compare-two-columns), 칸 값이 대부분 수치라 크기 비교가 필요할 때",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": { "type": "original", "from": "" },
+  "license": "MIT",
+  "credits": []
+}

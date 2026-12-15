@@ -1,0 +1,13 @@
+.pp-plan { fill: var(--ink); font-weight: 700; letter-spacing: -0.02em; }
+.pp-price { fill: var(--ink); font-weight: 700; letter-spacing: -0.02em; }
+.pp-price-u { font-weight: 600; fill: var(--label-ink); }
+.pp-sub { fill: var(--tick-ink); font-weight: 500; }
+.pp-desc { fill: var(--label-ink); font-weight: 500; }
+.pp-tag { fill: var(--ink-ramp-2); letter-spacing: 0.04em; }
+.pp-num { fill: var(--ink); }
+.pp-text { fill: var(--ink); }
+.pp-part { fill: var(--tick-ink); font-weight: 600; }
+.pp-chk { fill: none; stroke: var(--ink-ramp-3); stroke-width: 2px; stroke-linecap: round; stroke-linejoin: round; }
+.pp-m.is-pick .pp-chk { stroke: var(--ink-ramp-1); stroke-width: 2.6px; }
+.pp-no { stroke: var(--hair); stroke-width: 2px; stroke-linecap: round; }
+.pp-on { fill: var(--on-focus); }

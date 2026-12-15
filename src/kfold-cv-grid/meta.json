@@ -1,0 +1,20 @@
+{
+  "slug": "kfold-cv-grid",
+  "family": "infographic",
+  "kind": "k겹 교차검증 격자",
+  "ko": "k겹 교차검증: 검증 조각이 옮겨 가는 격자와 겹별 점수, 평균 강조",
+  "en": "K-fold cross-validation grid with the validation chunk stepping along the diagonal, per-fold score dots and a mean stem rising into the focus plate",
+  "oneLiner": "겹(행) × 데이터 조각(열) 격자에서 겹마다 한 조각만 짙은 검증 칸이라 검증 칸이 대각선 계단으로 옮겨 가는 교차검증 도해. 격자 위에서 데이터 전체가 k조각으로 갈라지고, 오른쪽 점수 줄에 겹별 검증 점수 점. 평균 자리의 세로 강조 줄기가 점 줄을 꿰고 위로 이어 붙은 받침 면 안에 평균 점수",
+  "question": "과정·구조",
+  "shape": "matrix",
+  "answers": ["과정·구조", "단일 수치"],
+  "expression": ["한 곳 강조", "칸 안 이름", "한글 풀이 + 영어 꼬리표", "막대 끝 값"],
+  "dataShape": "{kicker, title, titleEm, note, metric: 점수 이름(선택, 기본 '점수'), metricTag: 영어 꼬리표(선택), rows: [{label: 겹 이름, value: 그 겹의 검증 점수}]} 겹 1-10. k는 행 수, 겹 i의 검증 조각은 i번째. 평균·최저·최고는 그림이 계산",
+  "useWhen": "데이터를 k조각으로 나눠 검증 조각을 바꿔 가며 k번 재고 평균을 내는 방식을 머신러닝을 처음 배우는 사람에게 보일 때",
+  "avoid": "시간 순서를 지켜야 하는 시계열 분할(검증이 늘 뒤쪽), 층화·그룹 분할의 차이가 결론일 때, 모델 여러 개의 점수 비교가 결론일 때(bar-single-accent)",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": { "type": "original", "from": "" },
+  "license": "MIT",
+  "credits": []
+}

@@ -1,0 +1,35 @@
+{
+  "slug": "block-diverging-halves",
+  "id": "P025",
+  "ko": "판을 찬반 두 면으로 가른 블록",
+  "en": "Diverging block halves",
+  "kind": "발산 막대",
+  "answers": [
+    "편차",
+    "구성"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "큰 숫자",
+    "기준선"
+  ],
+  "shape": "part-whole",
+  "domain": "people",
+  "focus_device": "판 가운데 선에서 더 멀리 민 쪽 블록",
+  "dataShape": "{title,kicker,note,question,total,unitCount,against:{label,count},favor:{label,count},neutral:{label,count}(선택)}",
+  "oneLiner": "판 가운데 선에서 찬성과 반대를 양쪽으로 밀어 더 멀리 간 쪽의 몫을 크게 세운다.",
+  "useWhen": "질문 하나에 대한 찬반(유보 포함 2~3범주) 응답을 비교할 때",
+  "avoid": "문항이 여럿이면 diverging-likert-stacked 사용",
+  "track": "block",
+  "family": "chart",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "question": "편차,구성",
+  "themes": []
+}

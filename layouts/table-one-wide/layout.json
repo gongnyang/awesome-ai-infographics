@@ -1,0 +1,73 @@
+{
+  "slug": "table-one-wide",
+  "ko": "넓은 표 1장과 읽는 법",
+  "en": "One wide table",
+  "oneLiner": "결론 제목과 표 이름·기간 줄 아래에 좌우 판 끝까지 붙은 흰 띠로 넓은 표 1개를 펼치고, 표 바로 밑에 읽는 법 한 줄과 각주를 두는 표 장 배치.",
+  "slots": [
+    {
+      "name": "title",
+      "role": "글",
+      "ratio": "1168:44",
+      "place": "맨 위",
+      "holds": "결론 문장 1줄",
+      "pieces": []
+    },
+    {
+      "name": "subtitle",
+      "role": "글",
+      "ratio": "748:20",
+      "place": "title 아래",
+      "holds": "표 이름·기간·끝 칸 뜻",
+      "pieces": []
+    },
+    {
+      "name": "table",
+      "role": "주인공",
+      "ratio": "1280:484",
+      "place": "가운데, 좌우 판 끝까지",
+      "holds": "넓은 표 조각 1개. 행 5-10줄, 강조 줄 1개",
+      "pieces": [
+        "spark-table-metrics",
+        "heatmap-category-matrix",
+        "compare-weighted-scores",
+        "cohort-retention-grid",
+        "compare-numbers-board"
+      ]
+    },
+    {
+      "name": "read",
+      "role": "글",
+      "ratio": "1168:47",
+      "place": "표 바로 아래",
+      "holds": "읽는 법 한 줄: 줄·열·선·색이 무엇인지",
+      "pieces": []
+    },
+    {
+      "name": "foot",
+      "role": "글",
+      "ratio": "1168:20",
+      "place": "맨 아래",
+      "holds": "정의·출처 각주",
+      "pieces": []
+    }
+  ],
+  "useWhen": "지표 여러 개나 대상 여러 개를 같은 기준으로 한 번에 훑게 하고, 표 읽는 법을 한 줄로 짚어 줄 때 고름.",
+  "avoid": "줄이 4개 이하라 막대나 숫자 하나로 말이 통하거나, 표가 10줄을 넘어 글자가 14px 밑으로 줄 때는 쓰지 않음.",
+  "fitsFamilies": [
+    "chart"
+  ],
+  "slides": [
+    "one-number",
+    "detail-table",
+    "segment-compare"
+  ],
+  "routes": [
+    "exec-report",
+    "analysis",
+    "dashboard"
+  ],
+  "example": {
+    "theme": "fintech",
+    "data": "가상 구독 서비스 핵심 지표 5개, 6분기"
+  }
+}

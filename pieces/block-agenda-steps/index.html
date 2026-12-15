@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>강의 시간의 절반 가까이를 실습에 배정</title>
+<style>
+:root {
+  --bg:#FFFFFF; --ink:#0D0D0F; --accent:#FFD60A; --accent-2:#1F4FD8;
+  --muted:#59595d; --surface:color-mix(in srgb,var(--ink) 7%,var(--bg)); --line:1px;
+  --font:Pretendard,"Pretendard Variable","Noto Sans CJK KR",system-ui,sans-serif;
+}
+* { box-sizing:border-box }
+html, body { margin:0; height:100%; background:var(--bg); color:var(--ink); overflow:hidden }
+body { display:grid; place-items:center; font-family:var(--font) }
+.stage { width:min(100vw,177.77778vh); aspect-ratio:16/9 }
+[data-embed] .stage { width:100vw; height:100vh; aspect-ratio:auto }
+svg { display:block; width:100%; height:100%; overflow:hidden }
+text { font-family:var(--font); letter-spacing:-.035em; font-variant-numeric:lining-nums }
+</style>
+<script data-tokens-override>
+/* #data= 안의 tokens 객체({"--accent":"#..."})를 :root에 덮어씀. 조합·예시가 조각 색을 한 체계로 맞출 때 씀 */
+(function(){function apply(){try{var m=location.hash.match(/(?:^#|&)data=([^&]*)/);if(!m)return;var d=JSON.parse(decodeURIComponent(m[1]));var t=d&&d.tokens;if(!t||typeof t!=="object")return;var s=document.documentElement.style;Object.keys(t).forEach(function(k){if(/^--[a-z0-9-]+$/.test(k))s.setProperty(k,String(t[k]));});}catch(e){}}apply();addEventListener("hashchange",apply);})();
+</script>
+</head>
+<body>
+<main class="stage"><svg role="img" aria-labelledby="heading summary"><title id="heading"></title><desc id="summary"></desc><g id="art"></g></svg></main>
+<script type="application/json" id="data">
+{
+  "kicker": "교육  /  90분 강의 목차",
+  "title": "강의 시간의 절반 가까이를 실습에 배정",
+  "note": "한 회차 90분 기준 · 블록 폭은 배정 시간에 비례, 높이는 진행 순서 · 가상 강의 예시 데이터",
+  "unit": "분",
+  "now": 3,
+  "nowLabel": "지금",
+  "chapters": [
+    { "label": "도입", "minutes": 10 },
+    { "label": "개념", "minutes": 15 },
+    { "label": "실습", "minutes": 40 },
+    { "label": "공유", "minutes": 15 },
+    { "label": "정리", "minutes": 10 }
+  ]
+}
+</script>
+<script>
+(() => {
+  const root = document.documentElement;
+  const options = new URLSearchParams(location.search);
+  for (const key of ['embed','bare','static']) root.toggleAttribute('data-' + key, options.get(key) === '1');
+  const svg = document.querySelector('svg');
+  const art = document.querySelector('#art');
+  const defaults = JSON.parse(document.querySelector('#data').textContent);
+
+  function element(tag, attrs, container = art) {
+    const node = document.createElementNS(svg.namespaceURI, tag);
+    for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+    container.append(node);
+    return node;
+  }
+  function box(x, y, width, height, paint) {
+    return element('rect', {x, y, width:Math.max(0,width), height:Math.max(0,height), fill:paint});
+  }
+  function lettering(x, y, content, size, weight, paint, maxWidth) {
+    const node = element('text', {x, y, 'font-size':size, 'font-weight':weight, fill:paint});
+    node.textContent = content;
+    const measured = node.getComputedTextLength();
+    if (maxWidth && measured > maxWidth) node.setAttribute('font-size', size * maxWidth / measured);
+    return node;
+  }
+  function perEm(content, weight) {
+    const probe = lettering(0, -999, content, 100, weight, 'none');
+    const width = probe.getComputedTextLength() / 100;
+    probe.remove();
+    return width;
+  }
+
+  function draw() {
+    const data = {...defaults};
+    try {
+      const encoded = location.hash.match(/(?:^#|&)data=([^&]*)/);
+      if (encoded) Object.assign(data, JSON.parse(decodeURIComponent(encoded[1])));
+    } catch {}
+    const embed = root.hasAttribute('data-embed');
+    const bare = root.hasAttribute('data-bare');
+    const w = embed ? Math.min(1280, Math.max(640, innerWidth)) : 1280;
+    const h = embed ? innerHeight * w / innerWidth : 720;
+    const small = w < 900;
+    const inset = small ? 24 : 44;
+    const y0 = bare ? 0 : small ? 100 : 139;
+    const end = bare ? h : h - (small ? 38 : 45);
+    const minText = small ? 18 : 15;
+    svg.setAttribute('viewBox', [0, 0, w, h].join(' '));
+    art.replaceChildren();
+    document.title = document.querySelector('#heading').textContent = data.title;
+    if (!bare) {
+      lettering(inset, small ? 31 : 43, data.kicker, small ? 18 : 19, 650, 'var(--muted)', w - 2 * inset);
+      lettering(inset, small ? 79 : 105, data.title, small ? 35 : 53, 850, 'var(--ink)', w - 2 * inset);
+    }
+
+    const chapters = data.chapters.filter(c => c.minutes > 0);
+    const n = chapters.length;
+    const total = chapters.reduce((s, c) => s + c.minutes, 0);
+    const nowIndex = Math.min(n, Math.max(1, data.now)) - 1;
+    const gap = small ? 3 : 4;
+    const full = end - y0;
+    const unit = data.unit;
+
+    /* 계단: 폭은 배정 시간, 높이는 진행 순서. 지난 장 검정, 지금 장 노랑, 남은 장 파랑 */
+    let start = 0;
+    chapters.forEach((c, i) => {
+      const x = w * start / total + (i ? gap / 2 : 0);
+      const right = w * (start + c.minutes) / total - (i < n - 1 ? gap / 2 : 0);
+      const bw = right - x;
+      const bh = full * (.62 + .38 * (i + 1) / n);
+      const y = end - bh;
+      const isNow = i === nowIndex;
+      const fill = isNow ? 'var(--accent)' : i < nowIndex ? 'var(--ink)' : 'var(--accent-2)';
+      const ink = isNow ? 'var(--ink)' : 'var(--bg)';
+      box(x, y, bw, bh, fill);
+
+      const pad = Math.max(10, Math.min(bw * .1, small ? 18 : 28));
+      const room = bw - 2 * pad;
+      const tag = (i + 1) + '장' + (isNow && data.nowLabel ? ' · ' + data.nowLabel : '');
+      const tagSize = small ? 18 : isNow ? 22 : 18;
+      const t = lettering(x + pad, y + pad + tagSize * .8, tag, tagSize, 700, ink, room);
+      if (+t.getAttribute('font-size') < minText) { t.textContent = (i + 1) + '장'; t.setAttribute('font-size', minText); }
+      const nameSize = isNow ? (small ? 32 : 46) : Math.max(minText + 2, Math.min(small ? 24 : 32, room / perEm(c.label, 850)));
+      const nameY = y + pad + tagSize + nameSize * .95;
+      lettering(x + pad, nameY, c.label, nameSize, 850, ink, room);
+      const span = start + '분 → ' + (start + c.minutes) + '분';
+      const spanSize = small ? 18 : isNow ? 20 : 16;
+      if (room / perEm(span, 550) >= spanSize) lettering(x + pad, nameY + spanSize * 1.6, span, spanSize, 550, ink);
+      const top = nameY + spanSize * 2.2 - y;
+      if (isNow) {
+        const size = Math.min((bh - top - pad) / .74, room / (perEm(String(c.minutes), 900) + .5 * perEm(unit, 850) + .03));
+        const nx = x + pad - size * .04;
+        const num = lettering(nx, end - pad * .8, String(c.minutes), size, 900, ink);
+        lettering(nx + num.getComputedTextLength() + size * .03, end - pad * .8, unit, size * .3, 850, ink);
+      } else {
+        const label = c.minutes + unit;
+        const size = Math.max(minText + 6, Math.min((bh - top - pad) / .74, room / perEm(label, 850), small ? 44 : 76));
+        lettering(x + pad, end - pad, label, size, 850, ink, room);
+      }
+      start += c.minutes;
+    });
+
+    if (!bare) lettering(inset, h - 14, data.note, small ? 18 : 15, 500, 'var(--muted)', w - 2 * inset);
+    document.querySelector('#summary').textContent = [...art.querySelectorAll('text')].map(el => el.textContent).join(' · ');
+  }
+  addEventListener('resize', draw);
+  addEventListener('hashchange', draw);
+  draw();
+})();
+</script>
+</body>
+</html>

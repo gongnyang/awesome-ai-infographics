@@ -1,0 +1,38 @@
+{
+  "slug": "oss-plot-stack-normalize",
+  "family": "chart",
+  "kind": "영역(쌓은·100%)",
+  "ko": "100% 누적 면",
+  "en": "Normalized stacked area",
+  "oneLiner": "해마다 계열 몫을 위아래로 쌓아 전체를 100%로 맞춘 면 그래프로 구성 비율의 변화를 보이는 그림",
+  "answers": [
+    "구성",
+    "추이"
+  ],
+  "expression": [
+    "정규화 쌓기(stackY normalize)",
+    "회색 단계 계열",
+    "범례",
+    "흑백 기본"
+  ],
+  "dataShape": "{kicker, title, note, xLabel, yLabel, kinds: [이름] 2-6개, rows: [{y, k, v}]}",
+  "useWhen": "전체 크기보다 구성 몫의 변화가 결론일 때",
+  "avoid": "전체 크기 변화가 중요할 때, 계열이 7개 이상일 때",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": "Observable Plot 기본 예제 꼴"
+  },
+  "license": "MIT",
+  "credits": [
+    {
+      "title": "Observable Plot 0.6.19",
+      "url": "https://github.com/observablehq/plot",
+      "license": "ISC"
+    }
+  ],
+  "track": "base",
+  "engine": "plot",
+  "themes": []
+}

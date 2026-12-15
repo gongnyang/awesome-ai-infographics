@@ -1,0 +1,37 @@
+{
+  "slug": "fishbone-causes",
+  "family": "infographic",
+  "kind": "원인 분석도(피시본)",
+  "ko": "결과 머리 + 원인 가지",
+  "en": "Fishbone cause diagram with the heaviest cause branch enlarged into the focus",
+  "oneLiner": "오른쪽 결과 머리로 굵어지는 등뼈에 범주마다 비스듬한 갈비뼈를 달고, 갈비뼈에서 왼쪽으로 원인 막대(길이 = 건수)를 뻗어 막대 안 끝에 건수를 적은 피시본. 가장 굵은 원인 하나를 키운 강조 면으로 만들어 그 안에 이름·범주·건수를 넣고, 그 범주 갈비뼈와 등뼈의 그 지점부터 머리까지만 강조색으로 이음",
+  "question": "과정·구조,위계",
+  "shape": "tree",
+  "answers": [
+    "과정·구조",
+    "위계"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "직접 라벨",
+    "표식 안 숫자"
+  ],
+  "dataShape": "{kicker, title, titleEm, note, unit(기본 건), head(머리 결과 이름), sub(강조 숫자 위 근거 글, 없으면 「범주 가지 · 전체의 n%」), focus, rows: [{label, cat, value}]} 1-30행. cat은 범주 이름(처음 나온 순서, 6개까지, 넘치면 「범주 외 n개」). focus는 원인 이름|행 순서 번호|max|min, 없으면 건수가 가장 큰 원인. 범주 안 원인은 건수 큰 것이 등뼈 가까이. 줄이 글자 하한보다 낮아지면 작은 원인부터 빼고 범주 이름 옆에 「외 n개」",
+  "useWhen": "한 결과(지연·불량·이탈)의 원인을 범주 3-6개로 나눠 건수를 셌고, 어느 원인 가지가 가장 굵은지가 결론일 때",
+  "avoid": "건수 순위와 누적 비중이 결론이면 pareto-cumulative, 범주가 없거나 2개 이하, 원인 사이 인과 고리가 있으면 네트워크 도해",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ]
+}

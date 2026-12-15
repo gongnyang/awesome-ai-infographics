@@ -1,0 +1,33 @@
+{
+  "slug": "retrieval-two-lanes-merge",
+  "family": "infographic",
+  "kind": "two lanes merge",
+  "ko": "두 길 합류",
+  "en": "Two search paths converge",
+  "oneLiner": "해안 지형과 등화 신호로 찾은 단서를 한 지점에서 대조해 등대를 식별함",
+  "answers": [
+    "연결",
+    "흐름"
+  ],
+  "expression": [
+    "평행 탐색 경로",
+    "직접 라벨",
+    "합류 지점 강조"
+  ],
+  "dataShape": "{kicker, title, titleAccent?, note, lanes:[{label,nodes:[단서 3–4개]} 2개], merge, result:{label,name}}",
+  "useWhen": "두 방식으로 모은 단서가 하나의 결과로 이어지는 과정을 보여 줄 때",
+  "avoid": "각 방식의 정확도나 기여도를 수량으로 비교할 때",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "question": "연결/흐름",
+  "shape": "links",
+  "focus_device": "합류 지점",
+  "track": "deck",
+  "themes": []
+}

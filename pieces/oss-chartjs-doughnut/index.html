@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>oss-chartjs-doughnut</title>
+<script>(function(){var q=new URLSearchParams(location.search),h=document.documentElement;['embed','bare','static'].forEach(function(k){if(q.get(k)==='1')h.setAttribute('data-'+k,'');});var t=q.get('theme');if(t)h.setAttribute('data-theme',t);})();</script>
+<style>
+:root{--bg:#F4F4F2;--ink:#111111;--muted:#6B6B6B;--accent:#111111;--surface:#FFFFFF;--hair:#D9D9D9;--line:1px;--font:"Pretendard Variable","Pretendard","Noto Sans CJK KR",system-ui,sans-serif}
+html[data-theme="blue"]{--bg:#F6F9FC;--ink:#0A2540;--muted:#5E6E84;--accent:#1F4FE0;--hair:#D3DCE8}
+*{box-sizing:border-box;margin:0}html,body{height:100%;overflow:hidden;background:var(--bg)}
+body{font-family:var(--font);color:var(--ink)}
+.stage{position:absolute;inset:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:56px 64px 40px;background:var(--bg)}
+html[data-embed] .stage{padding:20px 22px 16px}
+html[data-bare] .head,html[data-bare] .foot{display:none}
+html[data-bare] .stage{grid-template-rows:minmax(0,1fr);padding:14px}
+.kicker{font-size:16px;color:var(--muted)}
+.title{margin-top:8px;font-size:38px;font-weight:600;letter-spacing:-.025em;line-height:1.2}
+html[data-embed] .title{font-size:20px}html[data-embed] .kicker{font-size:12px}
+.head{margin-bottom:28px}html[data-embed] .head{margin-bottom:12px}
+.plot{position:relative;min-height:0;min-width:0}
+.plot>#chart{position:absolute;inset:0}
+.foot{margin-top:18px;font-size:13px;color:var(--muted)}html[data-embed] .foot{margin-top:8px;font-size:11px}
+</style>
+
+<script data-tokens-override>(function(){try{var m=location.hash.match(/data=([^&]+)/);if(!m)return;var o=JSON.parse(decodeURIComponent(m[1]));if(o&&o.tokens)for(var k in o.tokens)document.documentElement.style.setProperty(k,o.tokens[k]);}catch(e){}})();</script>
+</head><body>
+<main class="stage"><header class="head"><p class="kicker" id="k"></p><h1 class="title" id="t"></h1></header><div class="plot"><div id="chart"></div></div><footer class="foot" id="n"></footer></main>
+<script type="application/json" id="data">{"kicker":"유입 경로","title":"방문 유입 경로 구성","note":"단위 퍼센트. 예시 데이터","type":"doughnut","labels":["검색","직접 입력","소셜","메일","기타"],"values":[38,24,18,12,8]}</script>
+<script>
+window.Piece = (function () {
+  function rgb(css) { var cv = document.createElement('canvas'); cv.width = cv.height = 1; var x = cv.getContext('2d'); x.fillStyle = css; x.fillRect(0, 0, 1, 1); var p = x.getImageData(0, 0, 1, 1).data; return '#' + [p[0], p[1], p[2]].map(function (v) { return v.toString(16).padStart(2, '0'); }).join(''); }
+  function probe(v) { var i = document.createElement('i'); i.style.color = v; document.body.appendChild(i); var c = getComputedStyle(i).color; i.remove(); return rgb(c); }
+  var P = {
+    data: function () { var d = JSON.parse(document.getElementById('data').textContent); try { var m = location.hash.match(/data=([^&]+)/); if (m) { var o = JSON.parse(decodeURIComponent(m[1])); for (var k in o) if (k !== 'tokens') d[k] = o[k]; } } catch (e) {} return d; },
+    /* CSS 변수 색을 #rrggbb 로 */
+    tok: function (name) { return probe('var(' + name + ')'); },
+    /* 토큰 두 개를 섞은 색. pct 는 a 의 비율 */
+    mix: function (a, b, pct) { return probe('color-mix(in srgb, var(' + a + ') ' + pct + '%, var(' + b + '))'); },
+    /* 계열 색 n단: 첫 단은 --accent, 뒤로 갈수록 바탕 쪽으로 옅어지는 회색 */
+    ramp: function (n) { var o = [P.tok('--accent')]; for (var i = 1; i < n; i++) { var pct = Math.round(62 - (i - 1) * (44 / Math.max(1, n - 2 || 1))); o.push(P.mix('--ink', '--bg', Math.max(16, pct))); } return o; },
+    font: function () { return getComputedStyle(document.documentElement).getPropertyValue('--font').trim(); },
+    isStatic: function () { return document.documentElement.hasAttribute('data-static') || matchMedia('(prefers-reduced-motion: reduce)').matches; },
+    isEmbed: function () { return document.documentElement.hasAttribute('data-embed'); },
+    el: function () { return document.getElementById('chart'); },
+    size: function () { var r = P.el().getBoundingClientRect(); return { w: Math.round(r.width), h: Math.round(r.height), narrow: r.width < 520 }; },
+    onResize: function (fn) { var t; addEventListener('resize', function () { clearTimeout(t); t = setTimeout(fn, 120); }); }
+  };
+  return P;
+})();
+</script>
+<script src="../../vendor/chart.umd.min.js"></script>
+<script>
+(function () {
+  var D = Piece.data();
+  document.getElementById('k').textContent = D.kicker || ''; document.getElementById('t').textContent = D.title || ''; document.getElementById('n').textContent = D.note || '';
+  (function drawChartjs(D, Piece) {
+  var el = Piece.el();
+  var cv = document.createElement('canvas');
+  el.appendChild(cv);
+  var Chart = window.Chart;
+  Chart.defaults.color = Piece.tok('--muted');
+  Chart.defaults.font.family = Piece.font();
+  Chart.defaults.font.size = 12;
+  var narrow = Piece.size().narrow;
+  var ink = Piece.tok('--ink'), hair = Piece.tok('--hair'), bg = Piece.tok('--bg');
+  var n = D.type === 'bar' || D.type === 'line' || D.type === 'radar' || D.type === 'scatter' || D.type === 'bubble' ? D.series.length : D.values.length;
+  var ramp = Piece.ramp(Math.max(2, n));
+  var data, scales = {}, legend = { display: false };
+  var tick = { font: { size: 12 }, maxTicksLimit: narrow ? 4 : 7, autoSkip: true, maxRotation: 0 };
+  var grid = { color: hair };
+  if (D.type === 'doughnut' || D.type === 'pie' || D.type === 'polarArea') {
+    data = { labels: D.labels, datasets: [{ data: D.values, backgroundColor: ramp.slice(0, D.values.length), borderColor: bg, borderWidth: 2 }] };
+    legend = { display: true, position: narrow ? 'right' : 'right', labels: { boxWidth: 12, font: { size: 12 }, color: ink } };
+    if (D.type === 'polarArea') scales = { r: { grid: grid, angleLines: { color: hair }, ticks: { display: false } } };
+  } else if (D.type === 'radar') {
+    data = { labels: D.labels, datasets: D.series.map(function (s, i) { return { label: s.name, data: s.values, borderColor: ramp[i], backgroundColor: Piece.mix('--accent', '--bg', 8), fill: i === 0, pointBackgroundColor: ramp[i], borderWidth: 2 }; }) };
+    scales = { r: { grid: grid, angleLines: { color: hair }, ticks: { display: false, maxTicksLimit: 4 }, pointLabels: { font: { size: 12 }, color: ink }, suggestedMin: 0 } };
+    legend = { display: true, position: 'bottom', labels: { boxWidth: 12, font: { size: 12 }, color: ink } };
+  } else if (D.type === 'scatter' || D.type === 'bubble') {
+    data = { datasets: D.series.map(function (s, i) { return { label: s.name, data: s.points, backgroundColor: D.type === 'bubble' ? Piece.mix(i === 0 ? '--accent' : '--ink', '--bg', i === 0 ? 55 : 30) : ramp[i], borderColor: ramp[i], borderWidth: 1, pointRadius: D.type === 'scatter' ? 3.5 : undefined }; }) };
+    scales = {
+      x: { type: 'linear', grid: grid, ticks: tick, title: { display: !narrow, text: D.xLabel, color: Piece.tok('--muted') } },
+      y: { grid: grid, ticks: tick, title: { display: !narrow, text: D.yLabel, color: Piece.tok('--muted') } },
+    };
+    legend = { display: D.series.length > 1, position: 'bottom', labels: { boxWidth: 12, font: { size: 12 }, color: ink } };
+  } else {
+    data = { labels: D.labels, datasets: D.series.map(function (s, i) { return { label: s.name, data: s.values, backgroundColor: ramp[i], borderColor: ramp[i], borderWidth: D.type === 'line' ? 2.5 : 0, pointRadius: D.type === 'line' ? 2.5 : undefined, tension: 0.25 }; }) };
+    scales = { x: { grid: { display: false }, ticks: tick }, y: { grid: grid, ticks: tick, beginAtZero: true, border: { display: false } } };
+    legend = { display: D.series.length > 1, position: 'bottom', labels: { boxWidth: 12, font: { size: 12 }, color: ink } };
+  }
+  var chart = new Chart(cv, {
+    type: D.type,
+    data: data,
+    options: { responsive: true, maintainAspectRatio: false, animation: Piece.isStatic() ? false : { duration: 700 }, scales: scales, plugins: { legend: legend, tooltip: { enabled: !Piece.isStatic() } } },
+  });
+  Piece.onResize(function () { chart.resize(); });
+})(D, Piece);
+})();
+</script>
+</body></html>

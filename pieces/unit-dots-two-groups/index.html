@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>끝까지 들은 수강생은 온라인반에서 더 많이 나옴</title>
+<style>
+:root{--bg:#F1F2F4;--ink:#121316;--muted:#5F636C;--accent:#EE3F22;--surface:color-mix(in srgb,var(--ink) 18%,var(--bg));--line:2px;--font:"Pretendard","Pretendard Variable","Noto Sans CJK KR",sans-serif}
+*{box-sizing:border-box}body{margin:0;display:grid;place-items:center;height:100dvh;background:var(--bg);font-family:var(--font)}
+.stage{width:min(100vw,177.77778dvh);aspect-ratio:16/9} [data-embed] .stage{width:100vw;height:100dvh;aspect-ratio:auto}
+svg{display:block;width:100%;height:100%;font-family:var(--font);letter-spacing:-.045em}
+@media(prefers-reduced-motion:no-preference){html:not([data-static]) .arrive{animation:appear .3s both;animation-delay:var(--delay)}}
+@keyframes appear{from{opacity:0}to{opacity:1}}
+</style>
+<script data-tokens-override>
+/* #data= 안의 tokens 객체({"--accent":"#..."})를 :root에 덮어씀. 조합·예시가 조각 색을 한 체계로 맞출 때 씀 */
+(function(){function apply(){try{var m=location.hash.match(/(?:^#|&)data=([^&]*)/);if(!m)return;var d=JSON.parse(decodeURIComponent(m[1]));var t=d&&d.tokens;if(!t||typeof t!=="object")return;var s=document.documentElement.style;Object.keys(t).forEach(function(k){if(/^--[a-z0-9-]+$/.test(k))s.setProperty(k,String(t[k]));});}catch(e){}}apply();addEventListener("hashchange",apply);})();
+</script>
+</head><body><main class="stage"><svg role="img"></svg></main>
+<script type="application/json" id="data">
+{
+  "kicker": "교육   /   수업 방식별 완강 인원",
+  "title": "끝까지 들은 수강생은 온라인반에서 더 많이 나옴",
+  "note": "가상 교육원 · 같은 기수 대면반과 온라인반 등록 기준",
+  "key": "점 하나 = 수강생 1명",
+  "unit": "명",
+  "focusLabel": "완강",
+  "groups": [
+    {"label": "대면반", "total": 120, "value": 102},
+    {"label": "온라인반", "total": 300, "value": 141}
+  ]
+}
+</script>
+<script>
+(() => {
+  const root = document.documentElement;
+  const query = new URLSearchParams(location.search);
+  for (const key of ['embed','bare','static']) root.toggleAttribute('data-'+key, query.get(key)==='1');
+  const svg = document.querySelector('svg');
+  const defaults = JSON.parse(document.querySelector('#data').textContent);
+  const ink='var(--ink)', muted='var(--muted)', accent='var(--accent)', bg='var(--bg)';
+  const seatOff='color-mix(in srgb,var(--ink) 13%,var(--bg))';
+  const seatOther='color-mix(in srgb,var(--ink) 50%,var(--bg))';
+  const BOWL=1.1; // 안쪽 빈 반원 반지름 = 줄 수 x 1.1 x 점 간격
+  function element(tag,attrs,container=svg){
+    const node=document.createElementNS('http://www.w3.org/2000/svg',tag);
+    for(const [key,value] of Object.entries(attrs)) node.setAttribute(key,value);
+    container.append(node);
+    return node;
+  }
+  function label(x,y,value,size,weight=600,color=ink,anchor='start',maxWidth=Infinity){
+    const node=element('text',{x,y,'font-size':size,'font-weight':weight,fill:color,'text-anchor':anchor});
+    node.textContent=value;
+    if(node.getComputedTextLength()>maxWidth){
+      node.setAttribute('textLength',maxWidth);
+      node.setAttribute('lengthAdjust','spacingAndGlyphs');
+    }
+    return node;
+  }
+  function measure(value,size,weight){
+    const node=label(0,0,value,size,weight);
+    const length=node.getComputedTextLength();
+    node.remove();
+    return length;
+  }
+  // 점 간격 1 기준 반원 좌석: 줄 수, 줄마다 좌석 수, 안쪽 반지름, 바깥 반지름
+  function seating(count){
+    let rows=1;
+    const radiusOf=(k,j)=>BOWL*k+j+.5;
+    const capacity=k=>{let c=0;for(let j=0;j<k;j++)c+=Math.floor(Math.PI*radiusOf(k,j))+1;return c};
+    while(capacity(rows)<count && rows<40) rows++;
+    const radii=Array.from({length:rows},(_,j)=>radiusOf(rows,j));
+    const sum=radii.reduce((a,b)=>a+b,0);
+    const seats=radii.map(r=>Math.max(1,Math.round(count*r/sum)));
+    let diff=count-seats.reduce((a,b)=>a+b,0);
+    for(let j=rows-1;diff!==0;j=(j-1+rows)%rows){ seats[j]+=Math.sign(diff); diff-=Math.sign(diff); }
+    const list=[];
+    radii.forEach((r,j)=>{
+      const s=seats[j];
+      for(let m=0;m<s;m++){
+        const angle=s===1?Math.PI/2:Math.PI*(1-m/(s-1));
+        list.push({r,angle,row:j});
+      }
+    });
+    list.sort((a,b)=>b.angle-a.angle||a.row-b.row);
+    return {rows,list,inner:BOWL*rows,outer:BOWL*rows+rows};
+  }
+  function draw(){
+    let d=defaults;
+    try { const encoded=location.hash.match(/(?:^#|&)data=([^&]*)/);
+      if(encoded) d={...defaults,...JSON.parse(decodeURIComponent(encoded[1]))};
+    } catch {}
+    const embed=root.hasAttribute('data-embed'), bare=root.hasAttribute('data-bare');
+    const w=embed?Math.min(1280,Math.max(innerWidth,640)):1280;
+    const h=embed?innerHeight*w/innerWidth:720;
+    const narrow=w<900, pad=narrow?26:56;
+    const yStart=bare?pad:(narrow?94:146), bottom=h-(bare?pad:narrow?44:68);
+    const width=w-2*pad;
+    svg.replaceChildren(); svg.setAttribute('viewBox',[0,0,w,h].join(' '));
+    svg.setAttribute('aria-label',d.title);
+    document.title=d.title;
+    if(!bare){
+      label(pad,narrow?28:44,d.kicker,narrow?18:16,650,muted,'start',width);
+      label(pad,narrow?72:110,d.title,narrow?32:50,850,ink,'start',width);
+      label(pad,h-(narrow?12:21),d.note,narrow?18:14,500,muted,'start',width);
+    }
+
+    label(w-pad,yStart+16,d.key,narrow?18:19,600,muted,'end');
+
+    const groups=(d.groups||[]).slice(0,2).map(g=>({...g,total:Math.max(1,Math.round(+g.total||0)),value:Math.max(0,Math.round(+g.value||0))}));
+    if(!groups.length) return;
+    let focus=0;
+    groups.forEach((g,i)=>{ if(g.value>groups[focus].value) focus=i; });
+    const plans=groups.map(g=>seating(g.total));
+
+    // 두 반원을 같은 점 간격으로: 집단 크기 차이가 반원 크기로 보임
+    const groupLabelSize=narrow?20:24;
+    const labelBand=groupLabelSize*2.1;
+    const areaTop=yStart+(bare?0:(narrow?6:10));
+    const gap=narrow?22:36;
+    const unitsWide=plans.reduce((a,p)=>a+2*p.outer+1,0);
+    const tallest=Math.max(...plans.map(p=>p.outer+.5));
+    const pitch=Math.min((width-gap*(plans.length-1))/unitsWide,(bottom-areaTop-labelBand)/tallest);
+    const used=unitsWide*pitch+gap*(plans.length-1);
+    const figureH=tallest*pitch+labelBand;
+    // 폭이 점 간격을 정하므로 남는 높이는 위아래로 나눠 판 가운데에 둠(위쪽이 비지 않게 위로 붙임)
+    const baseY=areaTop+(bottom-areaTop-figureH)*.5+tallest*pitch;
+    let cursor=pad+(width-used)/2;
+
+    let order=0;
+    groups.forEach((g,i)=>{
+      const plan=plans[i], isFocus=i===focus;
+      const R=(plan.outer+.5)*pitch;
+      const cx=cursor+R; cursor+=2*R+gap;
+      const filled=Math.min(g.value,g.total);
+      plan.list.forEach((seat,k)=>{
+        const on=k<filled;
+        const dot=element('circle',{cx:cx+Math.cos(seat.angle)*seat.r*pitch,cy:baseY-Math.sin(seat.angle)*seat.r*pitch,
+          r:pitch*(on?(isFocus?.44:.4):.36),fill:on?(isFocus?accent:seatOther):seatOff});
+        if(on){dot.classList.add('arrive');dot.style.setProperty('--delay',(i*.5+k*.004)+'s')}
+      });
+
+      // 수와 몫: 칠한 무리가 둘러싼 안쪽 빈 반원(무리의 면) 안
+      const inner=(plan.inner+.5-.5)*pitch-pitch*.45;
+      const share=Math.round(filled/g.total*100);
+      const numberText=filled+(d.unit||'');
+      const capText=(d.focusLabel||'')+' '+share+'%';
+      const maxNumber=isFocus?(narrow?96:112):(narrow?40:46);
+      let numberSize=Math.min(inner*(isFocus?.5:.36),maxNumber);
+      const numberW=measure(numberText,numberSize,900);
+      if(numberW>inner*1.7) numberSize*=inner*1.7/numberW;
+      const capSize=Math.max(narrow?18:16,Math.min(numberSize*(isFocus?.34:.42),isFocus?34:22));
+      const numY=baseY-pitch*.15;
+      const capY=numY-numberSize*.84-capSize*.2;
+      const n1=label(cx,numY,numberText,numberSize,900,isFocus?ink:muted,'middle',inner*1.8);
+      const n2=label(cx,capY,capText,capSize,isFocus?800:700,isFocus?accent:muted,'middle',inner*1.4);
+      for(const t of [n1,n2]){t.classList.add('arrive');t.style.setProperty('--delay',(i*.5+.45)+'s')}
+
+      // 집단 이름: 반원 바닥 아래 바로 붙임
+      const nameW=measure(g.label,groupLabelSize,800), totalText=g.total+(d.unit||''), totalW=measure(totalText,groupLabelSize,600);
+      const space=groupLabelSize*.5;
+      const x0=cx-(nameW+space+totalW)/2, ly=baseY+pitch*.6+groupLabelSize*1.15;
+      label(x0,ly,g.label,groupLabelSize,800,ink,'start');
+      label(x0+nameW+space,ly,totalText,groupLabelSize,600,muted,'start');
+    });
+  }
+  draw();
+  addEventListener('resize',draw); addEventListener('hashchange',draw);
+})();
+</script></body></html>

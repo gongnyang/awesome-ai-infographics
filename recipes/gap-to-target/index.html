@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>목표까지 남은 거리 · gap-to-target</title>
+<style>
+  :root {
+    --bg: #F4F5F7;
+    --ink: #151A22;
+    --muted: #6F7785;
+    --accent: #6D45E0;
+    --line: 1px;
+    --font: "Pretendard", "Pretendard Variable", system-ui, sans-serif;
+    --pad: 48px;
+    --gap: 24px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; overflow: hidden; background: var(--bg); }
+  body { font-family: var(--font); color: var(--ink); -webkit-font-smoothing: antialiased; }
+
+  /* stage: 1280x720 무대, 창에 비율 유지로 맞춤 */
+  .stage {
+    position: absolute; left: 50%; top: 50%;
+    width: 1280px; height: 720px;
+    transform: translate(-50%, -50%); transform-origin: 50% 50%;
+    background: var(--bg);
+  }
+
+  /* layout: layouts/hero-top-three-below 의 grid 정의에서 보조를 2칸으로 줄이고 위아래 칸을 같은 높이로 조정 */
+  .stage {
+    display: grid; padding: var(--pad); gap: var(--gap);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: 56px minmax(0, 1fr) minmax(0, 1fr) 20px;
+    grid-template-areas:
+      "title title"
+      "hero hero"
+      "support-1 support-2"
+      "foot foot";
+  }
+  [data-slot] { min-width: 0; min-height: 0; }
+  [data-slot="title"] { grid-area: title; }
+  [data-slot="hero"] { grid-area: hero; }
+  [data-slot="support-1"] { grid-area: support-1; }
+  [data-slot="support-2"] { grid-area: support-2; }
+  [data-slot="foot"] { grid-area: foot; }
+
+  /* recipe: 칸 안 내용 */
+  [data-slot="title"] { display: flex; align-items: flex-end; }
+  [data-slot="title"] h1 { font-size: 32px; font-weight: 700; line-height: 1.25; letter-spacing: -0.02em; word-break: keep-all; }
+  [data-slot="foot"] { display: flex; align-items: center; }
+  [data-slot="foot"] p { font-size: 14px; line-height: 20px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .frame { display: flex; flex-direction: column; gap: 6px; }
+  .frame .cap { flex: none; font-size: 14px; line-height: 18px; font-weight: 600; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .frame iframe { display: block; flex: 1 1 auto; min-height: 0; width: 100%; height: 100%; border: 0; border-radius: 8px; background: var(--bg); }
+  .note { display: flex; flex-direction: column; justify-content: center; gap: 22px; padding: 0 8px; }
+  .note .note-head { font-size: 14px; font-weight: 700; letter-spacing: 0.08em; color: var(--accent); }
+  .note .lead { font-size: 24px; line-height: 1.42; font-weight: 700; letter-spacing: -0.01em; word-break: keep-all; }
+  .note ol { list-style: none; display: flex; flex-direction: column; gap: 0; border-top: var(--line) solid color-mix(in srgb, var(--muted) 45%, var(--bg)); }
+  .note li { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 12px; padding: 14px 0; border-bottom: var(--line) solid color-mix(in srgb, var(--muted) 45%, var(--bg)); font-size: 17px; line-height: 1.45; word-break: keep-all; }
+  .note li b { font-weight: 700; color: var(--accent); }
+  .note li span { color: color-mix(in srgb, var(--ink) 86%, var(--bg)); }
+</style>
+</head>
+<body>
+<main class="stage" data-layout="hero-top-three-below" data-recipe="gap-to-target">
+  <div data-slot="title"><h1>남부센터는 연 목표의 70%에 머물러 124만 상자가 모자람</h1></div>
+  <div data-slot="hero" class="frame"><p class="cap">센터별 1-11월 누적 처리량, 연 목표 대비</p><iframe data-piece="bullet-target-progress" title="센터 4곳 연간 처리량, 목표 대비" loading="lazy"></iframe></div>
+  <div data-slot="support-1" class="frame"><p class="cap">남부센터 월 처리량, 월 목표 대비</p><iframe data-piece="dumbbell-gap" title="남부센터 6-11월 월 목표와 실적, 9월 강조" loading="lazy"></iframe></div>
+  <div data-slot="support-2" class="frame"><p class="cap">남부센터 9-11월 하루 처리량 분포</p><iframe data-piece="histogram-median" title="남부센터 9-11월 하루 처리량 분포와 중앙값" loading="lazy"></iframe></div>
+  <div data-slot="foot"><p>단위: 만 상자(하루 분포는 천 상자). 11월 말 기준, 월 목표는 연 목표 420만 상자를 12로 나눈 값. 가상 물류 회사 4개 센터 예시 데이터(지어낸 수치).</p></div>
+</main>
+<script type="application/json" id="data">
+{
+  "tokens": {
+    "--bg": "#F4F5F7",
+    "--ink": "#151A22",
+    "--muted": "#6F7785",
+    "--accent": "#6D45E0",
+    "--accent-2": "#6D45E0"
+  },
+  "slots": {
+    "hero": {
+      "piece": "bullet-target-progress",
+      "data": {
+        "unit": "만 상자",
+        "bands": [
+          0.6,
+          0.9
+        ],
+        "rows": [
+          {
+            "label": "북부센터",
+            "value": 412,
+            "target": 440
+          },
+          {
+            "label": "중부센터",
+            "value": 388,
+            "target": 400
+          },
+          {
+            "label": "서부센터",
+            "value": 351,
+            "target": 380
+          },
+          {
+            "label": "남부센터",
+            "value": 296,
+            "target": 420,
+            "focus": true
+          }
+        ]
+      }
+    },
+    "support-1": {
+      "piece": "dumbbell-gap",
+      "data": {
+        "unit": "만 상자",
+        "series": [
+          "월 목표",
+          "실적"
+        ],
+        "rows": [
+          {
+            "label": "6월",
+            "a": 35,
+            "b": 29
+          },
+          {
+            "label": "7월",
+            "a": 35,
+            "b": 30
+          },
+          {
+            "label": "8월",
+            "a": 35,
+            "b": 31
+          },
+          {
+            "label": "9월",
+            "a": 35,
+            "b": 18,
+            "focus": true
+          },
+          {
+            "label": "10월",
+            "a": 35,
+            "b": 21
+          },
+          {
+            "label": "11월",
+            "a": 35,
+            "b": 24
+          }
+        ]
+      }
+    },
+    "support-2": {
+      "piece": "histogram-median",
+      "data": {
+        "unit": "천 상자",
+        "countUnit": "일",
+        "medianLabel": "중앙값",
+        "binStart": 4,
+        "binWidth": 1,
+        "counts": [
+          2,
+          4,
+          7,
+          10,
+          13,
+          12,
+          9,
+          6,
+          4,
+          3,
+          2,
+          1
+        ]
+      }
+    }
+  }
+}
+</script>
+<script>
+  (() => {
+    // 칸마다 조각 주소를 데이터 블록에서 만듦: embed + bare(+ static) + #data=<JSON>. 장의 tokens를 모든 조각에 같이 넘김
+    const still = new URLSearchParams(location.search).get('static') === '1';
+    let cfg = { slots: {} };
+    try { cfg = JSON.parse(document.getElementById('data').textContent); } catch (e) { /* 빈 칸으로 둠 */ }
+    document.querySelectorAll('[data-slot] > iframe[data-piece]').forEach((f) => {
+      const slot = f.parentElement.getAttribute('data-slot');
+      const s = cfg.slots[slot];
+      if (!s) return;
+      const q = 'embed=1&bare=1' + (still ? '&static=1' : '');
+      f.src = '../../pieces/' + s.piece + '/index.html?' + q + '#data=' + encodeURIComponent(JSON.stringify(Object.assign({ tokens: cfg.tokens }, s.data)));
+    });
+    // 무대 1280x720을 창에 맞춰 비율 유지로 늘림
+    const stage = document.querySelector('.stage');
+    function fit() {
+      const k = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+      stage.style.transform = 'translate(-50%, -50%) scale(' + k + ')';
+    }
+    window.addEventListener('resize', fit);
+    fit();
+  })();
+</script>
+</body>
+</html>

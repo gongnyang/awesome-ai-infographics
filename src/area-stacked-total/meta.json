@@ -1,0 +1,20 @@
+{
+  "slug": "area-stacked-total",
+  "family": "chart",
+  "kind": "영역(쌓은·100%)",
+  "ko": "쌓은 면 총량 + 층",
+  "en": "Stacked area with the fastest-growing layer on top as the total edge",
+  "oneLiner": "기간별 층을 쌓아 총량을 보이되 가장 크게 불어난 층을 맨 위에 올려 그 윗변이 총량 선이 되게 하고, 그 층의 불어난 끝 쪽 면 안에 늘어난 양을 넣는 쌓은 면 차트",
+  "question": "추이,구성",
+  "shape": "time-series",
+  "answers": ["추이", "구성"],
+  "expression": ["직접 라벨", "끝점 라벨", "범례 없음"],
+  "dataShape": "{kicker, title, titleEm, note, unit, focus, totalText, series: [층 이름 1-6개], rows: [{label: 기간, values: [series 순서대로 수]}]} 기간 2-36개(9개 이상 권장). 음수·빈 값은 0. focus는 층 이름, 없으면 처음보다 가장 많이 늘어난 층. 강조 층이 맨 위, 나머지는 series 순서대로 아래부터",
+  "useWhen": "총량이 늘거나 줄었는데 그 변화의 대부분이 한 층에서 왔다는 것이 결론일 때",
+  "avoid": "기간이 8개 이하(bar-stacked-periods), 층이 7개 이상, 몫(%)만 보면 될 때(composition-shift-two)",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": { "type": "original", "from": "" },
+  "license": "MIT",
+  "credits": []
+}

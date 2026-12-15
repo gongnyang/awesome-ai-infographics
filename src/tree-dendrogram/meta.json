@@ -1,0 +1,20 @@
+{
+  "slug": "tree-dendrogram",
+  "family": "chart",
+  "kind": "트리·덴드로그램",
+  "ko": "왼쪽에서 펼친 지표 나무",
+  "en": "Left-to-right metric tree with one accented leaf",
+  "oneLiner": "목표를 뿌리로 왼쪽에서 오른쪽으로 과제·지표 가지를 곡선으로 펼치고 잎을 값 길이 막대로 끝내, 목표를 끌어내린 잎 하나를 넓은 강조 면으로 칠해 그 안에 이름과 값, 목표까지 남은 틈은 옅은 면으로 두고 뿌리에서 그 잎까지 가는 길만 진하게 긋는 지표 나무",
+  "question": "위계",
+  "shape": "tree",
+  "answers": ["위계"],
+  "expression": ["직접 라벨", "한 곳 강조", "표식 안 숫자"],
+  "dataShape": "{kicker, title, titleEm, note, unit, target, sub, focus, rows: [{label, parent, value}]} 2-30행(31행부터 잘림). 첫 부모 없는 행이 뿌리, parent는 부모 행의 label, 이름이 같은 행은 처음 것만. value는 잎에만(가지 값은 안 그림). target: 잎 값의 기준(있으면 강조 잎이 못 미친 틈을 옅은 면으로). focus는 잎 이름|잎 순서 번호|max|min, 없으면 가장 낮은 잎. sub: 강조 숫자 위 근거 글(없으면 부모 가지 이름). 줄이 글자 하한보다 낮아지면 끝 잎부터 빼고 「외 n개」",
+  "useWhen": "목표를 과제·지표로 나눈 나무에서 값이 잎에 있고, 한 잎이 전체를 끌어내린 것이 결론일 때",
+  "avoid": "값 없는 보고선이면 org-chart, 잎이 30개를 넘거나 깊이가 4단을 넘을 때, 부분 합이 결론이면 treemap-nested",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": { "type": "original", "from": "" },
+  "license": "MIT",
+  "credits": []
+}

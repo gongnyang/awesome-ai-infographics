@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>oss-plot-tick</title>
+<script>(function(){var q=new URLSearchParams(location.search),h=document.documentElement;['embed','bare','static'].forEach(function(k){if(q.get(k)==='1')h.setAttribute('data-'+k,'');});var t=q.get('theme');if(t)h.setAttribute('data-theme',t);})();</script>
+<style>
+:root{--bg:#F4F4F2;--ink:#111111;--muted:#6B6B6B;--accent:#111111;--surface:#FFFFFF;--hair:#D9D9D9;--line:1px;--font:"Pretendard Variable","Pretendard","Noto Sans CJK KR",system-ui,sans-serif}
+html[data-theme="blue"]{--bg:#F6F9FC;--ink:#0A2540;--muted:#5E6E84;--accent:#1F4FE0;--hair:#D3DCE8}
+*{box-sizing:border-box;margin:0}html,body{height:100%;overflow:hidden;background:var(--bg)}
+body{font-family:var(--font);color:var(--ink)}
+.stage{position:absolute;inset:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:56px 64px 40px;background:var(--bg)}
+html[data-embed] .stage{padding:20px 22px 16px}
+html[data-bare] .head,html[data-bare] .foot{display:none}
+html[data-bare] .stage{grid-template-rows:minmax(0,1fr);padding:14px}
+.kicker{font-size:16px;color:var(--muted)}
+.title{margin-top:8px;font-size:38px;font-weight:600;letter-spacing:-.025em;line-height:1.2}
+html[data-embed] .title{font-size:20px}html[data-embed] .kicker{font-size:12px}
+.head{margin-bottom:28px}html[data-embed] .head{margin-bottom:12px}
+.plot{position:relative;min-height:0;min-width:0}
+.plot>#chart{position:absolute;inset:0}
+.foot{margin-top:18px;font-size:13px;color:var(--muted)}html[data-embed] .foot{margin-top:8px;font-size:11px}
+</style>
+
+<script data-tokens-override>(function(){try{var m=location.hash.match(/data=([^&]+)/);if(!m)return;var o=JSON.parse(decodeURIComponent(m[1]));if(o&&o.tokens)for(var k in o.tokens)document.documentElement.style.setProperty(k,o.tokens[k]);}catch(e){}})();</script>
+</head><body>
+<main class="stage"><header class="head"><p class="kicker" id="k"></p><h1 class="title" id="t"></h1></header><div class="plot"><div id="chart"></div></div><footer class="foot" id="n"></footer></main>
+<script type="application/json" id="data">{"kicker":"과정별 만족도","title":"심화 과정 점수가 가장 좁게 모임","note":"과정별 수강생 45명의 5점 만점 만족도. 예시 데이터","xLabel":"만족도(5점 만점)","rows":[{"g":"기초 과정","v":4.22},{"g":"기초 과정","v":4.33},{"g":"기초 과정","v":4.16},{"g":"기초 과정","v":3.49},{"g":"기초 과정","v":3.83},{"g":"기초 과정","v":4.01},{"g":"기초 과정","v":4.32},{"g":"기초 과정","v":4.07},{"g":"기초 과정","v":3.48},{"g":"기초 과정","v":3.93},{"g":"기초 과정","v":3.76},{"g":"기초 과정","v":3.75},{"g":"기초 과정","v":4.96},{"g":"기초 과정","v":4.01},{"g":"기초 과정","v":3.75},{"g":"기초 과정","v":4.48},{"g":"기초 과정","v":4.32},{"g":"기초 과정","v":4.92},{"g":"기초 과정","v":4.57},{"g":"기초 과정","v":4.21},{"g":"기초 과정","v":4.02},{"g":"기초 과정","v":4.18},{"g":"기초 과정","v":4.35},{"g":"기초 과정","v":4},{"g":"기초 과정","v":4.21},{"g":"기초 과정","v":3.85},{"g":"기초 과정","v":4.34},{"g":"기초 과정","v":4.53},{"g":"기초 과정","v":4.31},{"g":"기초 과정","v":4.24},{"g":"기초 과정","v":4.08},{"g":"기초 과정","v":3.72},{"g":"기초 과정","v":3.65},{"g":"기초 과정","v":3.94},{"g":"기초 과정","v":3.88},{"g":"기초 과정","v":4.09},{"g":"기초 과정","v":4.58},{"g":"기초 과정","v":3.74},{"g":"기초 과정","v":4.47},{"g":"기초 과정","v":4.23},{"g":"기초 과정","v":4.43},{"g":"기초 과정","v":3.5},{"g":"기초 과정","v":4.37},{"g":"기초 과정","v":4.22},{"g":"기초 과정","v":4.22},{"g":"실무 과정","v":3.51},{"g":"실무 과정","v":3.6},{"g":"실무 과정","v":2.81},{"g":"실무 과정","v":4.38},{"g":"실무 과정","v":3.86},{"g":"실무 과정","v":2.88},{"g":"실무 과정","v":3.24},{"g":"실무 과정","v":4.59},{"g":"실무 과정","v":4.41},{"g":"실무 과정","v":3.11},{"g":"실무 과정","v":3.57},{"g":"실무 과정","v":3.39},{"g":"실무 과정","v":3.05},{"g":"실무 과정","v":4.6},{"g":"실무 과정","v":3.3},{"g":"실무 과정","v":2.49},{"g":"실무 과정","v":3.93},{"g":"실무 과정","v":2.56},{"g":"실무 과정","v":3.41},{"g":"실무 과정","v":4.84},{"g":"실무 과정","v":4.18},{"g":"실무 과정","v":4.66},{"g":"실무 과정","v":3.26},{"g":"실무 과정","v":5},{"g":"실무 과정","v":2.9},{"g":"실무 과정","v":3.16},{"g":"실무 과정","v":4.21},{"g":"실무 과정","v":3.73},{"g":"실무 과정","v":3.31},{"g":"실무 과정","v":2.91},{"g":"실무 과정","v":4.53},{"g":"실무 과정","v":4.41},{"g":"실무 과정","v":4.49},{"g":"실무 과정","v":3.44},{"g":"실무 과정","v":3.99},{"g":"실무 과정","v":3.42},{"g":"실무 과정","v":4.01},{"g":"실무 과정","v":3.52},{"g":"실무 과정","v":3.93},{"g":"실무 과정","v":3.17},{"g":"실무 과정","v":3.86},{"g":"실무 과정","v":4.28},{"g":"실무 과정","v":4},{"g":"실무 과정","v":2.83},{"g":"실무 과정","v":3.69},{"g":"심화 과정","v":3.98},{"g":"심화 과정","v":4.23},{"g":"심화 과정","v":4.14},{"g":"심화 과정","v":4.44},{"g":"심화 과정","v":4.36},{"g":"심화 과정","v":3.97},{"g":"심화 과정","v":3.96},{"g":"심화 과정","v":4.21},{"g":"심화 과정","v":4.82},{"g":"심화 과정","v":4.29},{"g":"심화 과정","v":4.33},{"g":"심화 과정","v":4.15},{"g":"심화 과정","v":4.12},{"g":"심화 과정","v":4.26},{"g":"심화 과정","v":3.57},{"g":"심화 과정","v":4.66},{"g":"심화 과정","v":4.21},{"g":"심화 과정","v":4.59},{"g":"심화 과정","v":4.57},{"g":"심화 과정","v":3.89},{"g":"심화 과정","v":4.37},{"g":"심화 과정","v":4.44},{"g":"심화 과정","v":4.26},{"g":"심화 과정","v":4.23},{"g":"심화 과정","v":4.5},{"g":"심화 과정","v":4.32},{"g":"심화 과정","v":4.29},{"g":"심화 과정","v":4.43},{"g":"심화 과정","v":4.58},{"g":"심화 과정","v":4.12},{"g":"심화 과정","v":4.22},{"g":"심화 과정","v":4.57},{"g":"심화 과정","v":4.57},{"g":"심화 과정","v":4.04},{"g":"심화 과정","v":4.69},{"g":"심화 과정","v":4.76},{"g":"심화 과정","v":4.07},{"g":"심화 과정","v":4.23},{"g":"심화 과정","v":3.75},{"g":"심화 과정","v":4.3},{"g":"심화 과정","v":4.43},{"g":"심화 과정","v":4.67},{"g":"심화 과정","v":4.15},{"g":"심화 과정","v":4.58},{"g":"심화 과정","v":4.35},{"g":"특강","v":4.52},{"g":"특강","v":4.23},{"g":"특강","v":3.04},{"g":"특강","v":2.97},{"g":"특강","v":3.31},{"g":"특강","v":2.48},{"g":"특강","v":3.33},{"g":"특강","v":4.31},{"g":"특강","v":4.21},{"g":"특강","v":3.31},{"g":"특강","v":3.31},{"g":"특강","v":3.1},{"g":"특강","v":2.92},{"g":"특강","v":3.5},{"g":"특강","v":2.48},{"g":"특강","v":3.13},{"g":"특강","v":3.63},{"g":"특강","v":2.62},{"g":"특강","v":3.27},{"g":"특강","v":3.65},{"g":"특강","v":3.48},{"g":"특강","v":3.56},{"g":"특강","v":3.17},{"g":"특강","v":3.68},{"g":"특강","v":2.69},{"g":"특강","v":2.37},{"g":"특강","v":3.83},{"g":"특강","v":3.58},{"g":"특강","v":3.87},{"g":"특강","v":3.7},{"g":"특강","v":3.54},{"g":"특강","v":3.4},{"g":"특강","v":2.92},{"g":"특강","v":3.12},{"g":"특강","v":2.81},{"g":"특강","v":3.73},{"g":"특강","v":3.66},{"g":"특강","v":4.28},{"g":"특강","v":3.07},{"g":"특강","v":2.22},{"g":"특강","v":3.39},{"g":"특강","v":4.39},{"g":"특강","v":4.08},{"g":"특강","v":3.88},{"g":"특강","v":3.83}]}</script>
+<script>
+window.Piece = (function () {
+  function rgb(css) { var cv = document.createElement('canvas'); cv.width = cv.height = 1; var x = cv.getContext('2d'); x.fillStyle = css; x.fillRect(0, 0, 1, 1); var p = x.getImageData(0, 0, 1, 1).data; return '#' + [p[0], p[1], p[2]].map(function (v) { return v.toString(16).padStart(2, '0'); }).join(''); }
+  function probe(v) { var i = document.createElement('i'); i.style.color = v; document.body.appendChild(i); var c = getComputedStyle(i).color; i.remove(); return rgb(c); }
+  var P = {
+    data: function () { var d = JSON.parse(document.getElementById('data').textContent); try { var m = location.hash.match(/data=([^&]+)/); if (m) { var o = JSON.parse(decodeURIComponent(m[1])); for (var k in o) if (k !== 'tokens') d[k] = o[k]; } } catch (e) {} return d; },
+    /* CSS 변수 색을 #rrggbb 로 */
+    tok: function (name) { return probe('var(' + name + ')'); },
+    /* 토큰 두 개를 섞은 색. pct 는 a 의 비율 */
+    mix: function (a, b, pct) { return probe('color-mix(in srgb, var(' + a + ') ' + pct + '%, var(' + b + '))'); },
+    /* 계열 색 n단: 첫 단은 --accent, 뒤로 갈수록 바탕 쪽으로 옅어지는 회색 */
+    ramp: function (n) { var o = [P.tok('--accent')]; for (var i = 1; i < n; i++) { var pct = Math.round(62 - (i - 1) * (44 / Math.max(1, n - 2 || 1))); o.push(P.mix('--ink', '--bg', Math.max(16, pct))); } return o; },
+    font: function () { return getComputedStyle(document.documentElement).getPropertyValue('--font').trim(); },
+    isStatic: function () { return document.documentElement.hasAttribute('data-static') || matchMedia('(prefers-reduced-motion: reduce)').matches; },
+    isEmbed: function () { return document.documentElement.hasAttribute('data-embed'); },
+    el: function () { return document.getElementById('chart'); },
+    size: function () { var r = P.el().getBoundingClientRect(); return { w: Math.round(r.width), h: Math.round(r.height), narrow: r.width < 520 }; },
+    onResize: function (fn) { var t; addEventListener('resize', function () { clearTimeout(t); t = setTimeout(fn, 120); }); }
+  };
+  return P;
+})();
+</script>
+<script src="../../vendor/d3.min.js"></script>
+<script src="../../vendor/plot.umd.min.js"></script>
+<script>
+(function () {
+  var D = Piece.data();
+  document.getElementById('k').textContent = D.kicker || ''; document.getElementById('t').textContent = D.title || ''; document.getElementById('n').textContent = D.note || '';
+
+  function colors() { return { ink: Piece.tok('--ink'), muted: Piece.tok('--muted'), accent: Piece.tok('--accent'), bg: Piece.tok('--bg'), hair: Piece.mix('--ink', '--bg', 18), light: Piece.mix('--ink', '--bg', 10), ramp: Piece.ramp } }
+  var spec = function (s, c) {
+      return { marginLeft: s.narrow ? 62 : 72, x: { label: D.xLabel, domain: [1, 5], grid: true, ticks: s.narrow ? 4 : 8, labelAnchor: 'center', labelArrow: 'none' }, y: { label: null },
+        marks: [Plot.tickX(D.rows, { x: 'v', y: 'g', stroke: c.accent, strokeOpacity: 0.45, strokeWidth: 1.5 })] };
+    };
+  function render() {
+    var el = Piece.el(); el.innerHTML = '';
+    var s = Piece.size(); if (s.w < 10 || s.h < 10) return;
+    var c = colors();
+    var o = spec(s, c);
+    var legend = o.color && o.color.legend;
+    var base = { marginTop: 28, marginBottom: 44, width: s.w, height: legend ? s.h - 34 : s.h, style: { background: 'transparent', color: c.ink, fontFamily: Piece.font(), fontSize: '12px', overflow: 'visible' } };
+    for (var k in base) if (!(k in o)) o[k] = base[k];
+    var node = Plot.plot(o);
+    if (legend) { node.style.fontFamily = Piece.font(); node.style.fontSize = '12px'; node.style.color = c.ink; node.style.background = 'transparent'; }
+    el.appendChild(node);
+  }
+  render(); Piece.onResize(render);
+})();
+</script>
+</body></html>

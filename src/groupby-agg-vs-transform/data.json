@@ -1,0 +1,41 @@
+{
+  "title": "팀별 합계는 같고 원본 행을 유지하는 쪽은 transform",
+  "titleEm": "원본 행을 유지하는 쪽은 transform",
+  "kicker": "가상 판매 기록 · 매출 단위 만 원",
+  "note": "agg는 팀마다 합계 하나를 반환하고 transform은 각 행에 소속 팀의 합계를 반환함.",
+  "rows": [
+    {
+      "label": "솔",
+      "value": 12
+    },
+    {
+      "label": "솔",
+      "value": 18
+    },
+    {
+      "label": "솔",
+      "value": 10
+    },
+    {
+      "label": "달",
+      "value": 15
+    },
+    {
+      "label": "달",
+      "value": 9
+    },
+    {
+      "label": "별",
+      "value": 8
+    },
+    {
+      "label": "별",
+      "value": 11
+    },
+    {
+      "label": "별",
+      "value": 13
+    }
+  ],
+  "focus": 0
+}

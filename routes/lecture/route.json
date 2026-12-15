@@ -1,0 +1,145 @@
+{
+  "slug": "lecture",
+  "ko": "강의·교육 덱",
+  "reader": "처음 배우는 사람",
+  "themes": [
+    "c-news",
+    "e-unit"
+  ],
+  "slides": [
+    {
+      "slide": "question",
+      "ko": "오늘의 질문 장면",
+      "recipes": [
+        "question-scene"
+      ],
+      "layouts": [
+        "agenda-tracker"
+      ],
+      "pieces": [
+        "compare-two-conditions-score",
+        "photo-pair-verdict",
+        "source-vs-rendered-pair",
+        "same-input-three-runs",
+        "scale-contrast-small-vs-large",
+        "oss-echarts-gauge"
+      ],
+      "examples": []
+    },
+    {
+      "slide": "agenda",
+      "ko": "목차: 덱 지도와 지금 위치, 오늘 답할 질문",
+      "recipes": [],
+      "layouts": [
+        "agenda-tracker"
+      ],
+      "pieces": [
+        "rising-path-agenda",
+        "level-stair-you-are-here",
+        "journey-map",
+        "document-stations-five",
+        "token-autoregressive-stair",
+        "oss-mermaid-journey"
+      ],
+      "examples": []
+    },
+    {
+      "slide": "concept-structure",
+      "ko": "개념 정의와 부분 구조",
+      "recipes": [
+        "concept-structure-parts",
+        "oss-order-record",
+        "structure-then-sequence"
+      ],
+      "layouts": [],
+      "pieces": [
+        "nest-concentric-scope",
+        "unit-org-people",
+        "folder-tree-indent",
+        "venn-concept",
+        "anatomy-split-pieces",
+        "oss-d3-pack"
+      ],
+      "examples": []
+    },
+    {
+      "slide": "process",
+      "ko": "과정",
+      "recipes": [
+        "process-with-gate",
+        "how-it-works",
+        "oss-release-plan"
+      ],
+      "layouts": [],
+      "pieces": [
+        "etl-pipeline-stages",
+        "flow-steps-loop",
+        "gate-pipeline-stages",
+        "object-pipeline-fail-step",
+        "process-steps-linear",
+        "oss-dagre-flow"
+      ],
+      "examples": []
+    },
+    {
+      "slide": "compare",
+      "ko": "대안 비교",
+      "recipes": [
+        "scale-compare-units",
+        "before-after-two-up",
+        "decide-with-matrix",
+        "decide-two-options"
+      ],
+      "layouts": [
+        "three-compare"
+      ],
+      "pieces": [
+        "compare-numbers-board",
+        "compare-two-conditions-score",
+        "block-two-option-verdict",
+        "compare-pros-cons",
+        "same-input-three-runs",
+        "oss-mermaid-quadrant"
+      ],
+      "examples": []
+    },
+    {
+      "slide": "example-walk",
+      "ko": "사례 1건 따라가기",
+      "recipes": [
+        "example-walk-one-case",
+        "oss-reading-week"
+      ],
+      "layouts": [],
+      "pieces": [
+        "document-stations-five",
+        "waveform-to-document",
+        "journey-map",
+        "oss-mermaid-journey",
+        "agent-tool-loop-spiral",
+        "approval-pin-curve"
+      ],
+      "examples": []
+    },
+    {
+      "slide": "recap-structure",
+      "ko": "정리 구조도",
+      "recipes": [
+        "recap-structure-map"
+      ],
+      "layouts": [],
+      "pieces": [
+        "folder-tree-indent",
+        "mindmap-branches",
+        "oss-mermaid-mindmap",
+        "tree-dendrogram",
+        "unit-org-people",
+        "architecture-components"
+      ],
+      "examples": []
+    }
+  ],
+  "examples": [
+    "deck-lecture"
+  ]
+}

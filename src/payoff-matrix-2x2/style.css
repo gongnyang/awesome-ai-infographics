@@ -1,0 +1,8 @@
+/* 정밀 표식: 보수 삼각 옅은 남색 톤(0 = 가장 높은 보수), 칸 안 값, 비교 칸 점선, 화살 꼬리 점 */
+.po-t0 { fill: color-mix(in srgb, var(--ink-ramp-4) 46%, var(--box-fill)); }
+.po-t1 { fill: color-mix(in srgb, var(--ink-ramp-4) 28%, var(--box-fill)); }
+.po-t2 { fill: color-mix(in srgb, var(--ink-ramp-5) 55%, var(--box-fill)); }
+.po-t3, .po-t4 { fill: color-mix(in srgb, var(--ink-ramp-5) 22%, var(--box-fill)); }
+.po-val { fill: var(--ink); }
+.po-better { fill: none; stroke: var(--ink-ramp-3); stroke-width: 1px; stroke-dasharray: 4 4; }
+.po-tail { fill: var(--box-fill); stroke: var(--ink-ramp-3); stroke-width: 1.2px; }

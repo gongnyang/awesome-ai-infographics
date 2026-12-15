@@ -1,0 +1,14 @@
+.rc-role { fill: var(--ink); letter-spacing: -0.02em; }
+.rc-sub { fill: var(--tick-ink); font-weight: 500; }
+.rc-count { fill: var(--ink); font-weight: 650; }
+.rc-legend { fill: var(--tick-ink); font-weight: 500; }
+.rc-strong { fill: var(--ink); }
+.rc-a { fill: var(--ink-ramp-1); }
+.rc-r { fill: var(--ink-ramp-3); }
+.rc-c { fill: var(--box-fill); stroke: var(--ink-ramp-3); stroke-width: 1.3px; }
+.rc-i { fill: none; stroke: var(--ink-ramp-4); stroke-width: 1.2px; stroke-dasharray: 2.4 2.2; }
+.rc-t { letter-spacing: 0; }
+.rc-t-a, .rc-t-r { fill: var(--bg); }
+.rc-t-c { fill: var(--ink-ramp-2); }
+.rc-t-i { fill: var(--tick-ink); }
+.rc-on { fill: var(--on-focus); }

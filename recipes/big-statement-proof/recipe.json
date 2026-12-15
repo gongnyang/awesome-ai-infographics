@@ -1,0 +1,33 @@
+{
+  "slug": "big-statement-proof",
+  "ko": "큰 문장과 근거 그림",
+  "en": "Big statement with one proof figure",
+  "oneLiner": "위에 객석 끝에서도 읽히는 큰 문장 2줄을 세우고, 아래에 판 양끝까지 닿는 블록 포스터 그림 하나로 그 문장의 근거를 붙이는 키노트 한 장.",
+  "says": "오늘 한 문장은 이것이고, 근거는 이 그림 하나임.",
+  "layout": "statement-over-figure",
+  "steps": [
+    {
+      "slot": "figure",
+      "piece": "block-rank-podium",
+      "role": "주인공",
+      "note": "문장이 짚는 1위를 블록 높이로 세움. 문장에는 숫자를 넣지 않고 값은 블록 안에만 둠. 판 양끝까지 펼쳐 포스터처럼 씀."
+    }
+  ],
+  "useWhen": "행사·키노트에서 의외의 결론 한 문장을 크게 던지고 그 근거를 그림 하나로 바로 받칠 때 고름.",
+  "avoid": "문장이 2줄을 넘거나 근거가 숫자 여럿의 표여야 하면 쓰지 않고, 숫자 하나가 결론이면 block-cover-number를 표지로 씀.",
+  "slides": [
+    "big-statement-proof"
+  ],
+  "routes": [
+    "keynote"
+  ],
+  "theme": "block",
+  "alternates": {
+    "figure": [
+      "block-columns-share",
+      "block-bars-bleed",
+      "block-period-shift",
+      "block-diverging-halves"
+    ]
+  }
+}

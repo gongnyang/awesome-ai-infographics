@@ -1,0 +1,34 @@
+{
+  "slug": "block-split-two",
+  "id": "P062",
+  "ko": "판을 두 몫으로 가른 블록",
+  "en": "Two-way share poster",
+  "kind": "비율 막대(한 줄)",
+  "answers": [
+    "구성",
+    "단일 수치"
+  ],
+  "expression": [
+    "큰 숫자",
+    "한 곳 강조"
+  ],
+  "shape": "part-whole",
+  "domain": "it",
+  "focus_device": "노랑 블록의 넓이",
+  "dataShape": "{title,kicker,note,unit,rows:[{label,value}] 2개} · 양수 건수, 첫 항목 강조",
+  "oneLiner": "두 처리 방식의 건수를 판 너비로 나누고 첫 몫을 크게 새긴다.",
+  "useWhen": "두 경로 중 한쪽이 차지하는 비율이 결론일 때",
+  "avoid": "항목이 3~6개면 block-columns-share 사용",
+  "track": "block",
+  "family": "chart",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "question": "구성,단일 수치",
+  "themes": []
+}

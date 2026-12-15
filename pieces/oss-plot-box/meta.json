@@ -1,0 +1,37 @@
+{
+  "slug": "oss-plot-box",
+  "family": "chart",
+  "kind": "박스 플롯",
+  "ko": "가로 상자 수염 그림",
+  "en": "Horizontal box plot",
+  "oneLiner": "묶음마다 중앙값, 사분위 상자, 수염, 벗어난 점을 가로로 그어 퍼짐과 치우침을 비교하는 상자 그림",
+  "answers": [
+    "분포",
+    "비교"
+  ],
+  "expression": [
+    "사분위 상자(boxX)",
+    "벗어난 점 표시",
+    "흑백 기본"
+  ],
+  "dataShape": "{kicker, title, note, xLabel, rows: [{g, v}] 묶음 2-10개, 묶음당 10개 이상}",
+  "useWhen": "여러 묶음의 중앙값과 퍼짐을 한 번에 비교할 때",
+  "avoid": "봉우리가 둘인 분포처럼 모양 자체가 중요할 때",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": "Observable Plot 기본 예제 꼴"
+  },
+  "license": "MIT",
+  "credits": [
+    {
+      "title": "Observable Plot 0.6.19",
+      "url": "https://github.com/observablehq/plot",
+      "license": "ISC"
+    }
+  ],
+  "track": "base",
+  "engine": "plot",
+  "themes": []
+}

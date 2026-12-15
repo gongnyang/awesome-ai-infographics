@@ -1,0 +1,37 @@
+{
+  "slug": "oss-plot-cell",
+  "family": "chart",
+  "kind": "히트맵(범주 × 범주)",
+  "ko": "요일 시간대 셀 히트맵",
+  "en": "Cell heatmap",
+  "oneLiner": "두 범주가 만나는 칸마다 값을 진하기로 칠해 어느 조합에 값이 몰리는지 보이는 셀 히트맵",
+  "answers": [
+    "비교",
+    "분포"
+  ],
+  "expression": [
+    "칸 진하기 = 값(cell)",
+    "연속 회색 단계",
+    "흑백 기본"
+  ],
+  "dataShape": "{kicker, title, note, xLabel, rows: [{d, h, v}] 행 범주 2-12개 × 열 범주 2-24개}",
+  "useWhen": "요일 × 시간대처럼 두 범주 조합의 크기를 훑을 때",
+  "avoid": "정확한 값을 읽어야 할 때",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": "Observable Plot 기본 예제 꼴"
+  },
+  "license": "MIT",
+  "credits": [
+    {
+      "title": "Observable Plot 0.6.19",
+      "url": "https://github.com/observablehq/plot",
+      "license": "ISC"
+    }
+  ],
+  "track": "base",
+  "engine": "plot",
+  "themes": []
+}

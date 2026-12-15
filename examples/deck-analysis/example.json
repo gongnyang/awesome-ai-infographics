@@ -1,0 +1,21 @@
+{
+  "slug": "deck-analysis",
+  "kind": "deck",
+  "route": "analysis",
+  "ko": "분석 보고서 덱: 배달 앱 첫 주문 고객의 재주문 이탈 원인",
+  "en": "Analysis deck: why first-order customers of a delivery app do not reorder",
+  "oneLiner": "가상 배달 앱의 9월 첫 주문 고객 48,000명을 발견, 분포, 관계, 원인, 묶음 비교, 방법 주석 6장으로 따라가 첫 주문 지연과 배차 대기가 재주문 이탈을 가른다는 결론을 근거와 함께 보이는 보도 그래픽 톤 덱.",
+  "theme": "news",
+  "uses": {
+    "pieces": [
+      "kpi-card-hero",
+      "histogram-threshold-tail",
+      "scatter-trend-outliers",
+      "process-steps-linear",
+      "bar-single-accent",
+      "timeline-intervals"
+    ],
+    "layouts": ["hero-left-note-right"],
+    "recipes": []
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "slug": "memory-read-write",
+  "family": "infographic",
+  "kind": "메모리 읽고 쓰기",
+  "ko": "기억마다 한 줄, 회차별 쓰기·읽기",
+  "en": "One lane per memory across sessions, write and read marks, the longest-idle read highlighted",
+  "oneLiner": "기억마다 한 줄에 쓰기는 빈 고리, 읽기는 찬 고리로 표시하고 직전 접근에서 다시 읽기까지 가장 긴 구간에 회차 차이를 표시하는 도해",
+  "question": [
+    "흐름",
+    "구조"
+  ],
+  "shape": "lanes",
+  "answers": [
+    "흐름"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "표식 안 숫자",
+    "선 무늬로 방향"
+  ],
+  "dataShape": "{kicker, title, titleEm, note, sessions, unit, store, focus, rows: [{label, write, reads}]} sessions는 회차 수 2-12. rows 1-6개(7개부터 잘림), write는 쓴 회차(1-sessions), reads는 읽은 회차 목록(쓴 회차 뒤만, 범위 밖은 뺌). unit 기본 「회차」, store는 선반 이름(기본 「메모리 저장소」). 묵은 회차 = 직전 접근(쓰기나 앞 읽기)에서 그 읽기까지. focus는 기억 이름|0부터 번호(읽힌 기억 가운데), 없으면 가장 오래 묵은 읽기를 가진 기억",
+  "useWhen": "에이전트·챗봇이 메모리에 언제 쓰고 몇 회차 뒤에 다시 꺼내는지, 오래 묵은 기억 하나가 결론일 때. 교재 개념 장의 메모리 원리 설명",
+  "avoid": "기억이 7개 이상이거나 회차가 12개를 넘을 때, 순서 있는 항목 사이 의존이면 arc-ordered-links, 컨텍스트 창 안팎 구분이면 window-boundary-in-out",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "slug": "trust-zone-topology",
+  "family": "infographic",
+  "kind": "구조도(블록·아키텍처·C4)",
+  "ko": "신뢰 영역 구성도(경계와 관문)",
+  "en": "Trust-zone topology: zones split by fill only, boundary-crossing links weighted by volume and gated at the boundary",
+  "oneLiner": "사내·클라우드·외부 같은 영역을 옅은 면과 1px 테로 가르고 노드를 그 안 흰 상자로 놓은 구성도. 영역 안 연결은 왼쪽 골에 가는 호, 경계를 넘는 연결만 굵기 = 양인 남색 관과 화살촉으로 긋고 영역 사이 틈에 짙은 관문 알약을 얹음. 강조할 경계 넘는 연결 하나는 그 틈을 넓혀 숫자 높이만 한 낮은 관문 판을 강조 면으로 놓고 관이 판을 지나가게 해, 그 안에 관문 이름 한 줄과 연결의 양",
+  "question": "과정·구조,연결",
+  "shape": "blocks",
+  "answers": [
+    "과정·구조",
+    "연결"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "표식 안 숫자",
+    "선 굵기 = 양",
+    "면 색으로 영역 구분"
+  ],
+  "dataShape": "{kicker, title, titleEm, note, unit(기본 '건'), zones: [영역 이름, 안쪽부터](선택, 없으면 노드에 나온 순서), focus: '출발→도착'|관문 이름|도착 노드 이름|'none'(선택, 없으면 양이 가장 큰 경계 넘는 연결), sub: 관문 숫자 옆 딸린 글(선택, 없으면 「이 경계를 넘는 양의 n%」), nodes: [{name, zone}], links: [{from, to, value, gate}]} 영역 1-4곳(5곳째부터 뺌), 노드 2개 이상(영역 높이에 안 들어가면 영역마다 외 n개, 강조 연결 두 끝은 늘 보임), 연결 1개 이상(같은 짝은 처음 것만). value는 0 이상(경계를 넘는 선 굵기), gate는 그 연결이 지나는 관문 이름(강조 관문 안 이름, 나머지는 칸 툴팁)",
+  "useWhen": "사내·클라우드·외부처럼 신뢰 영역이 나뉜 구조에서 어느 연결이 경계를 넘는지, 그 가운데 한 갈래가 몰리거나 위험하다는 것이 결론일 때(보안·도입 구조 장)",
+  "avoid": "영역 구분 없이 호출이 상자 사이를 오가는 구조면 architecture-components, 개인정보 같은 데이터 이름이 흐름마다 결론이면 dfd-boundary-flow, 영역이 5곳 이상이거나 한 영역 노드가 8개를 넘을 때",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": "Mermaid Architecture·C4 Diagram 꼴 이름만 참고해 새로 그림"
+  },
+  "license": "MIT",
+  "credits": []
+}

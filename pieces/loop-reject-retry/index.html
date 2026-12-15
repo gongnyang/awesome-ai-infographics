@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>반려·재시도 순환</title>
+<style>
+:root{--bg:#faf9f6;--ink:#111111;--muted:#6B6B6B;--accent:#111111;--accent-2:#111111;--surface:color-mix(in srgb,var(--bg) 94%,var(--ink));--line:2;--font:"Pretendard","Pretendard Variable",system-ui,sans-serif;--pale:color-mix(in srgb,var(--ink) 17%,var(--bg));--mid:color-mix(in srgb,var(--ink) 35%,var(--bg));--paper:#fff}
+*{box-sizing:border-box}html,body{height:100%;margin:0;background:var(--bg);color:var(--ink);font-family:var(--font)}body{display:grid;place-items:center}.stage{position:relative}svg{width:100%;height:100%;display:block}text{letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+</style>
+<script data-tokens-override>
+/* #data= 안의 tokens 객체({"--accent":"#..."})를 :root에 덮어씀. 조합·예시가 조각 색을 한 체계로 맞출 때 씀 */
+(function(){function apply(){try{var m=location.hash.match(/(?:^#|&)data=([^&]*)/);if(!m)return;var d=JSON.parse(decodeURIComponent(m[1]));var t=d&&d.tokens;if(!t||typeof t!=="object")return;var s=document.documentElement.style;Object.keys(t).forEach(function(k){if(/^--[a-z0-9-]+$/.test(k))s.setProperty(k,String(t[k]));});}catch(e){}}apply();addEventListener("hashchange",apply);})();
+</script>
+</head>
+<body>
+<main class="stage" data-screen><svg role="img"></svg></main>
+<script type="application/json" id="data">
+{
+  "kicker": "예산 변경안  /  결재 경로",
+  "title": "반려된 변경안의 수정과 재상신",
+  "titleAccent": "수정과 재상신",
+  "note": "가상 결재 기록 · 회차는 예시 변경안 한 건이 거친 보완 횟수",
+  "stages": [
+    {
+      "label": "기안",
+      "owner": "사업팀"
+    },
+    {
+      "label": "산정",
+      "owner": "예산 담당"
+    },
+    {
+      "label": "상신",
+      "owner": "팀장"
+    },
+    {
+      "label": "심의",
+      "owner": "심의 담당"
+    },
+    {
+      "label": "발행",
+      "owner": "운영팀"
+    }
+  ],
+  "decision": 3,
+  "returns": [
+    {
+      "to": 1,
+      "label": "금액 보완 · 재상신 2회"
+    }
+  ],
+  "output": "변경 승인서",
+  "pass": "승인"
+}
+</script>
+<script>
+(() => {
+'use strict';
+const root=document.documentElement, stage=document.querySelector('.stage'), svg=stage.querySelector('svg');
+const query=new URLSearchParams(location.search);
+for(const flag of ['static','embed','bare']) root.toggleAttribute('data-'+flag,query.get(flag)==='1');
+const initial=JSON.parse(document.querySelector('#data').textContent);
+const ink='var(--ink)', muted='var(--muted)', surface='var(--surface)', pale='var(--pale)', mid='var(--mid)', bg='var(--bg)', white='var(--paper)', accent='url(#highlight)';
+function element(tag,attrs,container=svg){
+  const node=document.createElementNS('http://www.w3.org/2000/svg',tag);
+  for(const [key,value] of Object.entries(attrs)) node.setAttribute(key,value);
+  container.append(node);
+  return node;
+}
+function label(x,y,value,size,weight=600,fill=ink,anchor='start',room=0){
+  const t=element('text',{x,y,fill,'font-size':size,'font-weight':weight,'text-anchor':anchor});
+  t.textContent=String(value ?? '');
+  const measured=t.getComputedTextLength();
+  if(room>0 && measured>room)t.setAttribute('transform',`translate(${x} 0) scale(${room/measured} 1) translate(${-x} 0)`);
+  return t;
+}
+function rect(x,y,width,height,fill,rx=0){return element('rect',{x,y,width,height,rx,fill})}
+function path(d,fill='none',stroke='none',width='var(--line)'){return element('path',{d,fill,stroke,'stroke-width':width,'stroke-linejoin':'round','stroke-linecap':'round'})}
+function circle(cx,cy,r,fill){return element('circle',{cx,cy,r,fill})}
+function render(){
+  let data=initial;
+  try{const m=location.hash.match(/(?:^#|&)data=([^&]*)/);if(m)data={...initial,...JSON.parse(decodeURIComponent(m[1]))}}catch{}
+  const embed=root.hasAttribute('data-embed'), bare=root.hasAttribute('data-bare');
+  const W=embed?Math.max(640,Math.min(1280,innerWidth)):1280;
+  const scale=embed?innerWidth/W:Math.min(innerWidth/W,innerHeight/720);
+  const H=embed?innerHeight/scale:720, small=W<900;
+  stage.style.width=W*scale+'px';stage.style.height=H*scale+'px';
+  svg.replaceChildren();svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('aria-label',data.title);
+  const defs=element('defs',{}), gradient=element('linearGradient',{id:'highlight',x1:0,y1:1,x2:1,y2:0,gradientUnits:'objectBoundingBox'},defs);
+  for(const [offset,color] of [['0%','var(--accent)'],['48%','var(--accent)'],['100%','var(--accent-2)']])element('stop',{offset,'stop-color':color},gradient);
+  const M=small?22:52;
+  if(!bare){
+    label(M,small?24:50,data.kicker,small?18:16,680,muted);
+    const fs=small?30:51;
+    const heading=label(M,small?65:117,'',fs,780);
+    const split=data.titleAccent && data.title.endsWith(data.titleAccent)?data.title.length-data.titleAccent.length:data.title.length;
+    element('tspan',{fill:muted,'xml:space':'preserve'},heading).textContent=data.title.slice(0,split);
+    element('tspan',{fill:ink},heading).textContent=data.title.slice(split);
+    if(heading.getComputedTextLength()>W-2*M){heading.setAttribute('textLength',W-2*M);heading.setAttribute('lengthAdjust','spacingAndGlyphs')}
+    label(M,H-16,data.note,small?18:14,500,muted,'start',W-2*M);
+  }
+  const X=M,Y=bare?(small?16:28):(small?80:158),w=W-2*M,h=H-Y-(bare?Y:(small?46:63));
+  const stages=data.stages,n=stages.length,decision=data.decision,cell=w/n;
+  const px=i=>X+cell*(i+.5),axis=Y+h*.30,r=small?18:26;
+  const decisionX=px(decision);
+  path(`M${px(0)} ${axis} H${px(n-1)}`,'none',mid,5);
+  stages.forEach((s,i)=>{
+    const x=px(i);
+    label(x,axis-(small?52:70),s.owner,small?18:20,560,muted,'middle',cell-6);
+    label(x,axis-(small?24:33),s.label,small?29:39,740,ink,'middle',cell-6);
+    if(i===decision)path(`M${x} ${axis-r} l${r} ${r} l-${r} ${r} l-${r} -${r} Z`,ink);
+    else{circle(x,axis,i===n-1?12:9,ink);circle(x,axis,4,bg)}
+    if(i<n-1){
+      const mx=x+cell/2;
+      path(`M${mx-5} ${axis-6} l8 6 -8 6`,'none',muted,3);
+    }
+  });
+  const finalX=px(n-1),outY=axis+h*.18;
+  path(`M${finalX} ${axis+12} V${outY}`,'none',mid);
+  label((decisionX+px(Math.min(n-1,decision+1)))/2,axis-13,data.pass,18,650,muted,'middle',cell*.47);
+  const paperW=cell*.97, paperH=small?52:79,xPaper=finalX-paperW/2;
+  path(`M${xPaper} ${outY} h${paperW-14} l14 14 v${paperH-14} h-${paperW} Z`,pale);
+  path(`M${xPaper+paperW-14} ${outY} v14 h14 Z`,mid);
+  label(finalX,outY+paperH*.63,data.output,small?19:23,690,ink,'middle',paperW-12);
+  const routes=data.returns.slice().sort((a,b)=>b.to-a.to);
+  routes.forEach((route,i)=>{
+    const ax=px(route.to), bx=decisionX+(i?9:-6), bottom=Y+h*(routes.length===1?.82:.61+i*.25),turn=Math.min(52,(bx-ax)/5,(bottom-axis)*.22),sw=routes.length===1?Math.min(80,h*.16):Math.min(51,h*.12);
+    const tip=axis+r+6+(routes.length>1&&i===0?20:0);
+    const d=`M${bx} ${axis+r+7} V${bottom-turn} Q${bx} ${bottom} ${bx-turn} ${bottom} H${ax+turn} Q${ax} ${bottom} ${ax} ${bottom-turn} V${tip+sw*.83}`;
+    const f=i?pale:accent;
+    const ribbon=path(d,'none',f,sw);
+    ribbon.setAttribute('stroke-linecap','butt');
+    if(i===0)ribbon.setAttribute('data-f1','');
+    path(`M${ax} ${tip} l${sw*.64} ${sw*.85} h-${sw*1.28} Z`,i?pale:'var(--accent)');
+    label((ax+bx)/2,bottom+8,route.label,small?20:27,700,i?ink:white,'middle',bx-ax-sw*.7);
+  });
+}
+render();
+addEventListener('resize',render);addEventListener('hashchange',render);document.fonts.ready.then(render);
+})();
+</script>
+</body>
+</html>
+

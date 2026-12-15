@@ -1,0 +1,37 @@
+{
+  "slug": "oss-plot-tick",
+  "family": "chart",
+  "kind": "눈금 띠 분포",
+  "ko": "눈금 띠 분포 그림",
+  "en": "Tick strip plot",
+  "oneLiner": "관측마다 짧은 눈금 하나를 줄 위에 그어 묶음별 값이 어디에 몰렸는지 보이는 띠 그림",
+  "answers": [
+    "분포",
+    "비교"
+  ],
+  "expression": [
+    "관측마다 눈금(tickX)",
+    "반투명 겹침",
+    "흑백 기본"
+  ],
+  "dataShape": "{kicker, title, note, xLabel, rows: [{g, v}] 묶음 2-8개}",
+  "useWhen": "묶음별 관측이 수십 개이고 개별 값과 쏠림을 함께 볼 때",
+  "avoid": "관측이 수천 개라 눈금이 한 덩어리로 칠해질 때",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": "Observable Plot 기본 예제 꼴"
+  },
+  "license": "MIT",
+  "credits": [
+    {
+      "title": "Observable Plot 0.6.19",
+      "url": "https://github.com/observablehq/plot",
+      "license": "ISC"
+    }
+  ],
+  "track": "base",
+  "engine": "plot",
+  "themes": []
+}

@@ -1,0 +1,28 @@
+{
+  "slug": "table-glossary",
+  "family": "chart",
+  "kind": "용어 대조표",
+  "ko": "용어 대조표",
+  "en": "Glossary",
+  "oneLiner": "용어가 쌓이는 순서를 줄기로 잇고 원어, 뜻, 측정 예를 같은 줄에 놓음",
+  "question": "개념 비교",
+  "shape": "matrix",
+  "answers": [
+    "개념 비교"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "직접 라벨"
+  ],
+  "dataShape": "headers[], terms[{term, original, gloss, example}], focus: 용어 · 최대 8행 표시",
+  "useWhen": "용어의 의미를 실제 판정 예와 연결할 때",
+  "avoid": "긴 인용이나 여러 문단의 정의가 필요할 때",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": []
+}

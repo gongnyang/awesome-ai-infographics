@@ -1,0 +1,35 @@
+{
+  "slug": "network-clusters",
+  "family": "chart",
+  "kind": "네트워크(노드-링크)",
+  "ko": "노드 30-150 군집",
+  "en": "Node-link clusters with one bridge node enlarged into the focus",
+  "oneLiner": "사람(노드)과 관계(선)를 군집별로 모아 좌우에 두고, 두 군집을 잇는 다리 노드 하나를 가운데 큰 원으로 키워 그 안에 이름과 연결 수를 넣는 노드-링크 그림. 다리 노드의 연결선과 상대만 진하게",
+  "question": "연결,관계",
+  "shape": "links",
+  "answers": [
+    "연결",
+    "관계"
+  ],
+  "expression": [
+    "한 곳 강조"
+  ],
+  "dataShape": "{kicker, title, titleEm, note, unit, focus: 다리 노드 label, focusRole: 이름 뒤 역할(선택), rows: [{label, group}], links: [[rows 번호, rows 번호]]} 노드 2-150, 군집 1-4(넘으면 넷째에 합침). focus가 없으면 이웃 군집 수 × 연결 수가 가장 큰 노드. 배치는 고정 시작점에서 정해진 횟수만 계산(난수 없음)",
+  "useWhen": "여러 사람·시스템이 몇 덩어리로 뭉쳐 있고, 덩어리 사이 연결이 한 노드에 몰려 있다는 것이 결론일 때",
+  "avoid": "노드가 15개 이하이고 중심 하나에 모이면 network-hub, 순서에 뜻이 있는 의존이면 arc-ordered-links, 노드 15-40개의 연결 세기를 칸으로 보이려면 adjacency-matrix",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ]
+}

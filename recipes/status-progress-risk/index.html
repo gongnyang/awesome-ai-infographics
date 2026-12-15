@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>진척 현황과 가장 큰 위험 · status-progress-risk</title>
+<style>
+  :root {
+    --bg: #F6F9FC;
+    --ink: #0A2540;
+    --muted: #5E6E84;
+    --accent: #111111;
+    --line: 1px;
+    --font: "Pretendard", "Pretendard Variable", system-ui, sans-serif;
+    --pad: 48px;
+    --gap: 24px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; overflow: hidden; background: var(--bg); }
+  body { font-family: var(--font); color: var(--ink); -webkit-font-smoothing: antialiased; }
+
+  /* stage: 1280x720 무대, 창에 비율 유지로 맞춤 */
+  .stage {
+    position: absolute; left: 50%; top: 50%;
+    width: 1280px; height: 720px;
+    transform: translate(-50%, -50%); transform-origin: 50% 50%;
+    background: var(--bg);
+  }
+
+  /* layout: layouts/dash-kpi-main-side 의 grid 정의 그대로 */
+  .stage {
+    display: grid; padding: var(--pad); gap: var(--gap);
+    grid-template-columns: minmax(0, 1fr) 340px;
+    grid-template-rows: 56px 104px minmax(0, 1fr) minmax(0, 1fr) 20px;
+    grid-template-areas:
+      "title title"
+      "kpi-band kpi-band"
+      "hero side-1"
+      "hero side-2"
+      "foot foot";
+  }
+  [data-slot] { min-width: 0; min-height: 0; }
+  [data-slot="title"] { grid-area: title; }
+  [data-slot="kpi-band"] { grid-area: kpi-band; }
+  [data-slot="hero"] { grid-area: hero; }
+  [data-slot="side-1"] { grid-area: side-1; }
+  [data-slot="side-2"] { grid-area: side-2; }
+  [data-slot="foot"] { grid-area: foot; }
+
+  /* recipe: 칸 안 내용 */
+  [data-slot="title"] { display: flex; align-items: flex-end; }
+  [data-slot="title"] h1 { font-size: 32px; font-weight: 700; line-height: 1.25; letter-spacing: -0.02em; word-break: keep-all; }
+  [data-slot="foot"] { display: flex; align-items: center; }
+  [data-slot="foot"] p { font-size: 14px; line-height: 20px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .frame { display: flex; flex-direction: column; gap: 6px; }
+  .frame .cap { flex: none; font-size: 14px; line-height: 18px; font-weight: 600; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .frame iframe { display: block; flex: 1 1 auto; min-height: 0; width: 100%; height: 100%; border: 0; border-radius: 8px; background: var(--bg); }
+
+</style>
+</head>
+<body>
+<main class="stage" data-layout="dash-kpi-main-side" data-recipe="status-progress-risk">
+  <div data-slot="title"><h1>전체 진척은 계획에 조금 못 미치고, 데이터 이관이 1월 오픈의 가장 큰 위험</h1></div>
+  <div data-slot="kpi-band" class="frame"><iframe data-piece="segmented-share-bar" title="전체 과제 상태 구성" loading="lazy"></iframe></div>
+  <div data-slot="hero" class="frame"><p class="cap">영역별 과제, 끝난 것과 남은 것</p><iframe data-piece="unit-checklist-progress" title="영역별 과제 점, 가장 많이 남은 데이터 이관" loading="lazy"></iframe></div>
+  <div data-slot="side-1" class="frame"><p class="cap">누적 끝난 과제, 계획 대비</p><iframe data-piece="line-actual-vs-plan" title="주별 누적 끝난 과제의 계획 대비" loading="lazy"></iframe></div>
+  <div data-slot="side-2" class="frame"><p class="cap">데이터 이관 완료율, 이번 주 계획 69%</p><iframe data-piece="gauge-arc-target" title="데이터 이관 완료율과 이번 주 계획" loading="lazy"></iframe></div>
+  <div data-slot="foot"><p>단위: 과제 수(12월 8일 주 기준). 가상 회사의 사내 시스템 교체 프로젝트 예시 데이터(지어낸 수치).</p></div>
+</main>
+<script type="application/json" id="data">
+{
+  "theme": "fintech",
+  "tokens": {
+    "--bg": "#F6F9FC",
+    "--ink": "#0A2540",
+    "--muted": "#5E6E84",
+    "--accent": "#111111",
+    "--accent-2": "#111111"
+  },
+  "slots": {
+    "kpi-band": {
+      "piece": "segmented-share-bar",
+      "data": {
+        "unit": "개",
+        "focus": "끝남",
+        "sub": "52개",
+        "rows": [
+          {
+            "label": "끝남",
+            "value": 52
+          },
+          {
+            "label": "진행 중",
+            "value": 19
+          },
+          {
+            "label": "시작 전",
+            "value": 13
+          }
+        ],
+        "calm": true
+      },
+      "tokens": {
+        "--num-align": "split",
+        "--num-label-size": "18"
+      }
+    },
+    "hero": {
+      "piece": "unit-checklist-progress",
+      "data": {
+        "unit": "개",
+        "focus": "데이터 이관",
+        "areas": [
+          {
+            "label": "화면 개발",
+            "total": 20,
+            "done": 16
+          },
+          {
+            "label": "API 연동",
+            "total": 18,
+            "done": 13
+          },
+          {
+            "label": "데이터 이관",
+            "total": 16,
+            "done": 6
+          },
+          {
+            "label": "테스트",
+            "total": 18,
+            "done": 10
+          },
+          {
+            "label": "교육·배포",
+            "total": 12,
+            "done": 7
+          }
+        ]
+      }
+    },
+    "side-1": {
+      "piece": "line-actual-vs-plan",
+      "data": {
+        "calm": true,
+        "unit": "개",
+        "rows": [
+          {
+            "label": "10/13",
+            "plan": 6,
+            "value": 5
+          },
+          {
+            "label": "10/20",
+            "plan": 13,
+            "value": 11
+          },
+          {
+            "label": "10/27",
+            "plan": 20,
+            "value": 17
+          },
+          {
+            "label": "11/3",
+            "plan": 28,
+            "value": 24
+          },
+          {
+            "label": "11/10",
+            "plan": 36,
+            "value": 31
+          },
+          {
+            "label": "11/17",
+            "plan": 44,
+            "value": 38
+          },
+          {
+            "label": "11/24",
+            "plan": 51,
+            "value": 44
+          },
+          {
+            "label": "12/1",
+            "plan": 57,
+            "value": 48
+          },
+          {
+            "label": "12/8",
+            "plan": 61,
+            "value": 52
+          }
+        ]
+      }
+    },
+    "side-2": {
+      "piece": "gauge-arc-target",
+      "data": {
+        "unit": "%",
+        "value": 38,
+        "target": 69,
+        "label": "이관 완료율",
+        "targetLabel": "이번 주 계획 69%",
+        "calm": true
+      }
+    }
+  }
+}
+</script>
+<script>
+  (() => {
+    // 칸마다 조각 주소를 데이터 블록에서 만듦: embed + bare + static + theme + #data=<JSON>.
+    // 장의 tokens를 모든 조각에 넘기고, 칸에 tokens가 있으면 그 위에 덮어 보조 조각의 강조를 가라앉힘
+    let cfg = { slots: {} };
+    try { cfg = JSON.parse(document.getElementById('data').textContent); } catch (e) { /* 빈 칸으로 둠 */ }
+    document.querySelectorAll('[data-slot] > iframe[data-piece]').forEach((f) => {
+      const slot = f.parentElement.getAttribute('data-slot');
+      const s = cfg.slots[slot];
+      if (!s) return;
+      const q = 'embed=1&bare=1&static=1&theme=' + encodeURIComponent(cfg.theme || 'fintech');
+      // 차분 칸(data.calm)은 장의 강조색을 넘기지 않아 테마의 중립 면이 그대로 남게 함
+      const calm = !!(s.data && s.data.calm);
+      const base = Object.fromEntries(Object.entries(cfg.tokens || {}).filter(([k]) => !(calm && /^--accent/.test(k))));
+      const tokens = Object.assign({}, base, s.tokens || {});
+      f.src = '../../pieces/' + s.piece + '/index.html?' + q + '#data=' + encodeURIComponent(JSON.stringify(Object.assign({ tokens: tokens }, s.data)));
+    });
+    // 무대 1280x720을 창에 맞춰 비율 유지로 늘림
+    const stage = document.querySelector('.stage');
+    function fit() {
+      const k = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+      stage.style.transform = 'translate(-50%, -50%) scale(' + k + ')';
+    }
+    window.addEventListener('resize', fit);
+    fit();
+  })();
+</script>
+</body>
+</html>

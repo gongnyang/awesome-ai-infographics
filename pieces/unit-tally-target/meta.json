@@ -1,0 +1,33 @@
+{
+  "id": "P020",
+  "slug": "unit-tally-target",
+  "track": "unit",
+  "family": "chart",
+  "kind": "불릿",
+  "ko": "목표 칸 빈 고리 위 채운 점",
+  "en": "Quarterly tasks against team targets",
+  "oneLiner": "팀별 목표 수만큼 고리를 놓고 완료한 과제를 채워 남은 일의 수를 보여 준다.",
+  "answers": [
+    "편차"
+  ],
+  "expression": [
+    "채움과 윤곽",
+    "한 곳 강조"
+  ],
+  "dataShape": "{title, kicker, note, rows:[{label,value,target}] 1–6행, 정수 목표 1–20, legend}",
+  "useWhen": "팀마다 완료한 일과 남은 과제 수를 함께 읽을 때",
+  "avoid": "목표가 크거나 달성률만 알 때",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "question": "편차",
+  "shape": "category-value",
+  "focus_device": "빈 고리가 가장 많이 남은 줄",
+  "domain": "project",
+  "themes": []
+}

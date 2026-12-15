@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>채팅으로 모인 문의가 전체의 절반에 육박</title>
+<style>
+:root {
+  --bg:#FFFFFF; --ink:#0D0D0F; --accent:#FFD60A; --accent-2:#1F4FD8;
+  --muted:#59595d; --surface:color-mix(in srgb,var(--ink) 7%,var(--bg)); --line:1px;
+  --font:Pretendard,"Pretendard Variable","Noto Sans CJK KR",system-ui,sans-serif;
+}
+* { box-sizing:border-box }
+html, body { margin:0; height:100%; background:var(--bg); color:var(--ink); overflow:hidden }
+body { display:grid; place-items:center; font-family:var(--font) }
+.stage { width:min(100vw,177.77778vh); aspect-ratio:16/9 }
+[data-embed] .stage { width:100vw; height:100vh; aspect-ratio:auto }
+svg { display:block; width:100%; height:100%; overflow:hidden }
+text { font-family:var(--font); letter-spacing:-.035em; font-variant-numeric:lining-nums }
+</style>
+<script data-tokens-override>
+/* #data= 안의 tokens 객체({"--accent":"#..."})를 :root에 덮어씀. 조합·예시가 조각 색을 한 체계로 맞출 때 씀 */
+(function(){function apply(){try{var m=location.hash.match(/(?:^#|&)data=([^&]*)/);if(!m)return;var d=JSON.parse(decodeURIComponent(m[1]));var t=d&&d.tokens;if(!t||typeof t!=="object")return;var s=document.documentElement.style;Object.keys(t).forEach(function(k){if(/^--[a-z0-9-]+$/.test(k))s.setProperty(k,String(t[k]));});}catch(e){}}apply();addEventListener("hashchange",apply);})();
+</script>
+</head>
+<body>
+<main class="stage"><svg role="img" aria-labelledby="heading summary"><title id="heading"></title><desc id="summary"></desc><g id="art"></g></svg></main>
+<script type="application/json" id="data">
+{
+  "kicker": "고객센터  /  문의 접수 경로",
+  "title": "채팅으로 모인 문의가 전체의 절반에 육박",
+  "note": "한 달 접수 기준 · 열 너비는 접수 건수에 비례 · 가상 콜센터 예시 데이터",
+  "unit": "건",
+  "rows": [
+    {
+      "label": "채팅",
+      "value": 920
+    },
+    {
+      "label": "전화",
+      "value": 500
+    },
+    {
+      "label": "이메일",
+      "value": 320
+    },
+    {
+      "label": "앱 리뷰",
+      "value": 180
+    },
+    {
+      "label": "방문",
+      "value": 80
+    }
+  ]
+}
+</script>
+<script>
+(() => {
+  const root = document.documentElement;
+  const options = new URLSearchParams(location.search);
+  for (const key of ['embed','bare','static']) root.toggleAttribute('data-' + key, options.get(key) === '1');
+  const svg = document.querySelector('svg');
+  const art = document.querySelector('#art');
+  const defaults = JSON.parse(document.querySelector('#data').textContent);
+  function element(tag, attrs, container = art) {
+    const node = document.createElementNS(svg.namespaceURI, tag);
+    for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+    container.append(node);
+    return node;
+  }
+  function box(x, y, width, height, color) {
+    return element('rect', {x, y, width, height, fill:'var(--' + color + ')'});
+  }
+  function lettering(x, y, content, size, weight, color, maxWidth) {
+    const node = element('text', {x, y, 'font-size':size, 'font-weight':weight, fill:'var(--' + color + ')'});
+    node.textContent = content;
+    const measured = node.getComputedTextLength();
+    if (measured > maxWidth) node.setAttribute('font-size', size * maxWidth / measured);
+    return node;
+  }
+  function draw() {
+    const data = {...defaults};
+    try {
+      const encoded = location.hash.match(/(?:^#|&)data=([^&]*)/);
+      if (encoded) Object.assign(data, JSON.parse(decodeURIComponent(encoded[1])));
+    } catch {}
+    const embed = root.hasAttribute('data-embed');
+    const bare = root.hasAttribute('data-bare');
+    const w = embed ? Math.min(1280, Math.max(640, innerWidth)) : 1280;
+    const h = embed ? innerHeight * w / innerWidth : 720;
+    const small = w < 900;
+    const inset = small ? 24 : 44;
+    const y0 = bare ? 0 : small ? 100 : 139;
+    const end = bare ? h : h - (small ? 38 : 45);
+    const height = end - y0;
+    svg.setAttribute('viewBox', [0, 0, w, h].join(' '));
+    art.replaceChildren();
+    document.title = document.querySelector('#heading').textContent = data.title;
+    if (!bare) {
+      lettering(inset, small ? 31 : 43, data.kicker, small ? 18 : 19, 650, 'muted', w-2*inset);
+      lettering(inset, small ? 79 : 105, data.title, small ? 35 : 53, 850, 'ink', w-2*inset);
+    }
+
+    const rows = [...data.rows].sort((a,b) => b.value-a.value);
+    const total = rows.reduce((sum,row) => sum+row.value,0);
+    let x = 0;
+    rows.forEach((row,i) => {
+      const share = row.value / total;
+      const span = share*w;
+      const pad = Math.min(span*.12,28);
+      const room = span-2*pad;
+      const ink = i ? 'bg' : 'ink';
+      box(x,y0,span,height,['accent','accent-2','ink'][Math.min(i,2)]);
+      if (i > 2) element('line',{x1:x,x2:x,y1:y0,y2:end,stroke:'var(--bg)','stroke-width':'var(--line)'});
+      const count = row.value.toLocaleString('ko-KR')+data.unit;
+      const pct = +(100*share).toFixed(1)+'%';
+      if (span < 98) {
+        const size = Math.min(room,small ? 21 : 25);
+        let cursor = y0 + 26 + size*.7;
+        for (const glyph of row.label) {
+          const letter = lettering(x+span/2,cursor,glyph,size,750,ink);
+          letter.setAttribute('text-anchor','middle');
+          cursor += glyph === ' ' ? size*.35 : size*1.1;
+        }
+        const amount = lettering(0,0,count,size,550,ink);
+        amount.setAttribute('transform','translate('+(x+span/2-size*.33)+' '+(cursor+7)+') rotate(90)');
+        const ratio = lettering(0,0,pct,Math.min(room,small ? 25 : 34),800,ink);
+        ratio.setAttribute('transform','translate('+(x+span/2-size*.35)+' '+(end-14-ratio.getComputedTextLength())+') rotate(90)');
+      } else {
+        lettering(x+pad,y0+54,row.label,small ? 28 : 35,800,ink,room);
+        lettering(x+pad,y0+91,count,small ? 21 : 25,550,ink,room);
+        lettering(x+pad,end-28,pct,i ? 61 : Math.min(height*.67,span*.66),850,ink,room);
+      }
+      x += span;
+    });
+    if (!bare) {
+      box(0,end,w,h-end,'bg');
+      lettering(inset,h-14,data.note,small ? 18 : 15,500,'muted',w-2*inset);
+    }
+    document.querySelector('#summary').textContent = [...art.querySelectorAll('text')].map(el => el.textContent).join(' · ');
+  }
+  addEventListener('resize',draw);
+  addEventListener('hashchange',draw);
+  draw();
+})();
+</script>
+</body>
+</html>

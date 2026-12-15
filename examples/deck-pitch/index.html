@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="ko" data-theme="glow">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>루트폴드 시리즈 A 투자 소개 덱</title>
+<style>
+  /* 색은 킷 glow 테마(kit/themes/glow.css)의 변수 값을 그대로 씀 */
+  :root {
+    --bg: #010102;
+    --ink: #F7F8F8;
+    --muted: #8A8F98;
+    --label: #D0D6E0;
+    --note: #62666D;
+    --focus: #A9B1FF;
+    --font: "Pretendard Variable", "Pretendard", "Noto Sans CJK KR", system-ui, sans-serif;
+    --slide-w: 1280px;
+    --slide-h: 720px;
+    --px: 64px;
+    --gap: 24px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #000; }
+  body { font-family: var(--font); color: var(--ink); -webkit-font-smoothing: antialiased; word-break: keep-all; overflow-wrap: break-word; }
+
+  /* 장 여러 장이 세로로 이어짐. 창이 1280보다 좁으면 장 전체를 비율 유지로 줄임 */
+  .deck { width: var(--slide-w); margin: 0 auto; display: flex; flex-direction: column; gap: 16px; transform-origin: 0 0; }
+
+  /* 판 1벌: 모든 장이 같은 제목 자리, 본문 12열, 각주·쪽 표기 자리 */
+  .slide {
+    position: relative; width: var(--slide-w); height: var(--slide-h); overflow: hidden;
+    background: var(--bg);
+    display: grid;
+    padding: 52px var(--px) 36px;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gap);
+    grid-template-rows: 88px minmax(0, 1fr) 22px;
+    row-gap: 28px;
+    grid-template-areas:
+      "head head head head head head head head head head head head"
+      "a a a a a a a a n n n n"
+      "foot foot foot foot foot foot foot foot foot foot foot foot";
+  }
+  .head { grid-area: head; display: flex; flex-direction: column; justify-content: flex-start; gap: 12px; min-width: 0; }
+  .head h2 { font-size: 32px; font-weight: 600; line-height: 1.25; letter-spacing: -0.025em; }
+  .head h2 em { font-style: normal; color: var(--focus); }
+  .head .sub { font-size: 18px; font-weight: 400; color: var(--muted); }
+
+  .fig { grid-area: a; min-width: 0; min-height: 0; }
+  .fig iframe { display: block; width: 100%; height: 100%; border: 0; background: transparent; }
+  .notes { grid-area: n; min-width: 0; display: flex; flex-direction: column; gap: 22px; padding-top: 8px; }
+  .notes .lead { font-size: 23px; font-weight: 600; line-height: 1.4; letter-spacing: -0.015em; }
+  .notes ul { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+  .notes li { font-size: 17px; line-height: 1.55; color: var(--label); padding-left: 16px; position: relative; }
+  .notes li::before { content: ""; position: absolute; left: 0; top: 0.68em; width: 6px; height: 6px; border-radius: 50%; background: var(--muted); }
+  .notes li b { color: var(--ink); font-weight: 600; }
+
+  .foot { grid-area: foot; display: flex; align-items: center; justify-content: space-between; gap: 24px; font-size: 14px; color: var(--note); white-space: nowrap; }
+  .foot .src { overflow: hidden; text-overflow: ellipsis; }
+  .foot .page { color: var(--muted); font-variant-numeric: tabular-nums; flex: none; }
+
+  /* 표지: 같은 제목 자리에 두 줄 큰 제목, 그림은 본문 전폭 */
+  .slide.is-cover { grid-template-rows: 172px minmax(0, 1fr) 22px; }
+  .slide.is-cover .head h2 { font-size: 44px; font-weight: 700; line-height: 1.22; letter-spacing: -0.03em; order: 2; }
+  .slide.is-cover .head .sub { order: 3; }
+  .slide.is-cover .head .kicker { order: 1; font-size: 16px; font-weight: 600; color: var(--focus); letter-spacing: 0.01em; }
+  .slide.is-cover .fig { grid-column: 1 / -1; }
+  .slide.is-cover .notes { display: none; }
+
+  /* 한 숫자 장: 왼쪽 숫자 카드, 오른쪽 위 근거 그림과 아래 근거 글 */
+  .slide.is-number { grid-template-areas:
+      "head head head head head head head head head head head head"
+      "a a a a a a b b b b b b"
+      "foot foot foot foot foot foot foot foot foot foot foot foot"; }
+  .slide.is-number .side { grid-area: b; min-width: 0; min-height: 0; display: grid; grid-template-rows: 250px minmax(0, 1fr); row-gap: 28px; }
+  .slide.is-number .side .fig { grid-area: auto; }
+  .slide.is-number .side .notes { grid-area: auto; align-self: end; padding-top: 0; gap: 12px; }
+  .slide.is-number .side .notes .lead { font-size: 20px; }
+</style>
+</head>
+<body>
+<main class="deck" id="deck" data-example="deck-pitch"></main>
+
+<!-- 데이터는 이 블록 한 곳. 장 글과 조각별 #data= 는 아래 스크립트가 여기서 만듦 -->
+<script type="application/json" id="data">
+{
+  "company": "루트폴드",
+  "deckName": "루트폴드 시리즈 A",
+  "theme": "glow",
+  "tokens": {
+    "all": { "--stage-deco": "none", "--focus-shadow": "drop-shadow(0 0 8px rgba(130, 143, 255, .35))" }
+  },
+  "fee": { "perVehicleMonth": 68000 },
+  "quarters": [
+    { "label": "2분기", "vehicles": 380, "customers": 9 },
+    { "label": "3분기", "vehicles": 540, "customers": 13 },
+    { "label": "4분기", "vehicles": 760, "customers": 19 },
+    { "label": "1분기", "vehicles": 1040, "customers": 26 },
+    { "label": "2분기", "vehicles": 1420, "customers": 34 },
+    { "label": "3분기", "vehicles": 1860, "customers": 42 }
+  ],
+  "deliveries": {
+    "series": ["신선·식자재", "택배 대리점", "기업 납품", "가구·가전 설치"],
+    "rows": [
+      { "label": "25.04", "values": [17.1, 22.8, 11.4, 5.7] }, { "label": "25.05", "values": [20.4, 25.2, 12.7, 6.3] },
+      { "label": "25.06", "values": [24.0, 27.4, 13.8, 7.0] }, { "label": "25.07", "values": [28.7, 30.3, 15.4, 7.8] },
+      { "label": "25.08", "values": [33.9, 33.1, 17.0, 8.6] }, { "label": "25.09", "values": [39.2, 35.6, 18.4, 9.4] },
+      { "label": "25.10", "values": [46.5, 39.2, 20.4, 10.4] }, { "label": "25.11", "values": [54.2, 42.5, 22.3, 11.4] },
+      { "label": "25.12", "values": [62.3, 45.5, 24.1, 12.4] }, { "label": "26.01", "values": [72.6, 49.4, 26.4, 13.6] },
+      { "label": "26.02", "values": [83.6, 52.9, 28.6, 14.8] }, { "label": "26.03", "values": [95.1, 56.0, 30.6, 15.9] },
+      { "label": "26.04", "values": [110.3, 60.5, 33.4, 17.5] }, { "label": "26.05", "values": [126.3, 64.5, 36.0, 18.9] },
+      { "label": "26.06", "values": [143.2, 67.9, 38.4, 20.3] }, { "label": "26.07", "values": [162.9, 71.8, 41.2, 21.9] },
+      { "label": "26.08", "values": [183.4, 75.0, 43.7, 23.4] }, { "label": "26.09", "values": [205.0, 77.7, 45.9, 24.7] }
+    ]
+  },
+  "cost": {
+    "before": 3500, "after": 2870,
+    "drivers": [
+      { "label": "빈 차 주행 감소", "value": 310 },
+      { "label": "차량당 배송 건수 증가", "value": 220 },
+      { "label": "초과 근무 감소", "value": 100 }
+    ]
+  },
+  "market": {
+    "series": ["엑셀·전화 배차", "배차 소프트웨어"],
+    "rows": [
+      { "label": "신선·식자재", "size": 1150, "values": [81, 19] },
+      { "label": "택배 대리점", "size": 900, "values": [52, 48] },
+      { "label": "기업 납품", "size": 620, "values": [64, 36] },
+      { "label": "가구 설치", "size": 330, "values": [70, 30] },
+      { "label": "퀵", "size": 200, "values": [58, 42] }
+    ]
+  },
+  "dispatch": {
+    "before": [
+      { "label": "주문 취합", "value": 40 },
+      { "label": "엑셀 정리", "value": 30, "cut": true },
+      { "label": "기사별 구역 나누기", "value": 50, "cut": true },
+      { "label": "경로 짜기", "value": 60, "cut": true },
+      { "label": "기사 전화 전달", "value": 30 }
+    ],
+    "after": [
+      { "label": "주문 자동 연동", "value": 1 },
+      { "label": "배차안 검토", "value": 8 },
+      { "label": "기사 앱 전송", "value": 2 }
+    ]
+  },
+  "plan": {
+    "today": "2026-12-14",
+    "focus": "영남권 진출",
+    "rows": [
+      { "group": "제품", "label": "온도 연동", "start": "2026-08-01", "end": "2027-03-31" },
+      { "group": "제품", "label": "반품 회수 경로", "start": "2027-04-01", "end": "2027-09-30" },
+      { "group": "제품", "label": "수요 예측 배차", "start": "2027-07-01", "end": "2028-03-31" },
+      { "group": "영업", "label": "수도권 신선 배송 확대", "start": "2026-09-01", "end": "2027-06-30" },
+      { "group": "영업", "label": "영남권 진출", "start": "2027-07-01", "end": "2028-06-30" },
+      { "group": "조직", "label": "개발 인력 두 배", "start": "2027-01-01", "end": "2027-12-31" },
+      { "group": "조직", "label": "고객 성공 팀 신설", "start": "2027-02-01", "end": "2027-05-31" }
+    ]
+  },
+  "ask": {
+    "round": 60, "months": 18, "nextArr": 40, "nextCustomers": 120,
+    "use": [
+      { "label": "제품·개발", "value": 33 },
+      { "label": "영업·고객 성공", "value": 18 },
+      { "label": "운영·예비", "value": 9 }
+    ]
+  }
+}
+</script>
+<script>
+  (() => {
+    const D = JSON.parse(document.getElementById('data').textContent);
+    const sum = (a) => a.reduce((s, v) => s + v, 0);
+    const fmt = (n) => n.toLocaleString('ko-KR');
+    const r1 = (n) => Math.round(n * 10) / 10;
+    const pct = (a, b) => Math.round(a / b * 100);
+
+    // 숫자 맞춤: ARR = 차량 수 × 차량당 월 사용료 × 12, 비용 절감 합 = 전후 차이, 시장 합, 투자 용도 합
+    const arr = D.quarters.map((q) => r1(q.vehicles * D.fee.perVehicleMonth * 12 / 1e8));
+    const last = D.quarters[D.quarters.length - 1];
+    const arrNow = arr[arr.length - 1];
+    const arrPrev = arr[arr.length - 2];
+    const saved = D.cost.before - D.cost.after;
+    const costDrop = Math.round(saved / D.cost.before * 100);
+    const marketTotal = sum(D.market.rows.map((r) => r.size));
+    const fresh = D.market.rows[0];
+    const beforeMin = sum(D.dispatch.before.map((s) => s.value));
+    const afterMin = sum(D.dispatch.after.map((s) => s.value));
+    // 월 배송 건수를 3달씩 묶어 분기 합으로(25년 4월부터라 2분기부터 시작)
+    const qNames = ['25년 2분기', '3분기', '4분기', '26년 1분기', '2분기', '3분기'];
+    const byQuarter = qNames.map((label, qi) => ({
+      label,
+      values: D.deliveries.series.map((_, k) => Math.round(sum(D.deliveries.rows.slice(qi * 3, qi * 3 + 3).map((r) => r.values[k])))),
+    }));
+    if (D.deliveries.rows.length !== qNames.length * 3) console.error('데이터 불일치: 월 수 ' + D.deliveries.rows.length);
+    const checks = [
+      ['비용 절감 요인 합', sum(D.cost.drivers.map((d) => d.value)), saved],
+      ['투자 용도 합', sum(D.ask.use.map((u) => u.value)), D.ask.round],
+      ['시장 칸 몫 합', sum(D.market.rows.map((r) => sum(r.values))), 100 * D.market.rows.length],
+    ];
+    checks.forEach(([name, a, b]) => { if (a !== b) console.error('데이터 불일치: ' + name + ' ' + a + ' != ' + b); });
+    const burn = r1(D.ask.round / D.ask.months);
+    const hm = (m) => (m >= 60 ? Math.floor(m / 60) + '시간' + (m % 60 ? ' ' + (m % 60) + '분' : '') : m + '분');
+
+    const P = (slug, body, calm) => ({ slug, body, calm: !!calm });
+    const slides = [
+      {
+        kind: 'cover',
+        kicker: D.deckName + ' 투자 소개 · 2026년 12월',
+        title: ['운송사의 배차를 자동으로 짜서', { br: true }, { em: '배송 1건당 비용' }, '을 낮추는 물류 SaaS'],
+        sub: '루트폴드로 처리한 분기 배송 건수, 만 건',
+        fig: P('bar-stacked-periods', {
+          unit: '만 건', focus: qNames.length - 1, focusSeries: D.deliveries.series[0],
+          series: D.deliveries.series, rows: byQuarter,
+        }),
+        foot: '예시 데이터, 가상 회사. 25년 4월-26년 9월 고객 운송사 전체 배송 기준.',
+      },
+      {
+        kind: 'one-number',
+        title: ['도입 운송사의 배송 1건당 비용 ', { em: costDrop + '% 감소' }],
+        sub: '배송 1건당 비용, 원. 도입 전 3개월 평균과 도입 6개월 차',
+        fig: P('kpi-card-hero', {
+          unit: '원', label: '도입 6개월 차 배송 1건당 비용', compare: '도입 전 대비',
+          rows: [{ label: '도입 전', value: D.cost.before }, { label: '6개월 차', value: D.cost.after }],
+        }),
+        side: P('segmented-share-bar', {
+          unit: '원', focus: 0, sub: '1건당 ' + fmt(saved) + '원 절감 가운데',
+          rows: D.cost.drivers,
+        }, true),
+        lead: '절감의 절반은 빈 차로 달린 거리에서 나옴',
+        notes: [
+          '경로를 묶어 차량 한 대가 하루에 <b>더 많은 곳</b>을 돎',
+          '배차가 일찍 끝나 기사 초과 근무가 줄어듦',
+        ],
+        foot: '예시 데이터. 도입 6개월을 넘긴 운송사 ' + D.quarters[3].customers + '곳 평균, 연료비·인건비·차량비 포함.',
+      },
+      {
+        kind: 'market',
+        title: ['가장 큰 ', { em: '신선·식자재 배송' }, ' 시장의 대부분이 아직 수작업 배차에 머묾'],
+        sub: '국내 중소 운송사 배차 소프트웨어 시장, 연 억 원',
+        fig: P('marimekko-two-ratios', {
+          unit: '%', series: D.market.series, focusSeries: 0, focus: fresh.label,
+          sub: '연 ' + fmt(fresh.size) + '억 원 시장 가운데',
+          rows: D.market.rows,
+        }),
+        lead: '시장 규모 연 ' + fmt(marketTotal) + '억 원',
+        notes: [
+          '첫 공략 시장은 <b>신선·식자재 배송</b>, 연 ' + fmt(fresh.size) + '억 원',
+          '택배 대리점은 이미 절반 가까이 배차 소프트웨어를 씀',
+          '냉장 차량과 시간 약속이 많아 수작업 배차가 가장 오래 걸림',
+        ],
+        foot: '예시 데이터, 지어낸 추정치. 시장 규모 = 중소 운송사 차량 수 × 차량당 연 사용료.',
+      },
+      {
+        kind: 'how-it-works',
+        title: ['주문이 들어오면 배차안과 경로를 자동으로 짜서 ', { em: '기사 앱으로 보냄' }],
+        sub: '하루 배차 준비 단계와 걸린 시간, 분',
+        fig: P('before-after-steps', {
+          unit: '분', beforeName: '엑셀과 전화', afterName: '루트폴드', sub: '주문 연동부터 기사 전송까지',
+          before: D.dispatch.before, after: D.dispatch.after,
+        }),
+        lead: '배차 담당자는 짜인 배차안을 검토만 함',
+        notes: [
+          '주문은 화주 시스템에서 바로 들어옴',
+          '구역 나누기와 경로 짜기는 <b>최적화 엔진</b>이 맡음',
+          '기사는 전화 대신 앱에서 순서와 경로를 받음',
+        ],
+        foot: '예시 데이터. 차량 40대 신선 배송사 1곳의 하루 배차 준비, 도입 전 ' + hm(beforeMin) + ', 도입 뒤 ' + hm(afterMin) + '.',
+      },
+      {
+        kind: 'traction',
+        title: ['ARR이 6분기 연속 늘고 ', { em: '성장 폭도 분기마다 커짐' }],
+        sub: '분기 말 ARR, 억 원. 25년 2분기-26년 3분기',
+        fig: P('bar-columns-period', {
+          unit: '억 원',
+          rows: D.quarters.map((q, i) => ({ label: q.label, value: arr[i] })),
+          deltaText: '직전 분기보다 +' + r1(arrNow - arrPrev) + '억 원',
+        }),
+        lead: '고객 운송사 ' + D.quarters[0].customers + '곳에서 ' + last.customers + '곳으로',
+        notes: [
+          '연결 차량 ' + fmt(D.quarters[0].vehicles) + '대에서 <b>' + fmt(last.vehicles) + '대</b>로',
+          '요금은 차량 1대당 월 ' + fmt(D.fee.perVehicleMonth) + '원',
+          '6분기 동안 해지한 운송사 없음',
+        ],
+        foot: '예시 데이터. ARR = 분기 말 연결 차량 수 × 차량당 월 사용료 × 12.',
+      },
+      {
+        kind: 'plan',
+        title: ['18개월 안에 신선 배송 기능을 마치고 ', { em: '영남권으로 넓힘' }],
+        sub: '제품·영업·조직 계획, 26년 8월-28년 6월',
+        fig: P('timeline-intervals', {
+          today: D.plan.today, focus: D.plan.focus, rows: D.plan.rows,
+        }),
+        lead: '27년 한 해 동안 개발 인력을 12명에서 24명으로',
+        notes: [
+          '27년 상반기까지 수도권 신선 배송사를 넓힘',
+          '반품 회수와 수요 예측으로 <b>차량당 배송 건수</b>를 더 올림',
+        ],
+        foot: '예시 데이터, 지어낸 계획. 오늘 선은 2026년 12월 14일.',
+      },
+      {
+        kind: 'ask',
+        title: ['시리즈 A ' + D.ask.round + '억 원으로 18개월 안에 ', { em: 'ARR ' + D.ask.nextArr + '억 원' }],
+        sub: '투자금 쓰임, 억 원',
+        fig: P('pie-few-parts', {
+          unit: '억 원', focus: 0, rows: D.ask.use,
+        }),
+        lead: '투자금의 절반 넘게 제품과 개발에 씀',
+        notes: [
+          '버틸 기간 ' + D.ask.months + '개월, 월 지출 약 ' + burn + '억 원',
+          '다음 이정표는 고객 운송사 <b>' + D.ask.nextCustomers + '곳</b>',
+          '지금 ARR ' + arrNow + '억 원에서 출발',
+        ],
+        foot: '예시 데이터, 가상 회사의 지어낸 투자 조건.',
+      },
+    ];
+
+    // 글자 조각을 DOM으로 만듦(innerHTML 안 씀). <b>만 굵게 처리
+    function richText(el, str) {
+      str.split(/(<b>.*?<\/b>)/).forEach((part) => {
+        const m = /^<b>(.*)<\/b>$/.exec(part);
+        if (m) { const b = document.createElement('b'); b.textContent = m[1]; el.appendChild(b); }
+        else if (part) el.appendChild(document.createTextNode(part));
+      });
+    }
+    function titleText(el, parts) {
+      parts.forEach((p) => {
+        if (typeof p === 'string') el.appendChild(document.createTextNode(p));
+        else if (p.br) el.appendChild(document.createElement('br'));
+        else { const em = document.createElement('em'); em.textContent = p.em; el.appendChild(em); }
+      });
+    }
+    function frame(piece, label) {
+      const box = document.createElement('div');
+      box.className = 'fig';
+      const f = document.createElement('iframe');
+      f.title = label;
+      const data = Object.assign({ tokens: D.tokens.all }, piece.body);
+      f.src = '../../pieces/' + piece.slug + '/index.html?embed=1&bare=1&static=1' + (piece.calm ? '&calm=1' : '') + '&theme=' + D.theme +
+        '#data=' + encodeURIComponent(JSON.stringify(data));
+      box.appendChild(f);
+      return box;
+    }
+    function notesBox(s) {
+      const box = document.createElement('div');
+      box.className = 'notes';
+      const lead = document.createElement('p'); lead.className = 'lead'; lead.textContent = s.lead;
+      const ul = document.createElement('ul');
+      s.notes.forEach((n) => { const li = document.createElement('li'); richText(li, n); ul.appendChild(li); });
+      box.append(lead, ul);
+      return box;
+    }
+
+    const deck = document.getElementById('deck');
+    slides.forEach((s, i) => {
+      const sec = document.createElement('section');
+      sec.className = 'slide' + (s.kind === 'cover' ? ' is-cover' : s.kind === 'one-number' ? ' is-number' : '');
+      sec.dataset.slide = s.kind;
+      sec.setAttribute('aria-label', (i + 1) + '장');
+
+      const head = document.createElement('header'); head.className = 'head';
+      if (s.kicker) { const k = document.createElement('p'); k.className = 'kicker'; k.textContent = s.kicker; head.appendChild(k); }
+      const h = document.createElement('h2'); titleText(h, s.title); head.appendChild(h);
+      const sub = document.createElement('p'); sub.className = 'sub'; sub.textContent = s.sub; head.appendChild(sub);
+      sec.appendChild(head);
+
+      const label = s.sub;
+      sec.appendChild(frame(s.fig, label));
+      if (s.kind === 'one-number') {
+        const side = document.createElement('div'); side.className = 'side';
+        side.append(frame(s.side, '비용 절감 요인'), notesBox(s));
+        sec.appendChild(side);
+      } else if (s.kind !== 'cover') {
+        sec.appendChild(notesBox(s));
+      }
+
+      const foot = document.createElement('footer'); foot.className = 'foot';
+      const src = document.createElement('span'); src.className = 'src'; src.textContent = s.foot;
+      const page = document.createElement('span'); page.className = 'page'; page.textContent = D.deckName + ' · ' + (i + 1) + ' / ' + slides.length;
+      foot.append(src, page);
+      sec.appendChild(foot);
+      deck.appendChild(sec);
+    });
+
+    // 창이 1280보다 좁으면 덱 전체를 비율 유지로 줄임
+    function fit() {
+      const s = Math.min(1, window.innerWidth / 1280);
+      deck.style.transform = s < 1 ? 'scale(' + s + ')' : '';
+      document.body.style.height = s < 1 ? (deck.offsetHeight * s) + 'px' : '';
+      document.body.style.overflowX = 'hidden';
+    }
+    window.addEventListener('resize', fit);
+    fit();
+  })();
+</script>
+</body>
+</html>

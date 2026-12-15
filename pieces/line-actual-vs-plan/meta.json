@@ -1,0 +1,37 @@
+{
+  "slug": "line-actual-vs-plan",
+  "family": "chart",
+  "kind": "선",
+  "ko": "누적 실적선과 계획선 사이 격차",
+  "en": "Cumulative actual vs plan with gap",
+  "oneLiner": "주차별 누적 계획은 점선, 실적은 실선으로 나타내고 마지막 주차의 두 끝점 사이에서 뻗은 가는 줄기 끝에 격차를 표시하는 선 차트",
+  "answers": [
+    "편차",
+    "추이"
+  ],
+  "expression": [
+    "목표선",
+    "끝점 라벨",
+    "주석"
+  ],
+  "dataShape": "{kicker, title, titleEm, note, source, unit, gapText, planText, actualText, yMin, rows: [{label, plan, value}]} 1-60점. value=실적 누적, plan=계획 누적. 판 안 숫자는 마지막 점의 value − plan(unit이 %면 %p, 앞서면 + 부호). gapText: 판 이름(없으면 모자람·앞섬에 따라 자동). yMin: 세로축 시작 값(수) 또는 'auto'(끝 격차가 판 높이 약 12%가 되게 아래를 자름). 자르면 두 선이 모두 그 아래인 앞 주차는 가로축에서도 빼고 바닥에 '세로축 n부터'를 적음",
+  "useWhen": "누적 실적이 계획을 얼마나 밑돌거나 웃도는지, 지금 시점의 격차가 결론일 때",
+  "avoid": "기간별 값이 허용 범위를 벗어나는지 볼 때(line-control-band), 선이 셋 이상일 때, 누적이 아닌 값일 때",
+  "motion": "등장",
+  "motionRef": [
+    "line-draw"
+  ],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "slug": "branch-tree-values",
+  "family": "infographic",
+  "ko": "가지 펼침",
+  "kind": "branching tree with values",
+  "en": "Branching tree with values",
+  "oneLiner": "현장 기록에서 파생한 콘텐츠별 분량과 강조 갈래의 최종 원고를 함께 표시함",
+  "answers": [
+    "구성",
+    "연결"
+  ],
+  "expression": [
+    "가지 두께",
+    "직접 라벨",
+    "원고 펼침"
+  ],
+  "dataShape": "{source, sourceLabel, branches:[{label,value}] 3–6개, unit, focus:강조 인덱스, output, outputLabel}",
+  "useWhen": "공통 원본에서 나온 갈래의 분량과 선택한 결과물을 보여 줄 때",
+  "avoid": "시간에 따른 누적 산출을 보여 줄 때",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "question": "구성/연결",
+  "shape": "tree",
+  "focus_device": "강조 갈래",
+  "track": "deck",
+  "themes": []
+}

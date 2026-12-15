@@ -1,0 +1,38 @@
+{
+  "slug": "sequence-multi-party",
+  "family": "infographic",
+  "kind": "시퀀스 다이어그램(여러 참여자)",
+  "ko": "여러 참여자 메시지 순서와 가장 오래 붙잡은 응답",
+  "en": "Multi-party sequence with folded idle gaps and the slowest reply as the focus",
+  "oneLiner": "참여자 3-5명의 생명선 사이를 머리카락 화살로 오가는 메시지를 시간 순서로 내려 그리고, 아무 일 없이 오래 기다린 틈은 물결 두 줄 사이로 접음. 자기 일로 가장 오래 붙잡은 응답 하나는 그 참여자 칸을 넓혀 요청을 받은 때부터 응답까지를 가는 강조 줄기로 세우고, 응답이 나가는 끝의 낮은 받침 안에 걸린 시간을 넣고, 그 응답 화살만 굵게 그음. 요청 실선, 응답 점선, 상태 알림 점점선, 일하는 구간은 세로 막대",
+  "question": "과정·구조,흐름",
+  "shape": "sequence",
+  "answers": [
+    "과정·구조",
+    "흐름"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "직접 라벨",
+    "표식 안 숫자",
+    "시간 접기"
+  ],
+  "dataShape": "{kicker, title, titleEm, note, unit, parties: [이름], focus, sub, rows: [{from, to, label, t, type}]} 메시지 2-16행(17행부터 잘림), 참여자 2-6명(parties 순서가 왼쪽부터, 빠진 이름은 메시지에 나온 순서로 뒤에). t는 보낸 시각(unit 기준 수), type이 'status'면 상태 알림(응답으로 치지 않음). 받은 쪽이 보낸 쪽에게 되돌려 보낸 첫 메시지가 응답. focus는 응답 label|순서 번호|max, 없으면 그 사이 남에게 다시 맡긴 시간을 뺀 자기 일 시간이 가장 긴 응답. sub: 강조 숫자 옆 딸린 글(없으면 「전체 시간의 n%」). 다른 틈보다 훨씬 긴 틈은 물결로 접고, 강조 구간은 판 높이 절반 가까이 받음. 화살 위 이름은 겹치면 뺌",
+  "useWhen": "에이전트·서비스·사람 여럿이 메시지를 주고받는 순서를 보이면서, 한 참여자의 응답이 전체를 붙잡았다는 것이 결론일 때(A2A 위임, 도구 호출, API 연쇄)",
+  "avoid": "참여자가 6명을 넘거나 메시지가 16개를 넘을 때, 시간보다 호출 구조가 결론이면 architecture-components, 위임과 회수의 병렬 구간이 결론이면 orchestrator-fanout-return, 한 실행의 호출 트리면 agent-trace-spans",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ]
+}

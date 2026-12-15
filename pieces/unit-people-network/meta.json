@@ -1,0 +1,35 @@
+{
+  "id": "P111",
+  "slug": "unit-people-network",
+  "track": "unit",
+  "family": "chart",
+  "kind": "네트워크(노드-링크)",
+  "ko": "사람 점 사이 업무 넘김",
+  "en": "Work handoffs converging on one person",
+  "oneLiner": "팀원 한 명을 원 하나로 놓고 업무 넘김을 화살로 이어, 화살이 몰린 사람과 그가 받은 건수를 한 표식에 담는다.",
+  "answers": [
+    "연결",
+    "흐름"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "선 굵기 = 양",
+    "차례 등장"
+  ],
+  "dataShape": "{title, kicker, note, key, keyShort, focus(비우면 가장 많이 받은 사람), focusCaption, unit, people:[이름] 12명 안쪽, links:[{from, to, count}]}",
+  "useWhen": "한 팀 안에서 일·요청·검토가 누구에게 쏠리는지 보일 때",
+  "avoid": "사람이 12명을 넘을 때(network-clusters), 넘김 방향이 의미 없을 때",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "question": "연결,흐름",
+  "shape": "links",
+  "focus_device": "화살이 몰린 사람 한 명",
+  "domain": "project",
+  "themes": []
+}

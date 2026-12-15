@@ -1,0 +1,20 @@
+{
+  "slug": "table-period-summary",
+  "family": "chart",
+  "kind": "기간 요약 표",
+  "ko": "지표 × 기간 실적 요약 표",
+  "en": "Period summary table with QoQ and YoY columns",
+  "oneLiner": "지표별로 5~6개 기간의 실적과 전기 대비·전년 대비 증감을 한 줄에 표시한다. 이번 기간의 실적은 굵은 숫자로 구분하고, 핵심 지표의 이번 실적 한 칸에만 배경색을 넣어 값을 크게 표시한다.",
+  "question": ["추이", "단일 수치"],
+  "shape": "time-series",
+  "answers": ["추이", "단일 수치"],
+  "expression": ["한 곳 강조", "이번 기간 띠", "증감 화살표", "숫자 오른쪽 정렬"],
+  "dataShape": "{kicker, title, titleEm, note, unit, headers, digits, periods: [기간 이름], current, lag, focus, metrics: [{name, values: [기간 순서대로 수], unit, digits, better: up|down, sub}]} 기간 5-6(6을 넘으면 이번 기간을 품은 끝 6개), 지표 4-12줄. current: 이번 기간 이름 또는 0부터 번호(없으면 끝 기간). lag: 전년 대비 간격(기본 4, 분기). headers [이름 열, 전기 대비 열, 전년 대비 열](선택, 기본 '지표', 'QoQ', 'YoY'). unit: 표 전체 단위(제목 위 줄에 적고 칸에는 안 붙임), 지표 unit이 표 단위와 다르면 칸 값 뒤에 붙임. 단위가 %·%p인 지표의 증감은 차이(%p), 나머지는 변화율(%), 비교 값이 없거나 0 이하면 –. better: down이면 줄어드는 쪽이 좋음(색). sub: true면 들여 써 옅게(이익률처럼 딸린 지표). digits: 소수 자릿수(지표 digits가 앞섬, 없으면 정수 지표 0·아니면 1), 자릿수를 채워 오른쪽 정렬. focus: 강조 지표 이름·번호 | 'none', 없으면 첫 지표. 좁은 칸에서는 글자·줄 높이를 먼저 줄이고 강조 줄을 다른 줄 높이로 낮추며, 그래도 폭이 모자라면 오래된 기간 열부터 「외 n개 기간」, 높이가 모자라면 넘치는 지표 줄만 「외 n개 지표」로 묶음",
+  "useWhen": "실적 지표 4-12개를 여러 기간에 걸쳐 한 표로 보이면서 이번 기간 한 지표가 결론일 때. IR·경영 보고의 한 숫자(요약) 장",
+  "avoid": "지표 흐름 모양이 결론일 때(spark-table-metrics), 전기·당기 두 기간만 견줄 때(table-delta-arrows), 강조할 지표가 여럿일 때",
+  "motion": "등장",
+  "motionRef": ["fade-rows"],
+  "origin": { "type": "original", "from": "" },
+  "license": "MIT",
+  "credits": []
+}

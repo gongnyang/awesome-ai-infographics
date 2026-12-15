@@ -1,0 +1,38 @@
+{
+  "slug": "oss-plot-facet",
+  "family": "chart",
+  "kind": "작은 그림 여러 장(small multiples)",
+  "ko": "지역별 작은 선 그래프 네 칸",
+  "en": "Faceted line small multiples",
+  "oneLiner": "지역마다 같은 축의 작은 선 그래프를 2 × 2 칸에 나눠 그려 흐름을 나란히 비교하는 작은 배수",
+  "answers": [
+    "추이",
+    "비교"
+  ],
+  "expression": [
+    "칸 나누기(facet)",
+    "같은 축척",
+    "칸 이름 직접 표기",
+    "흑백 기본"
+  ],
+  "dataShape": "{kicker, title, note, xLabel, yLabel, rows: [{r, col, row, m, v}] 칸 4개}",
+  "useWhen": "같은 지표를 여러 묶음에서 따로 보되 축은 같게 둘 때",
+  "avoid": "묶음이 9개를 넘어 칸이 너무 작아질 때",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": "Observable Plot 기본 예제 꼴"
+  },
+  "license": "MIT",
+  "credits": [
+    {
+      "title": "Observable Plot 0.6.19",
+      "url": "https://github.com/observablehq/plot",
+      "license": "ISC"
+    }
+  ],
+  "track": "base",
+  "engine": "plot",
+  "themes": []
+}

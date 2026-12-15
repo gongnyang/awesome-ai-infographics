@@ -1,0 +1,36 @@
+{
+  "slug": "segmented-share-bar",
+  "family": "chart",
+  "kind": "비율 막대(한 줄)",
+  "ko": "한 줄 비율 막대",
+  "en": "Single segmented share bar with one raised segment",
+  "oneLiner": "전체를 판 폭 막대 하나로 놓고 몫대로 칸을 나눈 뒤, 결론 칸 하나만 위아래로 솟게 키워 강조 면으로 칠하고 그 안에 몫과 분모를 넣는 한 줄 비율 막대",
+  "answers": [
+    "구성"
+  ],
+  "expression": [
+    "직접 라벨",
+    "한 곳 강조",
+    "범례 없음"
+  ],
+  "dataShape": "{kicker, title, titleEm, note, unit, focus, sub, rows: [{label, value}]} 1-6행, 값은 0 이상(음수 행은 뺌). 칸은 행 순서대로. focus는 이름|0부터 번호, 없으면 최댓값. sub: 강조 숫자 위 근거 글(없으면 실제 값과 전체 합계)",
+  "useWhen": "전체 하나를 2-6갈래로 나눈 몫 가운데 한 갈래가 결론일 때, 덱 한 장에 가로로 길게 놓을 때",
+  "avoid": "갈래가 7개 이상이거나 몫이 비슷해 크기 순위가 결론일 때, 두 시점의 구성을 견줄 때",
+  "motion": "등장",
+  "motionRef": [
+    "bar-grow"
+  ],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ]
+}

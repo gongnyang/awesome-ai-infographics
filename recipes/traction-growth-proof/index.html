@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>성장 추이와 근거 지표 · traction-growth-proof</title>
+<style>
+  :root {
+    --bg: #010102;
+    --ink: #F7F8F8;
+    --muted: #8A8F98;
+    --accent: #828FFF;
+    --line: 1px;
+    --font: "Pretendard", "Pretendard Variable", system-ui, sans-serif;
+    --pad: 48px;
+    --gap: 24px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; overflow: hidden; background: var(--bg); }
+  body { font-family: var(--font); color: var(--ink); -webkit-font-smoothing: antialiased; }
+
+  /* stage: 1280x720 무대, 창에 비율 유지로 맞춤 */
+  .stage {
+    position: absolute; left: 50%; top: 50%;
+    width: 1280px; height: 720px;
+    transform: translate(-50%, -50%); transform-origin: 50% 50%;
+    background: var(--bg);
+  }
+
+  /* layout: layouts/hero-top-three-below 의 grid 정의 그대로 */
+  .stage {
+    display: grid; padding: var(--pad); gap: var(--gap);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: 56px minmax(0, 2fr) minmax(0, 1fr) 20px;
+    grid-template-areas:
+      "title title title"
+      "hero hero hero"
+      "support-1 support-2 support-3"
+      "foot foot foot";
+  }
+  [data-slot] { min-width: 0; min-height: 0; }
+  [data-slot="title"] { grid-area: title; }
+  [data-slot="hero"] { grid-area: hero; }
+  [data-slot="support-1"] { grid-area: support-1; }
+  [data-slot="support-2"] { grid-area: support-2; }
+  [data-slot="support-3"] { grid-area: support-3; }
+  [data-slot="foot"] { grid-area: foot; }
+
+  /* recipe: 칸 안 내용 */
+  [data-slot="title"] { display: flex; align-items: flex-end; }
+  [data-slot="title"] h1 { font-size: 32px; font-weight: 600; line-height: 1.25; letter-spacing: -0.02em; word-break: keep-all; white-space: nowrap; color: #8A8F98; }
+  [data-slot="title"] h1 em { font-style: normal; font-weight: 600; color: var(--ink); }
+  [data-slot="foot"] { display: flex; align-items: center; }
+  [data-slot="foot"] p { font-size: 14px; line-height: 20px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .frame { display: flex; flex-direction: column; gap: 6px; }
+  .frame .cap { flex: none; font-size: 14px; line-height: 18px; font-weight: 600; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .frame iframe { display: block; flex: 1 1 auto; min-height: 0; width: 100%; height: 100%; border: 0; border-radius: 8px; background: var(--bg); }
+
+</style>
+</head>
+<body>
+<main class="stage" data-layout="hero-top-three-below" data-recipe="traction-growth-proof">
+  <div data-slot="title"><h1>월 반복 매출이 1년 새 네 배가 되고 <em>성장 대부분은 팀 요금제에서 나옴</em></h1></div>
+  <div data-slot="hero" class="frame"><p class="cap">요금제별 월 반복 매출, 2025년 12월-2026년 11월. 강조 층은 팀 요금제</p><iframe data-piece="area-stacked-total" title="요금제별 월 반복 매출" loading="lazy"></iframe></div>
+  <div data-slot="support-1" class="frame"><p class="cap">순매출 유지율</p><iframe data-piece="sparkline-strip" title="순매출 유지율 추이" loading="lazy"></iframe></div>
+  <div data-slot="support-2" class="frame"><p class="cap">무료 체험 뒤 유료 전환율</p><iframe data-piece="sparkline-strip" title="유료 전환율 추이" loading="lazy"></iframe></div>
+  <div data-slot="support-3" class="frame"><p class="cap">월 이탈률(계정 기준)</p><iframe data-piece="sparkline-strip" title="월 이탈률 추이" loading="lazy"></iframe></div>
+  <div data-slot="foot"><p>단위: 백만 원(월 반복 매출), %(아래 세 지표). 가상 학원 출결·수납 관리 서비스 예시 데이터(지어낸 수치).</p></div>
+</main>
+<script type="application/json" id="data">
+{
+  "theme": "glow",
+  "tokens": {},
+  "slots": {
+    "hero": {
+      "piece": "area-stacked-total",
+      "data": {
+        "unit": "백만 원",
+        "focus": "팀 요금제",
+        "totalText": "월 반복 매출 합계",
+        "series": [
+          "기본 요금제",
+          "팀 요금제",
+          "지점 묶음"
+        ],
+        "rows": [
+          {
+            "label": "25.12",
+            "values": [
+              12,
+              6,
+              2
+            ]
+          },
+          {
+            "label": "26.1",
+            "values": [
+              12,
+              8,
+              2
+            ]
+          },
+          {
+            "label": "26.2",
+            "values": [
+              13,
+              11,
+              3
+            ]
+          },
+          {
+            "label": "26.3",
+            "values": [
+              13,
+              15,
+              3
+            ]
+          },
+          {
+            "label": "26.4",
+            "values": [
+              13,
+              19,
+              4
+            ]
+          },
+          {
+            "label": "26.5",
+            "values": [
+              14,
+              24,
+              4
+            ]
+          },
+          {
+            "label": "26.6",
+            "values": [
+              14,
+              29,
+              5
+            ]
+          },
+          {
+            "label": "26.7",
+            "values": [
+              14,
+              34,
+              5
+            ]
+          },
+          {
+            "label": "26.8",
+            "values": [
+              15,
+              40,
+              6
+            ]
+          },
+          {
+            "label": "26.9",
+            "values": [
+              15,
+              46,
+              6
+            ]
+          },
+          {
+            "label": "26.10",
+            "values": [
+              15,
+              52,
+              7
+            ]
+          },
+          {
+            "label": "26.11",
+            "values": [
+              16,
+              60,
+              8
+            ]
+          }
+        ]
+      }
+    },
+    "support-1": {
+      "piece": "sparkline-strip",
+      "data": {
+        "unit": "%",
+        "format": "percent",
+        "endLabel": "11월",
+        "deltaText": "1년 전 104%",
+        "tokens": {
+          "--mark-focus": "#3A3F48",
+          "--accent": "#9AA0AA",
+          "--focus-1": "#2A2E35",
+          "--focus-2": "#30343C",
+          "--focus-3": "#363B44",
+          "--focus-4": "#3C414B",
+          "--focus-5": "#424752",
+          "--focus-shadow": "none"
+        },
+        "rows": [
+          {
+            "label": "25.12",
+            "value": 104
+          },
+          {
+            "label": "26.1",
+            "value": 105
+          },
+          {
+            "label": "26.2",
+            "value": 107
+          },
+          {
+            "label": "26.3",
+            "value": 108
+          },
+          {
+            "label": "26.4",
+            "value": 110
+          },
+          {
+            "label": "26.5",
+            "value": 111
+          },
+          {
+            "label": "26.6",
+            "value": 113
+          },
+          {
+            "label": "26.7",
+            "value": 114
+          },
+          {
+            "label": "26.8",
+            "value": 116
+          },
+          {
+            "label": "26.9",
+            "value": 117
+          },
+          {
+            "label": "26.10",
+            "value": 118
+          },
+          {
+            "label": "26.11",
+            "value": 121
+          }
+        ]
+      }
+    },
+    "support-2": {
+      "piece": "sparkline-strip",
+      "data": {
+        "unit": "%",
+        "format": "percent",
+        "endLabel": "11월",
+        "deltaText": "1년 전 9%",
+        "tokens": {
+          "--mark-focus": "#3A3F48",
+          "--accent": "#9AA0AA",
+          "--focus-1": "#2A2E35",
+          "--focus-2": "#30343C",
+          "--focus-3": "#363B44",
+          "--focus-4": "#3C414B",
+          "--focus-5": "#424752",
+          "--focus-shadow": "none"
+        },
+        "rows": [
+          {
+            "label": "25.12",
+            "value": 9
+          },
+          {
+            "label": "26.1",
+            "value": 10
+          },
+          {
+            "label": "26.2",
+            "value": 10
+          },
+          {
+            "label": "26.3",
+            "value": 11
+          },
+          {
+            "label": "26.4",
+            "value": 12
+          },
+          {
+            "label": "26.5",
+            "value": 12
+          },
+          {
+            "label": "26.6",
+            "value": 13
+          },
+          {
+            "label": "26.7",
+            "value": 14
+          },
+          {
+            "label": "26.8",
+            "value": 14
+          },
+          {
+            "label": "26.9",
+            "value": 15
+          },
+          {
+            "label": "26.10",
+            "value": 16
+          },
+          {
+            "label": "26.11",
+            "value": 17
+          }
+        ]
+      }
+    },
+    "support-3": {
+      "piece": "sparkline-strip",
+      "data": {
+        "unit": "%",
+        "format": "percent",
+        "endLabel": "11월",
+        "deltaText": "1년 전 3.8%",
+        "tokens": {
+          "--mark-focus": "#3A3F48",
+          "--accent": "#9AA0AA",
+          "--focus-1": "#2A2E35",
+          "--focus-2": "#30343C",
+          "--focus-3": "#363B44",
+          "--focus-4": "#3C414B",
+          "--focus-5": "#424752",
+          "--focus-shadow": "none"
+        },
+        "rows": [
+          {
+            "label": "25.12",
+            "value": 3.8
+          },
+          {
+            "label": "26.1",
+            "value": 3.6
+          },
+          {
+            "label": "26.2",
+            "value": 3.5
+          },
+          {
+            "label": "26.3",
+            "value": 3.3
+          },
+          {
+            "label": "26.4",
+            "value": 3.1
+          },
+          {
+            "label": "26.5",
+            "value": 3.0
+          },
+          {
+            "label": "26.6",
+            "value": 2.8
+          },
+          {
+            "label": "26.7",
+            "value": 2.6
+          },
+          {
+            "label": "26.8",
+            "value": 2.5
+          },
+          {
+            "label": "26.9",
+            "value": 2.3
+          },
+          {
+            "label": "26.10",
+            "value": 2.2
+          },
+          {
+            "label": "26.11",
+            "value": 2.1
+          }
+        ]
+      }
+    }
+  }
+}
+</script>
+<script>
+  (() => {
+    // 칸마다 조각 주소를 데이터 블록에서 만듦: embed + bare + static + theme + #data=<JSON>. 장의 tokens를 모든 조각에 같이 넘기고, 칸 data.tokens가 있으면 그 칸만 덮음
+    let cfg = { slots: {} };
+    try { cfg = JSON.parse(document.getElementById('data').textContent); } catch (e) { /* 빈 칸으로 둠 */ }
+    document.querySelectorAll('[data-slot] iframe[data-piece]').forEach((f) => {
+      const slot = f.closest('[data-slot]').getAttribute('data-slot');
+      const s = cfg.slots[slot];
+      if (!s) return;
+      const q = 'embed=1&bare=1&static=1' + (cfg.theme ? '&theme=' + encodeURIComponent(cfg.theme) : '');
+      const tokens = Object.assign({}, cfg.tokens || {}, (s.data && s.data.tokens) || {});
+      const body = Object.assign({}, s.data, { tokens });
+      f.src = '../../pieces/' + s.piece + '/index.html?' + q + '#data=' + encodeURIComponent(JSON.stringify(body));
+    });
+    // 무대 1280x720을 창에 맞춰 비율 유지로 늘림
+    const stage = document.querySelector('.stage');
+    function fit() {
+      const k = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+      stage.style.transform = 'translate(-50%, -50%) scale(' + k + ')';
+    }
+    window.addEventListener('resize', fit);
+    fit();
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+{
+  "slug": "locator-minimap-grid",
+  "family": "infographic",
+  "kind": "locator minimap",
+  "ko": "위치 표시 미니맵",
+  "en": "Role locator minimap",
+  "oneLiner": "작은 직무 지도에서 선택한 위치와 해당 직무의 역할을 함께 보여 줌",
+  "answers": [
+    "공간",
+    "위계"
+  ],
+  "expression": [
+    "위치 확대",
+    "직접 라벨"
+  ],
+  "dataShape": "{rows:직무명 6–12개, active:선택 인덱스, group, detail, mapLabel, focusLabel}",
+  "useWhen": "전체 직무 중 설명할 위치를 짚을 때",
+  "avoid": "직무별 실적을 비교할 때",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "question": "공간/위계",
+  "shape": "matrix",
+  "focus_device": "켜진 칸",
+  "track": "deck",
+  "themes": []
+}

@@ -1,0 +1,40 @@
+{
+  "slug": "ecdf-cumulative",
+  "family": "chart",
+  "kind": "누적 분포 곡선",
+  "ko": "누적 몫 곡선",
+  "en": "Empirical cumulative distribution with the area up to a target share accented",
+  "oneLiner": "값마다 그 값 안에 든 몫을 계단 곡선으로 쌓고 기준 몫(90% 등) 선을 가로로 그음. 곡선이 그 선을 지나는 지점까지의 곡선 아래를 강조 면으로 칠하고 그 높이에서 오른쪽으로 펼친 꼬리표 안에 지나는 지점의 값을 넣고, 지나간 뒤 꼬리는 옅은 면에 남은 건수와 가장 늦은 값을 적는 누적 분포 곡선",
+  "question": [
+    "분포"
+  ],
+  "shape": "sample",
+  "answers": [
+    "분포"
+  ],
+  "expression": [
+    "기준선",
+    "주석"
+  ],
+  "dataShape": "{kicker, title, titleEm, note, unit(값 단위), target(기준 몫 0-1 또는 1-100, 기본 0.9), targetText(기준 이름, focusLabel이 없을 때 'targetText까지'로 씀), focusLabel(숫자 옆 이름, 없으면 'n%까지'), countUnit(건수 단위, 기본 '건'), scale('linear' 기본 | 'sqrt', 음수 값이 있으면 linear), tailText(꼬리 글, 없으면 '남은 n건, 가장 늦은 건 m'), rows: [{value, count(없으면 1)}] 2-400행(401행부터 잘림). 같은 value는 합침. 표본 값을 하나씩 넣어도 되고 값별 건수로 넣어도 됨}",
+  "useWhen": "소요 시간·크기 같은 값의 분포에서 기준 몫(90%, 95%)이 어디서 채워지는지가 결론일 때. 서비스 수준 약속, 조치 기한, 응답 시간 백분위",
+  "avoid": "처음 보는 청중에게 꼬리 몫을 보일 때는 histogram-threshold-tail, 그룹 여럿의 분포 모양을 비교할 때는 ridgeline-groups, 표본이 10개 미만일 때",
+  "motion": "등장",
+  "motionRef": [
+    "bar-grow",
+    "line-draw"
+  ],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ]
+}

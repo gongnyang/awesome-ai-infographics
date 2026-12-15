@@ -1,0 +1,33 @@
+{
+  "slug": "decision-diamond-flow",
+  "family": "infographic",
+  "kind": "decision flowchart",
+  "ko": "조건 분기 흐름",
+  "en": "Decision diamonds",
+  "oneLiner": "질문의 답을 따라 업무 자동화의 다음 조치를 찾음",
+  "answers": [
+    "과정·구조",
+    "개념 비교"
+  ],
+  "expression": [
+    "판단 마름모",
+    "예·아니오 분기",
+    "강조 결과 노드"
+  ],
+  "dataShape": "{title,titleAccent,kicker,note,questions:[[윗줄,아랫줄]] 2–4개,otherwise:[부정 결과],yes,no,recommendation,detail}",
+  "useWhen": "조건을 순서대로 확인해 실행안을 정할 때",
+  "avoid": "각 조건을 독립적으로 점수화할 때",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "question": "과정·구조/개념 비교",
+  "shape": "tree",
+  "focus_device": "강조 결과 노드",
+  "track": "deck",
+  "themes": []
+}

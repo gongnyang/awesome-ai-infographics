@@ -1,0 +1,35 @@
+{
+  "slug": "floor-zone-map",
+  "family": "chart",
+  "kind": "타일 격자 지도",
+  "ko": "건물·창고 구역 배치 칸",
+  "en": "Floor zone map: building or warehouse zones laid out from data, darkest zone highlighted",
+  "oneLiner": "건물·창고 평면의 구역 자리(x y w h)를 데이터로 받아 칸을 깔고 통로는 틈으로 남긴 뒤, 값이 많을수록 진하게 칠하고 가장 많은 구역은 강조 면으로 칠해 그 안에 이름과 값을 넣는 구역 배치 칸. 출입구 자리를 아래 변에 표시",
+  "question": "공간",
+  "shape": "geo",
+  "answers": [
+    "공간"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "직접 라벨"
+  ],
+  "dataShape": "{kicker, title, titleEm, note, unit, format, focus: 강조 구역 label(없으면 가장 큰 값), door: {x: 평면 아래 변 위치(격자 단위), label}, sub: 강조 칸 딸린 글, rows: [{label, value(0 이상), x, y, w, h: 평면 격자 단위 자리}]} 구역 2-40",
+  "useWhen": "행정구역이 아니라 건물·창고·매장 안 구역에서 양이 어디에 몰렸는지가 결론일 때(출입구와의 거리 포함)",
+  "avoid": "구역 모양이 사각형으로 안 줄어들 때, 구역끼리 값을 정밀하게 견줘야 할 때(bar-single-accent), 시간 흐름이 결론일 때",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "slug": "architecture-components",
+  "family": "diagram",
+  "kind": "구조도(블록·아키텍처·C4)",
+  "ko": "구성 요소 상자와 연결",
+  "en": "Component diagram with the most-called component enlarged into the focus",
+  "oneLiner": "시스템 구성 요소를 상자로, 호출을 선으로 잇는 구조도. 연결이 모이는 상자 하나를 판 높이 절반이 넘는 강조 면으로 세워 그 안에 들어오는 호출 합을 넣고, 부르는 쪽은 왼쪽 열·불리는 쪽은 오른쪽 열에 층으로 놓음. 상자 높이는 드나드는 호출 합, 선 굵기와 선 위 숫자는 호출 수, DB는 원통",
+  "question": "과정·구조,연결",
+  "shape": "blocks",
+  "answers": ["과정·구조", "연결"],
+  "expression": ["한 곳 강조", "직접 라벨"],
+  "dataShape": "{kicker, title, titleEm, note, unit, focus: 모이는 상자 label(선택), rows: [{label, role}], links: [{from, to, value}]} 상자 1-12개(5-15 권장 범위 안에서 12까지), 연결 1-24개. from·to는 rows의 label, value는 0 이상 호출 수. role이 DB면 원통. focus가 없으면 들어오는 호출 합이 가장 큰 상자. 어느 쪽으로도 닿지 않는 상자는 가장 왼쪽 열",
+  "useWhen": "여러 구성 요소 가운데 호출·의존이 한 곳으로 몰린다는 것이 결론일 때(병목, 단일 장애점)",
+  "avoid": "층 구분 자체가 결론이면 layered-architecture, 사람·조직 관계는 network-hub·network-clusters, 상자 13개 이상",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": { "type": "original", "from": "" },
+  "license": "MIT",
+  "credits": []
+}

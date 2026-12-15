@@ -1,0 +1,20 @@
+{
+  "slug": "calibration-curve",
+  "family": "chart",
+  "kind": "보정 곡선(calibration curve)",
+  "ko": "보정 곡선, 대각선에서 가장 먼 구간 강조",
+  "en": "Calibration curve of mean predicted probability versus fraction of positives per bin with the perfect diagonal dashed, paired with per-bin gap lollipops where the farthest bin gets a slim focus stem ending in a number plinth",
+  "oneLiner": "왼쪽 판은 예측 확률 구간마다 구간 안 예측 평균과 실제 양성 비율을 찍어 이은 보정 곡선, 예측과 실제가 같은 대각선(점선), 곡선과 대각선 사이 옅은 면. 구간마다 점에서 대각선까지 가는 세로선, 대각선에서 가장 먼 구간은 그 세로선만 그라디언트 강조선. 오른쪽 판은 구간마다 실제 − 예측을 0에서 뻗는 가는 선과 끝 마디(롤리팝)로 놓고 가장 먼 구간은 가는 강조 줄기 끝에 붙은 받침 면 안에 차이(%p), 이름에 구간, 딸린 글에 실제 비율을 넣는 모형 진단 차트. 좁은 판은 오른쪽 막대만",
+  "question": "관계,편차",
+  "shape": "xy",
+  "answers": ["관계", "편차"],
+  "expression": ["한 곳 강조", "기준선", "표식 안 숫자", "한글 풀이 + 영어 꼬리표", "선 그리기 등장", "두 판 나란히"],
+  "dataShape": "{kicker, title, titleEm, note, curveName(왼쪽 판 이름, 기본 '보정 곡선'), curveTag(그 영어 꼬리표), gapName(오른쪽 판 이름, 기본 '구간별 차이'), gapTag(그 꼬리표), xLabel(가로 축 이름), xTag(가로 축 영어 꼬리표), yLabel(세로 축 이름), yTag(세로 축 영어 꼬리표), diagText(대각선 이름, 빈 글이면 숨김), binText(숫자 위 이름 앞말, 기본 '예측'), actualText(딸린 글 앞말, 기본 '실제 비율'), nLabel(표본 수 뒤 단위), focus(강조 구간 0부터 번호, 예측 평균 작은 순. 없으면 대각선에서 가장 먼 구간), rows: [{pred: 구간 예측 평균 0-1, actual: 실제 양성 비율 0-1, n: 구간 표본 수(선택)}] 1-20구간(21구간부터 잘림). 0-1 밖 값은 뺌",
+  "useWhen": "분류 모델이 낸 확률을 그대로 믿어도 되는지, 어느 확률대에서 실제보다 높게(과신) 또는 낮게 보는지 머신러닝을 배우는 사람이나 보고 받는 사람에게 보일 때",
+  "avoid": "기준점을 바꿀 때 잡는 비율과 잘못 거는 비율의 맞바뀜이 결론이면 roc-pr-curves, 한 기준점의 칸별 건수가 결론이면 confusion-matrix-counts, 모델 여러 개의 곡선을 겹쳐 비교할 때",
+  "motion": "등장",
+  "motionRef": ["line-draw"],
+  "origin": { "type": "original", "from": "" },
+  "license": "MIT",
+  "credits": []
+}

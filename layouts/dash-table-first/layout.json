@@ -1,0 +1,19 @@
+{
+  "slug": "dash-table-first",
+  "ko": "대시보드 표 우선 판",
+  "en": "Dashboard table-first with detail of the picked row",
+  "oneLiner": "제목 아래 전폭 필터 줄, 왼쪽 넓은 표(주인공), 오른쪽에 표에서 고른 줄 1개의 상세 그림 2칸을 둔 대시보드 배치. 필터 줄 끝 칩이 고른 줄을 밝힘.",
+  "slots": [
+    { "name": "title", "role": "글", "area": "1행 전폭", "ratio": "1240:52", "holds": "작은 머리 1줄 + 결론 문장 1줄", "pieces": [] },
+    { "name": "filter", "role": "글", "area": "2행 전폭", "ratio": "1240:34", "holds": "왼쪽 필터 칩 3-4개(기간, 범위, 구분, 정렬), 오른쪽 끝 고른 줄 칩 1개", "pieces": [] },
+    { "name": "table", "role": "주인공", "area": "3-4행, 왼쪽 단", "ratio": "808:540", "holds": "항목 6-10줄 표. 줄마다 기간 흐름과 마지막 값, 고른 줄만 강조", "pieces": ["spark-table-metrics", "heatmap-category-matrix"] },
+    { "name": "detail-1", "role": "보조", "area": "3행, 오른쪽 단", "ratio": "420:264", "holds": "고른 줄의 긴 추이(올해와 작년)", "pieces": ["line-yoy-overlay", "bar-columns-period", "line-annotated-event"] },
+    { "name": "detail-2", "role": "보조", "area": "4행, 오른쪽 단", "ratio": "420:264", "holds": "고른 줄의 원인·사유 순위나 구성", "pieces": ["bar-ranked-top-n", "pareto-cumulative", "funnel-stage-bars"] },
+    { "name": "foot", "role": "글", "area": "5행 전폭", "ratio": "1240:16", "holds": "지표 정의, 목표, 집계 기준 각주 1줄", "pieces": [] }
+  ],
+  "useWhen": "호텔·매장·상품처럼 항목 6-10개를 한 표로 훑고, 표에서 목표를 벗어난 한 줄을 골라 그 줄의 추이와 원인을 옆에서 바로 볼 때 고름. 주인공은 표.",
+  "avoid": "항목이 5개 이하이면 표가 비므로 dash-kpi-rail-left를 씀. 지표 여러 개를 큰 숫자로 먼저 보여야 하면 dash-kpi-three-cols-table을 씀. 상세 단은 420px 아래로 줄이지 않음(조각 이름표가 빠짐).",
+  "slides": ["detail-table", "main-trend", "cause"],
+  "routes": ["dashboard"],
+  "fitsFamilies": ["chart"]
+}

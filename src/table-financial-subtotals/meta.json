@@ -1,0 +1,18 @@
+{
+  "slug": "table-financial-subtotals",
+  "family": "chart",
+  "kind": "재무제표형 표(소계·합계)",
+  "ko": "계정 × 예산 · 실적 · 차이 표",
+  "en": "Financial statement table with subtotals and budget variance",
+  "oneLiner": "계정은 2단 들여쓰기로 구분하고 예산과 실적 옆에 차이와 차이율을 적는다. 음수는 괄호로, 불리한 차이는 붉은 글씨로 표시한다. 소계와 합계 위에는 가로선과 여백을 두고, 합계의 차이율은 크게 표시한다.",
+  "answers": ["편차", "구성"],
+  "expression": ["한 곳 강조", "직접 라벨"],
+  "dataShape": "{kicker, title, titleEm, note, unit, digits(소수 자릿수, 없으면 값이 모두 정수면 0·아니면 1, 자릿수는 채워 씀), negative: paren(기본, 괄호) | minus, headers: [계정 열, 이어지는 열](선택), cols: ['budget','actual','diff','pct'] 가운데 보일 열과 순서(선택, 2-4개), focus: 강조 줄 계정 이름 또는 번호(없으면 마지막 합계 줄 → 마지막 소계 줄 → 끝 줄, 'none'이면 강조 없음), focusCol: 강조 칸 열(기본 pct), focusMode: cell(기본) | row, rows: [{account, budget, actual, level: 0|1|2(item만), kind: item|subtotal|total, better: up|down}] 1-12줄(받는 범위 4-12)}. 차이 = actual − budget, 차이율 = 차이 ÷ |budget| × 100. better down(비용 계정)이면 늘어난 쪽이 불리한 차이. 괄호 음수는 닫는 괄호를 끝선 밖으로 내어 자릿수를 맞춤. 강조 칸 큰 숫자는 괄호 대신 −. 좁은 칸은 줄을 빼지 않고 글자·줄 높이를 줄임(화면 11.5px 하한). 소계·합계가 없으면 한 줄 건너 옅은 띠. 12줄을 넘으면 앞 12줄과 「외 n개」",
+  "useWhen": "손익·예산 집행처럼 계정이 소계·합계로 묶이는 표에서 합계(또는 한 계정)의 예산 대비 차이가 결론일 때. 재무 판, 실적 보고",
+  "avoid": "계정 묶음이 없는 일반 비교(table-base-numeric), 두 기간 증감이 결론일 때(table-delta-arrows), 12줄을 넘는 전체 재무제표",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": { "type": "original", "from": "" },
+  "license": "MIT",
+  "credits": []
+}

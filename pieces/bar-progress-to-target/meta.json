@@ -1,0 +1,43 @@
+{
+  "slug": "bar-progress-to-target",
+  "family": "chart",
+  "kind": "막대(세로·가로)",
+  "ko": "100% 목표선까지 달성률 막대",
+  "en": "Progress-to-target bar with the widest gap",
+  "oneLiner": "항목별 달성률을 정렬한 가는 캡슐 막대에 점선 목표선을 세우고, 가장 못 미친 항목만 한 줄 두께의 강조 캡슐로 키워 그 안에 달성률, 캡슐 끝에서 목표선까지 남은 틈은 점선 테 캡슐 안에 모자란 %p를 넣는 막대 차트",
+  "question": [
+    "편차",
+    "비교"
+  ],
+  "shape": "category-value",
+  "answers": [
+    "편차",
+    "비교"
+  ],
+  "expression": [
+    "목표선",
+    "정렬",
+    "한 곳 강조",
+    "직접 라벨"
+  ],
+  "dataShape": "{kicker, title, titleEm, note, target, targetText, sub, focus, max, digits, rows: [{label, value(%)}]} 1-15행(6-15행 권장, 16행부터 잘림). 값 큰 순으로 정렬해 그림. target: 목표 %(없으면 100). focus는 이름|0부터 번호(정렬 뒤), 없으면 가장 낮은 막대. sub: 달성률 위 근거 글. targetText: 틈 안 숫자 위 글(기본 '목표까지'). digits: 달성률·모자란 %p 소수 자리 수(기본 0)",
+  "useWhen": "같은 단위 %로 여러 항목이 한 목표에 얼마나 닿았는지 보이고 가장 못 미친 한 곳과 그 모자람이 결론일 때",
+  "avoid": "원값·구간까지 보여야 하면 bullet-target-progress, 평균이 기준이면 bar-reference-average, 단위가 섞였을 때",
+  "motion": "등장",
+  "motionRef": [
+    "bar-grow"
+  ],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ]
+}

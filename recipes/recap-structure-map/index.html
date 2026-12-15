@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>정리 구조도 · recap-structure-map</title>
+<style>
+  :root {
+    --bg: #F6F9FC;
+    --ink: #0A2540;
+    --muted: #5E6E84;
+    --accent: #111111;
+    --accent-2: #111111;
+    --line: 1px;
+    --font: "Pretendard", "Pretendard Variable", system-ui, sans-serif;
+    --pad: 48px;
+    --gap: 24px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; overflow: hidden; background: var(--bg); }
+  body { font-family: var(--font); color: var(--ink); -webkit-font-smoothing: antialiased; }
+
+  /* stage: 1280x720 무대, 창에 비율 유지로 맞춤 */
+  .stage {
+    position: absolute; left: 50%; top: 50%;
+    width: 1280px; height: 720px;
+    transform: translate(-50%, -50%); transform-origin: 50% 50%;
+    background: var(--bg);
+  }
+
+  /* layout: layouts/hero-left-stack-right 의 grid 정의 그대로 */
+  .stage {
+    display: grid; padding: var(--pad); gap: var(--gap);
+    grid-template-columns: 700px minmax(0, 1fr);
+    grid-template-rows: 56px 150px minmax(0, 1fr) 20px;
+    grid-template-areas:
+      "title title"
+      "hero note"
+      "hero support"
+      "foot foot";
+  }
+  [data-slot] { min-width: 0; min-height: 0; }
+  [data-slot="title"] { grid-area: title; }
+  [data-slot="hero"] { grid-area: hero; }
+  [data-slot="note"] { grid-area: note; }
+  [data-slot="support"] { grid-area: support; }
+  [data-slot="foot"] { grid-area: foot; }
+
+  /* recipe: 칸 안 내용 */
+  [data-slot="title"] { display: flex; align-items: flex-end; }
+  [data-slot="title"] h1 { font-size: 32px; font-weight: 700; line-height: 1.25; letter-spacing: -0.02em; word-break: keep-all; }
+  [data-slot="foot"] { display: flex; align-items: center; }
+  [data-slot="foot"] p { font-size: 14px; line-height: 20px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .frame { display: flex; flex-direction: column; gap: 6px; }
+  .frame .cap { flex: none; font-size: 15px; line-height: 18px; font-weight: 600; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .frame iframe { display: block; flex: 1 1 auto; min-height: 0; width: 100%; height: 100%; border: 0; border-radius: 8px; background: var(--bg); }
+  .note { display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: 0 4px; }
+  .note .note-head { font-size: 14px; font-weight: 700; letter-spacing: 0.04em; color: var(--accent); }
+  .note .lead { font-size: 22px; line-height: 1.42; font-weight: 700; letter-spacing: -0.015em; word-break: keep-all; }
+  .note ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .note li { display: grid; grid-template-columns: 10px minmax(0, 1fr); gap: 12px; align-items: baseline; font-size: 17px; line-height: 1.42; word-break: keep-all; color: color-mix(in srgb, var(--ink) 88%, var(--bg)); }
+  .note li::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); transform: translateY(-2px); }
+  .note li b { font-weight: 700; color: var(--ink); }
+  .band { display: flex; align-items: center; gap: 28px; padding: 0 32px; border-radius: 12px; background: color-mix(in srgb, var(--accent) 9%, var(--bg)); }
+  .band .band-head { flex: none; font-size: 16px; font-weight: 700; color: var(--accent); letter-spacing: 0.02em; }
+  .band .q { font-size: 30px; line-height: 1.25; font-weight: 800; letter-spacing: -0.025em; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+</style>
+</head>
+<body>
+<main class="stage" data-layout="hero-left-stack-right" data-recipe="recap-structure-map">
+  <div data-slot="title"><h1>3강에서 다룬 주제 가운데 가장 큰 갈래는 업무 자동화</h1></div>
+  <div data-slot="hero" class="frame"><iframe data-piece="mindmap-branches" title="3강 주제 지도" loading="lazy"></iframe></div>
+  <div data-slot="note" class="note"><p class="note-head">다음 시간</p><p class="lead">4강은 업무 자동화 갈래를 직접 만들어 보는 실습으로 이어 감</p></div>
+  <div data-slot="support" class="frame"><p class="cap">전체 과정에서 지금 자리</p><iframe data-piece="rising-path-agenda" title="5회 과정 중 지금 위치" loading="lazy"></iframe></div>
+  <div data-slot="foot"><p>가상 사내 AI 교육 5회 과정. 가지 끝 숫자는 그 가지에서 다룬 주제 수.</p></div>
+</main>
+<script type="application/json" id="data">
+{
+  "theme": "fintech",
+  "tokens": {
+    "--bg": "#F6F9FC",
+    "--ink": "#0A2540",
+    "--muted": "#5E6E84",
+    "--accent": "#111111",
+    "--accent-2": "#111111"
+  },
+  "slots": {
+    "hero": {
+      "piece": "mindmap-branches",
+      "data": {
+        "center": "3강 정리",
+        "unit": "개",
+        "focus": "업무 자동화",
+        "rows": [
+          {
+            "label": "프롬프트 작성",
+            "items": [
+              "역할 정하기",
+              "자료 붙이기",
+              "형식 지정",
+              "예시 주기"
+            ]
+          },
+          {
+            "label": "결과 검증",
+            "items": [
+              "출처 확인",
+              "수치 대조",
+              "반복 실행 비교"
+            ]
+          },
+          {
+            "label": "업무 자동화",
+            "items": [
+              "메일 분류",
+              "회의록 정리",
+              "보고서 초안",
+              "일정 조율",
+              "엑셀 수식"
+            ]
+          },
+          {
+            "label": "보안",
+            "items": [
+              "개인정보 가리기",
+              "사내 자료 범위"
+            ]
+          }
+        ]
+      }
+    },
+    "support": {
+      "piece": "rising-path-agenda",
+      "tokens": {
+        "--accent": "#8C9AB0",
+        "--accent-2": "#8C9AB0"
+      },
+      "data": {
+        "steps": [
+          "1강 기초",
+          "2강 프롬프트",
+          "3강 검증",
+          "4강 실습",
+          "5강 발표"
+        ],
+        "current": 2,
+        "currentLabel": "지금"
+      }
+    }
+  }
+}
+</script>
+<script>
+  (() => {
+    // 칸마다 조각 주소를 데이터 블록에서 만듦: embed + bare + static + theme + #data=<JSON>.
+    // 장의 tokens를 모든 조각에 넘기고, 칸에 tokens가 있으면 그 칸만 덮어써 보조 조각의 강조를 가라앉힘
+    let cfg = { slots: {} };
+    try { cfg = JSON.parse(document.getElementById('data').textContent); } catch (e) { /* 빈 칸으로 둠 */ }
+    document.querySelectorAll('[data-slot] > iframe[data-piece]').forEach((f) => {
+      const slot = f.parentElement.getAttribute('data-slot');
+      const s = cfg.slots[slot];
+      if (!s) return;
+      const q = 'embed=1&bare=1&static=1' + (cfg.theme ? '&theme=' + encodeURIComponent(cfg.theme) : '');
+      const tokens = Object.assign({}, cfg.tokens, s.tokens || {});
+      f.src = '../../pieces/' + s.piece + '/index.html?' + q + '#data=' + encodeURIComponent(JSON.stringify(Object.assign({ tokens }, s.data)));
+    });
+    // 무대 1280x720을 창에 맞춰 비율 유지로 늘림
+    const stage = document.querySelector('.stage');
+    function fit() {
+      const k = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+      stage.style.transform = 'translate(-50%, -50%) scale(' + k + ')';
+    }
+    window.addEventListener('resize', fit);
+    fit();
+  })();
+</script>
+</body>
+</html>

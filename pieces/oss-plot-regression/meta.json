@@ -1,0 +1,36 @@
+{
+  "slug": "oss-plot-regression",
+  "family": "chart",
+  "kind": "회귀선과 신뢰 띠(regression with confidence band)",
+  "ko": "선형 회귀선과 신뢰 띠",
+  "en": "Linear regression with band",
+  "oneLiner": "산점도 위에 직선 회귀선과 95% 신뢰 띠를 겹쳐 두 값이 함께 움직이는 정도를 보이는 그림",
+  "answers": [
+    "관계"
+  ],
+  "expression": [
+    "회귀선(linearRegressionY)",
+    "95% 신뢰 띠",
+    "흑백 기본"
+  ],
+  "dataShape": "{kicker, title, note, xLabel, yLabel, points: [[x, y]] 10개 이상}",
+  "useWhen": "한 값이 늘 때 다른 값이 어느 정도 따라 느는지 보일 때",
+  "avoid": "관계가 곡선이거나 묶음별로 기울기가 다를 때",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": "Observable Plot 기본 예제 꼴"
+  },
+  "license": "MIT",
+  "credits": [
+    {
+      "title": "Observable Plot 0.6.19",
+      "url": "https://github.com/observablehq/plot",
+      "license": "ISC"
+    }
+  ],
+  "track": "base",
+  "engine": "plot",
+  "themes": []
+}

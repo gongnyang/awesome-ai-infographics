@@ -1,0 +1,38 @@
+{
+  "slug": "oss-echarts-line-multi",
+  "family": "chart",
+  "kind": "선",
+  "ko": "여러 선",
+  "en": "Multi-series line",
+  "oneLiner": "여러 계열의 선을 한 축에 겹쳐 흐름을 함께 견주는 기본 선 차트",
+  "answers": [
+    "추이",
+    "비교"
+  ],
+  "expression": [
+    "여러 계열",
+    "회색 단계 계열",
+    "범례",
+    "툴팁"
+  ],
+  "dataShape": "{kicker, title, note, labels: [시점], series: [{name, values: [수]}]} 계열 2-5개",
+  "useWhen": "두세 지표의 흐름을 같은 단위로 견줄 때",
+  "avoid": "계열이 6개를 넘어 선이 엉킬 때",
+  "motion": "등장",
+  "origin": {
+    "type": "original",
+    "from": "Apache ECharts 기본 예제 꼴"
+  },
+  "license": "MIT",
+  "credits": [
+    {
+      "title": "Apache ECharts 6.1.0",
+      "url": "https://github.com/apache/echarts",
+      "license": "Apache-2.0"
+    }
+  ],
+  "track": "base",
+  "engine": "echarts",
+  "themes": [],
+  "motionRef": []
+}

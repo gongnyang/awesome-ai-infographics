@@ -1,0 +1,35 @@
+{
+  "slug": "statement-beside-figure",
+  "ko": "왼쪽 큰 문장 오른쪽 그림",
+  "en": "Statement beside figure",
+  "oneLiner": "위 한 줄에 회사·행사 이름, 왼쪽 좁은 칸에 결론 한 문장을 큰 글자로, 오른쪽 넓은 칸에 그 문장을 받치는 그림 1개를 두는 표지 배치.",
+  "slots": [
+    {
+      "name": "kicker",
+      "role": "글",
+      "ratio": "1184:24"
+    },
+    {
+      "name": "statement",
+      "role": "글",
+      "ratio": "440:556"
+    },
+    {
+      "name": "figure",
+      "role": "주인공",
+      "ratio": "720:556"
+    },
+    {
+      "name": "foot",
+      "role": "글",
+      "ratio": "1184:20"
+    }
+  ],
+  "useWhen": "덱 표지나 장 첫머리에서 결론 문장 하나를 크게 걸고 그 말이 무엇에서 나왔는지 그림 하나로 바로 보일 때 고름.",
+  "avoid": "문장이 4줄을 넘거나 그림 없이 문장만 세우는 표지면 쓰지 않음.",
+  "fitsFamilies": [
+    "chart",
+    "infographic",
+    "scene"
+  ]
+}

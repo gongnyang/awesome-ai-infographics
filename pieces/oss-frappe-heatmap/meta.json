@@ -1,0 +1,37 @@
+{
+  "slug": "oss-frappe-heatmap",
+  "family": "chart",
+  "kind": "캘린더 히트맵",
+  "ko": "Frappe 기본 달력 히트맵",
+  "en": "Frappe Charts calendar heatmap",
+  "oneLiner": "하루를 칸 하나로, 값을 회색 진하기로 칠한 Frappe Charts 기본 달력 히트맵",
+  "answers": [
+    "추이",
+    "분포"
+  ],
+  "expression": [
+    "라이브러리 기본 꼴",
+    "흑백",
+    "달력 칸"
+  ],
+  "dataShape": "{kicker, title, note, type, unit, start(유닉스 초, 첫날), days: [하루 값], narrowDays(좁은 판에서 보일 마지막 날 수)} 30-365일",
+  "useWhen": "날마다 쌓인 횟수의 요일·계절 무늬를 볼 때",
+  "avoid": "하루 값의 정확한 크기를 읽어야 할 때",
+  "motion": "등장",
+  "origin": {
+    "type": "original",
+    "from": "Frappe Charts 기본 예제 꼴"
+  },
+  "license": "MIT",
+  "credits": [
+    {
+      "title": "Frappe Charts 2.3.0",
+      "url": "https://github.com/frappe/charts",
+      "license": "MIT"
+    }
+  ],
+  "track": "base",
+  "engine": "frappe",
+  "themes": [],
+  "motionRef": []
+}

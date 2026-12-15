@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>신입이 경력보다 많은 직군은 고객지원뿐</title>
+<style>
+:root{--bg:#F1F2F4;--ink:#121316;--muted:#5F636C;--accent:#EE3F22;--accent-2:#2448F5;--surface:color-mix(in srgb,var(--ink) 16%,var(--bg));--line:2px;--font:"Pretendard","Pretendard Variable","Noto Sans CJK KR",system-ui,sans-serif}
+*{box-sizing:border-box}html,body{background:var(--bg)}body{margin:0;display:grid;place-items:center;height:100dvh;font-family:var(--font)}
+.stage{width:min(100vw,177.77778dvh);aspect-ratio:16/9} [data-embed] .stage{width:100vw;height:100dvh;aspect-ratio:auto}
+svg{display:block;width:100%;height:100%;font-family:var(--font);letter-spacing:-.04em}
+@media(prefers-reduced-motion:no-preference){html:not([data-static]) .arrive{animation:appear .36s ease-out both;animation-delay:var(--delay)}}
+@keyframes appear{from{opacity:0}to{opacity:1}}
+</style>
+<script data-tokens-override>
+/* #data= 안의 tokens 객체({"--accent":"#..."})를 :root에 덮어씀. 조합·예시가 조각 색을 한 체계로 맞출 때 씀 */
+(function(){function apply(){try{var m=location.hash.match(/(?:^#|&)data=([^&]*)/);if(!m)return;var d=JSON.parse(decodeURIComponent(m[1]));var t=d&&d.tokens;if(!t||typeof t!=="object")return;var s=document.documentElement.style;Object.keys(t).forEach(function(k){if(/^--[a-z0-9-]+$/.test(k))s.setProperty(k,String(t[k]));});}catch(e){}}apply();addEventListener("hashchange",apply);})();
+</script>
+</head><body><main class="stage"><svg role="img"></svg></main>
+<script type="application/json" id="data">
+{
+  "kicker": "사람   /   가상 회사 직군별 신입·경력 인원",
+  "title": "신입이 경력보다 많은 직군은 고객지원뿐",
+  "note": "가상 회사 · 직군 4개 재직 인원 · 신입과 경력의 합이 직군 인원",
+  "rows": [
+    {"label": "개발", "first": 12, "career": 32},
+    {"label": "영업", "first": 10, "career": 20},
+    {"label": "고객지원", "first": 20, "career": 16},
+    {"label": "디자인", "first": 6, "career": 12}
+  ],
+  "focus": "고객지원",
+  "per": 2,
+  "firstLabel": "신입",
+  "careerLabel": "경력",
+  "unit": "명",
+  "key": "사람 하나 = 2명"
+}
+</script>
+<script>
+(() => {
+  const root = document.documentElement;
+  const query = new URLSearchParams(location.search);
+  for (const key of ['embed','bare','static']) root.toggleAttribute('data-'+key, query.get(key)==='1');
+  const svg = document.querySelector('svg');
+  const defaults = JSON.parse(document.querySelector('#data').textContent);
+  const ink='var(--ink)', muted='var(--muted)', accent='var(--accent)', grey='var(--surface)';
+  const tint='color-mix(in srgb,var(--accent) 34%,var(--bg))';
+  function element(tag,attrs,container=svg){
+    const node=document.createElementNS('http://www.w3.org/2000/svg',tag);
+    for(const [key,value] of Object.entries(attrs)) node.setAttribute(key,value);
+    container.append(node);
+    return node;
+  }
+  function label(x,y,value,size,weight=600,color=ink,anchor='start',maxWidth=Infinity,container=svg){
+    const node=element('text',{x,y,'font-size':size,'font-weight':weight,fill:color,'text-anchor':anchor},container);
+    node.textContent=value;
+    if(node.getComputedTextLength()>maxWidth){
+      node.setAttribute('textLength',maxWidth);
+      node.setAttribute('lengthAdjust','spacingAndGlyphs');
+    }
+    return node;
+  }
+  let clipSeq=0;
+  /* 사람 아이콘: (x,y)는 왼쪽 위, iw 폭, ih 높이. part(0-1)는 왼쪽부터 보이는 몫 */
+  function person(x,y,iw,ih,fill,part=1,container=svg){
+    const g=element('g',{},container);
+    if(part<1){
+      const id='pc'+(++clipSeq);
+      const cp=element('clipPath',{id},g);
+      element('rect',{x,y,width:iw*part,height:ih},cp);
+      g.setAttribute('clip-path',`url(#${id})`);
+    }
+    const head=iw*.3, by=y+head*2+iw*.07, sr=iw*.46, br=iw*.14, yb=y+ih;
+    element('circle',{cx:x+iw/2,cy:y+head,r:head,fill},g);
+    element('path',{fill,d:`M${x} ${by+sr} A${sr} ${sr} 0 0 1 ${x+sr} ${by} L${x+iw-sr} ${by} A${sr} ${sr} 0 0 1 ${x+iw} ${by+sr} L${x+iw} ${yb-br} A${br} ${br} 0 0 1 ${x+iw-br} ${yb} L${x+br} ${yb} A${br} ${br} 0 0 1 ${x} ${yb-br} Z`},g);
+    return g;
+  }
+  function draw(){
+    let d=defaults;
+    try { const encoded=location.hash.match(/(?:^#|&)data=([^&]*)/);
+      if(encoded) d={...defaults,...JSON.parse(decodeURIComponent(encoded[1]))};
+    } catch {}
+    const embed=root.hasAttribute('data-embed'), bare=root.hasAttribute('data-bare');
+    const w=embed?Math.min(1280,Math.max(innerWidth,640)):1280;
+    const h=embed?innerHeight*w/innerWidth:720;
+    const narrow=w<900, pad=narrow?26:56;
+    const yStart=bare?pad:(narrow?94:146), bottom=h-(bare?pad:narrow?44:62);
+    const width=w-2*pad;
+    clipSeq=0;
+    svg.replaceChildren(); svg.setAttribute('viewBox',[0,0,w,h].join(' '));
+    svg.setAttribute('aria-label',d.title);
+    document.title=d.title;
+    if(!bare){
+      label(pad,narrow?28:44,d.kicker,narrow?18:16,650,muted,'start',width);
+      label(pad,narrow?72:110,d.title,narrow?32:50,850,ink,'start',width);
+      label(pad,h-(narrow?12:21),d.note,narrow?18:14,500,muted,'start',width);
+    }
+
+    const per=Math.max(1,d.per), rows=d.rows||[];
+    const stacked=w<760;                       // 좁으면 직군 이름을 줄 위로
+    const nameSize=narrow?18:22, numSize=narrow?18:20, totalSize=narrow?20:26;
+    let nameW=0;
+    if(!stacked){
+      for(const r of rows){ const t=label(0,-100,r.label,nameSize,800); nameW=Math.max(nameW,t.getComputedTextLength()); t.remove(); }
+      nameW+=narrow?18:30;
+    }
+    const totalW=narrow?66:96;
+    const gapUnits=.45;                        // 신입 무리와 경력 무리 사이 틈(아이콘 폭 단위)
+    const maxIcons=Math.max(1,...rows.map(r=>Math.ceil(r.first/per)+Math.ceil(r.career/per)));
+    const legendH=narrow?34:44;
+    const figTop=yStart+legendH, rowSpace=(bottom-figTop)/Math.max(1,rows.length);
+    const nameRoom=stacked?nameSize+8:0;
+    const x0=pad+nameW;
+    let pitch=(width-nameW-totalW)/(maxIcons+gapUnits);
+    let iw=pitch*.78, ih=iw*1.9;
+    const ihMax=(rowSpace-nameRoom)*(stacked?.86:.72);
+    if(ih>ihMax){ ih=ihMax; iw=ih/1.9; pitch=Math.min(pitch,iw/.78); }
+
+    /* 범례: 아이콘 시작선에 맞춤 */
+    const ly=yStart+(narrow?4:8), lw=narrow?10:12, lh=lw*1.9, ls=narrow?18:17;
+    let lx=x0;
+    person(lx,ly,lw,lh,accent); lx+=lw+8;
+    lx+=label(lx,ly+lh*.82,d.firstLabel,ls,700,ink).getComputedTextLength()+18;
+    person(lx,ly,lw,lh,grey); lx+=lw+8;
+    lx+=label(lx,ly+lh*.82,d.careerLabel,ls,700,ink).getComputedTextLength()+26;
+    label(lx,ly+lh*.82,d.key,ls,600,muted);
+
+    rows.forEach((r,ri)=>{
+      const isFocus=r.label===d.focus;
+      const band=figTop+ri*rowSpace;
+      const iy=band+nameRoom+(rowSpace-nameRoom-ih)*(stacked?.35:.5);
+      if(stacked) label(pad,band+nameSize,r.label,nameSize,800,isFocus?accent:ink);
+      else label(pad,iy+iw*.67+(ih-iw*.67)*.5+nameSize*.36,r.label,nameSize,800,isFocus?accent:ink,'start',nameW-12);
+      const nFirst=r.first/per, nCareer=r.career/per;
+      const fillOn=isFocus?accent:tint;
+      let x=x0, k=0;
+      for(let i=0;i<Math.ceil(nFirst);i++,k++){
+        const g=person(x+(pitch-iw)/2,iy,iw,ih,fillOn,Math.min(1,nFirst-i));
+        g.classList.add('arrive'); g.style.setProperty('--delay',(ri*.12+k*.02).toFixed(3)+'s');
+        x+=pitch;
+      }
+      const firstEnd=x-(pitch-iw)/2;
+      x+=pitch*gapUnits;
+      for(let i=0;i<Math.ceil(nCareer);i++,k++){
+        const g=person(x+(pitch-iw)/2,iy,iw,ih,grey,Math.min(1,nCareer-i));
+        g.classList.add('arrive'); g.style.setProperty('--delay',(ri*.12+k*.02).toFixed(3)+'s');
+        x+=pitch;
+      }
+      const rowEnd=x-(pitch-iw)/2;
+
+      /* 신입 끝 아이콘 위에 신입 수. 강조 줄은 크게, 아이콘 몸통과 한 덩어리 */
+      if(r.first>0){
+        const size=isFocus?Math.min(ih*.56,narrow?32:50):Math.min(ih*.4,numSize);
+        const bodyMid=iy+iw*.67+(ih-iw*.67)*.5;
+        const t=element('text',{x:firstEnd-iw*.12,y:bodyMid+size*.36,'text-anchor':'end','font-weight':isFocus?900:800,
+          fill:isFocus?'var(--bg)':ink,'font-size':size,'paint-order':'stroke',stroke:fillOn,'stroke-width':isFocus?size*.34:size*.3,'stroke-linejoin':'round'});
+        const a=element('tspan',{},t); a.textContent=String(r.first);
+        const b=element('tspan',{'font-size':size*.6,'font-weight':800,dx:size*.04},t); b.textContent=d.unit;
+      }
+      /* 줄 끝 아이콘 옆 합계 */
+      label(rowEnd+(narrow?8:14),iy+iw*.67+(ih-iw*.67)*.5+(narrow?7:9),(r.first+r.career)+d.unit,isFocus?totalSize:totalSize*.82,isFocus?850:700,isFocus?ink:muted);
+    });
+  }
+  draw();
+  addEventListener('resize',draw); addEventListener('hashchange',draw);
+})();
+</script></body></html>

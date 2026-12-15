@@ -1,0 +1,39 @@
+{
+  "kicker": "센서 판독 용어",
+  "title": "신호가 경계를 반복해서 넘어야 경보가 확정됨",
+  "titleEm": "경보가 확정됨",
+  "note": "가상 센서 판독 용어 자료",
+  "headers": [
+    "용어",
+    "원어",
+    "뜻",
+    "측정 예"
+  ],
+  "focus": "경보 확정",
+  "terms": [
+    {
+      "term": "기준선",
+      "original": "Baseline",
+      "gloss": "평상시 측정값의 중심",
+      "example": "평균 온도 18도"
+    },
+    {
+      "term": "편차",
+      "original": "Deviation",
+      "gloss": "기준선에서 벗어난 크기",
+      "example": "평균보다 4도 높음"
+    },
+    {
+      "term": "임계값",
+      "original": "Threshold",
+      "gloss": "경보 후보를 가르는 경계",
+      "example": "편차 3도 초과"
+    },
+    {
+      "term": "경보 확정",
+      "original": "Confirmation",
+      "gloss": "연속 초과 조건을 채운 상태",
+      "example": "세 번 연속 초과"
+    }
+  ]
+}

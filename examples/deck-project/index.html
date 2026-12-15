@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>통합 데이터 플랫폼 1단계 중간 보고</title>
+<style>
+  /* 색은 kit/themes/fintech.css 값 그대로: 옅은 청회색 바탕 위 흰 판, 남색 글자, 강조는 조각 안 그물 그라디언트 1곳 */
+  :root {
+    --page: #E6EBF2;
+    --bg: #F6F9FC;
+    --panel: #FFFFFF;
+    --ink: #0A2540;
+    --muted: #5E6E84;
+    --label: #425466;
+    --accent: #111111;
+    --panel-shadow: 0 50px 100px -20px rgba(50, 50, 93, .16), 0 30px 60px -30px rgba(0, 0, 0, .16), 0 0 0 1px rgba(10, 37, 64, .05);
+    --font: "Pretendard Variable", "Pretendard", "Noto Sans CJK KR", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--page); }
+  body { font-family: var(--font); color: var(--ink); -webkit-font-smoothing: antialiased; }
+
+  /* 장 1280x720을 세로로 이음. 창 폭에 맞춰 zoom */
+  .deck { width: 1280px; margin: 0 auto; zoom: var(--z, 1); display: flex; flex-direction: column; gap: 28px; padding-bottom: 28px; }
+
+  /* 판 1벌(hero-left-note-right): 머리 = 쪽 머리줄 + 제목 2줄 자리 + 부제, 몸 = 그림 판 812 + 근거 칸 332, 발 = 각주 + 쪽 */
+  .slide {
+    width: 1280px; height: 720px; background: var(--bg); position: relative; overflow: hidden;
+    display: grid; padding: 36px 48px 28px;
+    grid-template-columns: 812px 332px; column-gap: 40px;
+    grid-template-rows: 20px 88px 22px minmax(0, 1fr) 20px;
+    row-gap: 0;
+    grid-template-areas:
+      "run   run"
+      "title title"
+      "sub   sub"
+      "hero  note"
+      "foot  foot";
+  }
+  .run { grid-area: run; display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: var(--muted); white-space: nowrap; }
+  .run b { font-weight: 600; color: var(--label); }
+  .slide h2 {
+    grid-area: title; align-self: end; font-size: 30px; line-height: 1.32; letter-spacing: -0.025em;
+    font-weight: 500; color: var(--muted); word-break: keep-all; overflow-wrap: break-word;
+  }
+  .slide h2 em { font-style: normal; font-weight: 700; color: var(--ink); }
+  .sub { grid-area: sub; align-self: end; font-size: 16px; color: var(--muted); white-space: nowrap; }
+
+  .hero { grid-area: hero; margin-top: 20px; background: var(--panel); border-radius: 8px; box-shadow: var(--panel-shadow); overflow: hidden; min-height: 0; }
+  .hero iframe { display: block; width: 100%; height: 100%; border: 0; background: var(--panel); }
+
+  .note { grid-area: note; margin-top: 20px; display: flex; flex-direction: column; justify-content: flex-start; gap: 30px; padding-top: 8px; min-height: 0; }
+  .note dt { font-size: 14px; font-weight: 600; color: var(--muted); margin-bottom: 8px; }
+  .note dd { font-size: 17px; line-height: 1.55; color: var(--ink); word-break: keep-all; }
+  .note .ask dt { color: var(--accent); }
+  .note .ask dd { font-weight: 600; }
+  .note .meta { margin-top: auto; font-size: 14px; line-height: 1.6; color: var(--muted); }
+
+  .foot { grid-area: foot; display: flex; justify-content: space-between; align-items: end; gap: 24px; font-size: 14px; color: var(--muted); white-space: nowrap; }
+  .foot span:first-child { overflow: hidden; text-overflow: ellipsis; }
+  .foot .page { font-variant-numeric: tabular-nums; color: var(--label); }
+</style>
+</head>
+<body>
+<main class="deck" id="deck" data-example="deck-project"></main>
+
+<!-- 데이터는 이 블록 한 곳. 장마다 조각 #data= 는 아래 스크립트가 여기서 만들어 넘김 -->
+<script type="application/json" id="data">
+{
+  "deck": {
+    "name": "통합 데이터 플랫폼 1단계 중간 보고",
+    "date": "2026-12-11",
+    "dateText": "2026년 12월 11일",
+    "theme": "fintech",
+    "pieceTokens": { "--bg": "#FFFFFF" },
+    "commonFoot": "예시 데이터, 가상 핀테크 회사."
+  },
+  "project": {
+    "start": "2026-09-01",
+    "end": "2027-02-26",
+    "workstreams": [
+      { "label": "계정계 원장 연동", "group": "수집", "start": "2026-09-14", "end": "2027-01-22", "effort": 120, "progress": 34 },
+      { "label": "카드 승인 연동", "group": "수집", "start": "2026-09-07", "end": "2026-11-27", "effort": 60, "progress": 100 },
+      { "label": "앱 로그 수집", "group": "수집", "start": "2026-09-01", "end": "2026-10-30", "effort": 40, "progress": 100 },
+      { "label": "레이크 구축", "group": "저장·가공", "start": "2026-09-01", "end": "2026-12-18", "effort": 70, "progress": 92 },
+      { "label": "통합 고객 마트", "group": "저장·가공", "start": "2026-10-19", "end": "2027-02-05", "effort": 80, "progress": 45 },
+      { "label": "권한·마스킹", "group": "거버넌스", "start": "2026-10-05", "end": "2027-01-15", "effort": 50, "progress": 62 },
+      { "label": "데이터 품질 점검", "group": "거버넌스", "start": "2026-11-16", "end": "2027-02-19", "effort": 40, "progress": 25 },
+      { "label": "경영 대시보드", "group": "활용", "start": "2026-12-07", "end": "2027-02-26", "effort": 40, "progress": 5 }
+    ],
+    "late": "계정계 원장 연동",
+    "weeklyActual": [2, 4, 8, 12, 16, 21, 26, 31, 35, 39, 43, 47, 51, 54, 57],
+    "phases": [
+      { "group": "착수", "label": "요구사항·설계", "start": "2026-09-01", "end": "2026-10-02" },
+      { "group": "구축", "label": "원천 연동", "start": "2026-09-01", "end": "2027-01-22" },
+      { "group": "구축", "label": "저장·가공", "start": "2026-09-01", "end": "2027-02-05" },
+      { "group": "구축", "label": "권한·품질", "start": "2026-10-05", "end": "2027-02-19" },
+      { "group": "구축", "label": "경영 대시보드", "start": "2026-12-07", "end": "2027-02-26" },
+      { "group": "검증", "label": "통합 시험", "start": "2027-01-25", "end": "2027-02-12" },
+      { "group": "검증", "label": "현업 인수 시험", "start": "2027-02-08", "end": "2027-02-19" },
+      { "group": "개통", "label": "개통·안정화", "start": "2027-02-22", "end": "2027-02-26" }
+    ],
+    "gate": "원천 연동",
+    "handoffCols": ["요청서 작성", "보안 심사", "추출 개발", "적재·검증", "대사 확인", "완료"],
+    "handoffFocus": "보안 심사",
+    "tables": [
+      { "label": "담보 코드", "col": "요청서 작성", "tag": "일반", "days": 3 },
+      { "label": "고객 기본 원장", "col": "보안 심사", "tag": "개인신용정보", "days": 46 },
+      { "label": "수신 계좌 원장", "col": "보안 심사", "tag": "개인신용정보", "days": 46 },
+      { "label": "여신 계약 원장", "col": "보안 심사", "tag": "개인신용정보", "days": 39 },
+      { "label": "거래 내역", "col": "보안 심사", "tag": "개인신용정보", "days": 39 },
+      { "label": "연체 이력", "col": "보안 심사", "tag": "개인신용정보", "days": 32 },
+      { "label": "한도 변경 이력", "col": "보안 심사", "tag": "개인신용정보", "days": 25 },
+      { "label": "상품 정보", "col": "추출 개발", "tag": "일반", "days": 8 },
+      { "label": "금리 기준표", "col": "추출 개발", "tag": "일반", "days": 6 },
+      { "label": "지점 코드", "col": "적재·검증", "tag": "일반", "days": 4 },
+      { "label": "계정과목", "col": "대사 확인", "tag": "일반", "days": 3 },
+      { "label": "영업일 달력", "col": "완료", "tag": "일반" },
+      { "label": "통화 코드", "col": "완료", "tag": "일반" }
+    ],
+    "risk": {
+      "cols": ["개통 일정", "예산", "1단계 범위", "데이터 신뢰"],
+      "rows": [
+        { "label": "원천 시스템 연동", "values": [20, 6, 12, 4] },
+        { "label": "보안·규정", "values": [16, 2, 8, 3] },
+        { "label": "인력", "values": [9, 6, 4, 2] },
+        { "label": "인프라·비용", "values": [3, 8, 2, 1] },
+        { "label": "데이터 품질", "values": [4, 1, 3, 10] }
+      ]
+    },
+    "options": [
+      { "label": "A안 나눠 개통", "delayWeeks": 0, "cost": 18, "scope": 76, "risk": 18 },
+      { "label": "B안 개통 연기", "delayWeeks": 5, "cost": 96, "scope": 100, "risk": 26 },
+      { "label": "C안 인력 추가", "delayWeeks": 0, "cost": 140, "scope": 100, "risk": 46 }
+    ],
+    "criteria": [
+      { "label": "개통 시점", "weight": 30, "key": "delayWeeks" },
+      { "label": "추가 비용", "weight": 25, "key": "cost" },
+      { "label": "1단계 범위", "weight": 20, "key": "scope" },
+      { "label": "개통 일정 위험", "weight": 25, "key": "risk" }
+    ],
+    "riskNow": 52,
+    "pick": "A안 나눠 개통"
+  },
+  "slides": [
+    {
+      "type": "cover", "section": "요약", "piece": "line-actual-vs-plan",
+      "lead": "계정계 원장 연동이 늦어 진척이 계획에 못 미침,", "em": "범위를 나눠 2월 개통을 지키는 안을 제안함",
+      "sub": "누적 진척률, %(과제 공수 가중, 주차별)",
+      "notes": [
+        { "k": "원인", "v": "개인신용정보가 든 계정계 원장 테이블 6건이 10월 26일부터 보안 심사에 머묾" },
+        { "k": "영향", "v": "원천 연동이 1월 22일에 안 끝나면 통합 시험과 개통이 함께 밀림" },
+        { "k": "제안", "v": "계정계 원장 연동은 2단계로 넘기고 2월 26일 개통 유지", "ask": true }
+      ],
+      "meta": ["보고 대상 프로젝트 운영위원회", "기간 2026년 9월 1일부터 2027년 2월 26일까지, 26주"],
+      "foot": "진척률 = 과제별 진척률을 계획 공수(인일)로 가중한 값. 계획은 과제 기간 대비 지난 날수."
+    },
+    {
+      "type": "scope-structure", "section": "범위", "piece": "sunburst-levels",
+      "lead": "1단계 범위 8개 과제 가운데", "em": "가장 큰 몫은 계정계 원장 연동",
+      "sub": "과제별 계획 공수, 인일(안쪽 고리는 갈래, 바깥 고리는 과제)",
+      "notes": [
+        { "k": "범위", "v": "원천 3곳 수집, 레이크와 통합 고객 마트, 권한·품질 체계, 경영 대시보드" },
+        { "k": "가장 큰 과제", "v": "계정계 원장 연동은 원장 테이블 13건의 반출, 적재, 대사 확인까지 포함" },
+        { "k": "범위 밖", "v": "실시간 이상 거래 탐지와 신용평가 학습 데이터는 2단계 몫" }
+      ],
+      "foot": "계획 공수는 착수 때 확정한 값. 갈래 = 수집, 저장·가공, 거버넌스, 활용."
+    },
+    {
+      "type": "plan", "section": "일정", "piece": "timeline-intervals",
+      "lead": "개통 일정의 첫 고비는", "em": "통합 시험 바로 앞에 끝나는 원천 연동",
+      "sub": "단계별 기간, 2026년 9월부터 2027년 2월까지",
+      "notes": [
+        { "k": "지금", "v": "15주차, 구축 단계 한가운데" },
+        { "k": "여유", "v": "원천 연동 끝과 통합 시험 시작(1월 25일 월요일) 사이는 주말뿐" },
+        { "k": "개통", "v": "현업 인수 시험 뒤 2월 22일부터 개통·안정화, 2월 26일 1단계 종료" }
+      ],
+      "foot": "막대 = 계획 기간. 진한 막대는 진행 중, 옅은 막대는 끝남, 점선 막대는 예정."
+    },
+    {
+      "type": "handoff", "section": "담당 넘김", "piece": "kanban-board",
+      "lead": "개인신용정보가 든 원장 테이블은", "em": "모두 정보보호팀 보안 심사에서 멈춤",
+      "sub": "계정계 원장 테이블 반출 요청, 건(카드 오른쪽 숫자는 그 단계에 머문 일수)",
+      "notes": [
+        { "k": "넘김 순서", "v": "데이터팀 요청서, 정보보호팀 보안 심사, 계정계 운영팀 추출 개발, 데이터팀 적재·검증, 재무팀 대사 확인" },
+        { "k": "멈춘 이유", "v": "개인신용정보 마스킹 기준이 확정되지 않아 심사가 끝나지 않음" },
+        { "k": "필요한 것", "v": "정보보호팀과 마스킹 기준 합의 일정 확정" }
+      ],
+      "foot": "카드 1장 = 반출 요청 테이블 1건. 일수는 12월 11일까지 그 단계에 머문 달력 일수."
+    },
+    {
+      "type": "status", "section": "진척", "piece": "gantt-today-progress",
+      "lead": "8개 과제 가운데 계획보다 늦은 과제는", "em": "계정계 원장 연동 하나",
+      "sub": "과제별 진척률, %(12월 11일 기준)",
+      "notes": [
+        { "k": "끝남", "v": "카드 승인 연동, 앱 로그 수집" },
+        { "k": "계획대로", "v": "레이크, 고객 마트, 권한·마스킹, 품질 점검, 대시보드는 계획과 차이 5%p 안" },
+        { "k": "늦음", "v": "계정계 원장 연동, 개인신용정보 테이블 6건이 보안 심사 대기" }
+      ],
+      "foot": "점선 테두리 = 계획 기간, 채움 = 실제 진척. 계획 진척 = 기간 대비 지난 날수, 5%p 넘게 모자라면 늦음."
+    },
+    {
+      "type": "risk", "section": "위험", "piece": "heatmap-category-matrix",
+      "lead": "위험 노출이 가장 큰 곳은", "em": "원천 시스템 연동이 개통 일정을 미는 위험",
+      "sub": "위험 노출 점수, 점(가능성 × 영향, 열린 위험 합)",
+      "notes": [
+        { "k": "가장 큰 칸", "v": "보안 심사가 길어져 원천 연동이 1월 22일을 넘길 위험" },
+        { "k": "둘째 칸", "v": "마스킹 기준 미확정으로 규정 검토가 개통 일정을 미는 위험" },
+        { "k": "데이터 신뢰", "v": "품질 점검 기준을 1월 안에 확정해야 마트 검증이 시작됨" }
+      ],
+      "foot": "가능성과 영향은 각 1-5점. 칸 값은 그 칸에 든 열린 위험의 가능성 × 영향 합."
+    },
+    {
+      "type": "decide", "section": "결정 요청", "piece": "compare-weighted-scores",
+      "lead": "세 대안 가운데 범위를 나눠 2월에 개통하는", "em": "A안이 가중 합계 1위",
+      "sub": "기준별 점수 × 가중치, 점(100점 만점)",
+      "notes": [
+        { "k": "요청", "v": "12월 18일 운영위원회에서 A안 승인", "ask": true },
+        { "k": "A안 내용", "v": "1단계는 카드·앱 데이터로 2월 26일 개통, 계정계 원장 연동은 2027년 3월 2단계에서 착수, 추가 비용 1,800만 원" },
+        { "k": "잃는 것", "v": "1단계 범위가 계획 공수의 76%로 줄고 계정계 데이터 분석은 2단계부터" }
+      ],
+      "meta": ["B안 4월 2일 개통, 추가 비용 9,600만 원", "C안 외부 개발 4명, 추가 비용 1억 4,000만 원"],
+      "foot": "점수: 개통 = 100 − 연기 주 × 9, 비용 = 100 − 추가 비용(백만 원) ÷ 2, 범위 = 계획 공수 대비 %, 위험 = 100 − 개통 일정 위험 점수."
+    }
+  ]
+}
+</script>
+<script>
+  (() => {
+    const D = JSON.parse(document.getElementById('data').textContent);
+    const P = D.project;
+    const DAY = 86400000;
+    const t = (s) => Date.parse(s + 'T00:00:00Z');
+    const sum = (a) => a.reduce((s, v) => s + v, 0);
+    const today = t(D.deck.date);
+    const check = (name, got, want) => { if (got !== want) console.error('데이터 불일치: ' + name + ' ' + got + ' != ' + want); };
+
+    // 계획 진척 = 기간 대비 지난 날수(gantt-today-progress 조각과 같은 계산), 전체는 계획 공수 가중
+    const planOf = (w, at) => Math.min(1, Math.max(0, (at - t(w.start)) / (t(w.end) + DAY - t(w.start))));
+    const effort = sum(P.workstreams.map((w) => w.effort));
+    const planAt = (at) => sum(P.workstreams.map((w) => w.effort * planOf(w, at))) / effort * 100;
+    const actualNow = sum(P.workstreams.map((w) => w.effort * w.progress)) / effort;
+
+    // 주차 점: 1-14주는 주 첫 월요일 다음 날짜(9월 7일부터 7일 간격), 15주는 보고일
+    const weeks = P.weeklyActual.map((v, i) => {
+      const at = i < P.weeklyActual.length - 1 ? t('2026-09-07') + 7 * DAY * i : today;
+      return { label: (i + 1) + '주', plan: Math.round(planAt(at)), value: v };
+    });
+
+    // 숫자 맞춤: 마지막 주 실적 = 과제 가중 진척, 대안 범위 = 계정계 제외 공수 몫, 위험 개통 일정 열 합 = 지금 점수
+    check('15주 실적 vs 과제 가중 진척', P.weeklyActual[P.weeklyActual.length - 1], Math.round(actualNow));
+    const lateW = P.workstreams.find((w) => w.label === P.late);
+    check('A안 범위 %', P.options[0].scope, Math.round((effort - lateW.effort) / effort * 100));
+    // 대안 원값 → 기준별 100점 만점 점수(각주의 식과 같음)
+    const score = {
+      delayWeeks: (v) => 100 - v * 9,
+      cost: (v) => 100 - v / 2,
+      scope: (v) => v,
+      risk: (v) => 100 - v,
+    };
+    check('위험 개통 일정 열 합', sum(P.risk.rows.map((r) => r.values[0])), P.riskNow);
+    check('보안 심사 카드 수', P.tables.filter((c) => c.col === P.handoffFocus).length, 6);
+    check('원장 테이블 수', P.tables.length, 13);
+    check('주차 수', P.weeklyActual.length, 15);
+
+    const md = (s) => s.slice(5);
+    const status = (p) => (t(p.end) < today ? '끝남' : t(p.start) > today ? '예정' : '진행 중');
+
+    const pieceData = {
+      'line-actual-vs-plan': () => ({
+        unit: '%', planText: '계획', actualText: '실적', gapText: '계획보다 모자란 진척',
+        rows: weeks,
+      }),
+      'sunburst-levels': () => ({
+        unit: '인일', focus: P.late,
+        rows: P.workstreams.map((w) => ({ group: w.group, label: w.label, value: w.effort })),
+      }),
+      'timeline-intervals': () => ({
+        today: D.deck.date, focus: P.gate,
+        rows: P.phases.map((p) => ({ group: p.group, label: p.label, start: p.start, end: p.end, status: status(p) })),
+      }),
+      'kanban-board': () => ({
+        unit: '건', cols: P.handoffCols, focus: P.handoffFocus,
+        rows: P.tables.map((c) => ({ label: c.label, col: c.col, tag: c.tag, days: c.days })),
+      }),
+      'gantt-today-progress': () => ({
+        today: D.deck.date, focus: P.late,
+        rows: P.workstreams.map((w) => ({ label: w.label, start: w.start, end: w.end, progress: w.progress })),
+      }),
+      'heatmap-category-matrix': () => ({
+        unit: '점', cols: P.risk.cols, rows: P.risk.rows,
+      }),
+      'compare-weighted-scores': () => ({
+        unit: '점', max: 100, focus: P.pick, sort: 'none',
+        options: P.options.map((o) => ({ label: o.label })),
+        rows: P.criteria.map((c) => ({ label: c.label, weight: c.weight, scores: P.options.map((o) => score[c.key](o[c.key])) })),
+      }),
+    };
+
+    const still = new URLSearchParams(location.search).get('static') !== '0';
+    const deck = document.getElementById('deck');
+    const N = D.slides.length;
+    const mk = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+
+    D.slides.forEach((s, i) => {
+      const sec = mk('section', 'slide');
+      sec.dataset.slide = s.type;
+      sec.id = 'slide-' + (i + 1);
+
+      const run = mk('div', 'run');
+      const left = mk('span'); left.append(mk('b', null, D.deck.name), document.createTextNode('  ·  ' + D.deck.dateText));
+      run.append(left, mk('span', null, s.section));
+
+      const h2 = mk('h2'); h2.append(document.createTextNode(s.lead + ' '), mk('em', null, s.em));
+
+      const hero = mk('div', 'hero');
+      const fr = document.createElement('iframe');
+      fr.title = s.em;
+      const data = Object.assign({ tokens: D.deck.pieceTokens }, pieceData[s.piece]());
+      fr.src = '../../pieces/' + s.piece + '/index.html?embed=1&bare=1' + (still ? '&static=1' : '') + '&theme=' + D.deck.theme +
+        '#data=' + encodeURIComponent(JSON.stringify(data));
+      hero.append(fr);
+
+      const note = mk('dl', 'note');
+      s.notes.forEach((n) => {
+        const d = mk('div', n.ask ? 'ask' : null);
+        d.append(mk('dt', null, n.k), mk('dd', null, n.v));
+        note.append(d);
+      });
+      if (s.meta) { const m = mk('div', 'meta'); s.meta.forEach((line) => m.append(mk('div', null, line))); note.append(m); }
+
+      const foot = mk('div', 'foot');
+      foot.append(mk('span', null, D.deck.commonFoot + ' ' + s.foot), mk('span', 'page', (i + 1) + ' / ' + N));
+
+      sec.append(run, h2, mk('p', 'sub', s.sub), hero, note, foot);
+      deck.append(sec);
+    });
+
+    // 창 폭에 맞춰 장 비율 유지
+    const fit = () => { document.documentElement.style.setProperty('--z', String(Math.min(window.innerWidth, 1600) / 1280)); };
+    window.addEventListener('resize', fit);
+    fit();
+  })();
+</script>
+</body>
+</html>

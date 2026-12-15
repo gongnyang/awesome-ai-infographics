@@ -1,0 +1,22 @@
+{
+  "slug": "deck-lecture",
+  "kind": "deck",
+  "route": "lecture",
+  "ko": "강의 덱: AI 에이전트가 일을 나눠 처리하는 방식",
+  "en": "Lecture deck: how AI agents split and share work",
+  "oneLiner": "처음 배우는 직장인을 위한 한 회차 강의 덱. 가상 쇼핑몰 고객 메일 180건 사례 하나로 질문, 에이전트 구조, 나누고 모으는 과정, 혼자와 나눔 비교, 한 갈래 따라가기, 나눌지 정하는 질문 순서를 7장에 풂.",
+  "theme": "news",
+  "uses": {
+    "pieces": [
+      "orchestrator-three-lines",
+      "unit-queue-dots",
+      "hub-ring-roles",
+      "fanout-return-ledger",
+      "compare-two-conditions-score",
+      "unit-tokens-routing",
+      "decision-diamond-flow"
+    ],
+    "layouts": ["hero-left-note-right"],
+    "recipes": []
+  }
+}

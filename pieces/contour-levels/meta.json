@@ -1,0 +1,42 @@
+{
+  "slug": "contour-levels",
+  "family": "chart",
+  "kind": "반응 지수 등고선",
+  "ko": "반응 지수 등고선",
+  "en": "Response surface contours",
+  "oneLiner": "두 봉우리 중 오른쪽 위에서 반응 최대",
+  "shape": "area",
+  "question": "분포",
+  "answers": [
+    "분포"
+  ],
+  "expression": [
+    "한 곳 강조"
+  ],
+  "useWhen": "두 조건에서 반응이 커지는 구간을 찾을 때",
+  "avoid": "개별 실험의 오차를 비교할 때",
+  "dataShape": "rows[].values는 위에서 아래 순서의 직사각 격자",
+  "motion": "등장",
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "vendor": [
+    {
+      "name": "d3-contour (d3 번들)",
+      "version": "7.9.2",
+      "license": "ISC",
+      "use": "marching squares 고리 잇기·선형 보간·구멍 판정"
+    }
+  ],
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ],
+  "motionRef": []
+}

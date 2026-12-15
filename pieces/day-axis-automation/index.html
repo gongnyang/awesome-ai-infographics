@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>하루 축 배치</title>
+<style>
+:root{--bg:#faf9f6;--ink:#111111;--muted:#6B6B6B;--accent:#111111;--accent-2:#111111;--surface:color-mix(in srgb,var(--bg) 94%,var(--ink));--line:2;--font:"Pretendard","Pretendard Variable",system-ui,sans-serif;--pale:color-mix(in srgb,var(--ink) 17%,var(--bg));--mid:color-mix(in srgb,var(--ink) 35%,var(--bg));--paper:#fff}
+*{box-sizing:border-box}html,body{height:100%;margin:0;background:var(--bg);color:var(--ink);font-family:var(--font)}body{display:grid;place-items:center}.stage{position:relative}svg{width:100%;height:100%;display:block}text{letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+
+</style>
+<script data-tokens-override>
+/* #data= 안의 tokens 객체({"--accent":"#..."})를 :root에 덮어씀. 조합·예시가 조각 색을 한 체계로 맞출 때 씀 */
+(function(){function apply(){try{var m=location.hash.match(/(?:^#|&)data=([^&]*)/);if(!m)return;var d=JSON.parse(decodeURIComponent(m[1]));var t=d&&d.tokens;if(!t||typeof t!=="object")return;var s=document.documentElement.style;Object.keys(t).forEach(function(k){if(/^--[a-z0-9-]+$/.test(k))s.setProperty(k,String(t[k]));});}catch(e){}}apply();addEventListener("hashchange",apply);})();
+</script>
+</head>
+<body>
+<main class="stage" data-screen><svg role="img"></svg></main>
+<script type="application/json" id="data">
+{
+  "kicker": "식물 온실  /  야간 자동 운전",
+  "title": "출근 전에 끝난 온실의 야간 작업",
+  "titleAccent": "온실의 야간 작업",
+  "note": "가상 온실 운전 기록 · 시각은 현지 시간 기준",
+  "range": [
+    "00:00",
+    "09:00"
+  ],
+  "now": "08:00",
+  "nowLabel": "지금 · 출근",
+  "jobs": [
+    {
+      "time": "02:00",
+      "label": "관수 완료",
+      "icon": "water"
+    },
+    {
+      "time": "04:00",
+      "label": "환기 완료",
+      "icon": "fan"
+    },
+    {
+      "time": "06:00",
+      "label": "조명 점등",
+      "icon": "lamp"
+    }
+  ]
+}
+</script>
+<script>
+(() => {
+'use strict';
+const root=document.documentElement, stage=document.querySelector('.stage'), svg=stage.querySelector('svg');
+const query=new URLSearchParams(location.search);
+for(const flag of ['static','embed','bare']) root.toggleAttribute('data-'+flag,query.get(flag)==='1');
+const initial=JSON.parse(document.querySelector('#data').textContent);
+const ink='var(--ink)', muted='var(--muted)', surface='var(--surface)', pale='var(--pale)', mid='var(--mid)', bg='var(--bg)', white='var(--paper)', accent='url(#highlight)';
+function element(tag,attrs,container=svg){
+  const node=document.createElementNS('http://www.w3.org/2000/svg',tag);
+  for(const [key,value] of Object.entries(attrs)) node.setAttribute(key,value);
+  container.append(node);
+  return node;
+}
+function label(x,y,value,size,weight=600,fill=ink,anchor='start',room=0){
+  const t=element('text',{x,y,fill,'font-size':size,'font-weight':weight,'text-anchor':anchor});
+  t.textContent=String(value ?? '');
+  const measured=t.getComputedTextLength();
+  if(room>0 && measured>room)t.setAttribute('transform',`translate(${x} 0) scale(${room/measured} 1) translate(${-x} 0)`);
+  return t;
+}
+function rect(x,y,width,height,fill,rx=0){return element('rect',{x,y,width,height,rx,fill})}
+function path(d,fill='none',stroke='none',width='var(--line)'){return element('path',{d,fill,stroke,'stroke-width':width,'stroke-linejoin':'round','stroke-linecap':'round'})}
+function circle(cx,cy,r,fill){return element('circle',{cx,cy,r,fill})}
+function glyph(x,y,size,lines,color=ink){
+ const g=element('g',{transform:'translate('+x+' '+y+') scale('+size/48+')',fill:'none',stroke:color,'stroke-width':'calc(var(--line) * 1.2)','stroke-linecap':'round','stroke-linejoin':'round'});
+ element('path',{d:lines},g);
+}
+function render(){
+  let data=initial;
+  try{const m=location.hash.match(/(?:^#|&)data=([^&]*)/);if(m)data={...initial,...JSON.parse(decodeURIComponent(m[1]))}}catch{}
+  const embed=root.hasAttribute('data-embed'), bare=root.hasAttribute('data-bare');
+  const W=embed?Math.max(640,Math.min(1280,innerWidth)):1280;
+  const scale=embed?innerWidth/W:Math.min(innerWidth/W,innerHeight/720);
+  const H=embed?innerHeight/scale:720, small=W<900;
+  stage.style.width=W*scale+'px';stage.style.height=H*scale+'px';
+  svg.replaceChildren();svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('aria-label',data.title);
+  const defs=element('defs',{}), gradient=element('linearGradient',{id:'highlight',x1:0,y1:1,x2:1,y2:0,gradientUnits:'objectBoundingBox'},defs);
+  for(const [offset,color] of [['0%','var(--accent)'],['48%','var(--accent)'],['100%','var(--accent-2)']])element('stop',{offset,'stop-color':color},gradient);
+  const M=small?22:52;
+  if(!bare){
+    label(M,small?24:50,data.kicker,small?18:16,680,muted);
+    const fs=small?30:51;
+    const heading=label(M,small?65:117,'',fs,780);
+    const split=data.titleAccent && data.title.endsWith(data.titleAccent)?data.title.length-data.titleAccent.length:data.title.length;
+    element('tspan',{fill:muted,'xml:space':'preserve'},heading).textContent=data.title.slice(0,split);
+    element('tspan',{fill:ink},heading).textContent=data.title.slice(split);
+    if(heading.getComputedTextLength()>W-2*M){heading.setAttribute('textLength',W-2*M);heading.setAttribute('lengthAdjust','spacingAndGlyphs')}
+    label(M,H-16,data.note,small?18:14,500,muted,'start',W-2*M);
+  }
+  const X=M,Y=bare?(small?16:28):(small?80:158),w=W-2*M,h=H-Y-(bare?Y:(small?46:63));
+
+  const minutes=t=>{const [hour,minute]=t.split(':').map(Number);return hour*60+minute};
+  const start=minutes(data.range[0]),finish=minutes(data.range[1]);
+  const left=X+15,right=X+w-15,at=t=>left+(right-left)*(minutes(t)-start)/(finish-start);
+  const axisY=Y+h*.28, tick=(right-left)/(finish-start);
+  path(`M${left} ${axisY}H${right}`,'none',mid,3);
+  for(let minute=start;minute<=finish;minute+=15){
+    const px=left+(minute-start)*tick,major=minute%60===0;
+    path(`M${px} ${axisY}v${major?-12:-5}`,'none',major?muted:mid,major?2:1);
+  }
+  label(left,axisY-20,data.range[0],small?18:22,550,muted);
+  label(right,axisY-20,data.range[1],small?18:22,550,muted,'end');
+  const current=at(data.now);
+  const markerX=Math.min(right-74,Math.max(left+74,current));
+  label(markerX,axisY-60,data.now+'  '+data.nowLabel,small?20:24,720,ink,'middle',160);
+  path(`M${markerX} ${axisY-49} L${current} ${axisY-16}`,'none',ink,2);
+  path(`M${current-7} ${axisY-16}h14l-7 12z`,ink);
+  const equipment={
+    water:'M4 11h29v8h-7v7H14v-7H4z M17 30l-5 8 M21 31v10 M25 30l5 8',
+    fan:'M24 20C9 4 30 -2 31 9l-4 11 M28 25c21 -5 17 17 6 13l-8 -9 M21 27c-5 21 -22 7 -13 0l11 -4 M20 23a4 4 0 1 0 8 0a4 4 0 1 0 -8 0',
+    lamp:'M21 4h6v9l12 14H9l12-14z M17 31q7 8 14 0 M24 38v6 M12 34l-5 6 M36 34l5 6',
+    sensor:'M17 8a6 6 0 0 1 12 0v17a10 10 0 1 1 -12 0z M23 15v18 M33 12h8 M33 18h5',
+    valve:'M3 23h12l8 7 9-7h13v16H32l-9-7-8 7H3z M23 29V11 M13 10h21'
+  };
+  const jobs=[...data.jobs].sort((a,b)=>minutes(a.time)-minutes(b.time));
+  const cell=w/jobs.length, boxW=Math.min(cell*.87,small?124:210);
+  const topY=axisY+h*.14,base=Y+h*.89,boxH=base-topY;
+  jobs.forEach((job,i)=>{
+    const dot=at(job.time),center=Math.max(left+boxW/2,Math.min(right-boxW/2,X+cell*(i+.5)));
+    path(`M${dot} ${axisY}v${h*.048} L${center} ${topY-8}v8`,'none',i===0?ink:mid,2);
+    circle(dot,axisY,i===0?7:5,i===0?ink:muted);
+    const x=center-boxW/2;
+    if(i===0)rect(x,topY,boxW,boxH,accent,12).setAttribute('data-f1','');
+    const size=Math.min(boxW*.65,boxH*.45);
+    glyph(center-size/2,topY+boxH*.10,size,equipment[job.icon]||equipment.sensor,i===0?white:ink);
+    label(center,base-boxH*.25,job.time,Math.min(boxW*.34,boxH*.20)*(i===0?1:.76),740,i===0?white:ink,'middle',boxW-10);
+    label(center,base-boxH*.08,job.label,small?21:26,650,i===0?white:muted,'middle',boxW-8);
+  });
+}
+render();
+addEventListener('resize',render);addEventListener('hashchange',render);document.fonts.ready.then(render);
+})();
+</script>
+</body>
+</html>

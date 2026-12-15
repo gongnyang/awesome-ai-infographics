@@ -1,0 +1,40 @@
+{
+  "slug": "streamgraph-many",
+  "family": "chart",
+  "kind": "스트림그래프",
+  "ko": "계열 5개 이상 흐르는 면",
+  "en": "Streamgraph with one swelling layer",
+  "oneLiner": "계열 5개 이상을 가운데 축 기준 대칭으로 쌓아 흐르는 면으로 그리고, 가장 크게 부푼 계열을 한가운데 층에 강조 면으로 칠해 가장 두꺼운 곳 안에 최고값을 넣는 스트림그래프. 다른 층은 두꺼운 곳 안에 이름만 넣어 범례가 없음",
+  "answers": [
+    "추이",
+    "구성"
+  ],
+  "question": [
+    "추이",
+    "구성"
+  ],
+  "shape": "time-series",
+  "expression": [
+    "직접 라벨",
+    "한 곳 강조",
+    "흐르는 등장"
+  ],
+  "dataShape": "{kicker, title, titleEm, note, source, unit, focus: 계열 이름|0부터 번호(없으면 평균보다 가장 크게 부푼 계열), periods: 기간 이름 목록(없으면 1부터 번호), rows: [{label, values: [기간 순서 값]}] 1-10계열(11계열부터 잘림), 기간 2-60개. 음수·빈 값은 0으로 봄}",
+  "useWhen": "주제·채널이 5개 이상이고 정확한 값보다 어느 계열이 언제 부풀고 꺼졌는지 흐름 모양이 결론일 때",
+  "avoid": "값을 읽혀야 할 때(area-stacked-total), 계열이 4개 이하일 때(bar-stacked-periods), 기간이 5개 이하일 때",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ]
+}

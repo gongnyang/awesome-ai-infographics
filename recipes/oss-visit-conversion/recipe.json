@@ -1,0 +1,32 @@
+{
+  "slug": "oss-visit-conversion",
+  "ko": "방문 경로와 신청 전환",
+  "en": "Visit paths and conversion",
+  "oneLiner": "같은 방문자가 거친 경로를 인원에 비례하는 폭으로 잇는다. 각 단계까지 도달한 방문자 수를 표시한다.",
+  "says": "방문자 100명 중 80명이 안내를 열고 32명이 신청한다",
+  "layout": "two-compare",
+  "steps": [
+    {
+      "slot": "side-a",
+      "piece": "oss-echarts-sankey",
+      "role": "주인공",
+      "note": "같은 방문자가 거친 경로를 인원에 비례하는 폭으로 잇는다."
+    },
+    {
+      "slot": "side-b",
+      "piece": "oss-echarts-funnel",
+      "role": "보조",
+      "note": "각 단계까지 도달한 방문자 수를 표시한다."
+    }
+  ],
+  "useWhen": "유입원별 이동과 단계별 잔존 인원을 함께 확인할 때.",
+  "avoid": "방문자 한 명이 여러 경로에 중복 집계될 때.",
+  "slides": [
+    "flow",
+    "cause"
+  ],
+  "routes": [
+    "chart-report",
+    "dashboard"
+  ]
+}

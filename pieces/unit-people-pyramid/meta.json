@@ -1,0 +1,34 @@
+{
+  "id": "P085",
+  "slug": "unit-people-pyramid",
+  "track": "unit",
+  "family": "chart",
+  "kind": "인구 피라미드",
+  "ko": "사람 아이콘 나이 구간 피라미드",
+  "en": "Isotype age-sex pyramid",
+  "oneLiner": "사람 한 명을 아이콘 하나로 놓고 나이 구간마다 남성은 왼쪽, 여성은 오른쪽으로 쌓아 가장 긴 줄의 연령대와 인원을 가운데 판에 보인다.",
+  "answers": [
+    "분포",
+    "구성"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "직접 라벨"
+  ],
+  "dataShape": "{title, kicker, note, rows:[{label, male, female}] 위(고령)에서 아래(저연령) 순 3-8행, focus(비우면 합이 가장 큰 줄), maleLabel, femaleLabel, unit, key}. 총 200명 안쪽",
+  "useWhen": "200명 안쪽 조직의 나이 구간 × 성별 인원을 사람 단위로 셀 수 있게 보일 때",
+  "avoid": "총 인원이 200명을 넘을 때(base population-pyramid), 비율만 있을 때",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "question": "분포",
+  "shape": "category-series",
+  "focus_device": "가장 긴 아이콘 줄",
+  "domain": "people",
+  "themes": []
+}

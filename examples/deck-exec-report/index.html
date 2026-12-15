@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>임원 실적 보고 덱: 가상 구독 서비스 2026년 3분기</title>
+<style>
+  /* 색은 kit/themes/fintech.css 값 그대로 */
+  :root {
+    --bg: #F6F9FC;
+    --ink: #0A2540;
+    --muted: #5E6E84;
+    --label: #425466;
+    --panel: #FFFFFF;
+    --panel-shadow: 0 30px 60px -30px rgba(50, 50, 93, .22), 0 12px 24px -16px rgba(0, 0, 0, .10), 0 0 0 1px rgba(10, 37, 64, .05);
+    --focus-1: #111111; --focus-3: #222222; --focus-5: #333333; --focus-o2: #333333;
+    --good: #0E8A5F; --bad: #DF1B41;
+    --font: "Pretendard Variable", "Pretendard", "Noto Sans CJK KR", system-ui, sans-serif;
+    --side: 56px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #DFE6EF; }
+  body { font-family: var(--font); color: var(--ink); -webkit-font-smoothing: antialiased; font-feature-settings: "tnum"; }
+
+  /* 덱: 1280x720 장이 세로로 이어짐. 창 폭에 맞춰 비율 유지로 줄임 */
+  .deck { width: 1280px; transform-origin: 0 0; display: flex; flex-direction: column; gap: 20px; }
+  .slide {
+    position: relative; width: 1280px; height: 720px; overflow: hidden; background: var(--bg);
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 24px;
+    grid-template-rows: 30px 50px 30px minmax(0, 1fr) 30px;
+    row-gap: 0;
+    padding: 34px var(--side) 26px;
+  }
+  /* ?slide=n: 그 장만 창 가운데 */
+  html.one body { overflow: hidden; height: 100vh; }
+  html.one .deck { position: absolute; left: 50%; top: 50%; gap: 0; }
+  html.one .slide:not(.on) { display: none; }
+
+  /* 판 1벌: 모든 장이 같은 자리 */
+  .sect { grid-column: 1 / -1; grid-row: 1; display: flex; align-items: center; gap: 10px;
+    font-size: 15px; font-weight: 600; color: var(--muted); letter-spacing: 0.01em; }
+  .sect i { width: 10px; height: 10px; border-radius: 3px; flex: none;
+    background: linear-gradient(135deg, var(--focus-1), var(--focus-3) 55%, var(--focus-5)); }
+  .sect span { font-weight: 500; color: var(--muted); }
+  .title { grid-column: 1 / -1; grid-row: 2; align-self: end; white-space: nowrap;
+    font-size: 34px; line-height: 1.15; font-weight: 300; letter-spacing: -0.025em; color: var(--muted); }
+  .title em { font-style: normal; font-weight: 500; color: var(--ink); }
+  .sub { grid-column: 1 / -1; grid-row: 3; align-self: end; font-size: 16px; color: var(--muted); }
+  .foot { grid-column: 1 / -1; grid-row: 5; align-self: end; display: flex; justify-content: space-between; gap: 24px;
+    font-size: 14px; line-height: 1.35; color: var(--muted); }
+  .foot .src { min-width: 0; }
+  .foot .pg { flex: none; white-space: nowrap; }
+  .foot .pg b { font-weight: 600; color: var(--ink); }
+
+  /* 본문 칸 */
+  .panel { grid-row: 4; margin: 26px 0 18px; min-height: 0; background: var(--panel); border-radius: 10px;
+    box-shadow: var(--panel-shadow); overflow: hidden; display: flex; flex-direction: column; }
+  .panel iframe { flex: 1; width: 100%; min-height: 0; border: 0; display: block; }
+  .panel.main { grid-column: 1 / 9; }
+  .panel.left { grid-column: 1 / 6; }
+  .panel.right { grid-column: 6 / 13; }
+  .phead { padding: 18px 24px 0; display: flex; flex-direction: column; gap: 3px; }
+  .phead b { font-size: 16px; font-weight: 600; color: var(--ink); }
+  .phead span { font-size: 14px; color: var(--muted); }
+
+  /* 근거 글 칸 */
+  .note { grid-column: 9 / 13; grid-row: 4; margin: 26px 0 18px; padding: 6px 0 0 4px; min-height: 0;
+    display: flex; flex-direction: column; justify-content: space-between; }
+  .stat { display: flex; flex-direction: column; gap: 6px; }
+  .stat small { font-size: 14px; font-weight: 500; color: var(--muted); }
+  .stat strong { font-size: 26px; font-weight: 400; letter-spacing: -0.02em; color: var(--ink); line-height: 1.2; }
+  .stat strong u { text-decoration: none; font-weight: 600;
+    background: linear-gradient(90deg, var(--focus-1), var(--focus-5)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .stat .pair { display: flex; gap: 22px; font-size: 15px; color: var(--label); }
+  .stat .pair b { font-weight: 600; color: var(--ink); }
+  .points { display: contents; list-style: none; }
+  .points li { display: grid; grid-template-columns: 6px 1fr; column-gap: 14px; }
+  .points li::before { content: ""; grid-row: 1 / 3; width: 6px; border-radius: 3px; background: #DCE3ED; }
+  .points li.on::before { background: linear-gradient(180deg, var(--focus-1), var(--focus-5)); }
+  .points b { font-size: 17px; font-weight: 600; color: var(--ink); line-height: 1.35; }
+  .points span { font-size: 15px; line-height: 1.45; color: var(--label); }
+</style>
+</head>
+<body>
+<main class="deck" id="deck"></main>
+
+<!-- 데이터는 이 블록 한 곳. 장 글, 조각별 #data=, 비율·합계는 아래 스크립트가 여기서 계산해 만듦 -->
+<script type="application/json" id="data">
+{
+  "company": "가상 구독 서비스",
+  "report": "2026년 3분기 실적 보고",
+  "theme": "fintech",
+  "pieceTokens": { "--bg": "#FFFFFF" },
+  "quarters": ["25.2Q", "25.3Q", "25.4Q", "26.1Q", "26.2Q", "26.3Q"],
+  "plans": ["개인", "가족", "기업"],
+  "revenue": {
+    "개인": [58, 61, 64, 67, 70, 73],
+    "가족": [26, 29, 32, 35, 38, 41],
+    "기업": [12, 14, 16, 19, 22, 28]
+  },
+  "subscribers": {
+    "개인": [52, 54.5, 57, 58, 60, 59],
+    "가족": [14, 16, 18, 19.2, 21.4, 23],
+    "기업": [3, 3.5, 4, 4.8, 5.6, 8]
+  },
+  "subscribersBefore": 64,
+  "newSubs": [10.7, 11.2, 11.6, 10, 12.3, 12.5],
+  "churn": [5.7, 6.2, 6.6, 7, 7.3, 9.5],
+  "churnTargetRate": 2.9,
+  "months": ["1월", "2월", "3월", "4월", "5월", "6월", "7월", "8월", "9월"],
+  "monthlyRevenue": [40, 40, 41, 43, 43, 44, 47, 47, 48],
+  "monthlyPlan":    [40, 40, 40, 43, 44, 44, 49, 50, 51],
+  "target": {
+    "revenue": { "개인": 78, "가족": 43, "기업": 29 },
+    "newSubs": 12,
+    "churn": 7.7
+  },
+  "churnReasons": [
+    { "label": "요금 인상 부담", "value": 41000 },
+    { "label": "이용 빈도 감소", "value": 22000 },
+    { "label": "결제 실패", "value": 12000 },
+    { "label": "경쟁사 이동", "value": 9000 },
+    { "label": "콘텐츠 부족", "value": 7000 },
+    { "label": "기타", "value": 4000 }
+  ],
+  "options": [
+    { "label": "연간 할인", "sub": "요금 인상 대응", "cut": 1.4, "cost": 3.2, "weeks": 4, "pick": true },
+    { "label": "결제 재시도", "sub": "결제 실패 대응", "cut": 0.8, "cost": 0.6, "weeks": 2, "pick": true },
+    { "label": "일시정지", "sub": "이용 감소 대응", "cut": 1.1, "cost": 2.4, "weeks": 10, "pick": false }
+  ]
+}
+</script>
+<script>
+(() => {
+  const D = JSON.parse(document.getElementById('data').textContent);
+  const sum = (a) => a.reduce((s, v) => s + v, 0);
+  const r1 = (v) => Math.round(v * 10) / 10;
+  const pct = (a, b) => r1((a / b - 1) * 100);
+  const fmt = (n) => n.toLocaleString('ko-KR');
+  const err = (m) => console.error('데이터 불일치: ' + m);
+  const Q = D.quarters, last = Q.length - 1;
+
+  // 합계와 비율. 화면의 모든 숫자는 여기서 나옴
+  const rev = Q.map((_, i) => sum(D.plans.map((p) => D.revenue[p][i])));
+  const subs = Q.map((_, i) => r1(sum(D.plans.map((p) => D.subscribers[p][i]))));
+  const prevSubs = [D.subscribersBefore].concat(subs.slice(0, -1));
+  subs.forEach((s, i) => { if (Math.abs(prevSubs[i] + D.newSubs[i] - D.churn[i] - s) > 0.01) err(Q[i] + ' 구독자 증감'); });
+  const avgSubs = Q.map((_, i) => (prevSubs[i] + subs[i]) / 2);
+  const churnRate = Q.map((_, i) => r1(D.churn[i] / avgSubs[i] / 3 * 100));
+  const arpu = Q.map((_, i) => Math.round(rev[i] * 1e8 / (avgSubs[i] * 1e4) / 3));
+  const q3 = D.monthlyRevenue.slice(6);
+  [[0, 3, 3], [3, 6, 4], [6, 9, 5]].forEach(([a, b, qi]) => {
+    if (sum(D.monthlyRevenue.slice(a, b)) !== rev[qi]) err('월 매출 합 ' + Q[qi]);
+  });
+  const revTarget = sum(Object.values(D.target.revenue));
+  if (sum(D.monthlyPlan.slice(6)) !== revTarget) err('3분기 계획 합');
+  const churnPeople = sum(D.churnReasons.map((r) => r.value));
+  if (churnPeople !== D.churn[last] * 1e4) err('해지 사유 합');
+  const picks = D.options.filter((o) => o.pick);
+  const pickCut = r1(sum(picks.map((o) => o.cut)));
+  const pickCost = r1(sum(picks.map((o) => o.cost)));
+  const subsTarget = r1(subs[last - 1] + D.target.newSubs - D.target.churn);
+  const cum = (a) => a.reduce((o, v) => { o.push((o.length ? o[o.length - 1] : 0) + v); return o; }, []);
+  const cumA = cum(D.monthlyRevenue), cumP = cum(D.monthlyPlan);
+  const gap = cumA[cumA.length - 1] - cumP[cumP.length - 1];
+  const yoy = pct(rev[last], rev[last - 4]), qoq = pct(rev[last], rev[last - 1]);
+  const R = D.revenue;
+  const sharePrev = r1(R['기업'][last - 1] / rev[last - 1] * 100);
+  const shareNow = r1(R['기업'][last] / rev[last] * 100), shareThen = r1(R['기업'][last - 4] / rev[last - 4] * 100);
+  const net = r1(subs[last] - subs[last - 1]), netPrev = r1(subs[last - 1] - subs[last - 2]);
+  const ent = D.subscribers['기업'];
+  const reasons = D.churnReasons;
+  const kpiRows = [['매출', rev, 1], ['유료 구독자', subs, 1], ['구독자당 월 매출', arpu, 1], ['신규 유료 가입', D.newSubs, 1], ['월 해지율', churnRate, -1]];
+  const better = kpiRows.filter(([, v, d]) => (v[last] - v[last - 1]) * d > 0).map(([k]) => k);
+  const worse = kpiRows.filter(([, v, d]) => (v[last] - v[last - 1]) * d < 0).map(([k]) => k);
+  const ach = (a, b) => r1(a / b * 100);
+  const won = (n) => fmt(n) + '억 원';
+  const man = (n) => fmt(n) + '만 명';
+  const ql = (s) => '20' + s.slice(0, 2) + '년 ' + s.slice(3, 4) + '분기';
+
+  // 장 7개. kind = ontology route.values.exec-report.slides 의 장 유형
+  const slides = [
+    {
+      kind: 'cover', sect: D.report,
+      title: ['3분기 매출은 분기 최대,', '해지 증가로 목표에는 못 미침'],
+      sub: '분기 매출, 억 원 · 최근 6분기',
+      main: ['bar-columns-period', {
+        unit: '억 원', deltaText: '전년 같은 분기보다 +' + yoy + '%',
+        rows: Q.map((q, i) => ({ label: q, value: rev[i] })),
+      }],
+      stat: { small: '3분기 매출 목표 ' + won(revTarget), strong: ach(rev[last], revTarget) + '% 달성', pair: [['전년 대비', '+' + yoy + '%'], ['전 분기 대비', '+' + qoq + '%']] },
+      points: [
+        ['기업 요금제가 성장을 이끎', '기업 매출 1년 새 두 배, 매출 비중 ' + shareNow + '%'],
+        ['월 해지율 ' + churnRate[last] + '%', '7월 개인 요금제 인상 뒤 목표 ' + D.churnTargetRate + '%를 넘어섬', true],
+        ['결정 요청', '해지 방어 2안, 4분기 예산 ' + won(pickCost)],
+      ],
+      foot: '예시 데이터, 가상 구독 서비스. 매출은 부가세 제외. 목표는 연초 사업 계획 기준.',
+    },
+    {
+      kind: 'one-number', sect: '핵심 지표',
+      title: ['핵심 지표 5개 중', '월 해지율만 목표를 벗어남'],
+      sub: '핵심 지표, 최근 6분기 · 점선은 목표',
+      main: ['spark-table-metrics', {
+        span: Q[0] + '부터 ' + Q[last] + '까지', lastLabel: '3분기', focus: '월 해지율',
+        rows: [
+          { label: '매출', unit: '억 원', digits: 0, better: 'up', values: rev },
+          { label: '유료 구독자', unit: '만 명', digits: 1, better: 'up', values: subs },
+          { label: '구독자당 월 매출', unit: '원', digits: 0, better: 'up', values: arpu },
+          { label: '신규 유료 가입', unit: '만 명', digits: 1, better: 'up', values: D.newSubs },
+          { label: '월 해지율', unit: '%', digits: 1, better: 'down', target: D.churnTargetRate, values: churnRate },
+        ],
+      }],
+      stat: { small: '전 분기 대비', strong: '5개 중 ' + better.length + '개 개선', pair: [['악화', worse.join(', ') + ' ' + churnRate[last - 1] + '%에서 ' + churnRate[last] + '%로']] },
+      points: [
+        ['월 해지율 ' + churnRate[last] + '%', '6분기 중 처음 목표 ' + D.churnTargetRate + '%를 넘어섬', true],
+        ['구독자당 월 매출 ' + fmt(arpu[last]) + '원', '요금 인상으로 전 분기보다 ' + pct(arpu[last], arpu[last - 1]) + '% 높아짐'],
+        ['신규 유료 가입 ' + man(D.newSubs[last]), '6분기 중 최대, 순증 감소는 해지 때문'],
+      ],
+      foot: '월 해지율 = 분기 해지 수 ÷ 평균 유료 구독자 ÷ 3. 구독자당 월 매출 = 분기 매출 ÷ 평균 유료 구독자 ÷ 3.',
+    },
+    {
+      kind: 'kpi-trend', sect: '매출',
+      title: ['기업 요금제 매출이 1년 새 두 배,', '매출 비중은 20%에 다가섬'],
+      sub: '요금제별 분기 매출, 억 원',
+      main: ['bar-stacked-periods', {
+        unit: '억 원', focusSeries: '기업', series: ['기업', '가족', '개인'],
+        rows: Q.map((q, i) => ({ label: q, values: ['기업', '가족', '개인'].map((p) => R[p][i]) })),
+      }],
+      stat: { small: '기업 요금제 매출 비중', strong: shareNow + '%', pair: [['1년 전', shareThen + '%'], ['전 분기', sharePrev + '%']] },
+      points: [
+        ['기업 ' + R['기업'][last - 4] + '억에서 ' + won(R['기업'][last]), '전년 대비 ' + pct(R['기업'][last], R['기업'][last - 4]) + '%, 전 분기 대비 ' + pct(R['기업'][last], R['기업'][last - 1]) + '% 증가', true],
+        ['가족 ' + R['가족'][last - 4] + '억에서 ' + won(R['가족'][last]), '전년 대비 ' + pct(R['가족'][last], R['가족'][last - 4]) + '% 증가'],
+        ['개인 ' + R['개인'][last - 4] + '억에서 ' + won(R['개인'][last]), '전 분기 대비 ' + pct(R['개인'][last], R['개인'][last - 1]) + '%, 세 요금제 중 가장 느림'],
+      ],
+      foot: '요금제별 매출은 부가세 제외. 기업 요금제는 사업자 계약 좌석 기준.',
+    },
+    {
+      kind: 'kpi-trend', sect: '구독자',
+      title: ['개인 요금제 구독자가 처음 줄어', '전체 증가 폭이 좁아짐'],
+      sub: '요금제별 유료 구독자, 분기 말 만 명',
+      main: ['bar-stacked-periods', {
+        unit: '만 명', focusSeries: '개인', series: ['개인', '가족', '기업'],
+        rows: Q.map((q, i) => ({ label: q, values: ['개인', '가족', '기업'].map((p) => D.subscribers[p][i]) })),
+      }],
+      stat: { small: '3분기 순증', strong: man(net), pair: [['신규', man(D.newSubs[last])], ['해지', man(D.churn[last])]] },
+      points: [
+        ['개인 ' + D.subscribers['개인'][last - 1] + '만에서 ' + man(D.subscribers['개인'][last]), '6분기 만에 첫 감소, 해지가 신규 가입을 넘어섬', true],
+        ['전체 ' + subs[last - 1] + '만에서 ' + man(subs[last]), '순증은 전 분기 ' + man(netPrev) + '의 ' + Math.round(net / netPrev * 100) + '%'],
+        ['기업 ' + ent[last - 1] + '만에서 ' + man(ent[last]), '3분기 순증의 ' + Math.round(r1(ent[last] - ent[last - 1]) / net * 100) + '%를 기업 요금제가 채움'],
+      ],
+      foot: '유료 구독자는 분기 말 결제 계정 수. 가족 요금제는 1계정, 기업 요금제는 좌석 1개를 1명으로 셈.',
+    },
+    {
+      kind: 'target-gap', sect: '목표 대비',
+      title: ['3분기 목표에서 가장 먼 지표는', '해지 관리'],
+      sub: '3분기 목표 달성률, %',
+      main: ['bar-progress-to-target', {
+        unit: '%', target: 100, targetText: '목표까지', focus: '해지 관리', digits: 1,
+        sub: '해지 ' + man(D.churn[last]) + ', 목표 ' + D.target.churn + '만 명 이하',
+        rows: [
+          { label: '신규 유료 가입', value: ach(D.newSubs[last], D.target.newSubs) },
+          { label: '유료 구독자', value: ach(subs[last], subsTarget) },
+          { label: '기업 요금제 매출', value: ach(R['기업'][last], D.target.revenue['기업']) },
+          { label: '가족 요금제 매출', value: ach(R['가족'][last], D.target.revenue['가족']) },
+          { label: '개인 요금제 매출', value: ach(R['개인'][last], D.target.revenue['개인']) },
+          { label: '해지 관리', value: ach(D.target.churn, D.churn[last]) },
+        ],
+      }],
+      stat: { small: '3분기 매출 목표 대비', strong: won(revTarget - rev[last]) + ' 모자람', pair: [['매출', won(rev[last])], ['목표', won(revTarget)]] },
+      points: [
+        ['해지 ' + man(D.churn[last]), '목표보다 ' + man(r1(D.churn[last] - D.target.churn)) + ' 많음', true],
+        ['매출 미달 ' + (revTarget - rev[last]) + '억 중 ' + (D.target.revenue['개인'] - R['개인'][last]) + '억이 개인 요금제', '개인 ' + R['개인'][last] + '억, 목표 ' + won(D.target.revenue['개인'])],
+        ['신규 가입은 목표 초과', man(D.newSubs[last]) + ', 목표 ' + man(D.target.newSubs)],
+      ],
+      foot: '달성률 = 실적 ÷ 목표. 해지 관리 = 목표 해지 수 ÷ 실제 해지 수. 유료 구독자 목표 ' + man(subsTarget) + '.',
+    },
+    {
+      kind: 'cause', sect: '원인',
+      title: ['3분기 해지는', '요금 인상, 이용 감소, 결제 실패에 몰림'],
+      sub: '해지 사유별 해지 수, 명 · 2026년 7-9월',
+      main: ['pareto-cumulative', {
+        unit: '명', cut: 80, groupText: '상위 사유 3개', rows: reasons,
+      }],
+      stat: { small: '3분기 해지', strong: man(D.churn[last]), pair: [['전 분기보다', '+' + man(r1(D.churn[last] - D.churn[last - 1]))], ['월 해지율', churnRate[last] + '%']] },
+      points: [
+        [reasons[0].label + ' ' + man(reasons[0].value / 1e4), '7월 개인 요금제 인상 뒤 해지의 ' + Math.round(reasons[0].value / churnPeople * 100) + '%', true],
+        [reasons[1].label + ' ' + man(reasons[1].value / 1e4), '해지 전 30일 이용 4회 미만'],
+        [reasons[2].label + ' ' + man(reasons[2].value / 1e4), '카드 만료, 한도 초과로 자동 결제가 끊김'],
+      ],
+      foot: '해지 사유는 해지 화면 선택 문항 기준, 1명 1사유. 누적 비중 80% 선 안쪽이 상위 사유.',
+    },
+    {
+      kind: 'decide', sect: '결정 요청',
+      title: ['4분기 해지 방어로', '연간 할인과 결제 재시도 시행 요청'],
+      sub: '해지 방어 3안, 안별 예상 효과·비용·시행 기간',
+      main: ['compare-numbers-board', {
+        focus: D.options[0].label, focusMetric: '해지 감소 예상',
+        models: D.options.map((o) => ({ label: o.label, sub: o.sub })),
+        metrics: [
+          { label: '해지 감소 예상', desc: '분기당, 많을수록 좋음', unit: '만 명', better: 'high' },
+          { label: '비용', desc: '4분기', unit: '억 원', better: 'low' },
+          { label: '시행까지', desc: '착수부터', unit: '주', better: 'low' },
+        ],
+        rows: D.options.flatMap((o) => [
+          { label: o.label, metric: '해지 감소 예상', value: o.cut },
+          { label: o.label, metric: '비용', value: o.cost },
+          { label: o.label, metric: '시행까지', value: o.weeks },
+        ]),
+      }],
+      stat: { small: '승인 요청 예산', strong: won(pickCost), pair: [['해지 감소 예상', man(pickCut)], ['3분기 해지 대비', Math.round(pickCut / D.churn[last] * 100) + '%']] },
+      points: [
+        [picks[0].label + ' 시행', '분기 해지 ' + man(picks[0].cut) + ' 감소 예상, ' + won(picks[0].cost) + ', ' + picks[0].weeks + '주 뒤 시행', true],
+        [picks[1].label + ' 시행', '분기 해지 ' + man(picks[1].cut) + ' 감소 예상, ' + won(picks[1].cost) + ', ' + picks[1].weeks + '주 뒤 시행', true],
+        [D.options[2].label + ' 기능은 다음 해로', '개발 ' + D.options[2].weeks + '주, 2027년 1분기 계획에 반영'],
+      ],
+      foot: '해지 감소 예상은 4분기 내부 추정. 비용은 할인 손실과 개발비 합계.',
+    },
+  ];
+
+  // 그리기(글은 textContent, 요소는 createElement)
+  const still = new URLSearchParams(location.search).get('static') !== '0';
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const frame = ([slug, body], title) => {
+    const f = el('iframe');
+    f.title = title;
+    const data = Object.assign({ tokens: D.pieceTokens }, body);
+    f.src = '../../pieces/' + slug + '/index.html?embed=1&bare=1' + (still ? '&static=1' : '') + '&theme=' + D.theme +
+      '#data=' + encodeURIComponent(JSON.stringify(data));
+    return f;
+  };
+  const deck = document.getElementById('deck');
+  slides.forEach((s, i) => {
+    const sec = el('section', 'slide');
+    sec.dataset.slide = s.kind;
+    sec.dataset.kind = s.kind;
+    const sect = el('p', 'sect'); sect.append(el('i'), el('span', null, s.sect)); sec.append(sect);
+    const h = el('h2', 'title'); h.append(document.createTextNode(s.title[0] + ' '), el('em', null, s.title[1])); sec.append(h);
+    sec.append(el('p', 'sub', s.sub));
+    if (s.main) {
+      const p = el('div', 'panel main'); p.append(frame(s.main, s.sub)); sec.append(p);
+      const note = el('aside', 'note');
+      const st = el('div', 'stat');
+      st.append(el('small', null, s.stat.small));
+      const strong = el('strong'); strong.append(el('u', null, s.stat.strong)); st.append(strong);
+      const pair = el('div', 'pair');
+      s.stat.pair.forEach(([k, v]) => { const d = el('span', null, k ? k + ' ' : ''); d.append(el('b', null, v)); pair.append(d); });
+      st.append(pair);
+      const ul = el('ul', 'points');
+      s.points.forEach(([b, t, on]) => { const li = el('li', on ? 'on' : ''); li.append(el('b', null, b), el('span', null, t)); ul.append(li); });
+      note.append(st, ul); sec.append(note);
+    } else {
+      ['left', 'right'].forEach((k) => {
+        const p = el('div', 'panel ' + k);
+        const ph = el('div', 'phead'); ph.append(el('b', null, s[k].head[0]), el('span', null, s[k].head[1]));
+        p.append(ph, frame(s[k].piece, s[k].head[0])); sec.append(p);
+      });
+    }
+    const foot = el('footer', 'foot');
+    const pg = el('span', 'pg', D.company + ' · ' + D.report + '   ');
+    pg.append(el('b', null, String(i + 1)), document.createTextNode(' / ' + slides.length));
+    foot.append(el('span', 'src', s.foot), pg); sec.append(foot);
+    deck.append(sec);
+  });
+
+  // 창 맞춤: ?slide=n 이면 그 장만, 아니면 폭에 맞춰 세로로
+  const n = parseInt(new URLSearchParams(location.search).get('slide'), 10);
+  const one = n >= 1 && n <= slides.length;
+  if (one) { document.documentElement.classList.add('one'); deck.children[n - 1].classList.add('on'); }
+  function fit() {
+    if (one) {
+      const s = Math.min(innerWidth / 1280, innerHeight / 720);
+      deck.style.transform = 'translate(-50%, -50%) scale(' + s + ')';
+      deck.style.transformOrigin = '50% 50%';
+    } else {
+      const s = Math.min(1, innerWidth / 1280);
+      deck.style.transform = 'scale(' + s + ')';
+      deck.style.marginLeft = Math.max(0, (innerWidth - 1280) / 2) + 'px';
+      document.body.style.height = (deck.offsetHeight * s) + 'px';
+    }
+  }
+  addEventListener('resize', fit);
+  fit();
+})();
+</script>
+</body>
+</html>

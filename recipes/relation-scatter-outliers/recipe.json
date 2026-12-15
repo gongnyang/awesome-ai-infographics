@@ -1,0 +1,58 @@
+{
+  "slug": "relation-scatter-outliers",
+  "ko": "두 지표의 관계와 벗어난 곳",
+  "en": "Relation with an outlier",
+  "oneLiner": "위 전체 폭 산점도에 추세선을 긋고 가장 멀리 벗어난 점 하나를 짚은 뒤, 아래 세 칸에서 그 점이 언제부터, 무엇 때문에, 어떤 상태인지 받치는 한 장.",
+  "says": "두 지표는 대체로 이렇게 같이 움직이는데 여기 한 곳만 크게 벗어났고, 그 까닭은 이것임.",
+  "layout": "hero-top-three-below",
+  "steps": [
+    {
+      "slot": "hero",
+      "piece": "scatter-trend-outliers",
+      "role": "주인공",
+      "note": "모든 센터를 점으로 찍고 추세선에서 가장 멀리 벗어난 센터 하나를 면으로 세워 추세 대비 차이를 넣음."
+    },
+    {
+      "slot": "support-1",
+      "piece": "sparkline-strip",
+      "role": "보조",
+      "note": "벗어난 센터 하나의 같은 지표를 시간으로 펼쳐 언제부터 벗어났는지 보임. 끝 값이 산점도의 점과 같아야 함."
+    },
+    {
+      "slot": "support-2",
+      "piece": "segmented-share-bar",
+      "role": "보조",
+      "note": "같은 값을 비용 항목으로 쪼개 무엇이 끌어올렸는지 보임. 합계가 산점도 값과 같아야 함."
+    },
+    {
+      "slot": "support-3",
+      "piece": "gauge-arc-target",
+      "role": "보조",
+      "note": "벗어난 까닭으로 짚는 운영 상태 하나를 목표 대비로 보임."
+    }
+  ],
+  "useWhen": "두 지표가 함께 움직이는 관계를 먼저 보이고, 그 관계에서 벗어난 한 곳을 골라 까닭까지 짚는 분석 장에서 고름.",
+  "avoid": "관계 자체가 약해 추세선이 뜻이 없거나 벗어난 곳이 셋 이상 같은 무게면 쓰지 않음. 벗어난 곳을 풀 자료가 없으면 note-left-hero-right에 산점도 하나만 둠.",
+  "slides": [
+    "relation"
+  ],
+  "routes": [
+    "analysis"
+  ],
+  "theme": "fintech",
+  "alternates": {
+    "hero": [
+      "bubble-three-measures",
+      "hexbin-density"
+    ],
+    "support-1": [
+      "line-short-points"
+    ],
+    "support-2": [
+      "pie-few-parts"
+    ],
+    "support-3": [
+      "bar-progress-to-target"
+    ]
+  }
+}

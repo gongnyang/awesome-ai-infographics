@@ -1,0 +1,20 @@
+{
+  "slug": "regression-ci-band",
+  "family": "chart",
+  "kind": "회귀선과 신뢰 띠(regression with confidence band)",
+  "ko": "회귀선과 신뢰 띠",
+  "en": "Scatter with a least-squares line, its 95% confidence band, and a slope triangle plate",
+  "oneLiner": "점들에 최소제곱 회귀선을 긋고 평균 반응의 95% 신뢰 띠를 옅은 면으로 깖. 회귀선을 빗변으로 하는 기울기 삼각형을 강조 면으로 세워 그 안에 기울기 값을 넣고, 두 다리 옆에 가로 증가와 세로 증가를 적어 기울기 = 세로 ÷ 가로를 보임. 띠가 가장 넓은 끝에 띠 이름",
+  "question": ["관계"],
+  "shape": "xy",
+  "answers": ["관계"],
+  "expression": ["추세선", "한 곳 강조", "표식 안 숫자", "주석"],
+  "dataShape": "{kicker, title, titleEm, note, unit(세로 값 단위), xUnit(가로 값 단위), xLabel, yLabel, slopeLabel(숫자 위 이름, 기본 '기울기'), perText(숫자 아래 딸린 글, 예 '학습 1시간당'), bandText(띠 이름, 기본 '95% 신뢰 띠', 빈 글이면 숨김), run(삼각형 가로 길이, 선택: 없으면 자료 범위의 45-75%에서 숫자가 가장 크게 드는 값), rows: [{x, y}] 3-200점(201점부터 잘림)}. 회귀선·신뢰 띠(t 분포, 자유도 n−2)·기울기는 그리면서 계산",
+  "useWhen": "두 수치의 직선 관계에서 기울기(x가 1 늘 때 y 변화)가 결론이고, 추정의 불확실성을 띠로 함께 보일 때. 데이터 분석 강의의 회귀 단원, 분석 보고의 효과 크기 장",
+  "avoid": "추세에서 벗어난 점이 결론이면 scatter-trend-outliers, 시간 흐름에 따른 예측 구간이면 forecast-fan-band, 관계가 곡선이라 직선이 뜻이 없을 때",
+  "motion": "등장",
+  "motionRef": ["line-draw"],
+  "origin": { "type": "original", "from": "" },
+  "license": "MIT",
+  "credits": []
+}

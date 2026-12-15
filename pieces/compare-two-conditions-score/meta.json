@@ -1,0 +1,33 @@
+{
+  "slug": "compare-two-conditions-score",
+  "family": "infographic",
+  "kind": "two-condition contrast",
+  "ko": "대비판",
+  "en": "Two-condition score comparison",
+  "oneLiner": "같은 검수 과제의 두 조건을 나란히 놓고 정답 건수를 눈금과 분수로 표시한다.",
+  "answers": [
+    "개념 비교",
+    "비교"
+  ],
+  "expression": [
+    "조건별 설명",
+    "성공 건수 눈금",
+    "막대에 붙인 분수"
+  ],
+  "dataShape": "{kicker, title, titleAccent?, note, conditions:[{label,details:[설명 2–3줄],value,total,focus?}] 2개, metric}",
+  "useWhen": "동일한 평가 기준에서 조건에 따른 성공 건수를 비교할 때",
+  "avoid": "조건마다 평가 항목이나 표본 성격이 달라 직접 비교하기 어려울 때",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "question": "개념 비교/비교",
+  "shape": "two-points",
+  "focus_device": "강조 쪽 결과 숫자",
+  "track": "deck",
+  "themes": []
+}

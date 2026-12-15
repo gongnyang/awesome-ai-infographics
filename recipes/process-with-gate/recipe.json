@@ -1,0 +1,44 @@
+{
+  "slug": "process-with-gate",
+  "ko": "판정과 되돌림이 있는 과정",
+  "en": "Process with a gate and a return path",
+  "oneLiner": "위 전체 폭에 단계 흐름과 판정 지점, 걸리면 앞 단계로 돌아가는 굵은 되돌림 길을 주인공으로 두고, 아래에 판정에서 통과와 되돌림으로 갈린 양과 판정 기준 3줄을 붙인 한 장.",
+  "says": "일은 이 순서로 가고, 이 지점에서 판정해 걸리면 이 단계로 되돌아감. 되돌아가는 양은 이만큼임.",
+  "layout": "hero-top-support-note",
+  "steps": [
+    {
+      "slot": "hero",
+      "piece": "loop-reject-retry",
+      "role": "주인공",
+      "note": "단계 5개를 한 줄로 잇고 판정 단계를 마름모로, 걸렸을 때 돌아가는 길을 굵은 강조 면으로 그림. 되돌림이 닿는 단계가 판정 기준이 고치라는 단계와 같아야 함."
+    },
+    {
+      "slot": "support",
+      "piece": "unit-tokens-routing",
+      "role": "보조",
+      "note": "판정에 들어온 전체를 점 하나 = 1건으로 판정 줄기에서 통과·되돌림 갈래로 나눔. 되돌림 갈래에 focus, 갈래 이름은 주인공의 되돌림 길과 같은 말. tokens --accent를 주인공 강조색의 옅은 색으로 둬 같은 길임을 잇되 주인공보다 가라앉힘. 숫자는 갈래 면 안에 들어감."
+    }
+  ],
+  "useWhen": "강의에서 과정을 가르치되 그 안의 판정 지점과 실패 때 어디로 돌아가는지를 같이 보여야 할 때 고름.",
+  "avoid": "되돌림이 없는 곧은 과정이면 쓰지 않고 how-it-works나 steps-strip을 씀. 판정이 둘 이상이면 장을 나눔.",
+  "slides": [
+    "process"
+  ],
+  "routes": [
+    "lecture",
+    "project"
+  ],
+  "theme": "plain",
+  "alternates": {
+    "hero": [
+      "state-machine-exception",
+      "gate-pipeline-stages",
+      "approval-pin-curve"
+    ],
+    "support": [
+      "unit-dots-people-share",
+      "bar-single-accent",
+      "fanout-return-ledger"
+    ]
+  }
+}

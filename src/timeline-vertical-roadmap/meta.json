@@ -1,0 +1,20 @@
+{
+  "slug": "timeline-vertical-roadmap",
+  "family": "chart",
+  "kind": "타임라인(세로 로드맵)",
+  "ko": "세로 로드맵, 지금 단계 강조",
+  "en": "Vertical roadmap line where the current stage branches out into the focus plate",
+  "oneLiner": "왼쪽 시기 열 옆에 가는 세로 줄기 하나를 긋고 단계마다 고리 마디를 단 로드맵·연표. 지난 구간은 실선과 심 찬 마디, 앞으로 할 구간은 점선과 빈 고리. 지금 단계만 마디에서 오른쪽으로 가지가 뻗어 받침 면이 되고 그 안에 진척률(없으면 결론 낱말)과 단계 이름·설명, 아래쪽에 진척 선. 세로 판형(덱 반쪽, 500x560 칸)에 맞음",
+  "question": "과정·구조,일정",
+  "shape": "steps",
+  "answers": ["과정·구조", "일정"],
+  "expression": ["한 곳 강조", "표식 안 숫자", "채움과 윤곽"],
+  "dataShape": "{kicker, title, titleEm, note, current: 지금 단계(0부터 번호 | label | when, 없으면 첫 단계), progress: 지금 단계 진척률 0-100(선택), nowWord: progress가 없을 때 강조 면에 넣을 낱말(선택, 기본 '지금'), steps: [{when, label, desc}]} 단계 1-8개(넘치면 외 n개). 위에서 아래로 시간 순. 지금 단계의 desc는 강조 숫자 옆 근거 글로 쓰임",
+  "useWhen": "단계별 로드맵·연도별 연표를 세로 판형에 놓고, 지금 어느 단계에 와 있는지(와 그 단계 진척)가 결론일 때",
+  "avoid": "단계 기간의 겹침·길이가 결론이면 roadmap-quarter-lanes·gantt-today-progress, 가로 판형 이정표는 timeline-milestones, 단계 9개 이상",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": { "type": "original", "from": "세로 로드맵 꼴(AntV sequence-roadmap-vertical 이름만 참고, 그림·코드 안 옮김)" },
+  "license": "MIT",
+  "credits": []
+}

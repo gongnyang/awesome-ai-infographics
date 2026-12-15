@@ -1,0 +1,31 @@
+{
+  "kicker": "가상 원자재 A 주간 구매 단가, 원/kg, 20주",
+  "title": "구매 단가가 가장 크게 떨어진 주는 12주차, 주중 저가는 20주 최저까지 내려감",
+  "titleEm": "주중 저가는 20주 최저까지 내려감",
+  "note": "가상 원자재의 주간 시가·고가·저가·종가. 예시 데이터(지어낸 수치)",
+  "unit": "원",
+  "format": "integer",
+  "lowText": "주중 저가",
+  "rows": [
+    { "label": "1주", "open": 1380, "high": 1405, "low": 1362, "close": 1398 },
+    { "label": "2주", "open": 1398, "high": 1430, "low": 1385, "close": 1421 },
+    { "label": "3주", "open": 1421, "high": 1426, "low": 1371, "close": 1384 },
+    { "label": "4주", "open": 1384, "high": 1418, "low": 1376, "close": 1410 },
+    { "label": "5주", "open": 1410, "high": 1462, "low": 1402, "close": 1455 },
+    { "label": "6주", "open": 1455, "high": 1471, "low": 1420, "close": 1432 },
+    { "label": "7주", "open": 1432, "high": 1488, "low": 1428, "close": 1479 },
+    { "label": "8주", "open": 1479, "high": 1516, "low": 1466, "close": 1502 },
+    { "label": "9주", "open": 1502, "high": 1508, "low": 1458, "close": 1470 },
+    { "label": "10주", "open": 1470, "high": 1538, "low": 1463, "close": 1529 },
+    { "label": "11주", "open": 1529, "high": 1575, "low": 1518, "close": 1560 },
+    { "label": "12주", "open": 1560, "high": 1572, "low": 1120, "close": 1300 },
+    { "label": "13주", "open": 1300, "high": 1346, "low": 1262, "close": 1331 },
+    { "label": "14주", "open": 1331, "high": 1352, "low": 1290, "close": 1312 },
+    { "label": "15주", "open": 1312, "high": 1368, "low": 1305, "close": 1359 },
+    { "label": "16주", "open": 1359, "high": 1392, "low": 1341, "close": 1378 },
+    { "label": "17주", "open": 1378, "high": 1384, "low": 1322, "close": 1336 },
+    { "label": "18주", "open": 1336, "high": 1371, "low": 1328, "close": 1362 },
+    { "label": "19주", "open": 1362, "high": 1405, "low": 1350, "close": 1394 },
+    { "label": "20주", "open": 1394, "high": 1412, "low": 1373, "close": 1388 }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "slug": "oss-xkcd-radar",
+  "family": "chart",
+  "kind": "레이더",
+  "ko": "chart.xkcd 손그림 레이더",
+  "en": "chart.xkcd hand-drawn radar",
+  "oneLiner": "여러 축 점수를 손그림 윤곽으로 겹친 chart.xkcd 기본 레이더 차트",
+  "answers": [
+    "비교"
+  ],
+  "expression": [
+    "라이브러리 기본 꼴",
+    "흑백",
+    "손그림",
+    "범례"
+  ],
+  "dataShape": "{kicker, title, note, type, labels: [축 이름], series: [{name, values}]} 1-2계열, 4-7축",
+  "useWhen": "두 대상의 여러 기준 윤곽을 가볍게 비교할 때",
+  "avoid": "정확한 점수 비교, 공식 보고",
+  "motion": "none",
+  "origin": {
+    "type": "original",
+    "from": "chart.xkcd 기본 예제 꼴"
+  },
+  "license": "MIT",
+  "credits": [
+    {
+      "title": "chart.xkcd 2.0.12",
+      "url": "https://github.com/timqian/chart.xkcd",
+      "license": "MIT"
+    }
+  ],
+  "track": "base",
+  "engine": "chartxkcd",
+  "themes": [],
+  "motionRef": []
+}

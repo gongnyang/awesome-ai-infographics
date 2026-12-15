@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>가지 펼침</title>
+<style>
+:root{--bg:#faf9f6;--ink:#111111;--muted:#6B6B6B;--accent:#111111;--accent-2:#111111;--surface:color-mix(in srgb,var(--bg) 94%,var(--ink));--line:2;--font:"Pretendard","Pretendard Variable",system-ui,sans-serif;--pale:color-mix(in srgb,var(--ink) 17%,var(--bg));--mid:color-mix(in srgb,var(--ink) 35%,var(--bg));--paper:#fff}
+*{box-sizing:border-box}html,body{height:100%;margin:0;background:var(--bg);color:var(--ink);font-family:var(--font)}body{display:grid;place-items:center}.stage{position:relative}svg{width:100%;height:100%;display:block}text{letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+</style>
+<script data-tokens-override>
+/* #data= 안의 tokens 객체({"--accent":"#..."})를 :root에 덮어씀. 조합·예시가 조각 색을 한 체계로 맞출 때 씀 */
+(function(){function apply(){try{var m=location.hash.match(/(?:^#|&)data=([^&]*)/);if(!m)return;var d=JSON.parse(decodeURIComponent(m[1]));var t=d&&d.tokens;if(!t||typeof t!=="object")return;var s=document.documentElement.style;Object.keys(t).forEach(function(k){if(/^--[a-z0-9-]+$/.test(k))s.setProperty(k,String(t[k]));});}catch(e){}}apply();addEventListener("hashchange",apply);})();
+</script>
+</head>
+<body>
+<main class="stage" data-screen><svg role="img"></svg></main>
+<script type="application/json" id="data">
+{
+  "kicker": "편집 기록  /  지면 구성",
+  "title": "탐사 수첩에서 가장 길게 펼쳐진 생태 만화",
+  "titleAccent": "생태 만화",
+  "note": "가상 어린이 잡지 편집안 · 가지 두께는 배정한 쪽수에 비례",
+  "source": "습지 탐사 수첩",
+  "sourceLabel": "현장 원본",
+  "unit": "쪽",
+  "branches": [
+    {
+      "label": "탐방 지도",
+      "value": 4
+    },
+    {
+      "label": "관찰 일지",
+      "value": 8
+    },
+    {
+      "label": "생태 만화",
+      "value": 12
+    },
+    {
+      "label": "낱말 사전",
+      "value": 6
+    }
+  ],
+  "focus": 2,
+  "output": "갈대밭의 하루",
+  "outputLabel": "완성 원고"
+}
+</script>
+<script>
+(() => {
+'use strict';
+const root=document.documentElement, stage=document.querySelector('.stage'), svg=stage.querySelector('svg');
+const query=new URLSearchParams(location.search);
+for(const flag of ['static','embed','bare']) root.toggleAttribute('data-'+flag,query.get(flag)==='1');
+const initial=JSON.parse(document.querySelector('#data').textContent);
+const ink='var(--ink)', muted='var(--muted)', surface='var(--surface)', pale='var(--pale)', mid='var(--mid)', bg='var(--bg)', white='var(--paper)', accent='url(#highlight)';
+function element(tag,attrs,container=svg){
+  const node=document.createElementNS('http://www.w3.org/2000/svg',tag);
+  for(const [key,value] of Object.entries(attrs)) node.setAttribute(key,value);
+  container.append(node);
+  return node;
+}
+function label(x,y,value,size,weight=600,fill=ink,anchor='start',room=0){
+  const t=element('text',{x,y,fill,'font-size':size,'font-weight':weight,'text-anchor':anchor});
+  t.textContent=String(value ?? '');
+  const measured=t.getComputedTextLength();
+  if(room>0 && measured>room)t.setAttribute('transform',`translate(${x} 0) scale(${room/measured} 1) translate(${-x} 0)`);
+  return t;
+}
+function rect(x,y,width,height,fill,rx=0){return element('rect',{x,y,width,height,rx,fill})}
+function path(d,fill='none',stroke='none',width='var(--line)'){return element('path',{d,fill,stroke,'stroke-width':width,'stroke-linejoin':'round','stroke-linecap':'round'})}
+function circle(cx,cy,r,fill){return element('circle',{cx,cy,r,fill})}
+function render(){
+  let data=initial;
+  try{const m=location.hash.match(/(?:^#|&)data=([^&]*)/);if(m)data={...initial,...JSON.parse(decodeURIComponent(m[1]))}}catch{}
+  const embed=root.hasAttribute('data-embed'), bare=root.hasAttribute('data-bare');
+  const W=embed?Math.max(640,Math.min(1280,innerWidth)):1280;
+  const scale=embed?innerWidth/W:Math.min(innerWidth/W,innerHeight/720);
+  const H=embed?innerHeight/scale:720, small=W<900;
+  stage.style.width=W*scale+'px';stage.style.height=H*scale+'px';
+  svg.replaceChildren();svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('aria-label',data.title);
+  const defs=element('defs',{}), gradient=element('linearGradient',{id:'highlight',x1:0,y1:1,x2:1,y2:0,gradientUnits:'objectBoundingBox'},defs);
+  for(const [offset,color] of [['0%','var(--accent)'],['48%','var(--accent)'],['100%','var(--accent-2)']])element('stop',{offset,'stop-color':color},gradient);
+  const M=small?22:52;
+  if(!bare){
+    label(M,small?24:50,data.kicker,small?18:16,680,muted);
+    const fs=small?30:51;
+    const heading=label(M,small?65:117,'',fs,780);
+    const split=data.titleAccent && data.title.endsWith(data.titleAccent)?data.title.length-data.titleAccent.length:data.title.length;
+    element('tspan',{fill:muted,'xml:space':'preserve'},heading).textContent=data.title.slice(0,split);
+    element('tspan',{fill:ink},heading).textContent=data.title.slice(split);
+    if(heading.getComputedTextLength()>W-2*M){heading.setAttribute('textLength',W-2*M);heading.setAttribute('lengthAdjust','spacingAndGlyphs')}
+    label(M,H-16,data.note,small?18:14,500,muted,'start',W-2*M);
+  }
+  const X=M,Y=bare?(small?16:28):(small?80:158),w=W-2*M,h=H-Y-(bare?Y:(small?46:63));
+  const startX=X+w*.19, endX=X+w*.40, cy=Y+h*.49;
+  const bookH=Math.min(h*.38,w*.155), bookW=w*.18, bookY=cy-bookH/2;
+  const maxValue=Math.max(1,...data.branches.map(b=>b.value));
+  const step=h*.82/data.branches.length, firstY=Y+h*.09+step*.5;
+  data.branches.forEach((b,i)=>{
+    const y=firstY+step*i, selected=i===data.focus, color=selected?ink:mid;
+    const curve=`M${startX-8} ${cy} C${startX+w*.105} ${cy} ${endX-w*.09} ${y} ${endX} ${y}`;
+    path(curve,'none',color,Math.max(2,b.value/maxValue*Math.min(14,step*.24)));
+    const markH=Math.min(step*.82,small?58:82),markW=w*.295;
+    if(selected){
+      path(`M${endX} ${y} H${X+w*.78}`,'none',color,3);
+      rect(endX-2,y-markH/2,markW,markH,accent,markH*.14);
+    }
+    label(endX+w*.015,y+(selected?markH*.15:7),b.label+'  '+b.value+data.unit,selected?(small?30:41):(small?20:28),selected?760:620,selected?white:muted,'start',markW-w*.035);
+    if(selected){
+      const ox=X+w*.764, ow=w*.235, oh=Math.min(h*.32,w*.118);
+      const oy=Math.max(Y,Math.min(y-oh/2,Y+h-oh));
+      rect(ox+5,oy+5,ow-5,oh,pale,3);
+      rect(ox,oy,ow-5,oh,surface,3);
+      label(ox+w*.014,oy+oh*.34,data.outputLabel,small?18:19,610,muted);
+      label(ox+w*.014,oy+oh*.73,data.output,small?24:34,760,ink,'start',ow-w*.032);
+    }
+  });
+  rect(X+7,bookY+7,bookW,bookH,mid,3);
+  rect(X,bookY,bookW,bookH,pale,3);
+  rect(X,bookY,Math.max(4,bookW*.047),bookH,muted,2);
+  label(X+bookW*.13,bookY+bookH*.35,data.sourceLabel,small?18:20,580,muted);
+  label(X+bookW*.13,bookY+bookH*.73,data.source,small?23:32,750,ink,'start',bookW*.80);
+}
+render();
+addEventListener('resize',render);addEventListener('hashchange',render);document.fonts.ready.then(render);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "slug": "dashboard-support-sla",
+  "kind": "dashboard",
+  "route": "dashboard",
+  "ko": "쇼핑몰 고객센터 주간 응답 기한 대시보드",
+  "en": "E-commerce support weekly SLA dashboard",
+  "oneLiner": "가상 쇼핑몰 고객센터의 한 주 첫 응답 기한(4시간)을 보는 발광 다크 화면. 결론 제목과 필터 칩, 전주 대비와 8주 스파크가 붙은 지표 띠 5칸 아래 기한선이 그어진 첫 응답 시간 분포를 주인공으로 두고, 요일·시각별 기한 넘김 히트맵, 문의 유형 트리맵, 접수 경로별 준수율 8주 표로 어디서 넘겼는지 따라감.",
+  "theme": "glow",
+  "uses": {
+    "pieces": ["histogram-threshold-tail", "heatmap-category-matrix", "treemap-flat", "spark-table-metrics"],
+    "layouts": [],
+    "recipes": []
+  }
+}

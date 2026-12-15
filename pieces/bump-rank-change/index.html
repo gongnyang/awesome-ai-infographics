@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bump-rank-change</title>
+<style>
+  :root {
+    --bg: #15131F;
+    --surface: color-mix(in srgb, var(--bg) 92%, var(--ink));
+    --ink: #EEEBF6;
+    --muted: #77718F;
+    --accent: #F5C443;
+    --accent-2: #F5C443;
+    --line: 3px;
+    --font: "Pretendard", "Pretendard Variable", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; overflow: hidden; background: var(--bg); }
+  body { font-family: var(--font); color: var(--ink); -webkit-font-smoothing: antialiased; }
+
+  .stage {
+    position: absolute; left: 50%; top: 50%;
+    width: 1280px; height: 720px;
+    transform: translate(-50%, -50%);
+    transform-origin: 50% 50%;
+    background: var(--bg);
+    display: grid; grid-template-rows: auto 1fr auto;
+    padding: 58px 80px 38px;
+    overflow: hidden;
+  }
+  html[data-embed] .stage { left: 0; top: 0; transform-origin: 0 0; padding: 26px 30px 18px; }
+  html[data-bare] .head, html[data-bare] .foot { display: none; }
+  html[data-bare] .stage { grid-template-rows: 1fr; padding: 34px 48px; }
+  html[data-bare][data-embed] .stage { padding: 14px 18px; }
+
+  .head { margin-bottom: 30px; }
+  html[data-embed] .head { margin-bottom: 16px; }
+  .kicker {
+    font-size: 17px; font-weight: 500; letter-spacing: -0.005em;
+    color: color-mix(in srgb, var(--ink) 58%, var(--bg));
+  }
+  .title {
+    margin-top: 10px;
+    font-size: 40px; font-weight: 700; line-height: 1.25; letter-spacing: -0.025em;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .plot { position: relative; min-height: 0; }
+  .plot svg { position: absolute; inset: 0; display: block; overflow: visible; }
+  .foot {
+    margin-top: 22px; padding-top: 12px;
+    border-top: var(--line) solid color-mix(in srgb, var(--muted) 22%, var(--bg));
+    border-top-width: 1px;
+    font-size: 14px; color: color-mix(in srgb, var(--ink) 48%, var(--bg));
+  }
+
+  svg text { font-family: var(--font); font-variant-numeric: tabular-nums; }
+  .period { fill: color-mix(in srgb, var(--ink) 55%, var(--bg)); font-weight: 600; }
+  .guide { stroke: color-mix(in srgb, var(--muted) 30%, var(--bg)); stroke-width: 1; stroke-dasharray: 2 6; }
+  .trail { fill: none; stroke: color-mix(in srgb, var(--muted) 62%, var(--bg)); stroke-width: var(--line); stroke-linecap: round; stroke-linejoin: round; }
+  .trail.is-focus { stroke: var(--accent); stroke-width: calc(var(--line) * 2.2); }
+  .halo { fill: none; stroke: var(--bg); stroke-linecap: round; stroke-linejoin: round; }
+  .pip { fill: color-mix(in srgb, var(--muted) 70%, var(--bg)); }
+  .node { fill: var(--bg); stroke: color-mix(in srgb, var(--muted) 75%, var(--bg)); stroke-width: 2; }
+  .node.is-focus { fill: var(--accent); stroke: var(--accent); }
+  .rank { fill: color-mix(in srgb, var(--ink) 72%, var(--bg)); font-weight: 600; }
+  .rank.is-focus { fill: var(--bg); font-weight: 800; }
+  .name { fill: color-mix(in srgb, var(--ink) 62%, var(--bg)); font-weight: 500; }
+  .name.is-focus { fill: var(--accent); font-weight: 700; }
+</style>
+<script data-tokens-override>
+/* #data= 안의 tokens 객체({"--accent":"#..."})를 :root에 덮어씀. 조합·예시가 조각 색을 한 체계로 맞출 때 씀 */
+(function(){function apply(){try{var m=location.hash.match(/(?:^#|&)data=([^&]*)/);if(!m)return;var d=JSON.parse(decodeURIComponent(m[1]));var t=d&&d.tokens;if(!t||typeof t!=="object")return;var s=document.documentElement.style;Object.keys(t).forEach(function(k){if(/^--[a-z0-9-]+$/.test(k))s.setProperty(k,String(t[k]));});}catch(e){}}apply();addEventListener("hashchange",apply);})();
+</script>
+</head>
+<body>
+<main class="stage">
+  <header class="head">
+    <p class="kicker" id="kicker"></p>
+    <h1 class="title" id="title"></h1>
+  </header>
+  <div class="plot" id="plot"><svg id="chart" role="img"></svg></div>
+  <footer class="foot" id="note"></footer>
+</main>
+
+<script type="application/json" id="data">
+{
+  "kicker": "동네 도서관 장르별 대출 순위, 월별",
+  "title": "과학 도서가 다섯 달 사이 6위에서 1위로 오름",
+  "note": "순위는 그달 대출 권수 기준. 예시 데이터(지어낸 수치)",
+  "periods": ["3월", "4월", "5월", "6월", "7월"],
+  "rows": [
+    { "label": "소설", "ranks": [1, 1, 2, 2, 3] },
+    { "label": "요리", "ranks": [2, 3, 4, 5, 4] },
+    { "label": "여행", "ranks": [3, 2, 1, 1, 2] },
+    { "label": "역사", "ranks": [4, 6, 5, 3, 5] },
+    { "label": "만화", "ranks": [5, 5, 6, 6, 6] },
+    { "label": "과학", "ranks": [6, 4, 3, 4, 1], "focus": true }
+  ]
+}
+</script>
+<!--
+  데이터 꼴
+  periods  시점 이름 3-6개
+  rows     {label, ranks, focus?} 4-8행. ranks는 periods와 같은 길이의 순위(1이 맨 위). 빈 칸은 null
+           focus가 없으면 처음과 끝 순위 차가 가장 크게 오른 행을 강조
+-->
+<script>
+(() => {
+  const stage = document.querySelector('.stage');
+  const plot = document.getElementById('plot');
+  const svg = document.getElementById('chart');
+  const NS = svg.namespaceURI;
+  const params = new URLSearchParams(location.search);
+  const FLAG = { embed: params.get('embed') === '1', bare: params.get('bare') === '1', static: params.get('static') === '1' };
+  for (const k in FLAG) if (FLAG[k]) document.documentElement.setAttribute('data-' + k, '');
+  const still = FLAG.static || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // 보통은 1280x720 무대를 비율 유지로 늘림
+  // embed면 그리는 폭 W = 창 폭을 640-1280으로 자른 값, 높이 H = 창 높이 x (W / 창 폭), 배율 = 창 폭 / W
+  let lastW = 0, lastH = 0, narrow = false;
+  function fit() {
+    let w = 1280, h = 720, s;
+    if (FLAG.embed) {
+      w = Math.max(640, Math.min(1280, window.innerWidth));
+      s = window.innerWidth / w;
+      h = window.innerHeight / s;
+      stage.style.transform = 'scale(' + s + ')';
+    } else {
+      s = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+      stage.style.transform = 'translate(-50%, -50%) scale(' + s + ')';
+    }
+    stage.style.width = w + 'px';
+    stage.style.height = h + 'px';
+    // 좁은 판: embed에서 그리는 폭이 900보다 작음
+    narrow = FLAG.embed && w < 900;
+    if (narrow) document.documentElement.setAttribute('data-narrow', ''); else document.documentElement.removeAttribute('data-narrow');
+    const changed = Math.abs(w - lastW) > 0.5 || Math.abs(h - lastH) > 0.5;
+    lastW = w; lastH = h;
+    return changed;
+  }
+
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+
+
+  // 주소 끝 #data=<encodeURIComponent(JSON)> 를 데이터 블록 위에 얕게 덮어씀. 파싱 실패면 무시
+  function hashData() {
+    const m = /^#data=([\s\S]*)$/.exec(location.hash);
+    if (!m) return null;
+    try {
+      const o = JSON.parse(decodeURIComponent(m[1]));
+      return o && typeof o === 'object' && !Array.isArray(o) ? o : null;
+    } catch (e) { return null; }
+  }
+
+  function readData() {
+    let raw;
+    try { raw = JSON.parse(document.getElementById('data').textContent); } catch (e) { raw = {}; }
+    const d = Object.assign({}, Array.isArray(raw) ? { rows: raw } : (raw || {}), hashData());
+    let m = Array.isArray(d.periods) ? d.periods.length : 0;
+    d.rows = (Array.isArray(d.rows) ? d.rows : [])
+      .filter((r) => r && r.label != null && Array.isArray(r.ranks))
+      .map((r) => Object.assign({}, r, {
+        label: String(r.label),
+        ranks: r.ranks.map((v) => (v == null || !isFinite(Number(v)) ? null : Number(v)))
+      }));
+    if (!m) m = Math.max(0, ...d.rows.map((r) => r.ranks.length));
+    d.periods = (Array.isArray(d.periods) ? d.periods : []).map(String);
+    while (d.periods.length < m) d.periods.push(String(d.periods.length + 1));
+    d.periods = d.periods.slice(0, m);
+    d.rows.forEach((r) => { r.ranks = r.ranks.slice(0, m); while (r.ranks.length < m) r.ranks.push(null); });
+    return d;
+  }
+
+  // 강조 행: focus가 true인 첫 행, 없으면 처음과 끝 사이에 가장 많이 오른 행
+  function focusIndex(rows) {
+    const i = rows.findIndex((r) => r.focus === true);
+    if (i >= 0) return i;
+    let best = 0, gain = -Infinity;
+    rows.forEach((r, k) => {
+      const a = r.ranks.find((v) => v != null), b = [...r.ranks].reverse().find((v) => v != null);
+      const g = a != null && b != null ? a - b : -Infinity;
+      if (g > gain) { gain = g; best = k; }
+    });
+    return best;
+  }
+
+  function el(name, attrs, parent) {
+    const e = document.createElementNS(NS, name);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+
+  function measure(text, cls, size) {
+    const t = el('text', { class: cls, x: 0, y: -999 }, svg);
+    t.style.fontSize = size + 'px';
+    t.textContent = text;
+    const w = t.getComputedTextLength();
+    svg.removeChild(t);
+    return w;
+  }
+
+  function clip(text, cls, size, maxW) {
+    if (measure(text, cls, size) <= maxW) return text;
+    let s = text;
+    while (s.length > 1 && measure(s + '…', cls, size) > maxW) s = s.slice(0, -1);
+    return s + '…';
+  }
+
+  function setText(id, text) {
+    const node = document.getElementById(id);
+    node.textContent = text || '';
+    node.style.display = text ? '' : 'none';
+  }
+
+  function fitTitle(node, max, min) {
+    let size = max;
+    node.style.fontSize = size + 'px';
+    while (node.scrollWidth > node.clientWidth && size > min) {
+      size -= 1;
+      node.style.fontSize = size + 'px';
+    }
+  }
+
+  // 아주 작은 tween 엔진. 시간은 초
+  let raf = 0;
+  const ease = (p) => 1 - Math.pow(1 - p, 3);
+  function play(tweens) {
+    cancelAnimationFrame(raf);
+    tweens.forEach((w) => w.f(0));
+    let start = null;
+    function frame(now) {
+      if (start === null) start = now;
+      const t = (now - start) / 1000;
+      let done = true;
+      tweens.forEach((w) => {
+        let p = (t - w.t0) / w.d;
+        p = p < 0 ? 0 : p > 1 ? 1 : p;
+        if (p < 1) done = false;
+        w.f((w.e || ease)(p));
+      });
+      if (!done) raf = requestAnimationFrame(frame);
+    }
+    raf = requestAnimationFrame(frame);
+  }
+
+  function render(animate) {
+    cancelAnimationFrame(raf);
+    const d = readData();
+    setText('kicker', d.kicker);
+    setText('title', d.title);
+    setText('note', d.note);
+    fitTitle(document.getElementById('title'), FLAG.embed ? 30 : 40, 20);
+
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    const W = plot.clientWidth;
+    const H = plot.clientHeight;
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    svg.setAttribute('width', W);
+    svg.setAttribute('height', H);
+    svg.setAttribute('aria-label', d.title || '');
+
+    const rows = d.rows;
+    const n = rows.length;
+    const m = d.periods.length;
+    if (!n || m < 2) return;
+    const fi = focusIndex(rows);
+    const maxRank = Math.max(n, ...rows.flatMap((r) => r.ranks.filter((v) => v != null)));
+
+    // 시점 이름 줄 높이, 순위 한 칸 높이, 글자 크기
+    // 좁은 판은 글자를 18px 아래로 내리지 않고 시점 이름은 양 끝만
+    const fsP = narrow ? 18 : Math.round(clamp(H * 0.032, 12, 17));
+    const headH = Math.round(fsP * 2.6);
+    const band = (H - headH) / maxRank;
+    const fs = Math.round(clamp(band * 0.3, narrow ? 18 : 13, 22));
+    const r = clamp(band * 0.2, narrow ? 13 : 8, 15);
+    const fsR = narrow ? 18 : Math.round(clamp(r * 1.05, 10, 15));
+    const lw = clamp(band * 0.05, 2, 3.5);
+
+    // 양 끝 이름 칸 폭을 재서 선이 쓸 폭을 정함
+    const nameMax = W * 0.2;
+    const nameW = Math.min(nameMax, Math.max(...rows.map((row, i) => measure(row.label, 'name' + (i === fi ? ' is-focus' : ''), fs))));
+    const pad = r + 12;
+    const xL = nameW + pad;
+    const xR = W - nameW - pad;
+    const X = (j) => xL + j * (xR - xL) / (m - 1);
+    const Y = (rank) => headH + band * (rank - 1) + band / 2;
+
+    // 시점 이름과 세로 안내선
+    const gGuide = el('g', {}, svg);
+    d.periods.forEach((p, j) => {
+      el('line', { class: 'guide', x1: X(j), x2: X(j), y1: headH - 4, y2: H }, gGuide);
+      if (narrow && j > 0 && j < m - 1) return;
+      const t = el('text', { class: 'period', x: X(j), y: fsP * 1.1, 'text-anchor': 'middle', 'dominant-baseline': 'central' }, gGuide);
+      t.style.fontSize = fsP + 'px';
+      t.textContent = clip(p, 'period', fsP, Math.max(30, (xR - xL) / (m - 1) - 8));
+    });
+
+    // 선: 강조 행이 맨 위에 오도록 마지막에 그림
+    const order = rows.map((_, i) => i).filter((i) => i !== fi).concat([fi]);
+    const clipId = 'bump-reveal';
+    const defs = el('defs', {}, svg);
+    const cp = el('clipPath', { id: clipId, clipPathUnits: 'userSpaceOnUse' }, defs);
+    const cr = el('rect', { x: -20, y: -20, width: W + 40, height: H + 40 }, cp);
+    const gLines = el('g', { 'clip-path': 'url(#' + clipId + ')' }, svg);
+
+    function pathFor(ranks) {
+      let dStr = '', prev = null;
+      ranks.forEach((v, j) => {
+        if (v == null) { prev = null; return; }
+        const x = X(j), y = Y(v);
+        if (prev === null) dStr += 'M' + x.toFixed(1) + ',' + y.toFixed(1);
+        else {
+          const mx = (prev[0] + x) / 2;
+          dStr += 'C' + mx.toFixed(1) + ',' + prev[1].toFixed(1) + ' ' + mx.toFixed(1) + ',' + y.toFixed(1) + ' ' + x.toFixed(1) + ',' + y.toFixed(1);
+        }
+        prev = [x, y];
+      });
+      return dStr;
+    }
+
+    order.forEach((i) => {
+      const isF = i === fi;
+      const dStr = pathFor(rows[i].ranks);
+      if (!dStr) return;
+      // 강조 선 둘레에 바탕색 테를 둘러 교차가 또렷하게 보이게 함
+      if (isF) el('path', { class: 'halo', d: dStr, 'stroke-width': lw * 2.2 + 6 }, gLines);
+      const p = el('path', { class: 'trail' + (isF ? ' is-focus' : ''), d: dStr }, gLines);
+      p.style.strokeWidth = (isF ? lw * 2.2 : lw) + 'px';
+    });
+
+    // 점: 양 끝은 순위 숫자가 든 원, 가운데는 작은 점. 강조 행은 모든 시점에 숫자 원
+    const colNodes = d.periods.map(() => el('g', {}, svg));
+    order.forEach((i) => {
+      const isF = i === fi;
+      const rk = rows[i].ranks;
+      const first = rk.findIndex((v) => v != null);
+      const last = rk.length - 1 - [...rk].reverse().findIndex((v) => v != null);
+      rk.forEach((v, j) => {
+        if (v == null) return;
+        const g = colNodes[j];
+        const x = X(j), y = Y(v);
+        if (isF || j === first || j === last) {
+          el('circle', { class: 'node' + (isF ? ' is-focus' : ''), cx: x, cy: y, r: r }, g);
+          const t = el('text', { class: 'rank' + (isF ? ' is-focus' : ''), x: x, y: y + 0.5, 'text-anchor': 'middle', 'dominant-baseline': 'central' }, g);
+          t.style.fontSize = fsR + 'px';
+          t.textContent = v;
+        } else {
+          el('circle', { class: 'pip', cx: x, cy: y, r: Math.max(2.5, r * 0.32) }, g);
+        }
+      });
+    });
+
+    // 양 끝 이름
+    const gLeft = el('g', {}, svg), gRight = el('g', {}, svg);
+    rows.forEach((row, i) => {
+      const isF = i === fi;
+      const cls = 'name' + (isF ? ' is-focus' : '');
+      const rk = row.ranks;
+      const first = rk.findIndex((v) => v != null);
+      const last = rk.length - 1 - [...rk].reverse().findIndex((v) => v != null);
+      if (first < 0) return;
+      const label = clip(row.label, cls, fs, nameMax);
+      const a = el('text', { class: cls, x: X(first) - pad, y: Y(rk[first]), 'text-anchor': 'end', 'dominant-baseline': 'central' }, gLeft);
+      a.style.fontSize = fs + 'px';
+      a.textContent = label;
+      const b = el('text', { class: cls, x: X(last) + pad, y: Y(rk[last]), 'text-anchor': 'start', 'dominant-baseline': 'central' }, gRight);
+      b.style.fontSize = fs + 'px';
+      b.textContent = label;
+    });
+
+    if (!animate) return;
+
+    // 등장: 왼쪽 이름 → 선이 왼쪽에서 오른쪽으로 그려지고 시점마다 점이 따라 나옴 → 오른쪽 이름
+    const T0 = 0.45, DUR = 1.9;
+    const fade = (node, t0, d) => ({ t0, d, f: (p) => { node.style.opacity = p; } });
+    const tw = [fade(gGuide, 0, 0.4), fade(gLeft, 0.1, 0.4)];
+    tw.push({ t0: T0, d: DUR, e: (p) => p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2,
+      f: (p) => { cr.setAttribute('width', Math.max(0, xL + r + 2 + (xR - xL) * p)); cr.setAttribute('x', 0); } });
+    colNodes.forEach((g, j) => tw.push(fade(g, T0 + DUR * (j / (m - 1)) * 0.92 - 0.05, 0.3)));
+    tw.push(fade(gRight, T0 + DUR + 0.05, 0.45));
+    play(tw);
+  }
+
+  fit();
+  window.addEventListener('resize', () => { if (fit()) render(false); });
+  window.addEventListener('hashchange', () => render(false));
+  const ready = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+  ready.then(() => render(!still), () => render(!still));
+})();
+</script>
+</body>
+</html>

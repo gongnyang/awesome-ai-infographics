@@ -1,0 +1,60 @@
+{
+  "slug": "distribution-with-threshold",
+  "ko": "분포와 기준선 너머 꼬리",
+  "en": "Distribution with a threshold tail",
+  "oneLiner": "큰 칸에 전체 분포와 기준선 너머 꼬리를 세우고, 옆 세 칸에서 같은 표본의 누적 몫, 꼬리의 구성, 꼬리 몫의 주별 흐름을 받치는 분석 한 장.",
+  "says": "대부분은 기준 안에 들지만 기준을 넘는 꼬리가 이만큼 있고, 그 꼬리는 이것으로 이뤄져 이렇게 자라는 중임.",
+  "layout": "dash-two-by-two-lead",
+  "steps": [
+    {
+      "slot": "hero",
+      "piece": "histogram-threshold-tail",
+      "role": "주인공",
+      "note": "전체 분포를 구간 막대로 세우고 기준선 너머 꼬리 막대를 한 기둥에 모아 꼬리 몫을 그 안에 넣음. 장에서 강조색은 이 칸에만 둠."
+    },
+    {
+      "slot": "side-1",
+      "piece": "ecdf-cumulative",
+      "role": "보조",
+      "note": "주인공과 같은 표본을 구간 끝 값으로 누적해 95%가 응답받기까지 걸린 시간을 보임. tokens로 강조를 가라앉힘."
+    },
+    {
+      "slot": "side-2",
+      "piece": "segmented-share-bar",
+      "role": "보조",
+      "note": "꼬리 건수만 유형별로 한 줄 막대에 나눔. 합계는 주인공 꼬리 기둥과 같아야 함."
+    },
+    {
+      "slot": "side-3",
+      "piece": "sparkline-strip",
+      "role": "보조",
+      "note": "같은 꼬리 몫을 주별로 이어 지금 자라는지 줄어드는지 보임. 주별 값의 평균이 주인공의 꼬리 몫과 맞아야 함."
+    }
+  ],
+  "useWhen": "처리 시간·금액·점수처럼 한 표본의 값이 퍼진 모양을 보이면서, 정해 둔 기준을 넘는 꼬리가 얼마이고 무엇으로 이뤄졌는지까지 한 장에 따라갈 때 고름.",
+  "avoid": "기준선이 없거나 꼬리가 아니라 가운데 몰림이 결론이면 쓰지 않고 histogram-median 같은 분포 조각 하나를 씀. 꼬리 구성과 추이 데이터가 없으면 칸을 비우지 말고 배치를 바꿈.",
+  "slides": [
+    "distribution"
+  ],
+  "routes": [
+    "analysis",
+    "dashboard"
+  ],
+  "theme": "news",
+  "alternates": {
+    "hero": [
+      "unit-dot-histogram",
+      "box-plot-groups"
+    ],
+    "side-1": [
+      "box-plot-groups"
+    ],
+    "side-2": [
+      "bar-single-accent",
+      "pie-few-parts"
+    ],
+    "side-3": [
+      "line-short-points"
+    ]
+  }
+}

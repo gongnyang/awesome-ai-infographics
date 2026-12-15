@@ -1,0 +1,31 @@
+{
+  "slug": "document-pile-scale",
+  "family": "infographic",
+  "ko": "문서 더미 규모",
+  "kind": "document pile scale",
+  "en": "Document pile scale",
+  "oneLiner": "가상 문서를 부채처럼 펼치고 앞표지 하단에 전체 분량을 표시함",
+  "answers": [
+    "단일 수치"
+  ],
+  "expression": [
+    "문서 부채",
+    "표지 안 수치"
+  ],
+  "dataShape": "documents: 문서명 6–30개, cover, caption, value, unit",
+  "useWhen": "기록물의 실물감과 전체 분량을 함께 보여 줄 때",
+  "avoid": "문서별 분량을 비교할 때",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "extracted",
+    "from": "시각화 덱"
+  },
+  "license": "MIT",
+  "credits": [],
+  "question": "단일 수치",
+  "shape": "single",
+  "focus_device": "펼친 문서 부채",
+  "track": "deck",
+  "themes": []
+}

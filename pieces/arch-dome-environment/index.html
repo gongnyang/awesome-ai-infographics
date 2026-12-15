@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>아치 안의 두뇌</title>
+<style>
+:root{--bg:#fafaf8;--ink:#111111;--muted:#6B6B6B;--accent:#111111;--accent-2:#111111;--surface:color-mix(in srgb,var(--bg) 94%,var(--ink));--line:2;--font:"Pretendard","Pretendard Variable",system-ui,sans-serif;--pale:color-mix(in srgb,var(--ink) 17%,var(--bg));--mid:color-mix(in srgb,var(--ink) 35%,var(--bg));--paper:#fff}
+*{box-sizing:border-box}html,body{height:100%;margin:0;background:var(--bg);color:var(--ink);font-family:var(--font)}body{display:grid;place-items:center}.stage{position:relative}svg{width:100%;height:100%;display:block}text{letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+</style>
+<script data-tokens-override>
+/* #data= 안의 tokens 객체({"--accent":"#..."})를 :root에 덮어씀. 조합·예시가 조각 색을 한 체계로 맞출 때 씀 */
+(function(){function apply(){try{var m=location.hash.match(/(?:^#|&)data=([^&]*)/);if(!m)return;var d=JSON.parse(decodeURIComponent(m[1]));var t=d&&d.tokens;if(!t||typeof t!=="object")return;var s=document.documentElement.style;Object.keys(t).forEach(function(k){if(/^--[a-z0-9-]+$/.test(k))s.setProperty(k,String(t[k]));});}catch(e){}}apply();addEventListener("hashchange",apply);})();
+</script>
+</head>
+<body>
+<main class="stage" data-screen><svg role="img"></svg></main>
+<script type="application/json" id="data">
+{
+  "kicker": "온실 자동화  /  작업 환경",
+  "title": "온실 도구를 조율하는 생육 제어핵",
+  "titleAccent": "생육 제어핵",
+  "note": "가상 온실 운영 모형 · 아치 안은 제어핵이 접근할 수 있는 범위",
+  "outside": "외부 관측망",
+  "environment": "생육 제어실",
+  "center": "생육 제어핵",
+  "tools": [
+    {
+      "label": "토양 탐침",
+      "icon": "probe"
+    },
+    {
+      "label": "점적 밸브",
+      "icon": "water"
+    },
+    {
+      "label": "환기 팬",
+      "icon": "fan"
+    }
+  ]
+}
+</script>
+<script>
+(() => {
+'use strict';
+const root=document.documentElement, stage=document.querySelector('.stage'), svg=stage.querySelector('svg');
+const query=new URLSearchParams(location.search);
+for(const flag of ['static','embed','bare']) root.toggleAttribute('data-'+flag,query.get(flag)==='1');
+const initial=JSON.parse(document.querySelector('#data').textContent);
+const ink='var(--ink)', muted='var(--muted)', surface='var(--surface)', pale='var(--pale)', mid='var(--mid)', bg='var(--bg)', white='var(--paper)', accent='url(#highlight)';
+function element(tag,attrs,container=svg){
+  const node=document.createElementNS('http://www.w3.org/2000/svg',tag);
+  for(const [key,value] of Object.entries(attrs)) node.setAttribute(key,value);
+  container.append(node);
+  return node;
+}
+function label(x,y,value,size,weight=600,fill=ink,anchor='start',room=0){
+  const t=element('text',{x,y,fill,'font-size':size,'font-weight':weight,'text-anchor':anchor});
+  t.textContent=String(value ?? '');
+  const measured=t.getComputedTextLength();
+  if(room>0 && measured>room)t.setAttribute('transform',`translate(${x} 0) scale(${room/measured} 1) translate(${-x} 0)`);
+  return t;
+}
+function rect(x,y,width,height,fill,rx=0){return element('rect',{x,y,width,height,rx,fill})}
+function path(d,fill='none',stroke='none',width='var(--line)'){return element('path',{d,fill,stroke,'stroke-width':width,'stroke-linejoin':'round','stroke-linecap':'round'})}
+function circle(cx,cy,r,fill){return element('circle',{cx,cy,r,fill})}
+function render(){
+  let data=initial;
+  try{const m=location.hash.match(/(?:^#|&)data=([^&]*)/);if(m)data={...initial,...JSON.parse(decodeURIComponent(m[1]))}}catch{}
+  const embed=root.hasAttribute('data-embed'), bare=root.hasAttribute('data-bare');
+  const W=embed?Math.max(640,Math.min(1280,innerWidth)):1280;
+  const scale=embed?innerWidth/W:Math.min(innerWidth/W,innerHeight/720);
+  const H=embed?innerHeight/scale:720, small=W<900;
+  stage.style.width=W*scale+'px';stage.style.height=H*scale+'px';
+  svg.replaceChildren();svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('aria-label',data.title);
+  const defs=element('defs',{}), gradient=element('linearGradient',{id:'highlight',x1:0,y1:1,x2:1,y2:0,gradientUnits:'objectBoundingBox'},defs);
+  for(const [offset,color] of [['0%','var(--accent)'],['48%','var(--accent)'],['100%','var(--accent-2)']])element('stop',{offset,'stop-color':color},gradient);
+  const M=small?22:52;
+  if(!bare){
+    label(M,small?24:50,data.kicker,small?18:16,680,muted);
+    const fs=small?30:51;
+    const heading=label(M,small?65:117,'',fs,780);
+    const split=data.titleAccent && data.title.endsWith(data.titleAccent)?data.title.length-data.titleAccent.length:data.title.length;
+    element('tspan',{fill:muted,'xml:space':'preserve'},heading).textContent=data.title.slice(0,split);
+    element('tspan',{fill:ink},heading).textContent=data.title.slice(split);
+    if(heading.getComputedTextLength()>W-2*M){heading.setAttribute('textLength',W-2*M);heading.setAttribute('lengthAdjust','spacingAndGlyphs')}
+    label(M,H-16,data.note,small?18:14,500,muted,'start',W-2*M);
+  }
+  const X=M,Y=bare?(small?16:28):(small?80:158),w=W-2*M,h=H-Y-(bare?Y:(small?46:63));
+
+
+  const outerX=X+w*.19, outerW=w*.81, cx=outerX+outerW/2;
+  const crown=Y+h*.025, floor=Y+h*.97, domeH=floor-crown;
+  function dome(left,top,width,bottom,fill){
+    const midX=left+width/2, shoulder=top+(bottom-top)*.65;
+    path(`M${left} ${bottom} V${shoulder} C${left} ${top+(bottom-top)*.29} ${midX-width*.25} ${top} ${midX} ${top} S${left+width} ${top+(bottom-top)*.29} ${left+width} ${shoulder} V${bottom} Z`,fill);
+  }
+  dome(outerX,crown,outerW,floor,pale);
+  dome(outerX+outerW*.044,crown+domeH*.143,outerW*.912,floor,surface);
+  label(cx,crown+domeH*.105,data.environment,small?23:32,720,ink,'middle',outerW*.42);
+  const cy=crown+domeH*.48, r=Math.min(domeH*.227,outerW*.163);
+  const externalX=X+w*.073, signalY=cy;
+  path(`M${externalX} ${signalY} H${cx-r}`,'none',mid,small?3:4);
+  circle(externalX,signalY,small?28:42,ink);
+  const signal=element('g',{transform:`translate(${externalX} ${signalY}) scale(${small?.85:1.15})`,fill:'none',stroke:white,'stroke-width':2.8,'stroke-linecap':'round'});
+  element('path',{d:'M-15 -5 Q0 -21 15 -5 M-10 0 Q0 -11 10 0 M-5 5 Q0 -1 5 5'},signal);
+  element('circle',{cx:0,cy:11,r:2.6,fill:white,stroke:'none'},signal);
+  label(externalX,signalY+(small?54:81),data.outside,small?19:24,650,ink,'middle',w*.148);
+  const toolY=crown+domeH*.822, toolR=Math.min(domeH*.078,small?26:37);
+  const spread=outerW*.8, col=spread/data.tools.length;
+  const glyphs={
+    probe:'M-5 -12 H5 V3 L0 10 -5 3 Z M-9 12 Q-4 9 0 12 T10 12',
+    water:'M0 -13 C-3 -7 -10 0 -10 5 A10 10 0 0 0 10 5 C10 0 3 -7 0 -13 Z M-5 5 Q-4 9 0 9',
+    fan:'M0 -3 C-10 -17 4 -17 6 -11 Q9 -5 2 -1 M3 0 C19 -4 14 9 8 10 Q1 10 1 2 M-2 2 C-6 18 -16 9 -12 3 Q-9 -3 -2 0',
+    light:'M-6 6 C-16 -8 -4 -16 4 -12 Q16 -8 7 5 L6 8 H-5 Z M-4 12 H4'
+  };
+  data.tools.forEach((tool,i)=>{
+    const x=cx-spread/2+col*(i+.5), end=toolY-toolR;
+    path(`M${cx} ${cy} C${cx} ${end} ${x} ${cy+r*.88} ${x} ${end}`,'none',mid,small?3:4);
+    circle(x,toolY,toolR,pale);
+    const g=element('g',{transform:`translate(${x} ${toolY}) scale(${toolR/19})`});
+    element('path',{d:glyphs[tool.icon]||glyphs.probe,fill:'none',stroke:ink,'stroke-width':1.8,'stroke-linecap':'round','stroke-linejoin':'round'},g);
+    label(x,floor-domeH*.03,tool.label,small?19:24,650,ink,'middle',col*.95);
+  });
+  circle(cx,cy,r,accent);
+  const brain=element('g',{transform:`translate(${cx} ${cy-r*.24}) scale(${r/58})`,fill:'none',stroke:white,'stroke-width':2.2,'stroke-linecap':'round','stroke-linejoin':'round'});
+  for(const sign of [-1,1]){
+    const half=element('g',{transform:`scale(${sign} 1)`},brain);
+    element('path',{d:'M2 -9 Q2 -18 9 -17 Q14 -17 15 -12 Q22 -11 21 -4 Q28 3 21 9 Q20 17 12 16 Q4 21 2 13 Z M14 -11 Q9 -9 11 -4 M20 8 Q13 6 11 11'},half);
+  }
+  label(cx,cy+r*.46,data.center,small?24:36,750,white,'middle',r*1.72);
+}
+render();
+addEventListener('resize',render);addEventListener('hashchange',render);document.fonts.ready.then(render);
+})();
+</script>
+</body>
+</html>
+
+

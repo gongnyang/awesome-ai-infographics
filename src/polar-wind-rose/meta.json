@@ -1,0 +1,26 @@
+{
+  "slug": "polar-wind-rose",
+  "family": "chart",
+  "kind": "풍향별 풍속 분포",
+  "ko": "풍향별 풍속 분포",
+  "en": "Stacked wind rose",
+  "oneLiner": "가상 관측에서 바람이 불어온 방향. 반지름은 전체 관측 중 비율이며 안쪽부터 약풍·중풍·강풍.",
+  "shape": "radial",
+  "question": "분포",
+  "answers": [
+    "분포"
+  ],
+  "expression": [
+    "한 곳 강조"
+  ],
+  "useWhen": "주풍향과 그 방향의 풍속 구성을 함께 볼 때",
+  "avoid": "시간순 풍향 변화를 볼 때",
+  "dataShape": "rows는 북쪽부터 시계 방향 16개, bands는 풍속 단계별 관측 횟수",
+  "motion": "등장",
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": []
+}

@@ -1,0 +1,12 @@
+{
+  "name": "awesome-ai-viz",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "validate": "node scripts/validate.mjs",
+    "build": "node scripts/build.mjs",
+    "thumbs": "node scripts/thumbs.mjs"
+  }
+}

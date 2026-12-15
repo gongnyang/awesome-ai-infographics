@@ -1,0 +1,34 @@
+{
+  "slug": "block-before-after-halves",
+  "id": "P148",
+  "ko": "전·후 반 판 두 숫자",
+  "en": "Before-after halves with a giant after value",
+  "kind": "전후 비교(before/after)",
+  "answers": [
+    "비교",
+    "편차"
+  ],
+  "expression": [
+    "큰 숫자",
+    "한 곳 강조"
+  ],
+  "shape": "two-points",
+  "domain": "customer",
+  "focus_device": "노랑 후 반 판",
+  "dataShape": "{title,kicker,note,unit,before:{label,caption,value},after:{label,caption,value}} · 값 2개",
+  "oneLiner": "비스듬히 나뉜 두 판에 전과 후 값을 하나씩 넣고 노랑 후 판의 값을 판 높이만큼 크게 세운다.",
+  "useWhen": "한 지표가 바뀐 전과 후 두 값만으로 결론이 날 때",
+  "avoid": "화면 실물의 전후를 보여 주려면 before-after-split, 값이 3개 이상이면 막대 조각 사용",
+  "track": "block",
+  "family": "chart",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "question": "비교,편차",
+  "themes": []
+}

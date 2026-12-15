@@ -1,0 +1,20 @@
+{
+  "slug": "process-steps-linear",
+  "family": "diagram",
+  "kind": "과정 흐름도",
+  "question": "과정·구조,흐름",
+  "shape": "steps",
+  "ko": "직선 단계 + 단계별 걸린 시간",
+  "en": "Linear process ribbon sized by step duration",
+  "oneLiner": "단계를 화살 마디로 한 줄에 잇고 마디 폭을 걸린 시간에 비례시켜, 가장 오래 걸리는 마디만 키 큰 강조 면으로 세워 그 안 아래쪽에 시간을 넣는 과정 띠. 아래는 누적 시간 눈금",
+  "answers": ["과정", "병목"],
+  "expression": ["한 곳 강조", "직접 라벨", "시간 비례 폭", "누적 눈금"],
+  "dataShape": "{kicker, title, titleEm, note, unit, focus, rows: [{label, value, who}]} 2-7행. value는 걸린 시간(unit이 '분'이면 '1시간 10분'처럼 풀어 씀, 60분 이상인 강조 단계는 시간 단위로). focus는 이름|번호, 없으면 가장 오래 걸리는 단계. 짧은 단계는 이름이 들어갈 최소 폭을 받음",
+  "useWhen": "담당 없이 한 줄로 이어지는 과정에서 한 단계가 전체 시간의 큰 몫을 먹는다는 것이 결론일 때",
+  "avoid": "담당이 바뀌는 과정(swimlane-handoff), 되도는 과정(flow-steps-loop), 갈래가 있거나 8단계 이상일 때",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": { "type": "original", "from": "" },
+  "license": "MIT",
+  "credits": []
+}

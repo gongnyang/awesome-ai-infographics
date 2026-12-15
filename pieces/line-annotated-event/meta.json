@@ -1,0 +1,37 @@
+{
+  "slug": "line-annotated-event",
+  "family": "chart",
+  "kind": "선",
+  "ko": "사건 주석 선 차트",
+  "en": "Line chart with event annotations",
+  "oneLiner": "선 하나의 흐름에 사건 1-3개를 세로 점선과 짧은 글로 꽂아 언제 무엇이 바뀌었는지 보여 주는 선 차트",
+  "answers": [
+    "추이"
+  ],
+  "expression": [
+    "사건 주석",
+    "끝 값 직접 라벨",
+    "선 그리기 등장",
+    "어두운 바탕"
+  ],
+  "dataShape": "{kicker, title, note, source, unit, format, rows: [{label, value}] 1-60점, events: [{at: rows의 label 또는 0부터 번호, text}] 0-6개(자리가 없으면 생략)}",
+  "useWhen": "한 지표의 흐름이 어떤 사건 앞뒤로 달라졌는지가 결론일 때",
+  "avoid": "선이 둘 이상이거나 사건이 4개 이상일 때, 점이 7개 이하라 막대가 더 읽기 쉬울 때",
+  "motion": "등장",
+  "motionRef": [
+    "line-draw"
+  ],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ]
+}

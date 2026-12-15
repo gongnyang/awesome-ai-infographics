@@ -1,0 +1,34 @@
+{
+  "id": "P055",
+  "slug": "unit-calendar-dots",
+  "track": "unit",
+  "family": "chart",
+  "kind": "캘린더 히트맵",
+  "ko": "날짜 칸 안 사건 점",
+  "en": "Calendar with event dots per day",
+  "oneLiner": "한 달 달력의 날짜마다 사건을 점 하나씩 찍고, 점이 가장 많이 찬 날 칸만 면으로 칠해 그 칸 아래쪽에 건수를 넣는다.",
+  "answers": [
+    "추이",
+    "분포"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "주석"
+  ],
+  "dataShape": "{title, kicker, note, key, unit, focusNote, weekdays[7], firstWeekday(0=월), max(하루 칸 수, 기본 8), days:[0-max 정수] 28-31개}",
+  "useWhen": "한 달 동안 하루 몇 건씩 일어난 사건이 어느 날에 몰렸는지 셀 때",
+  "avoid": "하루 값이 8을 넘거나 소수일 때(calendar-heatmap-days), 여러 달을 한꺼번에 볼 때",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "question": "추이,분포",
+  "shape": "time-series",
+  "focus_device": "점이 가장 많이 찬 날 칸",
+  "domain": "risk",
+  "themes": []
+}

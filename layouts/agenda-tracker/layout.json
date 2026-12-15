@@ -1,0 +1,74 @@
+{
+  "slug": "agenda-tracker",
+  "ko": "덱 지도와 오늘의 질문",
+  "en": "Agenda tracker",
+  "oneLiner": "왼쪽 판 끝까지 붙은 짙은 띠에 덱 지도(지난 구간은 결론, 남은 구간은 질문)를 세우고 지금 위치 1곳만 키우며, 오른쪽에 오늘의 질문 2줄과 그 질문이 나온 그림 1개를 두는 순서 장 배치. 구간 머리마다 지금 위치만 바꿔 다시 씀.",
+  "slots": [
+    {
+      "name": "map",
+      "role": "주인공",
+      "ratio": "372:720",
+      "place": "왼쪽, 위·아래·왼쪽 판 끝까지",
+      "holds": "덱 지도 구간 3-6개. 지난 구간은 결론 한 줄, 지금 구간은 크게 + 지금 표시, 남은 구간은 질문 한 줄",
+      "pieces": [
+        "rising-path-agenda",
+        "level-stair-you-are-here"
+      ]
+    },
+    {
+      "name": "kicker",
+      "role": "글",
+      "ratio": "796:24",
+      "place": "오른쪽 위",
+      "holds": "질문 머리 한 줄",
+      "pieces": []
+    },
+    {
+      "name": "question",
+      "role": "글",
+      "ratio": "796:150",
+      "place": "kicker 아래",
+      "holds": "오늘의 질문 2줄. 숫자 없이 묻는 말",
+      "pieces": []
+    },
+    {
+      "name": "visual",
+      "role": "보조",
+      "ratio": "796:444",
+      "place": "question 아래",
+      "holds": "질문이 나온 그림 1개, 차분 모드",
+      "pieces": [
+        "line-short-points",
+        "bar-columns-period",
+        "bar-net-change-periods",
+        "line-annotated-event"
+      ]
+    },
+    {
+      "name": "foot",
+      "role": "글",
+      "ratio": "796:20",
+      "place": "오른쪽 맨 아래",
+      "holds": "출처·단위 각주",
+      "pieces": []
+    }
+  ],
+  "useWhen": "덱 앞에서 오늘 답할 질문과 순서를 함께 보이거나, 구간이 바뀔 때 지금 어디쯤인지 다시 짚을 때 고름.",
+  "avoid": "구간 이름과 시간만 늘어놓는 시간표, 구간이 2개 이하이거나 7개 넘는 덱이면 쓰지 않음.",
+  "fitsFamilies": [
+    "chart",
+    "infographic"
+  ],
+  "slides": [
+    "question",
+    "scope-structure"
+  ],
+  "routes": [
+    "lecture",
+    "project"
+  ],
+  "example": {
+    "theme": "fintech",
+    "data": "가상 구독 서비스 실적 보고 5구간, 지금 위치 원인"
+  }
+}

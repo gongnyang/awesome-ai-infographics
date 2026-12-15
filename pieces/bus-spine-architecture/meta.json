@@ -1,0 +1,37 @@
+{
+  "slug": "bus-spine-architecture",
+  "family": "infographic",
+  "kind": "구조도(블록·아키텍처·C4)",
+  "ko": "공용 띠(버스) 구성도",
+  "en": "Bus architecture: components plug into one shared spine that feeds the core systems below",
+  "oneLiner": "위쪽 구성 요소와 아래쪽 기간 시스템을 하나의 공용 버스로 잇는다. 상자 폭과 남색 실선의 굵기는 하루 교환 건수를 나타내고, 점선은 예외가 생길 때 쓰는 연결이다. 버스에는 위쪽 구성 요소에서 들어오는 건수의 합을 표시한다.",
+  "question": "과정·구조,연결",
+  "shape": "blocks",
+  "answers": [
+    "과정·구조",
+    "연결"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "표식 안 숫자",
+    "채움과 윤곽"
+  ],
+  "dataShape": "{kicker, title, titleEm, note, unit(기본 '건'), spine: 띠 이름, spineSub: 띠 안 숫자 위 근거 글(선택, 없으면 「상시 연결 n곳에서 들어옴」), focus: 강조할 상자 name(선택, 없으면 띠), top: [{name, link('solid'|'dashed'), label(관 옆 글, 선택), value(하루 양, 선택)}], bottom: [{name, label, value}]} 위 1-6개, 아래 0-4개(넘치면 띠 안에 외 n개). 띠 숫자는 위 value 합. 범례 문구(실선·점선 뜻)는 note에 씀",
+  "useWhen": "여러 도구·서비스가 공용 데이터 띠 하나를 거쳐 기간 시스템에 닿는다는 연동 구조가 결론일 때(데이터 레이어 중심, 단일 통로)",
+  "avoid": "호출이 상자 사이를 직접 오가고 한 곳으로 몰리는 것이 결론이면 architecture-components, 층 구분 자체가 결론이면 layered-architecture, 띠에 붙는 요소가 7개 이상",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": "GNWORKS 자체 제작"
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "kicker": "가상 사내 비서 앱이 MCP로 붙인 서버 다섯 곳, 어제 하루 요청 수와 연결 상태",
+  "title": "MCP 서버 다섯 곳 가운데 결재 서버만 권한에 막힘",
+  "titleEm": "결재 서버만 권한에 막힘",
+  "note": "선 굵기는 하루 요청 수, 서버 오른쪽 점은 서버가 내놓는 도구 수. 호스트 판 끝 고리가 서버마다 하나씩 붙는 클라이언트. 예시 데이터(지어낸 수치)",
+  "unit": "건",
+  "host": "사내 비서 앱",
+  "focus": "결재",
+  "rows": [
+    { "label": "사내 문서", "tools": 6, "requests": 4820, "status": "연결" },
+    { "label": "메일", "tools": 5, "requests": 3150, "status": "연결" },
+    { "label": "결재", "tools": 9, "requests": 640, "status": "권한 막힘" },
+    { "label": "일정", "tools": 4, "requests": 1980, "status": "연결" },
+    { "label": "고객 DB", "tools": 7, "requests": 2410, "status": "연결" }
+  ]
+}

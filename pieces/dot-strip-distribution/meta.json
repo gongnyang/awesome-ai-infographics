@@ -1,0 +1,31 @@
+{
+  "slug": "dot-strip-distribution",
+  "family": "chart",
+  "kind": "점 분포(비스웜)",
+  "ko": "집단별 점 분포 띠",
+  "en": "Beeswarm dot strip by group",
+  "oneLiner": "집단마다 값 하나하나를 가로 띠 위 점으로 겹침 없이 쌓아 퍼짐을 보이고 중앙값 막대를 곁들여 한 집단만 강조하는 점 분포 차트",
+  "answers": [
+    "분포",
+    "비교"
+  ],
+  "expression": [
+    "한 색 강조",
+    "비스웜",
+    "중앙값 표시",
+    "범위 띠"
+  ],
+  "dataShape": "{kicker, title, note, unit?, medianLabel?, focus: 이름|번호, groups: [{label, values: [수]}] 2-4개, min?, max?} 집단마다 값 5-200개",
+  "useWhen": "집단 사이 가운데 값뿐 아니라 퍼짐과 튀는 값까지 같이 비교해야 할 때. 값 개수가 적어 막대·상자 그림이 정보를 가릴 때",
+  "avoid": "집단마다 값이 수백 개를 넘어 점이 뭉갤 때, 집단이 5개 이상일 때, 평균 한 값만 말하면 될 때",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "extracted",
+    "from": "GNWORKS 자체 제작"
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "legacy",
+  "themes": []
+}

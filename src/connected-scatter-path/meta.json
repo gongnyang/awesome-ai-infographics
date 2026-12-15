@@ -1,0 +1,20 @@
+{
+  "slug": "connected-scatter-path",
+  "family": "chart",
+  "kind": "연결 산점도",
+  "ko": "시간 순으로 이은 점",
+  "en": "Connected scatterplot with the turning point accented",
+  "oneLiner": "시점마다 두 값을 점으로 찍어 시간 순으로 잇고 마디마다 방향 화살을 단 뒤, 방향이 꺾인 마디를 모서리로 하는 강조 면을 빈 쪽에 펼쳐 그 안에 시점과 두 값을 넣는 연결 산점도. 꺾인 뒤 경로는 강조색",
+  "question": ["관계", "추이"],
+  "shape": "xy",
+  "answers": ["관계", "추이"],
+  "expression": ["끝점 라벨", "주석", "그리며 등장", "한 곳 강조", "표식 안 숫자"],
+  "dataShape": "{kicker, title, titleEm, note, xLabel, yLabel(축 이름), xName, yName(강조 면 안 값 이름), xUnit, yUnit, focus: 꺾인 시점 label|0부터 번호(없으면 화면에서 방향이 가장 크게 바뀐 마디), rows: [{label, x, y}] 시간 순 1-40점(41점부터 잘림)}. 처음·끝 시점 이름은 점 옆 빈 자리에, 자리가 없으면 생략",
+  "useWhen": "두 지표가 시간에 따라 함께 움직이다 어느 시점에 관계가 바뀐 것(늘려도 안 오름, 방향 반전)이 결론일 때",
+  "avoid": "시점이 4개 이하거나 40개를 넘을 때, 경로가 여러 번 엉켜 방향이 안 읽힐 때, 두 지표의 각자 추이가 결론이면 선 두 개(line-actual-vs-plan 등)",
+  "motion": "등장",
+  "motionRef": ["line-draw"],
+  "origin": { "type": "original", "from": "" },
+  "license": "MIT",
+  "credits": []
+}

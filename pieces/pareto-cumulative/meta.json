@@ -1,0 +1,39 @@
+{
+  "slug": "pareto-cumulative",
+  "family": "chart",
+  "kind": "파레토",
+  "ko": "막대 + 누적 비중선",
+  "en": "Pareto staircase with cumulative share",
+  "oneLiner": "원인을 큰 순으로 세워 누적 비중을 계단으로 쌓고, 기준선(80%)에 닿기 전 원인들을 한 덩어리 강조 계단으로 묶어 그 안에 몫을 넣는 파레토 차트",
+  "answers": [
+    "순위",
+    "구성"
+  ],
+  "expression": [
+    "정렬",
+    "기준선",
+    "한 곳 강조",
+    "주석"
+  ],
+  "dataShape": "{kicker, title, titleEm, note, source, unit, cut, groupText, rows: [{label, value}]} 1-12행(13행부터 잘림). 큰 순으로 다시 정렬함. cut: 기준선 누적 %(기본 80). 기준선에 닿기 전 원인들이 강조 묶음(최소 1개). groupText: 강조 묶음 이름(없으면 '상위 원인 n개'). digits: 몫·건수 소수 자리 수(기본 0). 칸이 낮으면 딸린 글·이름 → 숫자 크기 → 바닥 원인 이름표 순으로 덜어 내고 몫 숫자는 남김",
+  "useWhen": "원인·항목 여럿 가운데 몇 개가 전체 대부분을 차지한다는 것이 결론일 때. 원인 분석 장면",
+  "avoid": "항목에 순서가 있을 때(시간, 단계), 항목이 13개 이상이거나 값이 고르게 퍼져 몰림이 없을 때",
+  "motion": "등장",
+  "motionRef": [
+    "bar-grow",
+    "line-draw"
+  ],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "slug": "choropleth-regions",
+  "family": "chart",
+  "kind": "단계 색 지도(choropleth)",
+  "ko": "시도 육각 단계 색 지도",
+  "en": "Hexagon tile choropleth of Korean provinces with value classes and the top province accented",
+  "oneLiner": "경계 자료 없이 시도 17곳을 같은 크기 육각 칸으로 대략의 자리에 놓고 값을 보기 좋은 경계의 3-5단계로 나눠 단계마다 같은 짙기로 칠한 단계 색 지도. 옆 구간표가 단계별 범위와 시도 수를 알려 주고, 값이 가장 큰 시도 칸을 키워 강조 면으로 칠해 그 안에 이름과 값을 넣음",
+  "question": "공간",
+  "shape": "geo",
+  "answers": [
+    "공간",
+    "분포"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "직접 라벨",
+    "표식 안 숫자"
+  ],
+  "dataShape": "{kicker, title, titleEm, note, unit, format, legend(구간표 머리 글), sub(강조 숫자 위 딸린 글), focus(label|순서 번호|max|min, 없으면 가장 큰 값), rows: [{label, value}] 1-20행(21행부터 잘림). label은 시도 약칭(서울·경기·충북 …) 또는 정식 이름(충청북도·세종특별자치시 …). 이름이 같은 행은 처음 것만. 이름이 모두 시도이면 지도 자리, 하나라도 아니면 벌집 줄로 놓음. 단계 경계는 값 범위의 보기 좋은 눈금}",
+  "useWhen": "시도별 비율·인구 대비 값처럼 지역마다 하나의 값을 단계로 나눠 지역 차이의 큰 그림을 보이고, 값이 가장 큰 시도 하나가 결론일 때",
+  "avoid": "값 순위와 크기 자체를 정확히 비교해야 하면 bar-single-accent, 지역마다 정확한 값을 칸 안에 크게 보여야 하면 tile-grid-map, 시군구처럼 지역이 20개를 넘을 때",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ]
+}

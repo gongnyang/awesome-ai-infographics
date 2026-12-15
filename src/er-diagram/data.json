@@ -1,0 +1,26 @@
+{
+  "kicker": "가상 수강 관리 데이터베이스의 표 5개와 표 사이 관계, 표마다 행 수",
+  "title": "수강생과 강좌의 다대다 관계를 수강 신청 표 하나가 이어 줌",
+  "titleEm": "수강 신청 표 하나가 이어 줌",
+  "note": "선 끝 기호와 1·N은 한쪽 행 하나에 맞붙는 상대 행 수(관계 차수). PK 기본 키, FK 외래 키. 예시 데이터(지어낸 수치)",
+  "unit": "행",
+  "focus": "수강 신청",
+  "rows": [
+    { "label": "수강생", "side": "left", "count": 3200,
+      "fields": [{ "name": "학생 ID", "key": "PK" }, { "name": "이름" }, { "name": "학과" }, { "name": "입학 연도" }] },
+    { "label": "강좌", "side": "right", "count": 420,
+      "fields": [{ "name": "강좌 ID", "key": "PK" }, { "name": "강좌명" }, { "name": "학점" }, { "name": "강사 ID", "key": "FK" }] },
+    { "label": "수강 신청", "count": 18600,
+      "fields": [{ "name": "신청 ID", "key": "PK" }, { "name": "학생 ID", "key": "FK" }, { "name": "강좌 ID", "key": "FK" }, { "name": "신청일" }, { "name": "성적" }] },
+    { "label": "출석", "side": "left", "count": 214000,
+      "fields": [{ "name": "출석 ID", "key": "PK" }, { "name": "신청 ID", "key": "FK" }, { "name": "수업일" }, { "name": "출석 여부" }] },
+    { "label": "강사", "side": "right", "count": 85,
+      "fields": [{ "name": "강사 ID", "key": "PK" }, { "name": "이름" }, { "name": "소속 학과" }] }
+  ],
+  "links": [
+    { "from": "수강생", "to": "수강 신청", "fromCard": "1", "toCard": "N", "key": "학생 ID" },
+    { "from": "강좌", "to": "수강 신청", "fromCard": "1", "toCard": "N", "key": "강좌 ID" },
+    { "from": "수강 신청", "to": "출석", "fromCard": "1", "toCard": "N", "key": "신청 ID" },
+    { "from": "강사", "to": "강좌", "fromCard": "1", "toCard": "N", "key": "강사 ID" }
+  ]
+}

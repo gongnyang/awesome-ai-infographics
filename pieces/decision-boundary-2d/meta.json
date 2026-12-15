@@ -1,0 +1,39 @@
+{
+  "slug": "decision-boundary-2d",
+  "family": "chart",
+  "kind": "결정 경계(두 특성 평면)",
+  "ko": "두 특성 평면의 점과 모델이 가른 경계, 잘못 갈린 점 수",
+  "en": "Two-feature plane with points, the model's decision regions and boundary, and thin lines from misclassified points gathering into a small plinth with their count",
+  "oneLiner": "두 특성을 가로·세로로 둔 평면에 점을 찍고(실제 종류는 모양), 모델이 가른 구역을 아주 옅은 톤으로, 구역 사이 경계를 남색 선으로 그린 머신러닝 입문 도해. 자기 구역이 아닌 곳에 놓인 점은 가는 강조 고리이고, 고리마다 가는 선이 점이 없는 빈 자리의 작은 받침 면으로 모여 그 안에 잘못 갈린 점 수를 넣음. 구역 이름은 그 구역의 빈 모서리에 「모델이 ○○로 가른 쪽」. 모델은 가우스 커널 분류기로 그림 안에서 계산",
+  "question": "분포",
+  "shape": "xy",
+  "answers": [
+    "분포",
+    "관계",
+    "개념 비교"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "표식 안 숫자",
+    "구역 칠",
+    "모양으로 종류 구분"
+  ],
+  "dataShape": "{kicker, title, titleEm, note, unit(점 세는 말, 기본 '개'), xLabel·yLabel(두 특성 이름), smooth(커널 폭, 0-1로 맞춘 좌표 기준, 기본 0.18. 작을수록 경계가 꼬불꼬불), wrongText(탭 안 이름, 기본 '잘못 갈린 점'), regionText(구역 이름 틀, {name}·{로} 자리, 기본 '모델이 {name}{로} 가른 쪽'), realText(범례 앞말, 기본 '실제 '), wrongMark(범례 고리 글), rows: [{x, y, label(실제 종류)}] 4-200점}. 종류는 처음 나온 순서로 3개까지(넘는 종류의 점은 뺌). 잘못 갈린 점 = 그 점 자리에서 모델 판단이 실제 종류와 다른 점",
+  "useWhen": "머신러닝 입문 강의에서 분류 모델이 특성 평면을 어떻게 나누는지, 종류가 겹치는 곳에서 왜 틀리는지를 보일 때",
+  "avoid": "특성이 셋 이상이라 평면에 못 놓을 때, 점이 200개를 넘을 때(hexbin-density), 회귀 곡선 맞춤이 주제면 overfit-underfit-three",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ]
+}

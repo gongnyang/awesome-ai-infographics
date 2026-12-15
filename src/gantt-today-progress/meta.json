@@ -1,0 +1,20 @@
+{
+  "slug": "gantt-today-progress",
+  "family": "chart",
+  "kind": "간트",
+  "ko": "오늘 선 대비 진척 채움",
+  "en": "Gantt with today line, progress fill and the most-behind task accented",
+  "oneLiner": "과제마다 계획 기간을 점선 윤곽 막대로, 실제 진척을 그 안 채움으로 그리고 오늘 선을 세운 간트. 오늘 기준 계획보다 가장 덜 채워진 과제 하나를 굵은 줄로 키워 채움을 강조 면으로, 오늘 계획까지 모자란 틈을 옅은 강조 면으로 칠하고 채움 끝에 진척률을 넣음. 다른 늦은 과제는 모자란 틈만 옅게 칠함",
+  "question": ["일정", "편차"],
+  "shape": "intervals",
+  "answers": ["일정", "편차"],
+  "expression": ["기준선", "한 곳 강조", "채움과 윤곽", "표식 안 숫자"],
+  "dataShape": "{kicker, title, titleEm, note, year, today, focus, sub, rows: [{label, start, end, progress}]} 1-12행(13행부터 잘림). start·end·today는 'MM-DD' 또는 'YYYY-MM-DD'(year가 없으면 2026). progress는 0-100 실제 진척률(%). 오늘 기준 계획 진척 = 기간 대비 지난 날수, 계획보다 5%p 이상 모자라면 늦음. focus는 이름|0부터 번호, 없으면 가장 많이 모자란 과제. sub: 강조 숫자 위 근거 글(없으면 「오늘 계획 n%」). 강조 숫자 위 이름은 「n%p 늦음」",
+  "useWhen": "과제 여러 개의 계획 기간과 실제 진척을 오늘 날짜에 맞춰 보이고, 계획보다 늦은 과제(특히 가장 늦은 하나)가 결론일 때",
+  "avoid": "과제 사이 선후 의존이 결론이면 gantt-lanes, 진척 없이 기간만 보이면 timeline-intervals, 과제 13개 이상",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": { "type": "original", "from": "" },
+  "license": "MIT",
+  "credits": []
+}

@@ -1,0 +1,45 @@
+{
+  "slug": "ask-number-plan",
+  "ko": "요청 금액과 쓰임 일정",
+  "en": "The ask, its uses, and the schedule",
+  "oneLiner": "제목에 요청 금액과 기간을 걸고, 위 띠에 그 돈이 나뉘는 갈래를, 아래 기간 타임라인에 그 돈으로 무엇을 언제 하는지를 연·월 눈금으로 두는 요청·일정 한 장.",
+  "says": "이만큼을 이 기간 동안 요청하고, 이렇게 나눠 이 순서로 씀.",
+  "layout": "kpi-row-hero-below",
+  "steps": [
+    {
+      "slot": "kpi-band",
+      "piece": "segmented-share-bar",
+      "role": "보조",
+      "note": "요청 금액을 쓰임 갈래 5개 이하로 나눈 한 줄 막대. 합계는 제목의 요청 금액과 같아야 함. tokens로 강조를 가라앉히고 sub에 가장 큰 갈래의 실물(대수·인원)을 적음."
+    },
+    {
+      "slot": "hero",
+      "piece": "timeline-intervals",
+      "role": "주인공",
+      "note": "위 띠의 갈래를 group 줄 이름과 맞추고 요청 기간 안의 일을 시작·끝 날짜(YYYY-MM-DD) 막대로 둠. 해를 넘는 축은 연도가 눈금에 찍힘. today는 돈이 들어오는 날, focus는 첫 번째 큰 일. 예정 막대는 점선."
+    }
+  ],
+  "useWhen": "사업 소개·프로젝트 덱 끝에서 요청 금액·기간을 말하고 그 돈의 쓰임을 일정으로 바로 보일 때 고름.",
+  "avoid": "금액 없이 일정만 말하면 schedule-and-status를 쓰고, 쓰임 갈래가 6개 이상이거나 기간이 2년을 넘으면 쓰지 않음.",
+  "slides": [
+    "ask",
+    "plan"
+  ],
+  "routes": [
+    "pitch",
+    "project",
+    "proposal"
+  ],
+  "theme": "news",
+  "alternates": {
+    "kpi-band": [
+      "pie-few-parts",
+      "block-treemap-slabs"
+    ],
+    "hero": [
+      "gantt-today-progress",
+      "roadmap-quarter-lanes",
+      "block-phase-timeline"
+    ]
+  }
+}

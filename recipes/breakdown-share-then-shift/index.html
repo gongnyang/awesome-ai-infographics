@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>구성 몫과 몫의 변화 · breakdown-share-then-shift</title>
+<style>
+  /* 색은 kit/themes/fintech.css 변수 값을 옮겨 씀 */
+  :root {
+    --bg: #F6F9FC;
+    --panel: #FFFFFF;
+    --ink: #0A2540;
+    --muted: #5E6E84;
+    --label: #425466;
+    --mark: #C9D4E3;
+    --good: #0E8A5F;
+    --bad: #DF1B41;
+    --panel-shadow: 0 12px 28px -14px rgba(50, 50, 93, .18), 0 0 0 1px rgba(10, 37, 64, .06);
+    --title-weight: 300;
+    --em-weight: 500;
+    --font: "Pretendard Variable", "Pretendard", "Noto Sans CJK KR", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; overflow: hidden; background: var(--bg); }
+  body { font-family: var(--font); color: var(--ink); -webkit-font-smoothing: antialiased; }
+
+  /* stage: 1280x720 무대, 창에 비율 유지로 맞춤 */
+  .stage {
+    position: absolute; left: 50%; top: 50%;
+    width: 1280px; height: 720px;
+    transform: translate(-50%, -50%); transform-origin: 50% 50%;
+    background: var(--bg);
+  }
+
+  /* layout: layouts/note-left-hero-right 의 grid 그대로. 글 칸(note)에 글 대신 구성 조각을 보조로 넣음 */
+  .stage {
+    display: grid; padding: 36px 48px 24px; gap: 18px;
+    grid-template-columns: 360px minmax(0, 1fr);
+    grid-template-rows: 56px minmax(0, 1fr) 20px;
+    grid-template-areas:
+      "title title"
+      "note hero"
+      "foot foot";
+  }
+  [data-slot="title"] { grid-area: title; }
+  [data-slot="note"] { grid-area: note; }
+  [data-slot="hero"] { grid-area: hero; }
+  [data-slot="foot"] { grid-area: foot; }
+
+  /* recipe: 칸 안 내용 */
+  [data-slot] { min-width: 0; min-height: 0; }
+  [data-slot="title"] { display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; }
+  .kicker { font-size: 14px; line-height: 18px; font-weight: 500; color: var(--muted); white-space: nowrap; }
+  h1 { font-size: 28px; line-height: 1.22; font-weight: var(--title-weight); letter-spacing: -0.025em; color: var(--muted); white-space: nowrap; }
+  h1 em { font-style: normal; font-weight: var(--em-weight); color: var(--ink); }
+  [data-slot="foot"] { display: flex; align-items: center; }
+  [data-slot="foot"] p { font-size: 14px; line-height: 20px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cell { display: flex; flex-direction: column; background: var(--panel); border-radius: 8px; box-shadow: var(--panel-shadow); padding: 12px 16px 8px; }
+  .cell h2 { flex: none; font-size: 15px; line-height: 20px; font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cell h2 span { font-weight: 400; color: var(--muted); margin-left: 8px; font-size: 14px; }
+  .cell iframe { display: block; flex: 1 1 auto; min-height: 0; width: 100%; border: 0; margin-top: 4px; background: var(--panel); }
+</style>
+</head>
+<body>
+<main class="stage" data-layout="note-left-hero-right" data-recipe="breakdown-share-then-shift">
+  <div data-slot="title"><p class="kicker">가상 가구 브랜드 · 판매 채널별 연 매출, 2023년과 2025년</p><h1>가구 매출에서 2년 새 몫이 가장 크게 커진 곳은 <em>앱과 웹을 합친 자사몰</em></h1></div>
+  <section data-slot="note" class="cell"><h2>2025년 매출 구성<span>채널 9곳, 억 원</span></h2><iframe data-piece="treemap-flat" title="2025년 매출의 판매 채널 9곳 구성" loading="lazy"></iframe></section>
+  <section data-slot="hero" class="cell"><h2>채널 묶음별 몫의 변화<span>2023년과 2025년, 억 원</span></h2><iframe data-piece="composition-shift-two" title="채널 묶음 4개의 몫 변화, 2023년과 2025년" loading="lazy"></iframe></section>
+  <div data-slot="foot"><p>가상 회사 예시 데이터(지어낸 수치). 단위 억 원. 자사몰 = 자사 앱 + 자사 웹, 오프라인 매장 = 직영 + 백화점, 외부 온라인몰 = 오픈마켓 + 종합몰 + 라이브 커머스.</p></div>
+</main>
+<script type="application/json" id="data">
+{
+  "theme": "fintech",
+  "tokens": {
+    "main": {
+      "--bg": "#FFFFFF"
+    },
+    "support": {
+      "--bg": "#FFFFFF",
+      "--focus-style": "solid",
+      "--mark-focus": "#5E6E84",
+      "--focus-shadow": "none",
+      "--focus-1": "#5E6E84",
+      "--focus-2": "#5E6E84",
+      "--focus-3": "#5E6E84",
+      "--focus-4": "#5E6E84",
+      "--focus-5": "#5E6E84",
+      "--focus-o1": "transparent",
+      "--focus-o2": "transparent",
+      "--focus-soft": "#E3E9F1",
+      "--panel-shadow": "none"
+    },
+    "legacy": {
+      "--bg": "#FFFFFF",
+      "--ink": "#0A2540",
+      "--muted": "#5E6E84",
+      "--accent": "#5E6E84",
+      "--accent-2": "#5E6E84"
+    }
+  },
+  "slots": {
+    "note": {
+      "piece": "treemap-flat",
+      "tone": "support",
+      "data": {
+        "unit": "억",
+        "focus": "자사 앱",
+        "rows": [
+          {
+            "label": "자사 앱",
+            "value": 168
+          },
+          {
+            "label": "직영 매장",
+            "value": 132
+          },
+          {
+            "label": "대형 오픈마켓",
+            "value": 96
+          },
+          {
+            "label": "자사 웹",
+            "value": 74
+          },
+          {
+            "label": "백화점 매장",
+            "value": 58
+          },
+          {
+            "label": "사무 가구 납품",
+            "value": 52
+          },
+          {
+            "label": "종합몰",
+            "value": 41
+          },
+          {
+            "label": "라이브 커머스",
+            "value": 23
+          },
+          {
+            "label": "호텔·공간 납품",
+            "value": 18
+          }
+        ]
+      }
+    },
+    "hero": {
+      "piece": "composition-shift-two",
+      "tone": "main",
+      "data": {
+        "unit": "억",
+        "from": "2023년",
+        "to": "2025년",
+        "focus": "자사몰",
+        "rows": [
+          {
+            "label": "자사몰",
+            "before": 118,
+            "after": 242
+          },
+          {
+            "label": "오프라인 매장",
+            "before": 214,
+            "after": 190
+          },
+          {
+            "label": "외부 온라인몰",
+            "before": 150,
+            "after": 160
+          },
+          {
+            "label": "B2B 납품",
+            "before": 64,
+            "after": 70
+          }
+        ]
+      }
+    }
+  }
+}
+</script>
+<script>
+  (() => {
+    const D = JSON.parse(document.getElementById('data').textContent);
+    const sum = (a) => a.reduce((s, v) => s + v, 0);
+    const v = Object.fromEntries(D.slots.note.data.rows.map((r) => [r.label, r.value]));
+    const g = Object.fromEntries(D.slots.hero.data.rows.map((r) => [r.label, r.after]));
+    window.__checks = [
+      ['자사몰 = 앱 + 웹', v['자사 앱'] + v['자사 웹'], g['자사몰']],
+      ['오프라인 = 직영 + 백화점', v['직영 매장'] + v['백화점 매장'], g['오프라인 매장']],
+      ['외부 온라인 = 오픈마켓 + 종합몰 + 라이브', v['대형 오픈마켓'] + v['종합몰'] + v['라이브 커머스'], g['외부 온라인몰']],
+      ['B2B = 사무 가구 + 호텔·공간', v['사무 가구 납품'] + v['호텔·공간 납품'], g['B2B 납품']],
+      ['합계', sum(Object.values(v)), sum(Object.values(g))],
+    ];
+  })();
+  (() => {
+    const D = JSON.parse(document.getElementById('data').textContent);
+    // 숫자 맞춤 검사: 칸끼리 같은 수를 말하는지. 어긋나면 콘솔 오류
+    const near = (a, b) => Math.abs(a - b) < 0.051;
+    (window.__checks || []).forEach(([name, a, b]) => { if (!near(a, b)) console.error('데이터 불일치: ' + name + ' ' + a + ' != ' + b); });
+    // 칸마다 조각 주소: embed + bare + static + theme, #data=<칸 데이터 + 칸 tone의 tokens>
+    document.querySelectorAll('[data-slot] iframe[data-piece]').forEach((f) => {
+      const slot = f.closest('[data-slot]').getAttribute('data-slot');
+      const s = D.slots[slot];
+      if (!s) return;
+      const data = Object.assign({ tokens: D.tokens[s.tone] }, s.data);
+      f.src = '../../pieces/' + s.piece + '/index.html?embed=1&bare=1&static=1&theme=' + D.theme + '#data=' + encodeURIComponent(JSON.stringify(data));
+    });
+    // 무대 1280x720을 창에 맞춰 비율 유지로 늘림
+    const stage = document.querySelector('.stage');
+    function fit() {
+      const k = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+      stage.style.transform = 'translate(-50%, -50%) scale(' + k + ')';
+    }
+    window.addEventListener('resize', fit);
+    fit();
+  })();
+</script>
+</body>
+</html>

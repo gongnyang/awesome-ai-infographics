@@ -1,0 +1,25 @@
+{
+  "kicker": "가상 사진 편집 앱의 메뉴 → 화면 → 기능별 한 달 사용 시간",
+  "title": "사진 앱 사용 시간의 4분의 1이 보정 화면 속 자동 보정 한 기능",
+  "titleEm": "자동 보정 한 기능",
+  "note": "단위: 시간. 전체 사용자 한 달 사용 시간 합계, 안쪽 고리부터 메뉴·화면·기능, 각도는 사용 시간에 비례. 예시 데이터(지어낸 수치)",
+  "unit": "시간",
+  "focus": "자동 보정",
+  "rows": [
+    { "group": "편집", "screen": "보정", "label": "자동 보정", "value": 1850 },
+    { "group": "편집", "screen": "보정", "label": "밝기·대비", "value": 640 },
+    { "group": "편집", "screen": "보정", "label": "잡티 제거", "value": 520 },
+    { "group": "편집", "screen": "필터", "label": "필터 미리보기", "value": 780 },
+    { "group": "편집", "screen": "필터", "label": "필터 강도", "value": 310 },
+    { "group": "편집", "screen": "자르기", "label": "비율 자르기", "value": 420 },
+    { "group": "편집", "screen": "자르기", "label": "회전", "value": 180 },
+    { "group": "갤러리", "screen": "앨범", "label": "사진 넘겨 보기", "value": 960 },
+    { "group": "갤러리", "screen": "앨범", "label": "즐겨찾기", "value": 240 },
+    { "group": "갤러리", "screen": "검색", "label": "얼굴 검색", "value": 330 },
+    { "group": "갤러리", "screen": "검색", "label": "날짜 검색", "value": 150 },
+    { "group": "촬영", "screen": "카메라", "label": "인물 모드", "value": 560 },
+    { "group": "촬영", "screen": "카메라", "label": "연속 촬영", "value": 210 },
+    { "group": "설정", "screen": "계정", "label": "클라우드 백업", "value": 170 },
+    { "group": "설정", "screen": "계정", "label": "알림 설정", "value": 60 }
+  ]
+}

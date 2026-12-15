@@ -1,0 +1,20 @@
+{
+  "slug": "bar-grouped-series",
+  "family": "chart",
+  "kind": "묶은 막대",
+  "ko": "범주별 계열 2-4개 묶은 막대",
+  "en": "Grouped bar with one widened group",
+  "oneLiner": "범주마다 계열 2-4개를 나란히 세우고 결론 묶음만 넓게 벌려 가장 크게 벌어진 두 막대 꼭대기 안에 값을 넣는 묶은 세로 막대",
+  "question": ["비교"],
+  "shape": "category-series",
+  "answers": ["비교"],
+  "expression": ["직접 라벨", "한 곳 강조", "범례 없음"],
+  "dataShape": "{kicker, title, titleEm, note, unit, focus, max, sub, series: [계열 이름 2-4개], rows: [{label, values: [계열 순서대로 수]}]} 1-12행. 음수·빈 값은 0. focus는 묶음 이름|0부터 번호, 없으면 두 막대 차이가 가장 큰 묶음. sub: 강조 숫자 위 근거 글(없으면 '앞 계열보다 +차이')",
+  "useWhen": "범주 여럿을 계열 2-4개로 나란히 비교하는데 한 범주 안의 벌어짐이 결론일 때",
+  "avoid": "두 기간이고 전기를 배경으로만 깔면 bar-overlap-prior-period, 계열이 5개 이상이거나 범주가 13개 이상일 때",
+  "motion": "등장",
+  "motionRef": ["bar-grow"],
+  "origin": { "type": "original", "from": "" },
+  "license": "MIT",
+  "credits": []
+}

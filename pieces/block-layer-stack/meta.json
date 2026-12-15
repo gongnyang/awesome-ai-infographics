@@ -1,0 +1,34 @@
+{
+  "slug": "block-layer-stack",
+  "id": "P139",
+  "ko": "층 높이 = 몫인 구조 블록",
+  "en": "Proportional layer stack",
+  "kind": "구조도(블록·아키텍처·C4)",
+  "answers": [
+    "과정·구조",
+    "구성"
+  ],
+  "expression": [
+    "큰 숫자",
+    "한 곳 강조"
+  ],
+  "shape": "blocks",
+  "domain": "it",
+  "focus_device": "가장 두꺼운 노랑 층",
+  "dataShape": "{title,kicker,note,unit,layers:[{label,parts?,value}] 3~5개, 위가 사용자 쪽} · 양수 금액",
+  "oneLiner": "서비스 구조를 위에서 아래로 층으로 쌓고 층 높이로 비용 몫을 나눠, 가장 두꺼운 노랑 층에 몫을 크게 넣는다.",
+  "useWhen": "3~5개 층으로 된 구조에서 비용·시간·자원이 어느 층에 몰리는지 보일 때",
+  "avoid": "값 없이 층 구조만 보일 때는 layered-architecture 사용",
+  "track": "block",
+  "family": "infographic",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "question": "과정·구조,구성",
+  "themes": []
+}

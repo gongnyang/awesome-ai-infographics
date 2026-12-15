@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>출시 전 남은 과제는 품질 테스트에 몰림</title>
+<style>
+:root{--bg:#F1F2F4;--ink:#121316;--muted:#5F636C;--accent:#EE3F22;--surface:color-mix(in srgb,var(--ink) 18%,var(--bg));--line:2px;--font:"Pretendard","Pretendard Variable","Noto Sans CJK KR",sans-serif}
+*{box-sizing:border-box}body{margin:0;display:grid;place-items:center;height:100dvh;background:var(--bg);font-family:var(--font)}
+.stage{width:min(100vw,177.77778dvh);aspect-ratio:16/9} [data-embed] .stage{width:100vw;height:100dvh;aspect-ratio:auto}
+svg{display:block;width:100%;height:100%;font-family:var(--font);letter-spacing:-.045em}
+@media(prefers-reduced-motion:no-preference){html:not([data-static]) .arrive{animation:appear .34s both;animation-delay:var(--delay)}}
+@keyframes appear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.arrive{transform-box:fill-box}
+</style>
+<script data-tokens-override>
+/* #data= 안의 tokens 객체({"--accent":"#..."})를 :root에 덮어씀. 조합·예시가 조각 색을 한 체계로 맞출 때 씀 */
+(function(){function apply(){try{var m=location.hash.match(/(?:^#|&)data=([^&]*)/);if(!m)return;var d=JSON.parse(decodeURIComponent(m[1]));var t=d&&d.tokens;if(!t||typeof t!=="object")return;var s=document.documentElement.style;Object.keys(t).forEach(function(k){if(/^--[a-z0-9-]+$/.test(k))s.setProperty(k,String(t[k]));});}catch(e){}}apply();addEventListener("hashchange",apply);})();
+</script>
+</head><body><main class="stage"><svg role="img"></svg></main>
+<script type="application/json" id="data">
+{
+  "kicker": "프로젝트   /   출시 점검표 진행",
+  "title": "출시 전 남은 과제는 품질 테스트에 몰림",
+  "note": "가상 앱 출시 점검 · 4영역 과제 36개 · 출시 2주 전 기준",
+  "key": "점 하나 = 과제 1개 · 채움 = 끝남",
+  "unit": "개",
+  "areas": [
+    {"label": "기능 개발", "total": 10, "done": 9},
+    {"label": "품질 테스트", "total": 10, "done": 7},
+    {"label": "결제 연동", "total": 8, "done": 8},
+    {"label": "스토어 등록", "total": 8, "done": 7}
+  ]
+}
+</script>
+<script>
+(() => {
+  const root = document.documentElement;
+  const query = new URLSearchParams(location.search);
+  for (const key of ['embed','bare','static']) root.toggleAttribute('data-'+key, query.get(key)==='1');
+  const svg = document.querySelector('svg');
+  const defaults = JSON.parse(document.querySelector('#data').textContent);
+  const ink='var(--ink)', muted='var(--muted)', accent='var(--accent)', grey='var(--surface)', bg='var(--bg)';
+  function element(tag,attrs,container=svg){
+    const node=document.createElementNS('http://www.w3.org/2000/svg',tag);
+    for(const [key,value] of Object.entries(attrs)) node.setAttribute(key,value);
+    container.append(node);
+    return node;
+  }
+  function label(x,y,value,size,weight=600,color=ink,anchor='start',maxWidth=Infinity,container=svg){
+    const node=element('text',{x,y,'font-size':size,'font-weight':weight,fill:color,'text-anchor':anchor},container);
+    node.textContent=value;
+    if(node.getComputedTextLength()>maxWidth){
+      node.setAttribute('textLength',maxWidth);
+      node.setAttribute('lengthAdjust','spacingAndGlyphs');
+    }
+    return node;
+  }
+  function halo(node,color,width){
+    node.setAttribute('paint-order','stroke');
+    node.setAttribute('stroke',color);
+    node.setAttribute('stroke-width',width);
+    node.setAttribute('stroke-linejoin','round');
+  }
+  function draw(){
+    let d=defaults;
+    try { const encoded=location.hash.match(/(?:^#|&)data=([^&]*)/);
+      if(encoded) d={...defaults,...JSON.parse(decodeURIComponent(encoded[1]))};
+    } catch {}
+    const embed=root.hasAttribute('data-embed'), bare=root.hasAttribute('data-bare');
+    const w=embed?Math.min(1280,Math.max(innerWidth,640)):1280;
+    const h=embed?innerHeight*w/innerWidth:720;
+    const narrow=w<900, pad=narrow?26:56;
+    const yStart=bare?pad:(narrow?94:146), bottom=h-(bare?pad:narrow?44:68);
+    const width=w-2*pad;
+    svg.replaceChildren(); svg.setAttribute('viewBox',[0,0,w,h].join(' '));
+    svg.setAttribute('aria-label',d.title);
+    document.title=d.title;
+    if(!bare){
+      label(pad,narrow?28:44,d.kicker,narrow?18:16,650,muted,'start',width);
+      label(pad,narrow?72:110,d.title,narrow?32:50,850,ink,'start',width);
+      label(pad,h-(narrow?12:21),d.note,narrow?18:14,500,muted,'start',width);
+      label(w-pad,yStart+(narrow?2:16),d.key+'   /   '+d.areas.reduce((s,a)=>s+a.total,0)+d.unit,narrow?18:19,600,muted,'end',width*.6);
+    }
+
+    const areas=d.areas.map(a=>({...a,left:Math.max(0,a.total-a.done)}));
+    let focus=areas.findIndex(a=>a.label===d.focus);
+    if(focus<0) focus=areas.reduce((best,a,i)=>a.left>areas[best].left?i:best,0);
+    const cols=3, ratio=.64, n=areas.length;
+    const rowsOf=a=>Math.ceil(a.total/cols);
+    const labelBand=narrow?34:52;
+    const stackTop=yStart+(bare?0:(narrow?22:44));
+    const stackBottom=bottom-labelBand;
+    const stackHeight=stackBottom-stackTop;
+    const minGap=narrow?22:40;
+    const faceRows=2;
+    const rowsFocus=rowsOf(areas[focus])+faceRows;
+    const rowsOther=Math.max(1,...areas.filter((a,i)=>i!==focus).map(rowsOf));
+    const pitch=Math.min(stackHeight/rowsFocus, stackHeight/(rowsOther*ratio),
+      (width-minGap*(n-1))/(cols*(1+(n-1)*ratio)), 118);
+    const lanes=areas.map((a,i)=>({...a,p:i===focus?pitch:pitch*ratio}));
+    const used=lanes.reduce((s,l)=>s+l.p*cols,0);
+    const gap=Math.min((width-used)/Math.max(1,n-1), narrow?60:120);
+    let x=pad+(width-used-gap*(n-1))/2;
+    lanes.forEach((lane,i)=>{
+      const isFocus=i===focus, p=lane.p, laneWidth=p*cols;
+      const g=element('g',{});
+      // 강조 열: 무리 바닥에 붙은 면 안에 진행 수. 점은 면 위로 쌓음
+      const base=isFocus?stackBottom-faceRows*p:stackBottom;
+      const r=p*(isFocus?.43:.41);
+      if(isFocus){
+        const inset=p*.5-r;
+        const fx=x+inset, fy=base+inset, fw=laneWidth-2*inset, fh=faceRows*p-2*inset;
+        element('rect',{x:fx,y:fy,width:fw,height:fh,rx:r,fill:accent},g);
+        const numText=lane.done+'/'+lane.total;
+        const fontSize=Math.max(28,Math.min(fw*.86/(numText.length*.56),fh*.62,narrow?64:104));
+        label(fx+fw/2,fy+fh/2+fontSize*.36,numText,fontSize,900,bg,'middle',fw*.92,g);
+      }
+      for(let k=0;k<lane.total;k++){
+        const row=Math.floor(k/cols), col=k%cols;
+        const cx=x+(col+.5)*p, cy=base-(row+.5)*p;
+        const done=k<lane.done;
+        if(done){
+          const dot=element('circle',{cx,cy,r,fill:isFocus?accent:ink},g);
+          dot.classList.add('arrive'); dot.style.setProperty('--delay',(i*.08+row*.05)+'s');
+          const s=r*.42;
+          element('path',{d:`M${cx-s} ${cy+s*.05} L${cx-s*.25} ${cy+s*.75} L${cx+s*1.05} ${cy-s*.7}`,
+            fill:'none',stroke:bg,'stroke-width':Math.max(2,r*.17),'stroke-linecap':'round','stroke-linejoin':'round'},g);
+        } else {
+          const sw=isFocus?Math.max(2.5,r*.12):Math.max(2,r*.09);
+          element('circle',{cx,cy,r:r-sw/2,fill:'none',stroke:isFocus?accent:muted,'stroke-width':sw,
+            'stroke-dasharray':isFocus?'none':`${r*.32} ${r*.22}`},g);
+        }
+      }
+      const nameSize=isFocus?(narrow?22:28):(narrow?18:21);
+      const nameY=stackBottom+(narrow?24:38);
+      if(isFocus){
+        label(x+laneWidth/2,nameY,lane.label,nameSize,850,ink,'middle',laneWidth+gap*.8);
+      } else {
+        // 나머지 열: 열 아래 이름 옆에 작게
+        const t=element('text',{x:x+laneWidth/2,y:nameY,'font-size':nameSize,'text-anchor':'middle'});
+        const a=element('tspan',{'font-weight':650,fill:muted},t); a.textContent=lane.label+' ';
+        const b=element('tspan',{'font-weight':800,fill:ink},t); b.textContent=lane.done+'/'+lane.total;
+        const room=laneWidth+gap*.8;
+        if(t.getComputedTextLength()>room){t.setAttribute('textLength',room);t.setAttribute('lengthAdjust','spacingAndGlyphs');}
+      }
+      x+=laneWidth+gap;
+    });
+  }
+  draw();
+  addEventListener('resize',draw); addEventListener('hashchange',draw);
+})();
+</script></body></html>

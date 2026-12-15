@@ -1,0 +1,28 @@
+{
+  "slug": "bubble-map-points",
+  "family": "chart",
+  "kind": "지점별 관측량",
+  "ko": "지점별 관측량",
+  "en": "Proportional symbol map",
+  "question": [
+    "분포"
+  ],
+  "answers": [
+    "분포"
+  ],
+  "shape": "geo-points",
+  "useWhen": "섬의 관측소별 수집량과 위치를 함께 비교할 때",
+  "avoid": "지역 면적당 밀도를 비교할 때",
+  "oneLiner": "섬의 관측소별 수집량과 위치를 함께 비교할 때",
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "expression": [
+    "한 곳 강조",
+    "직접 라벨"
+  ],
+  "dataShape": "title, titleEm, kicker, note, focus, unit, rows[{label,lon,lat,value}]"
+}

@@ -1,0 +1,15 @@
+{
+  "kicker": "머신러닝 데이터 나누기, 표본 1,000개",
+  "title": "세 몫 가운데 시험 몫은 마지막 채점 전까지 모형이 보지 않음",
+  "titleEm": "시험 몫은 마지막 채점 전까지 모형이 보지 않음",
+  "note": "학습 몫으로 모형을 맞추고, 검증 몫으로 설정을 고른 뒤, 시험 몫으로 한 번만 채점. 예시 데이터(지어낸 표본)",
+  "total": 1000,
+  "unit": "개",
+  "focus": "시험",
+  "lockText": "마지막까지 안 봄",
+  "rows": [
+    {"label": "학습", "tag": "train", "value": 70, "stage": "모형 맞추기", "stageTag": "fit", "use": "규칙을 익힘", "reuse": "설정마다 다시 맞춤"},
+    {"label": "검증", "tag": "validation", "value": 15, "stage": "설정 고르기", "stageTag": "tune", "use": "점수로 고름"},
+    {"label": "시험", "tag": "test", "value": 15, "stage": "마지막 채점", "stageTag": "evaluate", "use": "딱 한 번 채점"}
+  ]
+}

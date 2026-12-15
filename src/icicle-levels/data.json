@@ -1,0 +1,128 @@
+{
+  "title": "원본 저장이 가장 큰 비용 항목",
+  "titleEm": "가장 큰 비용 항목",
+  "kicker": "가상 분석 환경 비용 · Icicle chart",
+  "note": "띠의 너비는 전체 비용에서 차지하는 비중. 위에서부터 부문, 기능, 세부 항목 순.",
+  "rows": [
+    {
+      "group": "운영",
+      "branch": "저장",
+      "label": "원본",
+      "value": 24
+    },
+    {
+      "group": "운영",
+      "branch": "저장",
+      "label": "사본",
+      "value": 8
+    },
+    {
+      "group": "운영",
+      "branch": "저장",
+      "label": "색인",
+      "value": 6
+    },
+    {
+      "group": "운영",
+      "branch": "저장",
+      "label": "로그",
+      "value": 4
+    },
+    {
+      "group": "운영",
+      "branch": "저장",
+      "label": "임시",
+      "value": 3
+    },
+    {
+      "group": "운영",
+      "branch": "전송",
+      "label": "수집",
+      "value": 8
+    },
+    {
+      "group": "운영",
+      "branch": "전송",
+      "label": "배포",
+      "value": 7
+    },
+    {
+      "group": "운영",
+      "branch": "전송",
+      "label": "동기",
+      "value": 5
+    },
+    {
+      "group": "운영",
+      "branch": "전송",
+      "label": "복제",
+      "value": 4
+    },
+    {
+      "group": "운영",
+      "branch": "전송",
+      "label": "캐시",
+      "value": 3
+    },
+    {
+      "group": "분석",
+      "branch": "연산",
+      "label": "학습",
+      "value": 7
+    },
+    {
+      "group": "분석",
+      "branch": "연산",
+      "label": "평가",
+      "value": 5
+    },
+    {
+      "group": "분석",
+      "branch": "연산",
+      "label": "탐색",
+      "value": 4
+    },
+    {
+      "group": "분석",
+      "branch": "연산",
+      "label": "추론",
+      "value": 3
+    },
+    {
+      "group": "분석",
+      "branch": "연산",
+      "label": "변환",
+      "value": 2
+    },
+    {
+      "group": "분석",
+      "branch": "도구",
+      "label": "조회",
+      "value": 2
+    },
+    {
+      "group": "분석",
+      "branch": "도구",
+      "label": "예약",
+      "value": 2
+    },
+    {
+      "group": "분석",
+      "branch": "도구",
+      "label": "감사",
+      "value": 1
+    },
+    {
+      "group": "분석",
+      "branch": "도구",
+      "label": "권한",
+      "value": 1
+    },
+    {
+      "group": "분석",
+      "branch": "도구",
+      "label": "알림",
+      "value": 1
+    }
+  ]
+}

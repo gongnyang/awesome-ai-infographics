@@ -1,0 +1,35 @@
+{
+  "slug": "table-scoreboard",
+  "family": "chart",
+  "kind": "회차별 득점과 순위",
+  "ko": "회차별 득점과 순위",
+  "en": "Scoreboard",
+  "oneLiner": "팀별 회차 점수와 최종 합계, 마지막 회차 직전 대비 순위 변동",
+  "question": "순위",
+  "shape": "ranked",
+  "answers": [
+    "순위"
+  ],
+  "useWhen": "누적 점수로 결정된 순위와 마지막 회차의 역전을 설명할 때",
+  "avoid": "회차마다 가중치나 탈락 규칙이 다를 때",
+  "dataShape": "teams, rounds, scores[[회차별 점수]], headers{rank,team,total,change,unit}, digits",
+  "motion": "등장",
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "expression": [
+    "한 곳 강조",
+    "직접 라벨"
+  ],
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ],
+  "motionRef": []
+}

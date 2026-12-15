@@ -1,0 +1,30 @@
+{
+  "kicker": "가상 회사 AI 활용 사례 120건을 갈래 5개, 세부 14개로 나눈 분류 나무",
+  "title": "이번 장이 다루는 갈래는 사내 사례가 가장 많이 몰린 업무 자동화",
+  "titleEm": "업무 자동화",
+  "note": "가운데에서 바깥으로 갈래, 세부 순. 가지 굵기·짙기는 사례 수. 예시 데이터(지어낸 수치)",
+  "unit": "건",
+  "focus": "업무 자동화",
+  "rows": [
+    { "label": "AI 활용 사례" },
+    { "label": "글쓰기", "parent": "AI 활용 사례" },
+    { "label": "보고서 초안", "parent": "글쓰기", "value": 10 },
+    { "label": "메일 답장", "parent": "글쓰기", "value": 8 },
+    { "label": "회의록 정리", "parent": "글쓰기", "value": 6 },
+    { "label": "분석", "parent": "AI 활용 사례" },
+    { "label": "매출 요약", "parent": "분석", "value": 9 },
+    { "label": "설문 분류", "parent": "분석", "value": 7 },
+    { "label": "경쟁사 조사", "parent": "분석", "value": 6 },
+    { "label": "업무 자동화", "parent": "AI 활용 사례" },
+    { "label": "결재 서류 확인", "parent": "업무 자동화", "value": 14 },
+    { "label": "데이터 옮겨 적기", "parent": "업무 자동화", "value": 12 },
+    { "label": "일정 조율", "parent": "업무 자동화", "value": 11 },
+    { "label": "정산 대조", "parent": "업무 자동화", "value": 9 },
+    { "label": "고객 응대", "parent": "AI 활용 사례" },
+    { "label": "문의 1차 답변", "parent": "고객 응대", "value": 10 },
+    { "label": "상담 요약", "parent": "고객 응대", "value": 6 },
+    { "label": "개발 보조", "parent": "AI 활용 사례" },
+    { "label": "코드 리뷰", "parent": "개발 보조", "value": 7 },
+    { "label": "테스트 작성", "parent": "개발 보조", "value": 5 }
+  ]
+}

@@ -1,0 +1,52 @@
+/* theme: news (보도 그래픽). 흰 지면, 제목 위 짧은 막대, 명조 제목,
+   강조는 진분홍 단색 면, 나머지는 청록 명도 5단, 굵은 숫자.
+   규칙: 선택자는 전부 html[data-theme="news"] 로 시작. */
+html[data-theme="news"] {
+  --bg: #FFFFFF;
+  --ink: #0D2B33;
+  --muted: #5A6E74;
+  --accent: #C81E5B;
+  --surface: #E8EFF0;
+  --font: "Pretendard", "Pretendard Variable", "Noto Sans CJK KR", system-ui, sans-serif;
+  --title-weight: 700;
+  --title-tracking: -0.02em;
+  --kicker-ink: #3E575F;
+  --note-ink: #5A6E74;
+  --rule-ink: transparent;
+  --label-ink: #3E575F;
+  --value-ink: #0D2B33;
+  --tick-ink: #5A6E74;
+  --axis-ink: #AFC0C4;
+  --mark-radius: 0px;
+  --mark-fill: #8FB2BA;
+  --mark-focus: #C81E5B;
+  --mark-s1: #1C5563; --mark-s2: #4F8592; --mark-s3: #8FB2BA; --mark-s4: #BCD2D6; --mark-s5: #DCE8EA;
+  --on-s1: #FFFFFF; --on-s2: #FFFFFF; --on-s3: #0D2B33; --on-s4: #0D2B33; --on-s5: #0D2B33;
+  --focus-style: solid;
+  --on-focus: #FFFFFF; --on-focus-hi: #FFFFFF; --on-focus-sub: #FFFFFF;
+  --num-weight: 800; --num-tracking: -0.045em; --num-unit-weight: 800; --num-unit-opacity: 1;
+  --num-max: 160; --num-unit-ratio: 0.5; --num-align: bl; --num-label-size: 22;
+  --label-layout: stack; --in-label-size: 16;
+  --line-ink: #1C5563; --line-focus: #C81E5B; --line-width: 2px;
+  --dot-off: #BCD2D6; --dot-on: rgba(255, 255, 255, .26);
+  --focus-soft: #F7D9E3; --outline-ink: #4F8592; --row-fill: #EEF4F5;
+  --good: #1C7C54; --bad: #C81E5B;
+  /* v1.4 정밀 표식: 청록 잉크 짙기 5단 */
+  --box-fill: #FFFFFF;
+  --hair: #CADADD;
+  --ink-ramp-1: #0F3A45; --ink-ramp-2: #2C6170; --ink-ramp-3: #5D8B96; --ink-ramp-4: #9BBAC1; --ink-ramp-5: #D3E3E6;
+  --lift-shadow: drop-shadow(0 1px 1.5px rgba(13, 43, 51, .16)) drop-shadow(0 6px 14px rgba(13, 43, 51, .09));
+  --warn: #C9731A;
+}
+html[data-theme="news"] .head::before { content: ""; display: block; width: 40px; height: 5px; background: #0D2B33; margin-bottom: 16px; order: 0; }
+html[data-theme="news"] .title { order: 1; font-family: "Noto Serif KR", "Noto Serif CJK KR", serif; }
+html[data-theme="news"] .kicker { order: 2; margin-top: 12px; font-size: 19px; font-weight: 400; }
+html[data-theme="news"] .kicker:not([hidden]) + .title { margin-top: 0; }
+html[data-theme="news"]:not([data-embed]) .stage { padding-top: 44px; }
+html[data-theme="news"] .foot { padding-top: 0; }
+/* v1.3 차분 모드: 진분홍 대신 청록 단색 면(명도 단계 s1·s2 사이), 선·강조 글자도 청록 */
+html[data-theme="news"][data-calm] {
+  --focus-style: solid; --mark-focus: #3A6F7C; --accent: #1C5563; --accent-2: #1C5563;
+  --line-focus: #1C5563; --focus-soft: #DCE8EA;
+  --on-focus: #FFFFFF; --on-focus-hi: #FFFFFF; --on-focus-sub: #FFFFFF;
+}

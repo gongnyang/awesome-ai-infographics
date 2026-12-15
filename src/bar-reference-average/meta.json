@@ -1,0 +1,20 @@
+{
+  "slug": "bar-reference-average",
+  "family": "chart",
+  "kind": "막대(가로)",
+  "ko": "평균선 위아래로 갈린 막대",
+  "en": "Bars split by the average line with the one sagging below",
+  "oneLiner": "항목 값을 가로 막대로 좋은 순(위)에서 나쁜 순(아래)으로 쌓고 데이터에서 낸 평균을 세로 기준선으로 그은 뒤, 가장 나쁜 막대만 맨 아래에 두껍게 키워 평균까지는 옅은 면(안에 평균값), 평균을 넘친 몫은 강조 면(안에 값·이름·배수)으로 칠하는 막대 차트",
+  "question": ["편차", "비교"],
+  "shape": "category-value",
+  "answers": ["편차", "비교"],
+  "expression": ["기준선", "한 곳 강조", "정렬", "직접 라벨"],
+  "dataShape": "{kicker, title, titleEm, note, unit, digits, better, ref, refText, sub, focus, rows: [{label, value}]} 2-12행(13행부터 잘림), 값은 0 이상. better: 'down'이면 값이 작을수록 좋음(평균을 넘친 몫이 강조 면), 없으면 클수록 좋음(막대 전체가 강조 면, 평균까지 모자란 틈이 옅은 면). ref: 'median'이면 중앙값, 없으면 평균. 좋은 순으로 정렬해 그림. focus는 이름|0부터 번호(정렬 뒤), 없으면 가장 나쁜 막대. sub: 강조 숫자 옆 근거 글(없으면 '평균의 m배' 또는 '평균보다 n')",
+  "useWhen": "기준이 데이터에서 나온 평균·중앙값이고 그 기준에서 가장 크게 처진 한 항목이 결론일 때",
+  "avoid": "0이 기준이면 diverging-bar-baseline, 외부 목표가 기준이면 bar-progress-to-target, 기간 흐름이면 bar-columns-period",
+  "motion": "등장",
+  "motionRef": ["bar-grow"],
+  "origin": { "type": "original", "from": "" },
+  "license": "MIT",
+  "credits": []
+}

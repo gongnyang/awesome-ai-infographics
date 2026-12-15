@@ -1,0 +1,34 @@
+{
+  "id": "P083",
+  "slug": "unit-parliament-seats",
+  "track": "unit",
+  "family": "chart",
+  "kind": "와플(격자·반원 좌석)",
+  "ko": "반원 좌석",
+  "en": "Parliament seats hemicycle",
+  "oneLiner": "표 하나를 좌석 하나로 반원에 놓고, 꼭대기 틈(과반선)을 넘어간 찬성 무리와 판정 수를 반원 가운데에 보인다.",
+  "answers": [
+    "구성",
+    "단일 수치"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "직접 라벨"
+  ],
+  "dataShape": "{title, kicker, note, total(정해진 총 좌석·표, 10-300), value(강조 무리 표 수), focusLabel, majorityLabel, overLabel, unit, key}",
+  "useWhen": "정해진 총 좌석·표 안에서 한 무리가 과반을 넘겼는지 보일 때",
+  "avoid": "총 좌석이 정해지지 않은 비율, 무리가 셋 이상인 의석 배분. 격자 점이면 unit-dots-people-share",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "question": "구성",
+  "shape": "part-whole",
+  "focus_device": "과반선을 넘긴 좌석 무리",
+  "domain": "strategy",
+  "themes": []
+}

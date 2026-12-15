@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>안전 사고가 가장 많이 몰린 날은 셋째 주 화요일</title>
+<style>
+:root{--bg:#F1F2F4;--ink:#121316;--muted:#5F636C;--accent:#EE3F22;--surface:color-mix(in srgb,var(--ink) 18%,var(--bg));--line:2px;--font:"Pretendard","Pretendard Variable","Noto Sans CJK KR",sans-serif}
+*{box-sizing:border-box}body{margin:0;display:grid;place-items:center;height:100dvh;background:var(--bg);font-family:var(--font)}
+.stage{width:min(100vw,177.77778dvh);aspect-ratio:16/9} [data-embed] .stage{width:100vw;height:100dvh;aspect-ratio:auto}
+svg{display:block;width:100%;height:100%;font-family:var(--font);letter-spacing:-.045em}
+@media(prefers-reduced-motion:no-preference){html:not([data-static]) .arrive{animation:appear .3s both;animation-delay:var(--delay)}}
+@keyframes appear{from{opacity:0}to{opacity:1}}
+</style>
+<script data-tokens-override>
+/* #data= 안의 tokens 객체({"--accent":"#..."})를 :root에 덮어씀. 조합·예시가 조각 색을 한 체계로 맞출 때 씀 */
+(function(){function apply(){try{var m=location.hash.match(/(?:^#|&)data=([^&]*)/);if(!m)return;var d=JSON.parse(decodeURIComponent(m[1]));var t=d&&d.tokens;if(!t||typeof t!=="object")return;var s=document.documentElement.style;Object.keys(t).forEach(function(k){if(/^--[a-z0-9-]+$/.test(k))s.setProperty(k,String(t[k]));});}catch(e){}}apply();addEventListener("hashchange",apply);})();
+</script>
+</head><body><main class="stage"><svg role="img"></svg></main>
+<script type="application/json" id="data">
+{
+  "kicker": "현장 안전   /   한 달 날짜별 사고 기록",
+  "title": "안전 사고가 가장 많이 몰린 날은 셋째 주 화요일",
+  "note": "가상 제조 공장 · 한 달 30일 · 하루 칸은 8건까지",
+  "key": "점 하나 = 사고 1건",
+  "unit": "건",
+  "focusNote": "최다",
+  "weekdays": ["월", "화", "수", "목", "금", "토", "일"],
+  "firstWeekday": 2,
+  "max": 8,
+  "days": [1, 0, 2, 0, 0, 1, 2, 0, 3, 1, 0, 0, 2, 8, 4, 2, 1, 0, 0, 1, 0, 2, 1, 3, 0, 0, 1, 2, 0, 1]
+}
+</script>
+<script>
+(() => {
+  const root = document.documentElement;
+  const query = new URLSearchParams(location.search);
+  for (const key of ['embed','bare','static']) root.toggleAttribute('data-'+key, query.get(key)==='1');
+  const svg = document.querySelector('svg');
+  const defaults = JSON.parse(document.querySelector('#data').textContent);
+  const ink='var(--ink)', muted='var(--muted)', accent='var(--accent)';
+  const slot='color-mix(in srgb,var(--ink) 15%,var(--bg))';
+  const event='color-mix(in srgb,var(--ink) 52%,var(--bg))';
+  const face='color-mix(in srgb,var(--accent) 16%,var(--bg))';
+  function element(tag,attrs,container=svg){
+    const node=document.createElementNS('http://www.w3.org/2000/svg',tag);
+    for(const [key,value] of Object.entries(attrs)) node.setAttribute(key,value);
+    container.append(node);
+    return node;
+  }
+  function label(x,y,value,size,weight=600,color=ink,anchor='start',maxWidth=Infinity){
+    const node=element('text',{x,y,'font-size':size,'font-weight':weight,fill:color,'text-anchor':anchor});
+    node.textContent=value;
+    if(node.getComputedTextLength()>maxWidth){
+      node.setAttribute('textLength',maxWidth);
+      node.setAttribute('lengthAdjust','spacingAndGlyphs');
+    }
+    return node;
+  }
+  function measure(value,size,weight){
+    const node=label(0,0,value,size,weight);
+    const length=node.getComputedTextLength();
+    node.remove();
+    return length;
+  }
+  function draw(){
+    let d=defaults;
+    try { const encoded=location.hash.match(/(?:^#|&)data=([^&]*)/);
+      if(encoded) d={...defaults,...JSON.parse(decodeURIComponent(encoded[1]))};
+    } catch {}
+    const embed=root.hasAttribute('data-embed'), bare=root.hasAttribute('data-bare');
+    const w=embed?Math.min(1280,Math.max(innerWidth,640)):1280;
+    const h=embed?innerHeight*w/innerWidth:720;
+    const narrow=w<900, pad=narrow?26:56;
+    const yStart=bare?pad:(narrow?94:146), bottom=h-(bare?pad:narrow?44:68);
+    const width=w-2*pad;
+    svg.replaceChildren(); svg.setAttribute('viewBox',[0,0,w,h].join(' '));
+    svg.setAttribute('aria-label',d.title);
+    document.title=d.title;
+    if(!bare){
+      label(pad,narrow?28:44,d.kicker,narrow?18:16,650,muted,'start',width);
+      label(pad,narrow?72:110,d.title,narrow?32:50,850,ink,'start',width);
+      label(pad,h-(narrow?12:21),d.note,narrow?18:14,500,muted,'start',width);
+    }
+    label(w-pad,yStart+16,d.key,narrow?18:19,600,muted,'end');
+
+    const cap=Math.max(1,Math.round(+d.max||8));
+    const days=(d.days||[]).map(v=>Math.max(0,Math.min(cap,Math.round(+v||0))));
+    if(!days.length) return;
+    const first=((Math.round(+d.firstWeekday)||0)%7+7)%7;
+    let focus=0;
+    days.forEach((v,i)=>{ if(v>days[focus]) focus=i; });
+    const weeks=Math.ceil((first+days.length)/7);
+    const focusWeek=Math.floor((first+focus)/7);
+
+    // 달력 판: 열 7개, 강조 날이 든 주만 건수 한 줄만큼 높음
+    const headSize=narrow?18:16, dateSize=narrow?18:16;
+    const numSize=narrow?26:44, numH=numSize*1.08+(narrow?4:8);
+    const gridTop=yStart+(narrow?34:48), headH=headSize*1.9;
+    const gap=narrow?4:6, inset=narrow?5:9;
+    const cellW=width/7;
+    const rowH=(bottom-gridTop-headH-numH)/weeks;
+    const rowTop=k=>gridTop+headH+k*rowH+(k>focusWeek?numH:0);
+    const dateW=measure('30',dateSize,700)+(narrow?6:10);
+    const boxW=cellW-gap, boxH=rowH-gap;
+
+    // 점 배치: 날짜 위·왼쪽 x 점 8x1·4x2·3x3 중 점이 가장 커지는 꼴
+    let best={pitch:0};
+    for(const datePos of ['left','top']){
+      const areaW=boxW-2*inset-(datePos==='left'?dateW:0);
+      const areaH=boxH-2*inset-(datePos==='top'?dateSize*1.25:0);
+      for(const [c,r] of [[8,1],[4,2],[3,3]]){
+        if(c*r<cap) continue;
+        const p=Math.min(areaW/c,areaH/r);
+        if(p>best.pitch*1.02) best={pitch:p,c,r,datePos};
+      }
+    }
+    const {pitch,c:cols,datePos}=best;
+
+    d.weekdays.forEach((dayName,k)=>{
+      const x=pad+k*cellW+gap/2+inset;
+      label(x,gridTop+headSize,dayName,headSize,700,k>=5?event:muted,'start');
+    });
+
+    days.forEach((value,i)=>{
+      const index=first+i, week=Math.floor(index/7), day=index%7;
+      const isFocus=i===focus;
+      const bx=pad+day*cellW+gap/2, by=rowTop(week)+gap/2;
+      const bh=boxH+(isFocus?numH:0);
+      if(isFocus) element('rect',{x:bx,y:by,width:boxW,height:bh,rx:narrow?8:12,fill:face});
+      const ax=bx+inset+(datePos==='left'?dateW:0);
+      const ay=by+inset+(datePos==='top'?dateSize*1.25:0);
+      const showDate=!narrow||isFocus||i===0||i===days.length-1;
+      if(showDate){
+        const dy=datePos==='left'?ay+pitch/2+dateSize*.36:by+inset+dateSize*.86;
+        label(bx+inset,dy,String(i+1),dateSize,isFocus?850:650,isFocus?ink:muted,'start');
+      }
+      for(let k=0;k<cap;k++){
+        const cx=ax+(k%cols+.5)*pitch, cy=ay+(Math.floor(k/cols)+.5)*pitch;
+        if(k<value){
+          const dot=element('circle',{cx,cy,r:pitch*(isFocus?.43:.38),fill:isFocus?accent:event});
+          dot.classList.add('arrive'); dot.style.setProperty('--delay',(i*.03+k*.02)+'s');
+        }else{
+          element('circle',{cx,cy,r:pitch*.15,fill:slot});
+        }
+      }
+      if(isFocus){
+        // 그 칸 아래쪽, 같은 면 안에 건수
+        const ny=by+boxH+numH-(narrow?6:10);
+        const text=value+(d.unit||'');
+        const n=label(ax,ny,text,numSize,900,ink,'start',boxW-2*inset);
+        n.classList.add('arrive'); n.style.setProperty('--delay',(i*.03+cap*.02)+'s');
+        const tw=measure(text,numSize,900), noteSize=narrow?18:16;
+        if(d.focusNote && ax+tw+10+measure(d.focusNote,noteSize,750)<bx+boxW-inset){
+          label(ax+tw+(narrow?8:12),ny-2,d.focusNote,noteSize,750,accent,'start');
+        }
+      }
+    });
+  }
+  draw();
+  addEventListener('resize',draw); addEventListener('hashchange',draw);
+})();
+</script></body></html>

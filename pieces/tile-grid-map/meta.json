@@ -1,0 +1,36 @@
+{
+  "slug": "tile-grid-map",
+  "family": "chart",
+  "kind": "타일 격자 지도",
+  "ko": "시도 타일 지도",
+  "en": "Korean province tile grid map with one accented province",
+  "oneLiner": "시도 17곳을 같은 크기 칸으로 대략의 자리에 놓고 값 순위대로 짙게 칠한 타일 지도. 경기는 서울·인천을 감싸는 넓은 땅이라 2×2 칸이고, 강조 시도 칸을 강조 면으로 칠해 그 안에 이름·전체 몫·값을 넣음. 나머지 칸은 안에 약칭과 그 아래 값",
+  "question": "공간",
+  "shape": "geo",
+  "answers": [
+    "공간"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "직접 라벨",
+    "표식 안 숫자"
+  ],
+  "dataShape": "{kicker, title, titleEm, note, unit, format, sub, focus, rows: [{label, value}]} 1-20행(21행부터 잘림). label은 시도 약칭(서울·경기·충북 …) 또는 정식 이름(충청북도 …), 이름이 같은 행은 처음 것만. 이름이 모두 시도이면 지도 자리, 하나라도 아니면 같은 칸 격자(강조 칸 2×2를 왼쪽 위에). focus는 label|순서 번호|max|min, 없으면 가장 큰 값. sub: 강조 숫자 위 근거 글(없으면 전체 합 대비 몫)",
+  "useWhen": "시도별 값 하나를 지도 위치 감각과 함께 보이고, 한 시도가 가장 크거나 작다는 것이 결론일 때",
+  "avoid": "경계 모양·면적이 뜻을 가질 때는 경계 지도, 시군구처럼 칸이 20개를 넘을 때, 값 순위 자체가 결론이면 bar-single-accent",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ]
+}

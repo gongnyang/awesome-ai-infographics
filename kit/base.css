@@ -1,0 +1,231 @@
+/* awesome-ai-viz kit base.css v1.4.0
+   색 토큰 기본값, 꾸밈 변수 기본값, 틀 배치만. 그림자·질감·글꼴 선택 같은 꾸밈은 themes/<이름>.css 몫. */
+:root {
+  /* 색 토큰(SPEC). 덱이 #data tokens로 덮어씀 */
+  --bg: #F4F5F7;
+  --ink: #111318;
+  --muted: #8A9099;
+  --accent: #2448F5;
+  --accent-2: var(--accent);
+  --surface: color-mix(in srgb, var(--ink) 6%, var(--bg));
+  --line: 1px;
+  --font: "Pretendard", "Pretendard Variable", system-ui, sans-serif;
+
+  /* 꾸밈 변수(테마가 덮어씀) */
+  --font-num: var(--font);
+  --title-size: 40px;
+  --title-min: 26px;
+  --title-weight: 700;
+  --title-tracking: -0.025em;
+  --kicker-ink: color-mix(in srgb, var(--ink) 55%, var(--bg));
+  --note-ink: color-mix(in srgb, var(--ink) 50%, var(--bg));
+  --rule-ink: color-mix(in srgb, var(--muted) 35%, var(--bg));
+  --label-ink: color-mix(in srgb, var(--ink) 58%, var(--bg));
+  --value-ink: color-mix(in srgb, var(--ink) 52%, var(--bg));
+  --tick-ink: color-mix(in srgb, var(--ink) 45%, var(--bg));
+  --axis-ink: color-mix(in srgb, var(--ink) 70%, var(--bg));
+  --grid-ink: color-mix(in srgb, var(--muted) 28%, var(--bg));
+  --grid-opacity: 0;   /* 바탕 격자는 기본 끔(BRIEF-v2 규칙 5) */
+  --mark-fill: color-mix(in srgb, var(--muted) 38%, var(--bg));
+  --mark-focus: var(--accent);
+  --mark-stroke: none;
+  --mark-radius: 0px;
+  --num-size-scale: 1;
+  --stage-deco: none;
+
+  /* v1.1 부품 변수(테마가 덮어씀) */
+  --focus-style: solid;           /* beam | mesh | solid : ctx.focusFill 이 읽음 */
+  --focus-1: var(--accent); --focus-2: var(--accent); --focus-3: var(--accent); --focus-4: var(--accent); --focus-5: var(--accent);
+  --focus-o1: transparent; --focus-o2: transparent;
+  --focus-shadow: none; --focus-edge: transparent;
+  --on-focus: #FFFFFF; --on-focus-hi: var(--on-focus); --on-focus-sub: var(--on-focus);
+  --num-weight: 700; --num-tracking: -0.04em; --num-unit-weight: 600; --num-unit-opacity: 1;
+  --num-max: 180; --num-unit-ratio: 0.4; --num-align: bl; --num-label-size: 24;
+  --label-layout: row; --in-label-size: 16;
+  --mark-s1: color-mix(in srgb, var(--muted) 62%, var(--bg)); --mark-s2: color-mix(in srgb, var(--muted) 50%, var(--bg));
+  --mark-s3: color-mix(in srgb, var(--muted) 40%, var(--bg)); --mark-s4: color-mix(in srgb, var(--muted) 30%, var(--bg));
+  --mark-s5: color-mix(in srgb, var(--muted) 22%, var(--bg));
+  --on-s1: var(--ink); --on-s2: var(--ink); --on-s3: var(--ink); --on-s4: var(--ink); --on-s5: var(--ink);
+  --line-ink: color-mix(in srgb, var(--ink) 55%, var(--bg)); --line-focus: var(--accent); --line-width: 2.5px;
+  --dot-off: color-mix(in srgb, var(--muted) 35%, var(--bg)); --dot-on: color-mix(in srgb, #FFFFFF 30%, transparent);
+  --panel: none; --panel-shadow: none; --panel-radius: 0px;
+
+  /* v1.2 부품 변수 */
+  --focus-soft: color-mix(in srgb, var(--mark-focus) 18%, var(--bg));   /* 옅은 강조 면(solid 테마), viz-soft */
+  --focus-soft-opacity: .22;                                            /* 옅은 강조 면(beam·mesh 테마)의 칠 불투명도 */
+  --outline-ink: color-mix(in srgb, var(--ink) 45%, var(--bg));         /* 윤곽 표식 */
+  --row-fill: color-mix(in srgb, var(--ink) 4%, var(--bg));             /* 표 줄 바탕 */
+  --good: #12804A; --bad: #D93036; --flat: var(--muted);                 /* 증감 칩 */
+
+  /* v1.3 부품 변수 */
+  --num-calm: 1;   /* 강조 숫자 크기 배율. 차분 모드(data-calm)에서 줄임 */
+
+  /* v1.4 정밀 표식 변수(테마가 덮어씀). 비강조 표식은 가는 테 + 옅은 톤·흰 면, 연결은 남색 잉크 짙기 */
+  --hair: color-mix(in srgb, var(--ink) 16%, var(--bg));                  /* 가는 테(1px) 색 */
+  --ink-ramp-1: color-mix(in srgb, var(--ink) 82%, var(--accent));        /* 남색 잉크 짙기 1(가장 짙음) */
+  --ink-ramp-2: color-mix(in srgb, var(--ink-ramp-1) 78%, var(--bg));
+  --ink-ramp-3: color-mix(in srgb, var(--ink-ramp-1) 56%, var(--bg));
+  --ink-ramp-4: color-mix(in srgb, var(--ink-ramp-1) 34%, var(--bg));
+  --ink-ramp-5: color-mix(in srgb, var(--ink-ramp-1) 16%, var(--bg));    /* 가장 옅음. 바탕과 갈림 */
+  --lift-shadow: drop-shadow(0 1px 1.5px color-mix(in srgb, var(--ink) 16%, transparent)) drop-shadow(0 6px 14px color-mix(in srgb, var(--ink) 9%, transparent));
+  --box-fill: var(--surface);                                            /* viz-box·viz-node 면(밝은 테마는 흰 면) */
+  --warn: #C77700;
+  --font-mono: "JetBrains Mono", "D2Coding", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace;
+}
+
+/* v1.3 차분 모드(?calm=1 또는 데이터 calm: true): 보조 자리 조각. 공통으로 빛 번짐·그라디언트를 끄고 숫자를 줄임.
+   테마별 중립 짙은 면은 themes/<이름>.css 의 html[data-theme="<이름>"][data-calm] 이 덮어씀. 아래는 테마가 안 정한 경우의 기본 */
+html[data-calm][data-theme] {
+  --num-calm: .6;
+  --focus-style: solid;
+  --focus-shadow: none; --focus-o1: transparent; --focus-o2: transparent; --focus-edge: transparent;
+  --stage-deco: none;
+  --mark-focus: color-mix(in srgb, var(--ink) 62%, var(--bg));
+  --accent: color-mix(in srgb, var(--ink) 62%, var(--bg)); --accent-2: var(--accent);
+  --line-focus: color-mix(in srgb, var(--ink) 70%, var(--bg));
+  --focus-soft: color-mix(in srgb, var(--ink) 9%, var(--bg));
+  --on-focus: #FFFFFF; --on-focus-hi: var(--on-focus); --on-focus-sub: var(--on-focus);
+}
+
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; overflow: hidden; background: var(--bg); }
+body { font-family: var(--font); color: var(--ink); -webkit-font-smoothing: antialiased; }
+[hidden], [data-viz-small] { display: none !important; }
+
+/* 틀: 제목 위 줄, 결론 제목, 그림 칸, 각주. 열 정의를 둬 긴 글이 판을 밀지 않음 */
+.stage {
+  position: absolute; left: 50%; top: 50%;
+  width: 1280px; height: 720px;
+  transform: translate(-50%, -50%);
+  transform-origin: 50% 50%;
+  background: var(--bg);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  padding: 60px 84px 40px;
+  overflow: hidden;
+  isolation: isolate;
+}
+.stage::before { content: ""; position: absolute; inset: 0; background: var(--stage-deco); pointer-events: none; z-index: -1; }
+.head { min-width: 0; margin-bottom: 28px; display: flex; flex-direction: column; }
+.title .t-em { font-weight: inherit; }
+/* 그림 판(테마가 --panel 을 주면 그림 칸 뒤에 판을 깜. 그리는 좌표는 그대로) */
+.plot::before { content: ""; position: absolute; inset: -26px -34px; background: var(--panel); box-shadow: var(--panel-shadow); border-radius: var(--panel-radius); pointer-events: none; }
+.kicker {
+  font-size: 17px; font-weight: 500; letter-spacing: -0.005em; color: var(--kicker-ink);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.title {
+  font-size: var(--title-size); font-weight: var(--title-weight); line-height: 1.25; letter-spacing: var(--title-tracking);
+  word-break: keep-all; overflow-wrap: anywhere;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+}
+.kicker:not([hidden]):not([data-viz-small]) + .title { margin-top: 10px; }
+.title.is-measuring { display: block; -webkit-line-clamp: unset; overflow: visible; }
+.plot { position: relative; min-width: 0; min-height: 0; }
+.plot > svg.viz-chart { position: absolute; inset: 0; display: block; overflow: visible; }
+.viz-measure { position: absolute; left: 0; top: 0; width: 0; height: 0; overflow: hidden; visibility: hidden; }
+.foot {
+  min-width: 0; margin-top: 22px; padding-top: 14px;
+  border-top: var(--line) solid var(--rule-ink);
+  font-size: 14px; color: var(--note-ink);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+#note:not([hidden]) + #source:not([hidden])::before { content: " · "; }
+
+/* 끼워 쓰기(embed), 그림만(bare), 움직임 없음(still = static 또는 reduced-motion) */
+html[data-embed] .stage { padding: 26px 32px 20px; }
+html[data-embed] { --title-size: 30px; --title-min: 20px; }
+html[data-embed] .head { margin-bottom: 20px; }
+html[data-embed] .kicker { font-size: 14px; }
+html[data-embed] .kicker:not([hidden]) + .title { margin-top: 6px; }
+html[data-embed] .foot { margin-top: 14px; padding-top: 8px; font-size: 12px; }
+html[data-bare] .head, html[data-bare] .foot { display: none !important; }
+html[data-bare] .stage { grid-template-rows: minmax(0, 1fr); padding: 40px 64px; }
+html[data-embed][data-bare] .stage { padding: 16px 20px; }
+html[data-still] .stage *, html[data-still] .stage *::before, html[data-still] .stage *::after { transition: none !important; animation: none !important; }
+
+/* 그림 공통 부품. 조각은 이 클래스를 쓰고 색 값을 직접 쓰지 않음 */
+svg text { font-family: var(--font-num); font-variant-numeric: tabular-nums; }
+.viz-mark { fill: var(--mark-fill); stroke: var(--mark-stroke); }
+/* v1.4 수선: CSS rx 는 rect 에만(ellipse 의 rx 속성을 덮어 타원이 무너지던 흠). :where 로 우선순위는 .viz-mark 그대로 */
+:where(rect).viz-mark { rx: var(--mark-radius); }
+.viz-mark.is-focus { fill: var(--mark-focus); }
+.viz-label { fill: var(--label-ink); font-weight: 500; }
+.viz-label.is-focus { fill: var(--ink); font-weight: 600; }
+.viz-value { fill: var(--value-ink); font-weight: 500; }
+.viz-value.is-focus { fill: var(--accent); font-weight: 700; letter-spacing: -0.02em; }
+.viz-tick { fill: var(--tick-ink); font-weight: 500; }
+.viz-grid { stroke: var(--grid-ink); stroke-width: var(--line); opacity: var(--grid-opacity); }
+.viz-axis { stroke: var(--axis-ink); stroke-width: var(--line); }
+.viz-lead { fill: none; stroke: color-mix(in srgb, var(--ink) 45%, var(--bg)); stroke-width: var(--line); }
+.viz-dot { fill: color-mix(in srgb, var(--ink) 45%, var(--bg)); }
+.viz-callout-box { fill: var(--surface); stroke: var(--rule-ink); stroke-width: var(--line); }
+.viz-callout-text { fill: var(--ink); font-weight: 600; }
+.viz-ref { stroke: color-mix(in srgb, var(--ink) 50%, var(--bg)); stroke-width: var(--line); stroke-dasharray: 3 4; }
+.viz-ref-text, .viz-bracket-text { fill: var(--tick-ink); font-weight: 500; }
+.viz-bracket { fill: none; stroke: var(--axis-ink); stroke-width: var(--line); }
+.viz-empty { fill: var(--muted); font-weight: 500; }
+.viz-empty-frame { fill: none; stroke: color-mix(in srgb, var(--muted) 45%, var(--bg)); stroke-width: var(--line); stroke-dasharray: 6 6; }
+
+/* v1.1 부품 클래스 */
+.viz-mark.s1 { fill: var(--mark-s1); } .viz-mark.s2 { fill: var(--mark-s2); } .viz-mark.s3 { fill: var(--mark-s3); }
+.viz-mark.s4 { fill: var(--mark-s4); } .viz-mark.s5 { fill: var(--mark-s5); }
+.viz-focus { filter: var(--focus-shadow); }
+.viz-focus.is-solid .viz-focus-face { fill: var(--mark-focus); }
+.viz-focus-edge { fill: var(--focus-edge); }
+.viz-stop.s1 { stop-color: var(--focus-1); } .viz-stop.s2 { stop-color: var(--focus-2); } .viz-stop.s3 { stop-color: var(--focus-3); }
+.viz-stop.s4 { stop-color: var(--focus-4); } .viz-stop.s5 { stop-color: var(--focus-5); }
+.viz-stop.o1 { stop-color: var(--focus-o1); } .viz-stop.o2 { stop-color: var(--focus-o2); } .viz-stop.end { stop-opacity: 0; }
+.viz-num { font-weight: var(--num-weight); letter-spacing: var(--num-tracking); font-family: var(--font-num); }
+.viz-num-unit { font-weight: var(--num-unit-weight); letter-spacing: -0.02em; fill-opacity: var(--num-unit-opacity); }
+.viz-in-name { font-weight: 600; letter-spacing: -0.02em; }
+.viz-in-sub { font-weight: 500; }
+.viz-in-label { font-weight: 500; } .viz-in-value { font-weight: 650; letter-spacing: -0.01em; }
+.on-focus { fill: var(--on-focus); } .viz-in-sub.on-focus { fill: var(--on-focus-sub); }
+.on-focus.on-hi { fill: var(--on-focus-hi); }
+.on-bg.viz-num { fill: var(--accent); } .on-bg { fill: var(--ink); }
+.on-mark { fill: var(--on-s1); }
+.on-s1 { fill: var(--on-s1); } .on-s2 { fill: var(--on-s2); } .on-s3 { fill: var(--on-s3); } .on-s4 { fill: var(--on-s4); } .on-s5 { fill: var(--on-s5); }
+.viz-line { fill: none; stroke: var(--line-ink); stroke-width: var(--line-width); stroke-linejoin: round; stroke-linecap: round; }
+.viz-line.is-focus { stroke: var(--line-focus); }
+.viz-dot-off { fill: var(--dot-off); } .viz-dot-on { fill: var(--dot-on); }
+.viz-dot-off.s1 { fill: var(--mark-s1); } .viz-dot-off.s2 { fill: var(--mark-s3); } .viz-dot-off.s3 { fill: var(--mark-s4); }
+
+/* v1.2 부품 클래스 */
+.viz-focus.is-soft { filter: none; }
+.viz-focus.is-soft .viz-focus-face { fill-opacity: var(--focus-soft-opacity); }
+.viz-focus.is-soft .viz-focus-face.viz-soft, .viz-soft { fill: var(--focus-soft); fill-opacity: 1; }
+.viz-outline { fill: none; stroke: var(--outline-ink); stroke-width: 1.5px; rx: var(--mark-radius); }
+.viz-outline.is-plan { stroke-dasharray: 5 4; }
+.viz-row { fill: var(--row-fill); rx: var(--mark-radius); }
+.viz-row.is-focus { fill: var(--focus-soft); }
+.viz-delta { --delta-ink: var(--flat); }
+.viz-delta.is-good { --delta-ink: var(--good); } .viz-delta.is-bad { --delta-ink: var(--bad); }
+.viz-delta-bg { fill: var(--delta-ink); fill-opacity: .14; }
+.viz-delta-text { fill: var(--delta-ink); font-weight: 650; letter-spacing: -0.01em; }
+.viz-delta.is-on .viz-delta-bg, .viz-delta.is-on .viz-delta-text { fill: inherit; }
+.viz-delta.is-on .viz-delta-bg { fill-opacity: .2; }
+
+/* v1.4 정밀 표식 클래스(재디자인 방향 가). 색 값은 토큰만 */
+.viz-cap { fill: var(--row-fill); stroke: var(--hair); stroke-width: 1px; }                 /* 가는 테 + 옅은 톤 캡슐(층·묶음) */
+.viz-node { fill: var(--box-fill); stroke: var(--ink-ramp-3); stroke-width: 1.5px; }         /* 마디·뉴런 고리 */
+.viz-core { fill: var(--ink-ramp-1); fill-opacity: .78; }                                   /* 고리 안 심 */
+.viz-box { fill: var(--box-fill); stroke: var(--hair); stroke-width: 1px; }                  /* 흰 면 + 1px 테 상자 */
+.viz-box.is-lift { filter: var(--lift-shadow); }                                            /* 띄운 상자(테 대신 그림자) */
+.viz-box.is-lift.no-hair { stroke: none; }
+.viz-pipe { fill: none; stroke: var(--ink-ramp-2); stroke-width: 1.5px; stroke-linecap: round; stroke-linejoin: round; }   /* 연결선. 양은 굵기·짙기(ink-ramp) */
+.viz-pipe.r1 { stroke: var(--ink-ramp-1); } .viz-pipe.r2 { stroke: var(--ink-ramp-2); } .viz-pipe.r3 { stroke: var(--ink-ramp-3); }
+.viz-pipe.r4 { stroke: var(--ink-ramp-4); } .viz-pipe.r5 { stroke: var(--ink-ramp-5); }
+.viz-pipe.is-dash { stroke-dasharray: 3 4; }
+.viz-pipe.is-tube { fill: var(--row-fill); stroke: var(--hair); stroke-width: 1px; }      /* 관(캡슐 rect·path) */
+.viz-arrow { fill: var(--ink-ramp-2); stroke: none; }                                       /* ctx.arrowHead 기본 */
+.viz-arrow.is-focus { fill: var(--mark-focus); }
+.viz-hair { fill: none; stroke: var(--hair); stroke-width: 1px; }                           /* 가는 테·구분선 */
+.viz-on-line { fill: none; stroke: var(--on-focus); stroke-opacity: .4; stroke-width: 1px; }  /* 강조 면 위 선·고리 */
+.viz-on-dot { fill: var(--on-focus); }                                                      /* 강조 면 위 점 */
+.viz-bad { fill: var(--bad); }
+.viz-warn { fill: var(--warn); }
+.viz-bad.is-line, .viz-warn.is-line { fill: none; stroke-width: 1.5px; }
+.viz-bad.is-line { stroke: var(--bad); } .viz-warn.is-line { stroke: var(--warn); }
+.viz-mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; letter-spacing: 0; }

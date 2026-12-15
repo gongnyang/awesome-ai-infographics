@@ -1,0 +1,31 @@
+{
+  "slug": "swimlane-handoff",
+  "family": "infographic",
+  "kind": "스위밍레인",
+  "ko": "가장 긴 단계 강조 스위밍레인",
+  "en": "Swimlane handoff with the slowest step highlighted",
+  "oneLiner": "담당 레인 2-4개 사이로 일이 넘어가는 순서를 보이고, 걸린 시간이 가장 긴 단계 하나를 강조하는 도해",
+  "answers": [
+    "과정·구조",
+    "흐름"
+  ],
+  "expression": [
+    "한 색 강조",
+    "레인 띠",
+    "직각 넘김 화살표",
+    "단계별 걸린 시간"
+  ],
+  "dataShape": "{kicker, title, note, unit, lanes: [담당 2-4개], steps: [{lane, label, time, focus?}] 4-9개}. focus가 없으면 time 최댓값 단계를 강조",
+  "useWhen": "여러 담당을 거치는 업무에서 어디서 넘어가고 어디서 오래 멈추는지가 요점일 때",
+  "avoid": "분기·반려 경로가 여럿인 흐름(플로우차트), 담당이 5곳 이상, 단계가 10개 이상, 두 참여자가 주고받는 순서(시퀀스 도해)",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "extracted",
+    "from": "GNWORKS 자체 제작"
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "legacy",
+  "themes": []
+}

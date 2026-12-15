@@ -1,0 +1,34 @@
+{
+  "id": "P027",
+  "slug": "unit-dots-two-groups",
+  "track": "unit",
+  "family": "chart",
+  "kind": "와플(격자·반원 좌석)",
+  "ko": "두 집단 점 격자 나란히",
+  "en": "Two groups as hemicycle seats, one dot per person",
+  "oneLiner": "크기가 다른 두 집단을 같은 점 간격의 반원 좌석 두 개로 나란히 놓고, 칠한 점이 더 많은 쪽 무리를 강조해 그 수와 몫을 반원 안쪽에 넣는다.",
+  "answers": [
+    "비교",
+    "구성"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "직접 라벨"
+  ],
+  "dataShape": "{title, kicker, note, key, unit, focusLabel, groups:[{label, total(20-600), value}] 2개}. 점 1개 = 1명",
+  "useWhen": "크기가 다른 두 집단에서 조건을 채운 인원을 사람 수 그대로 견줄 때",
+  "avoid": "같은 집단의 전후 비교(unit-dots-before-after), 집단이 셋 이상이거나 한 집단이 600명을 넘을 때",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "question": "비교",
+  "shape": "part-whole",
+  "focus_device": "두 격자 중 칠한 점이 더 많은 쪽 무리",
+  "domain": "education",
+  "themes": []
+}

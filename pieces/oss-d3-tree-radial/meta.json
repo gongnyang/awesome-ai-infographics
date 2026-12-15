@@ -1,0 +1,36 @@
+{
+  "slug": "oss-d3-tree-radial",
+  "family": "chart",
+  "kind": "트리·덴드로그램",
+  "ko": "방사형 나무",
+  "en": "Radial tree",
+  "oneLiner": "뿌리를 가운데 두고 하위 항목을 바깥 고리로 뻗어 나가게 배치한 방사형 나무 그림",
+  "answers": [
+    "위계"
+  ],
+  "expression": [
+    "방사 배치(d3.tree radial)",
+    "곡선 가지",
+    "흑백 기본"
+  ],
+  "dataShape": "{kicker, title, note, tree: {name, children: [...]}} 2-3단, 잎 6-30개, 이름 4자 이하 권장",
+  "useWhen": "가지 수가 많은 조직이나 분류를 좁은 판에 담을 때",
+  "avoid": "이름이 길거나 잎이 40개를 넘을 때",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": "D3 기본 예제 꼴"
+  },
+  "license": "MIT",
+  "credits": [
+    {
+      "title": "D3 7.9.2",
+      "url": "https://github.com/d3/d3",
+      "license": "ISC"
+    }
+  ],
+  "track": "base",
+  "engine": "d3",
+  "themes": []
+}

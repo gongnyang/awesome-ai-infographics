@@ -1,0 +1,39 @@
+{
+  "slug": "sequence-two-lifelines",
+  "family": "infographic",
+  "kind": "시퀀스 도해",
+  "ko": "두 참여자 시퀀스 도해",
+  "en": "Two-lifeline sequence diagram",
+  "oneLiner": "참여자 사이에 요청과 응답이 오가는 순서를 위에서 아래로 보여 주는 도해",
+  "answers": [
+    "흐름",
+    "과정·구조",
+    "관계"
+  ],
+  "expression": [
+    "실선 요청·점선 응답",
+    "활성 막대 강조",
+    "직접 라벨"
+  ],
+  "dataShape": "{kicker?, title, note, actors:[이름 2-4개], messages:[{from, to, label, kind: request|response|self}] 3-8개, notes:[{over, after, text}]}",
+  "useWhen": "프로토콜, API 호출, 인증처럼 누가 먼저 무엇을 보내고 언제 답이 오는지가 요점일 때",
+  "avoid": "참여자가 5명 이상이거나 분기·반복이 많아 순서보다 상태 변화가 요점일 때(상태 도해나 스위밍레인을 씀)",
+  "motion": "등장",
+  "motionRef": [
+    "sequence-message-draw"
+  ],
+  "origin": {
+    "type": "extracted",
+    "from": "GNWORKS 자체 제작"
+  },
+  "license": "MIT",
+  "credits": [
+    {
+      "title": "cathrynlavery/diagram-design (원본 도해 규칙의 출처, 코드는 가져오지 않음)",
+      "url": "https://github.com/cathrynlavery/diagram-design",
+      "license": "MIT"
+    }
+  ],
+  "track": "legacy",
+  "themes": []
+}

@@ -1,0 +1,37 @@
+{
+  "slug": "oss-plot-arrow",
+  "family": "chart",
+  "kind": "전후 비교(before/after)",
+  "ko": "전후 변화 화살표",
+  "en": "Before-after arrows",
+  "oneLiner": "항목마다 이전 값에서 이후 값으로 화살표를 그어 줄었는지 늘었는지와 그 폭을 함께 보이는 그림",
+  "answers": [
+    "편차",
+    "비교"
+  ],
+  "expression": [
+    "화살표 방향 = 증감(arrow)",
+    "시작점 표시",
+    "흑백 기본"
+  ],
+  "dataShape": "{kicker, title, note, xLabel, rows: [{label, a, b}] 3-15행}",
+  "useWhen": "같은 항목의 전후 두 시점 값을 비교할 때",
+  "avoid": "시점이 셋 이상일 때",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": "Observable Plot 기본 예제 꼴"
+  },
+  "license": "MIT",
+  "credits": [
+    {
+      "title": "Observable Plot 0.6.19",
+      "url": "https://github.com/observablehq/plot",
+      "license": "ISC"
+    }
+  ],
+  "track": "base",
+  "engine": "plot",
+  "themes": []
+}

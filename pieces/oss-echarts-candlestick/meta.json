@@ -1,0 +1,37 @@
+{
+  "slug": "oss-echarts-candlestick",
+  "family": "chart",
+  "kind": "캔들스틱",
+  "ko": "캔들",
+  "en": "Candlestick",
+  "oneLiner": "시가·종가 몸통과 고가·저가 꼬리로 하루 값의 범위를 보이는 기본 캔들 차트",
+  "answers": [
+    "추이",
+    "분포"
+  ],
+  "expression": [
+    "빈 몸통 상승",
+    "찬 몸통 하락",
+    "툴팁"
+  ],
+  "dataShape": "{kicker, title, note, labels: [날짜], rows: [[시가, 종가, 저가, 고가]]} 10-60행",
+  "useWhen": "날마다 값의 시작·끝·범위를 함께 보일 때",
+  "avoid": "종가 흐름만 필요할 때",
+  "motion": "등장",
+  "origin": {
+    "type": "original",
+    "from": "Apache ECharts 기본 예제 꼴"
+  },
+  "license": "MIT",
+  "credits": [
+    {
+      "title": "Apache ECharts 6.1.0",
+      "url": "https://github.com/apache/echarts",
+      "license": "Apache-2.0"
+    }
+  ],
+  "track": "base",
+  "engine": "echarts",
+  "themes": [],
+  "motionRef": []
+}

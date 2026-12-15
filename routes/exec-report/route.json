@@ -1,0 +1,151 @@
+{
+  "slug": "exec-report",
+  "ko": "임원 실적 보고 덱",
+  "reader": "임원. 3초에 결론",
+  "themes": [
+    "b-fintech",
+    "a-glow"
+  ],
+  "slides": [
+    {
+      "slide": "cover",
+      "ko": "표지: 덱의 결론 한 문장",
+      "recipes": [
+        "cover-statement-figure"
+      ],
+      "layouts": [
+        "cover-title-visual"
+      ],
+      "pieces": [
+        "block-cover-number",
+        "kpi-card-hero",
+        "number-with-proof-chips",
+        "raw-table-row-flag",
+        "definition-box",
+        "oss-echarts-gauge"
+      ],
+      "examples": []
+    },
+    {
+      "slide": "summary",
+      "ko": "요약: 결론 한 문장과 근거 몇 줄",
+      "recipes": [
+        "oss-member-return"
+      ],
+      "layouts": [
+        "exec-summary"
+      ],
+      "pieces": [
+        "kpi-strip-status",
+        "block-cover-number",
+        "evidence-capture-highlight",
+        "gauge-arc-target",
+        "number-with-proof-chips",
+        "oss-plot-arrow"
+      ],
+      "examples": []
+    },
+    {
+      "slide": "one-number",
+      "ko": "한 숫자와 근거",
+      "recipes": [
+        "one-number-proof",
+        "oss-member-return"
+      ],
+      "layouts": [
+        "statement-only",
+        "table-one-wide"
+      ],
+      "pieces": [
+        "kpi-strip-status",
+        "number-with-proof-chips",
+        "block-cover-number",
+        "unit-pictograph-one-in-n",
+        "raw-table-row-flag",
+        "oss-plot-waffle"
+      ],
+      "examples": []
+    },
+    {
+      "slide": "kpi-trend",
+      "ko": "지표 띠와 추이",
+      "recipes": [
+        "kpi-strip-main-trend",
+        "oss-bookings-proof",
+        "oss-monthly-visits",
+        "kpi-then-trend"
+      ],
+      "layouts": [],
+      "pieces": [
+        "kpi-card-hero",
+        "kpi-strip-status",
+        "spark-table-metrics",
+        "sparkline-strip",
+        "table-period-summary",
+        "oss-echarts-gauge"
+      ],
+      "examples": []
+    },
+    {
+      "slide": "target-gap",
+      "ko": "목표 대비",
+      "recipes": [
+        "target-gap-with-laggards",
+        "gap-to-target"
+      ],
+      "layouts": [],
+      "pieces": [
+        "radial-bar-goals",
+        "block-target-fill",
+        "gauge-arc-target",
+        "unit-tally-target",
+        "table-scorecard-rag",
+        "oss-echarts-gauge"
+      ],
+      "examples": []
+    },
+    {
+      "slide": "cause",
+      "ko": "원인: 어디서 새는지",
+      "recipes": [
+        "cause-bridge-then-rank",
+        "where-it-leaks",
+        "oss-visit-conversion"
+      ],
+      "layouts": [],
+      "pieces": [
+        "block-bridge-steps",
+        "block-funnel-slabs",
+        "funnel-stage-bars",
+        "unit-people-funnel",
+        "waterfall-bridge",
+        "oss-echarts-funnel"
+      ],
+      "examples": []
+    },
+    {
+      "slide": "decide",
+      "ko": "결정 요청",
+      "recipes": [
+        "decide-two-options",
+        "decide-with-matrix"
+      ],
+      "layouts": [
+        "closing-ask",
+        "three-compare"
+      ],
+      "pieces": [
+        "block-two-option-verdict",
+        "compare-pros-cons",
+        "block-quadrant-areas",
+        "compare-numbers-board",
+        "branch-rails-diverge",
+        "oss-mermaid-quadrant"
+      ],
+      "examples": []
+    }
+  ],
+  "examples": [
+    "deck-exec-report"
+  ]
+}

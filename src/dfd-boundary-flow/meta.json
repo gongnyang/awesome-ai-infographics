@@ -1,0 +1,31 @@
+{
+  "slug": "dfd-boundary-flow",
+  "family": "infographic",
+  "kind": "데이터 흐름도(DFD)",
+  "ko": "데이터 흐름도와 경계 밖으로 나가는 개인정보",
+  "en": "Data flow diagram with a system boundary: the one personal-data flow leaving the boundary lands on an enlarged external entity",
+  "oneLiner": "옅은 면을 시스템 경계 안으로 깔고 그 안 왼쪽 열에 열린 막대 저장소, 오른쪽 열에 원 처리, 경계 밖 오른쪽 열에 각진 판 외부 개체를 두는 데이터 흐름도(DFD). 흐름은 끝점 바깥 방향으로 휘는 곡선이고 굵기 = 양, 짙은 선은 개인정보가 든 흐름, 옅은 선은 그 밖, 선 위에 데이터 이름. 개인정보가 경계 밖으로 나가는 흐름 하나만 강조색 선으로 긋고, 그 흐름을 받는 외부 개체를 이름 한 줄과 숫자 높이만 한 낮은 강조 면으로 칠해 그 안에 개체 이름과 나가는 양",
+  "question": "과정·구조,흐름",
+  "shape": "links",
+  "answers": [
+    "과정·구조",
+    "흐름"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "표식 안 숫자",
+    "선 굵기 = 양",
+    "직접 라벨"
+  ],
+  "dataShape": "{kicker, title, titleEm, note, unit(기본 '건'), boundary: 경계 면 이름(선택, 없으면 「시스템 경계 안」), entities: [외부 개체 이름], processes: [처리 이름], stores: [저장소 이름](선택), focus: 데이터 이름|받는 개체 이름|'출발→도착'|'none'(선택, 없으면 경계 밖으로 나가는 개인정보 흐름 중 양이 가장 큰 것), sub: 강조 숫자 옆 딸린 글(선택, 없으면 그 흐름의 데이터 이름), flows: [{from, to, data, value, pii}]} 처리 1-6개, 저장소 0-5개, 외부 개체 1-6개(높이에 안 들어가면 경계 머리에 외 n개). 이름은 종류를 건너 하나만. 흐름 1-30개(같은 짝은 처음 것만). value는 0 이상(선 굵기), pii가 true면 짙은 선. 처리 이름은 원 안에 두 줄까지라 한 어절 3자 이하가 잘 맞음. 선 위 이름은 겹치면 뺌",
+  "useWhen": "시스템 안 처리·저장소와 바깥 개체 사이 데이터가 어떻게 오가는지 보이면서, 개인정보가 경계 밖 어디로 나가는지가 결론일 때(보안·규정 설명, 개인정보 영향 평가)",
+  "avoid": "데이터 이름보다 영역 구분과 관문이 결론이면 trust-zone-topology, 처리 순서 자체가 결론이면 process-steps-linear, 처리가 7개 이상이거나 흐름이 서로 많이 얽힐 때",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": "DFD(데이터 흐름도) 표기법(원 처리, 열린 막대 저장소, 각진 외부 개체)을 참고해 새로 그림"
+  },
+  "license": "MIT",
+  "credits": []
+}

@@ -1,0 +1,37 @@
+{
+  "slug": "ternary-shares",
+  "family": "chart",
+  "ko": "세 몫 삼각 좌표",
+  "en": "Ternary plot",
+  "kind": "세 몫 삼각 좌표",
+  "oneLiner": "대부분의 작업에서 준비 시간이 과반",
+  "shape": "ternary",
+  "question": [
+    "구성"
+  ],
+  "answers": [
+    "구성"
+  ],
+  "useWhen": "세 성분의 상대 비중을 비교할 때",
+  "avoid": "작업별 절대 소요 시간이 필요할 때",
+  "license": "MIT",
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "credits": [],
+  "expression": [
+    "한 곳 강조",
+    "직접 라벨"
+  ],
+  "dataShape": "title, titleEm, kicker, note, rows[{label,a,b,c}], axes[3]",
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ],
+  "motion": "none",
+  "motionRef": []
+}

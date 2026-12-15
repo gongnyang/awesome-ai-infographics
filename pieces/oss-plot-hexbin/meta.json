@@ -1,0 +1,37 @@
+{
+  "slug": "oss-plot-hexbin",
+  "family": "chart",
+  "kind": "육각 묶음 산점도",
+  "ko": "육각 칸 밀도 산점도",
+  "en": "Hexbin scatter",
+  "oneLiner": "점이 많아 겹치는 산점도를 육각 칸으로 묶고 칸마다 점 수를 진하기로 칠한 2차원 밀도 그림",
+  "answers": [
+    "분포",
+    "관계"
+  ],
+  "expression": [
+    "육각 묶기(hexbin)",
+    "진하기 = 점 수",
+    "흑백 기본"
+  ],
+  "dataShape": "{kicker, title, note, xLabel, yLabel, points: [[x, y]] 300개 이상}",
+  "useWhen": "점이 수백 개 이상이라 일반 산점도가 뭉개질 때",
+  "avoid": "점이 100개 미만이라 칸이 듬성듬성할 때",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": "Observable Plot 기본 예제 꼴"
+  },
+  "license": "MIT",
+  "credits": [
+    {
+      "title": "Observable Plot 0.6.19",
+      "url": "https://github.com/observablehq/plot",
+      "license": "ISC"
+    }
+  ],
+  "track": "base",
+  "engine": "plot",
+  "themes": []
+}

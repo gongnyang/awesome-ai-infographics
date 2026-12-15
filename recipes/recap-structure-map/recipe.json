@@ -1,0 +1,42 @@
+{
+  "slug": "recap-structure-map",
+  "ko": "정리 구조도",
+  "en": "Recap structure map",
+  "oneLiner": "한 회차에서 다룬 주제를 가운데 주제와 가지로 펼친 마인드맵을 주인공으로 두고, 오른쪽에 다음 시간 한 문장과 전체 과정에서 지금 위치를 짚는 오르는 길을 붙인 한 장.",
+  "says": "오늘 다룬 것은 이 갈래들이고 가장 큰 갈래는 이것임. 다음 시간은 여기로 이어짐.",
+  "layout": "hero-left-stack-right",
+  "steps": [
+    {
+      "slot": "hero",
+      "piece": "mindmap-branches",
+      "role": "주인공",
+      "note": "가운데에 회차 이름, 가지마다 그 회차에서 다룬 주제 목록을 넣고 가장 큰 가지를 강조 면으로 펼침. 가지 이름은 강의 장 제목과 같은 말로 씀."
+    },
+    {
+      "slot": "support",
+      "piece": "rising-path-agenda",
+      "role": "보조",
+      "note": "전체 과정 회차를 오르는 길로 놓고 지금 회차를 고리로 짚음. 오른쪽 위 글의 다음 시간이 이 길의 다음 지점과 같아야 하고 칸 tokens로 강조를 가라앉힘."
+    }
+  ],
+  "useWhen": "강의 끝에서 그 회차 주제를 한 그림으로 묶고 다음 시간으로 넘기는 정리 장에서 고름.",
+  "avoid": "가지가 8개를 넘거나 회차가 하나뿐인 특강이면 쓰지 않음. 정리할 것이 순서라면 process 장을 씀.",
+  "slides": [
+    "recap-structure"
+  ],
+  "routes": [
+    "lecture"
+  ],
+  "theme": "fintech",
+  "alternates": {
+    "hero": [
+      "hub-ring-roles",
+      "branch-tree-values",
+      "tree-dendrogram"
+    ],
+    "support": [
+      "block-agenda-steps",
+      "level-stair-you-are-here"
+    ]
+  }
+}

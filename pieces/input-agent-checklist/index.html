@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>입력·처리·점검 흐름</title>
+<style>
+:root{--bg:#faf9f6;--ink:#111111;--muted:#6B6B6B;--accent:#111111;--accent-2:#111111;--surface:color-mix(in srgb,var(--bg) 94%,var(--ink));--line:2;--font:"Pretendard","Pretendard Variable",system-ui,sans-serif;--pale:color-mix(in srgb,var(--ink) 17%,var(--bg));--mid:color-mix(in srgb,var(--ink) 35%,var(--bg));--paper:#fff;--sheet:color-mix(in srgb,var(--bg) 88%,var(--ink))}
+*{box-sizing:border-box}html,body{height:100%;margin:0;background:var(--bg);color:var(--ink);font-family:var(--font)}body{display:grid;place-items:center}.stage{position:relative}svg{width:100%;height:100%;display:block}text{letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+</style>
+<script data-tokens-override>
+/* #data= 안의 tokens 객체({"--accent":"#..."})를 :root에 덮어씀. 조합·예시가 조각 색을 한 체계로 맞출 때 씀 */
+(function(){function apply(){try{var m=location.hash.match(/(?:^#|&)data=([^&]*)/);if(!m)return;var d=JSON.parse(decodeURIComponent(m[1]));var t=d&&d.tokens;if(!t||typeof t!=="object")return;var s=document.documentElement.style;Object.keys(t).forEach(function(k){if(/^--[a-z0-9-]+$/.test(k))s.setProperty(k,String(t[k]));});}catch(e){}}apply();addEventListener("hashchange",apply);})();
+</script>
+</head>
+<body>
+<main class="stage" data-screen><svg role="img"></svg></main>
+<script type="application/json" id="data">
+{
+  "kicker": "자료실 운영  /  배포 승인",
+  "title": "표기와 권한 점검을 거친 자료집 배포 승인",
+  "titleAccent": "자료집 배포 승인",
+  "note": "가상 자료실의 개정 요청 · 수량은 배포 승인된 자료집 기준",
+  "requestLabel": "편집팀 요청",
+  "request": [
+    "개정 자료집의 표기를 맞추고",
+    "배포 권한을 확인해 주세요."
+  ],
+  "agent": "편집 에이전트",
+  "action": "원고 정규화",
+  "checks": [
+    "용어 표기 통일",
+    "인용 출처 대조",
+    "배포 권한 확인"
+  ],
+  "quantity": "8종",
+  "result": "점검 완료",
+  "approval": "편집장 승인"
+}
+</script>
+<script>
+(() => {
+'use strict';
+const root=document.documentElement, stage=document.querySelector('.stage'), svg=stage.querySelector('svg');
+const query=new URLSearchParams(location.search);
+for(const flag of ['static','embed','bare']) root.toggleAttribute('data-'+flag,query.get(flag)==='1');
+const initial=JSON.parse(document.querySelector('#data').textContent);
+const ink='var(--ink)', muted='var(--muted)', surface='var(--surface)', pale='var(--pale)', mid='var(--mid)', bg='var(--bg)', white='var(--paper)', accent='url(#highlight)';
+function element(tag,attrs,container=svg){
+  const node=document.createElementNS('http://www.w3.org/2000/svg',tag);
+  for(const [key,value] of Object.entries(attrs)) node.setAttribute(key,value);
+  container.append(node);
+  return node;
+}
+function label(x,y,value,size,weight=600,fill=ink,anchor='start',room=0){
+  const t=element('text',{x,y,fill,'font-size':size,'font-weight':weight,'text-anchor':anchor});
+  t.textContent=String(value ?? '');
+  const measured=t.getComputedTextLength();
+  if(room>0 && measured>room)t.setAttribute('transform',`translate(${x} 0) scale(${room/measured} 1) translate(${-x} 0)`);
+  return t;
+}
+function rect(x,y,width,height,fill,rx=0){return element('rect',{x,y,width,height,rx,fill})}
+function path(d,fill='none',stroke='none',width='var(--line)'){return element('path',{d,fill,stroke,'stroke-width':width,'stroke-linejoin':'round','stroke-linecap':'round'})}
+function circle(cx,cy,r,fill){return element('circle',{cx,cy,r,fill})}
+
+function render(){
+  let data=initial;
+  try{const m=location.hash.match(/(?:^#|&)data=([^&]*)/);if(m)data={...initial,...JSON.parse(decodeURIComponent(m[1]))}}catch{}
+  const embed=root.hasAttribute('data-embed'), bare=root.hasAttribute('data-bare');
+  const W=embed?Math.max(640,Math.min(1280,innerWidth)):1280;
+  const scale=embed?innerWidth/W:Math.min(innerWidth/W,innerHeight/720);
+  const H=embed?innerHeight/scale:720, small=W<900;
+  stage.style.width=W*scale+'px';stage.style.height=H*scale+'px';
+  svg.replaceChildren();svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('aria-label',data.title);
+  const defs=element('defs',{}), gradient=element('linearGradient',{id:'highlight',x1:0,y1:1,x2:1,y2:0,gradientUnits:'objectBoundingBox'},defs);
+  for(const [offset,color] of [['0%','var(--accent)'],['48%','var(--accent)'],['100%','var(--accent-2)']])element('stop',{offset,'stop-color':color},gradient);
+  const M=small?22:52;
+  if(!bare){
+    label(M,small?24:50,data.kicker,small?18:16,680,muted);
+    const fs=small?30:51;
+    const heading=label(M,small?65:117,'',fs,780);
+    const split=data.titleAccent && data.title.endsWith(data.titleAccent)?data.title.length-data.titleAccent.length:data.title.length;
+    element('tspan',{fill:muted,'xml:space':'preserve'},heading).textContent=data.title.slice(0,split);
+    element('tspan',{fill:ink},heading).textContent=data.title.slice(split);
+    if(heading.getComputedTextLength()>W-2*M){heading.setAttribute('textLength',W-2*M);heading.setAttribute('lengthAdjust','spacingAndGlyphs')}
+    label(M,H-16,data.note,small?18:14,500,muted,'start',W-2*M);
+  }
+  const X=M,Y=bare?(small?16:28):(small?80:158),w=W-2*M,h=H-Y-(bare?Y:(small?46:63));
+
+  const left=X+w*.02, leftW=w*.39, panel=X+w*.49, panelW=X+w-panel;
+  const y=Y+h*.035, panelH=h*.78, radius=small?12:20;
+  const requestH=h*.35, agentY=Y+h*.69, cx=left+leftW*.47;
+  // The request's tail leads directly to the processing node.
+  rect(left,y,leftW,requestH,surface,radius);
+  path(`M${cx-15} ${y+requestH-1}v17l19 -17Z`,surface);
+  label(left+16,y+requestH*.30,data.requestLabel,small?18:20,650,muted);
+  data.request.forEach((line,i)=>label(left+16,y+requestH*(.58+i*.23),line,small?21:30,700,ink,'start',leftW-32));
+  const agentW=leftW*.90,agentH=Math.min(h*.27,120);
+  path(`M${cx} ${y+requestH+13}V${agentY-agentH/2}`,'none',mid,3);
+  const port=panel-10;
+  path(`M${cx+agentW/2} ${agentY}H${port}`,'none',muted,3);
+  path(`M${port-8} ${agentY-6}l8 6 -8 6`,'none',muted,3);
+  rect(cx-agentW/2,agentY-agentH/2,agentW,agentH,ink,agentH/2);
+  label(cx,agentY-2,data.agent,small?23:32,710,white,'middle',agentW-26);
+  label(cx,agentY+agentH*.27,data.action,small?18:20,530,white,'middle',agentW-26);
+  const railW=panelW*.35, fold=small?20:35;
+  path(`M${panel} ${y}H${panel+panelW-fold}l${fold} ${fold}V${y+panelH}H${panel}Z`,surface);
+  path(`M${panel+panelW-fold} ${y}v${fold}h${fold}Z`,pale);
+  const rail=rect(panel,y,railW,panelH,accent,radius);
+  rail.setAttribute('data-f1','');
+  const stepsH=panelH*.66,step=stepsH/data.checks.length;
+  data.checks.forEach((check,i)=>{
+    const row=y+(i+.5)*step+5, r=Math.min(step*.30,small?14:20), mark=panel+railW/2;
+    circle(mark,row,r,white);
+    path(`M${mark-r*.45} ${row}l${r*.31} ${r*.32} ${r*.59} ${-r*.69}`,'none','var(--accent)',3);
+    label(panel+railW+12,row+(small?6:9),check,small?21:31,670,ink,'start',panelW-railW-27);
+  });
+  label(panel+railW/2,y+panelH*.78,data.result,small?18:19,610,white,'middle',railW-10);
+  label(panel+railW/2,y+panelH*.96,data.quantity,small?43:68,780,white,'middle',railW-14);
+  const ax=panel+panelW*.52,ay=Y+h*.925;
+  path(`M${ax} ${y+panelH}V${ay-8}`,'none',mid,3);
+  const sealW=panelW*.82,sealH=h*.13;
+  rect(ax-sealW/2,ay-sealH/2,sealW,sealH,ink,sealH/2);
+  label(ax,ay+(small?7:10),data.approval,small?23:30,700,white,'middle',sealW-24);
+}
+render();
+addEventListener('resize',render);addEventListener('hashchange',render);document.fonts.ready.then(render);
+})();
+</script>
+</body>
+</html>
+

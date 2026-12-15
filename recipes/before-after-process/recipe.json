@@ -1,0 +1,33 @@
+{
+  "slug": "before-after-process",
+  "ko": "전후 과정과 줄어든 몫",
+  "en": "Process before and after, with the cut share",
+  "oneLiner": "왼쪽 글 칸에서 무엇을 바꿨고 얼마가 줄었는지 먼저 읽히고, 오른쪽 전후 단계 띠로 없어진 단계와 남은 시간을 실물처럼 보이는 전후 비교 한 장.",
+  "says": "이 단계들을 없애 과정이 이만큼 짧아짐.",
+  "layout": "note-left-hero-right",
+  "steps": [
+    {
+      "slot": "hero",
+      "piece": "before-after-steps",
+      "role": "주인공",
+      "note": "위 줄에 바꾸기 전 단계, 아래 줄에 바꾼 뒤 단계. 없앤 단계는 cut로 점선 처리하고, 강조 면 숫자는 바꾼 뒤 합계. 왼쪽 note 칸에는 바꾼 내용 1문장과 근거 3줄(전 총시간, 없앤 몫, 남은 사람 손)을 띠의 마디 값과 맞춰 적음."
+    }
+  ],
+  "useWhen": "제안·키노트에서 일하는 순서를 바꿔 단계와 시간이 줄어든 것을 결론으로 보일 때 고름.",
+  "avoid": "바뀐 것이 화면이나 문서 실물이면 쓰지 않고, 단계 수는 같고 각 단계 시간만 줄었으면 before-after-two-up을 씀.",
+  "slides": [
+    "before-after"
+  ],
+  "routes": [
+    "proposal",
+    "keynote"
+  ],
+  "theme": "news",
+  "alternates": {
+    "hero": [
+      "block-before-after-halves",
+      "unit-dots-before-after",
+      "process-steps-linear"
+    ]
+  }
+}

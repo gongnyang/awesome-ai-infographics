@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>두 안 비교와 권고 · decide-two-options</title>
+<style>
+  /* 색은 kit/themes/fintech.css 변수 값을 옮겨 씀 */
+  :root {
+    --bg: #F6F9FC;
+    --panel: #FFFFFF;
+    --ink: #0A2540;
+    --muted: #5E6E84;
+    --label: #425466;
+    --mark: #C9D4E3;
+    --good: #0E8A5F;
+    --bad: #DF1B41;
+    --panel-shadow: 0 12px 28px -14px rgba(50, 50, 93, .18), 0 0 0 1px rgba(10, 37, 64, .06);
+    --title-weight: 300;
+    --em-weight: 500;
+    --font: "Pretendard Variable", "Pretendard", "Noto Sans CJK KR", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; overflow: hidden; background: var(--bg); }
+  body { font-family: var(--font); color: var(--ink); -webkit-font-smoothing: antialiased; }
+
+  /* stage: 1280x720 무대, 창에 비율 유지로 맞춤 */
+  .stage {
+    position: absolute; left: 50%; top: 50%;
+    width: 1280px; height: 720px;
+    transform: translate(-50%, -50%); transform-origin: 50% 50%;
+    background: var(--bg);
+  }
+
+  /* layout: layouts/hero-top-three-below 의 grid를 고침: 아래 보조 3칸을 조각 1칸 + 권고 글 1칸으로 줄임. 권고 글이 조각 하나 몫의 폭을 써야 3줄이 한 줄씩 들어감 */
+  .stage {
+    display: grid; padding: 36px 48px 24px; gap: 18px;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    grid-template-rows: 56px minmax(0, 1.45fr) minmax(0, 1fr) 20px;
+    grid-template-areas:
+      "title title"
+      "hero hero"
+      "support-1 support-2"
+      "foot foot";
+  }
+  [data-slot="title"] { grid-area: title; }
+  [data-slot="hero"] { grid-area: hero; }
+  [data-slot="support-1"] { grid-area: support-1; }
+  [data-slot="support-2"] { grid-area: support-2; }
+  [data-slot="foot"] { grid-area: foot; }
+
+  /* recipe: 칸 안 내용 */
+  [data-slot] { min-width: 0; min-height: 0; }
+  [data-slot="title"] { display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; }
+  .kicker { font-size: 14px; line-height: 18px; font-weight: 500; color: var(--muted); white-space: nowrap; }
+  h1 { font-size: 28px; line-height: 1.22; font-weight: var(--title-weight); letter-spacing: -0.025em; color: var(--muted); white-space: nowrap; }
+  h1 em { font-style: normal; font-weight: var(--em-weight); color: var(--ink); }
+  [data-slot="foot"] { display: flex; align-items: center; }
+  [data-slot="foot"] p { font-size: 14px; line-height: 20px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cell { display: flex; flex-direction: column; background: var(--panel); border-radius: 8px; box-shadow: var(--panel-shadow); padding: 12px 16px 8px; }
+  .cell h2 { flex: none; font-size: 15px; line-height: 20px; font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cell h2 span { font-weight: 400; color: var(--muted); margin-left: 8px; font-size: 14px; }
+  .cell iframe { display: block; flex: 1 1 auto; min-height: 0; width: 100%; border: 0; margin-top: 4px; background: var(--panel); }
+  .note { display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: 18px 24px; background: var(--panel); border-radius: 8px; box-shadow: var(--panel-shadow); }
+  .note .note-head { font-size: 14px; font-weight: 600; color: var(--muted); }
+  .note .lead { font-size: 22px; line-height: 1.35; font-weight: 600; letter-spacing: -0.015em; color: var(--ink); word-break: keep-all; }
+  .note ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .note li { font-size: 15px; line-height: 1.45; color: var(--label); word-break: keep-all; }
+  .note li b { font-weight: 600; color: var(--ink); }
+</style>
+</head>
+<body>
+<main class="stage" data-layout="hero-top-three-below" data-recipe="decide-two-options">
+  <div data-slot="title"><p class="kicker">가상 가전 회사 고객센터 · 상담 시스템 교체안 2개</p><h1>상담 시스템 교체는 <em>B안 클라우드 도입이 가중 점수에서 앞섬</em></h1></div>
+  <section data-slot="hero" class="cell"><h2>기준별 가중 점수<span>가중치 합 100</span></h2><iframe data-piece="compare-weighted-scores" title="두 안의 기준별 가중 점수" loading="lazy"></iframe></section>
+  <section data-slot="support-1" class="cell"><h2>실제 수치<span>작을수록 나음</span></h2><iframe data-piece="compare-numbers-board" title="두 안의 실제 수치 4개" loading="lazy"></iframe></section>
+  <aside data-slot="support-2" class="note"><p class="note-head">권고</p><p class="lead">B안 클라우드 상담 도입을 12월 운영위원회에서 승인 요청함</p><ul><li><b>비용</b> 3년에 0.8억 더 들지만 도입이 5개월 빠름</li><li><b>상담</b> 연결 대기가 A안보다 1.3분 짧음</li><li><b>위험</b> 데이터 이전은 1월 시험 이전으로 먼저 확인</li></ul></aside>
+  <div data-slot="foot"><p>가상 회사 예시 데이터(지어낸 수치). 기준별 점수는 100점 만점, 가중 점수 = 점수 × 가중치 합 ÷ 100. 3년 총비용은 도입비와 운영비 합.</p></div>
+</main>
+<script type="application/json" id="data">
+{
+  "theme": "fintech",
+  "tokens": {
+    "main": {
+      "--bg": "#FFFFFF"
+    },
+    "support": {
+      "--bg": "#FFFFFF",
+      "--focus-style": "solid",
+      "--mark-focus": "#5E6E84",
+      "--focus-shadow": "none",
+      "--focus-1": "#5E6E84",
+      "--focus-2": "#5E6E84",
+      "--focus-3": "#5E6E84",
+      "--focus-4": "#5E6E84",
+      "--focus-5": "#5E6E84",
+      "--focus-o1": "transparent",
+      "--focus-o2": "transparent",
+      "--focus-soft": "#E3E9F1",
+      "--panel-shadow": "none"
+    },
+    "legacy": {
+      "--bg": "#FFFFFF",
+      "--ink": "#0A2540",
+      "--muted": "#5E6E84",
+      "--accent": "#5E6E84",
+      "--accent-2": "#5E6E84"
+    }
+  },
+  "slots": {
+    "hero": {
+      "piece": "compare-weighted-scores",
+      "tone": "main",
+      "data": {
+        "unit": "점",
+        "max": 100,
+        "focus": "B안 클라우드 도입",
+        "sort": "none",
+        "options": [
+          {
+            "label": "A안 기존 시스템 고도화"
+          },
+          {
+            "label": "B안 클라우드 도입"
+          }
+        ],
+        "rows": [
+          {
+            "label": "3년 총비용",
+            "weight": 30,
+            "scores": [
+              80,
+              65
+            ]
+          },
+          {
+            "label": "연결 대기 단축",
+            "weight": 30,
+            "scores": [
+              50,
+              85
+            ]
+          },
+          {
+            "label": "도입 기간",
+            "weight": 20,
+            "scores": [
+              55,
+              85
+            ]
+          },
+          {
+            "label": "운영 인력 부담",
+            "weight": 20,
+            "scores": [
+              45,
+              80
+            ]
+          }
+        ]
+      }
+    },
+    "support-1": {
+      "piece": "compare-numbers-board",
+      "tone": "support",
+      "data": {
+        "focus": "B안",
+        "models": [
+          {
+            "label": "A안",
+            "sub": "기존 시스템 고도화"
+          },
+          {
+            "label": "B안",
+            "sub": "클라우드 도입"
+          }
+        ],
+        "metrics": [
+          {
+            "label": "3년 총비용",
+            "unit": "억",
+            "better": "low"
+          },
+          {
+            "label": "도입 기간",
+            "unit": "개월",
+            "better": "low"
+          },
+          {
+            "label": "연결 대기",
+            "unit": "분",
+            "better": "low"
+          },
+          {
+            "label": "운영 인력",
+            "unit": "명",
+            "better": "low"
+          }
+        ],
+        "rows": [
+          {
+            "label": "A안",
+            "metric": "3년 총비용",
+            "value": 8.2
+          },
+          {
+            "label": "B안",
+            "metric": "3년 총비용",
+            "value": 9.0
+          },
+          {
+            "label": "A안",
+            "metric": "도입 기간",
+            "value": 9
+          },
+          {
+            "label": "B안",
+            "metric": "도입 기간",
+            "value": 4
+          },
+          {
+            "label": "A안",
+            "metric": "연결 대기",
+            "value": 2.4
+          },
+          {
+            "label": "B안",
+            "metric": "연결 대기",
+            "value": 1.1
+          },
+          {
+            "label": "A안",
+            "metric": "운영 인력",
+            "value": 6
+          },
+          {
+            "label": "B안",
+            "metric": "운영 인력",
+            "value": 3
+          }
+        ]
+      }
+    }
+  }
+}
+</script>
+<script>
+  (() => {
+    const D = JSON.parse(document.getElementById('data').textContent);
+    const r = D.slots['support-1'].data.rows, v = (l, m) => r.find((x) => x.label === l && x.metric === m).value;
+    const w = D.slots.hero.data.rows, tot = (i) => w.reduce((s, x) => s + x.scores[i] * x.weight, 0) / 100;
+    window.__checks = [
+      ['비용 차 0.8억', Math.round((v('B안', '3년 총비용') - v('A안', '3년 총비용')) * 10) / 10, 0.8],
+      ['도입 기간 차 5개월', v('A안', '도입 기간') - v('B안', '도입 기간'), 5],
+      ['연결 대기 차 1.3분', Math.round((v('A안', '연결 대기') - v('B안', '연결 대기')) * 10) / 10, 1.3],
+      ['가중 점수 B > A', tot(1) > tot(0) ? 1 : 0, 1],
+    ];
+  })();
+  (() => {
+    const D = JSON.parse(document.getElementById('data').textContent);
+    // 숫자 맞춤 검사: 칸끼리 같은 수를 말하는지. 어긋나면 콘솔 오류
+    const near = (a, b) => Math.abs(a - b) < 0.051;
+    (window.__checks || []).forEach(([name, a, b]) => { if (!near(a, b)) console.error('데이터 불일치: ' + name + ' ' + a + ' != ' + b); });
+    // 칸마다 조각 주소: embed + bare + static + theme, #data=<칸 데이터 + 칸 tone의 tokens>
+    document.querySelectorAll('[data-slot] iframe[data-piece]').forEach((f) => {
+      const slot = f.closest('[data-slot]').getAttribute('data-slot');
+      const s = D.slots[slot];
+      if (!s) return;
+      const data = Object.assign({ tokens: D.tokens[s.tone] }, s.data);
+      f.src = '../../pieces/' + s.piece + '/index.html?embed=1&bare=1&static=1&theme=' + D.theme + '#data=' + encodeURIComponent(JSON.stringify(data));
+    });
+    // 무대 1280x720을 창에 맞춰 비율 유지로 늘림
+    const stage = document.querySelector('.stage');
+    function fit() {
+      const k = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+      stage.style.transform = 'translate(-50%, -50%) scale(' + k + ')';
+    }
+    window.addEventListener('resize', fit);
+    fit();
+  })();
+</script>
+</body>
+</html>

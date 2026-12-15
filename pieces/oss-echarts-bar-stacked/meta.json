@@ -1,0 +1,38 @@
+{
+  "slug": "oss-echarts-bar-stacked",
+  "family": "chart",
+  "kind": "누적 막대",
+  "ko": "누적 막대",
+  "en": "Stacked bar",
+  "oneLiner": "한 막대 안에 여러 계열을 쌓아 합계와 구성을 함께 보이는 기본 누적 막대 차트",
+  "answers": [
+    "구성",
+    "비교"
+  ],
+  "expression": [
+    "계열 쌓기",
+    "회색 단계 계열",
+    "범례",
+    "툴팁"
+  ],
+  "dataShape": "{kicker, title, note, labels: [범주], series: [{name, values: [수]}]} 계열 2-5개",
+  "useWhen": "범주마다 합계와 그 구성을 같이 보일 때",
+  "avoid": "가운데 계열끼리 정확히 견줘야 할 때",
+  "motion": "등장",
+  "origin": {
+    "type": "original",
+    "from": "Apache ECharts 기본 예제 꼴"
+  },
+  "license": "MIT",
+  "credits": [
+    {
+      "title": "Apache ECharts 6.1.0",
+      "url": "https://github.com/apache/echarts",
+      "license": "Apache-2.0"
+    }
+  ],
+  "track": "base",
+  "engine": "echarts",
+  "themes": [],
+  "motionRef": []
+}

@@ -1,0 +1,20 @@
+{
+  "slug": "anscombe-same-stats",
+  "family": "chart",
+  "kind": "작은 산점도 여러 칸(앤스컴 콰르텟)",
+  "ko": "같은 통계, 다른 모양",
+  "en": "Anscombe's quartet: small scatter panels joined by lines to one shared statistic plate below",
+  "oneLiner": "자료마다 같은 눈금의 작은 산점도 칸에 회귀선과 평균점을 그리고, 네 칸 아래 받침 면 한 장에 네 자료가 같은 상관계수와 같은 평균·기울기를 넣음. 칸마다 평균점에서 받침으로 선을 내려 네 칸이 한 숫자로 묶임. 요약 통계만 보고 판단하면 안 된다는 것을 보이는 데이터 분석 강의용 그림",
+  "question": ["관계", "분포"],
+  "shape": "xy",
+  "answers": ["관계", "분포"],
+  "expression": ["작은 그림 여러 장", "한 곳 강조", "표식 안 숫자"],
+  "dataShape": "{kicker, title, titleEm, note, accent(고리를 칠 칸 이름, 선택: 그 칸에서 회귀선과 가장 먼 점), statLabel(숫자 위 이름, 기본 '상관계수 r'), sameText(딸린 글 끝말, 기본 '모두 같음', 빈 글이면 숨김), rows: [{label(칸 이름), x: [수], y: [수]}] 1-6칸(7칸부터 잘림), 칸마다 점 60개까지}. 상관계수·평균·기울기는 그리면서 계산. 상관계수가 칸마다 1% 넘게 다르면 숫자는 범위로, 평균·기울기는 같은 것만 딸린 글에 적음",
+  "useWhen": "요약 통계(평균, 상관, 회귀선)가 같아도 자료 모양이 다를 수 있어 먼저 그려 봐야 한다는 것을 보일 때. 데이터 분석 강의의 탐색 단계 첫 장, 분석 보고에서 통계값 하나만 믿으면 안 되는 이유",
+  "avoid": "자료 하나의 관계가 결론이면 scatter-trend-outliers, 칸이 7개 이상이거나 칸마다 눈금을 따로 두어야 하면 small-multiples-lines",
+  "motion": "등장",
+  "motionRef": ["line-draw"],
+  "origin": { "type": "original", "from": "" },
+  "license": "MIT",
+  "credits": [{ "name": "F. J. Anscombe, Graphs in Statistical Analysis, The American Statistician 27(1), 1973", "use": "자료 값(공개 자료)" }]
+}

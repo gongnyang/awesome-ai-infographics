@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>단계 해부도</title>
+<style>
+:root{--bg:#faf9f6;--ink:#111111;--muted:#6B6B6B;--accent:#111111;--accent-2:#111111;--surface:color-mix(in srgb,var(--bg) 94%,var(--ink));--line:2;--font:"Pretendard","Pretendard Variable",system-ui,sans-serif;--pale:color-mix(in srgb,var(--ink) 17%,var(--bg));--mid:color-mix(in srgb,var(--ink) 35%,var(--bg));--paper:#fff}
+*{box-sizing:border-box}html,body{height:100%;margin:0;background:var(--bg);color:var(--ink);font-family:var(--font)}body{display:grid;place-items:center}.stage{position:relative}svg{width:100%;height:100%;display:block}text{letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+</style>
+<script data-tokens-override>
+/* #data= 안의 tokens 객체({"--accent":"#..."})를 :root에 덮어씀. 조합·예시가 조각 색을 한 체계로 맞출 때 씀 */
+(function(){function apply(){try{var m=location.hash.match(/(?:^#|&)data=([^&]*)/);if(!m)return;var d=JSON.parse(decodeURIComponent(m[1]));var t=d&&d.tokens;if(!t||typeof t!=="object")return;var s=document.documentElement.style;Object.keys(t).forEach(function(k){if(/^--[a-z0-9-]+$/.test(k))s.setProperty(k,String(t[k]));});}catch(e){}}apply();addEventListener("hashchange",apply);})();
+</script>
+</head>
+<body>
+<main class="stage" data-screen><svg role="img"></svg></main>
+<script type="application/json" id="data">
+{
+  "kicker": "구매 요청서  /  항목 추출",
+  "title": "구매 요청 한 줄의 항목별 분해",
+  "titleAccent": "항목별 분해",
+  "note": "가상 구매 요청서 · 원문에 나타난 순서로 배열",
+  "sourceLabel": "요청 원문",
+  "source": "운영팀에서 회의용 의자 24개를 금요일까지 본관으로 요청합니다.",
+  "fields": [
+    {
+      "value": "운영팀",
+      "label": "요청 부서"
+    },
+    {
+      "value": "회의용",
+      "label": "용도"
+    },
+    {
+      "value": "의자",
+      "label": "품목"
+    },
+    {
+      "value": "24개",
+      "label": "수량"
+    },
+    {
+      "value": "금요일",
+      "label": "납기"
+    },
+    {
+      "value": "본관",
+      "label": "배송지"
+    }
+  ],
+  "groups": [
+    {
+      "label": "요청 주체",
+      "start": 0
+    },
+    {
+      "label": "구매 내역",
+      "start": 1
+    },
+    {
+      "label": "수령 조건",
+      "start": 4
+    }
+  ],
+  "countLabel": "추출 항목"
+}
+</script>
+<script>
+(() => {
+'use strict';
+const root=document.documentElement, stage=document.querySelector('.stage'), svg=stage.querySelector('svg');
+const query=new URLSearchParams(location.search);
+for(const flag of ['static','embed','bare']) root.toggleAttribute('data-'+flag,query.get(flag)==='1');
+const initial=JSON.parse(document.querySelector('#data').textContent);
+const ink='var(--ink)', muted='var(--muted)', surface='var(--surface)', pale='var(--pale)', mid='var(--mid)', bg='var(--bg)', white='var(--paper)', accent='url(#highlight)';
+function element(tag,attrs,container=svg){
+  const node=document.createElementNS('http://www.w3.org/2000/svg',tag);
+  for(const [key,value] of Object.entries(attrs)) node.setAttribute(key,value);
+  container.append(node);
+  return node;
+}
+function label(x,y,value,size,weight=600,fill=ink,anchor='start',room=0){
+  const t=element('text',{x,y,fill,'font-size':size,'font-weight':weight,'text-anchor':anchor});
+  t.textContent=String(value ?? '');
+  const measured=t.getComputedTextLength();
+  if(room>0 && measured>room)t.setAttribute('transform',`translate(${x} 0) scale(${room/measured} 1) translate(${-x} 0)`);
+  return t;
+}
+function rect(x,y,width,height,fill,rx=0){return element('rect',{x,y,width,height,rx,fill})}
+function path(d,fill='none',stroke='none',width='var(--line)'){return element('path',{d,fill,stroke,'stroke-width':width,'stroke-linejoin':'round','stroke-linecap':'round'})}
+function circle(cx,cy,r,fill){return element('circle',{cx,cy,r,fill})}
+function render(){
+  let data=initial;
+  try{const m=location.hash.match(/(?:^#|&)data=([^&]*)/);if(m)data={...initial,...JSON.parse(decodeURIComponent(m[1]))}}catch{}
+  const embed=root.hasAttribute('data-embed'), bare=root.hasAttribute('data-bare');
+  const W=embed?Math.max(640,Math.min(1280,innerWidth)):1280;
+  const scale=embed?innerWidth/W:Math.min(innerWidth/W,innerHeight/720);
+  const H=embed?innerHeight/scale:720, small=W<900;
+  stage.style.width=W*scale+'px';stage.style.height=H*scale+'px';
+  svg.replaceChildren();svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('aria-label',data.title);
+  const defs=element('defs',{}), gradient=element('linearGradient',{id:'highlight',x1:0,y1:1,x2:1,y2:0,gradientUnits:'objectBoundingBox'},defs);
+  for(const [offset,color] of [['0%','var(--accent)'],['48%','var(--accent)'],['100%','var(--accent-2)']])element('stop',{offset,'stop-color':color},gradient);
+  const M=small?22:52;
+  if(!bare){
+    label(M,small?24:50,data.kicker,small?18:16,680,muted);
+    const fs=small?30:51;
+    const heading=label(M,small?65:117,'',fs,780);
+    const split=data.titleAccent && data.title.endsWith(data.titleAccent)?data.title.length-data.titleAccent.length:data.title.length;
+    element('tspan',{fill:muted,'xml:space':'preserve'},heading).textContent=data.title.slice(0,split);
+    element('tspan',{fill:ink},heading).textContent=data.title.slice(split);
+    if(heading.getComputedTextLength()>W-2*M){heading.setAttribute('textLength',W-2*M);heading.setAttribute('lengthAdjust','spacingAndGlyphs')}
+    label(M,H-16,data.note,small?18:14,500,muted,'start',W-2*M);
+  }
+  const X=M,Y=bare?(small?16:28):(small?80:158),w=W-2*M,h=H-Y-(bare?Y:(small?46:63));
+  const fields=data.fields, total=fields.length;
+  const docH=h*.245;
+  path(`M${X} ${Y} H${X+w-28} l28 28 V${Y+docH} H${X} Z`,surface);
+  path(`M${X+w-28} ${Y} v28 h28 Z`,pale);
+  const words=data.source.trim().split(/\s+/);
+  if(small && words.length>3 && data.source.length*24>w-44){
+    const middle=Math.ceil(words.length/2);
+    label(X+18,Y+docH*.24,data.sourceLabel,18,600,muted);
+    for(const [i,line] of [words.slice(0,middle),words.slice(middle)].entries()){
+      label(X+18,Y+docH*(.58+.32*i),line.join(' '),24,680,ink,'start',w-36);
+    }
+  }else{
+    label(X+22,Y+docH*.32,data.sourceLabel,18,600,muted);
+    label(X+22,Y+docH*.77,data.source,small?25:34,680,ink,'start',w-44);
+  }
+  const badgeW=small?100:155,gap=small?4:7,fieldW=w-badgeW-12;
+  const rows=total>(small?5:8)?2:1,cols=Math.ceil(total/rows);
+  const cellW=(fieldW-gap*(cols-1))/cols;
+  const bodyY=Y+h*.28, sectionH=(h*.72)/rows;
+  const guideH=Math.min(sectionH*.32,76),rowH=sectionH-guideH-gap;
+  for(let row=0;row<rows;row++){
+    const rowStart=row*cols,rowEnd=Math.min(rowStart+cols,total);
+    data.groups.forEach((g,i,groups)=>{
+      const first=Math.max(rowStart,g.start), last=Math.min(rowEnd,groups[i+1]?.start??total);
+      if(last<=first)return;
+      const start=X+(first-rowStart)*(cellW+gap),end=X+(last-rowStart)*(cellW+gap)-gap;
+      const gy=bodyY+row*sectionH+guideH-9;
+      path(`M${start+2} ${gy-6} v6 H${end-2} v-6`,'none',mid);
+      label((start+end)/2,gy-10,g.label,small?18:20,620,muted,'middle',end-start-4);
+    });
+  }
+  fields.forEach((f,i)=>{
+    const x=X+(i%cols)*(cellW+gap),y=bodyY+Math.floor(i/cols)*sectionH+guideH,r=6,cy=y+rowH*.64;
+    path(`M${x} ${y} h${cellW} V${cy-r} a${r} ${r} 0 0 0 0 ${2*r} V${y+rowH} H${x} V${cy+r} a${r} ${r} 0 0 0 0 -${2*r} Z`,i%2?pale:surface);
+    label(x+cellW/2,y+rowH*.48,f.value,small?26:36,750,ink,'middle',cellW-12);
+    label(x+cellW/2,y+rowH*.85,f.label,small?18:20,560,muted,'middle',cellW-10);
+  });
+  const endX=X+w-badgeW, badgeY=bodyY+guideH, badgeH=Y+h-gap-badgeY;
+  rect(endX,badgeY,badgeW,badgeH,accent,10).setAttribute('data-f1','');
+  label(endX+badgeW/2,badgeY+badgeH*.60,total,small?74:116,700,white,'middle',badgeW-14);
+  label(endX+badgeW/2,badgeY+badgeH*.83,data.countLabel,small?18:22,650,white,'middle',badgeW-12);
+}
+render();
+addEventListener('resize',render);addEventListener('hashchange',render);document.fonts.ready.then(render);
+})();
+</script>
+</body>
+</html>
+

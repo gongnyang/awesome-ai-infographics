@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>세 나무 범위</title>
+<style>
+:root{--bg:#faf9f6;--ink:#111111;--muted:#6B6B6B;--accent:#111111;--accent-2:#111111;--surface:color-mix(in srgb,var(--bg) 94%,var(--ink));--line:2;--font:"Pretendard","Pretendard Variable",system-ui,sans-serif;--pale:color-mix(in srgb,var(--ink) 17%,var(--bg));--mid:color-mix(in srgb,var(--ink) 35%,var(--bg));--paper:#fff}
+*{box-sizing:border-box}html,body{height:100%;margin:0;background:var(--bg);color:var(--ink);font-family:var(--font)}body{display:grid;place-items:center}.stage{position:relative}svg{width:100%;height:100%;display:block}text{letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+</style>
+<script data-tokens-override>
+/* #data= 안의 tokens 객체({"--accent":"#..."})를 :root에 덮어씀. 조합·예시가 조각 색을 한 체계로 맞출 때 씀 */
+(function(){function apply(){try{var m=location.hash.match(/(?:^#|&)data=([^&]*)/);if(!m)return;var d=JSON.parse(decodeURIComponent(m[1]));var t=d&&d.tokens;if(!t||typeof t!=="object")return;var s=document.documentElement.style;Object.keys(t).forEach(function(k){if(/^--[a-z0-9-]+$/.test(k))s.setProperty(k,String(t[k]));});}catch(e){}}apply();addEventListener("hashchange",apply);})();
+</script>
+</head>
+<body>
+<main class="stage" data-screen><svg role="img"></svg></main>
+<script type="application/json" id="data">
+{
+  "kicker": "출판 제작  /  재쇄 교정",
+  "title": "재쇄 교정에 알맞은 책 한 권의 범위",
+  "titleAccent": "책 한 권의 범위",
+  "note": "가상 출판 작업 · 가지가 많을수록 교정에 포함하는 대상이 많음",
+  "options": [
+    {
+      "name": "전체 서목",
+      "detail": "다른 책까지 교정",
+      "scope": "wide"
+    },
+    {
+      "name": "재쇄할 책",
+      "detail": "표지와 본문을 함께 교정",
+      "scope": "balanced"
+    },
+    {
+      "name": "표지 한 면",
+      "detail": "본문 수정 누락",
+      "scope": "narrow"
+    }
+  ],
+  "recommended": 1,
+  "recommendLabel": "권장 범위"
+}
+</script>
+<script>
+(() => {
+'use strict';
+const root=document.documentElement, stage=document.querySelector('.stage'), svg=stage.querySelector('svg');
+const query=new URLSearchParams(location.search);
+for(const flag of ['static','embed','bare']) root.toggleAttribute('data-'+flag,query.get(flag)==='1');
+const initial=JSON.parse(document.querySelector('#data').textContent);
+const ink='var(--ink)', muted='var(--muted)', surface='var(--surface)', pale='var(--pale)', mid='var(--mid)', bg='var(--bg)', white='var(--paper)', accent='url(#highlight)';
+function element(tag,attrs,container=svg){
+  const node=document.createElementNS('http://www.w3.org/2000/svg',tag);
+  for(const [key,value] of Object.entries(attrs)) node.setAttribute(key,value);
+  container.append(node);
+  return node;
+}
+function label(x,y,value,size,weight=600,fill=ink,anchor='start',room=0){
+  const t=element('text',{x,y,fill,'font-size':size,'font-weight':weight,'text-anchor':anchor});
+  t.textContent=String(value ?? '');
+  const measured=t.getComputedTextLength();
+  if(room>0 && measured>room)t.setAttribute('transform',`translate(${x} 0) scale(${room/measured} 1) translate(${-x} 0)`);
+  return t;
+}
+function rect(x,y,width,height,fill,rx=0){return element('rect',{x,y,width,height,rx,fill})}
+function path(d,fill='none',stroke='none',width='var(--line)'){return element('path',{d,fill,stroke,'stroke-width':width,'stroke-linejoin':'round','stroke-linecap':'round'})}
+function circle(cx,cy,r,fill){return element('circle',{cx,cy,r,fill})}
+function render(){
+  let data=initial;
+  try{const m=location.hash.match(/(?:^#|&)data=([^&]*)/);if(m)data={...initial,...JSON.parse(decodeURIComponent(m[1]))}}catch{}
+  const embed=root.hasAttribute('data-embed'), bare=root.hasAttribute('data-bare');
+  const W=embed?Math.max(640,Math.min(1280,innerWidth)):1280;
+  const scale=embed?innerWidth/W:Math.min(innerWidth/W,innerHeight/720);
+  const H=embed?innerHeight/scale:720, small=W<900;
+  stage.style.width=W*scale+'px';stage.style.height=H*scale+'px';
+  svg.replaceChildren();svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('aria-label',data.title);
+  const defs=element('defs',{}), gradient=element('linearGradient',{id:'highlight',x1:0,y1:1,x2:1,y2:0,gradientUnits:'objectBoundingBox'},defs);
+  for(const [offset,color] of [['0%','var(--accent)'],['48%','var(--accent)'],['100%','var(--accent-2)']])element('stop',{offset,'stop-color':color},gradient);
+  const M=small?22:52;
+  if(!bare){
+    label(M,small?24:50,data.kicker,small?18:16,680,muted);
+    const fs=small?30:51;
+    const heading=label(M,small?65:117,'',fs,780);
+    const split=data.titleAccent && data.title.endsWith(data.titleAccent)?data.title.length-data.titleAccent.length:data.title.length;
+    element('tspan',{fill:muted,'xml:space':'preserve'},heading).textContent=data.title.slice(0,split);
+    element('tspan',{fill:ink},heading).textContent=data.title.slice(split);
+    if(heading.getComputedTextLength()>W-2*M){heading.setAttribute('textLength',W-2*M);heading.setAttribute('lengthAdjust','spacingAndGlyphs')}
+    label(M,H-16,data.note,small?18:14,500,muted,'start',W-2*M);
+  }
+  const X=M,Y=bare?(small?16:28):(small?80:158),w=W-2*M,h=H-Y-(bare?Y:(small?46:63));
+  const step=w/3, baseY=Y+h*.72, crownY=Y+h*.27;
+  data.options.forEach((opt,i)=>{
+    const cx=X+step*(i+.5), focus=i===data.recommended;
+    const limb=focus?ink:muted, crown=focus?accent:pale;
+    const wide=opt.scope==='wide', narrow=opt.scope==='narrow';
+    const reach=step*(wide?.38:narrow?.15:.35);
+    const rise=baseY-crownY, stem=Math.max(4,step*.026);
+    const topY=baseY-rise*(narrow?.72:1);
+    const branch=(x0,y0,x1,y1,thick)=>path(`M${x0} ${y0} Q${x0} ${(y0+y1)/2} ${x1} ${y1}`,'none',limb,thick);
+    path(`M${cx-stem*.83} ${baseY} Q${cx-stem*.28} ${baseY-rise*.25} ${cx-stem*.28} ${topY} H${cx+stem*.28} Q${cx+stem*.28} ${baseY-rise*.25} ${cx+stem*.83} ${baseY} Z`,limb);
+    if(!narrow){
+      for(const side of [-1,1]){
+        const levels=wide?3:1;
+        for(let j=0;j<levels;j++){
+          const ax=cx+side*reach*(1-j*.17), ay=baseY-rise*(.47+j*.23);
+          branch(cx,ay+rise*.30,ax,ay,stem*(j===0?.68:.54));
+          if(wide){
+            const bx=ax-side*reach*.29,by=ay-rise*.12;
+            branch(cx+(ax-cx)*.49,ay+rise*.09,bx,by,stem*.43);
+            circle(bx,by,step*.037,pale);
+          }
+          circle(ax,ay,step*(wide?.055:.075),focus?ink:pale);
+        }
+      }
+    }
+    const rx=step*(focus?.37:narrow?.105:.10),ry=Math.min(h*.22,rx*1.04);
+    const cap=element('ellipse',{cx,cy:topY,rx,ry,fill:crown});
+    if(focus){
+      cap.setAttribute('data-f1','');
+      label(cx,topY+(small?7:9),data.recommendLabel,small?21:28,750,white,'middle',rx*1.68);
+    }
+    label(cx,Y+h*.84,opt.name,small?27:40,focus?790:680,focus?ink:muted,'middle',step*.96);
+    label(cx,Y+h*.94,opt.detail,small?19:24,560,muted,'middle',step*.95);
+  });
+}
+addEventListener('resize',render);addEventListener('hashchange',render);document.fonts.ready.then(render);
+})();
+</script>
+</body>
+</html>
+

@@ -1,0 +1,37 @@
+{
+  "slug": "chapter-takeaways-list",
+  "family": "infographic",
+  "kind": "장 요점 목록",
+  "ko": "동그란 표식 요점 목록, 가장 먼저 가져갈 요점 한 줄 강조",
+  "en": "Chapter takeaways list: round markers with one takeaway per row, a single focus row with a filled check circle on a soft highlight",
+  "oneLiner": "머리 띠 없이 작은 머리말 한 줄 아래 장의 요점을 줄마다 동그란 표식(흰 고리 + 남색 심)과 글로 쌓은 목록. 가장 먼저 가져갈 요점 한 줄만 표식을 강조 면 원(안에 체크)으로 키우고 그 줄 글을 굵고 크게 써 옅은 강조 면 위에 올림. 긴 요점은 말줄임 없이 줄을 접고, 판이 남으면 줄 사이를 넓혀 판 높이를 채움",
+  "question": "과정·구조",
+  "shape": "single",
+  "answers": [
+    "과정·구조",
+    "구성"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "동그란 표식",
+    "강조 줄"
+  ],
+  "dataShape": "{kicker, title, titleEm, note, label: 머리말(선택, 기본 '이 장의 요점', 빈 글이면 머리말 없음), items: [요점 한 줄씩] 1-8개, focus: 강조할 요점(0부터 순서 번호 | 글 그대로, 선택, 없으면 첫 요점)} 긴 요점은 4줄까지 접음. 자리가 모자라면 글자를 줄이고 그래도 안 되면 강조 줄을 남기고 뒤에서부터 빼고 끝에 외 n개",
+  "useWhen": "장 끝·절 끝에서 「이 장의 요점」, 「정리하면」으로 요점 3-6개를 나란히 남기고, 그 가운데 하나를 먼저 가져갈 것으로 짚을 때",
+  "avoid": "요지 한 줄과 근거 몇 줄일 때(callout-takeaway-box), 요소마다 이름과 정의가 짝일 때(checklist-defs), 요점 사이에 순서가 있을 때(process-steps-linear), 요점마다 수치가 결론일 때(bar-single-accent)",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": "GNWORKS 자체 제작"
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ]
+}

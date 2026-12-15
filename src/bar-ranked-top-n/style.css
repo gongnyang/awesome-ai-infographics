@@ -1,0 +1,2 @@
+.rk-tick { fill: var(--ink); fill-opacity: .62; }
+.rk-tick.is-on { fill: var(--on-focus); fill-opacity: .9; }

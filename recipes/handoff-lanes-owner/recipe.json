@@ -1,0 +1,41 @@
+{
+  "slug": "handoff-lanes-owner",
+  "ko": "담당 넘김과 막힌 곳",
+  "en": "Handoff by owner, where it stalls",
+  "oneLiner": "담당 단계를 열로 둔 작업판에 처리 중인 일을 카드로 쌓아 카드가 몰린 담당 열 하나를 강조 기둥으로 세우고, 옆에 넘김 순서 한 문단과 그 열 대기의 8주 흐름을 받치는 한 장.",
+  "says": "일은 이 담당 순서로 넘어가고, 이 담당 앞에서 대기가 쌓여 전체가 늦어짐.",
+  "layout": "hero-left-stack-right",
+  "steps": [
+    {
+      "slot": "hero",
+      "piece": "kanban-board",
+      "role": "주인공",
+      "note": "담당 단계를 넘김 순서대로 cols에 두고 처리 중인 일 1건을 카드 1장으로 쌓음. 카드가 몰린 열을 focus로 세워 큰 카드 수와 평균 대기 일수를 기둥 안에 둠. 카드 days는 그 단계에 머문 일수."
+    },
+    {
+      "slot": "support",
+      "piece": "bar-columns-period",
+      "role": "보조",
+      "note": "막힌 열의 주별 대기 건수. calm으로 강조를 가라앉히고 마지막 주 값이 주인공 기둥의 카드 수와 같아야 함."
+    }
+  ],
+  "useWhen": "프로젝트·운영 보고에서 일이 담당 사이를 넘어가는 순서와 담당마다 쌓인 양을 같이 보여, 넘김 하나가 막혔음을 말할 때 고름.",
+  "avoid": "담당이 5곳을 넘거나 넘김에 갈림길·되돌림이 있으면 handoff-bottleneck(스윔레인 한 장)을 씀.",
+  "slides": [
+    "handoff"
+  ],
+  "routes": [
+    "project"
+  ],
+  "theme": "news",
+  "alternates": {
+    "hero": [
+      "unit-queue-dots",
+      "gate-pipeline-stages"
+    ],
+    "support": [
+      "sparkline-strip",
+      "line-annotated-event"
+    ]
+  }
+}

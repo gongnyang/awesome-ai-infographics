@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>제조사 재무팀 월 예산 집행 대시보드</title>
+<style>
+  /* 색은 kit/themes/news.css 값을 그대로 씀 */
+  :root {
+    --bg: #FFFFFF;
+    --ink: #0D2B33;
+    --muted: #5A6E74;
+    --label-ink: #3E575F;
+    --accent: #C81E5B;
+    --surface: #E8EFF0;
+    --row-fill: #EEF4F5;
+    --s1: #1C5563; --s2: #4F8592; --s3: #8FB2BA; --s4: #BCD2D6; --s5: #DCE8EA;
+    --font: "Pretendard", "Pretendard Variable", "Noto Sans CJK KR", system-ui, sans-serif;
+    --pad-y: 24px;
+    --pad-x: 28px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; overflow: hidden; background: var(--bg); }
+  body { font-family: var(--font); color: var(--ink); -webkit-font-smoothing: antialiased; }
+
+  /* 1280x720 무대, 창에 비율 유지로 맞춤 */
+  .stage {
+    position: absolute; left: 50%; top: 50%;
+    width: 1280px; height: 720px;
+    transform: translate(-50%, -50%); transform-origin: 50% 50%;
+    background: var(--bg);
+    display: grid;
+    padding: var(--pad-y) var(--pad-x) 18px;
+    column-gap: 16px; row-gap: 14px;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-rows: 58px 88px minmax(0, 1fr) 18px;
+  }
+  .stage > * { min-width: 0; min-height: 0; }
+
+  /* 행 A: 결론 제목 c1-8 + 필터 칩 c9-12 */
+  .head { grid-column: 1 / 9; grid-row: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; }
+  .kicker { font-size: 14px; font-weight: 500; color: var(--label-ink); white-space: nowrap; }
+  h1 { font-size: 27px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; white-space: nowrap; }
+  .filters { grid-column: 9 / 13; grid-row: 1; display: flex; justify-content: flex-end; align-items: flex-end; gap: 6px; flex-wrap: nowrap; }
+  .chip { display: inline-flex; align-items: baseline; gap: 6px; height: 30px; padding: 6px 11px; border-radius: 15px;
+    background: var(--surface); font-size: 14px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+  .chip small { font-size: 14px; font-weight: 500; color: var(--muted); }
+  .chip.on { background: var(--ink); color: #FFFFFF; }
+  .chip.on small { color: var(--s4); }
+
+  /* 행 B: 지표 띠 4칸 (라벨 + 숫자 + 비교 1줄 + 스파크) */
+  .kpis { grid-column: 1 / 13; grid-row: 2; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: 16px; }
+  .kpi { display: grid; grid-template-columns: minmax(0, 1fr) 84px; grid-template-rows: auto 1fr auto; column-gap: 12px;
+    padding: 10px 14px 10px 16px; background: var(--row-fill); border-radius: 4px; }
+  .kpi dt { grid-column: 1 / 3; font-size: 14px; font-weight: 600; color: var(--label-ink); white-space: nowrap; }
+  .kpi dd.num { grid-column: 1; grid-row: 2; align-self: center; font-size: 30px; font-weight: 800; letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums; white-space: nowrap; line-height: 1; }
+  .kpi dd.num small { font-size: 17px; font-weight: 700; letter-spacing: -0.02em; margin-left: 2px; }
+  .kpi dd.num span { font-size: 17px; font-weight: 600; color: var(--muted); letter-spacing: -0.02em; margin-left: 6px; }
+  .kpi dd.cmp { grid-column: 1 / 3; grid-row: 3; font-size: 14px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .kpi dd.cmp b { color: var(--ink); font-weight: 700; }
+  .kpi dd.spark { grid-column: 2; grid-row: 2; align-self: center; height: 36px; }
+  .kpi svg { display: block; width: 84px; height: 36px; overflow: visible; }
+
+  /* 칸: 명사구 라벨 1줄 + 조각 iframe */
+  .cell { display: flex; flex-direction: column; gap: 6px; }
+  .cell h2 { font-size: 15px; font-weight: 700; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: -0.01em; }
+  .cell h2 span { font-size: 14px; font-weight: 500; color: var(--muted); margin-left: 8px; }
+  .cell iframe { flex: 1; width: 100%; min-height: 0; border: 0; display: block; background: var(--bg); }
+  .c-hero { grid-column: 1 / 7; grid-row: 3; }
+  .c-table { grid-column: 7 / 13; grid-row: 3; }
+
+  .foot { grid-column: 1 / 13; grid-row: 4; font-size: 14px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 18px; }
+</style>
+</head>
+<body>
+<main class="stage" data-example="dashboard-finance-budget">
+  <header class="head">
+    <p class="kicker" id="kicker"></p>
+    <h1 id="title"></h1>
+  </header>
+  <nav class="filters" id="filters" aria-label="필터"></nav>
+  <dl class="kpis" id="kpis"></dl>
+  <section class="cell c-hero"><h2 data-label="hero"></h2><iframe data-piece="hero" title="부서별 누계 집행 실적과 계획" loading="lazy"></iframe></section>
+  <section class="cell c-table"><h2 data-label="table"></h2><iframe data-piece="table" title="부서별 누계 집행률 표" loading="lazy"></iframe></section>
+  <footer class="foot" id="foot"></footer>
+</main>
+
+<!-- 데이터는 이 블록 한 곳. 지표 띠 숫자와 조각별 #data= 는 아래 스크립트가 여기서 계산해 만듦 -->
+<script type="application/json" id="data">
+{
+  "kicker": "가상 자동차 부품 제조사 재무팀 · 2026년 11월 예산 집행",
+  "title": "누계 집행 미달액의 절반 이상이 설비투자에서 나옴",
+  "foot": "예시 데이터, 가상 회사. 단위 억 원. 집행률 = 누계 실적 ÷ 누계 계획. 미달 = 누계 집행률 95% 미만. 연간 예산 480억 원.",
+  "filters": [
+    { "label": "기간", "value": "2026년 11월", "on": true },
+    { "label": "누계", "value": "1-11월" },
+    { "label": "부문", "value": "전사" }
+  ],
+  "months": ["1월", "2월", "3월", "4월", "5월", "6월", "7월", "8월", "9월", "10월", "11월", "12월"],
+  "annualBudget": 480,
+  "threshold": 95,
+  "focusDept": "설비투자",
+  "depts": [
+    { "name": "생산",       "plan": [14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14],  "actual": [13.9, 14.1, 14.3, 14.0, 14.4, 14.2, 14.1, 14.3, 14.5, 14.4, 14.4] },
+    { "name": "설비투자",   "plan": [4, 6, 8, 10, 12, 12, 12, 12, 12, 12, 10, 10],     "actual": [4.1, 5.9, 8.0, 9.8, 10.8, 10.3, 9.5, 8.2, 7.4, 7.0, 5.0] },
+    { "name": "연구개발",   "plan": [6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6],              "actual": [5.9, 5.8, 5.6, 5.4, 5.3, 5.2, 4.8, 4.7, 4.5, 4.6, 5.2] },
+    { "name": "영업·마케팅", "plan": [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4],             "actual": [4.0, 4.2, 4.1, 4.3, 4.0, 4.2, 4.3, 4.0, 4.1, 4.1, 4.1] },
+    { "name": "IT",         "plan": [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3],              "actual": [2.9, 2.8, 2.6, 2.5, 2.4, 2.4, 2.4, 2.4, 2.4, 2.4, 2.3] },
+    { "name": "경영지원",   "plan": [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3],              "actual": [2.9, 2.8, 2.7, 2.7, 2.6, 2.6, 2.6, 2.7, 2.6, 2.5, 2.8] }
+  ],
+  "tokens": {
+    "main": {},
+    "support": {}
+  }
+}
+</script>
+<script>
+  (() => {
+    const D = JSON.parse(document.getElementById('data').textContent);
+    const r1 = (v) => Math.round(v * 10) / 10;
+    const sum = (a) => r1(a.reduce((s, v) => s + v, 0));
+    const fmt1 = (v) => r1(v).toLocaleString('ko-KR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    const signed = (v) => (v > 0 ? '+' : v < 0 ? '−' : '±') + fmt1(Math.abs(v));
+    const SVGNS = 'http://www.w3.org/2000/svg';
+    const make = (tag, attrs, ns) => {
+      const e = ns ? document.createElementNS(SVGNS, tag) : document.createElement(tag);
+      Object.entries(attrs || {}).forEach(([k, v]) => e.setAttribute(k, v));
+      return e;
+    };
+
+    // 기간: 실적이 있는 달까지(11월)
+    const n = D.depts[0].actual.length;
+    const now = D.months[n - 1];
+    const cum = (a, upto) => a.slice(0, upto).reduce((s, v) => s + v, 0);
+    const monthsIdx = [...Array(n).keys()];
+
+    // 전사 값
+    const planBy = monthsIdx.map((i) => sum(D.depts.map((d) => d.plan[i])));
+    const actBy = monthsIdx.map((i) => sum(D.depts.map((d) => d.actual[i])));
+    const planCum = monthsIdx.map((i) => r1(cum(planBy, i + 1)));
+    const actCum = monthsIdx.map((i) => r1(cum(actBy, i + 1)));
+    const annual = sum(D.depts.map((d) => sum(d.plan)));
+    const planYtd = planCum[n - 1], actYtd = actCum[n - 1];
+    const gapYtd = r1(actYtd - planYtd);
+
+    // 부서별 누계 집행률(계획 대비 %) 흐름
+    const rateOf = (d, i) => r1(cum(d.actual, i + 1) / cum(d.plan, i + 1) * 100);
+    const deptRates = D.depts.map((d) => monthsIdx.map((i) => rateOf(d, i)));
+    const shortCount = (i) => D.depts.filter((d) => rateOf(d, i) < D.threshold).length;
+    const shortNow = shortCount(n - 1);
+    let sinceIdx = n - 1;
+    while (sinceIdx > 0 && shortCount(sinceIdx - 1) === shortNow) sinceIdx -= 1;
+    const shortDepts = D.depts.filter((d) => rateOf(d, n - 1) < D.threshold);
+
+    // 숫자 맞춤: 부서 합 = 전사, 연간 예산 = 각주 값
+    const checks = [
+      ['부서별 누계 실적 합', sum(D.depts.map((d) => cum(d.actual, n))), actYtd],
+      ['부서별 누계 계획 합', sum(D.depts.map((d) => cum(d.plan, n))), planYtd],
+      ['연간 예산', annual, D.annualBudget],
+    ];
+    checks.forEach(([name, a, b]) => { if (Math.abs(a - b) > 0.05) console.error('데이터 불일치: ' + name + ' ' + a + ' != ' + b); });
+
+    // 미달액 가운데 초점 부서 몫(제목 문장 확인용)
+    const focus = D.depts.find((d) => d.name === D.focusDept);
+    const focusGap = r1(cum(focus.actual, n) - cum(focus.plan, n));
+    if (!(focusGap / gapYtd > 0.5)) console.error('제목과 데이터 불일치: ' + D.focusDept + ' 몫 ' + focusGap + ' / ' + gapYtd);
+
+    // 행 A
+    document.getElementById('kicker').textContent = D.kicker;
+    document.getElementById('title').textContent = D.title;
+    document.getElementById('foot').textContent = D.foot;
+    const filters = document.getElementById('filters');
+    D.filters.forEach((f) => {
+      const c = make('span', { class: 'chip' + (f.on ? ' on' : '') });
+      const s = make('small'); s.textContent = f.label;
+      c.append(s, document.createTextNode(f.value));
+      filters.appendChild(c);
+    });
+
+    // 스파크라인(인라인 SVG, 84x36)
+    const W = 84, H = 36;
+    function sparkBars(vals, hi) {
+      const svg = make('svg', { viewBox: '0 0 ' + W + ' ' + H, 'aria-hidden': 'true' }, true);
+      const max = Math.max(...vals), bw = W / vals.length;
+      vals.forEach((v, i) => {
+        const h = Math.max(2, v / max * (H - 2));
+        svg.appendChild(make('rect', { x: (i * bw + 1).toFixed(1), y: (H - h).toFixed(1), width: (bw - 2).toFixed(1), height: h.toFixed(1),
+          fill: i === hi ? 'var(--ink)' : 'var(--s4)' }, true));
+      });
+      return svg;
+    }
+    function sparkLines(series, lo, hi) {
+      const svg = make('svg', { viewBox: '0 0 ' + W + ' ' + H, 'aria-hidden': 'true' }, true);
+      const all = series.flatMap((s) => s.vals);
+      const a = lo !== undefined ? lo : Math.min(...all), b = hi !== undefined ? hi : Math.max(...all);
+      const len = series[0].vals.length;
+      const x = (i) => 3 + i * (W - 6) / (len - 1);
+      const y = (v) => 3 + (1 - (v - a) / (b - a || 1)) * (H - 6);
+      series.forEach((s) => {
+        const d = s.vals.map((v, i) => (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(v).toFixed(1)).join(' ');
+        const p = make('path', { d, fill: 'none', stroke: s.color, 'stroke-width': s.width || 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, true);
+        if (s.dash) p.setAttribute('stroke-dasharray', s.dash);
+        svg.appendChild(p);
+        if (s.end) svg.appendChild(make('circle', { cx: x(len - 1).toFixed(1), cy: y(s.vals[len - 1]).toFixed(1), r: 3, fill: s.color }, true));
+      });
+      return svg;
+    }
+
+    // 행 B: 지표 띠
+    const remain = r1(annual - actYtd);
+    const decPlan = sum(D.depts.map((d) => d.plan[n]));
+    const kpis = [
+      { label: now + ' 집행액', num: fmt1(actBy[n - 1]), unit: '억',
+        cmp: [['예산 ' + fmt1(planBy[n - 1]) + '억 대비 '], [signed(r1(actBy[n - 1] - planBy[n - 1])) + '억', true]],
+        spark: sparkBars(actBy, n - 1) },
+      { label: '1-' + now + ' 누계 집행액', num: fmt1(actYtd), unit: '억',
+        cmp: [['계획 ' + fmt1(planYtd) + '억 대비 '], [signed(gapYtd) + '억', true]],
+        spark: sparkLines([{ vals: planCum, color: 'var(--s3)', dash: '3 3', width: 1.6 }, { vals: actCum, color: 'var(--ink)', end: true }]) },
+      { label: '누계 집행률', num: fmt1(actYtd / planYtd * 100), unit: '%',
+        cmp: [['계획 100% 대비 '], [signed(r1(actYtd / planYtd * 100 - 100)) + '%p', true]],
+        spark: sparkLines([{ vals: monthsIdx.map(() => 100), color: 'var(--s3)', dash: '3 3', width: 1.6 }, { vals: monthsIdx.map((i) => actCum[i] / planCum[i] * 100), color: 'var(--ink)', end: true }]) },
+      { label: '미달 부서', num: String(shortNow), unit: '곳', of: '/ ' + D.depts.length + '곳',
+        cmp: [[D.months[0] + ' ' + shortCount(0) + '곳, '], [D.months[sinceIdx] + '부터 ' + shortNow + '곳', true]],
+        spark: sparkBars(monthsIdx.map((i) => shortCount(i) || 0.08 * D.depts.length), n - 1) },
+      { label: '연말까지 남은 예산', num: fmt1(remain), unit: '억',
+        cmp: [['12월 계획 ' + fmt1(decPlan) + '억의 '], [(Math.round(remain / decPlan * 10) / 10).toFixed(1) + '배', true]],
+        spark: sparkLines([{ vals: planCum.map((v) => annual - v), color: 'var(--s3)', dash: '3 3', width: 1.6 }, { vals: actCum.map((v) => annual - v), color: 'var(--ink)', end: true }]) },
+    ];
+    const dl = document.getElementById('kpis');
+    kpis.forEach((k) => {
+      const box = make('div', { class: 'kpi' });
+      const dt = make('dt'); dt.textContent = k.label;
+      const num = make('dd', { class: 'num' }); num.textContent = k.num;
+      const u = make('small'); u.textContent = k.unit; num.appendChild(u);
+      if (k.of) { const o = make('span'); o.textContent = k.of; num.appendChild(o); }
+      const cmp = make('dd', { class: 'cmp' });
+      k.cmp.forEach(([t, strong]) => { const e = make(strong ? 'b' : 'span'); e.textContent = t; cmp.appendChild(e); });
+      const sp = make('dd', { class: 'spark' }); sp.appendChild(k.spark);
+      box.append(dt, num, sp, cmp);
+      dl.appendChild(box);
+    });
+
+    // 칸 라벨
+    const labels = {
+      hero: ['부서별 누계 집행액', '1-' + now + ', 윤곽 = 계획, 막대 = 실적'],
+      table: ['부서별 누계 집행률 흐름', '계획 대비 %, 점선 = 미달 기준 ' + D.threshold + '%'],
+    };
+    Object.entries(labels).forEach(([k, [main, sub]]) => {
+      const h = document.querySelector('[data-label="' + k + '"]');
+      h.textContent = main;
+      const s = make('span'); s.textContent = sub; h.appendChild(s);
+    });
+
+    // 조각별 데이터
+    const pieces = {
+      hero: ['bar-overlap-prior-period', 'main', {
+        unit: '억', prevText: '계획', focus: D.focusDept,
+        rows: D.depts.map((d) => ({ label: d.name, prev: r1(cum(d.plan, n)), value: r1(cum(d.actual, n)) })),
+      }],
+      table: ['spark-table-metrics', 'support', {
+        span: '1월부터 ' + now + '까지', lastLabel: now, focus: D.focusDept,
+        headers: ['부서', '1월부터 ' + now + '까지', now], digits: 1,
+        rows: D.depts.map((d, j) => ({ label: d.name, values: deptRates[j], target: D.threshold, better: 'up', unit: '%', digits: 1 })),
+      }],
+    };
+
+    const still = new URLSearchParams(location.search).get('static') === '1';
+    Object.entries(pieces).forEach(([slot, [slug, tone, body]]) => {
+      const data = Object.assign({ tokens: D.tokens[tone] }, body);
+      // 보조 칸은 calm=1(청록 단색 면, 큰 숫자 60%). 큰 강조는 주 그림 한 곳
+      const q = 'embed=1&bare=1&theme=news' + (tone === 'support' ? '&calm=1' : '') + (still ? '&static=1' : '');
+      document.querySelector('[data-piece="' + slot + '"]').src =
+        '../../pieces/' + slug + '/index.html?' + q + '#data=' + encodeURIComponent(JSON.stringify(data));
+    });
+
+    // 무대 1280x720을 창에 맞춰 비율 유지로 늘림
+    const stage = document.querySelector('.stage');
+    function fit() {
+      const s = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+      stage.style.transform = 'translate(-50%, -50%) scale(' + s + ')';
+    }
+    window.addEventListener('resize', fit);
+    fit();
+  })();
+</script>
+</body>
+</html>

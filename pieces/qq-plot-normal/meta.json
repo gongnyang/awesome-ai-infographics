@@ -1,0 +1,39 @@
+{
+  "slug": "qq-plot-normal",
+  "family": "chart",
+  "kind": "정규 Q-Q 그림(Q-Q plot)",
+  "ko": "정규 Q-Q 그림, 꼬리에서 직선을 벗어난 점 강조",
+  "en": "Normal Q-Q plot of sample quantiles against theoretical normal quantiles with a quartile reference line, a 95% normal band, ring dots, and the departing tail traced by a slim focus capsule with an attached number plinth",
+  "oneLiner": "값을 작은 순서로 놓아 정규분포라면 그 순서에 올 위치(표준정규 분위)에 찍고, 1·3사분위를 지나는 기준선을 점선으로, 정규분포일 때 점이 들 95% 범위를 옅은 띠로 깖. 점은 흰 고리. 띠 밖으로 벗어난 점이 많은 꼬리를 그 점들을 따라 감싸는 가는 강조 캡슐로 칠하고 빈 모서리 쪽으로 이어 붙은 받침 면 안에 벗어난 점 수, 딸린 글에 끝 점의 실제 값과 기준선 값을 넣는 분포 진단 그림",
+  "question": "분포",
+  "shape": "xy",
+  "answers": [
+    "분포"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "기준선",
+    "표식 안 숫자",
+    "한글 풀이 + 영어 꼬리표"
+  ],
+  "dataShape": "{kicker, title, titleEm, note, unit(값 단위), xLabel(가로 축 이름, 기본 '정규분포라면 올 위치'), xTag(가로 축 영어 꼬리표), yLabel(세로 축 이름), yTag(세로 축 영어 꼬리표), lineText(기준선 이름, 빈 글이면 숨김), departLabel(숫자 위 이름, 기본 '직선을 벗어난 점'), maxText(딸린 글의 끝 점 이름), expectText(딸린 글의 기준선 값 이름, 기본 '정규분포라면'), focus('upper'|'lower', 없으면 벗어난 점이 많은 꼬리), rows: [{value}] 5-300개(301개부터 잘림)}. 분위 위치는 (i − 0.5)/n, 띠는 순서 통계량 표준오차 근사 ±1.96배",
+  "useWhen": "값이나 잔차가 정규분포를 따르는지, 어느 쪽 꼬리가 길거나 짧은지 데이터 분석을 배우는 사람이나 보고 받는 사람에게 보일 때",
+  "avoid": "분포 모양 자체를 보이는 것이 결론이면 histogram-threshold-tail이나 kde-overlap-groups, 집단 여러 개를 비교하면 box-plot-groups, 값이 5개보다 적을 때",
+  "motion": "등장",
+  "motionRef": [
+    "line-draw"
+  ],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ]
+}

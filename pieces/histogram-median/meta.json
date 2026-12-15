@@ -1,0 +1,30 @@
+{
+  "slug": "histogram-median",
+  "family": "chart",
+  "kind": "히스토그램",
+  "ko": "중앙값 구간 강조 히스토그램",
+  "en": "Histogram with median line",
+  "oneLiner": "구간 막대로 값이 어떻게 퍼졌는지 보이고 중앙값 세로선과 그 값이 든 구간 하나만 강조하는 히스토그램",
+  "answers": [
+    "분포"
+  ],
+  "expression": [
+    "한 색 강조",
+    "기준선",
+    "직접 라벨",
+    "어두운 판"
+  ],
+  "dataShape": "{kicker, title, note, binStart, binWidth, counts: [수] 10-24개, median?, unit?, countUnit?, medianLabel?, medianNote?, highlight?} median이 없으면 구간 안 선형 보간으로 계산. highlight: false면 중앙값 구간 강조를 끄고 선과 라벨만 남김(보조 칸용)",
+  "useWhen": "값 하나하나보다 전체가 어디에 몰리고 어느 쪽으로 꼬리가 긴지, 가운데가 어디인지 말할 때",
+  "avoid": "집단 둘 이상의 분포를 겹쳐 비교할 때, 값이 20개 미만이라 구간이 비어 보일 때",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "legacy",
+  "themes": []
+}

@@ -1,0 +1,26 @@
+{
+  "slug": "join-semi-anti-asof",
+  "family": "infographic",
+  "kind": "키 필터와 직전 시점 결합",
+  "ko": "키 필터와 직전 시점 결합",
+  "oneLiner": "키로 거른 주문과 시각으로 찾은 직전 결제",
+  "question": "과정·구조",
+  "shape": "timeline",
+  "answers": [
+    "과정·구조"
+  ],
+  "useWhen": "주문과 결제의 세 가지 결합 조건",
+  "avoid": "키별 시점 결합을 설명할 때",
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "expression": [
+    "한 곳 강조",
+    "직접 라벨"
+  ],
+  "dataShape": "title, titleEm, kicker, note, rows[{label,value}], payments[{label,value}]",
+  "en": "Semi, anti and as-of joins"
+}

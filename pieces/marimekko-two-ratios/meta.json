@@ -1,0 +1,41 @@
+{
+  "slug": "marimekko-two-ratios",
+  "family": "chart",
+  "kind": "마리메코",
+  "ko": "열 폭과 칸 높이 두 비율",
+  "en": "Marimekko with one wide, tall accented cell",
+  "oneLiner": "열 폭은 시장 규모의 몫, 열 안 칸 높이는 그 시장 안 회사별 몫으로 판 전체를 나누고, 넓은 열의 높은 칸 하나를 강조 면으로 칠해 그 안에 몫을, 열 머리에 시장 몫을 넣는 마리메코",
+  "question": [
+    "구성"
+  ],
+  "shape": "matrix",
+  "answers": [
+    "구성"
+  ],
+  "expression": [
+    "직접 라벨",
+    "한 곳 강조",
+    "범례 없음",
+    "표식 안 숫자"
+  ],
+  "dataShape": "{kicker, title, titleEm, note, unit, series: [계열 이름] 최대 4, focus: 열 이름|0부터 번호, focusSeries: 계열 이름|번호(기본 첫 계열), sub: 강조 숫자 위 근거 글, rows: [{label, size: 열 크기, values: [계열 순서대로 수]}]} 열 1-6(7열부터 잘리고 열 머리에 「외 n개」). 칸 높이는 열 안 values 합계 대비 몫. 0·음수·빈 값은 칸을 그리지 않음. focus가 없으면 강조 계열 칸 넓이가 가장 큰 열",
+  "useWhen": "시장·지역 같은 범주의 크기와 그 안 구성이 둘 다 다르고, 큰 범주 안의 한 칸 몫이 결론일 때",
+  "avoid": "열 크기가 모두 같으면 stacked-bar-totals, 계열이 5개 이상이거나 열이 7개 이상일 때, 한 전체의 몫만 보면 segmented-share-bar",
+  "motion": "등장",
+  "motionRef": [
+    "bar-grow"
+  ],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ]
+}

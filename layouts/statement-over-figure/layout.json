@@ -1,0 +1,34 @@
+{
+  "slug": "statement-over-figure",
+  "ko": "큰 문장 아래 판 끝까지 그림",
+  "en": "Statement over full-bleed figure",
+  "oneLiner": "위에 큰 문장 2줄을 세우고 아래 그림 1개를 판 양끝까지 닿게 펼치는 키노트 배치.",
+  "slots": [
+    {
+      "name": "kicker",
+      "role": "글",
+      "ratio": "1184:24"
+    },
+    {
+      "name": "statement",
+      "role": "글",
+      "ratio": "1184:150"
+    },
+    {
+      "name": "figure",
+      "role": "주인공",
+      "ratio": "1280:358"
+    },
+    {
+      "name": "foot",
+      "role": "글",
+      "ratio": "1184:20"
+    }
+  ],
+  "useWhen": "객석이 멀리서 보는 키노트에서 문장 하나가 장의 결론이고 근거 그림 하나를 포스터처럼 크게 붙일 때 고름.",
+  "avoid": "문장이 2줄을 넘거나 근거가 그림 둘 이상이어야 하면 쓰지 않음.",
+  "fitsFamilies": [
+    "chart",
+    "infographic"
+  ]
+}

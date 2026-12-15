@@ -1,0 +1,33 @@
+{
+  "slug": "scale-compare-units",
+  "ko": "낱개 표식 크기·몫 비교",
+  "en": "Size and share with unit marks",
+  "oneLiner": "점 하나 = 1명인 반원 좌석 두 개를 같은 점 간격으로 나란히 놓아 두 집단의 크기와 그 안의 몫을 한눈에 보이고, 옆 칸에 읽는 법 3줄을 붙인 한 장.",
+  "says": "두 대상은 크기가 이만큼 다르고, 그 안에서 차지하는 몫은 이렇게 다름.",
+  "layout": "hero-left-note-right",
+  "steps": [
+    {
+      "slot": "hero",
+      "piece": "unit-dots-two-groups",
+      "role": "주인공",
+      "note": "두 집단을 같은 점 간격의 반원으로 놓아 크기 차이가 넓이로 보이고, 칠한 점으로 몫을 보임. 칠한 점이 더 많은 쪽이 강조되니 제목이 그 쪽 인원을 먼저 말하게 씀."
+    }
+  ],
+  "useWhen": "강의의 비교 장에서 크기가 다른 두 대상을 같은 낱개 단위로 놓아 「많다」와 「비율이 높다」를 구분해 가르칠 때 고름.",
+  "avoid": "두 대상의 단위가 다르거나 한쪽이 600을 넘어 점이 너무 작아지면 쓰지 않고 몫만 비교하는 unit-waffle-multiples를 씀.",
+  "slides": [
+    "compare"
+  ],
+  "routes": [
+    "lecture",
+    "analysis"
+  ],
+  "theme": "plain",
+  "alternates": {
+    "hero": [
+      "unit-parliament-seats",
+      "scale-contrast-small-vs-large",
+      "unit-blocks-two-languages"
+    ]
+  }
+}

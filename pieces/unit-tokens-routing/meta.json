@@ -1,0 +1,35 @@
+{
+  "id": "P099",
+  "slug": "unit-tokens-routing",
+  "track": "unit",
+  "family": "chart",
+  "kind": "생키",
+  "ko": "요청 점이 갈래로 나뉨",
+  "en": "Request dots routed into branches",
+  "oneLiner": "요청 하나를 점 하나로 놓고 분류 줄기에서 갈래로 흘러가 갈래 끝 무리로 쌓이게 해 사람 검토로 빠진 몫을 칠한다.",
+  "answers": [
+    "흐름",
+    "구성"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "흐르는 등장",
+    "직접 라벨"
+  ],
+  "dataShape": "{title, kicker, note, source, router, unit, key, branches:[{label, value, focus?}] 2-4개}, 합계 200 안쪽",
+  "useWhen": "몇 백 건 안쪽 요청이 자동·사람 같은 갈래로 나뉘는 몫을 건수째 보일 때",
+  "avoid": "양이 커서 점으로 셀 수 없을 때(sankey-stages), 단계가 셋 이상 이어질 때",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "question": "흐름",
+  "shape": "links",
+  "focus_device": "사람 검토 갈래로 빠진 점 무리",
+  "domain": "it",
+  "themes": []
+}

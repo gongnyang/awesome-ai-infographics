@@ -1,0 +1,24 @@
+{
+  "slug": "before-after-two-up",
+  "ko": "전후 나란히",
+  "en": "Before and after, two-up",
+  "oneLiner": "같은 막대 조각에 전과 후 데이터만 달리 넣어 좌우로 놓고 바뀐 항목 하나를 같은 자리에서 강조하는 한 장.",
+  "says": "바꾸기 전과 후가 이렇게 다름",
+  "layout": "two-compare",
+  "steps": [
+    {
+      "slot": "side-a",
+      "piece": "bar-single-accent",
+      "role": "보조",
+      "note": "전 데이터. 행 순서와 이름을 후와 똑같이 둠"
+    },
+    {
+      "slot": "side-b",
+      "piece": "bar-single-accent",
+      "role": "주인공",
+      "note": "후 데이터. 같은 항목에 focus"
+    }
+  ],
+  "useWhen": "같은 항목 목록이 개선 전후에 어떻게 달라졌는지 나란히 보이고 그중 한 항목의 변화가 결론일 때 고름.",
+  "avoid": "전후 항목 목록이 다르거나 두 그래프의 최댓값이 크게 달라 막대 길이를 견줄 수 없으면 쓰지 않음."
+}

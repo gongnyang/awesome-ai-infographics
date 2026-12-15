@@ -1,0 +1,36 @@
+{
+  "slug": "numpy-slicing-view",
+  "family": "infographic",
+  "kind": "배열 슬라이스의 뷰와 복사",
+  "ko": "배열 슬라이스의 뷰와 복사",
+  "en": "Slice views and explicit copies",
+  "oneLiner": "두 행에서 같은 열 구간을 잘라 한쪽은 원본을 공유하고 다른 쪽은 복사한 결과를 비교함.",
+  "question": "과정·구조",
+  "shape": "matrix",
+  "answers": [
+    "과정·구조",
+    "비교"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "표식 안 값"
+  ],
+  "dataShape": "rows: 5행 × values 5열, viewRow, copyRow, startCol, stopCol, replacement",
+  "useWhen": "기본 슬라이싱의 쓰기 동작과 copy()의 차이를 설명할 때",
+  "avoid": "고급 인덱싱이나 비연속 메모리 배치가 주제일 때",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ]
+}

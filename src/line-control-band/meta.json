@@ -1,0 +1,20 @@
+{
+  "slug": "line-control-band",
+  "family": "chart",
+  "kind": "선",
+  "ko": "허용 범위 띠 밖으로 나간 점",
+  "en": "Control band with out-of-limit points",
+  "oneLiner": "관리 하한·상한 사이를 띠로 깔고 일별 값을 선으로 그린 뒤, 띠 밖으로 가장 멀리 튄 점에서 띠 위 빈 쪽으로 펼친 강조 면 안에 그 값을 넣는 관리도",
+  "question": ["편차", "추이"],
+  "shape": "time-series",
+  "answers": ["편차", "추이"],
+  "expression": ["기준선", "한 곳 강조", "주석"],
+  "dataShape": "{kicker, title, titleEm, note, unit, upper, lower, center, upperText, lowerText, valueText, rows: [{label, value}]} 2-60점(61점부터 잘림). upper·lower = 관리 상한·하한(필수), center = 평균선(선택, 띠 안일 때만 점선). 강조 면은 띠 밖으로 가장 멀리 나간 점(위·아래 모두), 숫자는 그 값, 딸린 글은 한계와의 차이(unit이 %면 %p). 나머지 이탈점은 점 위·아래에 값. 이탈이 없으면 띠와 선만",
+  "useWhen": "관리 한계가 정해진 운영 지표(불량률, 응답 시간, 재고 일수)에서 한계를 벗어난 날이 결론일 때",
+  "avoid": "누적 계획 대비 실적이면 line-actual-vs-plan, 두 계열의 위아래가 바뀌는 구간이 결론이면 surplus-deficit-fill, 한계 없이 사건 앞뒤 변화면 line-annotated-event",
+  "motion": "등장",
+  "motionRef": ["line-draw"],
+  "origin": { "type": "original", "from": "" },
+  "license": "MIT",
+  "credits": []
+}

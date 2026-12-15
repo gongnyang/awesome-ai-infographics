@@ -1,0 +1,56 @@
+{
+  "slug": "kpi-strip-main-trend",
+  "ko": "지표 띠와 작년선 주 추이",
+  "en": "KPI strip with year-over-year trend",
+  "oneLiner": "위 지표 띠에 이번 달 숫자 4개와 작년 같은 달 비교, 최근 6개월 막대를 두고, 가운데 큰 칸에 같은 지표의 올해 선을 작년 선과 겹쳐 앞선 구간을 칠하며, 오른쪽 두 칸에 이번 달 값을 지역·종류로 나눈 대시보드 요약 한 장.",
+  "says": "이번 달 지표는 이렇고, 대표 지표는 올해 내내 작년보다 위에 있으며, 이번 달 값은 이렇게 나뉨.",
+  "layout": "dash-kpi-main-side",
+  "steps": [
+    {
+      "slot": "hero",
+      "piece": "line-yoy-overlay",
+      "role": "주인공",
+      "note": "띠 첫 칸 지표의 월별 값. 올해가 안 끝났으면 뒤 달 value를 비움. 띠 첫 칸 값과 증감률이 이 조각의 마지막 달 값과 같아야 함."
+    },
+    {
+      "slot": "side-1",
+      "piece": "lollipop-many-categories",
+      "role": "보조",
+      "note": "이번 달 값을 지역 4-6개로 나눔. 합 = 띠 첫 칸 값. 강조를 가라앉히는 tokens에 --accent도 글자색 계열로."
+    },
+    {
+      "slot": "side-2",
+      "piece": "segmented-share-bar",
+      "role": "보조",
+      "note": "이번 달 값을 종류 2-4개 몫으로 나눔. 합 = 띠 첫 칸 값. 칸 높이가 190px 아래면 다른 칸 이름이 숨으므로 이 칸을 조금 더 높게 둠."
+    }
+  ],
+  "useWhen": "매일·매주 보는 운영 대시보드 첫 화면에서 핵심 지표 몇 개와 대표 지표의 작년 대비 흐름, 이번 달 구성 둘을 한 화면에 둘 때 고름.",
+  "avoid": "작년 자료가 없거나 대표 지표가 둘 이상이면 쓰지 않고 kpi-then-trend나 화면 나눔을 씀.",
+  "note": "지표 띠는 조각 대신 장 안 글과 작은 막대(SVG)로 그리고 강조색을 쓰지 않음(kpi-tiles-countup은 반려됨). 배치 grid를 고침: 옆 칸 폭 340 → 420, 띠 높이 104 → 96, 옆 두 칸 높이 0.9:1.1. 340 폭과 낮은 칸에서는 옆 조각이 이름을 숨김.",
+  "slides": [
+    "kpi-row",
+    "main-trend",
+    "kpi-trend"
+  ],
+  "routes": [
+    "dashboard",
+    "exec-report"
+  ],
+  "theme": "glow",
+  "alternates": {
+    "hero": [
+      "line-annotated-event",
+      "line-actual-vs-plan",
+      "bar-columns-period"
+    ],
+    "side-1": [
+      "treemap-flat",
+      "bar-single-accent"
+    ],
+    "side-2": [
+      "donut-one-slice",
+      "pie-few-parts"
+    ]
+  }
+}

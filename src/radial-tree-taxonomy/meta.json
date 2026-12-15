@@ -1,0 +1,31 @@
+{
+  "slug": "radial-tree-taxonomy",
+  "family": "infographic",
+  "kind": "방사 분류 나무",
+  "ko": "가운데에서 3단까지 퍼지는 분류 나무와 지금 다루는 갈래",
+  "en": "Radial taxonomy tree up to three rings, the current branch lifted onto a number plinth",
+  "oneLiner": "가운데 흰 타원이 뿌리, 첫째 단 갈래는 뿌리를 둘러싼 옅은 톤 + 가는 테 부채꼴, 그 가장자리에서 뻗는 남색 가지가 바깥 원 위 잎(흰 고리 + 남색 심)에 닿는 방사 분류 나무. 가지 굵기·짙기는 잎 값. 지금 다루는 갈래 하나는 맨 위로 돌려 부채꼴만 강조색으로 칠하고, 그 위에 이어 붙은 가로 받침 안에 갈래 이름·값·전체 대비 몫을 넣으며, 그 갈래 가지는 받침에서 뻗는 그라디언트 선. 잎 이름과 값은 원 밖에 가로로",
+  "question": "위계,구성",
+  "shape": "tree",
+  "answers": [
+    "위계",
+    "구성"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "직접 라벨",
+    "표식 안 숫자",
+    "굵기 = 양"
+  ],
+  "dataShape": "{kicker, title, titleEm, note, unit, focus, sub, rows: [{label, parent, value}]} 3-30행(31행부터 잘림). 첫 부모 없는 행이 뿌리, parent는 부모 행의 label, 이름이 같은 행은 처음 것만, 뿌리 아래 3단까지. 아이가 없는 행이 잎이고 value가 값(0 이하는 뺌), 갈래 값은 아래 합. value가 하나도 없으면 잎마다 1(단위 「개」). focus는 첫째 단 갈래 이름|순서 번호|max|min(더 깊은 마디 이름이면 그 마디의 첫째 단), 없으면 값이 가장 큰 갈래. sub: 강조 숫자 딸린 글(없으면 「전체의 n%」). 잎은 같은 각도로 나누되 강조 갈래 잎은 갈래가 둘레의 1/3쯤 되게 넓힘. 잎 이름이 겹치면 값 작은 것부터 빼고 툴팁에 남김",
+  "useWhen": "개념·사례·도구를 갈래와 세부로 나눈 분류 체계 전체를 한 장에 보이면서, 이번에 다룰 갈래 하나와 그 몫이 결론일 때(교재 개념 정리, 강의 목차 지도, 분류 체계 장)",
+  "avoid": "잎이 20개를 넘을 때(이름이 빠짐), 값의 크기 비교가 결론이면 sunburst-levels·treemap-flat, 위에서 아래로 읽는 위계면 tree-dendrogram, 갈래마다 건수가 흐르는 판단이면 decision-tree-leaves",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": []
+}

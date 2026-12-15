@@ -1,0 +1,29 @@
+{
+  "kicker": "한 주에 한 번 이상 쓴 사람의 비율, 기능별",
+  "title": "업무 앱 기능 18개 가운데 검색이 세 번째로 많이 쓰임",
+  "titleEm": "검색이 세 번째로 많이 쓰임",
+  "note": "단위: %. 가상 업무 앱의 주간 활성 사용자 기준. 예시 데이터(지어낸 수치)",
+  "unit": "%",
+  "focus": "검색",
+  "sub": "주간 사용률, 기능 18개 가운데 3위",
+  "rows": [
+    { "label": "메시지", "value": 92 },
+    { "label": "일정", "value": 81 },
+    { "label": "검색", "value": 74 },
+    { "label": "파일 공유", "value": 58 },
+    { "label": "할 일", "value": 53 },
+    { "label": "알림 설정", "value": 47 },
+    { "label": "화상 회의", "value": 44 },
+    { "label": "메모", "value": 39 },
+    { "label": "결재", "value": 35 },
+    { "label": "주소록", "value": 31 },
+    { "label": "설문", "value": 26 },
+    { "label": "근태", "value": 22 },
+    { "label": "회의실 예약", "value": 18 },
+    { "label": "게시판", "value": 15 },
+    { "label": "번역", "value": 11 },
+    { "label": "전자 서명", "value": 8 },
+    { "label": "보고서", "value": 6 },
+    { "label": "템플릿", "value": 4 }
+  ]
+}

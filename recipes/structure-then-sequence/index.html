@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>구조와 요청 순서</title>
+<style>
+  :root {
+    --bg: #F3F5F9;
+    --ink: #121826;
+    --muted: #6B7587;
+    --accent: #6E56CF;
+    --line: 1px;
+    --font: "Pretendard", "Pretendard Variable", system-ui, sans-serif;
+    --pad: 48px;
+    --gap: 24px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; overflow: hidden; background: var(--bg); }
+  body { font-family: var(--font); color: var(--ink); -webkit-font-smoothing: antialiased; word-break: keep-all; }
+
+  /* stage: 1280x720 무대, 창에 비율 유지로 맞춤 */
+  .stage {
+    position: absolute; left: 50%; top: 50%;
+    width: 1280px; height: 720px;
+    transform: translate(-50%, -50%); transform-origin: 50% 50%;
+    background: var(--bg);
+  }
+
+  /* layout: 조합이 그대로 가져다 쓰는 grid 정의 */
+  .stage {
+    display: grid; padding: var(--pad); gap: var(--gap);
+    grid-template-columns: minmax(0, 1fr) 360px;
+    grid-template-rows: 56px minmax(0, 1fr) 20px;
+    grid-template-areas:
+      "title title"
+      "hero note"
+      "foot foot";
+  }
+  [data-slot] { min-width: 0; min-height: 0; }
+  [data-slot="title"] { grid-area: title; }
+  [data-slot="hero"] { grid-area: hero; }
+  [data-slot="note"] { grid-area: note; }
+  [data-slot="foot"] { grid-area: foot; }
+
+  /* recipe: 칸 안 글과 조각 */
+  [data-slot] iframe { display: block; width: 100%; height: 100%; border: 0; background: transparent; }
+  [data-slot="title"] { display: flex; align-items: center; }
+  [data-slot="title"] h1 { font-size: 30px; font-weight: 700; line-height: 1.25; letter-spacing: -0.015em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  [data-slot="foot"] { font-size: 14px; line-height: 20px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  [data-slot="note"] { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 16px; }
+  .seq-head { font-size: 16px; line-height: 1.5; color: var(--muted); }
+  .seq-head strong { display: block; font-size: 20px; line-height: 1.4; color: var(--ink); font-weight: 700; margin-bottom: 4px; }
+  .seq-box { border-radius: 8px; overflow: hidden; background: #ffffff; }
+
+</style>
+</head>
+<body>
+<main class="stage" data-recipe="structure-then-sequence" data-layout="hero-left-note-right">
+  <div data-slot="title"><h1>수업 예약 한 건은 서비스 층에서 남은 자리를 확인한 뒤 확정됨</h1></div>
+  <div data-slot="hero"><iframe data-key="structure" title="수업 예약 앱 층 구조도" loading="lazy"></iframe></div>
+  <div data-slot="note">
+    <p class="seq-head"><strong>예약 한 건이 지나는 순서</strong>서비스 층이 시간표를 확인한 뒤 답함</p>
+    <div class="seq-box"><iframe data-key="sequence" title="수업 예약 요청 시퀀스 도해" loading="lazy"></iframe></div>
+  </div>
+  <div data-slot="foot">선은 요청이 넘어가는 길, 보라 층이 이 장에서 짚는 곳. 예시 데이터(가상 헬스장 수업 예약 앱)</div>
+</main>
+<script type="application/json" id="recipe-data">
+{
+  "structure": {
+    "piece": "layered-architecture",
+    "data": {
+      "tokens": {
+        "--bg": "#F3F5F9",
+        "--ink": "#121826",
+        "--muted": "#6B7587",
+        "--accent": "#6E56CF"
+      },
+      "title": "수업 예약 앱은 네 층으로 나뉨",
+      "note": "예시 데이터",
+      "focus": 1,
+      "layers": [
+        {
+          "name": "화면",
+          "desc": "회원과 직원이 보는 곳",
+          "items": [
+            "회원 앱",
+            "데스크 화면",
+            "강사용 화면"
+          ]
+        },
+        {
+          "name": "서비스",
+          "desc": "요청을 받아 처리함",
+          "items": [
+            "수업 예약",
+            "출석 확인",
+            "알림 발송"
+          ]
+        },
+        {
+          "name": "데이터",
+          "desc": "남겨 두는 기록",
+          "items": [
+            "수업 시간표",
+            "예약 내역",
+            "회원 기록"
+          ]
+        },
+        {
+          "name": "기반",
+          "desc": "앱이 도는 자리",
+          "items": [
+            "웹 서버",
+            "매일 백업"
+          ]
+        }
+      ],
+      "links": [
+        [
+          "회원 앱",
+          "수업 예약"
+        ],
+        [
+          "데스크 화면",
+          "출석 확인"
+        ],
+        [
+          "강사용 화면",
+          "출석 확인"
+        ],
+        [
+          "수업 예약",
+          "수업 시간표"
+        ],
+        [
+          "수업 예약",
+          "예약 내역"
+        ],
+        [
+          "출석 확인",
+          "회원 기록"
+        ],
+        [
+          "알림 발송",
+          "회원 기록"
+        ],
+        [
+          "예약 내역",
+          "매일 백업"
+        ],
+        [
+          "회원 기록",
+          "매일 백업"
+        ]
+      ]
+    }
+  },
+  "sequence": {
+    "piece": "sequence-two-lifelines",
+    "data": {
+      "tokens": {
+        "--bg": "#FFFFFF",
+        "--ink": "#121826",
+        "--muted": "#6B7587",
+        "--accent": "#46566B"
+      },
+      "title": "수업 예약 한 건의 순서",
+      "note": "예시 데이터",
+      "actors": [
+        "회원 앱",
+        "수업 예약",
+        "수업 시간표"
+      ],
+      "messages": [
+        {
+          "from": "회원 앱",
+          "to": "수업 예약",
+          "label": "예약 요청",
+          "kind": "request"
+        },
+        {
+          "from": "수업 예약",
+          "to": "수업 시간표",
+          "label": "남은 자리 조회",
+          "kind": "request"
+        },
+        {
+          "from": "수업 시간표",
+          "to": "수업 예약",
+          "label": "자리 있음",
+          "kind": "response"
+        },
+        {
+          "from": "수업 예약",
+          "to": "회원 앱",
+          "label": "예약 확정 알림",
+          "kind": "response"
+        }
+      ],
+      "notes": []
+    }
+  }
+}
+</script>
+<script>
+  (() => {
+    // 칸마다 조각 주소를 데이터 블록에서 만듦. ?static=1 이면 조각에도 넘김
+    const isStatic = new URLSearchParams(location.search).get('static') === '1';
+    const frames = JSON.parse(document.getElementById('recipe-data').textContent);
+    document.querySelectorAll('iframe[data-key]').forEach((f) => {
+      const c = frames[f.dataset.key];
+      if (!c) return;
+      f.src = '../../pieces/' + c.piece + '/index.html?embed=1&bare=1' + (isStatic ? '&static=1' : '') +
+        '#data=' + encodeURIComponent(JSON.stringify(c.data));
+    });
+    // 무대 1280x720을 창에 맞춰 비율 유지로 늘림
+    const stage = document.querySelector('.stage');
+    function fit() {
+      const s = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+      stage.style.transform = 'translate(-50%, -50%) scale(' + s + ')';
+    }
+    window.addEventListener('resize', fit);
+    fit();
+  })();
+</script>
+</body>
+</html>

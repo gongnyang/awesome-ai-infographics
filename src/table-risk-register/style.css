@@ -1,0 +1,7 @@
+.rr-name { fill: var(--ink); font-weight: 600; letter-spacing: -0.02em; }
+.rr-strong { fill: var(--ink); }
+.rr-score { fill: var(--ink); font-weight: 650; }
+.rr-bar.t0 { fill: var(--ink-ramp-1); }
+.rr-bar.t1 { fill: var(--ink-ramp-2); }
+.rr-bar.t2 { fill: var(--ink-ramp-3); }
+.rr-bar.t3, .rr-bar.t4 { fill: var(--ink-ramp-4); }

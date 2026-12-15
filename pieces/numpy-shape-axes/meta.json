@@ -1,0 +1,36 @@
+{
+  "slug": "numpy-shape-axes",
+  "family": "infographic",
+  "kind": "배열 모양과 축(axis)",
+  "ko": "2차원 배열을 axis 0·1로 접어 무엇이 남는지 보이는 도해",
+  "en": "NumPy array shape and axes, folding along axis 0 and 1",
+  "oneLiner": "칸 안 값이 든 2차원 배열 위·왼쪽에 axis 1·axis 0 화살과 길이를 달고, 열마다 내려오는 관이 모이는 낮은 강조 띠 한 줄에 위아래로 접은 합을 열 밑에 맞춰 담고, 옆으로 접은 합은 점선 칸으로 비교만 하는 배열 축 도해. 넓은 판에는 1·2·3차원 모양 견본 띠",
+  "question": "과정·구조",
+  "shape": "matrix",
+  "answers": [
+    "과정·구조"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "칸 안 값",
+    "코드 꼬리표"
+  ],
+  "dataShape": "{kicker, title, titleEm, note, axis: 강조할 축 0|1(없으면 0), shapes: [{label, shape: [축 길이 1-3개]}] 왼쪽 모양 견본(선택, 3개까지), rows: [{values: [수]}]} 행 1-5, 열 1-6. 합계는 그림이 계산",
+  "useWhen": "배열의 모양과 축 번호, 한 축으로 합치면 그 축이 빠진다는 것을 실제 값으로 처음 배우는 사람에게 보일 때",
+  "avoid": "3차원 배열의 axis 2를 접어 보여야 할 때, 행 6개·열 7개 이상, 합계 값의 비교가 결론일 때",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ]
+}

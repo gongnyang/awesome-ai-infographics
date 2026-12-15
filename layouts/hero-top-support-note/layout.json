@@ -1,0 +1,39 @@
+{
+  "slug": "hero-top-support-note",
+  "ko": "위 주인공, 아래 보조와 글",
+  "en": "Hero top, support and note below",
+  "oneLiner": "위 전체 폭에 긴 흐름 조각을 주인공으로 두고, 아래 왼쪽에 그 흐름의 양을 보이는 보조 조각, 오른쪽에 판정 기준 같은 글 3줄을 두는 배치.",
+  "slots": [
+    {
+      "name": "title",
+      "role": "글",
+      "ratio": "1184:56"
+    },
+    {
+      "name": "hero",
+      "role": "주인공",
+      "ratio": "1184:256"
+    },
+    {
+      "name": "support",
+      "role": "보조",
+      "ratio": "760:220"
+    },
+    {
+      "name": "note",
+      "role": "글",
+      "ratio": "400:220"
+    },
+    {
+      "name": "foot",
+      "role": "글",
+      "ratio": "1184:20"
+    }
+  ],
+  "useWhen": "가로로 긴 과정을 먼저 보이고 그 안 한 지점의 양과 기준을 아래에서 함께 풀 때 고름.",
+  "avoid": "과정이 세로로 길거나 아래 두 칸이 위 흐름과 따로 노는 내용이면 쓰지 않음.",
+  "fitsFamilies": [
+    "chart",
+    "infographic"
+  ]
+}

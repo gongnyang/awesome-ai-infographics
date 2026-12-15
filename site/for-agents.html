@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<script>(function(){var l='ko';try{var q=new URLSearchParams(location.search).get('lang');if(q==='ko'||q==='en'){l=q;localStorage.setItem('av-lang',q)}else if(localStorage.getItem('av-lang')==='en')l='en'}catch(e){}document.documentElement.dataset.lang=l;document.documentElement.lang=l})()</script>
+<title>에이전트용 안내 · Awesome AI Infographics</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/site.css">
+</head><body>
+<a class="skip" href="#main"><span lang="ko">본문으로</span><span lang="en">Skip to content</span></a>
+<header class="top"><div class="wrap topin">
+<a class="brand" href="index.html"><span class="gn" aria-label="GNWORKS"><i aria-hidden="true"></i>GNWORKS</span><span class="bname">AWESOME AI INFOGRAPHICS</span></a>
+<nav aria-label="사이트"><a href="pieces.html"><span lang="ko">조각</span><span lang="en">Pieces</span></a><a href="recipes.html"><span lang="ko">조합</span><span lang="en">Recipes</span></a><a href="layouts.html"><span lang="ko">배치</span><span lang="en">Layouts</span></a><a href="examples.html"><span lang="ko">예시</span><span lang="en">Examples</span></a><a href="index.html#routes"><span lang="ko">장표 루트</span><span lang="en">Routes</span></a><a href="for-agents.html" class="on" aria-current="page"><span lang="ko">에이전트용 안내</span><span lang="en">For agents</span></a></nav><button class="lang" type="button" aria-label="언어 전환 / language"></button>
+</div></header>
+<main id="main">
+<div class="wrap doc">
+<header class="lhead"><h1><span lang="ko">에이전트용 안내</span><span lang="en">For agents</span></h1></header>
+<section><h2><span lang="ko">쓰는 순서</span><span lang="en">How to use</span></h2>
+<p><span lang="ko">루트를 고르고, 장 유형을 보고, 조각을 확인하는 순서. 의존성 없는 node 스크립트.</span><span lang="en">Pick a route, read the slide type, then check the piece.</span> <code>--routes</code> <span lang="ko">루트 목록</span><span lang="en">route list</span>, <code>--json</code> <span lang="ko">JSON 출력</span><span lang="en">JSON output</span>.</p>
+<ol class="ord steps"><li><p class="cmd"><code>node scripts/find.mjs --route &lt;slug&gt;</code></p><p><span lang="ko">루트 1개의 장 순서. 장마다 조합과 조각 후보, 권장 테마, 예시</span><span lang="en">Slide order of one route, with recipe and piece candidates per slide</span></p><p class="k"><span lang="ko">실행</span><span lang="en">Run</span> <code>node scripts/find.mjs --route exec-report</code></p><pre><code>exec-report: 임원 실적 보고 덱
+독자: 임원. 3초에 결론
+권장 테마: b-fintech(kit/themes/fintech.css), a-glow(kit/themes/glow.css)
+예시: deck-exec-report examples/deck-exec-report/index.html
+
+1. cover: 표지: 덱의 결론 한 문장
+   추천 배치 cover-title-visual
+   조합 cover-statement-figure (결론 문장 표지, 배치 statement-beside-figure, 조각 bar-columns-period)
+   조각 block-cover-number, kpi-card-hero, number-with-proof-chips, raw-table-row-flag, definition-box, oss-echarts-gauge
+
+2. summary: 요약: 결론 한 문장과 근거 몇 줄
+   추천 배치 exec-summary
+   조합 oss-member-return (재방문 비율과 가입 시점, 배치 big-number-with-proof, 조각 unit-pictograph-one-in-n+oss-echarts-bar)
+   조각 kpi-strip-status, block-cover-number, evidence-capture-highlight, gauge-arc-target, number-with-proof-chips, oss-plot-arrow
+
+3. one-number: 한 숫자와 근거
+   추천 배치 statement-only, table-one-wide
+   조합 one-number-proof (숫자 하나와 근거 비교, 배치 big-number-with-proof, 조각 waffle-percent+bar-single-accent)
+   조합 oss-member-return (재방문 비율과 가입 시점, 배치 big-number-with-proof, 조각 unit-pictograph-one-in-n+oss-echarts-bar)
+   조각 kpi-strip-status, number-with-proof-chips, block-cover-number, unit-pictograph-one-in-n, raw-table-row-flag, oss-plot-waffle
+
+4. kpi-trend: 지표 띠와 추이
+   추천 배치 없음
+   조합 kpi-strip-main-trend (지표 띠와 작년선 주 추이, 배치 dash-kpi-main-side, 조각 line-yoy-overlay+lollipop-many-categories+segmented-share-bar)
+   조합 oss-bookings-proof (월간 수주와 계약 구성, 배치 big-number-with-proof, 조각 kpi-card-hero+oss-echarts-bar-horizontal)
+   조합 oss-monthly-visits (월별 방문과 유입 경로, 배치 hero-left-stack-right, 조각 oss-echarts-line+oss-echarts-donut+oss-echarts-bar-horizontal)
+   조합 kpi-then-trend (지표 요약 뒤 추이, 배치 kpi-row-hero-below, 조각 kpi-tiles-countup+line-annotated-event)
+   조각 kpi-card-hero, kpi-strip-status, spark-table-metrics, sparkline-strip, table-period-summary, oss-echarts-gauge
+
+5. target-gap: 목표 대비
+   추천 배치 없음
+   조합 target-gap-with-laggards (목표 대비와 뒤처진 항목, 배치 dash-two-by-two-lead, 조각 bar-progress-to-target+gauge-arc-target+segmented-share-bar)
+   조합 gap-to-target (목표까지 남은 거리, 배치 hero-top-three-below, 조각 bullet-target-progress+dumbbell-gap+histogram-median)
+   조각 radial-bar-goals, block-target-fill, gauge-arc-target, unit-tally-target, table-scorecard-rag, oss-echarts-gauge
+
+6. cause: 원인: 어디서 새는지
+   추천 배치 없음
+   조합 cause-bridge-then-rank (증감 다리와 큰 원인 순위, 배치 two-compare, 조각 waterfall-bridge+pareto-cumulative)
+   조합 where-it-leaks (새는 단계 짚기, 배치 note-left-hero-right, 조각 funnel-stage-drop)
+   조합 oss-visit-conversion (방문 경로와 신청 전환, 배치 two-compare, 조각 oss-echarts-sankey+oss-echarts-funnel)
+   조각 block-bridge-steps, block-funnel-slabs, funnel-stage-bars, unit-people-funnel, waterfall-bridge, oss-echarts-funnel
+
+7. decide: 결정 요청
+   추천 배치 closing-ask, three-compare
+   조합 decide-two-options (두 안 비교와 권고, 배치 hero-top-three-below, 조각 compare-weighted-scores+compare-numbers-board)
+   조합 decide-with-matrix (2x2로 고르고 추천, 배치 note-left-hero-right, 조각 matrix-2x2-position)
+   조각 block-two-option-verdict, compare-pros-cons, block-quadrant-areas, compare-numbers-board, branch-rails-diverge, oss-mermaid-quadrant
+
+다음: --piece &lt;slug&gt; 로 데이터 꼴과 끼우는 주소 확인</code></pre></li><li><p class="cmd"><code>node scripts/find.mjs --slide &lt;slug&gt;</code></p><p><span lang="ko">장 유형 1개의 조합과 조각 후보. 조각마다 이름, 종류와 데이터 꼴, 질문</span><span lang="en">Recipes and piece candidates for one slide type</span></p><p class="k"><span lang="ko">실행</span><span lang="en">Run</span> <code>node scripts/find.mjs --slide target-gap</code></p><pre><code>target-gap: 목표 대비
+쓰는 루트: exec-report(5번째)
+조합 target-gap-with-laggards (목표 대비와 뒤처진 항목, 배치 dash-two-by-two-lead, 조각 bar-progress-to-target+gauge-arc-target+segmented-share-bar)
+조합 gap-to-target (목표까지 남은 거리, 배치 hero-top-three-below, 조각 bullet-target-progress+dumbbell-gap+histogram-median)
+조각 radial-bar-goals               목표 3-6개 달성 고리 | chart/category-value | 편차/단일 수치
+조각 block-target-fill              목표 블록 안에 찬 달성분 | chart/single | 편차/단일 수치
+조각 gauge-arc-target               반원 호 채움 + 목표 눈금 | chart/single | 단일 수치/편차
+조각 unit-tally-target              목표 칸 빈 고리 위 채운 점 | chart/category-value | 편차
+조각 table-scorecard-rag            영역 × 지표 성적표 | chart/category-value | 단일 수치/추이
+조각 oss-echarts-gauge              게이지 | chart/- | 단일 수치</code></pre></li><li><p class="cmd"><code>node scripts/find.mjs --piece &lt;slug&gt;</code></p><p><span lang="ko">조각 1개의 데이터 꼴, 데이터 블록 키, 끼우는 주소, 쓰인 조합과 예시</span><span lang="en">Data shape, data keys, embed address, recipes and examples of one piece</span></p><p class="k"><span lang="ko">실행</span><span lang="en">Run</span> <code>node scripts/find.mjs --piece gauge-arc-target</code></p><pre><code>gauge-arc-target: 반원 호 채움 + 목표 눈금
+갈래 chart | 형태 게이지 | 질문 단일 수치/편차 | 데이터 꼴 single | track base
+한 줄: 가는 반원 트랙에 값까지 찬 호만 조금 두꺼운 강조 선으로 긋고, 값에서 목표까지 남은 틈은 점선 호, 목표 자리에는 호를 가로지르는 눈금과 목표값을 둔 바늘 없는 게이지. 값은 호 안쪽 가운데에 크게, 위에 이름과 목표까지 남은 차이
+쓸 때: 값 하나가 목표에 얼마나 다가갔는지, 특히 목표 바로 앞에서 멈췄다는 것이 결론일 때
+피할 때: 값 여러 개를 나란히 견줄 때(radial-bar-goals, bullet-target-progress), 바늘로 위험 구간을 읽게 할 때, 정밀한 차이 비교
+dataShape: {kicker, title, titleEm, note, unit(기본 %), min(기본 0), max(기본 100), value, target, label, sub, targetLabel, digits}. 값 1개. target이 없으면 눈금과 틈을 그리지 않음. sub 기본은 '목표까지 n%p 남음'(넘으면 '목표보다 n 높음'). 범위를 넘는 값은 끝에서 멈춤
+데이터 블록 키: kicker, title, titleEm, note, unit, min, max, value, target, label
+끼우는 주소: pieces/gauge-arc-target/index.html?embed=1&amp;bare=1&amp;static=1&amp;theme=&lt;blue|fintech|glow|news|plain&gt;#data=&lt;encodeURIComponent(JSON)&gt;
+  #data= 객체는 데이터 블록에 얕게 덮어씀(같은 키 통째 교체). tokens 키로 색 덮어쓰기. bare=1 은 제목·각주 숨김
+파일: pieces/gauge-arc-target/index.html, pieces/gauge-arc-target/thumb.png
+쓰인 조합: relation-scatter-outliers(support-3), status-progress-risk(side-2), target-gap-with-laggards(side-1)
+쓰인 예시: 없음
+후보로 걸린 장: analysis/summary, dashboard/kpi-row, exec-report/summary, exec-report/target-gap, proposal/problem</code></pre></li></ol>
+<p><span lang="ko">조각을 조건으로 바로 찾을 때</span><span lang="en">Query pieces directly</span> <code>node scripts/find.mjs --question 추이 --shape time-series --family chart --track base --text 목표 --limit 10</code></p>
+</section>
+<section><h2><span lang="ko">루트 slug</span><span lang="en">Route slugs</span></h2><div class="tbl"><table><thead><tr><th>slug</th><th><span lang="ko">루트</span><span lang="en">Route</span></th><th><span lang="ko">독자</span><span lang="en">Reader</span></th></tr></thead><tbody><tr><td><code>exec-report</code></td><td><a href="route/exec-report.html">임원 실적 보고 덱</a></td><td>임원. 3초에 결론</td></tr><tr><td><code>proposal</code></td><td><a href="route/proposal.html">제안·영업 덱</a></td><td>발주처 담당자와 결재자</td></tr><tr><td><code>lecture</code></td><td><a href="route/lecture.html">강의·교육 덱</a></td><td>처음 배우는 사람</td></tr><tr><td><code>analysis</code></td><td><a href="route/analysis.html">분석 보고서 장표</a></td><td>실무자와 검토자. 근거를 따라감</td></tr><tr><td><code>pitch</code></td><td><a href="route/pitch.html">사업·서비스 소개 덱</a></td><td>투자자, 파트너</td></tr><tr><td><code>project</code></td><td><a href="route/project.html">프로젝트 착수·진행 보고</a></td><td>프로젝트 관계자</td></tr><tr><td><code>dashboard</code></td><td><a href="route/dashboard.html">운영 대시보드 화면</a></td><td>매일 보는 담당자</td></tr><tr><td><code>keynote</code></td><td><a href="route/keynote.html">행사·키노트 장표</a></td><td>객석. 멀리서 봄</td></tr><tr><td><code>chart-report</code></td><td><a href="route/chart-report.html">기본 차트 보고서</a></td><td>운영 지표의 변화와 분포를 검토하는 분석 담당자</td></tr><tr><td><code>technical-guide</code></td><td><a href="route/technical-guide.html">기술 문서 도해</a></td><td>자료 구조와 처리 절차를 구현하는 개발자와 운영자</td></tr></tbody></table></div></section>
+<section><h2>index/lite.json</h2><p><span lang="ko">덱을 만들기 전에 먼저 읽는 가벼운 색인. 조각마다 고르는 데 필요한 항목만 담음.</span><span lang="en">Light index read first.</span></p><div class="tbl"><table><thead><tr><th><span lang="ko">키</span><span lang="en">Key</span></th><th><span lang="ko">뜻</span><span lang="en">Meaning</span></th></tr></thead><tbody><tr><td><code>name, version</code></td><td><span lang="ko">레포 이름과 색인 판</span><span lang="en">Repo name and index version</span></td></tr><tr><td><code>counts</code></td><td><span lang="ko">조각, 조합, 배치, 예시, 루트 수</span><span lang="en">Counts of pieces, recipes, layouts, examples, routes</span></td></tr><tr><td><code>answers</code></td><td><span lang="ko">조각이 답하는 질문 낱말 15개</span><span lang="en">Question words a piece can answer</span></td></tr><tr><td><code>files</code></td><td><span lang="ko">분할 색인 파일 경로. 조각 전체 메타는 index/pieces.json</span><span lang="en">Paths of the split index files</span></td></tr><tr><td><code>routes[]</code></td><td><span lang="ko">slug, ko, reader, themes, slides(장 유형 순서), examples, file</span><span lang="en">Route summary</span></td></tr><tr><td><code>pieces[]</code></td><td><span lang="ko">slug, ko, family, kind, question, shape, track, oneLiner</span><span lang="en">Piece summary</span></td></tr><tr><td><code>recipes[]</code></td><td><span lang="ko">slug, ko, says, layout, slides, routes</span><span lang="en">Recipe summary</span></td></tr><tr><td><code>layouts[]</code></td><td><span lang="ko">slug, ko, oneLiner</span><span lang="en">Layout summary</span></td></tr><tr><td><code>examples[]</code></td><td><span lang="ko">slug, ko, kind, route</span><span lang="en">Example summary</span></td></tr></tbody></table></div></section>
+<section><h2>index/routes.json</h2><p><span lang="ko">루트 배열. 장 유형 순서와 장마다 조합·조각 후보.</span><span lang="en">Array of routes with slide order and candidates.</span></p><div class="tbl"><table><thead><tr><th><span lang="ko">키</span><span lang="en">Key</span></th><th><span lang="ko">뜻</span><span lang="en">Meaning</span></th></tr></thead><tbody><tr><td><code>slug, ko, reader</code></td><td><span lang="ko">루트 이름과 독자</span><span lang="en">Route name and reader</span></td></tr><tr><td><code>themes</code></td><td><span lang="ko">권장 테마. a-glow, b-fintech, c-news 는 kit/themes 의 테마, d-block 은 블록 포스터, e-unit 은 낱개 표식</span><span lang="en">Recommended themes</span></td></tr><tr><td><code>slides[].slide, ko</code></td><td><span lang="ko">장 유형 slug 와 이름</span><span lang="en">Slide type slug and name</span></td></tr><tr><td><code>slides[].recipes</code></td><td><span lang="ko">그 장에 맞는 조합 slug</span><span lang="en">Recipes for the slide</span></td></tr><tr><td><code>slides[].pieces</code></td><td><span lang="ko">조합 대신 쓸 조각 slug</span><span lang="en">Alternative pieces</span></td></tr><tr><td><code>slides[].examples</code></td><td><span lang="ko">예시 덱의 그 장 그림 경로(있을 때)</span><span lang="en">Example slide image when present</span></td></tr><tr><td><code>examples</code></td><td><span lang="ko">이 루트의 예시 slug</span><span lang="en">Examples of the route</span></td></tr></tbody></table></div></section>
+<section><h2><span lang="ko">조각 만든 꼴</span><span lang="en">How pieces are made</span> <code>track</code></h2><div class="tbl"><table><thead><tr><th><span lang="ko">값</span><span lang="en">Value</span></th><th><span lang="ko">뜻</span><span lang="en">Meaning</span></th></tr></thead><tbody><tr><td><code>base</code></td><td><span lang="ko">테마를 바꿔 쓰는 조각</span><span lang="en">Themeable pieces</span></td></tr><tr><td><code>block</code></td><td><span lang="ko">블록 포스터</span><span lang="en">Block posters</span></td></tr><tr><td><code>unit</code></td><td><span lang="ko">낱개 표식</span><span lang="en">Unit marks</span></td></tr><tr><td><code>deck</code></td><td><span lang="ko">덱 인포그래픽</span><span lang="en">Deck infographics</span></td></tr><tr><td><code>legacy</code></td><td><span lang="ko">초기 조각</span><span lang="en">Early pieces</span></td></tr></tbody></table></div></section>
+<section><h2><span lang="ko">끼우는 주소</span><span lang="en">Embed address</span></h2><p><code>pieces/&lt;slug&gt;/index.html?embed=1&amp;bare=1&amp;static=1&amp;theme=&lt;이름&gt;#data=&lt;encodeURIComponent(JSON)&gt;</code></p><div class="tbl"><table><thead><tr><th><span lang="ko">붙이는 값</span><span lang="en">Parameter</span></th><th><span lang="ko">뜻</span><span lang="en">Meaning</span></th></tr></thead><tbody><tr><td><code>embed=1</code></td><td><span lang="ko">다른 화면에 끼울 때</span><span lang="en">For embedding</span></td></tr><tr><td><code>bare=1</code></td><td><span lang="ko">제목·각주 숨김</span><span lang="en">Hide title and notes</span></td></tr><tr><td><code>static=1</code></td><td><span lang="ko">움직임 없는 끝 상태</span><span lang="en">Still end state</span></td></tr><tr><td><code>theme=&lt;이름&gt;</code></td><td><span lang="ko">테마 고르기. 조각 HTML 의 data-themes 에 있는 이름만 받음</span><span lang="en">Pick a theme listed in data-themes</span></td></tr><tr><td><code>#data=&lt;JSON&gt;</code></td><td><span lang="ko">데이터 블록에 얕게 덮어씀(같은 키 통째 교체). tokens 키로 색 덮어쓰기</span><span lang="en">Shallow override of the data block</span></td></tr></tbody></table></div></section>
+</div>
+</main>
+<footer class="foot"><div class="wrap footin"><span>awesome-ai-infographics</span><span class="fl"><a href="../index/lite.json">index/lite.json</a><a href="../index/routes.json">index/routes.json</a><a href="../index.json">index.json</a></span></div></footer>
+<script src="assets/app.js"></script>
+</body></html>

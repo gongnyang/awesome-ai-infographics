@@ -1,0 +1,36 @@
+{
+  "slug": "oss-plot-beeswarm",
+  "family": "chart",
+  "kind": "점 분포(비스웜)",
+  "ko": "겹치지 않게 쌓은 점 분포",
+  "en": "Dodged dot distribution",
+  "oneLiner": "값마다 점 하나를 놓고 겹치는 점을 위아래로 비켜 쌓아 개별 관측과 분포 모양을 함께 보이는 점 분포",
+  "answers": [
+    "분포"
+  ],
+  "expression": [
+    "점 하나가 관측 하나",
+    "비켜 쌓기(dodge)",
+    "흑백 기본"
+  ],
+  "dataShape": "{kicker, title, note, xLabel, values: [숫자] 30-300개}",
+  "useWhen": "관측 수가 수백 개 이하이고 개별 값이 보여야 할 때",
+  "avoid": "관측이 수천 개라 점이 판 밖으로 넘칠 때",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": "Observable Plot 기본 예제 꼴"
+  },
+  "license": "MIT",
+  "credits": [
+    {
+      "title": "Observable Plot 0.6.19",
+      "url": "https://github.com/observablehq/plot",
+      "license": "ISC"
+    }
+  ],
+  "track": "base",
+  "engine": "plot",
+  "themes": []
+}

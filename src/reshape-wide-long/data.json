@@ -1,0 +1,21 @@
+{
+  "kicker": "같은 값 12개를 넓은 꼴과 긴 꼴로. 단위 백만 원",
+  "title": "넓은 꼴의 열 이름 1월은 긴 꼴에서 월 열의 값이 됨",
+  "titleEm": "월 열의 값이 됨",
+  "note": "가상 매장 3곳의 월 매출. 예시 데이터(지어낸 값). 긴 꼴은 지점 순으로 정렬해 보임",
+  "keyName": "지점",
+  "varName": "월",
+  "valueName": "매출",
+  "wideName": "넓은 꼴",
+  "longName": "긴 꼴",
+  "meltTag": "melt()",
+  "pivotTag": "pivot()",
+  "columns": ["1월", "2월", "3월", "4월"],
+  "focusRow": "강남",
+  "focusCol": "1월",
+  "rows": [
+    { "label": "강남", "values": [120, 135, 128, 142] },
+    { "label": "홍대", "values": [98, 104, 110, 107] },
+    { "label": "잠실", "values": [86, 91, 95, 99] }
+  ]
+}

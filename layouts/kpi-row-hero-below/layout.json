@@ -1,0 +1,34 @@
+{
+  "slug": "kpi-row-hero-below",
+  "ko": "숫자 띠 아래 주인공",
+  "en": "KPI row over hero",
+  "oneLiner": "위에 숫자 타일 3-4개 띠, 아래에 그 숫자의 흐름이나 구성을 보이는 큰 조각을 두는 배치.",
+  "slots": [
+    {
+      "name": "title",
+      "role": "글",
+      "ratio": "1184:56"
+    },
+    {
+      "name": "kpi-band",
+      "role": "보조",
+      "ratio": "1184:112"
+    },
+    {
+      "name": "hero",
+      "role": "주인공",
+      "ratio": "1184:364"
+    },
+    {
+      "name": "foot",
+      "role": "글",
+      "ratio": "1184:20"
+    }
+  ],
+  "useWhen": "요약 숫자 몇 개를 먼저 보이고 그중 하나의 추이나 구성을 크게 풀 때 고름.",
+  "avoid": "숫자 하나만 강조하는 장이면 쓰지 않고 big-number-with-proof를 씀.",
+  "fitsFamilies": [
+    "chart",
+    "scene"
+  ]
+}

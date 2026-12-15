@@ -1,0 +1,29 @@
+{
+  "slug": "hinton-matrix",
+  "family": "chart",
+  "kind": "부호와 가중치",
+  "ko": "부호와 가중치",
+  "en": "Hinton matrix",
+  "oneLiner": "입력 6과 출력 3 사이에 가장 큰 음의 가중치",
+  "question": [
+    "관계"
+  ],
+  "shape": "matrix",
+  "answers": [
+    "관계"
+  ],
+  "useWhen": "연결별 가중치의 부호와 크기를 함께 비교할 때",
+  "avoid": "정밀한 수치 조회가 필요할 때",
+  "motion": "등장",
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "expression": [
+    "한 곳 강조",
+    "직접 라벨"
+  ],
+  "dataShape": "kicker, title, titleEm, note, rows[{label,weights}]"
+}

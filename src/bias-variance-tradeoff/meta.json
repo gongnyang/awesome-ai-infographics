@@ -1,0 +1,34 @@
+{
+  "slug": "bias-variance-tradeoff",
+  "family": "chart",
+  "kind": "편향·분산 맞바꿈(쌓은 오차 곡선)",
+  "ko": "복잡도에 따른 두 오차와 합, 가장 낮은 곳에서 올라온 강조 줄기",
+  "en": "Bias-variance tradeoff: bias² and variance stacked over model complexity, a focus stem rising from the lowest total",
+  "oneLiner": "모델 복잡도 단계마다 편향²(아래 면)과 분산(위 면)을 쌓아 두 면의 윗선이 곧 전체 오차가 되게 그린 머신러닝 입문 도해. 두 면은 옅은 톤과 가는 테, 합 곡선은 단계마다 흰 고리 마디. 편향² 면은 오른쪽으로 얇아지고 분산 면은 두꺼워져 합이 U자를 그리고, 합이 가장 낮은 단계에서만 강조 줄기가 위로 올라와 골짜기 위 작은 받침 면 안에 가장 낮은 전체 오차와 단계를 넣음. 면 이름은 한글 풀이를 면 안에, 편향²·분산 용어는 작은 꼬리표. 아래 줄 양 끝에 덜 맞춤·지나치게 맞춤",
+  "question": "관계",
+  "shape": "xy",
+  "answers": [
+    "관계",
+    "구성"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "표식 안 숫자",
+    "쌓은 면",
+    "직접 라벨",
+    "줄기와 받침"
+  ],
+  "dataShape": "{kicker, title, titleEm, note, unit, yLabel(세로 축 이름), xName(가로 이름, 기본 '복잡도'), stepUnit(단계 뒤 글, 기본 '단계'), biasText·biasTag(편향² 띠 이름·꼬리표), varText·varTag(분산 띠), totalText·totalTag(합 곡선), numText(핀 안 이름, 기본 '가장 낮은 전체 오차'), underText·overText(아래 줄 양 끝, 빈 글이면 숨김), focus(단계 이름|번호, 없으면 합이 가장 낮은 단계), rows: [{label(단계 눈금), bias(편향², 0 이상), variance(분산, 0 이상)}] 3-16단계}. 전체 오차 = bias + variance. 곡선은 단조 3차 보간, 핀 안 숫자는 1 미만이면 소수 둘째 자리",
+  "useWhen": "머신러닝 입문 강의에서 모델이 너무 단순하면 편향이, 너무 복잡하면 분산이 커져 그 합이 가장 낮은 알맞은 복잡도가 있다는 것을 보일 때",
+  "avoid": "같은 점에 맞춘 곡선 모양 비교가 결론이면 overfit-underfit-three, 학습·검증 오차 두 선을 실측으로 보이면 선 차트, 단계가 3개보다 적을 때",
+  "motion": "등장",
+  "motionRef": [
+    "line-draw"
+  ],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": []
+}

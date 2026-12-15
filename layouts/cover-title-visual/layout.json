@@ -1,0 +1,74 @@
+{
+  "slug": "cover-title-visual",
+  "ko": "표지 결론 문장과 판 끝 그림",
+  "en": "Cover, title and bleed visual",
+  "oneLiner": "왼쪽 아래에 덱 결론 문장 2-3줄과 숫자 부제, 발표 부서·날짜를 쌓고, 오른쪽 540 폭 칸에 그 결론이 나온 그림 1개를 위·아래·오른쪽 판 끝까지 붙인 표지 배치.",
+  "slots": [
+    {
+      "name": "kicker",
+      "role": "글",
+      "ratio": "628:24",
+      "place": "왼쪽 위",
+      "holds": "회사·보고 이름 한 줄",
+      "pieces": []
+    },
+    {
+      "name": "title",
+      "role": "글",
+      "ratio": "628:126",
+      "place": "왼쪽 아래, subtitle 위",
+      "holds": "덱 결론 문장 2-3줄. 앞 구는 옅게, 뒤 구는 진하게. 그림의 강조 숫자를 다시 쓰지 않음",
+      "pieces": []
+    },
+    {
+      "name": "subtitle",
+      "role": "글",
+      "ratio": "628:30",
+      "place": "title 아래",
+      "holds": "결론을 받치는 숫자 1-2개 한 줄",
+      "pieces": []
+    },
+    {
+      "name": "meta",
+      "role": "글",
+      "ratio": "628:22",
+      "place": "왼쪽 맨 아래",
+      "holds": "발표 부서·날짜",
+      "pieces": []
+    },
+    {
+      "name": "visual",
+      "role": "주인공",
+      "ratio": "540:720",
+      "place": "오른쪽, 위·아래·오른쪽 판 끝까지",
+      "holds": "결론이 나온 그림 1개와 그림 이름·각주 한 줄씩",
+      "pieces": [
+        "bar-columns-period",
+        "line-short-points",
+        "block-cover-number",
+        "bar-stacked-periods",
+        "area-stacked-total",
+        "kpi-card-hero"
+      ]
+    }
+  ],
+  "useWhen": "덱 첫 장에서 결론 문장을 크게 걸고 그 결론이 나온 숫자 그림 하나를 같이 보일 때 고름.",
+  "avoid": "그림 없이 이름만 거는 표지, 결론이 아직 없는 덱이면 쓰지 않음. 장 첫머리의 큰 문장과 그림은 statement-beside-figure.",
+  "fitsFamilies": [
+    "chart",
+    "infographic"
+  ],
+  "slides": [
+    "cover"
+  ],
+  "routes": [
+    "exec-report",
+    "proposal",
+    "pitch",
+    "keynote"
+  ],
+  "example": {
+    "theme": "fintech",
+    "data": "가상 구독 서비스 2026년 3분기, 분기 매출 6분기"
+  }
+}

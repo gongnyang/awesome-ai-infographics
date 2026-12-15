@@ -1,0 +1,69 @@
+{
+  "title": "매출 상승 중 전환율이 꺾인 9월",
+  "titleEm": "전환율이 꺾인 9월",
+  "kicker": "가상 상점 · 월별 판매 실적",
+  "note": "막대는 매출, 선은 방문 대비 구매 비율. 양쪽 축의 시작값은 0",
+  "focus": "9월",
+  "rows": [
+    {
+      "label": "1월",
+      "sales": 28,
+      "rate": 2.1
+    },
+    {
+      "label": "2월",
+      "sales": 31,
+      "rate": 2.3
+    },
+    {
+      "label": "3월",
+      "sales": 36,
+      "rate": 2.5
+    },
+    {
+      "label": "4월",
+      "sales": 38,
+      "rate": 2.7
+    },
+    {
+      "label": "5월",
+      "sales": 43,
+      "rate": 2.9
+    },
+    {
+      "label": "6월",
+      "sales": 48,
+      "rate": 3.1
+    },
+    {
+      "label": "7월",
+      "sales": 54,
+      "rate": 3.4
+    },
+    {
+      "label": "8월",
+      "sales": 59,
+      "rate": 3.8
+    },
+    {
+      "label": "9월",
+      "sales": 76,
+      "rate": 2.4
+    },
+    {
+      "label": "10월",
+      "sales": 80,
+      "rate": 2.6
+    },
+    {
+      "label": "11월",
+      "sales": 83,
+      "rate": 2.8
+    },
+    {
+      "label": "12월",
+      "sales": 89,
+      "rate": 3.2
+    }
+  ]
+}

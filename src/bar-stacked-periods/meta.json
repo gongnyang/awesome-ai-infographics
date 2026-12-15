@@ -1,0 +1,20 @@
+{
+  "slug": "bar-stacked-periods",
+  "family": "chart",
+  "kind": "막대(세로·가로)",
+  "ko": "기간별 쌓은 막대",
+  "en": "Stacked columns by period with one growing layer",
+  "oneLiner": "기간마다 계열을 쌓은 세로 막대. 강조 계열을 모든 막대 바닥에 깔고 그 층끼리 옅은 띠로 이어 몫이 자라는 길을 보이며, 강조 기간 막대만 넓혀 바닥 층 안에 값을 넣음. 막대 꼭대기 뚜껑 안에 합계, 계열 이름은 강조 막대 층 안(범례 없음)",
+  "answers": ["추이", "구성"],
+  "question": ["추이", "구성"],
+  "shape": "time-series",
+  "expression": ["직접 라벨", "한 곳 강조", "범례 없음"],
+  "dataShape": "{kicker, title, titleEm, note, source, unit, focus: 기간 이름|0부터 번호(없으면 마지막 기간), focusSeries: 강조 계열 이름(없으면 첫 기간보다 몫이 가장 크게 늘어난 계열), series: 계열 이름 1-5개, digits: 값·합계 소수 자리 수(기본 0), rows: [{label, values: [계열 순서 값]}] 1-8기간(9기간부터 잘림). 음수는 0으로 봄. 강조 막대의 얇은 층이 이름·값을 못 품으면 합계 뚜껑 안 합계 아래 줄에 '계열 값'으로 모음}",
+  "useWhen": "분기·달 같은 기간 합계와 그 안 구성이 함께 바뀌고, 한 계열의 몫이 커지거나 줄어든 것이 결론일 때",
+  "avoid": "기간이 9개 이상일 때(area-stacked-total), 계열이 6개 이상일 때, 음수가 섞일 때(bar-net-change-periods), 두 시점 구성만 비교할 때(composition-shift-two)",
+  "motion": "등장",
+  "motionRef": ["bar-grow"],
+  "origin": { "type": "original", "from": "" },
+  "license": "MIT",
+  "credits": []
+}

@@ -1,0 +1,9 @@
+.ts-title { fill: var(--ink); }
+.ts-strong { fill: var(--ink); }
+.ts-ring { stroke: var(--hair); stroke-width: 1px; }
+.ts-dot { fill: var(--ink-ramp-4); }
+.ts-dot.is-focus { fill: var(--ink-ramp-1); }
+.ts-dot-off { stroke: var(--ink-ramp-5); }
+.ts-chip { stroke: var(--ink-ramp-4); }
+.ts-chip.is-focus { stroke: var(--ink-ramp-2); }
+.ts-ext { fill: var(--ink-ramp-2); }

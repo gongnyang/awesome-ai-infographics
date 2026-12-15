@@ -1,0 +1,23 @@
+{
+  "kicker": "가상 구독 해지 예측, 고객 8명 표를 학습 6행·시험 2행으로 나누고 월 이용 시간을 표준화",
+  "title": "시험 행까지 넣고 평균을 내면 시험 정보가 학습에 새어 들어가 점수가 부풀려짐",
+  "titleEm": "점수가 부풀려짐",
+  "note": "표준화는 평균·표준편차를 구하는 fit과 값을 바꾸는 transform 두 단계. 시험 행은 학습 행으로 구한 값으로 transform만 받아야 함. 예시 데이터(지어낸 수치)",
+  "keyName": "고객",
+  "valueName": "월 이용 시간",
+  "stat": "평균",
+  "statTag": "mean",
+  "metric": "시험 정확도",
+  "before": { "name": "나누기 전에 표준화", "tag": "fit → split", "score": 0.91 },
+  "after": { "name": "나눈 뒤 학습 행으로만 표준화", "tag": "split → fit", "score": 0.84 },
+  "rows": [
+    { "label": "지우", "value": 42, "split": "train" },
+    { "label": "민준", "value": 55, "split": "train" },
+    { "label": "서연", "value": 38, "split": "train" },
+    { "label": "하윤", "value": 61, "split": "train" },
+    { "label": "도윤", "value": 47, "split": "train" },
+    { "label": "예준", "value": 57, "split": "train" },
+    { "label": "수아", "value": 68, "split": "test" },
+    { "label": "시우", "value": 72, "split": "test" }
+  ]
+}

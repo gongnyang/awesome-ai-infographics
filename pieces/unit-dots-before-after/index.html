@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>자동 응답으로 끝나는 문의가 세 배 넘게 늘어남</title>
+<style>
+:root{--bg:#F1F2F4;--ink:#121316;--muted:#5F636C;--accent:#EE3F22;--accent-2:#2448F5;--surface:color-mix(in srgb,var(--ink) 16%,var(--bg));--line:2px;--font:"Pretendard","Pretendard Variable","Noto Sans CJK KR",system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;display:grid;place-items:center;height:100dvh;background:var(--bg);font-family:var(--font)}
+.stage{width:min(100vw,177.77778dvh);aspect-ratio:16/9} [data-embed] .stage{width:100vw;height:100dvh;aspect-ratio:auto}
+svg{display:block;width:100%;height:100%;font-family:var(--font);letter-spacing:-.04em}
+@media(prefers-reduced-motion:no-preference){html:not([data-static]) .arrive{animation:turn .42s both;animation-delay:var(--delay)}html:not([data-static]) .late{animation:fade .5s both;animation-delay:var(--delay)}}
+@keyframes turn{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.arrive{transform-box:fill-box;transform-origin:center}
+</style>
+<script data-tokens-override>
+/* #data= 안의 tokens 객체({"--accent":"#..."})를 :root에 덮어씀. 조합·예시가 조각 색을 한 체계로 맞출 때 씀 */
+(function(){function apply(){try{var m=location.hash.match(/(?:^#|&)data=([^&]*)/);if(!m)return;var d=JSON.parse(decodeURIComponent(m[1]));var t=d&&d.tokens;if(!t||typeof t!=="object")return;var s=document.documentElement.style;Object.keys(t).forEach(function(k){if(/^--[a-z0-9-]+$/.test(k))s.setProperty(k,String(t[k]));});}catch(e){}}apply();addEventListener("hashchange",apply);})();
+</script>
+</head><body><main class="stage"><svg role="img"></svg></main>
+<script type="application/json" id="data">
+{
+  "kicker": "고객 지원   /   같은 문의 100건의 처리 방식",
+  "title": "자동 응답으로 끝나는 문의가 세 배 넘게 늘어남",
+  "note": "가상 서비스 문의 100건 기준 · 자동 응답 개선 전후 비교 예시",
+  "total": 100,
+  "columns": 10,
+  "before": {"label": "개선 전", "value": 12},
+  "after": {"label": "개선 후", "value": 41},
+  "unit": "건",
+  "valueLabel": "자동 해결",
+  "focusLabel": "새로 자동 해결",
+  "baseLabel": "자동 응답 해결",
+  "restLabel": "상담원 연결",
+  "key": "말풍선 하나 = 문의 1건"
+}
+</script>
+<script>
+(() => {
+  const root = document.documentElement;
+  const query = new URLSearchParams(location.search);
+  for (const key of ['embed','bare','static']) root.toggleAttribute('data-'+key, query.get(key)==='1');
+  const svg = document.querySelector('svg');
+  const defaults = JSON.parse(document.querySelector('#data').textContent);
+  const ink='var(--ink)', muted='var(--muted)', accent='var(--accent)', grey='var(--surface)', bg='var(--bg)';
+  function element(tag,attrs,container=svg){
+    const node=document.createElementNS('http://www.w3.org/2000/svg',tag);
+    for(const [key,value] of Object.entries(attrs)) node.setAttribute(key,value);
+    container.append(node);
+    return node;
+  }
+  function label(x,y,value,size,weight=600,color=ink,anchor='start',maxWidth=Infinity,container=svg){
+    const node=element('text',{x,y,'font-size':size,'font-weight':weight,fill:color,'text-anchor':anchor},container);
+    node.textContent=value;
+    if(node.getComputedTextLength()>maxWidth){
+      node.setAttribute('textLength',maxWidth);
+      node.setAttribute('lengthAdjust','spacingAndGlyphs');
+    }
+    return node;
+  }
+  /* 말풍선 하나: 몸통(둥근 사각) + 왼쪽 아래 꼬리. s = 한 칸 크기 */
+  function bubblePath(cx,cy,s){
+    const x0=cx-s/2, y0=cy-s/2, x1=x0+s, yb=y0+s*.78, r=s*.24;
+    return `M${x0+r},${y0}H${x1-r}Q${x1},${y0} ${x1},${y0+r}V${yb-r}Q${x1},${yb} ${x1-r},${yb}`+
+      `H${x0+s*.46}L${x0+s*.2},${y0+s}L${x0+s*.26},${yb}H${x0+r}Q${x0},${yb} ${x0},${yb-r}V${y0+r}Q${x0},${y0} ${x0+r},${y0}Z`;
+  }
+  function draw(){
+    let d=defaults;
+    try { const encoded=location.hash.match(/(?:^#|&)data=([^&]*)/);
+      if(encoded) d={...defaults,...JSON.parse(decodeURIComponent(encoded[1]))};
+    } catch {}
+    const embed=root.hasAttribute('data-embed'), bare=root.hasAttribute('data-bare');
+    const w=embed?Math.min(1280,Math.max(innerWidth,640)):1280;
+    const h=embed?innerHeight*w/innerWidth:720;
+    const narrow=w<900, pad=narrow?26:56;
+    const yStart=bare?pad:(narrow?94:146), bottom=h-(bare?pad:narrow?44:68);
+    const width=w-2*pad;
+    svg.replaceChildren(); svg.setAttribute('viewBox',[0,0,w,h].join(' '));
+    svg.setAttribute('aria-label',d.title);
+    document.title=d.title;
+    if(!bare){
+      label(pad,narrow?28:44,d.kicker,narrow?18:16,650,muted,'start',width);
+      label(pad,narrow?72:110,d.title,narrow?32:50,850,ink,'start',width);
+      label(pad,h-(narrow?12:21),d.note,narrow?18:14,500,muted,'start',width);
+    }
+
+    const total=Math.max(1,d.total|0), cols=Math.max(1,d.columns|0||10), rows=Math.ceil(total/cols);
+    const was=Math.min(d.before.value,total), now=Math.min(d.after.value,total);
+    const keyH=narrow?30:34, headH=narrow?44:58;
+    const gridTop=yStart+keyH+headH;
+    const avail=bottom-gridTop;
+    /* 개선 후 격자가 주인공: 가장 크게, 오른쪽. 개선 전은 0.62배로 왼쪽 */
+    const sizeA=Math.min(avail*cols/rows, width*.47);
+    const pA=sizeA/cols, sizeB=sizeA*(narrow?.66:.72), pB=sizeB/cols;
+    const xA=w-pad-sizeA, xB=pad+(narrow?0:width*.02);
+    const cellPos=(x0,p,i)=>({cx:x0+(i%cols+.5)*p, cy:bottom-(Math.floor(i/cols)+.5)*p});
+
+    /* 같은 문의가 바뀐 줄을 잇는 옅은 띠: 개선 전 그 줄 → 개선 후 그 줄 */
+    const r0=Math.floor(was/cols), r1=Math.ceil(now/cols);
+    if(now>was){
+      const bx=xB+sizeB, ax=xA, mx=(bx+ax)/2;
+      const bt=bottom-r1*pB, bb=bottom-r0*pB, at=bottom-r1*pA, ab=bottom-r0*pA;
+      const defs=element('defs',{});
+      const grad=element('linearGradient',{id:'flow',x1:0,x2:1,y1:0,y2:0},defs);
+      element('stop',{offset:0,'stop-color':'color-mix(in srgb,var(--accent) 5%,var(--bg))'},grad);
+      element('stop',{offset:1,'stop-color':'color-mix(in srgb,var(--accent) 24%,var(--bg))'},grad);
+      const band=element('path',{d:`M${bx},${bt}C${mx},${bt} ${mx},${at} ${ax},${at}V${ab}C${mx},${ab} ${mx},${bb} ${bx},${bb}Z`,
+        fill:'url(#flow)'});
+      band.classList.add('late'); band.style.setProperty('--delay','.2s');
+    }
+
+    /* 개선 전: 이미 자동 해결 = 진한 채움, 나중에 바뀔 문의 = 윤곽, 나머지 = 회색 */
+    for(let i=0;i<total;i++){
+      const {cx,cy}=cellPos(xB,pB,i), s=pB*.84;
+      if(i>=was && i<now){
+        const sw=Math.max(1.4,pB*.075);
+        element('path',{d:bubblePath(cx,cy,s-sw),fill:bg,stroke:'color-mix(in srgb,var(--accent) 70%,var(--muted))','stroke-width':sw,'stroke-linejoin':'round'});
+      } else element('path',{d:bubblePath(cx,cy,s),fill:i<was?ink:grey});
+    }
+    /* 개선 후: 바뀐 문의만 강조색 채움 */
+    for(let i=0;i<total;i++){
+      const {cx,cy}=cellPos(xA,pA,i), s=pA*.86;
+      const node=element('path',{d:bubblePath(cx,cy,s),fill:i<was?ink:i<now?accent:grey});
+      if(i>=was && i<now){node.classList.add('arrive');node.style.setProperty('--delay',(.35+(i-was)*.018)+'s')}
+    }
+
+    /* 머리글: 시점 + 그 시점 자동 해결 수 */
+    for(const [x0,size,part,strong] of [[xB,sizeB,d.before,false],[xA,sizeA,d.after,true]]){
+      const headY=bottom-size*rows/cols-(narrow?12:16);
+      label(x0,headY-(narrow?24:30),part.label,narrow?18:18,700,muted,'start',size);
+      label(x0,headY,`${d.valueLabel} ${Math.min(part.value,total)}${d.unit}`,narrow?20:strong?26:22,800,strong?ink:muted,'start',size);
+    }
+
+    /* 결론 숫자: 바뀐 무리(강조 줄) 면 안. 꽉 찬 강조 줄이 있으면 그 줄들 가운데, 없으면 무리 전체 */
+    if(now>was){
+      let fullRows=[];
+      for(let r=0;r<rows;r++){ if(r*cols>=was && (r+1)*cols<=now) fullRows.push(r); }
+      let cy, bandH, bandW=sizeA, cx=xA+sizeA/2;
+      if(fullRows.length){
+        const lo=fullRows[0], hi=fullRows[fullRows.length-1];
+        bandH=(hi-lo+1)*pA; cy=bottom-(lo*pA+bandH/2);
+      } else {
+        const rLo=Math.floor(was/cols), rHi=Math.floor((now-1)/cols);
+        bandH=(rHi-rLo+1)*pA; cy=bottom-(rLo*pA+bandH/2);
+      }
+      const size=Math.max(narrow?24:28,Math.min(bandH*.74,sizeA*.17));
+      const group=element('g',{});
+      group.classList.add('late'); group.style.setProperty('--delay','.9s');
+      const num=label(0,0,`+${now-was}${d.unit}`,size,900,ink,'start',Infinity,group);
+      const cap=label(0,0,d.focusLabel,Math.max(18,size*.36),800,ink,'start',Infinity,group);
+      const gapX=size*.22, nw=num.getComputedTextLength(), cw=cap.getComputedTextLength();
+      let total2=nw+gapX+cw, left=cx-total2/2;
+      if(total2>bandW*.94){ /* 좁으면 설명을 숫자 아래로 */
+        num.setAttribute('x',cx); num.setAttribute('text-anchor','middle');
+        num.setAttribute('y',cy+size*.1);
+        cap.setAttribute('x',cx); cap.setAttribute('text-anchor','middle');
+        cap.setAttribute('y',cy+size*.1+Math.max(18,size*.36)*1.1);
+      } else {
+        num.setAttribute('x',left); num.setAttribute('y',cy+size*.35);
+        cap.setAttribute('x',left+nw+gapX); cap.setAttribute('y',cy+size*.35);
+      }
+      for(const node of [num,cap]){
+        node.setAttribute('paint-order','stroke'); node.setAttribute('stroke',accent);
+        node.setAttribute('stroke-width',Math.max(3,pA*.34)); node.setAttribute('stroke-linejoin','round');
+      }
+    }
+
+    /* 범례: 왼쪽 위 한 줄(개선 전 격자 위 빈 자리) */
+    const ky=yStart+(narrow?18:20), ks=narrow?16:18, fs=narrow?18:16;
+    let kx=pad;
+    for(const [text,color] of (narrow&&w<760?[]:[[d.baseLabel,ink],[d.restLabel,grey]])){
+      element('path',{d:bubblePath(kx+ks/2,ky-fs*.32,ks),fill:color});
+      const t=label(kx+ks+ks*.45,ky,text,fs,600,muted,'start');
+      kx+=ks*1.45+t.getComputedTextLength()+(narrow?16:24);
+    }
+    label(kx,ky,`${d.key}  /  ${total}${d.unit}`,fs,600,muted,'start',Math.max(80,xA-kx-12));
+  }
+  draw();
+  addEventListener('resize',draw); addEventListener('hashchange',draw);
+})();
+</script></body></html>

@@ -1,0 +1,18 @@
+{
+  "slug": "where-it-leaks",
+  "ko": "새는 단계 짚기",
+  "en": "Where it leaks",
+  "oneLiner": "왼쪽 글 칸에 가장 많이 빠지는 단계와 할 일을 먼저 적고, 오른쪽 깔때기로 그 단계를 증명하는 한 장.",
+  "says": "이 단계에서 가장 많이 빠짐.",
+  "layout": "note-left-hero-right",
+  "steps": [
+    {
+      "slot": "hero",
+      "piece": "funnel-stage-drop",
+      "role": "주인공",
+      "note": "4-6단계로 줄이고 가장 많이 빠지는 구간이 저절로 강조되게 둠. 옆 note 칸에 결론과 할 일 2-3줄을 글로 씀."
+    }
+  ],
+  "useWhen": "단계를 거치며 사람이 줄어드는 과정에서 한 구간을 짚고 바로 할 일을 붙일 때 고름.",
+  "avoid": "단계가 일곱 개를 넘거나 흐름이 갈래로 나뉘면 쓰지 않고 flow-of-volume을 씀."
+}

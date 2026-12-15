@@ -1,0 +1,34 @@
+{
+  "slug": "bump-rank-change",
+  "family": "chart",
+  "kind": "범프 차트",
+  "ko": "한 줄 강조 순위 변화 범프 차트",
+  "en": "Bump chart with one highlighted rank path",
+  "oneLiner": "4-8개 항목의 순위가 여러 시점에 걸쳐 바뀌는 길을 곡선으로 잇고, 한 항목의 길만 강조색으로 따라가게 하는 범프 차트",
+  "answers": [
+    "순위",
+    "추이"
+  ],
+  "expression": [
+    "한 색 강조",
+    "직접 라벨",
+    "순위 숫자 원",
+    "선 그리기 등장"
+  ],
+  "dataShape": "{kicker, title, note, periods: [시점 3-6개], rows: [{label, ranks: [순위…], focus?}] 4-8행}. ranks는 periods와 같은 길이, 1이 맨 위, 빈 칸은 null. focus가 없으면 처음보다 끝 순위가 가장 많이 오른 행을 강조",
+  "useWhen": "값보다 순서가 결론일 때. 한 항목이 순위표를 오르내린 경로를 보여 줄 때",
+  "avoid": "순위 사이 값 차이가 중요할 때(선 차트를 씀), 항목이 9개 이상이거나 시점이 7개 이상이라 선이 엉킬 때",
+  "motion": "등장",
+  "motionRef": [
+    "bump-rank-reveal",
+    "line-draw"
+  ],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "legacy",
+  "themes": []
+}

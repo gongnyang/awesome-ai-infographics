@@ -1,0 +1,33 @@
+{
+  "slug": "decision-tree-splits",
+  "family": "chart",
+  "kind": "분류 나무(조건 분기)",
+  "ko": "조건마다 갈린 건수가 띠 굵기로 보이는 분류 나무와 가장 큰 잎",
+  "en": "Classification tree flowing left to right, split conditions in boxes, branch widths as sample counts, the largest leaf highlighted",
+  "oneLiner": "머신러닝 분류 나무를 왼쪽에서 오른쪽으로 펼쳐 조건(특성 ≤ 기준값 같은 시험)을 흰 상자 안에 쓰고, 갈래마다 남색 관 선의 굵기를 그 조건을 지난 건수로, 예·아니오를 관 가운데 작은 꼬리표로 그림. 오른쪽 잎 줄은 같은 격자의 흰 상자(분류 결과 이름·건수)이고, 건수가 가장 많은 잎 하나만 강조 면으로 칠해 그 안에 건수를 넣고 뿌리에서 그 잎까지 오는 관은 그라디언트",
+  "question": "위계,흐름",
+  "shape": "tree",
+  "answers": [
+    "위계",
+    "흐름",
+    "과정·구조"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "표식 안 숫자",
+    "굵기 = 양",
+    "직접 라벨",
+    "한글 풀이 + 영어 꼬리표"
+  ],
+  "dataShape": "{kicker, title, titleEm, note, unit, focus, sub, rows: [{id, label, parent, answer, value}]} 3-25행. id는 마디 이름(같은 결과 이름의 잎이 여럿이라 따로 둠, 없으면 label). 첫 부모 없는 행이 뿌리, parent는 부모 행의 id, 질문 깊이 3단까지. 아이가 있는 행은 조건 상자(label = 조건 글, value 안 씀), 아이가 없는 행은 잎(label = 분류 결과 이름, value = 건수, 0 이하는 뺌). answer는 부모 조건에 대한 답(예·아니오), 관 가운데 꼬리표로 씀(관 자리가 좁으면 모두 뺌). 행 순서가 위에서 아래 순서. focus는 잎 id|잎 순서 번호|max|min, 없으면 건수가 가장 많은 잎. sub: 강조 숫자 위 딸린 글(없으면 「가장 큰 잎 · 전체의 n%」)",
+  "useWhen": "데이터가 특성 조건으로 갈려 어느 분류 결과에 몇 건이 떨어지는지, 분류 나무(decision tree classifier)가 학습한 규칙을 처음 배우는 사람에게 보여 줄 때",
+  "avoid": "사람이 정한 업무 판단 질문 나무는 decision-tree-leaves(위에서 아래, 잎 점 무리), 잎이 8개를 넘을 때(잎 칸 높이가 낮아 이름이 빠짐), 건수 없이 갈래 구조만이면 mindmap-branches",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": []
+}

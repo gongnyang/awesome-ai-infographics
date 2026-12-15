@@ -1,0 +1,37 @@
+{
+  "slug": "dual-axis-bar-line",
+  "family": "chart",
+  "kind": "월 매출과 전환율",
+  "ko": "월 매출과 전환율",
+  "en": "Dual axis bar and line",
+  "question": [
+    "추이"
+  ],
+  "answers": [
+    "추이"
+  ],
+  "shape": "series",
+  "useWhen": "매출과 구매 전환율의 월별 방향을 비교할 때",
+  "avoid": "두 지표의 절대 크기를 직접 비교할 때",
+  "oneLiner": "매출과 구매 전환율의 월별 방향을 비교할 때",
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "expression": [
+    "한 곳 강조",
+    "직접 라벨"
+  ],
+  "dataShape": "title, titleEm, kicker, note, focus, rows[{label,sales,rate}]",
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ],
+  "motion": "none",
+  "motionRef": []
+}

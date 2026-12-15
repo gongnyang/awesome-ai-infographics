@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="ko" data-theme="glow">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>쇼핑몰 고객센터 주간 응답 기한 대시보드</title>
+<style>
+  /* 색은 킷 glow 테마(kit/themes/glow.css) 변수 값을 그대로 옮김 */
+  :root {
+    --bg: #010102;
+    --surface: #0F1011;
+    --ink: #F7F8F8;
+    --label: #D0D6E0;
+    --muted: #8A8F98;
+    --note: #62666D;
+    --accent: #828FFF;
+    --accent-hi: #A9B1FF;
+    --good: #4CC38A;
+    --bad: #FF6B70;
+    --spark: #383B44;
+    --font: "Pretendard Variable", "Pretendard", "Noto Sans CJK KR", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; overflow: hidden; background: var(--bg); }
+  body { font-family: var(--font); color: var(--ink); -webkit-font-smoothing: antialiased; }
+
+  /* 무대 1280x720, 창에 맞춰 비율 유지 */
+  .stage {
+    position: absolute; left: 50%; top: 50%;
+    width: 1280px; height: 720px;
+    transform: translate(-50%, -50%); transform-origin: 50% 50%;
+    background: var(--bg) radial-gradient(circle 520px at 30% 62%, rgba(94, 106, 210, .10), transparent 70%);
+    padding: 18px 32px 12px;
+    display: grid; column-gap: 16px; row-gap: 10px;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-rows: 50px 76px 292px minmax(0, 1fr) 16px;
+  }
+
+  /* 행 A: 결론 제목 c1-8, 필터 칩 c9-12 */
+  .head { grid-column: 1 / 9; grid-row: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; min-width: 0; }
+  .kicker { font-size: 14px; color: var(--muted); }
+  h1 { font-size: 26px; font-weight: 600; letter-spacing: -0.025em; line-height: 1.15; white-space: nowrap; }
+  .filters { grid-column: 9 / 13; grid-row: 1; display: flex; justify-content: flex-end; align-items: flex-end; gap: 8px; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border-radius: 15px;
+    background: var(--surface); box-shadow: inset 0 0 0 1px rgba(247, 248, 248, .08); font-size: 13px; color: var(--label); white-space: nowrap; }
+  .chip b { font-weight: 500; color: var(--muted); }
+  .chip.on { box-shadow: inset 0 0 0 1px rgba(130, 143, 255, .45); color: var(--ink); }
+  .chip svg { width: 9px; height: 9px; }
+
+  /* 행 B: 지표 띠 5칸. 한 판 위에 칸을 놓고 칸 사이는 여백으로만 가름 */
+  .kpis { grid-column: 1 / 13; grid-row: 2; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+    background: var(--surface); border-radius: 10px; box-shadow: inset 0 0 0 1px rgba(247, 248, 248, .05); padding: 10px 8px; }
+  .kpi { padding: 0 18px; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto 1fr auto; column-gap: 10px; min-width: 0; }
+  .kpi .lab { grid-column: 1 / 3; font-size: 14px; color: var(--muted); white-space: nowrap; }
+  .kpi .val { grid-column: 1; align-self: end; font-size: 28px; font-weight: 700; letter-spacing: -0.04em; line-height: 1; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .kpi .val small { font-size: 15px; font-weight: 600; opacity: .78; margin-left: 2px; letter-spacing: -0.01em; }
+  .kpi .spark { grid-column: 2; grid-row: 2; align-self: end; width: 64px; height: 28px; }
+  .kpi .cmp { grid-column: 1 / 3; font-size: 13px; color: var(--muted); white-space: nowrap; margin-top: 5px; font-variant-numeric: tabular-nums; }
+  .kpi .cmp .bad { color: var(--bad); font-weight: 600; }
+  .kpi .cmp .good { color: var(--good); font-weight: 600; }
+  .kpi .cmp .up { color: var(--label); font-weight: 600; }
+
+  /* 칸: 라벨 1줄 + 조각 */
+  .cell { display: flex; flex-direction: column; gap: 6px; min-width: 0; min-height: 0; }
+  .cell h2 { font-size: 14px; font-weight: 500; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cell h2 b { font-weight: 600; color: var(--label); }
+  .cell.hero h2 b { color: var(--ink); }
+  .cell iframe { flex: 1; width: 100%; min-height: 0; border: 0; display: block; border-radius: 10px; background: var(--surface);
+    box-shadow: inset 0 0 0 1px rgba(247, 248, 248, .05); }
+  .cell.hero iframe { box-shadow: 0 0 0 1px rgba(130, 143, 255, .22), 0 0 40px rgba(94, 106, 210, .12); }
+  [data-slot="hero"] { grid-column: 1 / 8; grid-row: 3; }
+  [data-slot="when"] { grid-column: 8 / 13; grid-row: 3; }
+  [data-slot="type"] { grid-column: 1 / 8; grid-row: 4; }
+  [data-slot="channel"] { grid-column: 8 / 13; grid-row: 4; }
+
+  .foot { grid-column: 1 / 13; grid-row: 5; font-size: 12px; color: var(--note); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; align-self: end; }
+</style>
+</head>
+<body>
+<main class="stage" data-example="dashboard-support-sla">
+  <header class="head">
+    <p class="kicker" id="kicker"></p>
+    <h1 id="title"></h1>
+  </header>
+  <nav class="filters" id="filters" aria-label="필터"></nav>
+  <section class="kpis" id="kpis" aria-label="주간 지표"></section>
+  <section data-slot="hero" class="cell hero"><h2 data-label="hero"></h2><iframe data-piece="hero" title="첫 응답 시간 분포와 응답 기한" loading="lazy"></iframe></section>
+  <section data-slot="when" class="cell"><h2 data-label="when"></h2><iframe data-piece="when" title="요일과 시간대별 기한 넘김" loading="lazy"></iframe></section>
+  <section data-slot="type" class="cell"><h2 data-label="type"></h2><iframe data-piece="type" title="문의 유형별 기한 넘김 트리맵" loading="lazy"></iframe></section>
+  <section data-slot="channel" class="cell"><h2 data-label="channel"></h2><iframe data-piece="channel" title="접수 경로별 기한 준수율 추이" loading="lazy"></iframe></section>
+  <footer class="foot" id="foot"></footer>
+</main>
+
+<!-- 데이터는 이 블록 한 곳. 조각별 #data= 와 지표 띠 숫자는 아래 스크립트가 여기서 계산해 만듦 -->
+<script type="application/json" id="data">
+{
+  "kicker": "가상 쇼핑몰 고객센터, 12월 2주(12월 7일-13일) 접수 문의",
+  "title": "첫 응답 기한을 넘긴 문의가 목표 상한의 두 배를 넘음",
+  "filters": [
+    { "k": "기간", "v": "12월 2주", "on": true },
+    { "k": "경로", "v": "전체" },
+    { "k": "유형", "v": "전체" }
+  ],
+  "foot": "예시 데이터, 가상 쇼핑몰. 응답 기한 = 접수 뒤 4시간 안에 첫 답변. 목표 = 기한 넘김 5% 이하. 첫 응답 시간 마지막 구간은 7시간 40분 이상을 포함함. 미처리는 13일 24시 기준.",
+  "slaHours": 4,
+  "slaTargetPct": 5,
+  "weeks": ["10월 4주", "10월 5주", "11월 1주", "11월 2주", "11월 3주", "11월 4주", "12월 1주", "12월 2주"],
+  "firstResponse": {
+    "binMinutes": 20,
+    "counts": [620, 820, 700, 560, 440, 340, 260, 190, 130, 90, 70, 60, 70, 62, 55, 48, 42, 38, 34, 30, 27, 24, 22, 88]
+  },
+  "kpi": {
+    "intake":   [3980, 4050, 4120, 3900, 4210, 4380, 4310, 4820],
+    "open":     [96, 104, 110, 92, 118, 134, 128, 186],
+    "medianMin":[58, 60, 57, 59, 62, 64, 61, null],
+    "csat":     [4.46, 4.44, 4.47, 4.45, 4.41, 4.36, 4.38, 4.21],
+    "recontact":[5.8, 6.0, 5.7, 6.1, 6.3, 6.6, 6.4, 7.9]
+  },
+  "when": {
+    "days": ["월", "화", "수", "목", "금", "토", "일"],
+    "bands": ["0-6시", "6-12시", "12-18시", "18-24시"],
+    "breach": [
+      [8, 32, 22, 14],
+      [4, 11, 12, 9],
+      [4, 8, 10, 9],
+      [4, 9, 11, 11],
+      [6, 11, 17, 26],
+      [14, 30, 88, 36],
+      [12, 26, 72, 24]
+    ]
+  },
+  "types": [
+    { "label": "배송 조회·지연", "breach": 196 },
+    { "label": "교환·반품", "breach": 132 },
+    { "label": "환불", "breach": 98 },
+    { "label": "주문 취소·변경", "breach": 54 },
+    { "label": "결제 오류", "breach": 36 },
+    { "label": "상품 문의", "breach": 24 }
+  ],
+  "channels": [
+    { "label": "1:1 게시판", "intake": 1960, "breach": 390, "rate": [93.1, 92.4, 93.6, 91.8, 90.1, 87.6, 86.2] },
+    { "label": "채팅", "intake": 2140, "breach": 120, "rate": [97.2, 96.8, 97.5, 96.9, 96.1, 95.4, 95.8] },
+    { "label": "전화", "intake": 720, "breach": 30, "rate": [98.1, 97.9, 98.4, 98.0, 97.6, 97.2, 96.8] }
+  ],
+  "tokens": {
+    "hero": { "--bg": "#0F1011", "--stage-deco": "none" },
+    "support": {
+      "--bg": "#0F1011", "--stage-deco": "none", "--focus-style": "solid",
+      "--accent": "#D0D6E0", "--mark-focus": "#4A4D57", "--focus-soft": "rgba(247, 248, 248, .06)",
+      "--focus-1": "#4A4D57", "--focus-2": "#4A4D57", "--focus-3": "#4A4D57", "--focus-4": "#4A4D57", "--focus-5": "#4A4D57",
+      "--focus-edge": "transparent", "--focus-shadow": "none",
+      "--on-focus": "#F7F8F8", "--on-focus-hi": "#F7F8F8", "--on-focus-sub": "#D0D6E0",
+      "--line-focus": "#D0D6E0", "--dot-on": "#D0D6E0", "--num-max": "44"
+    }
+  }
+}
+</script>
+<script>
+  (() => {
+    const D = JSON.parse(document.getElementById('data').textContent);
+    const sum = (a) => a.reduce((s, v) => s + v, 0);
+    const fmt = (n) => n.toLocaleString('ko-KR');
+    const one = (n) => (Math.round(n * 10) / 10).toFixed(1);
+
+    // 숫자 맞춤: 첫 응답 분포 합 = 경로 접수 합 = 지표 띠 접수, 꼬리 합 = 요일·시간 합 = 유형 합 = 경로 기한 넘김 합
+    const fr = D.firstResponse;
+    const total = sum(fr.counts);
+    const binH = fr.binMinutes / 60;
+    const tailFrom = Math.round(D.slaHours / binH);
+    const breach = sum(fr.counts.slice(tailFrom));
+    const checks = [
+      ['경로 접수 합', sum(D.channels.map((c) => c.intake)), total],
+      ['지표 띠 접수', D.kpi.intake[D.kpi.intake.length - 1], total],
+      ['요일·시간 합', sum(D.when.breach.map(sum)), breach],
+      ['유형 합', sum(D.types.map((t) => t.breach)), breach],
+      ['경로 기한 넘김 합', sum(D.channels.map((c) => c.breach)), breach],
+    ];
+    checks.forEach(([name, v, want]) => { if (v !== want) console.error('데이터 불일치: ' + name + ' ' + v + ' != ' + want); });
+
+    // 첫 응답 중앙값(분): 구간 안 선형 보간
+    let acc = 0, median = 0;
+    for (let i = 0; i < fr.counts.length; i += 1) {
+      if (acc + fr.counts[i] >= total / 2) { median = binH * (i + (total / 2 - acc) / fr.counts[i]); break; }
+      acc += fr.counts[i];
+    }
+    const medianMin = Math.round(median * 60);
+    D.kpi.medianMin[D.kpi.medianMin.length - 1] = medianMin;
+    const hm = (m) => (m >= 60 ? Math.floor(m / 60) + '시간 ' + (m % 60) + '분' : m + '분');
+
+    // 제목 줄
+    document.getElementById('kicker').textContent = D.kicker;
+    document.getElementById('title').textContent = D.title;
+    document.getElementById('foot').textContent = D.foot;
+    const NS = 'http://www.w3.org/2000/svg';
+    const filters = document.getElementById('filters');
+    D.filters.forEach((f) => {
+      const c = document.createElement('span');
+      c.className = 'chip' + (f.on ? ' on' : '');
+      const k = document.createElement('b'); k.textContent = f.k;
+      const v = document.createElement('span'); v.textContent = f.v;
+      const s = document.createElementNS(NS, 'svg'); s.setAttribute('viewBox', '0 0 10 10');
+      const p = document.createElementNS(NS, 'path'); p.setAttribute('d', 'M1.5 3.5 5 7l3.5-3.5');
+      p.setAttribute('fill', 'none'); p.setAttribute('stroke', '#8A8F98'); p.setAttribute('stroke-width', '1.5');
+      s.appendChild(p); c.append(k, v, s); filters.appendChild(c);
+    });
+
+    // 지표 띠: 라벨 + 숫자 + 전주 대비 1줄 + 8주 막대 스파크(이번 주만 밝게)
+    const K = D.kpi;
+    const last = (a) => a[a.length - 1], prev = (a) => a[a.length - 2];
+    const pctChg = (a) => Math.round((last(a) / prev(a) - 1) * 1000) / 10;
+    const tiles = [
+      { lab: '접수', num: fmt(last(K.intake)), unit: '건', series: K.intake,
+        cmp: [['', '전주 ' + fmt(prev(K.intake)) + '건 대비 '], ['up', '+' + pctChg(K.intake) + '%']] },
+      { lab: '미처리', num: fmt(last(K.open)), unit: '건', series: K.open,
+        cmp: [['', '전주 ' + fmt(prev(K.open)) + '건 대비 '], ['bad', '+' + pctChg(K.open) + '%']] },
+      { lab: '첫 응답 중앙값', num: hm(medianMin).replace(/분$/, ''), unit: '분', series: K.medianMin,
+        cmp: [['', '전주 ' + hm(prev(K.medianMin)) + ' 대비 '], ['bad', (medianMin >= prev(K.medianMin) ? '+' : '') + (medianMin - prev(K.medianMin)) + '분']] },
+      { lab: '고객 만족도', num: last(K.csat).toFixed(2), unit: '/5점', series: K.csat,
+        cmp: [['', '전주 ' + prev(K.csat).toFixed(2) + '점 대비 '], ['bad', (last(K.csat) - prev(K.csat)).toFixed(2)]] },
+      { lab: '재문의율', num: one(last(K.recontact)), unit: '%', series: K.recontact,
+        cmp: [['', '전주 ' + one(prev(K.recontact)) + '% 대비 '], ['bad', '+' + one(last(K.recontact) - prev(K.recontact)) + '%p']] },
+    ];
+    const strip = document.getElementById('kpis');
+    tiles.forEach((t) => {
+      const box = document.createElement('div'); box.className = 'kpi';
+      const lab = document.createElement('div'); lab.className = 'lab'; lab.textContent = t.lab;
+      const val = document.createElement('div'); val.className = 'val'; val.textContent = t.num;
+      const u = document.createElement('small'); u.textContent = t.unit; val.appendChild(u);
+      const cmp = document.createElement('div'); cmp.className = 'cmp';
+      t.cmp.forEach(([cls, s]) => { const e = document.createElement('span'); if (cls) e.className = cls; e.textContent = s; cmp.appendChild(e); });
+      // 스파크: 8주 막대, 아래 기준 = 8주 최솟값의 85%
+      const sv = document.createElementNS(NS, 'svg'); sv.setAttribute('class', 'spark'); sv.setAttribute('viewBox', '0 0 64 28');
+      const lo = Math.min(...t.series) * 0.85, hi = Math.max(...t.series);
+      const n = t.series.length, bw = 64 / n;
+      t.series.forEach((v, i) => {
+        const h = Math.max(3, (v - lo) / (hi - lo) * 28);
+        const r = document.createElementNS(NS, 'rect');
+        r.setAttribute('x', (i * bw + 1).toFixed(1)); r.setAttribute('width', (bw - 2.5).toFixed(1));
+        r.setAttribute('y', (28 - h).toFixed(1)); r.setAttribute('height', h.toFixed(1)); r.setAttribute('rx', '1.5');
+        r.setAttribute('fill', i === n - 1 ? '#D0D6E0' : '#383B44');
+        sv.appendChild(r);
+      });
+      box.append(lab, val, sv, cmp); strip.appendChild(box);
+    });
+
+    // 칸 라벨
+    const breachPct = Math.round(breach / total * 1000) / 10;
+    const labels = {
+      hero: [['b', '첫 응답까지 걸린 시간'], ['', ' · 20분 구간별 문의 수, 목표 기한 넘김 ' + D.slaTargetPct + '% 이하']],
+      when: [['b', '접수 요일·시각별 기한 넘김'], ['', ' · 건']],
+      type: [['b', '문의 유형별 기한 넘김'], ['', ' · 건']],
+      channel: [['b', '접수 경로별 기한 준수율'], ['', ' · 최근 8주, 목표 ' + (100 - D.slaTargetPct) + '%']],
+    };
+    Object.entries(labels).forEach(([k, parts]) => {
+      const h = document.querySelector('[data-label="' + k + '"]');
+      parts.forEach(([tag, s]) => { const e = document.createElement(tag || 'span'); e.textContent = s; h.appendChild(e); });
+    });
+
+    // 조각별 데이터
+    const pieces = {
+      hero: ['histogram-threshold-tail', {
+        threshold: D.slaHours, thresholdText: '응답 기한 ' + D.slaHours + '시간', binUnit: '시간',
+        tailLabel: '기한 넘김', total, totalUnit: '건', sumText: '기한 넘긴 문의',
+        rows: fr.counts.map((v, i) => ({ from: i * binH, to: (i + 1) * binH, value: v })),
+      }],
+      when: ['heatmap-category-matrix', {
+        unit: '건', cols: D.when.days,
+        rows: D.when.bands.map((b, j) => ({ label: b, values: D.when.breach.map((r) => r[j]) })),
+      }],
+      type: ['treemap-flat', {
+        unit: '건', focus: 'max',
+        rows: D.types.map((t) => ({ label: t.label, value: t.breach })),
+      }],
+      channel: ['spark-table-metrics', {
+        span: '최근 8주', lastLabel: '12월 2주', focus: '1:1 게시판',
+        rows: D.channels.map((c) => ({
+          label: c.label, values: c.rate.concat(Math.round((1 - c.breach / c.intake) * 1000) / 10),
+          target: 100 - D.slaTargetPct, better: 'up', unit: '%', digits: 1,
+        })),
+      }],
+    };
+    if (Math.abs(breachPct - 11.2) > 0.05) console.error('기한 넘김 비율 확인 필요: ' + breachPct);
+
+    // ?static=1 은 조각에도 넘김. 주인공 칸만 발광 강조, 보조 칸은 강조를 회색 면으로 낮춤
+    const still = new URLSearchParams(location.search).get('static') === '1';
+    Object.entries(pieces).forEach(([slot, [slug, body]]) => {
+      const data = Object.assign({ tokens: D.tokens[slot === 'hero' ? 'hero' : 'support'] }, body);
+      const q = 'embed=1&bare=1&theme=glow' + (still ? '&static=1' : '');
+      document.querySelector('[data-piece="' + slot + '"]').src =
+        '../../pieces/' + slug + '/index.html?' + q + '#data=' + encodeURIComponent(JSON.stringify(data));
+    });
+
+    // 무대 1280x720을 창에 맞춰 비율 유지로 늘림
+    const stage = document.querySelector('.stage');
+    function fit() {
+      const s = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+      stage.style.transform = 'translate(-50%, -50%) scale(' + s + ')';
+    }
+    window.addEventListener('resize', fit);
+    fit();
+  })();
+</script>
+</body>
+</html>

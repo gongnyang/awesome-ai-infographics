@@ -1,0 +1,45 @@
+{
+  "slug": "two-compare",
+  "ko": "둘 나란히 비교",
+  "en": "Two-up compare",
+  "oneLiner": "같은 크기 두 칸을 가운데 구분선 양쪽에 두고 위에 라벨을 다는 전후, A 대 B 배치.",
+  "slots": [
+    {
+      "name": "title",
+      "role": "글",
+      "ratio": "1184:56"
+    },
+    {
+      "name": "label-a",
+      "role": "글",
+      "ratio": "568:36"
+    },
+    {
+      "name": "label-b",
+      "role": "글",
+      "ratio": "568:36"
+    },
+    {
+      "name": "side-a",
+      "role": "보조",
+      "ratio": "568:440"
+    },
+    {
+      "name": "side-b",
+      "role": "주인공",
+      "ratio": "568:440"
+    },
+    {
+      "name": "foot",
+      "role": "글",
+      "ratio": "1184:20"
+    }
+  ],
+  "useWhen": "같은 척도의 두 상태를 나란히 놓아 차이를 보일 때 고르고, 강조할 쪽을 오른쪽 주인공 칸에 둠.",
+  "avoid": "비교 대상이 셋 이상이거나 두 칸의 척도와 단위가 다르면 쓰지 않음.",
+  "fitsFamilies": [
+    "chart",
+    "infographic",
+    "scene"
+  ]
+}

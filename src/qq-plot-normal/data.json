@@ -1,0 +1,27 @@
+{
+  "kicker": "가상 웹 서비스 응답 시간 100건, 정규분포를 따르는지 확인",
+  "title": "응답 시간은 가운데가 정규분포를 따르고 느린 쪽 꼬리만 벗어남",
+  "titleEm": "느린 쪽 꼬리만 벗어남",
+  "note": "점 하나가 요청 한 건. 세로는 실제 값을 작은 순서로 놓은 것, 가로는 정규분포라면 그 순서에 올 위치(표준정규 분위). 점선은 1·3사분위를 지나는 기준선, 옅은 띠는 정규분포일 때 점이 들 95% 범위. 예시 데이터(지어낸 수치)",
+  "unit": "ms",
+  "xLabel": "정규분포라면 올 위치",
+  "xTag": "Theoretical quantile",
+  "yLabel": "실제 응답 시간",
+  "yTag": "Sample quantile",
+  "lineText": "정규분포라면 이 선 위",
+  "departLabel": "직선을 벗어난 점",
+  "maxText": "가장 느린 요청",
+  "expectText": "정규분포라면",
+  "rows": [
+    { "value": 320 }, { "value": 284 }, { "value": 295 }, { "value": 338 }, { "value": 281 }, { "value": 289 }, { "value": 301 }, { "value": 252 }, { "value": 300 }, { "value": 214 },
+    { "value": 317 }, { "value": 269 }, { "value": 277 }, { "value": 267 }, { "value": 308 }, { "value": 335 }, { "value": 346 }, { "value": 610 }, { "value": 316 }, { "value": 324 },
+    { "value": 282 }, { "value": 572 }, { "value": 321 }, { "value": 307 }, { "value": 253 }, { "value": 348 }, { "value": 310 }, { "value": 702 }, { "value": 244 }, { "value": 325 },
+    { "value": 294 }, { "value": 297 }, { "value": 321 }, { "value": 311 }, { "value": 340 }, { "value": 330 }, { "value": 285 }, { "value": 309 }, { "value": 283 }, { "value": 326 },
+    { "value": 348 }, { "value": 354 }, { "value": 229 }, { "value": 315 }, { "value": 264 }, { "value": 272 }, { "value": 268 }, { "value": 293 }, { "value": 339 }, { "value": 334 },
+    { "value": 285 }, { "value": 265 }, { "value": 285 }, { "value": 272 }, { "value": 284 }, { "value": 276 }, { "value": 339 }, { "value": 325 }, { "value": 241 }, { "value": 402 },
+    { "value": 272 }, { "value": 328 }, { "value": 503 }, { "value": 297 }, { "value": 297 }, { "value": 322 }, { "value": 431 }, { "value": 655 }, { "value": 468 }, { "value": 303 },
+    { "value": 317 }, { "value": 304 }, { "value": 302 }, { "value": 253 }, { "value": 204 }, { "value": 261 }, { "value": 296 }, { "value": 355 }, { "value": 768 }, { "value": 248 },
+    { "value": 311 }, { "value": 226 }, { "value": 329 }, { "value": 290 }, { "value": 244 }, { "value": 330 }, { "value": 240 }, { "value": 337 }, { "value": 275 }, { "value": 305 },
+    { "value": 317 }, { "value": 261 }, { "value": 312 }, { "value": 294 }, { "value": 356 }, { "value": 317 }, { "value": 281 }, { "value": 340 }, { "value": 541 }, { "value": 357 }
+  ]
+}

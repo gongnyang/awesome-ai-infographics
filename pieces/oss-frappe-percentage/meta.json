@@ -1,0 +1,36 @@
+{
+  "slug": "oss-frappe-percentage",
+  "family": "chart",
+  "kind": "비율 막대(한 줄)",
+  "ko": "Frappe 기본 퍼센트 막대",
+  "en": "Frappe Charts percentage bar",
+  "oneLiner": "한 줄 막대를 몫마다 나눠 칠한 Frappe Charts 기본 퍼센트 막대",
+  "answers": [
+    "구성"
+  ],
+  "expression": [
+    "라이브러리 기본 꼴",
+    "흑백",
+    "범례"
+  ],
+  "dataShape": "{kicker, title, note, type, labels: [문자열], values: [수]} 2-6몫",
+  "useWhen": "전체 하나를 몇 몫으로 나눈 비중을 한 줄로 보일 때",
+  "avoid": "몫이 일곱을 넘을 때, 여러 전체를 비교할 때",
+  "motion": "등장",
+  "origin": {
+    "type": "original",
+    "from": "Frappe Charts 기본 예제 꼴"
+  },
+  "license": "MIT",
+  "credits": [
+    {
+      "title": "Frappe Charts 2.3.0",
+      "url": "https://github.com/frappe/charts",
+      "license": "MIT"
+    }
+  ],
+  "track": "base",
+  "engine": "frappe",
+  "themes": [],
+  "motionRef": []
+}

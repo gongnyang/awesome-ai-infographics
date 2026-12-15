@@ -1,0 +1,33 @@
+{
+  "slug": "anatomy-value-cross-section",
+  "family": "infographic",
+  "kind": "value cross-section",
+  "ko": "값 분해 단면",
+  "en": "Two cost views of one sale",
+  "oneLiner": "같은 판매가에서 제작비만 뺀 값과 포장·출고비까지 차감한 잔액을 맞춰 봄",
+  "answers": [
+    "구성",
+    "비교"
+  ],
+  "expression": [
+    "금액 비례 단면",
+    "같은 축 정렬",
+    "잔액 분해"
+  ],
+  "dataShape": "{totalLabel,total:항목 합,unit,methods:[계산법 2개],parts:[{label,value}] 3–6개,splitAt:묶음 시작 인덱스,groupLabel,focus:강조 항목 인덱스,title,titleAccent,kicker,note}",
+  "useWhen": "한 묶음으로 보던 금액이 세부 원가와 잔액으로 갈라질 때",
+  "avoid": "두 계산이 서로 다른 판매가를 기준으로 할 때",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "question": "구성/비교",
+  "shape": "part-whole",
+  "focus_device": "계산법 차이가 나는 칸",
+  "track": "deck",
+  "themes": []
+}

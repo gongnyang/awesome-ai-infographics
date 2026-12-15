@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>운영비 판의 절반을 차지하는 인건비</title>
+<style>
+:root {
+  --bg:#FFFFFF; --ink:#0D0D0F; --accent:#FFD60A; --accent-2:#1F4FD8;
+  --muted:#59595d; --surface:color-mix(in srgb,var(--ink) 7%,var(--bg)); --line:1px;
+  --font:Pretendard,"Pretendard Variable","Noto Sans CJK KR",system-ui,sans-serif;
+}
+* { box-sizing:border-box }
+html, body { margin:0; height:100%; background:var(--bg); color:var(--ink); overflow:hidden }
+body { display:grid; place-items:center; font-family:var(--font) }
+.stage { width:min(100vw,177.77778vh); aspect-ratio:16/9 }
+[data-embed] .stage { width:100vw; height:100vh; aspect-ratio:auto }
+svg { display:block; width:100%; height:100%; overflow:hidden }
+text { font-family:var(--font); letter-spacing:-.035em; font-variant-numeric:lining-nums }
+</style>
+<script data-tokens-override>
+/* #data= 안의 tokens 객체({"--accent":"#..."})를 :root에 덮어씀. 조합·예시가 조각 색을 한 체계로 맞출 때 씀 */
+(function(){function apply(){try{var m=location.hash.match(/(?:^#|&)data=([^&]*)/);if(!m)return;var d=JSON.parse(decodeURIComponent(m[1]));var t=d&&d.tokens;if(!t||typeof t!=="object")return;var s=document.documentElement.style;Object.keys(t).forEach(function(k){if(/^--[a-z0-9-]+$/.test(k))s.setProperty(k,String(t[k]));});}catch(e){}}apply();addEventListener("hashchange",apply);})();
+</script>
+</head>
+<body>
+<main class="stage"><svg role="img" aria-labelledby="heading summary"><title id="heading"></title><desc id="summary"></desc><g id="art"></g></svg></main>
+<script type="application/json" id="data">
+{
+  "kicker": "재무  /  연간 운영비 구성",
+  "title": "운영비 판의 절반을 차지하는 인건비",
+  "note": "연간 운영비 100억 원 기준 · 면 넓이는 금액에 비례 · 가상 회사 예시 데이터",
+  "unit": "억 원",
+  "rows": [
+    { "label": "인건비", "value": 52 },
+    { "label": "임차료", "value": 12 },
+    { "label": "클라우드·IT", "value": 10 },
+    { "label": "마케팅", "value": 8 },
+    { "label": "외주 용역", "value": 7 },
+    { "label": "출장·교통", "value": 5 },
+    { "label": "교육", "value": 3 },
+    { "label": "기타", "value": 3 }
+  ]
+}
+</script>
+<script>
+(() => {
+  const root = document.documentElement;
+  const options = new URLSearchParams(location.search);
+  for (const key of ['embed','bare','static']) root.toggleAttribute('data-' + key, options.get(key) === '1');
+  const svg = document.querySelector('svg');
+  const art = document.querySelector('#art');
+  const defaults = JSON.parse(document.querySelector('#data').textContent);
+
+  function element(tag, attrs, container = art) {
+    const node = document.createElementNS(svg.namespaceURI, tag);
+    for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+    container.append(node);
+    return node;
+  }
+  function box(x, y, width, height, paint) {
+    return element('rect', {x, y, width:Math.max(0,width), height:Math.max(0,height), fill:paint});
+  }
+  function lettering(x, y, content, size, weight, paint, maxWidth) {
+    const node = element('text', {x, y, 'font-size':size, 'font-weight':weight, fill:paint});
+    node.textContent = content;
+    const measured = node.getComputedTextLength();
+    if (maxWidth && measured > maxWidth) node.setAttribute('font-size', size * maxWidth / measured);
+    return node;
+  }
+  function fitted(node) { return +node.getAttribute('font-size'); }
+
+  /* 정사각에 가까운 칸으로 나누는 트리맵(squarified). 면적은 입력 순서(큰 것부터)대로 채움 */
+  function worst(row, side) {
+    const sum = row.reduce((s, r) => s + r.area, 0);
+    const max = Math.max(...row.map(r => r.area));
+    const min = Math.min(...row.map(r => r.area));
+    return Math.max(side * side * max / (sum * sum), sum * sum / (side * side * min));
+  }
+  function squarify(items, x, y, w, h) {
+    const cells = [];
+    let rest = items.slice();
+    while (rest.length) {
+      const side = Math.min(w, h);
+      const row = [rest[0]];
+      let i = 1;
+      while (i < rest.length && worst([...row, rest[i]], side) <= worst(row, side)) { row.push(rest[i]); i += 1; }
+      rest = rest.slice(i);
+      const sum = row.reduce((s, r) => s + r.area, 0);
+      if (w >= h) {
+        const cw = sum / h;
+        let cy = y;
+        for (const r of row) { const rh = r.area / cw; cells.push({...r, x, y:cy, w:cw, h:rh}); cy += rh; }
+        x += cw; w -= cw;
+      } else {
+        const rh = sum / w;
+        let cx = x;
+        for (const r of row) { const rw = r.area / rh; cells.push({...r, x:cx, y, w:rw, h:rh}); cx += rw; }
+        y += rh; h -= rh;
+      }
+    }
+    return cells;
+  }
+
+  function draw() {
+    const data = {...defaults};
+    try {
+      const encoded = location.hash.match(/(?:^#|&)data=([^&]*)/);
+      if (encoded) Object.assign(data, JSON.parse(decodeURIComponent(encoded[1])));
+    } catch {}
+    const embed = root.hasAttribute('data-embed');
+    const bare = root.hasAttribute('data-bare');
+    const w = embed ? Math.min(1280, Math.max(640, innerWidth)) : 1280;
+    const h = embed ? innerHeight * w / innerWidth : 720;
+    const small = w < 900;
+    const inset = small ? 24 : 44;
+    const y0 = bare ? 0 : small ? 100 : 139;
+    const end = bare ? h : h - (small ? 38 : 45);
+    const minText = small ? 18 : 15;
+    svg.setAttribute('viewBox', [0, 0, w, h].join(' '));
+    art.replaceChildren();
+    document.title = document.querySelector('#heading').textContent = data.title;
+    if (!bare) {
+      lettering(inset, small ? 31 : 43, data.kicker, small ? 18 : 19, 650, 'var(--muted)', w - 2 * inset);
+      lettering(inset, small ? 79 : 105, data.title, small ? 35 : 53, 850, 'var(--ink)', w - 2 * inset);
+    }
+
+    const rows = [...data.rows].filter(r => r.value > 0).sort((a, b) => b.value - a.value);
+    const total = rows.reduce((s, r) => s + r.value, 0);
+    const area = w * (end - y0);
+    const items = rows.map((r, i) => ({...r, i, share:r.value / total, area:area * r.value / total}));
+    const cells = squarify(items, 0, y0, w, end - y0);
+    const gap = small ? 3 : 4;
+    const paints = ['var(--accent)', 'var(--accent-2)'];
+    const others = ['var(--ink)', 'color-mix(in srgb,var(--accent-2) 34%,var(--ink))'];
+
+    cells.forEach((c, n) => {
+      const x = c.x + (c.x > 0.5 ? gap / 2 : 0);
+      const y = c.y + (c.y > y0 + .5 ? gap / 2 : 0);
+      const cw = c.w - (c.x > 0.5 ? gap / 2 : 0) - (c.x + c.w < w - .5 ? gap / 2 : 0);
+      const ch = c.h - (c.y > y0 + .5 ? gap / 2 : 0) - (c.y + c.h < end - .5 ? gap / 2 : 0);
+      const fill = c.i < 2 ? paints[c.i] : others[c.i % 2];
+      const ink = c.i === 0 ? 'var(--ink)' : 'var(--bg)';
+      box(x, y, cw, ch, fill);
+
+      const pad = Math.max(10, Math.min(cw * .09, ch * .1, small ? 22 : 30));
+      const room = cw - 2 * pad;
+      const pct = Math.round(c.share * 100) + '%';
+      const amount = c.value.toLocaleString('ko-KR') + data.unit;
+
+      if (c.i === 0) {
+        /* 초점: 가장 큰 노랑 면. 이름과 금액은 왼쪽 위, 몫은 면 안을 채우는 큰 숫자 */
+        const nameSize = small ? 30 : 40;
+        lettering(x + pad, y + pad + nameSize * .82, c.label, nameSize, 850, ink, room);
+        lettering(x + pad, y + pad + nameSize * .82 + (small ? 30 : 40), amount, small ? 21 : 26, 600, ink, room);
+        const topRoom = pad + nameSize + (small ? 44 : 58);
+        const probe = lettering(0, -999, pct.replace('%', ''), 100, 900, ink);
+        const perEm = (probe.getComputedTextLength() + 100 * .44) / 100;
+        probe.remove();
+        const big = Math.min((ch - topRoom - pad) / .74, room / perEm);
+        const nx = x + pad - big * .04;
+        const num = lettering(nx, y + ch - pad * .9, pct.replace('%', ''), big, 900, ink);
+        lettering(nx + num.getComputedTextLength() + big * .03, y + ch - pad * .9, '%', big * .4, 850, ink);
+      } else {
+        const scale = Math.sqrt(cw * ch);
+        const nameSize = Math.max(minText, Math.min(small ? 24 : 30, scale * .13));
+        const name = lettering(x + pad, y + pad + nameSize * .8, c.label, nameSize, 800, ink, room);
+        if (fitted(name) < minText) name.setAttribute('font-size', minText);
+        const valueSize = Math.max(minText, nameSize * .72);
+        const pctSize = Math.max(small ? 22 : 26, Math.min(scale * .34, ch * .42, small ? 56 : 84));
+        const need = pad + nameSize + valueSize * 1.5 + pctSize * .85 + pad;
+        if (ch >= need) {
+          lettering(x + pad, y + pad + nameSize * .8 + valueSize * 1.35, amount, valueSize, 550, ink, room);
+          lettering(x + pad - pctSize * .03, y + ch - pad, pct, pctSize, 850, ink, room);
+        } else {
+          lettering(x + pad, y + pad + nameSize * .8 + valueSize * 1.35, amount + ' · ' + pct, valueSize, 650, ink, room);
+        }
+      }
+    });
+
+    if (!bare) lettering(inset, h - 14, data.note, small ? 18 : 15, 500, 'var(--muted)', w - 2 * inset);
+    document.querySelector('#summary').textContent = [...art.querySelectorAll('text')].map(el => el.textContent).join(' · ');
+  }
+  addEventListener('resize', draw);
+  addEventListener('hashchange', draw);
+  draw();
+})();
+</script>
+</body>
+</html>

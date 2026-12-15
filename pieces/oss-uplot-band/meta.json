@@ -1,0 +1,38 @@
+{
+  "slug": "oss-uplot-band",
+  "family": "chart",
+  "kind": "예측 띠(팬 차트)",
+  "ko": "uPlot 기본 띠 시계열",
+  "en": "uPlot time series with band",
+  "oneLiner": "가운데 선 둘레에 위아래 범위를 옅은 띠로 채운 uPlot 기본 띠 시계열",
+  "answers": [
+    "추이",
+    "분포"
+  ],
+  "expression": [
+    "라이브러리 기본 꼴",
+    "흑백",
+    "캔버스",
+    "범위 띠"
+  ],
+  "dataShape": "{kicker, title, note, type, names: [위, 아래, 가운데], cols: [[유닉스 초...], [위...], [아래...], [가운데...]]}",
+  "useWhen": "값의 흐름과 함께 날마다 흔들린 범위를 볼 때",
+  "avoid": "범위의 뜻(분위, 신뢰구간)을 주에 적을 수 없을 때",
+  "motion": "none",
+  "origin": {
+    "type": "original",
+    "from": "uPlot 기본 예제 꼴"
+  },
+  "license": "MIT",
+  "credits": [
+    {
+      "title": "uPlot 1.6.32",
+      "url": "https://github.com/leeoniya/uPlot",
+      "license": "MIT"
+    }
+  ],
+  "track": "base",
+  "engine": "uplot",
+  "themes": [],
+  "motionRef": []
+}

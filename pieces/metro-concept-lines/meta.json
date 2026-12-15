@@ -1,0 +1,40 @@
+{
+  "slug": "metro-concept-lines",
+  "family": "infographic",
+  "kind": "노선도",
+  "ko": "개념 노선도 환승역 하나",
+  "en": "Metro-style concept lines converging at 45 degrees on one interchange",
+  "oneLiner": "과정·개념 노선마다 제 높이의 가로 줄을 달리다 45도로만 꺾여 가장 많은 노선이 지나는 환승역 하나로 모였다 다시 갈라지는 노선도. 노선은 색 대신 굵기(값)와 무늬(실선·겹줄·끊은 줄·점줄)로 가르고, 환승역만 큰 원으로 세워 그 안에 모이는 노선 수를 넣음. 지금 역은 겹 원",
+  "question": [
+    "구조",
+    "흐름"
+  ],
+  "shape": "metro",
+  "answers": [
+    "흐름",
+    "연결"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "표식 안 숫자",
+    "선 굵기와 무늬"
+  ],
+  "dataShape": "{kicker, title, titleEm, note, unit, countUnit, current, focus, rows: [{label, value, stations}]} 노선 1-5개(6개부터 잘림), stations는 역 이름 순서 목록(노선마다 8개까지). value는 노선 굵기(예: 수업 시간, 선택), unit은 그 단위. 환승역 = focus로 준 역, 없으면 가장 많은 노선이 지나는 역. 강조 숫자 = 그 역을 지나는 노선 수, 단위 countUnit(기본 「개 노선」). current는 지금 역 이름(겹 원). 환승역을 지나지 않는 노선은 제 높이에서 곧게 감. 환승역 말고 두 노선이 함께 지나는 역은 노선마다 따로 그림",
+  "useWhen": "여러 과정·트랙·개념 흐름이 공통으로 거치는 한 지점이 결론일 때. 교재 목차·세션 지도, 덱 로드맵에서 지금 장 위치를 같이 보일 때",
+  "avoid": "환승역이 여럿이고 모두 중요하면 network-clusters, 줄기 두 개의 합류 한 번이면 retrieval-two-lanes-merge, 노선이 6개 이상이거나 노선당 역이 8개를 넘을 때",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ]
+}

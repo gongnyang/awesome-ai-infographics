@@ -1,0 +1,8 @@
+.ba-before { fill: var(--box-fill); stroke: var(--ink-ramp-3); stroke-width: 1.5px; }
+.ba-after { fill: var(--ink-ramp-2); }
+.ba-after.is-focus { fill: var(--ink-ramp-1); }
+.ba-zero { stroke: var(--ink-ramp-4); stroke-width: 1px; }
+.ba-arr-f { fill: var(--ink-ramp-1); }
+.ba-strong { fill: var(--ink); }
+.ba-dim { fill: var(--ink); opacity: .6; }
+.ba-chg { fill: var(--ink); opacity: .78; }

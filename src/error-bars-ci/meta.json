@@ -1,0 +1,20 @@
+{
+  "slug": "error-bars-ci",
+  "family": "chart",
+  "kind": "오차 막대(error bar)",
+  "ko": "신뢰구간 오차 막대",
+  "en": "Error bars with confidence intervals, the higher interval of one non-overlapping pair drawn as a stem carrying the mean difference",
+  "oneLiner": "집단마다 신뢰구간을 가는 캡슐로, 평균을 캡슐을 가로지르는 선과 흰 고리로 그림. 구간이 서로 겹치지 않는 쌍 하나를 골라 평균이 높은 쪽 구간만 강조 줄기로 칠하고, 줄기 위 끝에 붙은 받침 면 안에 두 평균의 차를 넣음. 낮은 쪽 구간 위 끝에서 그은 점선과 작은 글로 두 구간 사이 빈틈을 보이는 차트",
+  "question": ["비교", "분포"],
+  "shape": "intervals",
+  "answers": ["비교", "분포"],
+  "expression": ["한 곳 강조", "기준선", "표식 안 숫자", "직접 라벨"],
+  "dataShape": "{kicker, title, titleEm, note, unit, yLabel(세로 축 이름), pair(강조할 두 집단 이름 [a, b], 선택: 없으면 구간이 겹치지 않는 쌍 중 빈틈이 가장 큰 쌍, 그런 쌍이 없으면 평균 차가 가장 큰 쌍), diffLabel(숫자 위 이름, 기본 '평균 차'), gapText(빈틈 글 앞말, 기본 '빈틈'), nLabel(표본 앞말, 기본 'n'), rows: [{label, mean, lo, hi, n(선택)}] 2-8집단(9집단부터 잘림). lo·hi는 작은 쪽이 lo로 다시 맞춤, mean은 구간 안으로 맞춤}",
+  "useWhen": "집단 몇 개의 평균을 신뢰구간과 함께 놓고, 구간이 서로 떨어진 한 쌍이 결론일 때. 데이터 분석 강의의 추정·검정 단원, 분석 보고의 집단 비교 장",
+  "avoid": "효과 크기가 0을 걸치는지가 결론이면 ci-forest-rows, 분포 모양 전체가 결론이면 box-plot-groups·violin-groups, 집단이 9개 이상일 때",
+  "motion": "등장",
+  "motionRef": ["bar-grow"],
+  "origin": { "type": "original", "from": "" },
+  "license": "MIT",
+  "credits": []
+}

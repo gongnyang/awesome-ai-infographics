@@ -1,0 +1,58 @@
+{
+  "slug": "status-progress-risk",
+  "ko": "진척 현황과 가장 큰 위험",
+  "en": "Progress status and the top risk",
+  "oneLiner": "위 띠에 전체 과제 상태를 한 줄로 깔고, 가운데에 영역별 과제 점으로 가장 뒤처진 영역을 키운 뒤, 옆 두 칸에 차분하게 가라앉힌 계획 대비 누적과 위험 영역의 계획 대비 진척을 받치는 한 장.",
+  "says": "전체는 이만큼 왔고 계획과는 이만큼 벌어졌으며, 가장 큰 위험은 이 영역임.",
+  "layout": "dash-kpi-main-side",
+  "steps": [
+    {
+      "slot": "kpi-band",
+      "piece": "segmented-share-bar",
+      "role": "보조",
+      "note": "전체 과제를 상태별 몫 한 줄로 깔아 진척 수준을 먼저 세움. calm으로 강조 면을 중립색으로, tokens --num-align split과 --num-label-size 18로 이름이 띠 위 끝에 붙지 않게 함. 합계가 가운데 그림의 과제 수와 같아야 함."
+    },
+    {
+      "slot": "hero",
+      "piece": "unit-checklist-progress",
+      "role": "주인공",
+      "note": "과제 하나를 점 하나로 영역마다 쌓아 남은 점이 가장 많은 영역을 키움. 이 영역이 장의 위험."
+    },
+    {
+      "slot": "side-1",
+      "piece": "line-actual-vs-plan",
+      "role": "보조",
+      "note": "전체 누적을 계획선과 겹쳐 벌어진 양을 보임. calm으로 강조 면을 가라앉힘. 끝 값이 위 띠의 끝남과 같아야 함."
+    },
+    {
+      "slot": "side-2",
+      "piece": "gauge-arc-target",
+      "role": "보조",
+      "note": "위험 영역 하나의 진척을 이번 주 계획과 견줌. calm. 가운데 그림의 끝난 수/전체 수와 맞아야 함."
+    }
+  ],
+  "useWhen": "프로젝트 진행 보고에서 전체 진척을 한 번에 세우고, 그중 일정을 가장 위협하는 영역 하나를 같은 장에서 위험으로 짚을 때 고름.",
+  "avoid": "일정 막대가 결론이면 schedule-and-status를 쓰고, 위험이 여럿이고 무게가 같으면 위험 목록 장을 따로 둠.",
+  "slides": [
+    "status",
+    "risk"
+  ],
+  "routes": [
+    "project",
+    "exec-report"
+  ],
+  "theme": "fintech",
+  "alternates": {
+    "hero": [
+      "bar-progress-to-target",
+      "gantt-today-progress"
+    ],
+    "side-1": [
+      "sparkline-strip",
+      "bar-progress-to-target"
+    ],
+    "side-2": [
+      "bar-single-accent"
+    ]
+  }
+}

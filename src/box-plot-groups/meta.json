@@ -1,0 +1,20 @@
+{
+  "slug": "box-plot-groups",
+  "family": "chart",
+  "kind": "박스 플롯",
+  "ko": "그룹별 상자",
+  "en": "Box plots by group with the widest box accented",
+  "oneLiner": "그룹마다 최소·사분위·중앙값·최대를 가로 상자 줄로 그리고 사분위 폭이 가장 넓은 그룹의 줄만 두껍게 키워 상자를 강조 면으로 칠함. 중앙값 선 끝 쪽 상자 안에 중앙값을, 다른 그룹은 수염 끝에 중앙값을 붙이고 목표선을 세우는 상자 그림",
+  "question": ["분포", "비교"],
+  "shape": "sample",
+  "answers": ["분포", "비교"],
+  "expression": ["한 곳 강조", "기준선", "직접 라벨"],
+  "dataShape": "{kicker, title, titleEm, note, unit, focus: 그룹 이름|0부터 번호(없으면 사분위 폭이 가장 넓은 그룹), target(목표선 값, 선택), targetText(목표선 이름표, 없으면 '목표 n'), focusLabel(강조 숫자 위 이름, 기본 '중앙값'), rows: [{label, min, q1, median, q3, max}] 2-10그룹(11그룹부터 잘림). 다섯 값은 크기 순으로 다시 맞춤. 그린 순서는 rows 순서",
+  "useWhen": "같은 단위로 잰 그룹 3-10개의 퍼짐을 비교하고 한 그룹만 퍼짐이 크거나 치우친 것이 결론일 때",
+  "avoid": "분포의 봉우리 모양이 결론이면 violin-groups, 그룹이 하나면 histogram-threshold-tail, 표본이 아주 적어 사분위가 뜻이 없을 때",
+  "motion": "등장",
+  "motionRef": ["bar-grow"],
+  "origin": { "type": "original", "from": "" },
+  "license": "MIT",
+  "credits": []
+}

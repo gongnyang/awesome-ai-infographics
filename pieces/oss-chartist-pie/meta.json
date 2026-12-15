@@ -1,0 +1,37 @@
+{
+  "slug": "oss-chartist-pie",
+  "family": "chart",
+  "kind": "파이",
+  "ko": "Chartist 기본 파이",
+  "en": "Chartist basic pie",
+  "oneLiner": "몫마다 이름을 조각 안에 적은 Chartist 기본 파이 차트",
+  "answers": [
+    "구성"
+  ],
+  "expression": [
+    "라이브러리 기본 꼴",
+    "흑백",
+    "SVG",
+    "직접 라벨"
+  ],
+  "dataShape": "{kicker, title, note, type, labels: [문자열], values: [수]} 2-5몫, 8% 미만 몫은 이름 생략",
+  "useWhen": "몫 서너 개의 비중을 범례 없이 보일 때",
+  "avoid": "몫이 비슷하거나 다섯을 넘을 때",
+  "motion": "none",
+  "origin": {
+    "type": "original",
+    "from": "Chartist 기본 예제 꼴"
+  },
+  "license": "MIT",
+  "credits": [
+    {
+      "title": "Chartist 2.4.0",
+      "url": "https://github.com/chartist-js/chartist",
+      "license": "MIT OR WTFPL"
+    }
+  ],
+  "track": "base",
+  "engine": "chartist",
+  "themes": [],
+  "motionRef": []
+}

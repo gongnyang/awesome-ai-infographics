@@ -1,0 +1,100 @@
+{
+  "slug": "grid-four-equal",
+  "ko": "같은 크기 4칸 격자, 1칸 강조",
+  "en": "Four equal grid",
+  "oneLiner": "결론 제목 아래 같은 크기 2x2 칸에 칸마다 이름 + 한 줄 + 같은 조각·같은 눈금 그림을 두고, 결론이 가리키는 칸 1개만 흰 판을 깔고 강조색으로 남기며 나머지 3칸은 판 없이 차분 모드로 낮추는 비교 배치.",
+  "slots": [
+    {
+      "name": "title",
+      "role": "글",
+      "ratio": "1168:44",
+      "place": "맨 위",
+      "holds": "결론 문장 1줄, 강조 칸 이름 포함",
+      "pieces": []
+    },
+    {
+      "name": "cell-1",
+      "role": "주인공",
+      "ratio": "566:262",
+      "place": "왼쪽 위",
+      "holds": "이름 + 한 줄 + 같은 조각·같은 눈금 그림. 강조 칸이면 흰 판",
+      "pieces": [
+        "donut-one-slice",
+        "gauge-arc-target",
+        "waffle-percent",
+        "bar-single-accent",
+        "pie-few-parts"
+      ]
+    },
+    {
+      "name": "cell-2",
+      "role": "보조",
+      "ratio": "566:262",
+      "place": "오른쪽 위",
+      "holds": "이름 + 한 줄 + 같은 조각, 차분 모드",
+      "pieces": [
+        "donut-one-slice",
+        "gauge-arc-target",
+        "waffle-percent",
+        "bar-single-accent",
+        "pie-few-parts"
+      ]
+    },
+    {
+      "name": "cell-3",
+      "role": "보조",
+      "ratio": "566:262",
+      "place": "왼쪽 아래",
+      "holds": "이름 + 한 줄 + 같은 조각, 차분 모드",
+      "pieces": [
+        "donut-one-slice",
+        "gauge-arc-target",
+        "waffle-percent",
+        "bar-single-accent",
+        "pie-few-parts"
+      ]
+    },
+    {
+      "name": "cell-4",
+      "role": "보조",
+      "ratio": "566:262",
+      "place": "오른쪽 아래",
+      "holds": "이름 + 한 줄 + 같은 조각, 차분 모드",
+      "pieces": [
+        "donut-one-slice",
+        "gauge-arc-target",
+        "waffle-percent",
+        "bar-single-accent",
+        "pie-few-parts"
+      ]
+    },
+    {
+      "name": "foot",
+      "role": "글",
+      "ratio": "1168:20",
+      "place": "맨 아래",
+      "holds": "같은 전체·같은 눈금 근거와 출처 각주",
+      "pieces": []
+    }
+  ],
+  "useWhen": "같은 기준으로 잰 4개(사유, 부문, 사례)를 같은 조각·같은 눈금으로 나란히 보이고 그중 1칸이 결론일 때 고름. 강조 칸은 데이터의 focus 하나로 정하고 칸 순서는 바꾸지 않음.",
+  "avoid": "칸마다 다른 조각이나 다른 눈금을 써야 할 때, 칸이 3개면 three-compare, 2개면 two-compare. 5개 이상이거나 강조할 칸이 없으면 쓰지 않음.",
+  "fitsFamilies": [
+    "chart",
+    "infographic"
+  ],
+  "slides": [
+    "segment-compare",
+    "compare",
+    "breakdown"
+  ],
+  "routes": [
+    "lecture",
+    "proposal",
+    "analysis"
+  ],
+  "example": {
+    "theme": "fintech",
+    "data": "가상 구독 서비스 3분기 해지 사유 4묶음, 같은 전체 9.5만 명 대비 몫"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "slug": "folder-tree-indent",
+  "family": "diagram",
+  "kind": "조직도·폴더 구조도",
+  "ko": "들여쓴 폴더 나무",
+  "en": "Indented folder tree with the heaviest folder row enlarged into the focus",
+  "oneLiner": "폴더를 위에서 아래로 깊이만큼 들여써 꺾인 안내선으로 잇고, 끝 폴더는 줄 끝 막대(길이 = 파일 수), 위 단 폴더는 줄 끝에 아래 합계를 둔 폴더 나무. 파일이 몰린 폴더 줄 하나를 넓힌 강조 면으로 만들어 이름·비중과 큰 파일 수를 넣고, 뿌리에서 그 폴더까지 안내선·아이콘·이름만 강조색으로 이음",
+  "question": "위계",
+  "shape": "tree",
+  "answers": ["위계"],
+  "expression": ["한 곳 강조", "직접 라벨", "표식 안 숫자"],
+  "dataShape": "{kicker, title, titleEm, note, unit(기본 개), sub(강조 숫자 위 근거 글, 없으면 「전체 n개 가운데 n%」), focus, rows: [{label, parent, files}]} 1-40행, 깊이 5단까지. 첫 부모 없는 행이 뿌리, parent는 부모 행의 label, 이름이 같은 행은 처음 것만. files는 그 폴더에 바로 든 파일 수(위 단 폴더는 아래 합계를 더해 보임). focus는 끝 폴더 이름|끝 폴더 순서 번호|max, 없으면 파일이 가장 많은 끝 폴더. 줄이 글자 하한보다 낮아지면 강조 경로 밖 갈래부터 접어 이름 뒤에 (하위 폴더 수)를 붙이고, 그래도 넘치면 끝 줄부터 빼고 「외 n개」",
+  "useWhen": "폴더·분류 구조에서 깊이와 경로가 결론이고, 파일·항목이 한 폴더에 몰린 것을 보일 때",
+  "avoid": "사람 사이 보고 관계면 org-chart, 부분 합의 크기 비교가 결론이면 treemap-flat, 값이 잎에 있고 목표 대비가 결론이면 tree-dendrogram, 40줄을 넘을 때",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": { "type": "original", "from": "" },
+  "license": "MIT",
+  "credits": []
+}

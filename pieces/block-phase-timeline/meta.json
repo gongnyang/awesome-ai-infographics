@@ -1,0 +1,33 @@
+{
+  "slug": "block-phase-timeline",
+  "id": "P132",
+  "ko": "분기 폭 단계 블록",
+  "en": "Phase blocks on a month-scaled timeline",
+  "kind": "타임라인(구간 막대)",
+  "answers": [
+    "일정"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "직접 라벨"
+  ],
+  "shape": "intervals",
+  "domain": "project",
+  "focus_device": "지금 단계 노랑 블록",
+  "dataShape": "{title,kicker,note,startMonth,current,remainWeeks,phases:[{label,months}] 3~5개} · 개월 수 정수, current는 0부터 센 지금 단계 순번",
+  "oneLiner": "단계 블록 폭을 기간에 맞춰 이어 붙이고 지금 단계를 노랑으로 세워 마감까지 남은 주를 블록 안에 보인다.",
+  "useWhen": "3~5단계 달력 일정에서 지금 어느 단계이고 마감까지 얼마 남았는지 한 장에 보일 때",
+  "avoid": "단계가 6개를 넘거나 단계끼리 기간이 겹치면 간트형 조각을 쓴다",
+  "track": "block",
+  "family": "chart",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "question": "일정",
+  "themes": []
+}

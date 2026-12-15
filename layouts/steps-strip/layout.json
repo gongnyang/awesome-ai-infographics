@@ -1,0 +1,50 @@
+{
+  "slug": "steps-strip",
+  "ko": "단계 띠",
+  "en": "Steps strip",
+  "oneLiner": "가로로 이어지는 단계 칸 중 짚을 단계 하나를 넓히고 아래에 과정 요약 1줄을 두는 배치.",
+  "slots": [
+    {
+      "name": "title",
+      "role": "글",
+      "ratio": "1184:56"
+    },
+    {
+      "name": "step-1",
+      "role": "보조",
+      "ratio": "247:412"
+    },
+    {
+      "name": "step-2",
+      "role": "주인공",
+      "ratio": "371:412"
+    },
+    {
+      "name": "step-3",
+      "role": "보조",
+      "ratio": "247:412"
+    },
+    {
+      "name": "step-4",
+      "role": "보조",
+      "ratio": "247:412"
+    },
+    {
+      "name": "summary",
+      "role": "글",
+      "ratio": "1184:64"
+    },
+    {
+      "name": "foot",
+      "role": "글",
+      "ratio": "1184:20"
+    }
+  ],
+  "useWhen": "과정을 순서대로 보이면서 그중 한 단계를 짚어 설명할 때 고르고, 단계 수는 3-5칸으로 열과 칸을 함께 더하고 뺌.",
+  "avoid": "단계 사이에 갈림길이나 되돌림이 있으면 쓰지 않고 흐름 도해 1개를 full-bleed-one에 넣음.",
+  "fitsFamilies": [
+    "infographic",
+    "motion",
+    "scene"
+  ]
+}

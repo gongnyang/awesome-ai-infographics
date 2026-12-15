@@ -1,0 +1,36 @@
+{
+  "slug": "oss-bookings-proof",
+  "ko": "월간 수주와 계약 구성",
+  "en": "Bookings and contract mix",
+  "oneLiner": "6월 수주액과 전월 대비 증감을 표시한다. 같은 달의 수주액을 신규 계약과 갱신 계약으로 나눈다.",
+  "says": "6월 수주액 50억 원 중 30억 원은 갱신 계약이다",
+  "layout": "big-number-with-proof",
+  "steps": [
+    {
+      "slot": "number",
+      "piece": "kpi-card-hero",
+      "role": "주인공",
+      "note": "6월 수주액과 전월 대비 증감을 표시한다."
+    },
+    {
+      "slot": "proof",
+      "piece": "oss-echarts-bar-horizontal",
+      "role": "보조",
+      "note": "같은 달의 수주액을 신규 계약과 갱신 계약으로 나눈다."
+    }
+  ],
+  "useWhen": "당월 수주액과 계약 유형별 기여도를 함께 볼 때.",
+  "avoid": "계약 유형별 금액 합이 당월 수주액과 다를 때.",
+  "slides": [
+    "kpi-trend",
+    "kpi-row",
+    "breakdown",
+    "proof"
+  ],
+  "routes": [
+    "chart-report",
+    "exec-report",
+    "dashboard",
+    "proposal"
+  ]
+}

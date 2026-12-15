@@ -1,0 +1,126 @@
+{
+  "slug": "chart-report",
+  "ko": "기본 차트 보고서",
+  "reader": "운영 지표의 변화와 분포를 검토하는 분석 담당자",
+  "themes": [
+    "c-news",
+    "b-fintech"
+  ],
+  "slides": [
+    {
+      "slide": "kpi-trend",
+      "ko": "지표 띠와 추이",
+      "recipes": [
+        "oss-bookings-proof",
+        "oss-monthly-visits",
+        "kpi-then-trend",
+        "kpi-strip-main-trend"
+      ],
+      "layouts": [],
+      "pieces": [
+        "kpi-card-hero",
+        "kpi-strip-status",
+        "spark-table-metrics",
+        "sparkline-strip",
+        "table-period-summary",
+        "oss-echarts-line"
+      ],
+      "examples": []
+    },
+    {
+      "slide": "breakdown",
+      "ko": "구성 분해",
+      "recipes": [
+        "oss-bookings-proof",
+        "oss-monthly-visits",
+        "flow-of-volume",
+        "breakdown-share-then-shift"
+      ],
+      "layouts": [],
+      "pieces": [
+        "oss-echarts-donut",
+        "block-share-carveout",
+        "composition-shift-two",
+        "block-treemap-slabs",
+        "donut-one-slice",
+        "oss-echarts-bar-stacked"
+      ],
+      "examples": []
+    },
+    {
+      "slide": "distribution",
+      "ko": "분포",
+      "recipes": [
+        "oss-service-time",
+        "distribution-with-threshold"
+      ],
+      "layouts": [],
+      "pieces": [
+        "oss-plot-box",
+        "oss-plot-histogram",
+        "box-plot-groups",
+        "ecdf-cumulative",
+        "histogram-threshold-tail",
+        "violin-groups"
+      ],
+      "examples": []
+    },
+    {
+      "slide": "relation",
+      "ko": "관계",
+      "recipes": [
+        "oss-outreach-response",
+        "relation-scatter-outliers"
+      ],
+      "layouts": [],
+      "pieces": [
+        "anscombe-same-stats",
+        "bubble-three-measures",
+        "connected-scatter-path",
+        "embedding-space-map",
+        "hexbin-density",
+        "oss-plot-regression"
+      ],
+      "examples": []
+    },
+    {
+      "slide": "flow",
+      "ko": "흐름",
+      "recipes": [
+        "oss-visit-conversion",
+        "flow-of-volume"
+      ],
+      "layouts": [],
+      "pieces": [
+        "chord-exchange",
+        "oss-echarts-sankey",
+        "oss-d3-chord",
+        "sankey-two-column-shift",
+        "block-funnel-slabs",
+        "unit-people-funnel"
+      ],
+      "examples": []
+    },
+    {
+      "slide": "finding",
+      "ko": "발견 한 가지",
+      "recipes": [
+        "oss-member-return",
+        "rank-and-why",
+        "where-it-leaks",
+        "finding-number-evidence"
+      ],
+      "layouts": [],
+      "pieces": [
+        "bar-progress-to-target",
+        "bar-reference-average",
+        "bar-overlap-prior-period",
+        "bar-ranked-top-n",
+        "block-rank-podium",
+        "oss-echarts-bar"
+      ],
+      "examples": []
+    }
+  ],
+  "examples": []
+}

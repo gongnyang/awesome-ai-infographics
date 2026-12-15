@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>솔길배움 연례 행사 2026 기조 발표</title>
+<style>
+  /* 블록 포스터 조각(track = block)과 같은 바탕·글꼴·색. 조각은 테마를 받지 않으므로 예시가 조각 값에 맞춤 */
+  :root {
+    --bg: #FFFFFF;
+    --ink: #0D0D0F;
+    --accent: #FFD60A;
+    --accent-2: #1F4FD8;
+    --muted: #59595d;
+    --gutter: #E4E4E8;
+    --font: Pretendard, "Pretendard Variable", "Noto Sans CJK KR", system-ui, sans-serif;
+    --inset: 44px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scrollbar-width: none; background: var(--gutter); }
+  html::-webkit-scrollbar { display: none; }
+  body { font-family: var(--font); color: var(--ink); -webkit-font-smoothing: antialiased; word-break: keep-all; }
+
+  /* 덱: 1280x720 장이 세로로 이어짐. 창 폭에 맞춰 zoom */
+  .deck { width: 1280px; }
+  .slide {
+    position: relative; width: 1280px; height: 720px; overflow: hidden;
+    background: var(--bg);
+    display: grid;
+    /* 판 1벌: 조각 판은 왼쪽 끝까지 닿고, 오른쪽 글 칸은 제목과 같은 오른쪽 끝선 */
+    grid-template-columns: 900px 32px minmax(0, 1fr) var(--inset);
+    grid-template-rows: 139px minmax(0, 1fr) 45px;
+    grid-template-areas:
+      "head head head head"
+      "art  .    aside ."
+      "foot foot foot foot";
+  }
+  .slide + .slide { margin-top: 24px; }
+
+  /* 제목 자리: 조각 원본의 머리와 같은 값(kicker 19px 기준선 43, 제목 53px 기준선 105) */
+  .head { grid-area: head; position: relative; }
+  .kicker {
+    position: absolute; left: var(--inset); right: var(--inset); top: 25px;
+    font-size: 19px; font-weight: 650; line-height: 24px; color: var(--muted); letter-spacing: -0.02em; white-space: nowrap;
+  }
+  .title {
+    position: absolute; left: var(--inset); right: var(--inset); top: 62px;
+    font-size: 53px; font-weight: 850; line-height: 60px; letter-spacing: -0.035em; white-space: nowrap;
+  }
+
+  /* 그림 자리 */
+  .art { grid-area: art; min-height: 0; }
+  .art iframe { display: block; width: 100%; height: 100%; border: 0; }
+
+  /* 근거 글 자리: 첫 줄은 위, 나머지는 판 바닥선에 붙임 */
+  .aside { grid-area: aside; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; }
+  .lead { text-wrap: balance; white-space: pre-line; font-size: 30px; font-weight: 800; line-height: 1.28; letter-spacing: -0.035em; }
+  .facts { display: flex; flex-direction: column; gap: 14px; }
+  .facts p { text-wrap: balance; font-size: 21px; font-weight: 550; line-height: 1.38; letter-spacing: -0.025em; }
+
+  /* 각주 자리와 쪽 표기 */
+  .foot {
+    grid-area: foot; display: flex; align-items: center; justify-content: space-between; gap: 32px;
+    padding: 0 var(--inset); font-size: 15px; font-weight: 500; color: var(--muted); letter-spacing: -0.02em; white-space: nowrap;
+  }
+  .foot .note { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .foot .page { flex: none; font-variant-numeric: tabular-nums; }
+  .foot .page b { color: var(--ink); font-weight: 750; }
+</style>
+</head>
+<body>
+<main class="deck" id="deck" data-example="deck-keynote"></main>
+
+<!-- 데이터는 이 블록 한 곳. 장마다 조각 1개(#data=로 넘김)와 근거 글. 숫자 맞춤은 아래 스크립트가 확인함 -->
+<script type="application/json" id="data">
+{
+  "event": "솔길배움 연례 행사 2026",
+  "source": "가상 교육 회사 솔길배움 예시 데이터",
+  "facts": {
+    "starts2025": 54000, "done2025": 16740,
+    "starts2026": 62000, "done2026": 38440,
+    "goal2026": 40000, "decemberDue": 2900,
+    "coachLearners": 37740, "coachDone": 26796, "coaches": 250
+  },
+  "slides": [
+    {
+      "type": "cover",
+      "kicker": "솔길배움 연례 행사 2026  /  기조 발표",
+      "title": "끝까지 듣는 수강생이 가장 많았던 한 해",
+      "piece": "block-cover-number",
+      "data": { "label": "올해 수료생", "period": "2026년 1-11월", "value": 3.8, "unit": "만 명" },
+      "lead": "20분 강의와 실습 코치로 바꾼 한 해",
+      "facts": ["2026년 12월 18일 기조 발표", "온라인 실무 교육 4개 분야"],
+      "note": "수료생은 과정 마지막 과제까지 낸 수강생"
+    },
+    {
+      "type": "one-number",
+      "kicker": "올해 결과  /  연간 수료 목표 대비, 명",
+      "title": "한 달을 남기고 연간 수료 목표에 거의 닿음",
+      "piece": "block-target-fill",
+      "data": { "unit": "명", "target": { "label": "연간 수료 목표", "value": 40000 }, "actual": { "label": "수료", "value": 38440 }, "remainLabel": "목표까지 남은 인원" },
+      "lead": "12월 수료 예정 2,900명",
+      "facts": ["예정대로 끝나면 목표를 1,340명 넘김", "작년 같은 기간 수료 16,740명"],
+      "note": "11월 30일 기준 · 노랑 면의 폭은 목표 대비 수료 비율"
+    },
+    {
+      "type": "before-after",
+      "kicker": "올해 결과  /  완주율, %",
+      "title": "완주율이 1년 만에 두 배로 오름",
+      "piece": "block-before-after-halves",
+      "data": { "unit": "%", "before": { "label": "2025년", "caption": "완주율", "value": 31 }, "after": { "label": "2026년", "caption": "완주율", "value": 62 } },
+      "lead": "수강 시작은 15% 증가\n수료생은 2.3배",
+      "facts": ["작년 54,000명 중 16,740명 수료", "올해 62,000명 중 38,440명 수료"],
+      "note": "완주율 = 수료생 ÷ 수강 시작 인원 · 두 해 모두 1-11월"
+    },
+    {
+      "type": "big-statement-proof",
+      "kicker": "올해 결과  /  완주율 상승 요인별 기여, %p",
+      "title": "완주율을 가장 많이 올린 것은 20분 강의",
+      "piece": "block-bars-bleed",
+      "data": { "unit": "%p", "rows": [ { "label": "20분 단위 강의", "value": 17 }, { "label": "실습 코치 배정", "value": 11 }, { "label": "주간 학습 알림", "value": 3 } ] },
+      "lead": "올해 바꾼 세 가지가 완주율을 31%p 끌어올림",
+      "facts": ["모든 강의를 20분 안쪽으로 다시 찍음", "실습 코치는 5월부터 배정"],
+      "note": "요인별 몫은 과정 단위 비교로 나눈 추정치 · 막대 길이는 기여 크기에 비례"
+    },
+    {
+      "type": "one-number",
+      "kicker": "실습 코치  /  코치 과정 수강생 비율, 명",
+      "title": "수강생 열 명 중 여섯이 실습 코치와 공부함",
+      "piece": "block-share-carveout",
+      "data": { "unit": "명", "whole": { "label": "올해 수강생", "value": 62000, "sub": "2026년 1-11월" }, "part": { "label": "실습 코치 과정", "value": 37740 }, "restLabel": "코치 없는 과정" },
+      "lead": "실습 코치 250명",
+      "facts": ["코치 1명이 수강생 약 150명을 맡음", "과제마다 이틀 안에 코치 답변"],
+      "note": "노랑 면의 넓이는 전체 수강생 대비 코치 과정 수강생 비율"
+    },
+    {
+      "type": "before-after",
+      "kicker": "실습 코치  /  실습 과제 제출, 건",
+      "title": "실습 코치 도입 뒤 과제 제출이 크게 늘어남",
+      "piece": "block-period-shift",
+      "data": { "unit": "건", "valueLabel": "주평균", "before": { "label": "도입 전 1-4월", "value": 2100 }, "after": { "label": "도입 뒤 6-11월", "value": 3360 }, "event": { "label": "실습 코치 도입", "sub": "5월, 비교에서 뺌" } },
+      "lead": "같은 기간 수강생은 8% 늘어남",
+      "facts": ["제출 증가 폭이 수강생 증가 폭의 7배를 넘음", "실습 과제는 과정마다 주 1개"],
+      "note": "주평균 제출 건수 · 도입 달인 5월은 비교에서 뺌 · 두 블록 높이는 0부터 같은 비율"
+    },
+    {
+      "type": "big-statement-proof",
+      "kicker": "2027년 계획  /  분야별 완주율, %",
+      "title": "내년에는 모든 과정에 실습 코치를 붙임",
+      "piece": "block-grouped-poster",
+      "data": { "unit": "%", "series": ["코치 없는 과정", "코치 붙은 과정"], "categories": [
+        { "label": "데이터 분석", "values": [44.2, 73.4] },
+        { "label": "디자인", "values": [51.6, 68.9] },
+        { "label": "코딩", "values": [40.8, 75.3] },
+        { "label": "마케팅", "values": [55.1, 66.2] }
+      ] },
+      "lead": "네 분야 모두 코치 과정의 완주율이 높음",
+      "facts": ["전체 평균 71% 대 48%", "2027년 1분기부터 남은 과정에 코치 배정"],
+      "note": "2026년 1-11월 완주율 · 열 높이는 완주율에 비례, 차이가 가장 큰 분야는 폭을 넓힘"
+    }
+  ]
+}
+</script>
+<script>
+  (() => {
+    const D = JSON.parse(document.getElementById('data').textContent);
+    const F = D.facts;
+    const pct = (a, b) => Math.round(a / b * 100);
+
+    // 숫자 맞춤: 장끼리 같은 사실이 같은 값인지 확인
+    const S = Object.fromEntries(D.slides.map((s) => [s.piece, s.data]));
+    const checks = [
+      ['표지 수료생(만 명)', S['block-cover-number'].value, Math.round(F.done2026 / 1000) / 10],
+      ['목표 대비 실적', S['block-target-fill'].actual.value, F.done2026],
+      ['목표', S['block-target-fill'].target.value, F.goal2026],
+      ['12월 예정 초과분 1,340', F.decemberDue - (F.goal2026 - F.done2026), 1340],
+      ['2025 완주율', S['block-before-after-halves'].before.value, pct(F.done2025, F.starts2025)],
+      ['2026 완주율', S['block-before-after-halves'].after.value, pct(F.done2026, F.starts2026)],
+      ['수강 시작 증가 15%', pct(F.starts2026 - F.starts2025, F.starts2025), 15],
+      ['수료생 2.3배', Math.round(F.done2026 / F.done2025 * 10) / 10, 2.3],
+      ['요인 합 = 완주율 차', S['block-bars-bleed'].rows.reduce((s, r) => s + r.value, 0),
+        pct(F.done2026, F.starts2026) - pct(F.done2025, F.starts2025)],
+      ['전체 수강생', S['block-share-carveout'].whole.value, F.starts2026],
+      ['코치 과정 수강생', S['block-share-carveout'].part.value, F.coachLearners],
+      ['코치 1명당 약 150명', Math.round(F.coachLearners / F.coaches / 10) * 10, 150],
+      ['코치 과정 완주율 71%', pct(F.coachDone, F.coachLearners), 71],
+      ['코치 없는 과정 완주율 48%', pct(F.done2026 - F.coachDone, F.starts2026 - F.coachLearners), 48],
+      ['과제 제출 증가 60%', pct(S['block-period-shift'].after.value - S['block-period-shift'].before.value, S['block-period-shift'].before.value), 60],
+    ];
+    checks.forEach(([label, got, want]) => { if (got !== want) console.error('데이터 불일치: ' + label + ' ' + got + ' != ' + want); });
+
+    const deck = document.getElementById('deck');
+    const total = D.slides.length;
+
+    function el(tag, cls, text) {
+      const node = document.createElement(tag);
+      if (cls) node.className = cls;
+      if (text != null) node.textContent = text;
+      return node;
+    }
+
+    D.slides.forEach((s, i) => {
+      const sec = el('section', 'slide');
+      sec.dataset.slide = s.type;
+      sec.setAttribute('aria-label', (i + 1) + '쪽 ' + s.title);
+
+      const head = el('header', 'head');
+      head.append(el('p', 'kicker', s.kicker), el('h1', 'title', s.title));
+
+      const art = el('div', 'art');
+      const frame = document.createElement('iframe');
+      frame.title = s.title;
+      const q = 'embed=1&bare=1&static=1'; // 움직임은 끄고 끝 상태로 보임
+      frame.src = '../../pieces/' + s.piece + '/index.html?' + q + '#data=' + encodeURIComponent(JSON.stringify(s.data));
+      art.append(frame);
+
+      const aside = el('aside', 'aside');
+      const facts = el('div', 'facts');
+      s.facts.forEach((t) => facts.append(el('p', null, t)));
+      aside.append(el('p', 'lead', s.lead), facts);
+
+      const foot = el('footer', 'foot');
+      const page = el('span', 'page', D.event + '   ');
+      page.append(el('b', null, String(i + 1)), document.createTextNode(' / ' + total));
+      foot.append(el('span', 'note', s.note + ' · ' + D.source), page);
+
+      sec.append(head, art, aside, foot);
+      deck.append(sec);
+    });
+
+    // 제목이 한 줄을 넘으면 글자 크기를 줄여 한 줄에 맞춤
+    function fitTitles() {
+      document.querySelectorAll('.title').forEach((t) => {
+        t.style.fontSize = '';
+        const room = t.clientWidth;
+        if (t.scrollWidth > room) t.style.fontSize = (53 * room / t.scrollWidth) + 'px';
+      });
+    }
+    function fit() { deck.style.zoom = String(window.innerWidth / 1280); }
+    window.addEventListener('resize', fit);
+    fit();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitTitles); else fitTitles();
+  })();
+</script>
+</body>
+</html>

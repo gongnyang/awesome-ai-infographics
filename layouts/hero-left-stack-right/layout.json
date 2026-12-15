@@ -1,0 +1,39 @@
+{
+  "slug": "hero-left-stack-right",
+  "ko": "왼쪽 주인공, 오른쪽 글과 보조",
+  "en": "Hero left, note over support right",
+  "oneLiner": "왼쪽 큰 조각이 주인공이고 오른쪽 칸을 위아래로 나눠 위에 정의·요지 1문장, 아래에 그것을 받치는 작은 조각을 두는 배치.",
+  "slots": [
+    {
+      "name": "title",
+      "role": "글",
+      "ratio": "1184:56"
+    },
+    {
+      "name": "hero",
+      "role": "주인공",
+      "ratio": "700:500"
+    },
+    {
+      "name": "note",
+      "role": "글",
+      "ratio": "460:150"
+    },
+    {
+      "name": "support",
+      "role": "보조",
+      "ratio": "460:326"
+    },
+    {
+      "name": "foot",
+      "role": "글",
+      "ratio": "1184:20"
+    }
+  ],
+  "useWhen": "구조 하나를 크게 보이면서 그 구조의 정의 한 문장과 그것이 놓인 자리나 다음 순서를 옆에서 같이 짚을 때 고름.",
+  "avoid": "옆 조각이 주인공만큼 중요하거나 오른쪽 글이 두 문장을 넘으면 쓰지 않음.",
+  "fitsFamilies": [
+    "chart",
+    "infographic"
+  ]
+}

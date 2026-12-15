@@ -1,0 +1,20 @@
+{
+  "slug": "radar-two-profiles",
+  "family": "chart",
+  "kind": "레이더",
+  "ko": "두 대상 지표 윤곽",
+  "en": "Two-profile radar with the focus outline dented on one axis",
+  "oneLiner": "두 대상의 역량 점수를 레이더 윤곽 두 개로 겹치고, 강조 대상의 가장 낮은 축을 오른쪽으로 돌려 크게 들어간 꼭짓점 바로 안쪽 면에 그 값을 넣는 레이더",
+  "question": "비교",
+  "shape": "category-series",
+  "answers": ["비교"],
+  "expression": ["채움과 윤곽", "직접 라벨", "한 곳 강조"],
+  "dataShape": "{kicker, title, titleEm, note, unit, max, focus, series: [강조 대상, 비교 대상], rows: [{label: 축 이름, values: [series 순서대로 수]}]} 축 3-8개(5-8 권장), 계열 1-2. 음수·빈 값은 0. max 없으면 100(값이 넘으면 최댓값). focus는 series 이름, 없으면 첫 계열. 강조 대상의 가장 낮은 축이 오른쪽에 섬",
+  "useWhen": "두 대상(사람, 제품, 팀)의 여러 지표 윤곽을 겹쳐 한 대상이 한 축에서 크게 들어간 것이 결론일 때",
+  "avoid": "대상이 3개 이상(compare-numbers-board), 축이 9개 이상, 축끼리 단위가 달라 한 눈금으로 못 잴 때",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": { "type": "original", "from": "" },
+  "license": "MIT",
+  "credits": []
+}

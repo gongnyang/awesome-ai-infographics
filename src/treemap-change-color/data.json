@@ -1,0 +1,26 @@
+{
+  "kicker": "가상 유통사 상품군 16개, 올해 매출과 전년 대비 증감",
+  "title": "매출 상위 다섯 상품군 가운데 가공식품만 두 자릿수로 줄어듦",
+  "titleEm": "가공식품만 두 자릿수로 줄어듦",
+  "note": "칸 넓이는 올해 매출(억 원), 칸 색은 전년 대비 증감: 줄어든 상품군은 강조색, 많이 줄수록 진함. 예시 데이터(지어낸 수치)",
+  "unit": "억 원",
+  "focus": "가공식품",
+  "rows": [
+    { "label": "신선식품", "value": 1820, "change": 4.2 },
+    { "label": "가공식품", "value": 1540, "change": -16.8 },
+    { "label": "생활용품", "value": 1210, "change": 6.5 },
+    { "label": "음료", "value": 980, "change": 3.1 },
+    { "label": "주류", "value": 860, "change": -2.4 },
+    { "label": "냉동식품", "value": 790, "change": 11.8 },
+    { "label": "과자·간식", "value": 720, "change": 1.6 },
+    { "label": "건강식품", "value": 610, "change": 18.4 },
+    { "label": "반려동물용품", "value": 540, "change": 24.7 },
+    { "label": "화장품", "value": 480, "change": -5.3 },
+    { "label": "유아용품", "value": 410, "change": -9.1 },
+    { "label": "주방용품", "value": 360, "change": 2.2 },
+    { "label": "의류", "value": 320, "change": -12.6 },
+    { "label": "문구", "value": 210, "change": -3.8 },
+    { "label": "가전 소모품", "value": 180, "change": 5.0 },
+    { "label": "꽃·원예", "value": 120, "change": 8.9 }
+  ]
+}

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>세 기기 전시</title>
+<style>
+:root{--bg:#faf9f6;--ink:#111111;--muted:#6B6B6B;--accent:#111111;--accent-2:#111111;--surface:color-mix(in srgb,var(--bg) 94%,var(--ink));--line:2;--font:"Pretendard","Pretendard Variable",system-ui,sans-serif;--pale:color-mix(in srgb,var(--ink) 17%,var(--bg));--mid:color-mix(in srgb,var(--ink) 35%,var(--bg));--paper:#fff}
+*{box-sizing:border-box}html,body{height:100%;margin:0;background:var(--bg);color:var(--ink);font-family:var(--font)}body{display:grid;place-items:center}.stage{position:relative}svg{width:100%;height:100%;display:block}text{letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+</style>
+<script data-tokens-override>
+/* #data= 안의 tokens 객체({"--accent":"#..."})를 :root에 덮어씀. 조합·예시가 조각 색을 한 체계로 맞출 때 씀 */
+(function(){function apply(){try{var m=location.hash.match(/(?:^#|&)data=([^&]*)/);if(!m)return;var d=JSON.parse(decodeURIComponent(m[1]));var t=d&&d.tokens;if(!t||typeof t!=="object")return;var s=document.documentElement.style;Object.keys(t).forEach(function(k){if(/^--[a-z0-9-]+$/.test(k))s.setProperty(k,String(t[k]));});}catch(e){}}apply();addEventListener("hashchange",apply);})();
+</script>
+</head>
+<body>
+<main class="stage" data-screen><svg role="img"></svg></main>
+<script type="application/json" id="data">
+{
+  "kicker": "해안 답사  /  기록 매체",
+  "title": "같은 해안을 담은 지도와 책, 현장 수첩",
+  "titleAccent": "지도와 책, 현장 수첩",
+  "note": "가상의 모래곶 답사 자료 · 표지와 지도는 벡터 삽화",
+  "devices": [
+    {
+      "label": "웹 지도",
+      "headline": "모래곶 해안선"
+    },
+    {
+      "label": "답사 도감",
+      "headline": "물때의",
+      "subtitle": "풍경"
+    },
+    {
+      "label": "현장 수첩",
+      "headline": "썰물 기록"
+    }
+  ]
+}
+</script>
+<script>
+(() => {
+'use strict';
+const root=document.documentElement, stage=document.querySelector('.stage'), svg=stage.querySelector('svg');
+const query=new URLSearchParams(location.search);
+for(const flag of ['static','embed','bare']) root.toggleAttribute('data-'+flag,query.get(flag)==='1');
+const initial=JSON.parse(document.querySelector('#data').textContent);
+const ink='var(--ink)', muted='var(--muted)', surface='var(--surface)', pale='var(--pale)', mid='var(--mid)', bg='var(--bg)', white='var(--paper)', accent='url(#highlight)';
+function element(tag,attrs,container=svg){
+  const node=document.createElementNS('http://www.w3.org/2000/svg',tag);
+  for(const [key,value] of Object.entries(attrs)) node.setAttribute(key,value);
+  container.append(node);
+  return node;
+}
+function label(x,y,value,size,weight=600,fill=ink,anchor='start',room=0){
+  const t=element('text',{x,y,fill,'font-size':size,'font-weight':weight,'text-anchor':anchor});
+  t.textContent=String(value ?? '');
+  const measured=t.getComputedTextLength();
+  if(room>0 && measured>room)t.setAttribute('transform',`translate(${x} 0) scale(${room/measured} 1) translate(${-x} 0)`);
+  return t;
+}
+function rect(x,y,width,height,fill,rx=0){return element('rect',{x,y,width,height,rx,fill})}
+function path(d,fill='none',stroke='none',width='var(--line)'){return element('path',{d,fill,stroke,'stroke-width':width,'stroke-linejoin':'round','stroke-linecap':'round'})}
+function circle(cx,cy,r,fill){return element('circle',{cx,cy,r,fill})}
+function render(){
+  let data=initial;
+  try{const m=location.hash.match(/(?:^#|&)data=([^&]*)/);if(m)data={...initial,...JSON.parse(decodeURIComponent(m[1]))}}catch{}
+  const embed=root.hasAttribute('data-embed'), bare=root.hasAttribute('data-bare');
+  const W=embed?Math.max(640,Math.min(1280,innerWidth)):1280;
+  const scale=embed?innerWidth/W:Math.min(innerWidth/W,innerHeight/720);
+  const H=embed?innerHeight/scale:720, small=W<900;
+  stage.style.width=W*scale+'px';stage.style.height=H*scale+'px';
+  svg.replaceChildren();svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('aria-label',data.title);
+  const defs=element('defs',{}), gradient=element('linearGradient',{id:'highlight',x1:0,y1:1,x2:1,y2:0,gradientUnits:'objectBoundingBox'},defs);
+  for(const [offset,color] of [['0%','var(--accent)'],['48%','var(--accent)'],['100%','var(--accent-2)']])element('stop',{offset,'stop-color':color},gradient);
+  const M=small?22:52;
+  if(!bare){
+    label(M,small?24:50,data.kicker,small?18:16,680,muted);
+    const fs=small?30:51;
+    const heading=label(M,small?65:117,'',fs,780);
+    const split=data.titleAccent && data.title.endsWith(data.titleAccent)?data.title.length-data.titleAccent.length:data.title.length;
+    element('tspan',{fill:muted,'xml:space':'preserve'},heading).textContent=data.title.slice(0,split);
+    element('tspan',{fill:ink},heading).textContent=data.title.slice(split);
+    if(heading.getComputedTextLength()>W-2*M){heading.setAttribute('textLength',W-2*M);heading.setAttribute('lengthAdjust','spacingAndGlyphs')}
+    label(M,H-16,data.note,small?18:14,500,muted,'start',W-2*M);
+  }
+  const topY=bare?0:(small?80:142), bottomY=bare?H:H-46;
+  const available=bottomY-topY, unit=Math.min((W-2*M)/1080,available/430);
+  const centerY=topY+available*.48;
+  const art=element('g',{transform:`translate(${W/2-540*unit} ${centerY-208*unit}) scale(${unit})`});
+  function shape(tag,attrs){return element(tag,attrs,art)}
+  function box(x,y,width,height,fill,rx=0){shape('rect',{x,y,width,height,rx,fill})}
+  function curve(d,fill,stroke='none',sw=1){return shape('path',{d,fill,stroke,'stroke-width':sw,'stroke-linejoin':'round'})}
+  function words(x,y,value,size,fill,weight=650){
+    shape('text',{x,y,fill,'font-size':size,'font-weight':weight}).textContent=value;
+  }
+  const [map,book,phone]=data.devices;
+  // The pale depth bands share the coastline across all three editions.
+  function coast(x,y,w,h,inverse){
+    const panel=shape('svg',{x,y,width:w,height:h,viewBox:'0 0 300 180',preserveAspectRatio:'none',overflow:'hidden'});
+    if(!inverse)element('rect',{width:300,height:180,fill:pale},panel);
+    for(let i=0;i<6;i++){
+      const dx=44-i*17;
+      element('path',{d:`M${dx-80} -8 H${dx+205} C${dx+258} 40 ${dx+45} 47 ${dx+110} 92 S${dx+245} 147 ${dx+106} 202 H${dx-80}Z`,
+        fill:inverse?'none':(i===5?bg:[mid,pale,surface,pale,surface][i]),stroke:inverse?white:mid,'stroke-width':inverse?2:1.1,
+        opacity:inverse?.70:1},panel);
+    }
+    if(!inverse){
+      element('path',{d:'M36 157 Q57 129 54 110 T89 74 Q110 67 117 39 T150 19',fill:'none',stroke:ink,'stroke-width':3,'stroke-dasharray':'5 4'},panel);
+      for(const [cx,cy] of [[36,157],[89,74],[150,19]]){
+        element('circle',{cx,cy,r:5,fill:bg,stroke:ink,'stroke-width':3},panel);
+      }
+    }
+  }
+  box(8,91,440,254,ink,13);box(18,102,420,231,bg,6);
+  words(37,133,map.headline,24,ink);coast(18,145,420,187,false);
+  curve('M8 345 H448 L471 356 Q468 365 454 365 H4 Q-5 365 -7 356Z',mid);
+  curve('M170 345 H283 L277 352 H175Z',muted);
+  // Book block, turned leaves, and cloth spine.
+  curve('M504 52 L741 38 L753 331 L510 354Z',pale);
+  curve('M483 37 L723 17 L743 329 L503 351Z',ink);
+  curve('M483 34 L716 14 L736 322 L503 344Z',accent).setAttribute('data-f1','');
+  curve('M483 34 L498 33 L518 342 L503 344Z',ink);
+  words(522,110,book.headline,46,white,770);words(525,165,book.subtitle,52,white,790);
+  coast(532,194,181,104,true);
+  box(828,68,169,283,ink,23);box(836,76,153,267,bg,17);
+  box(881,82,65,9,ink,5);words(850,128,phone.headline,25,ink);
+  coast(846,144,133,147,false);box(851,307,86,5,muted,2);box(851,319,57,5,pale,2);
+  const labelsY=Math.min(bottomY-12,centerY+183*unit+Math.min(34,available*.09));
+  [227,616,912].forEach((x,i)=>label(W/2+(x-540)*unit,labelsY,data.devices[i].label,small?23:28,720,ink,'middle'));
+}
+render();
+addEventListener('resize',render);addEventListener('hashchange',render);document.fonts.ready.then(render);
+})();
+</script>
+</body>
+</html>
+

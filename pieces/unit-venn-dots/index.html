@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>이메일과 앱 알림을 모두 구독한 고객은 다섯 명 중 한 명</title>
+<style>
+:root{--bg:#F1F2F4;--ink:#121316;--muted:#5F636C;--accent:#EE3F22;--accent-2:#2448F5;--surface:color-mix(in srgb,var(--ink) 18%,var(--bg));--line:2px;--font:"Pretendard","Pretendard Variable","Noto Sans CJK KR",system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;display:grid;place-items:center;height:100dvh;background:var(--bg);font-family:var(--font)}
+.stage{width:min(100vw,177.77778dvh);aspect-ratio:16/9} [data-embed] .stage{width:100vw;height:100dvh;aspect-ratio:auto}
+svg{display:block;width:100%;height:100%;font-family:var(--font);letter-spacing:-.04em}
+@media(prefers-reduced-motion:no-preference){html:not([data-static]) .arrive{animation:appear .34s both;animation-delay:var(--delay)}}
+@keyframes appear{from{opacity:0}to{opacity:1}}
+</style>
+<script data-tokens-override>
+/* #data= 안의 tokens 객체({"--accent":"#..."})를 :root에 덮어씀. 조합·예시가 조각 색을 한 체계로 맞출 때 씀 */
+(function(){function apply(){try{var m=location.hash.match(/(?:^#|&)data=([^&]*)/);if(!m)return;var d=JSON.parse(decodeURIComponent(m[1]));var t=d&&d.tokens;if(!t||typeof t!=="object")return;var s=document.documentElement.style;Object.keys(t).forEach(function(k){if(/^--[a-z0-9-]+$/.test(k))s.setProperty(k,String(t[k]));});}catch(e){}}apply();addEventListener("hashchange",apply);})();
+</script>
+</head><body><main class="stage"><svg role="img"></svg></main>
+<script type="application/json" id="data">
+{
+  "kicker": "마케팅   /   알림 채널 구독 겹침",
+  "title": "이메일과 앱 알림을 모두 구독한 고객은 다섯 명 중 한 명",
+  "note": "가상 고객 150명 · 채널별 수신 동의 기준",
+  "key": "점 하나 = 1명",
+  "unit": "명",
+  "sets": [
+    {"label": "이메일", "only": 48},
+    {"label": "앱 알림", "only": 31}
+  ],
+  "both": 30,
+  "bothLabel": "둘 다 구독",
+  "neither": 41,
+  "neitherLabel": "둘 다 안 받음"
+}
+</script>
+<script>
+(() => {
+  const root = document.documentElement;
+  const query = new URLSearchParams(location.search);
+  for (const key of ['embed','bare','static']) root.toggleAttribute('data-'+key, query.get(key)==='1');
+  const svg = document.querySelector('svg');
+  const defaults = JSON.parse(document.querySelector('#data').textContent);
+  const ink='var(--ink)', muted='var(--muted)', accent='var(--accent)', bg='var(--bg)';
+  const field='color-mix(in srgb,var(--surface) 58%,var(--bg))';
+  const tint='color-mix(in srgb,var(--accent) 15%,var(--bg))';
+  const person='color-mix(in srgb,var(--ink) 46%,var(--bg))';
+  function element(tag,attrs,container=svg){
+    const node=document.createElementNS('http://www.w3.org/2000/svg',tag);
+    for(const [key,value] of Object.entries(attrs)) node.setAttribute(key,value);
+    container.append(node);
+    return node;
+  }
+  function label(x,y,value,size,weight=600,color=ink,anchor='start',maxWidth=Infinity){
+    const node=element('text',{x,y,'font-size':size,'font-weight':weight,fill:color,'text-anchor':anchor});
+    node.textContent=value;
+    if(node.getComputedTextLength()>maxWidth){
+      node.setAttribute('textLength',maxWidth);
+      node.setAttribute('lengthAdjust','spacingAndGlyphs');
+    }
+    return node;
+  }
+  function measure(value,size,weight){
+    const node=label(0,-999,value,size,weight);
+    const width=node.getComputedTextLength();
+    node.remove();
+    return width;
+  }
+  const count=value=>Math.max(0,Math.round(Number(value)||0));
+  function draw(){
+    let d=defaults;
+    try { const encoded=location.hash.match(/(?:^#|&)data=([^&]*)/);
+      if(encoded) d={...defaults,...JSON.parse(decodeURIComponent(encoded[1]))};
+    } catch {}
+    const embed=root.hasAttribute('data-embed'), bare=root.hasAttribute('data-bare');
+    const w=embed?Math.min(1280,Math.max(innerWidth,640)):1280;
+    const h=embed?innerHeight*w/innerWidth:720;
+    const narrow=w<900, pad=narrow?26:56;
+    const yStart=bare?pad:(narrow?94:146), bottom=h-(bare?pad:narrow?44:68);
+    const height=bottom-yStart, width=w-2*pad;
+    svg.replaceChildren(); svg.setAttribute('viewBox',[0,0,w,h].join(' '));
+    svg.setAttribute('aria-label',d.title);
+    document.title=d.title;
+    if(!bare){
+      label(pad,narrow?28:44,d.kicker,narrow?18:16,650,muted,'start',width);
+      label(pad,narrow?72:110,d.title,narrow?32:50,850,ink,'start',width);
+      label(pad,h-(narrow?12:21),d.note,narrow?18:14,500,muted,'start',width);
+    }
+
+    const [setA,setB]=d.sets;
+    const onlyA=count(setA.only), onlyB=count(setB.only), both=count(d.both), neither=count(d.neither);
+    const total=onlyA+onlyB+both+neither;
+    const textSize=narrow?18:20;
+    const ratio=Math.sqrt(Math.max(1,onlyB+both)/Math.max(1,onlyA+both));
+    const overlap=.54;
+    const span=1+overlap*(1+ratio)+ratio;
+    const topEdge=yStart+(bare?0:30), cy=topEdge+(bottom-topEdge)/2;
+    const neitherTitle=d.neitherLabel, neitherCount=neither+d.unit;
+    const neitherLabelWidth=Math.max(measure(neitherTitle,textSize,800),measure(neitherCount,textSize,700));
+    const gap=narrow?22:44;
+
+    // 점 간격을 줄여 가며 모든 무리와 겹친 영역 숫자가 들어가는 가장 큰 배치를 찾음
+    let plan=null;
+    for(let pitch=narrow?30:36;pitch>=6;pitch*=.96){
+      const neitherRows=Math.max(2,Math.floor((bottom-topEdge)*.42/pitch));
+      const neitherCols=Math.max(1,Math.ceil(neither/neitherRows));
+      const neitherWidth=neither?Math.max(neitherCols*pitch+pitch/2,neitherLabelWidth):0;
+      const radiusA=Math.min(((bottom-topEdge)/2-4)/Math.max(1,ratio),(width-neitherWidth-(neither?gap:0))/span);
+      const radiusB=radiusA*ratio;
+      const centersGap=overlap*(radiusA+radiusB);
+      const groupWidth=radiusA+centersGap+radiusB+(neither?gap+neitherWidth:0);
+      const ax=pad+(width-groupWidth)/2+radiusA, bx=ax+centersGap;
+      const A={x:ax,y:cy,r:radiusA}, B={x:bx,y:cy,r:radiusB};
+      const margin=pitch*.62;
+      const inside=(p,c)=>Math.hypot(p.x-c.x,p.y-c.y)<=c.r-margin;
+      const outside=(p,c)=>Math.hypot(p.x-c.x,p.y-c.y)>=c.r+margin;
+      const reach=(c,y)=>Math.abs(y-c.y)<c.r?Math.sqrt(c.r*c.r-(y-c.y)**2):0;
+      // 이름표 자리: 각 원의 홀로 영역 위쪽
+      const labelY=cy-Math.min(radiusA,radiusB)*.5;
+      const labelLeftX=((A.x-reach(A,labelY))+(B.x-reach(B,labelY)))/2;
+      const labelRightX=((A.x+reach(A,labelY))+(B.x+reach(B,labelY)))/2;
+      const labelFloor=labelY+textSize*1.35+pitch*.45;
+      const points={a:[],b:[],both:[]};
+      for(let row=-Math.ceil(Math.max(radiusA,radiusB)/(pitch*.866));row<=Math.ceil(Math.max(radiusA,radiusB)/(pitch*.866));row++){
+        const y=cy+row*pitch*.866;
+        for(let x=ax-radiusA+(row&1?pitch/2:0);x<=bx+radiusB;x+=pitch){
+          const p={x,y};
+          if(inside(p,A)&&inside(p,B)) points.both.push(p);
+          else if(inside(p,A)&&outside(p,B)&&y>labelFloor) points.a.push(p);
+          else if(inside(p,B)&&outside(p,A)&&y>labelFloor) points.b.push(p);
+        }
+      }
+      if(points.a.length<onlyA||points.b.length<onlyB||points.both.length<both) continue;
+      const pick=(list,anchor,n)=>list.map(p=>({...p,gap:Math.hypot(p.x-anchor.x,(p.y-anchor.y)*1.15)})).sort((m,n2)=>m.gap-n2.gap||m.y-n2.y||m.x-n2.x).slice(0,n);
+      const inter=(radiusA*radiusA-radiusB*radiusB+centersGap*centersGap)/(2*centersGap);
+      const lensX=ax+inter, lensHalf=Math.sqrt(Math.max(0,radiusA*radiusA-inter*inter));
+      const lensWidthAt=y=>(A.x+reach(A,y))-(B.x-reach(B,y));
+      const lensDots=pick(points.both,{x:(A.x+radiusA+B.x-radiusB)/2,y:cy-lensHalf*.3},both);
+      const lensBottom=lensDots.length?Math.max(...lensDots.map(p=>p.y))+pitch*.5:cy-lensHalf*.3;
+      // 겹친 영역 숫자: 점 무리 바로 아래, 겹친 영역 안에 들어가는 가장 큰 크기
+      const digits=String(both);
+      let size=Math.min(narrow?64:92,radiusA*.42), fits=false;
+      for(;size>=(narrow?28:34);size-=2){
+        const unitSize=Math.max(textSize,size*.4);
+        const numberWidth=measure(digits,size,900)+measure(d.unit,unitSize,850)+4;
+        const base=lensBottom+pitch*.3+size*.76;
+        const captionBase=base+textSize*1.4;
+        if(lensWidthAt(base-size*.72)-12>=numberWidth&&lensWidthAt(base)-12>=numberWidth
+          &&lensWidthAt(captionBase)-10>=measure(d.bothLabel,textSize,800)&&captionBase<cy+lensHalf-6){fits=true;break}
+      }
+      if(!fits) continue;
+      const aAnchor={x:((A.x-reach(A,cy))+(B.x-reach(B,cy)))/2,y:(labelFloor+cy+radiusA*.85)/2};
+      const bAnchor={x:((A.x+reach(A,cy))+(B.x+reach(B,cy)))/2,y:(labelFloor+cy+radiusB*.85)/2};
+      plan={pitch,A,B,lensX,lensHalf,inter,lensDots,lensBottom,size,
+        aDots:pick(points.a,aAnchor,onlyA),bDots:pick(points.b,bAnchor,onlyB),
+        labelY,labelLeftX,labelRightX,neitherRows,neitherCols,neitherWidth,neitherX:bx+radiusB+gap};
+      break;
+    }
+    if(!plan) return;
+    const {pitch,A,B,lensHalf}=plan;
+    const dot=pitch*.37;
+
+    element('circle',{cx:A.x,cy:A.y,r:A.r,fill:field});
+    element('circle',{cx:B.x,cy:B.y,r:B.r,fill:field});
+    const lensTop=cy-lensHalf, lensFoot=cy+lensHalf, lensX=plan.lensX;
+    element('path',{d:`M${lensX} ${lensTop}A${B.r} ${B.r} 0 0 0 ${lensX} ${lensFoot}A${A.r} ${A.r} 0 0 0 ${lensX} ${lensTop}Z`,fill:tint});
+
+    const place=(list,fill,lag)=>list.forEach((p,index)=>{
+      const node=element('circle',{cx:p.x,cy:p.y,r:dot,fill});
+      node.classList.add('arrive'); node.style.setProperty('--delay',(lag+index*.006)+'s');
+    });
+    place(plan.aDots,person,.05); place(plan.bDots,person,.05); place(plan.lensDots,accent,.45);
+
+    label(plan.labelLeftX,plan.labelY,setA.label+'만',textSize+2,850,ink,'middle');
+    label(plan.labelLeftX,plan.labelY+textSize*1.3,onlyA+d.unit,textSize,700,muted,'middle');
+    label(plan.labelRightX,plan.labelY,setB.label+'만',textSize+2,850,ink,'middle');
+    label(plan.labelRightX,plan.labelY+textSize*1.3,onlyB+d.unit,textSize,700,muted,'middle');
+
+    // 겹친 영역: 점 무리 아래 큰 숫자 + 작은 단위, 그 아래 이름
+    const unitSize=Math.max(textSize,plan.size*.4);
+    const digitsWidth=measure(String(both),plan.size,900), unitWidth=measure(d.unit,unitSize,850);
+    const numberLeft=(A.x+A.r+B.x-B.r)/2-(digitsWidth+4+unitWidth)/2;
+    const base=plan.lensBottom+pitch*.3+plan.size*.76;
+    label(numberLeft,base,String(both),plan.size,900,accent,'start');
+    label(numberLeft+digitsWidth+4,base,d.unit,unitSize,850,accent,'start');
+    label((A.x+A.r+B.x-B.r)/2,base+textSize*1.4,d.bothLabel,textSize,800,ink,'middle');
+
+    if(neither){
+      const blockHeight=plan.neitherRows*pitch*.866;
+      const startY=cy-blockHeight/2+textSize*1.6;
+      label(plan.neitherX,startY-textSize*2.9,neitherTitle,textSize,800,muted,'start');
+      label(plan.neitherX,startY-textSize*1.5,neitherCount,textSize,700,muted,'start');
+      for(let index=0;index<neither;index++){
+        const row=index%plan.neitherRows, col=Math.floor(index/plan.neitherRows);
+        const node=element('circle',{cx:plan.neitherX+dot+col*pitch+(row&1?pitch/2:0),cy:startY+row*pitch*.866,r:dot-1.2,fill:'none',stroke:person,'stroke-width':narrow?1.6:2});
+        node.classList.add('arrive'); node.style.setProperty('--delay',(.2+index*.004)+'s');
+      }
+    }
+    if(!narrow||!bare) label(w-pad,yStart+(bare?16:narrow?12:16),d.key+'   /   '+total+d.unit,narrow?18:18,600,muted,'end');
+  }
+  draw();
+  addEventListener('resize',draw); addEventListener('hashchange',draw);
+})();
+</script></body></html>

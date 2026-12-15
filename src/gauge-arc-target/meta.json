@@ -1,0 +1,31 @@
+{
+  "slug": "gauge-arc-target",
+  "family": "chart",
+  "kind": "게이지",
+  "question": "단일 수치,편차",
+  "shape": "single",
+  "ko": "반원 호 채움 + 목표 눈금",
+  "en": "Semicircle gauge with the fill stopping short of a target tick",
+  "oneLiner": "가는 반원 트랙에 값까지 찬 호만 조금 두꺼운 강조 선으로 긋고, 값에서 목표까지 남은 틈은 점선 호, 목표 자리에는 호를 가로지르는 눈금과 목표값을 둔 바늘 없는 게이지. 값은 호 안쪽 가운데에 크게, 위에 이름과 목표까지 남은 차이",
+  "answers": [
+    "단일 수치",
+    "편차"
+  ],
+  "expression": [
+    "목표선",
+    "큰 숫자",
+    "카운트업",
+    "표식 안 숫자"
+  ],
+  "dataShape": "{kicker, title, titleEm, note, unit(기본 %), min(기본 0), max(기본 100), value, target, label, sub, targetLabel, digits}. 값 1개. target이 없으면 눈금과 틈을 그리지 않음. sub 기본은 '목표까지 n%p 남음'(넘으면 '목표보다 n 높음'). 범위를 넘는 값은 끝에서 멈춤",
+  "useWhen": "값 하나가 목표에 얼마나 다가갔는지, 특히 목표 바로 앞에서 멈췄다는 것이 결론일 때",
+  "avoid": "값 여러 개를 나란히 견줄 때(radial-bar-goals, bullet-target-progress), 바늘로 위험 구간을 읽게 할 때, 정밀한 차이 비교",
+  "motion": "카운트업",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": []
+}

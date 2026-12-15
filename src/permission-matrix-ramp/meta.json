@@ -1,0 +1,20 @@
+{
+  "slug": "permission-matrix-ramp",
+  "family": "chart",
+  "kind": "권한 표(역할 × 자원)",
+  "ko": "역할 × 자원 권한 단계 표",
+  "en": "Role-by-resource permission matrix with a level ramp and one accented role",
+  "oneLiner": "역할별로 각 자원에 대한 권한을 표시한다. 권한이 높을수록 칸의 남색이 짙고 아래쪽 눈금이 많이 채워진다. 점선 테두리는 권한이 없음을 뜻한다. 강조한 역할의 행에서는 최고 권한에 해당하는 칸만 강조색으로 표시한다.",
+  "question": "관계",
+  "shape": "matrix",
+  "answers": ["관계", "개념 비교"],
+  "expression": ["한 곳 강조", "칸 안 값", "채움과 윤곽"],
+  "dataShape": "{kicker, title, titleEm, note, roleHead(역할 열 머리 글, 선택), levels: [단계 이름, 낮은 것부터 2-6개, 첫째는 없음 자리](기본 없음·조회·실행·관리), groups: [{name(묶음 이름), cols: [자원 이름]}](없으면 cols: [자원 이름]), accentRow(강조 역할: role 글 또는 0부터 센 번호), rows: [{role, cells: [단계 이름 또는 단계 번호, 열 순서대로]}]} 역할 1-8줄, 자원 1-8열. 모르는 단계 값은 「–」 점선 칸. 글은 칸 안 2줄까지 접고 넘치면 표 전체 글자를 화면 13px까지 줄이고, 그래도 넘치면 화면 11.5px에서 줄을 더 씀. 8줄·8열을 넘는 부분과 높이가 모자라 못 그린 줄은 표 아래 「외 n개」로 알림",
+  "useWhen": "보안·거버넌스 장에서 「누가 무엇까지 할 수 있나」, 「권한 범위」를 역할 3-8개 × 자원 2-8개 표로 보이고 그중 한 역할의 범위가 결론일 때",
+  "avoid": "칸 값이 숫자 크기일 때(heatmap-category-matrix), 역할 분담을 R·A·C·I로 적을 때, 권한 단계가 순서 없는 종류일 때",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": { "type": "original", "from": "" },
+  "license": "MIT",
+  "credits": []
+}

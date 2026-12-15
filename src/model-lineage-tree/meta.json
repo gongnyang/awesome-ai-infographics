@@ -1,0 +1,31 @@
+{
+  "slug": "model-lineage-tree",
+  "family": "infographic",
+  "kind": "계보 나무(시간축)",
+  "ko": "출시 시점 위로 갈라지는 모델·제품 계보와 지금 쓰는 항목",
+  "en": "Lineage tree of model or product versions over a time axis, current pick as the focus",
+  "oneLiner": "가로 시간축 위에 계열마다 한 줄을 깔고, 부모에서 아이로 가는 남색 가지가 같은 계열이면 곧게 이어지고 다른 계열로 갈라지면 S자로 휘어 들어가는 계통수. 계열은 첫 항목부터 끝 항목까지 옅은 캡슐, 마디는 흰 고리와 남색 심, 가지 굵기·짙기는 항목 값(높을수록 굵고 짙음). 지금 쓰는 항목 하나는 출시 시점에 붙은 작은 강조 받침에 값과 뿌리 대비 차이를 넣고, 뿌리에서 그 항목까지 조상 사슬만 강조로 들어오는 그라디언트 선",
+  "question": "위계,추이",
+  "shape": "tree",
+  "answers": [
+    "위계",
+    "추이"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "직접 라벨",
+    "표식 안 숫자",
+    "굵기 = 양"
+  ],
+  "dataShape": "{kicker, title, titleEm, note, unit, focus, sub, rows: [{label, parent, t, group, value}]} 2-16행(17행부터 잘림). t는 출시 시점: 수(2024.5)나 글('2024-05', '2024.05', '2024'), 못 읽으면 그 행을 뺌. parent는 부모 행의 label(없으면 뿌리), 이름이 같은 행은 처음 것만. group은 계열 이름(없으면 조상 값), 계열은 첫 출시 순서로 위에서부터 6개까지. value는 가지 굵기와 강조 숫자(없으면 굵기 같음, 강조 숫자는 몇 대째인지). focus는 항목 이름|순서 번호|max(가장 늦은 출시)|min, 없으면 가장 늦게 나온 항목. sub: 강조 숫자 딸린 글(없으면 「뿌리보다 +n」). 마디 이름은 자기 계열 줄 안에 빈 곳이 없으면 빼고 툴팁에 남김",
+  "useWhen": "모델·제품·규격 버전이 어떤 계열에서 언제 갈라져 나왔는지 보이면서, 지금 쓰는(고른) 항목 하나의 뿌리와 값이 결론일 때(모델 고르기, 도입 배경, 제품 로드맵 회고)",
+  "avoid": "시점 없이 갈래 구조만이면 tree-dendrogram·mindmap-branches, 계열이 6개를 넘거나 항목이 16개를 넘을 때, 작업 줄기가 다시 합쳐지는 이력이면 git-branch-rails",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": []
+}

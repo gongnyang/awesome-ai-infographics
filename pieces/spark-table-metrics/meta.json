@@ -1,0 +1,37 @@
+{
+  "slug": "spark-table-metrics",
+  "family": "chart",
+  "kind": "지표 표(스파크 표)",
+  "ko": "지표 여럿 × 기간 표",
+  "en": "Metric table with sparklines and one off-target row",
+  "oneLiner": "지표별 추세와 목표선을 한 줄씩 비교하고 강조 지표의 마지막 값에만 색을 채운 표",
+  "answers": [
+    "단일 수치",
+    "추이"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "목표선",
+    "직접 라벨"
+  ],
+  "dataShape": "{kicker, title, titleEm, note, span, lastLabel, headers, digits, digitsFixed, focus, rows: [{label, values: [수], target, better: up|down, unit, digits}]} 1-10행. values는 기간 순서, 마지막 값이 끝 칸 값. 머리 글: headers [이름 열, 흐름 열, 끝 칸](선택, 빈 글이면 그 칸을 비움, 빠진 칸은 기본값 '지표'·span·lastLabel). digits: 모든 줄의 소수 자릿수(줄의 digits가 앞섬, 기본 1), digitsFixed: true면 자릿수를 채워 씀(12.0%). 행 높이에 따라 보조 수치를 표시하고, focus 없으면 목표를 벗어난 첫 줄",
+  "useWhen": "지표 4-10개의 기간 흐름을 한 표로 보이면서 목표를 벗어난 지표 하나가 결론일 때",
+  "avoid": "큰 숫자 3-5개만 보이면 될 때(kpi-strip-status), 지표 사이 크기를 서로 견줘야 할 때, 목표를 벗어난 지표가 여럿일 때",
+  "motion": "등장",
+  "motionRef": [
+    "line-draw"
+  ],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ]
+}

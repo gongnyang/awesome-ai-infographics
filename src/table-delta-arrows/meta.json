@@ -1,0 +1,18 @@
+{
+  "slug": "table-delta-arrows",
+  "family": "chart",
+  "kind": "증감 화살표 표",
+  "ko": "전기 · 당기 · 증감 표",
+  "en": "Period-over-period table with change arrows",
+  "oneLiner": "전기와 당기 값을 나란히 놓고 ▲와 ▼로 증감 방향을 표시한다. 숫자 왼쪽의 가는 선은 증감률의 크기를 나타내며, 실적이 가장 크게 나빠진 항목의 증감률을 큰 숫자로 표시한다.",
+  "answers": ["편차", "비교"],
+  "expression": ["한 곳 강조", "직접 라벨"],
+  "dataShape": "{kicker, title, titleEm, note, period: {prev, curr}(머리 글, 기본 전기·당기), unit, digits(소수 자릿수, 없으면 값이 모두 정수면 0·아니면 1, 자릿수는 채워 씀), headers: [이름 열, 이어지는 열](선택), cols: ['prev','curr','delta','pct'] 가운데 보일 열과 순서(선택, 2-4개), focus: 강조 줄 이름 또는 번호(없으면 가장 크게 나빠진 줄, 'none'이면 강조 없음), focusCol: 강조 칸 열(기본 pct), focusMode: cell(기본) | row, rows: [{label, prev, curr, better: up|down}] 1-12줄(받는 범위 4-12)}. 증감 = curr − prev, 증감률 = 증감 ÷ |prev| × 100(prev가 0이면 –). better down이면 늘어난 쪽이 둘째 색. 좁은 칸은 줄을 빼지 않고 글자·줄 높이를 줄임(화면 11.5px 하한). 12줄을 넘으면 앞 12줄과 「외 n개」",
+  "useWhen": "항목 4-12개의 두 기간 값을 견주며 어느 항목이 가장 크게 늘거나 줄었는지가 결론일 때. 실적 장, 대시보드 표 칸",
+  "avoid": "기간이 셋 이상이라 흐름이 결론일 때(spark-table-metrics), 예산 대비 실적·소계가 있을 때(table-financial-subtotals), 항목이 2-3개뿐일 때",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": { "type": "original", "from": "" },
+  "license": "MIT",
+  "credits": []
+}

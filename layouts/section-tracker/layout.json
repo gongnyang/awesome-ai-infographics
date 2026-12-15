@@ -1,0 +1,74 @@
+{
+  "slug": "section-tracker",
+  "ko": "구간 표지와 진행 띠",
+  "en": "Section tracker",
+  "oneLiner": "짙은 판 맨 위 전체 폭에 덱 진행 띠(지난 구간은 결론, 남은 구간은 질문)를 깔고 지금 구간 1칸만 밝히며, 아래 왼쪽에 구간 이름을 가장 크게, 그 아래 이 구간이 답할 질문 1문장, 오른쪽 흰 판에 이 구간의 핵심 그림 1개를 미리 보이는 구간 넘김 배치. 구간마다 now 와 미리보기만 바꿔 다시 씀.",
+  "slots": [
+    {
+      "name": "progress",
+      "role": "보조",
+      "ratio": "1168:84",
+      "place": "맨 위, 좌우 여백 안 전체 폭",
+      "holds": "덱 이름 한 줄 + 구간 3-6칸 진행 띠. 지난 구간은 결론 한 줄, 지금 구간은 밝은 띠 + 지금 표시, 남은 구간은 질문 한 줄",
+      "pieces": []
+    },
+    {
+      "name": "section",
+      "role": "주인공",
+      "ratio": "572:118",
+      "place": "왼쪽, 가운데 선 위",
+      "holds": "지금 구간 이름. 판에서 가장 큰 글",
+      "pieces": []
+    },
+    {
+      "name": "question",
+      "role": "글",
+      "ratio": "572:200",
+      "place": "section 아래",
+      "holds": "이 구간이 답할 질문 1문장, 2줄. 숫자 없이 묻는 말",
+      "pieces": []
+    },
+    {
+      "name": "preview",
+      "role": "보조",
+      "ratio": "540:460",
+      "place": "오른쪽, section·question 두 줄에 걸침",
+      "holds": "이 구간의 핵심 그림 1개 미리보기, 차분 모드. 머리 한 줄에 그림 이름과 단위",
+      "pieces": [
+        "bar-progress-to-target",
+        "waffle-percent",
+        "pareto-cumulative",
+        "line-short-points",
+        "bar-columns-period"
+      ]
+    },
+    {
+      "name": "foot",
+      "role": "글",
+      "ratio": "1168:20",
+      "place": "맨 아래",
+      "holds": "정의·출처 각주",
+      "pieces": []
+    }
+  ],
+  "useWhen": "덱이 3-6구간으로 나뉘고 구간이 바뀌는 자리에서 지금 위치, 이 구간이 답할 질문, 그 답을 낼 그림을 한 장에 먼저 보일 때 고름. 덱 첫머리 질문 장은 agenda-tracker.",
+  "avoid": "구간 이름만 크게 두는 빈 표지, 구간이 2개 이하이거나 7개 넘는 덱, 미리 보일 그림이 아직 없는 구간에는 쓰지 않음.",
+  "fitsFamilies": [
+    "chart",
+    "infographic"
+  ],
+  "slides": [
+    "question",
+    "scope-structure"
+  ],
+  "routes": [
+    "lecture",
+    "keynote",
+    "exec-report",
+    "project"
+  ],
+  "example": {
+    "theme": "fintech",
+    "data": "가상 구독 서비스 실적 보고 5구간, 지금 구간 대안, 세 안이 막는 초과 해지 몫"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "slug": "columnar-vs-row-store",
+  "family": "infographic",
+  "kind": "행 저장 vs 열 저장(저장 순서 띠)",
+  "ko": "같은 표를 행 순서·열 순서로 이어 붙인 띠 두 줄과 한 열 집계가 읽는 칸",
+  "en": "The same small table laid out as a row-store strip and a column-store strip; aggregating one column touches scattered cells across the whole row strip but only one contiguous block in the column strip, painted as the focus mark with an attached plinth holding the cell count",
+  "oneLiner": "같은 표를 저장 순서대로 이어 붙인 띠 두 줄(행 저장, 열 저장)을 칸 하나 = 값 하나로 그리고 흰 칸과 가는 테로 그린 저장 구조 도해. 행 저장 띠에서는 집계할 열의 값(옅은 강조 칸)이 띠 곳곳에 흩어져 모든 칸을 읽고, 열 저장 띠에서는 그 열이 한 덩어리라 그 네 칸만 강조 표식으로 칠하고 이어 붙은 받침 면에 읽는 칸 수와 합계를 넣음. 건너뛰는 칸은 점선 테. 넓은 판은 왼쪽에 원래 표",
+  "question": "개념 비교",
+  "shape": "matrix",
+  "answers": ["개념 비교", "과정·구조"],
+  "expression": ["한 곳 강조", "표식 안 숫자", "실제 값 표", "한글 풀이 + 영어 꼬리표"],
+  "dataShape": "{kicker, title, titleEm, note, columns: [열 이름] 1-6, focus: 집계할 열 이름(기본 마지막 열), rowName, rowTag, colName, colTag(선택, 띠 이름·꼬리표), rows: [{cells: [열 순서대로 값]}] 1-6행} 칸 수가 8개보다 많으면 띠를 두 줄로 접음(행 저장은 행 묶음, 열 저장은 열 묶음 단위). 집계 열 값이 모두 수면 합계를 그림이 계산해 강조 면 딸린 글에 넣음. 좁은 판(760 미만)은 원래 표 대신 열 이름 견본",
+  "useWhen": "데이터 분석 입문 강의에서 열 지향 저장(분석용 DB·파일 형식)이 한 열만 읽는 집계에 왜 빠른지를 실제 값 칸으로 보일 때",
+  "avoid": "읽는 양 차이를 실제 측정값으로 비교할 때(bar-single-accent), 압축·인코딩이 결론일 때, 표가 7행·7열 이상일 때",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": { "type": "original", "from": "" },
+  "license": "MIT",
+  "credits": []
+}

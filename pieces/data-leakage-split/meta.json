@@ -1,0 +1,38 @@
+{
+  "slug": "data-leakage-split",
+  "family": "infographic",
+  "kind": "데이터 누수(나누기 전 전처리 vs 나눈 뒤 전처리)",
+  "ko": "데이터 누수: 같은 표 2판에서 평균을 구한 행의 범위와 새어 든 시험 행, 판별 시험 점수",
+  "en": "Data leakage shown on the same small table twice: preprocessing fit before the train/test split pulls the test rows into the statistic through one L-shaped focus face, while fitting after the split uses train rows only",
+  "oneLiner": "같은 표를 두 판으로 나란히 두고, 행은 흰 상자 한 줄(시험 행은 점선 상자), 표 오른쪽 괄호 선이 평균(fit)에 들어간 행을 묶는 누수 도해. 나누기 전 판은 괄호가 시험 행까지 묶고 시험 행에서 들어오는 선이 강조 그라디언트, 괄호에서 뻗은 가는 줄기 끝 받침 안에 섞인 평균이 들어감. 나눈 뒤 판은 괄호가 학습 행만 묶어 같은 크기 흰 상자에 학습 평균, 그 값이 점선 화살표로 시험 행에 transform만 줌. 판 머리에 시험 점수",
+  "question": "개념 비교",
+  "shape": "matrix",
+  "answers": [
+    "개념 비교",
+    "과정·구조"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "표식 안 숫자",
+    "실제 값 표",
+    "한글 풀이 + 영어 꼬리표"
+  ],
+  "dataShape": "{kicker, title, titleEm, note, keyName, valueName: 값 열 이름, stat: 통계 이름(기본 '평균'), statTag: 영어 꼬리표(선택), metric: 점수 이름(기본 '시험 점수'), before: {name, tag, score}, after: {name, tag, score}(선택, 판 이름·꼬리표·시험 점수), rows: [{label: 행 이름, value: 값, split: 'train'|'test'}]} 행 1-10. 학습 행을 위, 시험 행을 아래 묶음으로 다시 놓음. 평균(나누기 전은 모든 행, 나눈 뒤는 학습 행만)은 그림이 계산. score가 없으면 머리 둘째 줄을 비움",
+  "useWhen": "전처리(표준화·결측 채우기·인코딩)의 fit을 나누기 전에 하면 시험 데이터 정보가 학습에 새어 든다는 것을 머신러닝을 처음 배우는 사람에게 실제 값으로 보일 때",
+  "avoid": "학습·검증·시험 비율 자체가 결론일 때(train-val-test-split), 파이프라인 단계 사슬이 결론일 때(sklearn-pipeline-flow), 행이 11개 이상일 때",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ]
+}

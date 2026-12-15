@@ -1,0 +1,18 @@
+{
+  "slug": "decide-with-matrix",
+  "ko": "2x2로 고르고 추천",
+  "en": "Decide with a 2x2",
+  "oneLiner": "왼쪽 칸에 추천 1문장과 이유 2줄을 먼저 두고 오른쪽 2x2 위치도에서 추천 선택지를 강조하는 한 장.",
+  "says": "선택지는 이렇게 놓이고, 추천은 이것임",
+  "layout": "note-left-hero-right",
+  "steps": [
+    {
+      "slot": "hero",
+      "piece": "matrix-2x2-position",
+      "role": "주인공",
+      "note": "선택지 4-10개, 추천 항목에 focus. note 칸에 추천 1문장과 이유 2줄"
+    }
+  ],
+  "useWhen": "선택지 여러 개를 두 기준으로 놓고 그중 하나를 추천하는 결정 장에서 고름.",
+  "avoid": "기준이 셋 이상이거나 실측 수치의 정확한 위치가 요점이면 쓰지 않음."
+}

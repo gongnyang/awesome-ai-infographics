@@ -1,0 +1,20 @@
+{
+  "slug": "table-booktabs-text",
+  "family": "chart",
+  "kind": "글 표(3선 표)",
+  "ko": "글 위주 3선 표",
+  "en": "Three-rule text table with a lightly shaded column and an accented column heading",
+  "oneLiner": "위아래 가로선과 열 이름 아래의 가는 선으로 구성한 글 중심 표. 강조 열에는 위아래 선 사이에 옅은 배경을 깔고, 열 이름만 강조색으로 표시한다.",
+  "question": "개념 비교",
+  "shape": "matrix",
+  "answers": ["개념 비교", "구성"],
+  "expression": ["한 곳 강조", "직접 라벨"],
+  "dataShape": "{kicker, title, titleEm, note, source, caption(표 번호·이름, 표 위), cols: [머리 글], rows: [[칸 글, ...]] (줄마다 칸 배열, {cells: [...]}도 받음), emphasisCol(강조 열: 머리 글 또는 0부터 센 번호), emphasisRow(강조 열이 없을 때만: 첫 칸 글 또는 번호)} 줄 1-8개, 열 1-6개. 첫 열은 줄 이름으로 굵게. 칸 글은 2줄까지 접고 넘치면 표 전체 글자를 화면 13px까지 줄이고, 그래도 넘치면 화면 11.5px에서 줄을 더 씀. 높이가 모자라거나 8줄·6열을 넘는 부분은 표 아래 「외 n개」로 알림. source는 각주 줄의 출처",
+  "useWhen": "개념·유형·기준을 3-7줄 문장 칸으로 정리하고 그중 한 열(또는 한 줄)이 결론일 때. 「구분」, 「기준」, 「유형별」 장",
+  "avoid": "칸이 숫자인 표(table-base-numeric 등 숫자 표 조각), 대안 2-4개를 항목별로 견줄 때(table-band-header-options), 칸 글이 세 문장을 넘을 때(본문으로 씀)",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": { "type": "original", "from": "" },
+  "license": "MIT",
+  "credits": []
+}

@@ -1,0 +1,42 @@
+{
+  "slug": "line-index-rebased",
+  "family": "chart",
+  "kind": "선",
+  "ko": "시작 = 100 지수 선",
+  "en": "Rebased index lines (start = 100)",
+  "oneLiner": "규모가 다른 계열을 첫 값 = 100으로 맞춰 함께 그리고, 100에서 가장 멀리 간 선의 끝을 꼬리표 판으로 이어 그 안에 끝 지수를 넣는 선 차트",
+  "question": [
+    "비교",
+    "추이"
+  ],
+  "shape": "time-series",
+  "answers": [
+    "비교",
+    "추이"
+  ],
+  "expression": [
+    "기준선",
+    "끝점 라벨",
+    "한 곳 강조"
+  ],
+  "dataShape": "{kicker, title, titleEm, note, baseText, periods: [기간 이름], rows: [{label, values: [원값]}]} 계열 1-6개(7개부터 잘림), 기간 2-40개 권장. 원값을 넣으면 첫 값으로 나눠 100을 곱함(첫 값이 0 이하인 계열은 뺌). focus: 계열 이름|0부터 번호, 없으면 끝 지수가 100에서 가장 먼 계열. baseText: 판 안 딸린 글(기본 '첫 기간 = 100', 빈 글이면 안 씀)",
+  "useWhen": "규모·단위가 다른 계열의 증가율을 한 그림에서 비교하고, 가장 많이 늘거나 준 한 계열이 결론일 때",
+  "avoid": "원값 크기 비교가 결론이면 line-many-one-highlight, 계열이 7개 이상일 때, 첫 기간 값이 0이거나 음수일 때",
+  "motion": "등장",
+  "motionRef": [
+    "line-draw"
+  ],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ]
+}

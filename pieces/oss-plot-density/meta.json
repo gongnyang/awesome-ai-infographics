@@ -1,0 +1,37 @@
+{
+  "slug": "oss-plot-density",
+  "family": "chart",
+  "kind": "밀도 등고선",
+  "ko": "2차원 밀도 등고선",
+  "en": "Density contours",
+  "oneLiner": "점 구름 위에 같은 밀도를 잇는 등고선을 겹쳐 무리가 몇 개이고 어디에 모였는지 보이는 그림",
+  "answers": [
+    "분포",
+    "관계"
+  ],
+  "expression": [
+    "밀도 등고선(density)",
+    "옅은 점 바탕",
+    "흑백 기본"
+  ],
+  "dataShape": "{kicker, title, note, xLabel, yLabel, points: [[x, y]] 100개 이상}",
+  "useWhen": "두 값의 결합 분포에서 무리의 수와 위치를 볼 때",
+  "avoid": "점이 50개 미만이거나 한 축이 범주일 때",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": "Observable Plot 기본 예제 꼴"
+  },
+  "license": "MIT",
+  "credits": [
+    {
+      "title": "Observable Plot 0.6.19",
+      "url": "https://github.com/observablehq/plot",
+      "license": "ISC"
+    }
+  ],
+  "track": "base",
+  "engine": "plot",
+  "themes": []
+}

@@ -1,0 +1,20 @@
+{
+  "slug": "definition-box",
+  "family": "infographic",
+  "kind": "용어 정의 상자",
+  "ko": "번호 달린 용어 정의 상자, 용어 칸 강조",
+  "en": "Definition box: numbered term set large in a filled panel, the definition text beside it, related terms as light rows below",
+  "oneLiner": "사전 표제어처럼 위에 종류·번호, 그 아래 정의하는 용어를 글자 폭만 한 납작한 강조 판에 크게 세우고 원어를 옆에 고정폭 글꼴로 둔 정의 상자. 그 아래 풀이 글을 판 폭 가득 읽기 크기로 흘려 쓰고, 맨 아래 흰 상자 하나에 함께 볼 용어를 고리 표식과 함께 줄로 담아 용어, 풀이, 곁 용어 세 단계 위계를 만듦. 긴 풀이는 말줄임 없이 줄을 접고 글자를 줄여 넣음",
+  "question": "개념 비교",
+  "shape": "single",
+  "answers": ["개념 비교", "과정·구조"],
+  "expression": ["한 곳 강조", "강조 면", "큰 용어 + 딸린 풀이"],
+  "dataShape": "{kicker, title, titleEm, note, kind: 상자 종류(선택, 기본 정의. 정리·보기 등), no: 번호(선택, 예 2-1), term: 정의하는 용어, termEn: 원어(선택), body: 풀이 글, related: [{term, gloss}](선택, 함께 볼 용어 0-4개)} 넓은 판(가로/세로 1.25 이상)은 용어 칸이 왼쪽, 좁은 판은 위. 자리가 모자라면 풀이 글자를 줄이고 함께 볼 용어를 뒤에서부터 빼고 외 n개",
+  "useWhen": "학술·개념 장에서 「정의 2-1 ~」, 「~란」처럼 용어 하나를 못 박을 때. 덱에서는 처음 나오는 용어를 한 판으로 풀 때",
+  "avoid": "용어 여러 개를 나란히 풀 때(checklist-defs), 결론 한 줄을 남길 때(callout-takeaway-box), 정의보다 수식·증명이 주인공일 때",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": { "type": "original", "from": "GNWORKS 자체 제작" },
+  "license": "MIT",
+  "credits": []
+}

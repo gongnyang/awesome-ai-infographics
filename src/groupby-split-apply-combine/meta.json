@@ -1,0 +1,20 @@
+{
+  "slug": "groupby-split-apply-combine",
+  "family": "infographic",
+  "kind": "묶어 계산하기(groupby)",
+  "ko": "나누기 → 계산 → 합치기 세 단계 표",
+  "en": "Group-by diagram tracing rows to groups and group sums with connecting lines",
+  "oneLiner": "가는 선을 따라가면 원래 표의 각 행이 어느 키로 묶이는지 보인다. 묶음마다 덧셈식이 있고, 합의 절댓값이 클수록 결과 표로 이어지는 선이 굵다. 결과 표에는 키마다 한 행이 남고 강조한 키의 합이 크게 보인다.",
+  "question": "과정·구조",
+  "shape": "steps",
+  "answers": ["과정·구조", "구성"],
+  "expression": ["한 곳 강조", "표식 안 숫자", "실제 값 표", "띠로 줄 추적"],
+  "dataShape": "{kicker, title, titleEm, note, keyName, valueName, sumName, keyTag, aggTag(꼬리표 글, 빈 글이면 꼬리표 없음), stageNames: [4개](선택, 기본 원래 표·나누기·계산·합치기), focus: 키 이름(기본 합이 가장 큰 키), rows: [{key, value}]} 1-10행, 키 1-5개 권장. 묶음은 키 이름 순(pandas 기본 sort=True). 계산 칸의 식이 길면 띄어쓰기를 빼고, 그래도 길면 자름. 칸이 모자라면 꼬리표 줄, 묶음 틈 순으로 줄임",
+  "useWhen": "데이터 분석 입문 강의에서 groupby가 줄을 키별로 나누고, 묶음마다 계산하고, 키당 한 줄로 합친다는 것을 실제 값으로 보일 때",
+  "avoid": "줄이 11개 이상이거나 키가 6개 이상일 때, agg와 transform의 행 수 차이가 결론일 때, 계산 결과의 크기 비교가 결론이면 bar-single-accent",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": { "type": "original", "from": "" },
+  "license": "MIT",
+  "credits": []
+}

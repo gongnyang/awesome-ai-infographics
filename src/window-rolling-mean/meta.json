@@ -1,0 +1,20 @@
+{
+  "slug": "window-rolling-mean",
+  "family": "chart",
+  "kind": "이동 평균(rolling)",
+  "ko": "지금 창 하나를 강조한 이동 평균 막대·선",
+  "en": "Rolling mean with one highlighted window and its result point",
+  "oneLiner": "하루 값을 가는 캡슐 막대로 세우고 창 평균 선을 그은 뒤, 지금 창 하나를 옅은 관으로 묶어 그 안 막대를 짙게 하고 관 아래에 창 안 값을 적는 이동 평균 도해. 창 마지막 날의 결과 점에서 강조 줄기가 위로 올라가 받침 면이 되고 그 안에 그 창의 평균. 창이 덜 찬 앞쪽 날은 선 없이 빈 값 꼬리표",
+  "question": "추이",
+  "shape": "time-series",
+  "answers": ["추이", "과정·구조"],
+  "expression": ["한 곳 강조", "표식 안 숫자", "칸 안 값"],
+  "dataShape": "{kicker, title, titleEm, note, unit, window: 창 길이(기본 7), at: 지금 창의 마지막 날 label|0부터 번호, rows: [{label: 날, value}]} 2-45행. 평균은 그림이 계산(창이 덜 찬 앞날은 빈 값). at이 없거나 평균이 없는 날이면 평균이 있는 날 가운데 뒤쪽",
+  "useWhen": "들쭉날쭉한 일별 값을 이동 평균으로 고르는 방법을 창 하나의 계산으로 처음 보여 줄 때",
+  "avoid": "45일을 넘는 긴 시계열, 평균 선 여러 개(창 길이 비교)를 겹쳐야 할 때, 이동 평균의 결과 추세 자체가 결론일 때(line-annotated-event)",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": { "type": "original", "from": "" },
+  "license": "MIT",
+  "credits": []
+}

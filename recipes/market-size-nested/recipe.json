@@ -1,0 +1,33 @@
+{
+  "slug": "market-size-nested",
+  "ko": "겹친 시장 범위와 우리 몫",
+  "en": "Nested market size and our share",
+  "oneLiner": "전체 시장에서 우리가 닿는 시장, 다시 우리가 가져갈 몫까지 안으로 좁혀 가는 겹 원을 왼쪽에 크게 두고, 오른쪽 글 칸에 가장 안쪽 몫을 셈한 근거 3줄을 두는 시장 규모 한 장.",
+  "says": "시장은 이만큼 크고, 그 안에서 우리가 겨누는 곳과 가져갈 몫은 이만큼임.",
+  "layout": "hero-left-note-right",
+  "steps": [
+    {
+      "slot": "hero",
+      "piece": "nest-concentric-scope",
+      "role": "주인공",
+      "note": "바깥부터 전체 시장, 닿는 시장, 겨누는 시장, 우리 몫 순으로 3-5겹. 겹마다 detail에 연 금액과 범위 한 줄. 가장 안쪽이 강조 면. 오른쪽 note 칸에는 가장 안쪽 몫을 셈한 식(곳 수 × 사용량 × 단가)을 3줄로 적고 겹의 금액과 곱이 맞게 함."
+    }
+  ],
+  "useWhen": "사업 소개·제안 덱에서 TAM·SAM·SOM처럼 포함 관계로 좁아지는 시장 크기와 그 안의 우리 몫을 한 장에 보일 때 고름.",
+  "avoid": "시장 여러 개를 나란히 견주거나 시장마다 경쟁사 몫을 보이려면 marimekko-two-ratios를 쓰고, 겹 사이가 포함 관계가 아니면 쓰지 않음.",
+  "slides": [
+    "market"
+  ],
+  "routes": [
+    "pitch",
+    "proposal"
+  ],
+  "theme": "fintech",
+  "alternates": {
+    "hero": [
+      "block-share-carveout",
+      "circle-packing",
+      "marimekko-two-ratios"
+    ]
+  }
+}

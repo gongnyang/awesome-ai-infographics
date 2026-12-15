@@ -1,0 +1,38 @@
+{
+  "slug": "oss-d3-streamgraph",
+  "family": "chart",
+  "kind": "스트림그래프",
+  "ko": "흔들림 기준 스트림그래프",
+  "en": "Streamgraph",
+  "oneLiner": "계열 면을 가운데 축 둘레로 흔들리게 쌓아 시기마다 어떤 계열이 부풀고 줄어드는지 보이는 스트림그래프",
+  "answers": [
+    "추이",
+    "구성"
+  ],
+  "expression": [
+    "흔들림 쌓기(stack wiggle)",
+    "안쪽부터 큰 계열",
+    "계열 이름 직접 표기",
+    "흑백 기본"
+  ],
+  "dataShape": "{kicker, title, note, xLabel, keys: [이름] 3-8개, rows: [{m, <key>: 값}] 10행 이상}",
+  "useWhen": "여러 계열의 흐름과 부풂의 시기를 인상으로 전할 때",
+  "avoid": "계열별 정확한 값이나 합계를 읽어야 할 때",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": "D3 기본 예제 꼴"
+  },
+  "license": "MIT",
+  "credits": [
+    {
+      "title": "D3 7.9.2",
+      "url": "https://github.com/d3/d3",
+      "license": "ISC"
+    }
+  ],
+  "track": "base",
+  "engine": "d3",
+  "themes": []
+}

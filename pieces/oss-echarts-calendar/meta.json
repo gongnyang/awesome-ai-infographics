@@ -1,0 +1,38 @@
+{
+  "slug": "oss-echarts-calendar",
+  "family": "chart",
+  "kind": "캘린더 히트맵",
+  "ko": "달력 히트맵",
+  "en": "Calendar heatmap",
+  "oneLiner": "달력 칸마다 그날의 값을 명도로 칠해 날짜별 무늬를 보이는 기본 달력 히트맵",
+  "answers": [
+    "일정",
+    "분포"
+  ],
+  "expression": [
+    "달력 칸",
+    "칸 명도",
+    "연속 범례",
+    "툴팁"
+  ],
+  "dataShape": "{kicker, title, note, range: [시작일, 끝일], days: [[YYYY-MM-DD, 값]]} 1-12개월",
+  "useWhen": "날짜별 값의 요일·계절 무늬를 볼 때",
+  "avoid": "정확한 값을 읽어야 할 때",
+  "motion": "등장",
+  "origin": {
+    "type": "original",
+    "from": "Apache ECharts 기본 예제 꼴"
+  },
+  "license": "MIT",
+  "credits": [
+    {
+      "title": "Apache ECharts 6.1.0",
+      "url": "https://github.com/apache/echarts",
+      "license": "Apache-2.0"
+    }
+  ],
+  "track": "base",
+  "engine": "echarts",
+  "themes": [],
+  "motionRef": []
+}

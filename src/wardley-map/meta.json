@@ -1,0 +1,20 @@
+{
+  "slug": "wardley-map",
+  "family": "diagram",
+  "kind": "와들리 지도",
+  "ko": "가치 사슬 × 진화 단계",
+  "en": "Wardley map with one component moving along evolution",
+  "oneLiner": "세로는 고객에게 보이는 정도, 가로는 진화 단계(발생 → 맞춤 제작 → 제품 → 범용)인 와들리 지도. 구성 요소는 점, 의존은 옅은 선이고, 옮겨 갈 구성 요소 하나를 지금 자리에서 옮겨 갈 단계까지 굵은 화살 면으로 칠해 면 안에 이름·지금 단계, 화살 끝에 옮겨 갈 단계 이름을 넣음",
+  "question": "개념 비교,연결",
+  "shape": "links",
+  "answers": ["개념 비교", "연결"],
+  "expression": ["한 곳 강조", "주석"],
+  "dataShape": "{kicker, title, titleEm, note, stages, yTop, yBottom, focus, rows: [{label, x, y, to, needs}]} 1-12행(13행부터 잘림). x: 진화 0-1(왼쪽 발생, 오른쪽 범용), y: 보이는 정도 0-1(0이 맨 위, 고객에게 가장 보임), to: 옮겨 갈 x(강조 요소만), needs: 이 요소가 기대는 요소 label 목록. stages: 가로 단계 이름 2-6개(기본 발생·맞춤 제작·제품·범용). focus는 label|순서 번호, 없으면 to가 있는 첫 행. 0-1 밖 값은 끝으로 붙임. 이름표가 겹치면 그 이름표는 뺌(점 위에 마우스를 올리면 이름)",
+  "useWhen": "와들리 표기를 아는 청중에게 가치 사슬 요소 하나를 직접 만들기에서 사서 쓰기로 옮기는 판단을 보일 때",
+  "avoid": "표기를 모르는 청중, 숫자 비교가 결론일 때, 요소가 12개를 넘을 때, 단순 의존 구조면 architecture-components",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": { "type": "original", "from": "" },
+  "license": "MIT",
+  "credits": []
+}

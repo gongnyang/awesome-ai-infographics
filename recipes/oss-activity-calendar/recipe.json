@@ -1,0 +1,33 @@
+{
+  "slug": "oss-activity-calendar",
+  "ko": "방문 달력과 주간 합계",
+  "en": "Visit calendar and weekly totals",
+  "oneLiner": "하루 방문자 수를 날짜별 명암으로 표시한다. 같은 기간의 일별 방문자 수를 주 단위로 더한다.",
+  "says": "6월 첫 네 주 동안 매주 평일 방문자가 주말보다 많다",
+  "layout": "two-compare",
+  "steps": [
+    {
+      "slot": "side-a",
+      "piece": "oss-echarts-calendar",
+      "role": "주인공",
+      "note": "하루 방문자 수를 날짜별 명암으로 표시한다."
+    },
+    {
+      "slot": "side-b",
+      "piece": "oss-echarts-line",
+      "role": "보조",
+      "note": "같은 기간의 일별 방문자 수를 주 단위로 더한다."
+    }
+  ],
+  "useWhen": "일별 방문 패턴과 주 단위 규모를 함께 볼 때.",
+  "avoid": "영업일을 알 수 없는 기간을 비교할 때.",
+  "slides": [
+    "main-trend",
+    "traction"
+  ],
+  "routes": [
+    "dashboard",
+    "chart-report",
+    "pitch"
+  ]
+}

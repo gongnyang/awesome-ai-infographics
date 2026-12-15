@@ -1,0 +1,35 @@
+{
+  "slug": "partial-dependence-ice",
+  "family": "chart",
+  "kind": "부분 의존 곡선",
+  "ko": "건물별 냉방 수요",
+  "en": "PDP · ICE",
+  "oneLiner": "외기온이 높아지면 냉방 수요 예측치의 상승이 가속",
+  "question": "관계",
+  "shape": "line",
+  "answers": [
+    "관계"
+  ],
+  "useWhen": "특성에 대한 평균 반응과 개별 반응을 함께 볼 때",
+  "avoid": "변수의 인과 효과를 추정할 때",
+  "dataShape": "temp, loads",
+  "motion": "등장",
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "expression": [
+    "한 곳 강조",
+    "직접 라벨"
+  ],
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ],
+  "motionRef": []
+}

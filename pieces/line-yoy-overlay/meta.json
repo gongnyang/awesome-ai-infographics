@@ -1,0 +1,37 @@
+{
+  "slug": "line-yoy-overlay",
+  "family": "chart",
+  "kind": "선",
+  "ko": "올해·작년 같은 달 겹침 선",
+  "en": "This year over last year, same-month overlay line",
+  "oneLiner": "올해와 작년을 같은 달끼리 겹쳐 긋고 올해 선이 작년 선 위로 올라선 구간을 강조 면으로 채워 그 안에 올해 마지막 값과 작년 같은 달 대비를 넣는 선 차트",
+  "answers": [
+    "비교",
+    "추이"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "끝점 라벨",
+    "범례 없음"
+  ],
+  "dataShape": "{kicker, title, titleEm, note, unit, thisLabel, prevLabel, rows: [{label, value, prev}]} 2-60점. value는 올해, prev는 작년 같은 달. 올해가 아직 안 끝났으면 뒤 달 value를 비움. thisLabel·prevLabel 없으면 올해·작년",
+  "useWhen": "계절성이 있는 월·주 지표에서 올해가 작년 같은 때보다 어느 구간부터 얼마나 벗어났는지가 결론일 때",
+  "avoid": "세 해 이상을 견줄 때(small-multiples-lines), 계절성이 없어 한 줄 추이로 충분할 때",
+  "motion": "등장",
+  "motionRef": [
+    "line-draw"
+  ],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ]
+}

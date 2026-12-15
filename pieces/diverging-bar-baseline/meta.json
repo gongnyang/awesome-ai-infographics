@@ -1,0 +1,31 @@
+{
+  "slug": "diverging-bar-baseline",
+  "family": "chart",
+  "kind": "발산 막대",
+  "ko": "기준선 좌우 발산 막대",
+  "en": "Diverging bars from a center baseline",
+  "oneLiner": "기준선 0을 가운데 세우고 넘친 쪽은 오른쪽 채운 막대, 모자란 쪽은 왼쪽 빈 막대로 뻗어 기준에서 얼마나 벗어났는지 보여 주는 차트",
+  "answers": [
+    "편차",
+    "비교"
+  ],
+  "expression": [
+    "한 색 강조",
+    "직접 라벨",
+    "채움·윤곽 구분",
+    "가운데 기준선"
+  ],
+  "dataShape": "{kicker, title, note, unit?, baseLabel?, negLabel?, posLabel?, rows: [{label, value, focus?}] 5-10행}. value는 기준에서 벗어난 양(음수 가능). focus가 없으면 절댓값이 가장 큰 행을 강조. highlight?(선택): false면 강조색 없이 모두 중립색(방향과 채움·윤곽 구분은 유지)",
+  "useWhen": "평년, 목표, 평균 같은 기준 하나에 비해 항목마다 넘쳤는지 모자랐는지와 그 크기가 요점일 때. 색을 못 쓰는 흑백 인쇄에서도 방향을 읽혀야 할 때",
+  "avoid": "값의 절대 크기가 요점일 때(막대 차트를 씀), 모든 값이 한쪽 방향일 때, 항목이 11개 이상일 때",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "legacy",
+  "themes": []
+}

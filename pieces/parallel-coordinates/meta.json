@@ -1,0 +1,37 @@
+{
+  "slug": "parallel-coordinates",
+  "family": "chart",
+  "kind": "평행 좌표",
+  "ko": "항목 × 지표 축 꺾은 선",
+  "en": "Parallel coordinates with the odd line out carried by value nodes",
+  "oneLiner": "지표마다 세로 축을 세우고 항목마다 꺾은 선을 잇되, 다르게 꺾인 강조 선은 축과 만나는 곳마다 강조 면 마디 안에 값을 넣고 나머지와 가장 멀리 떨어진 축의 마디를 크게 키워 결론 숫자를 넣는 평행 좌표",
+  "question": "비교,관계",
+  "shape": "xy",
+  "answers": [
+    "비교",
+    "관계"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "직접 라벨",
+    "칸 안 값"
+  ],
+  "dataShape": "{kicker, title, titleEm, note, focus, axes: [{label, unit}], rows: [{label, values: [axes 순서대로 수]}]} 축 2-8개(3-6 권장), 항목 1-8. 축마다 눈금이 따로이고 위가 큼. focus는 항목 이름, 없으면 첫 항목. 큰 마디는 강조 선이 나머지 선과 가장 멀리 떨어진 축. 빈 값은 null(선이 끊김)",
+  "useWhen": "항목 여러 개를 여러 지표로 겹쳐 놓고 한 항목만 다른 모양으로 꺾인다는 것이 결론일 때",
+  "avoid": "처음 보는 청중이 지표 몇 개만 비교하면 될 때(compare-numbers-board), 항목이 9개 이상, 축 순서에 뜻이 없어 꺾임이 오해를 부를 때",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ]
+}

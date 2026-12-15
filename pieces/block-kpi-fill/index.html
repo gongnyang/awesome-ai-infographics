@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>분기 재무 목표 가운데 미달은 영업이익 하나</title>
+<style>
+:root {
+  --bg:#FFFFFF; --ink:#0D0D0F; --accent:#FFD60A; --accent-2:#1F4FD8;
+  --muted:#59595d; --surface:color-mix(in srgb,var(--ink) 7%,var(--bg)); --line:1px;
+  --font:Pretendard,"Pretendard Variable","Noto Sans CJK KR",system-ui,sans-serif;
+}
+* { box-sizing:border-box }
+html, body { margin:0; height:100%; background:var(--bg); color:var(--ink); overflow:hidden }
+body { display:grid; place-items:center; font-family:var(--font) }
+.stage { width:min(100vw,177.77778vh); aspect-ratio:16/9 }
+[data-embed] .stage { width:100vw; height:100vh; aspect-ratio:auto }
+svg { display:block; width:100%; height:100%; overflow:hidden }
+text { font-family:var(--font); letter-spacing:-.035em; font-variant-numeric:lining-nums }
+</style>
+<script data-tokens-override>
+/* #data= 안의 tokens 객체({"--accent":"#..."})를 :root에 덮어씀. 조합·예시가 조각 색을 한 체계로 맞출 때 씀 */
+(function(){function apply(){try{var m=location.hash.match(/(?:^#|&)data=([^&]*)/);if(!m)return;var d=JSON.parse(decodeURIComponent(m[1]));var t=d&&d.tokens;if(!t||typeof t!=="object")return;var s=document.documentElement.style;Object.keys(t).forEach(function(k){if(/^--[a-z0-9-]+$/.test(k))s.setProperty(k,String(t[k]));});}catch(e){}}apply();addEventListener("hashchange",apply);})();
+</script>
+</head>
+<body>
+<main class="stage"><svg role="img" aria-labelledby="heading summary"><title id="heading"></title><desc id="summary"></desc><g id="art"></g></svg></main>
+<script type="application/json" id="data">
+{
+  "kicker": "재무  /  분기 목표 달성률",
+  "title": "분기 재무 목표 가운데 미달은 영업이익 하나",
+  "note": "칸 높이 = 분기 목표, 채운 높이 = 달성률(100% 넘으면 가득 참) · 가상 회사 예시 데이터",
+  "unit": "억원",
+  "rows": [
+    { "label": "매출", "target": 1200, "actual": 1236 },
+    { "label": "매출총이익", "target": 420, "actual": 428 },
+    { "label": "영업이익", "target": 150, "actual": 102 },
+    { "label": "영업현금흐름", "target": 90, "actual": 93 }
+  ]
+}
+</script>
+<script>
+(() => {
+  const root = document.documentElement;
+  const options = new URLSearchParams(location.search);
+  for (const key of ['embed','bare','static']) root.toggleAttribute('data-' + key, options.get(key) === '1');
+  const svg = document.querySelector('svg');
+  const art = document.querySelector('#art');
+  const defaults = JSON.parse(document.querySelector('#data').textContent);
+  function element(tag, attrs, container = art) {
+    const node = document.createElementNS(svg.namespaceURI, tag);
+    for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+    container.append(node);
+    return node;
+  }
+  function box(x, y, width, height, color) {
+    return element('rect', {x, y, width:Math.max(0,width), height:Math.max(0,height), fill:'var(--' + color + ')'});
+  }
+  function lettering(x, y, content, size, weight, color, maxWidth, anchor) {
+    const node = element('text', {x, y, 'font-size':size, 'font-weight':weight, fill:'var(--' + color + ')'});
+    if (anchor) node.setAttribute('text-anchor', anchor);
+    node.textContent = content;
+    const measured = node.getComputedTextLength();
+    if (maxWidth && measured > maxWidth) node.setAttribute('font-size', size * maxWidth / measured);
+    return node;
+  }
+  const amount = (value, unit) => value.toLocaleString('ko-KR') + unit;
+  function draw() {
+    const data = {...defaults};
+    try {
+      const encoded = location.hash.match(/(?:^#|&)data=([^&]*)/);
+      if (encoded) Object.assign(data, JSON.parse(decodeURIComponent(encoded[1])));
+    } catch {}
+    const embed = root.hasAttribute('data-embed');
+    const bare = root.hasAttribute('data-bare');
+    const w = embed ? Math.min(1280, Math.max(640, innerWidth)) : 1280;
+    const h = embed ? innerHeight * w / innerWidth : 720;
+    const small = w < 900;
+    const inset = small ? 24 : 44;
+    const y0 = bare ? 0 : small ? 100 : 139;
+    const end = bare ? h : h - (small ? 38 : 45);
+    const height = end - y0;
+    svg.setAttribute('viewBox', [0, 0, w, h].join(' '));
+    art.replaceChildren();
+    document.title = document.querySelector('#heading').textContent = data.title;
+    if (!bare) {
+      lettering(inset, small ? 31 : 43, data.kicker, small ? 18 : 19, 650, 'muted', w-2*inset);
+      lettering(inset, small ? 79 : 105, data.title, small ? 35 : 53, 850, 'ink', w-2*inset);
+    }
+
+    const rows = data.rows.map(row => ({...row, rate: row.actual / row.target}));
+    let lowest = 0;
+    rows.forEach((row, i) => { if (row.rate < rows[lowest].rate) lowest = i; });
+    const order = [rows[lowest], ...rows.filter((_, i) => i !== lowest)];
+    const gap = small ? 6 : 10;
+    const focusWidth = Math.round(w * (order.length > 3 ? .43 : .5));
+    const otherWidth = order.length > 1 ? (w - focusWidth - gap * (order.length - 1)) / (order.length - 1) : 0;
+    let x = 0;
+    order.forEach((row, i) => {
+      const focus = i === 0;
+      const span = focus ? (order.length > 1 ? focusWidth : w) : otherWidth;
+      const pad = small ? 18 : focus ? 34 : 24;
+      const room = span - 2 * pad;
+      const level = Math.min(1, Math.max(0, row.rate));
+      const fillTop = end - height * level;
+      const fillInk = focus ? 'ink' : 'bg';
+      box(x, y0, span, height, 'surface');
+      box(x, fillTop, span, end - fillTop, focus ? 'accent' : 'accent-2');
+
+      const labelSize = small ? (focus ? 28 : 21) : (focus ? 42 : 28);
+      const subSize = small ? 18 : (focus ? 22 : 19);
+      const labelBlock = pad + labelSize + 12 + subSize + pad * .8;
+      const labelsAbove = fillTop - y0 >= labelBlock;
+      const labelInk = labelsAbove ? 'ink' : fillInk;
+      let cursor = (labelsAbove ? y0 : fillTop) + pad * .8 + labelSize * .82;
+      lettering(x + pad, cursor, row.label, labelSize, 850, labelInk, room);
+      cursor += subSize + 12;
+      lettering(x + pad, cursor, '목표 ' + amount(row.target, data.unit), subSize, 600, labelsAbove ? 'muted' : fillInk, room);
+      if (labelsAbove && focus && row.actual < row.target && fillTop - y0 >= labelSize + subSize * 2 + pad * 2) {
+        lettering(x + span - pad, fillTop - pad * .7, '모자란 ' + amount(row.target - row.actual, data.unit), subSize, 750, 'ink', room * .5, 'end');
+      }
+
+      const numberTop = labelsAbove ? fillTop + pad * .7 : cursor + pad * .9;
+      const after = subSize + pad * 2.2;
+      const fit = Math.max(small ? 30 : 40, (end - numberTop - after) / .76);
+      const size = Math.min(focus ? (small ? 170 : 270) : (small ? 76 : 120), fit);
+      const big = lettering(x + pad - size * .04, 0, '', size, 850, fillInk);
+      big.append(String(Math.round(row.rate * 100)));
+      const sign = element('tspan', {'font-size':'.46em', dx:size * .03}, big);
+      sign.textContent = '%';
+      const measured = big.getComputedTextLength();
+      const used = measured > room ? size * room / measured : size;
+      big.setAttribute('font-size', used);
+      sign.setAttribute('dx', used * .03);
+      big.setAttribute('y', numberTop + used * .73);
+      lettering(x + pad, end - pad * .9, '실적 ' + amount(row.actual, data.unit), subSize, 700, fillInk, room);
+      x += span + gap;
+    });
+
+    if (!bare) {
+      box(0, end, w, h - end, 'bg');
+      lettering(inset, h - 14, data.note, small ? 18 : 15, 500, 'muted', w - 2 * inset);
+    }
+    document.querySelector('#summary').textContent = [...art.querySelectorAll('text')].map(el => el.textContent).join(' · ');
+  }
+  addEventListener('resize', draw);
+  addEventListener('hashchange', draw);
+  draw();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+{
+  "slug": "decide-two-options",
+  "ko": "두 안 비교와 권고",
+  "en": "Two options and a recommendation",
+  "oneLiner": "위 넓은 칸에 두 안의 기준별 가중 점수와 합계를 놓아 이긴 안을 강조하고, 아래 왼쪽에 점수의 근거인 실제 수치 4개를, 아래 오른쪽에 권고 1문장과 이유·위험 3줄을 두는 결정 요청 한 장.",
+  "says": "두 안을 같은 기준으로 재면 이 안이 앞서고, 그래서 이 안을 승인해 달라는 것임.",
+  "layout": "hero-top-three-below",
+  "steps": [
+    {
+      "slot": "hero",
+      "piece": "compare-weighted-scores",
+      "role": "주인공",
+      "note": "기준 3-4개, 후보 2개, 가중치 합 100. 기준이 5개 이상이면 칸 높이에서 「외 n개 기준」으로 접히므로 4개 안으로 묶음. 권고안에 focus."
+    },
+    {
+      "slot": "support-1",
+      "piece": "compare-numbers-board",
+      "role": "보조",
+      "note": "같은 두 안의 실제 수치 3-4개(비용, 기간 등). 위 점수와 방향이 맞아야 하고, 권고안이 지는 지표도 하나 남겨 비교가 한쪽으로 쏠려 보이지 않게 함. tokens로 강조를 회색으로."
+    }
+  ],
+  "useWhen": "두 대안 가운데 하나를 골라 결재·승인을 요청하는 장에서, 판단 기준과 근거 수치를 같이 보일 때 고름.",
+  "avoid": "대안이 셋 이상이거나 기준 가중치를 합의하지 않았으면 쓰지 않고 decide-with-matrix를 씀.",
+  "note": "배치 grid를 고침: 아래 보조 3칸을 조각 1칸(support-1)과 권고 글 1칸(support-2 자리)으로 줄이고, 위아래 비율을 1.45:1로. 권고 글은 강조색 없이 글자색으로.",
+  "slides": [
+    "decide",
+    "compare"
+  ],
+  "routes": [
+    "exec-report",
+    "project",
+    "proposal"
+  ],
+  "theme": "fintech",
+  "alternates": {
+    "hero": [
+      "compare-two-columns",
+      "block-two-option-verdict",
+      "radar-two-profiles"
+    ],
+    "support-1": [
+      "compare-pros-cons",
+      "bar-grouped-series"
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "slug": "tile-grid-repeat-trials",
+  "family": "infographic",
+  "kind": "repeat-trial tile grid",
+  "ko": "격자 관찰판",
+  "en": "Repeat trial tile grid",
+  "oneLiner": "반복한 문의의 분류를 순서대로 놓고 관심 범주의 빈도를 집계함",
+  "answers": [
+    "분포",
+    "단일 수치"
+  ],
+  "expression": [
+    "관찰 격자",
+    "강조 테두리",
+    "인접 합계"
+  ],
+  "dataShape": "{request, requestLabel, context, outcomes:[결과 낱말] 12–40개, focus, summary, unit}",
+  "useWhen": "동일 입력에 대한 응답의 변동과 빈도를 함께 읽을 때",
+  "avoid": "횟수별 측정값이 연속적인 수치일 때",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "question": "분포/단일 수치",
+  "shape": "sample",
+  "focus_device": "강조 테두리 칸 묶음",
+  "track": "deck",
+  "themes": []
+}

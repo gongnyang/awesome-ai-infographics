@@ -1,0 +1,14 @@
+{
+  "slug": "dashboard-finance-budget",
+  "kind": "dashboard",
+  "route": "dashboard",
+  "ko": "제조사 재무팀 월 예산 집행 대시보드",
+  "en": "Manufacturer finance team monthly budget execution dashboard",
+  "oneLiner": "가상 자동차 부품 제조사 재무팀의 11월 예산 집행 화면. 결론 제목과 기간·누계·부문 필터 아래 지표 띠 5칸(11월 집행액, 누계 집행액, 누계 집행률, 미달 부서, 남은 예산, 계획 대비 1줄과 스파크)을 두고, 계획 윤곽 위 부서별 누계 실적 막대를 주인공으로 미달이 가장 큰 설비투자를 진분홍 면으로, 부서별 누계 집행률 11개월 흐름 표를 차분 모드 보조로 둔 흰 판 보도 그래픽 화면.",
+  "theme": "news",
+  "uses": {
+    "pieces": ["bar-overlap-prior-period", "spark-table-metrics"],
+    "layouts": [],
+    "recipes": []
+  }
+}

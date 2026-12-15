@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>승인 지점이 있는 길</title>
+<style>
+:root{--bg:#faf9f6;--ink:#111111;--muted:#6B6B6B;--accent:#111111;--accent-2:#111111;--paper:#fff;--surface:color-mix(in srgb,var(--bg) 94%,var(--ink));--track:color-mix(in srgb,var(--bg) 80%,var(--ink));--line:2;--font:"Pretendard","Pretendard Variable",system-ui,sans-serif}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg)}body{display:grid;place-items:center;font-family:var(--font)}svg{display:block;width:100%;height:100%}
+</style>
+<script data-tokens-override>
+(function(){function apply(){try{var m=location.hash.match(/(?:^#|&)data=([^&]*)/);if(!m)return;var d=JSON.parse(decodeURIComponent(m[1]));var t=d&&d.tokens;if(!t||typeof t!=="object")return;var s=document.documentElement.style;Object.keys(t).forEach(function(k){if(/^--[a-z0-9-]+$/.test(k))s.setProperty(k,String(t[k]));});}catch(e){}}apply();addEventListener("hashchange",apply);})();
+</script></head>
+<body><main class="stage" data-screen><svg role="img"></svg></main>
+<script type="application/json" id="data">
+{
+  "kicker": "편성 업무  /  제안과 승인",
+  "title": "검토를 거쳐 편성 책임자가 확정하는 상영표",
+  "titleAccent": "확정하는 상영표",
+  "note": "가상 상영관의 주간 편성 절차",
+  "start": {
+    "label": "편성 도우미",
+    "detail": "시간표 제안"
+  },
+  "points": [
+    {
+      "label": "상영 시간",
+      "detail": "회차 겹침 확인"
+    },
+    {
+      "label": "상영관",
+      "detail": "좌석 배치 확인"
+    }
+  ],
+  "approval": {
+    "label": "편성 책임자",
+    "detail": "편성안 승인"
+  },
+  "end": {
+    "label": "상영표",
+    "detail": "게시 확정"
+  }
+}
+</script>
+<script>
+(()=>{
+'use strict';
+const svg=document.querySelector('svg'),stage=document.querySelector('.stage');
+const flags=new URLSearchParams(location.search);
+for(const key of ['embed','static','bare'])document.documentElement.toggleAttribute('data-'+key,flags.get(key)==='1');
+const defaults=JSON.parse(document.querySelector('#data').textContent);
+const ink='var(--ink)',muted='var(--muted)',paper='var(--paper)',bg='var(--bg)',track='var(--track)',focus='url(#focus)';
+function element(tag,attrs,container=svg){
+  const node=document.createElementNS('http://www.w3.org/2000/svg',tag);
+  for(const [key,value] of Object.entries(attrs))node.setAttribute(key,value);
+  container.append(node);return node;
+}
+function path(d,fill='none',stroke='none',width='var(--line)'){
+  return element('path',{d,fill,stroke,'stroke-width':width,'stroke-linejoin':'round','stroke-linecap':'round'});
+}
+function circle(cx,cy,r,fill,stroke='none',width=0){return element('circle',{cx,cy,r,fill,stroke,'stroke-width':width})}
+function label(x,y,value,size,weight=600,color=ink,anchor='middle',room=0){
+  const node=element('text',{x,y,'font-size':size,'font-weight':weight,fill:color,'text-anchor':anchor});
+  node.textContent=value;
+  if(room&&node.getComputedTextLength()>room){node.setAttribute('textLength',room);node.setAttribute('lengthAdjust','spacingAndGlyphs')}
+  return node;
+}
+function draw(data,x,y,w,h,small){
+  const n=data.points.length, r=small?20:29, radius=small?44:66;
+  const points=[data.start,...data.points,data.approval,data.end];
+  const heights=[.70,...data.points.map((_,i)=>.48-.21*Math.sin(Math.PI*(i+.55)/n)),.76,.49];
+  const inset=w*(small?.09:.08), span=(w-2*inset)/(points.length-1);
+  const route=points.map((_,i)=>({x:x+inset+span*i,y:y+h*heights[i]}));
+  let line='M'+route[0].x+' '+route[0].y;
+  route.slice(1).forEach((p,i)=>{const a=route[i];line+=` C${a.x+span*.45} ${a.y} ${p.x-span*.45} ${p.y} ${p.x} ${p.y}`});
+  path(line,'none',track,small?12:19);path(line,'none',muted,small?2:3);
+  points.forEach((point,i)=>{
+    const p=route[i],px=p.x,py=p.y,active=i===points.length-2;
+    let baseline=py+r+(small?26:36);
+    if(i>0&&i<=n)baseline=py-r-(small?33:44);
+    if(active){
+      const cy=py-radius*1.5;
+      path(`M${px} ${py} Q${px-radius} ${cy+radius*.62} ${px-radius} ${cy} a${radius} ${radius} 0 1 1 ${2*radius} 0 Q${px+radius} ${cy+radius*.62} ${px} ${py}Z`,focus).setAttribute('data-f1','');
+      path(`M${px-radius*.39} ${cy} l${radius*.26} ${radius*.25} l${radius*.51} ${-radius*.57}`,'none',paper,small?6:9);
+      baseline=py+(small?25:37);
+    }else{
+      circle(px,py,r,i===0?ink:bg,ink,small?2.5:3);
+      const color=i===0?paper:ink;
+      const icon=i===0?'M-9 -5 L9 -9 L4 9 L0 1 Z M0 1 L9 -9':i===points.length-1?'M-9 0 l6 6 12 -13':i%2===1?'M0 -9 v9 l7 4':'M-8 -8 h16 v16 h-16 Z M-8 0 h16 M0 -8 v16';
+      path(icon,'none',color,2.3).setAttribute('transform',`translate(${px} ${py}) scale(${r/17})`);
+    }
+    label(px,baseline,point.label,active?(small?27:38):(small?22:29),active?800:710,ink,'middle',span*.96);
+    label(px,baseline+(small?24:32),point.detail,small?18:21,530,muted,'middle',span*.96);
+  });
+}
+function render(){
+  let data=defaults;
+  try{const raw=new URLSearchParams(location.hash.slice(1)).get('data');if(raw)data={...defaults,...JSON.parse(raw)}}catch{}
+  const embed=flags.get('embed')==='1',bare=flags.get('bare')==='1';
+  const W=embed?Math.max(640,Math.min(1280,innerWidth)):1280;
+  const scale=embed?innerWidth/W:Math.min(innerWidth/W,innerHeight/720);
+  const H=embed?innerHeight/scale:720,small=W<900,M=small?22:52;
+  stage.style.width=W*scale+'px';stage.style.height=H*scale+'px';
+  svg.replaceChildren();svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('aria-label',data.title);
+  const defs=element('defs',{}),gradient=element('linearGradient',{id:'focus',x1:'10%',y1:'85%',x2:'100%',y2:'0%'},defs);
+  for(const [offset,color] of [['0%','var(--accent)'],['40%','var(--accent)'],['100%','var(--accent-2)']])element('stop',{offset,'stop-color':color},gradient);
+  if(!bare){
+    label(M,small?25:52,data.kicker,small?18:17,650,muted,'start');
+    const title=label(M,small?66:120,'',small?30:51,780,ink,'start');
+    const split=data.titleAccent&&data.title.endsWith(data.titleAccent)?data.title.length-data.titleAccent.length:0;
+    element('tspan',{fill:muted,'xml:space':'preserve'},title).textContent=data.title.slice(0,split);
+    element('tspan',{fill:ink},title).textContent=data.title.slice(split);
+    if(title.getComputedTextLength()>W-2*M){title.setAttribute('textLength',W-2*M);title.setAttribute('lengthAdjust','spacingAndGlyphs')}
+    label(M,H-16,data.note,small?18:15,500,muted,'start',W-2*M);
+  }
+  const y=bare?12:(small?80:148);
+  draw(data,M,y,W-2*M,H-y-(bare?12:(small?45:58)),small);
+}
+render();addEventListener('resize',render);addEventListener('hashchange',render);document.fonts.ready.then(render);
+})();
+</script></body></html>

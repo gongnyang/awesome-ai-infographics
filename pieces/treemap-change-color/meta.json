@@ -1,0 +1,41 @@
+{
+  "slug": "treemap-change-color",
+  "family": "chart",
+  "kind": "트리맵(1단)",
+  "ko": "면적은 규모, 색은 증감",
+  "en": "Treemap sized by scale and shaded by change, largest drop accented",
+  "oneLiner": "범주를 올해 규모대로 칸 넓이를 나누고 칸 색으로 전년 대비 증감을 보이는 트리맵. 줄어든 칸은 강조색 옅은 면(많이 줄수록 진함), 늘어난 칸은 회색 단계로 칠하고, 큰 칸 가운데 가장 크게 줄어든 칸 하나를 강조 면으로 칠해 그 안에 이름 아래 증감률을 넣음",
+  "question": [
+    "구성",
+    "편차"
+  ],
+  "shape": "xy",
+  "answers": [
+    "구성",
+    "편차"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "직접 라벨",
+    "주석",
+    "표식 안 숫자"
+  ],
+  "dataShape": "{kicker, title, titleEm, note, unit, focus, sub, rows: [{label, value: 올해 규모(0 초과), change: 전년 대비 증감률 %}]} 1-24행(25행부터 잘림). 칸은 규모 큰 순서로 배치. focus는 이름|0부터 번호, 없으면 규모 상위 절반 가운데 가장 크게 줄어든 칸. sub: 강조 숫자 위 근거 글(없으면 규모). 이름과 증감률이 안 들어가는 작은 칸은 끝에서부터 「그 밖 n개」로 묶고 증감은 전년 값 합으로 다시 계산",
+  "useWhen": "범주가 8-24개이고 규모와 증감을 한 장에서 같이 보이며, 큰 범주 하나가 크게 줄었다는 것이 결론일 때",
+  "avoid": "값이 규모 하나뿐이면 treemap-flat, 범주가 7개 이하이거나 증감 순위가 결론이면 막대, 두 시점 구성 비교는 composition-shift-two",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ]
+}

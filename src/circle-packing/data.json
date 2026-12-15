@@ -1,0 +1,24 @@
+{
+  "kicker": "가상 그룹 계열사 5곳, 사업부 15개의 한 해 매출 1조 4,370억원",
+  "title": "그룹 매출의 3분의 1 이상이 전자 계열사 반도체 소재 한 사업부",
+  "titleEm": "반도체 소재 한 사업부",
+  "note": "단위: 억원. 원 넓이는 사업부 매출에 비례, 큰 원은 계열사. 예시 데이터(지어낸 수치)",
+  "unit": "억원",
+  "rows": [
+    { "group": "전자", "label": "반도체 소재", "value": 5200 },
+    { "group": "전자", "label": "디스플레이", "value": 1500 },
+    { "group": "전자", "label": "가전 부품", "value": 800 },
+    { "group": "화학", "label": "배터리 소재", "value": 1600 },
+    { "group": "화학", "label": "기초 화학", "value": 1000 },
+    { "group": "화학", "label": "정밀 화학", "value": 450 },
+    { "group": "물산", "label": "무역", "value": 900 },
+    { "group": "물산", "label": "패션", "value": 500 },
+    { "group": "물산", "label": "리조트", "value": 300 },
+    { "group": "건설", "label": "주택", "value": 700 },
+    { "group": "건설", "label": "플랜트", "value": 450 },
+    { "group": "건설", "label": "토목", "value": 250 },
+    { "group": "IT 서비스", "label": "클라우드", "value": 380 },
+    { "group": "IT 서비스", "label": "보안", "value": 200 },
+    { "group": "IT 서비스", "label": "시스템 구축", "value": 140 }
+  ]
+}

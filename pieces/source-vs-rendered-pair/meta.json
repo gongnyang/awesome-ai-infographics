@@ -1,0 +1,32 @@
+{
+  "slug": "source-vs-rendered-pair",
+  "family": "infographic",
+  "kind": "source and render pair",
+  "ko": "원문과 보이는 화면",
+  "en": "Markdown source and rendered stage cues",
+  "oneLiner": "공연 큐시트의 원문 표기를 같은 행의 제목과 인용문, 목록에 연결함",
+  "answers": [
+    "개념 비교"
+  ],
+  "expression": [
+    "행별 짝 지시선",
+    "문서 활자 위계",
+    "출력 제목 강조"
+  ],
+  "dataShape": "{title,titleAccent?,kicker,note,sourceLabel,renderLabel,lines:[첫 제목(# ), 인용문(> ) 또는 목록(- )] 2–4행}",
+  "useWhen": "마크다운 기호에 따라 문서에서 달라지는 모양을 설명할 때",
+  "avoid": "긴 소스 파일 전체를 해설할 때",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "question": "개념 비교",
+  "shape": "two-points",
+  "focus_device": "렌더 쪽",
+  "track": "deck",
+  "themes": []
+}

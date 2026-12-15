@@ -1,0 +1,23 @@
+{
+  "slug": "deck-exec-report",
+  "kind": "deck",
+  "route": "exec-report",
+  "ko": "임원 실적 보고 덱: 가상 구독 서비스 2026년 3분기",
+  "en": "Executive results deck: subscription service Q3",
+  "oneLiner": "가상 구독 서비스의 3분기 실적을 표지, 핵심 지표, 매출, 구독자, 목표 대비, 해지 원인, 결정 요청 7장으로 이은 임원 보고 덱. 모든 장이 같은 판(결론 제목, 지표·단위 부제, 왼쪽 조각 1개, 오른쪽 근거 글, 각주와 쪽 표기)이고 숫자는 데이터 블록 한 곳에서 계산해 장끼리 맞춤.",
+  "theme": "fintech",
+  "uses": {
+    "pieces": [
+      "bar-columns-period",
+      "spark-table-metrics",
+      "bar-stacked-periods",
+      "bar-progress-to-target",
+      "pareto-cumulative",
+      "compare-numbers-board"
+    ],
+    "layouts": [
+      "hero-left-note-right"
+    ],
+    "recipes": []
+  }
+}

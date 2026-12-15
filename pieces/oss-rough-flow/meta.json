@@ -1,0 +1,37 @@
+{
+  "slug": "oss-rough-flow",
+  "family": "infographic",
+  "kind": "과정 흐름도",
+  "ko": "roughjs 손그림 순서 상자",
+  "en": "roughjs hand-drawn step boxes",
+  "oneLiner": "단계 상자를 손그림 선으로 그리고 손그림 화살표로 이은 roughjs 기본 순서 흐름. 좁은 판에서는 세로로 쌓음",
+  "answers": [
+    "흐름",
+    "과정·구조"
+  ],
+  "expression": [
+    "손그림 선",
+    "번호 상자",
+    "화살표 연결"
+  ],
+  "dataShape": "{kicker, title, note, seed: 정수, steps: [단계 이름]} 3-5단계, 이름은 8자 안팎",
+  "useWhen": "갈림 없는 짧은 단계 순서를 가볍게 보일 때",
+  "avoid": "갈림이나 되돌아감이 있을 때, 단계가 5개를 넘을 때",
+  "motion": "없음",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": "roughjs 기본 예제 꼴"
+  },
+  "license": "MIT",
+  "credits": [
+    {
+      "title": "roughjs 4.6.6",
+      "url": "https://github.com/rough-stuff/rough",
+      "license": "MIT"
+    }
+  ],
+  "track": "base",
+  "engine": "roughjs",
+  "themes": []
+}

@@ -1,0 +1,28 @@
+{
+  "kicker": "가상 AI 모델 3종을 같은 업무 요청으로 잰 비용·속도·정확도",
+  "title": "작은 모델 루미 S가 비용과 속도를 다 앞서고 정확도만 10%p 뒤짐",
+  "titleEm": "정확도만 10%p 뒤짐",
+  "note": "지표마다 눈금 따로, 막대가 길수록 좋음. 가상 모델. 예시 데이터(지어낸 수치)",
+  "focus": "루미 S",
+  "models": [
+    { "label": "루미 S", "sub": "소형" },
+    { "label": "노바 M", "sub": "중형" },
+    { "label": "아틀라스 L", "sub": "대형" }
+  ],
+  "metrics": [
+    { "label": "비용", "desc": "1만 원으로 처리하는 요청 수", "unit": "건" },
+    { "label": "속도", "desc": "1초에 만드는 토큰 수", "unit": "토큰" },
+    { "label": "정확도", "desc": "시험 문항 정답률", "unit": "%" }
+  ],
+  "rows": [
+    { "label": "루미 S", "metric": "비용", "value": 8300 },
+    { "label": "노바 M", "metric": "비용", "value": 2900 },
+    { "label": "아틀라스 L", "metric": "비용", "value": 1000 },
+    { "label": "루미 S", "metric": "속도", "value": 182 },
+    { "label": "노바 M", "metric": "속도", "value": 96 },
+    { "label": "아틀라스 L", "metric": "속도", "value": 41 },
+    { "label": "루미 S", "metric": "정확도", "value": 81 },
+    { "label": "노바 M", "metric": "정확도", "value": 88 },
+    { "label": "아틀라스 L", "metric": "정확도", "value": 91 }
+  ]
+}

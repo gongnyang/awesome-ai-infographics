@@ -1,0 +1,35 @@
+{
+  "slug": "concat-axis-union",
+  "family": "infographic",
+  "kind": "관측표의 행과 열 결합",
+  "ko": "관측표의 행과 열 결합",
+  "oneLiner": "세로로 붙이면 없는 열은 결측",
+  "question": "과정·구조",
+  "shape": "matrix",
+  "answers": [
+    "과정·구조"
+  ],
+  "useWhen": "같은 구역을 관측한 두 표의 결합 방향",
+  "avoid": "키 중복으로 행 수가 늘어나는 조인을 설명할 때",
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "expression": [
+    "한 곳 강조",
+    "직접 라벨"
+  ],
+  "dataShape": "title, titleEm, kicker, note, leftName, rightName, keyName, aName, bName, rows[{label,value,rain}]",
+  "en": "Concat along axis",
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ],
+  "motion": "none",
+  "motionRef": []
+}

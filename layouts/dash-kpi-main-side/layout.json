@@ -1,0 +1,44 @@
+{
+  "slug": "dash-kpi-main-side",
+  "ko": "대시보드 숫자 띠와 주인공, 옆 보조",
+  "en": "Dashboard KPI, main, side",
+  "oneLiner": "위 KPI 띠, 가운데 큰 주인공, 오른쪽 좁은 보조 2칸을 세로로 둔 대시보드 요약 화면 배치.",
+  "slots": [
+    {
+      "name": "title",
+      "role": "글",
+      "ratio": "1184:56"
+    },
+    {
+      "name": "kpi-band",
+      "role": "보조",
+      "ratio": "1184:104"
+    },
+    {
+      "name": "hero",
+      "role": "주인공",
+      "ratio": "820:372"
+    },
+    {
+      "name": "side-1",
+      "role": "보조",
+      "ratio": "340:174"
+    },
+    {
+      "name": "side-2",
+      "role": "보조",
+      "ratio": "340:174"
+    },
+    {
+      "name": "foot",
+      "role": "글",
+      "ratio": "1184:20"
+    }
+  ],
+  "useWhen": "대시보드 요약 화면에서 핵심 지표 띠와 주된 차트 하나, 곁들일 분포나 순위 둘을 한 화면에 둘 때 고름.",
+  "avoid": "옆 보조 칸이 주인공만큼 중요하면 쓰지 않고 화면을 나눔.",
+  "fitsFamilies": [
+    "chart",
+    "scene"
+  ]
+}

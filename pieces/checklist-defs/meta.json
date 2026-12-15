@@ -1,0 +1,38 @@
+{
+  "slug": "checklist-defs",
+  "family": "infographic",
+  "kind": "체크 표시 구성 목록",
+  "ko": "체크 표시 + 용어 + 정의의 구성 요소 목록, 한 요소 강조",
+  "en": "Checklist of components: what the whole is, then each component as a checked column with its name and a one-line definition, one component highlighted",
+  "oneLiner": "머리말과 한 줄 풀이 아래, 전체를 뜻하는 가는 테 그릇 안에 구성 요소를 단으로 담은 목록. 비강조 요소는 상자 없이 체크 고리, 이름, 정의 글만 두고, 강조 요소 하나만 그림자로 떠오른 흰 상자가 되어 머리에 납작한 강조 판(체크 + 이름)을 얹음. 이름 줄과 정의 줄은 단끼리 맞춤. 좁은 판은 단 대신 줄로 쌓고 강조 줄만 떠오른 상자",
+  "question": "구성",
+  "shape": "part-whole",
+  "answers": [
+    "구성",
+    "과정·구조"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "강조 면",
+    "체크 표식",
+    "직접 라벨"
+  ],
+  "dataShape": "{kicker, title, titleEm, note, heading: 무엇의 구성인지(선택), desc: 한 줄 풀이(선택), items: [{label: 요소 이름, desc: 정의 한 줄}] 1-6개, focus: 강조할 label(선택, 없으면 첫 요소)} 넓은 판은 단(한 단 150px 이상 들어가는 수까지), 좁은 판은 줄. 자리가 모자라면 강조 요소를 남기고 뒤에서부터 빼고 외 n개",
+  "useWhen": "개념 도입 장에서 「~를 이루는 세 요소」, 「갖춰야 할 구성」을 보이고 그 가운데 이번에 다룰 요소 하나를 짚을 때",
+  "avoid": "요소 사이에 순서·흐름이 있을 때(process-steps-linear), 요소별 수치를 비교할 때(bar-single-accent), 요소가 7개 이상일 때, 용어 하나를 깊게 풀 때(definition-box)",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": "GNWORKS 자체 제작 · AntV list-column-done-list 데이터 구조 참고"
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ]
+}

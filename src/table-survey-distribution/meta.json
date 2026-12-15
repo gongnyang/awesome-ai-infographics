@@ -1,0 +1,29 @@
+{
+  "slug": "table-survey-distribution",
+  "family": "chart",
+  "kind": "응답 분포표",
+  "ko": "응답 분포",
+  "en": "Survey Distribution",
+  "question": "문항별 만족 비율은 어떻게 다른가?",
+  "shape": "문항별 척도 비율 열과 만족선에 맞춘 갈림 막대",
+  "oneLiner": "문항별 척도 비율 열과 만족 칸을 같은 기준선에서 견주는 갈림 막대",
+  "answers": [
+    "비교",
+    "구성"
+  ],
+  "expression": [
+    "직접 라벨",
+    "한 곳 강조"
+  ],
+  "dataShape": "items[{q, dist[]}], scale[], headers[], focus, focusCol, pivot?, digits",
+  "useWhen": "동일한 척도로 여러 문항을 비교할 때",
+  "avoid": "문항마다 척도가 다를 때",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": []
+}

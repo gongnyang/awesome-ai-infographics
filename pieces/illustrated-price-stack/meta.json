@@ -1,0 +1,33 @@
+{
+  "slug": "illustrated-price-stack",
+  "family": "infographic",
+  "ko": "삽화 전후 대비",
+  "kind": "illustrated before-after",
+  "en": "Illustrated notebook price stack",
+  "oneLiner": "두 견적의 권당 단가를 책등 높이로 비교하고 화살표에 변화율을 표시함",
+  "answers": [
+    "비교",
+    "편차"
+  ],
+  "expression": [
+    "제본 수첩 삽화",
+    "값 비례 책등",
+    "변화율 화살표"
+  ],
+  "dataShape": "{kicker,title,titleAccent,note,before:{label,value},after:{label,value},unit,layers:[구성 라벨] 2–3개}. 변화율은 두 양수 단가로 계산",
+  "useWhen": "같은 물건의 전후 단가 변화를 보여 줄 때",
+  "avoid": "서로 다른 사양의 가격을 비교할 때",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "question": "비교/편차",
+  "shape": "two-points",
+  "focus_device": "변화율 화살표",
+  "track": "deck",
+  "themes": []
+}

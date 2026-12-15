@@ -1,0 +1,33 @@
+{
+  "slug": "block-two-option-verdict",
+  "id": "P157",
+  "ko": "두 대안 반 판, 고른 쪽 노랑",
+  "en": "Two-option verdict on a slanted split",
+  "kind": "비교판(대조표)",
+  "answers": [
+    "개념 비교"
+  ],
+  "expression": [
+    "큰 숫자",
+    "한 곳 강조"
+  ],
+  "shape": "options",
+  "domain": "it",
+  "focus_device": "고른 쪽 노랑 반 판",
+  "dataShape": "{title,kicker,note,metric,unit,pickTag,options:[{label,value,chosen?}] 2개} · 같은 기준의 양수 1개씩, chosen 1개",
+  "oneLiner": "판을 비스듬히 둘로 갈라 고른 대안을 더 넓은 노랑 반 판에 세우고 대안마다 핵심 수치 1개와 차이를 보인다.",
+  "useWhen": "대안 두 개를 한 기준 수치로 견주고 어느 쪽으로 정했는지 결론을 보일 때",
+  "avoid": "비교 기준이 여럿이면 compare-two-columns, 대안이 셋 이상이면 순위 조각",
+  "track": "block",
+  "family": "chart",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "question": "개념 비교",
+  "themes": []
+}

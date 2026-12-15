@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>숫자 하나와 근거 비교 · one-number-proof</title>
+<style>
+  :root {
+    --bg: #FAF6EF;
+    --ink: #231C15;
+    --muted: #857868;
+    --accent: #C2570C;
+    --line: 1px;
+    --font: "Pretendard", "Pretendard Variable", system-ui, sans-serif;
+    --pad: 48px;
+    --gap: 24px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; overflow: hidden; background: var(--bg); }
+  body { font-family: var(--font); color: var(--ink); -webkit-font-smoothing: antialiased; }
+
+  /* stage: 1280x720 무대, 창에 비율 유지로 맞춤 */
+  .stage {
+    position: absolute; left: 50%; top: 50%;
+    width: 1280px; height: 720px;
+    transform: translate(-50%, -50%); transform-origin: 50% 50%;
+    background: var(--bg);
+  }
+
+  /* layout: layouts/big-number-with-proof 의 grid 정의 그대로 */
+  .stage {
+    display: grid; padding: var(--pad); gap: var(--gap);
+    grid-template-columns: 480px minmax(0, 1fr);
+    grid-template-rows: 56px minmax(0, 1fr) 20px;
+    grid-template-areas:
+      "title title"
+      "number proof"
+      "foot foot";
+  }
+  [data-slot] { min-width: 0; min-height: 0; }
+  [data-slot="title"] { grid-area: title; }
+  [data-slot="number"] { grid-area: number; }
+  [data-slot="proof"] { grid-area: proof; }
+  [data-slot="foot"] { grid-area: foot; }
+
+  /* recipe: 칸 안 내용 */
+  [data-slot="title"] { display: flex; align-items: flex-end; }
+  [data-slot="title"] h1 { font-size: 32px; font-weight: 700; line-height: 1.25; letter-spacing: -0.02em; word-break: keep-all; }
+  [data-slot="foot"] { display: flex; align-items: center; }
+  [data-slot="foot"] p { font-size: 14px; line-height: 20px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .frame { display: flex; flex-direction: column; gap: 6px; }
+  .frame .cap { flex: none; font-size: 14px; line-height: 18px; font-weight: 600; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .frame iframe { display: block; flex: 1 1 auto; min-height: 0; width: 100%; height: 100%; border: 0; border-radius: 8px; background: var(--bg); }
+  .note { display: flex; flex-direction: column; justify-content: center; gap: 22px; padding: 0 8px; }
+  .note .note-head { font-size: 14px; font-weight: 700; letter-spacing: 0.08em; color: var(--accent); }
+  .note .lead { font-size: 24px; line-height: 1.42; font-weight: 700; letter-spacing: -0.01em; word-break: keep-all; }
+  .note ol { list-style: none; display: flex; flex-direction: column; gap: 0; border-top: var(--line) solid color-mix(in srgb, var(--muted) 45%, var(--bg)); }
+  .note li { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 12px; padding: 14px 0; border-bottom: var(--line) solid color-mix(in srgb, var(--muted) 45%, var(--bg)); font-size: 17px; line-height: 1.45; word-break: keep-all; }
+  .note li b { font-weight: 700; color: var(--accent); }
+  .note li span { color: color-mix(in srgb, var(--ink) 86%, var(--bg)); }
+</style>
+</head>
+<body>
+<main class="stage" data-layout="big-number-with-proof" data-recipe="one-number-proof">
+  <div data-slot="title"><h1>매장에서 남는 빵의 61%가 식빵류에서 나옴</h1></div>
+  <div data-slot="number" class="frame"><p class="cap">남은 빵 2,000개 가운데 식빵류</p><iframe data-piece="waffle-percent" title="남은 빵 가운데 식빵류 비중 61%, 백 칸 와플" loading="lazy"></iframe></div>
+  <div data-slot="proof" class="frame"><p class="cap">품목별 만든 양 대비 남은 비율(%)</p><iframe data-piece="bar-single-accent" title="품목별 만든 양 대비 남은 비율, 식빵류 강조" loading="lazy"></iframe></div>
+  <div data-slot="foot"><p>한 달, 가상 동네 빵집 6개 매장 합계. 왼쪽은 남은 빵 2,000개의 품목 비중, 오른쪽은 많이 남는 품목 5개의 만든 양 대비 남은 비율(%). 예시 데이터(지어낸 수치).</p></div>
+</main>
+<script type="application/json" id="data">
+{
+  "tokens": {
+    "--bg": "#FAF6EF",
+    "--ink": "#231C15",
+    "--muted": "#857868",
+    "--accent": "#C2570C",
+    "--accent-2": "#C2570C"
+  },
+  "slots": {
+    "number": {
+      "piece": "waffle-percent",
+      "data": {
+        "value": 61,
+        "total": 100,
+        "unit": "%",
+        "label": "식빵류",
+        "legend": "한 칸 = 남은 빵 1%"
+      }
+    },
+    "proof": {
+      "piece": "bar-single-accent",
+      "data": {
+        "rows": [
+          {
+            "label": "식빵류",
+            "value": 22,
+            "focus": true
+          },
+          {
+            "label": "바게트",
+            "value": 9
+          },
+          {
+            "label": "페이스트리",
+            "value": 7
+          },
+          {
+            "label": "케이크",
+            "value": 6
+          },
+          {
+            "label": "쿠키",
+            "value": 4
+          }
+        ]
+      }
+    }
+  }
+}
+</script>
+<script>
+  (() => {
+    // 칸마다 조각 주소를 데이터 블록에서 만듦: embed + bare(+ static) + #data=<JSON>. 장의 tokens를 모든 조각에 같이 넘김
+    const still = new URLSearchParams(location.search).get('static') === '1';
+    let cfg = { slots: {} };
+    try { cfg = JSON.parse(document.getElementById('data').textContent); } catch (e) { /* 빈 칸으로 둠 */ }
+    document.querySelectorAll('[data-slot] > iframe[data-piece]').forEach((f) => {
+      const slot = f.parentElement.getAttribute('data-slot');
+      const s = cfg.slots[slot];
+      if (!s) return;
+      const q = 'embed=1&bare=1' + (still ? '&static=1' : '');
+      f.src = '../../pieces/' + s.piece + '/index.html?' + q + '#data=' + encodeURIComponent(JSON.stringify(Object.assign({ tokens: cfg.tokens }, s.data)));
+    });
+    // 무대 1280x720을 창에 맞춰 비율 유지로 늘림
+    const stage = document.querySelector('.stage');
+    function fit() {
+      const k = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+      stage.style.transform = 'translate(-50%, -50%) scale(' + k + ')';
+    }
+    window.addEventListener('resize', fit);
+    fit();
+  })();
+</script>
+</body>
+</html>

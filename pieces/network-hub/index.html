@@ -1,0 +1,175 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>network-hub</title><style>
+:root{--bg:#121523;--ink:#f2f0fa;--muted:#aaaec2;--accent:#b4a0ff;--accent-2:var(--accent);--surface:color-mix(in srgb,var(--bg) 90%,var(--ink));--line:1px;--font:"Pretendard","Pretendard Variable",system-ui,sans-serif}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--font)}.stage{position:absolute;left:50%;top:50%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:46px 62px 29px;gap:22px}.kicker{font-size:16px;font-weight:650;color:var(--muted);margin:0 0 7px}h1{margin:0;line-height:1.25;letter-spacing:-.047em;white-space:nowrap}.plot{position:relative;min-height:0}.plot svg{position:absolute;width:100%;height:100%;font-family:var(--font);font-variant-numeric:tabular-nums}footer{font-size:14px;color:var(--muted)}[data-embed] .stage{padding:14px 20px;gap:8px}[data-bare] .stage{padding:10px 14px;grid-template-rows:1fr}[data-bare] header,[data-bare] footer{display:none}text{letter-spacing:-.025em}
+</style>
+<script data-tokens-override>
+/* #data= 안의 tokens 객체({"--accent":"#..."})를 :root에 덮어씀. 조합·예시가 조각 색을 한 체계로 맞출 때 씀 */
+(function(){function apply(){try{var m=location.hash.match(/(?:^#|&)data=([^&]*)/);if(!m)return;var d=JSON.parse(decodeURIComponent(m[1]));var t=d&&d.tokens;if(!t||typeof t!=="object")return;var s=document.documentElement.style;Object.keys(t).forEach(function(k){if(/^--[a-z0-9-]+$/.test(k))s.setProperty(k,String(t[k]));});}catch(e){}}apply();addEventListener("hashchange",apply);})();
+</script>
+</head><body><main class="stage"><header><p class="kicker" id="kicker"></p><h1 id="title"></h1></header><div class="plot"><svg role="img"></svg></div><footer id="note"></footer></main>
+<script type="application/json" id="data">
+{
+  "kicker": "동아리 활동  /  한 학기",
+  "title": "방송부가 동아리 9곳과 함께한 행사 48건",
+  "note": "가상 활동 기록 · 띠의 굵기와 이름 옆 숫자는 동아리별 공동 행사 건수",
+  "center": "방송부",
+  "labels": 9,
+  "totalLabel": "공동 행사",
+  "links": [
+    {
+      "from": "방송부",
+      "to": "사진부",
+      "value": 10,
+      "group": "기록·보도"
+    },
+    {
+      "from": "방송부",
+      "to": "신문부",
+      "value": 6,
+      "group": "기록·보도"
+    },
+    {
+      "from": "방송부",
+      "to": "영상부",
+      "value": 5,
+      "group": "기록·보도"
+    },
+    {
+      "from": "방송부",
+      "to": "밴드부",
+      "value": 8,
+      "group": "무대·공연"
+    },
+    {
+      "from": "방송부",
+      "to": "연극부",
+      "value": 6,
+      "group": "무대·공연"
+    },
+    {
+      "from": "방송부",
+      "to": "합창부",
+      "value": 4,
+      "group": "무대·공연"
+    },
+    {
+      "from": "방송부",
+      "to": "댄스부",
+      "value": 4,
+      "group": "무대·공연"
+    },
+    {
+      "from": "방송부",
+      "to": "미술부",
+      "value": 3,
+      "group": "전시·제작"
+    },
+    {
+      "from": "방송부",
+      "to": "공예부",
+      "value": 2,
+      "group": "전시·제작"
+    }
+  ]
+}
+</script>
+<script>
+(()=>{
+function draw(d,W,H,narrow){
+  const links=(Array.isArray(d.links)?d.links:[]).map(l=>Array.isArray(l)?{from:l[0],to:l[1],value:l[2]}:l).filter(l=>l&&l.from&&l.to&&l.from!==l.to);
+  const totals=new Map(),groups=new Map();
+  const add=(key,v)=>totals.set(key,(totals.get(key)||0)+v);
+  for(const l of links){const v=Math.max(0,Number(l.value??l.weight??1)||0);add(l.from,v);add(l.to,v);}
+  const hub=d.center||[...totals].sort((a,b)=>b[1]-a[1])[0]?.[0];
+  if(!hub)return;
+  const weights=new Map();
+  for(const l of links){
+    const peer=l.from===hub?l.to:l.to===hub?l.from:null;
+    if(!peer)continue;
+    weights.set(peer,(weights.get(peer)||0)+Math.max(0,Number(l.value??l.weight??1)||0));
+    groups.set(peer,l.group||'');
+  }
+  const entries=[...weights].map(([key,v])=>({key,v,g:groups.get(key)})).sort((a,b)=>a.g.localeCompare(b.g)||b.v-a.v);
+  const buckets=[];
+  for(const e of entries){if(!buckets.length||buckets.at(-1)[0].g!==e.g)buckets.push([]);buckets.at(-1).push(e);}
+  const sides=[[],[]];
+  if(buckets.length===1){const k=Math.ceil(entries.length/2);sides[0]=entries.slice(0,k);sides[1]=entries.slice(k);}
+  else for(const bucket of buckets.sort((a,b)=>b.length-a.length)) sides[sides[0].length<=sides[1].length?0:1].push(...bucket);
+  const cx=W/2,cy=H/2,r=Math.min(W*.12,H*.29),max=Math.max(1,...weights.values()),fs=narrow?18:17;
+  const total=[...weights.values()].reduce((a,b)=>a+b,0);
+  const labels=[];
+  sides.forEach((items,side)=>{
+    const sign=side?1:-1,anchor=side?'start':'end',edge=cx+sign*W*.307,tx=edge+sign*(Math.min(H*.1,r*.30)*.54+6);
+    const groupsOnSide=new Set(items.map(e=>e.g).filter(Boolean)).size;
+    const row=Math.min((H-12)/(items.length+groupsOnSide*.9||1),narrow?62:83);
+    let pos=(H-row*(items.length+groupsOnSide*.9))/2,prev=null;
+    for(const e of items){
+      if(e.g&&prev!==e.g){
+        labels.push(()=>label(tx,posY,e.g,fs,muted,550,anchor,W*.17));
+        const posY=pos+row*.43;pos+=row*.9;
+      }
+      prev=e.g;
+      const y=pos+row*.5;pos+=row;
+      const band=Math.min(row*.57,r*.30)*e.v/max;
+      const port=cy+(y-cy)*.32;
+      const color=mix(accent,muted,30+65*e.v/max);
+      path('M'+cx+' '+port+' C'+(cx+sign*W*.16)+' '+port+' '+(edge-sign*W*.14)+' '+y+' '+edge+' '+y,color,band);
+      el('circle',{cx:edge,cy:y,r:Math.max(3,band*.54),fill:color});
+      labels.push(()=>label(tx,y,e.key+'  '+fmt(e.v),narrow?18:22,ink,600,anchor,Math.min(tx,W-tx)-3));
+    }
+  });
+  el('circle',{cx,cy,r:r+6,fill:bg});
+  el('circle',{cx,cy,r,fill:accent});
+  label(cx,cy-r*.50,hub,narrow?20:24,bg,720,'middle',r*1.55);
+  const figure=fmt(total);
+  label(cx,cy+r*.04,figure,Math.min(r*.91,r*2.5/Math.max(2,figure.length)),bg,800,'middle',r*1.85);
+  label(cx,cy+r*.58,d.totalLabel||'연결 합계',fs,bg,570,'middle',r*1.55);
+  labels.forEach(show=>show());
+}
+const root = document.documentElement, stage = document.querySelector('.stage');
+const plot = document.querySelector('.plot'), svg = document.querySelector('svg');
+const params = new URLSearchParams(location.search);
+for (const flag of ['embed','bare','static']) root.toggleAttribute('data-'+flag, params.get(flag)==='1');
+const embed = root.hasAttribute('data-embed');
+const ink='var(--ink)', bg='var(--bg)', accent='var(--accent)', muted='var(--muted)', surface='var(--surface)';
+const mix=(a,b,n)=>'color-mix(in srgb, '+a+' '+n+'%, '+b+')';
+const fmt=v=>typeof v==='number'?v.toLocaleString('ko-KR',{maximumFractionDigits:5}):String(v??'');
+function el(tag, attrs, host=svg){
+  const node=document.createElementNS(svg.namespaceURI, tag);
+  for(const [key,value] of Object.entries(attrs)) node.setAttribute(key,value);
+  host.appendChild(node);
+  return node;
+}
+function label(x,y,value,size,fill=ink,weight=500,anchor='start',limit=Infinity){
+  const node=el('text',{x,y,fill,'font-size':size,'font-weight':weight,'text-anchor':anchor,'dominant-baseline':'central'});
+  node.textContent=value??'';
+  if(node.getComputedTextLength()>limit && limit>0){
+    const full=node.textContent;
+    while(node.textContent.length>1 && node.getComputedTextLength()>limit) node.textContent=node.textContent.slice(0,-2)+'…';
+    el('title',{},node).textContent=full;
+  }
+  return node;
+}
+function path(d,stroke,width,fill='none'){
+  return el('path',{d,stroke,'stroke-width':width,fill});
+}
+function render(){
+  const data=JSON.parse(document.querySelector('#data').textContent);
+  try{if(location.hash.startsWith('#data=')) Object.assign(data,JSON.parse(decodeURIComponent(location.hash.slice(6))));}catch{}
+  const width=embed?Math.max(640,Math.min(1280,innerWidth)):1280;
+  const scale=embed?innerWidth/width:Math.min(innerWidth/1280,innerHeight/720);
+  stage.style.width=width+'px'; stage.style.height=(embed?innerHeight/scale:720)+'px';
+  stage.style.transform='translate(-50%,-50%) scale('+scale+')';
+  for(const id of ['title','note','kicker']) document.getElementById(id).textContent=data[id]||'';
+  const heading=document.getElementById('title');
+  heading.style.fontSize=(embed?30:43)+'px';
+  while(heading.clientWidth && heading.scrollWidth>heading.clientWidth && parseFloat(heading.style.fontSize)>18) heading.style.fontSize=(parseFloat(heading.style.fontSize)-1)+'px';
+  const W=plot.clientWidth,H=plot.clientHeight;
+  svg.replaceChildren(); svg.setAttribute('viewBox','0 0 '+W+' '+H);
+  svg.setAttribute('aria-label',data.title||document.title);
+  if(H>0 && W>0) draw(data,W,H,embed&&width<900);
+}
+addEventListener('resize',render); addEventListener('hashchange',render);
+document.fonts.ready.then(render);
+})();
+</script></body></html>

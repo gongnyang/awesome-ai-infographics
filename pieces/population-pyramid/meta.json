@@ -1,0 +1,41 @@
+{
+  "slug": "population-pyramid",
+  "family": "chart",
+  "kind": "인구 피라미드",
+  "ko": "나이 구간 양쪽 막대",
+  "en": "Population pyramid with one bulging band accented",
+  "oneLiner": "가운데 나이 구간 열을 두고 두 집단을 같은 눈금의 막대로 왼쪽·오른쪽에 뻗은 뒤 불룩한 한 구간 줄만 두껍게 키워 그 쪽 막대를 강조 면으로 칠하고 막대 끝 안에 인원을 넣는 인구 피라미드. 나머지 막대도 끝 안에 값",
+  "question": [
+    "분포",
+    "비교"
+  ],
+  "shape": "category-series",
+  "answers": [
+    "분포",
+    "비교"
+  ],
+  "expression": [
+    "직접 라벨",
+    "한 곳 강조"
+  ],
+  "dataShape": "{kicker, title, titleEm, note, unit, leftName, rightName(집단 이름, 위에 합계와 함께), focusSide: 'left'|'right'(없으면 가장 큰 값이 있는 쪽), focus: 구간 이름|0부터 번호(없으면 강조 쪽 가장 큰 구간), max(눈금 끝, 선택), rows: [{label, left, right}] 2-12구간(13구간부터 잘림). 위에서 아래로 rows 순서",
+  "useWhen": "나이·근속 같은 순서 구간마다 두 집단(성별, 두 해) 인원을 맞대어 한쪽이 불룩한 구간이 결론일 때",
+  "avoid": "인원이 200명 안쪽이라 사람 하나하나를 보이고 싶으면 unit-people-pyramid, 집단이 셋 이상이면 bar-grouped-series, 구간에 순서가 없을 때",
+  "motion": "등장",
+  "motionRef": [
+    "bar-grow"
+  ],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ]
+}

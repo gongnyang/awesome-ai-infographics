@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dash-scorecard-rows</title>
+<style>
+  /* 색: kit/themes/glow.css 값 그대로 */
+  :root {
+    --bg: #010102;
+    --surface: #0F1011;
+    --ink: #F7F8F8;
+    --muted: #8A8F98;
+    --note: #62666D;
+    --label: #D0D6E0;
+    --accent: #A9B1FF;
+    --accent-2: #828FFF;
+    --bad: #FF6B70;
+    --line: 1px;
+    --font: "Pretendard Variable", "Pretendard", "Noto Sans CJK KR", system-ui, sans-serif;
+    --pad: 20px;
+    --gap: 12px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; overflow: hidden; background: var(--bg); }
+  body { font-family: var(--font); color: var(--ink); -webkit-font-smoothing: antialiased; }
+
+  /* stage: 1280x720 무대, 창에 비율 유지로 맞춤 */
+  .stage {
+    position: absolute; left: 50%; top: 50%;
+    width: 1280px; height: 720px;
+    transform: translate(-50%, -50%); transform-origin: 50% 50%;
+    background: radial-gradient(circle 380px at 30% 92%, rgba(94, 106, 210, .14), transparent 70%), var(--bg);
+  }
+
+  /* layout: 조합이 그대로 가져다 쓰는 grid 정의. 영역 이름 | 지표 3칸 띠(핵심 지표 칸에 12주 추이), 아래 보조 2칸도 같은 세로선 */
+  .stage {
+    display: grid; padding: var(--pad) 20px 14px; column-gap: var(--gap); row-gap: 5px;
+    grid-template-columns: 128px minmax(0, 1fr) 452px;
+    grid-template-rows: 52px 16px repeat(4, minmax(0, 1fr)) 236px 16px;
+    grid-template-areas:
+      "title title filter"
+      "colhead colhead colhead"
+      "name-1 metrics-1 metrics-1"
+      "name-2 metrics-2 metrics-2"
+      "name-3 metrics-3 metrics-3"
+      "name-4 metrics-4 metrics-4"
+      "bottom-1 bottom-1 bottom-2"
+      "foot foot foot";
+  }
+  [data-slot] { min-width: 0; min-height: 0; }
+  [data-slot="title"] { grid-area: title; }
+  [data-slot="filter"] { grid-area: filter; }
+  [data-slot="colhead"] { grid-area: colhead; }
+  [data-slot="name-1"] { grid-area: name-1; } [data-slot="metrics-1"] { grid-area: metrics-1; }
+  [data-slot="name-2"] { grid-area: name-2; } [data-slot="metrics-2"] { grid-area: metrics-2; }
+  [data-slot="name-3"] { grid-area: name-3; } [data-slot="metrics-3"] { grid-area: metrics-3; }
+  [data-slot="name-4"] { grid-area: name-4; } [data-slot="metrics-4"] { grid-area: metrics-4; }
+  [data-slot="bottom-1"] { grid-area: bottom-1; margin-top: 8px; }
+  [data-slot="bottom-2"] { grid-area: bottom-2; margin-top: 8px; }
+  [data-slot="foot"] { grid-area: foot; }
+
+  /* 제목 줄: 결론 문장 + 필터 칩 */
+  [data-slot="title"] { display: flex; flex-direction: column; justify-content: flex-end; gap: 5px; }
+  .kicker { font-size: 13px; color: var(--muted); }
+  h1 { font-size: 25px; font-weight: 600; letter-spacing: -0.025em; line-height: 1.15; white-space: nowrap; }
+  [data-slot="filter"] { display: flex; justify-content: flex-end; align-items: flex-end; gap: 8px; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border-radius: 15px;
+    background: rgba(247, 248, 248, .05); box-shadow: inset 0 0 0 1px rgba(247, 248, 248, .12);
+    font-size: 13px; color: var(--label); white-space: nowrap; }
+  .chip span { color: var(--muted); }
+
+  /* 성적표 머리와 줄 */
+  [data-slot="colhead"] { display: grid; grid-template-columns: subgrid; font-size: 13px; color: var(--muted); align-items: end; }
+  [data-slot="colhead"] b { color: var(--label); font-weight: 600; margin-right: 4px; }
+  .row { background: var(--surface); box-shadow: inset 0 0 0 1px rgba(247, 248, 248, .06); }
+  [data-slot^="name-"] { border-radius: 8px 0 0 8px; display: flex; flex-direction: column; justify-content: center; padding: 0 14px; margin-right: calc(var(--gap) * -1); }
+  [data-slot^="metrics-"] { border-radius: 0 8px 8px 0; display: flex; }
+  .area { font-size: 17px; font-weight: 700; letter-spacing: -0.02em; }
+  .meet { margin-top: 3px; font-size: 13px; color: var(--muted); }
+  .meet.miss { color: var(--bad); font-weight: 700; }
+  .row.is-miss { box-shadow: inset 0 0 0 1px rgba(255, 107, 112, .28); }
+
+  /* 아래 보조 2칸 */
+  .cell { display: flex; flex-direction: column; padding: 12px 4px 4px; border-radius: 10px; background: var(--surface);
+    box-shadow: inset 0 0 0 1px rgba(247, 248, 248, .06); }
+  .cell h2 { padding: 0 14px; font-size: 13px; font-weight: 400; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cell h2 b { font-size: 14px; font-weight: 600; color: var(--label); margin-right: 6px; }
+  .cell[data-role="주인공"] { background: linear-gradient(180deg, #15172E 0%, #0F1011 55%);
+    box-shadow: inset 0 0 0 1px rgba(169, 177, 255, .38), 0 0 44px rgba(94, 106, 210, .2); }
+  .cell[data-role="주인공"] h2 b { color: var(--ink); font-size: 15px; }
+  iframe { flex: 1; width: 100%; min-height: 0; border: 0; display: block; background: transparent; }
+
+  [data-slot="foot"] { font-size: 12px; color: var(--note); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; align-self: end; }
+</style>
+</head>
+<body>
+<main class="stage" data-layout="dash-scorecard-rows">
+  <header data-slot="title" data-role="글">
+    <p class="kicker" id="kicker"></p>
+    <h1 id="title"></h1>
+  </header>
+  <nav data-slot="filter" data-role="글" id="filters" aria-label="필터"></nav>
+  <div data-slot="colhead" data-role="글" id="colhead"></div>
+  <!-- 영역 줄 4개는 데이터에서 채움: name-n(글), metrics-n(지표 3칸 띠, 핵심 지표 칸에 12주 추이) -->
+  <section data-slot="bottom-1" data-role="주인공" class="cell"><h2 data-label="bottom-1"></h2><iframe data-piece="bottom-1" title="일별 포장 불량률 관리도"></iframe></section>
+  <section data-slot="bottom-2" data-role="보조" class="cell"><h2 data-label="bottom-2"></h2><iframe data-piece="bottom-2" title="포장 불량 유형 순위"></iframe></section>
+  <footer data-slot="foot" data-role="글" id="foot"></footer>
+</main>
+
+<!-- 데이터는 이 블록 한 곳. 성적표 줄과 조각별 #data= 는 아래 스크립트가 여기서 계산해 만듦 -->
+<script type="application/json" id="data">
+{
+  "theme": "glow",
+  "kicker": "가상 식품 공장 생산관리팀 주간 성적표, 2026년 50주차",
+  "title": "포장 불량률만 목표를 넘고, 불량의 49%가 실링 불량",
+  "foot": "예시 데이터, 가상 식품 공장. 포장 불량률 = 불량 ÷ 포장량. 관리 범위 0.4-2.0%는 품질팀 기준, 목표는 연간 계획 값. 추이는 39-50주차.",
+  "filters": [["기간", "50주차"], ["공장", "전체 2곳"], ["비교", "전주·목표"]],
+  "areas": [
+    { "name": "원료 입고",
+      "volume": { "label": "입고량", "unit": "톤", "now": 412, "prev": 398 },
+      "kpi": { "label": "입고 검사 시간", "unit": "시간", "target": 4.0, "better": "down",
+               "series": [3.8, 3.6, 3.9, 3.5, 3.4, 3.6, 3.3, 3.5, 3.4, 3.3, 3.4, 3.2] },
+      "quality": { "label": "원료 부적합률", "unit": "%", "now": 0.6, "prev": 0.7, "target": 1.0, "better": "down" } },
+    { "name": "생산",
+      "volume": { "label": "생산량", "unit": "천 개", "now": 1284, "prev": 1236 },
+      "kpi": { "label": "설비 가동률", "unit": "%", "target": 85, "better": "up",
+               "series": [84.1, 85.0, 85.6, 84.8, 86.2, 86.0, 86.9, 87.1, 86.4, 87.0, 86.8, 87.5] },
+      "quality": { "label": "수율", "unit": "%", "now": 96.8, "prev": 96.5, "target": 96, "better": "up" } },
+    { "name": "포장",
+      "volume": { "label": "포장량", "unit": "천 개", "now": 1262, "prev": 1215 },
+      "kpi": { "label": "포장 불량률", "unit": "%", "target": 1.0, "better": "down",
+               "series": [0.8, 0.9, 0.8, 0.9, 1.0, 0.9, 0.9, 1.0, 1.1, 1.2, 1.4, 1.9] },
+      "quality": { "label": "라인 정지", "unit": "시간", "now": 4.5, "prev": 5.2, "target": 6.0, "better": "down" } },
+    { "name": "출하",
+      "volume": { "label": "출하량", "unit": "천 개", "now": 1248, "prev": 1198 },
+      "kpi": { "label": "납기 준수율", "unit": "%", "target": 98.0, "better": "up",
+               "series": [98.1, 98.3, 98.0, 98.5, 98.2, 98.6, 98.4, 98.3, 98.7, 98.2, 98.5, 98.4] },
+      "quality": { "label": "고객 클레임", "unit": "건", "now": 14, "prev": 17, "target": 20, "better": "down" } }
+  ],
+  "packing": {
+    "control": { "upper": 2.0, "lower": 0.4 },
+    "w49": { "rates": [1.3, 1.4, 1.5, 1.4, 1.5, 1.3, 1.4], "start": [11, 30] },
+    "w50": { "packed": [186000, 190000, 188000, 184000, 192000, 172000, 150000],
+             "defects": [2600, 2900, 5600, 5100, 3300, 2500, 2000], "start": [12, 7] }
+  },
+  "defectTypes": {
+    "실링 불량":      [5300, 11800],
+    "라벨":           [4700, 4900],
+    "중량":           [3500, 3600],
+    "찌그러짐":       [1800, 1900],
+    "인쇄":           [1100, 1100],
+    "기타":           [610, 700]
+  },
+  "tokens": { "--bg": "rgba(0, 0, 0, 0)", "--surface": "rgba(0, 0, 0, 0)", "--stage-deco": "none" }
+}
+</script>
+<script>
+  (() => {
+    const D = JSON.parse(document.getElementById('data').textContent);
+    const sum = (a) => a.reduce((s, v) => s + v, 0);
+    const r1 = (v) => Math.round(v * 10) / 10;
+    const r2 = (v) => Math.round(v * 100) / 100;
+    const last = (a) => a[a.length - 1];
+    const mk = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; };
+    const ok = (m, v) => (m.better === 'down' ? v <= m.target : v >= m.target);
+    const P = D.packing, T = Object.entries(D.defectTypes);
+    const pack = D.areas.find((a) => a.name === '포장');
+
+    // 숫자 맞춤: 50주 일별 포장 합 = 포장량, 불량 ÷ 포장량 = 50주 불량률, 유형 합 = 불량 합, 49주 유형 합 ÷ 포장량 = 49주 불량률
+    const def50 = sum(P.w50.defects), def49 = sum(T.map(([, v]) => v[0]));
+    [
+      ['50주 일별 포장 합', sum(P.w50.packed) / 1000, pack.volume.now],
+      ['50주 불량률', r1(def50 / sum(P.w50.packed) * 100), last(pack.kpi.series)],
+      ['50주 유형 합', sum(T.map(([, v]) => v[1])), def50],
+      ['49주 불량률', r1(def49 / (pack.volume.prev * 1000) * 100), pack.kpi.series[pack.kpi.series.length - 2]],
+      ['49주 일별 평균', r1(sum(P.w49.rates) / 7), pack.kpi.series[pack.kpi.series.length - 2]],
+      ['실링 몫 49%', Math.round(D.defectTypes['실링 불량'][1] / def50 * 100), 49],
+    ].forEach(([n, a, b]) => { if (a !== b) console.error('데이터 불일치: ' + n + ' ' + a + ' != ' + b); });
+
+    // 제목 줄
+    document.getElementById('kicker').textContent = D.kicker;
+    document.getElementById('title').textContent = D.title;
+    document.getElementById('foot').textContent = D.foot;
+    const nav = document.getElementById('filters');
+    D.filters.forEach(([k, v]) => { const c = mk('span', 'chip'); c.append(mk('span', '', k), document.createTextNode(v)); nav.appendChild(c); });
+
+    // 성적표 머리
+    const ch = document.getElementById('colhead');
+    [['영역', ''], ['처리량 · 핵심 지표 · 품질', '전주와 목표 대비, 핵심 지표 추이는 39-50주차']].forEach(([b, rest]) => {
+      const d = mk('div'); d.append(mk('b', '', b)); if (rest) d.append(rest); d.style.paddingLeft = '14px'; ch.appendChild(d);
+    });
+    ch.children[1].style.gridColumn = '2 / 4';
+
+    // 줄마다 이름 칸(글) + 지표 띠 + 추이
+    const stage = document.querySelector('.stage');
+    const pieces = {};
+    D.areas.forEach((a, i) => {
+      const n = i + 1, v = a.volume, k = a.kpi, q = a.quality;
+      const kNow = last(k.series), kPrev = k.series[k.series.length - 2];
+      const met = [ok(k, kNow), ok(q, q.now)].filter(Boolean).length;
+      const miss = met < 2;
+      const name = mk('div', 'row' + (miss ? ' is-miss' : '')); name.dataset.slot = 'name-' + n; name.dataset.role = '글';
+      name.append(mk('div', 'area', a.name), mk('div', 'meet' + (miss ? ' miss' : ''), '목표 ' + met + '/2 달성'));
+      const metrics = mk('section', 'row'); metrics.dataset.slot = 'metrics-' + n; metrics.dataset.role = '보조';
+      const mf = mk('iframe'); mf.dataset.piece = 'metrics-' + n; mf.title = a.name + ' 지표 3칸'; metrics.appendChild(mf);
+      stage.insertBefore(name, document.querySelector('[data-slot="bottom-1"]'));
+      stage.insertBefore(metrics, document.querySelector('[data-slot="bottom-1"]'));
+
+      const tgt = (m) => '목표 ' + m.target + m.unit + (m.better === 'down' ? ' 이하' : ' 이상');
+      const dU = (u) => (u === '%' ? '%p' : u);
+      pieces['metrics-' + n] = ['kpi-strip-status', false, {
+        focus: miss ? (ok(k, kNow) ? q.label : k.label) : undefined,
+        items: [
+          { label: v.label, value: v.now, unit: v.unit, delta: r1((v.now / v.prev - 1) * 100), compare: '전주 대비' },
+          { label: k.label, value: kNow, unit: k.unit, delta: r2(kNow - kPrev), deltaUnit: dU(k.unit), better: k.better,
+            compare: tgt(k), series: k.series, status: ok(k, kNow) ? undefined : 'bad' },
+          { label: q.label, value: q.now, unit: q.unit, delta: r2(q.now - q.prev), deltaUnit: dU(q.unit), better: q.better,
+            compare: tgt(q), status: ok(q, q.now) ? undefined : 'bad' },
+        ],
+      }];
+    });
+
+    // 아래 보조 2칸
+    const setHead = (key, b, rest) => { const h = document.querySelector('[data-label="' + key + '"]'); h.append(mk('b', '', b), rest); };
+    setHead('bottom-1', '일별 포장 불량률', '49-50주차, %, 띠는 관리 범위 ' + P.control.lower + '-' + P.control.upper + '%');
+    setHead('bottom-2', '포장 불량 유형', '50주차, 개, 눈금은 49주차');
+    const dayNames = ['월', '화', '수', '목', '금', '토', '일'];
+    const dayLabel = (start, i) => { const dt = new Date(2026, start[0] - 1, start[1] + i); return (dt.getMonth() + 1) + '/' + dt.getDate() + ' ' + dayNames[i]; };
+    const days = P.w49.rates.map((v, i) => ({ label: dayLabel(P.w49.start, i), value: v }))
+      .concat(P.w50.packed.map((p, i) => ({ label: dayLabel(P.w50.start, i), value: r2(P.w50.defects[i] / p * 100) })));
+    pieces['bottom-1'] = ['line-control-band', true, {
+      unit: '%', upper: P.control.upper, lower: P.control.lower, upperText: '관리 상한', lowerText: '관리 하한', valueText: '포장 불량률', rows: days,
+    }];
+    pieces['bottom-2'] = ['bar-ranked-top-n', false, {
+      unit: '개', compareLabel: '49주', rows: T.map(([label, v]) => ({ label, value: v[1], compare: v[0] })),
+    }];
+
+    Object.entries(pieces).forEach(([slot, [slug, hero, body]]) => {
+      const data = Object.assign({ tokens: D.tokens }, body);
+      const q = 'embed=1&bare=1&static=1&theme=' + D.theme + (hero ? '' : '&calm=1');
+      document.querySelector('[data-piece="' + slot + '"]').src =
+        '../../pieces/' + slug + '/index.html?' + q + '#data=' + encodeURIComponent(JSON.stringify(data));
+    });
+
+    // 무대 1280x720을 창에 맞춰 비율 유지로 늘림
+    function fit() {
+      const s = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+      stage.style.transform = 'translate(-50%, -50%) scale(' + s + ')';
+    }
+    window.addEventListener('resize', fit);
+    fit();
+  })();
+</script>
+</body>
+</html>

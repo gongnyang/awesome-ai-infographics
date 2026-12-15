@@ -1,0 +1,20 @@
+{
+  "slug": "venn-sets-overlap",
+  "family": "chart",
+  "kind": "벤",
+  "ko": "집합 2-3개 겹침 크기",
+  "en": "Area-proportional Venn with the center overlap accented",
+  "oneLiner": "원 넓이를 집합 크기, 두 원이 겹친 넓이를 공통 크기로 맞춰 집합 2-3개를 겹쳐 놓고, 가장 많이 겹친 가운데 칸만 강조 면으로 칠해 그 안에 그 칸 수를 넣는 벤 다이어그램",
+  "question": ["구성", "관계"],
+  "shape": "part-whole",
+  "answers": ["구성", "관계"],
+  "expression": ["직접 라벨", "한 곳 강조", "표식 안 숫자", "범례 없음"],
+  "dataShape": "{kicker, title, titleEm, note, unit, focusLabel(강조 숫자 위 이름, 기본 「A·B·C 모두」), sub(강조 숫자 위 근거 글, 기본 「전체 n 가운데」), sets: [{label, value}] 1-3개, overlaps: [{sets: [집합 이름 2-3개], value: 그 집합들을 함께 쓴 전체 수(더 많이 겹친 칸 포함)}] 0-4개}. 칸 수는 겹침 값에서 빼서 셈. 둘 겹침이 셋 겹침보다 작으면 셋 겹침으로 맞춤. 0인 집합은 그리지 않음",
+  "useWhen": "고객·사용자 같은 실제 무리가 채널·제품 2-3곳에 겹쳐 있고 그 겹친 크기가 결론일 때",
+  "avoid": "집합이 4개 이상이면 upset 꼴 막대, 개념끼리 겹침을 말할 때는 venn-concept, 사람을 점으로 세고 싶으면 unit-venn-dots. 셋 겹침 넓이는 근사라 정밀 비교에는 쓰지 않음",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": { "type": "original", "from": "" },
+  "license": "MIT",
+  "credits": []
+}

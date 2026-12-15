@@ -1,0 +1,38 @@
+{
+  "slug": "raw-table-row-flag",
+  "family": "chart",
+  "kind": "원본 표 한 줄 강조",
+  "ko": "원본 행 데이터 표에서 한 줄을 강조하고 받침에 이름과 숫자를 붙임",
+  "en": "Raw data table with one row as a thin focus stem that runs into a number plinth: what this one row is, and why",
+  "oneLiner": "열 이름과 값을 원본 그대로(고정폭 글꼴, 숫자 열 오른쪽 정렬, 빈 값은 NULL) 6-10줄 깔고 그중 한 줄만 가는 강조 줄기로 칠함. 줄기는 표 오른쪽 끝에서 한 몸인 받침으로 이어져 「이 한 줄이 주문 1건」 같은 이름과 큰 숫자를 담고, 왜 이 줄인지 한 줄은 받침 안(안 들어가면 바로 아래). 표 위에 표 이름과 전체 대비 보인 행·열 수",
+  "question": "단일 수치",
+  "shape": "table",
+  "answers": [
+    "단일 수치",
+    "구성"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "표식 안 숫자",
+    "원본 값 그대로",
+    "고정폭 글꼴"
+  ],
+  "dataShape": "{kicker, title, titleEm, note, table: {name: 표 이름, rows: 전체 행 수, cols: 전체 열 수}(선택, 글이면 이름만), columns: [열 이름 그대로] 12열까지, rows: [[칸 값, …]] 또는 [{열 이름: 값}] (받는 범위 6-10줄, null은 NULL로), flagRow: 강조 줄 번호(0부터) 또는 첫 열 값(없거나 틀리면 첫 줄), flag: {text: 꼬리표 이름(예: 이 한 줄이 주문), value: 큰 숫자 또는 짧은 글, unit, why: 왜 이 줄인지 한 줄, col: 좁은 칸에서도 남길 열 이름}(글이면 text만)}. 숫자 열은 칸 값이 모두 숫자일 때 오른쪽 정렬. 10줄을 넘으면 강조 줄을 품는 10줄만 그리고 표 위에 「n행 중 10행」. 좁은 칸은 글자를 줄이고, 그래도 안 들어가면 열을 왼쪽부터 들어가는 만큼만 그리고 「열 a개 중 b개」",
+  "useWhen": "강의의 데이터 읽기 장·단위 정의 장, 분석 보고 덱의 원자료 장. 가공 전 표를 그대로 보이면서 한 줄이 무엇인지(주문 1건, 이상값 1건, 취소 1건) 짚을 때",
+  "avoid": "여러 숫자 비교가 결론일 때(table-base-numeric), 증감이 결론일 때(table-delta-arrows), 강조할 줄이 여럿일 때, 열이 12개를 넘고 모두 봐야 할 때",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": "GNWORKS 자체 제작"
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ]
+}

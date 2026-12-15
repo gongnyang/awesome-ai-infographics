@@ -1,0 +1,37 @@
+{
+  "slug": "oss-mermaid-state",
+  "family": "infographic",
+  "kind": "상태도",
+  "ko": "Mermaid 상태도",
+  "en": "Mermaid state diagram",
+  "oneLiner": "시작점과 끝점 사이 상태 넷과 전이 이름을 둥근 상자와 화살표로 그린 Mermaid 기본 상태도",
+  "answers": [
+    "흐름",
+    "과정·구조"
+  ],
+  "expression": [
+    "둥근 상자",
+    "화살표 연결",
+    "선 이름"
+  ],
+  "dataShape": "{kicker, title, note, code: Mermaid 원문, labels: 그린 뒤 글자를 바꿀 이름 표(선택, 생키 문법이 한글을 못 읽어 씀), codeNarrow: 좁은 판(520px 미만)용 원문(선택), maxScale: 확대 상한(기본 1.5)}",
+  "useWhen": "대상이 어떤 사건으로 어떤 상태로 바뀌는지 보일 때",
+  "avoid": "상태가 10개를 넘거나 시간 길이가 중요할 때",
+  "motion": "없음",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": "Mermaid 기본 예제 꼴"
+  },
+  "license": "MIT",
+  "credits": [
+    {
+      "title": "Mermaid 12.4.1",
+      "url": "https://github.com/mermaid-js/mermaid",
+      "license": "MIT"
+    }
+  ],
+  "track": "base",
+  "engine": "mermaid",
+  "themes": []
+}

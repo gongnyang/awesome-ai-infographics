@@ -1,0 +1,144 @@
+{
+  "slug": "keynote",
+  "ko": "행사·키노트 장표",
+  "reader": "객석. 멀리서 봄",
+  "themes": [
+    "d-block",
+    "a-glow"
+  ],
+  "slides": [
+    {
+      "slide": "cover",
+      "ko": "표지: 덱의 결론 한 문장",
+      "recipes": [
+        "cover-statement-figure"
+      ],
+      "layouts": [
+        "cover-title-visual"
+      ],
+      "pieces": [
+        "block-cover-number",
+        "kpi-card-hero",
+        "number-with-proof-chips",
+        "raw-table-row-flag",
+        "definition-box",
+        "oss-echarts-gauge"
+      ],
+      "examples": []
+    },
+    {
+      "slide": "statement",
+      "ko": "한 문장: 큰 문장 하나와 근거 띠",
+      "recipes": [],
+      "layouts": [
+        "statement-only"
+      ],
+      "pieces": [
+        "kpi-strip-status",
+        "number-with-proof-chips",
+        "scale-contrast-small-vs-large",
+        "block-cover-number",
+        "document-pile-scale",
+        "oss-echarts-gauge"
+      ],
+      "examples": []
+    },
+    {
+      "slide": "one-number",
+      "ko": "한 숫자와 근거",
+      "recipes": [
+        "oss-member-return",
+        "one-number-proof"
+      ],
+      "layouts": [
+        "statement-only"
+      ],
+      "pieces": [
+        "kpi-strip-status",
+        "number-with-proof-chips",
+        "block-cover-number",
+        "unit-pictograph-one-in-n",
+        "raw-table-row-flag",
+        "oss-plot-waffle"
+      ],
+      "examples": []
+    },
+    {
+      "slide": "before-after",
+      "ko": "전후 비교",
+      "recipes": [
+        "before-after-process",
+        "before-after-two-up"
+      ],
+      "layouts": [],
+      "pieces": [
+        "block-before-after-halves",
+        "illustrated-price-stack",
+        "block-period-shift",
+        "oss-plot-arrow",
+        "balance-scale-equal",
+        "bar-overlap-prior-period"
+      ],
+      "examples": []
+    },
+    {
+      "slide": "quote",
+      "ko": "인용: 현장 한 마디와 받치는 숫자",
+      "recipes": [],
+      "layouts": [
+        "quote-attribution"
+      ],
+      "pieces": [
+        "unit-pictograph-one-in-n",
+        "unit-dots-people-share",
+        "unit-parliament-seats",
+        "block-cover-number",
+        "evidence-capture-highlight",
+        "oss-plot-waffle"
+      ],
+      "examples": []
+    },
+    {
+      "slide": "big-statement-proof",
+      "ko": "큰 문장과 근거",
+      "recipes": [
+        "big-statement-proof",
+        "oss-member-return",
+        "one-number-proof"
+      ],
+      "layouts": [
+        "exec-summary",
+        "statement-only"
+      ],
+      "pieces": [
+        "kpi-strip-status",
+        "number-with-proof-chips",
+        "scale-contrast-small-vs-large",
+        "block-cover-number",
+        "document-pile-scale",
+        "oss-echarts-gauge"
+      ],
+      "examples": []
+    },
+    {
+      "slide": "closing",
+      "ko": "마무리: 맺음 요청 한 문장과 다음 단계",
+      "recipes": [],
+      "layouts": [
+        "closing-ask"
+      ],
+      "pieces": [
+        "roadmap-quarter-lanes",
+        "timeline-intervals",
+        "block-cover-number",
+        "kpi-card-hero",
+        "gantt-today-progress",
+        "oss-echarts-gauge"
+      ],
+      "examples": []
+    }
+  ],
+  "examples": [
+    "deck-keynote"
+  ]
+}

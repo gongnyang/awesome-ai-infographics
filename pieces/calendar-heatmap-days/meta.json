@@ -1,0 +1,36 @@
+{
+  "slug": "calendar-heatmap-days",
+  "family": "chart",
+  "kind": "캘린더 히트맵",
+  "ko": "날짜 칸 색 농도",
+  "en": "Quarter-block calendar heatmap with the peak cluster widened",
+  "oneLiner": "날짜 칸을 분기마다 한 판(주 = 열, 요일 = 행)으로 2×2에 놓아 짙기로 칠하고, 최댓값 날이 든 주 열을 넓혀 그 주의 짙은 날 무리를 강조 면 하나로 묶은 뒤 그 안에 최댓값과 날짜를 넣는 캘린더 히트맵",
+  "question": "추이,분포",
+  "shape": "time-series",
+  "answers": [
+    "추이",
+    "분포"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "주석"
+  ],
+  "dataShape": "{kicker, title, titleEm, note, unit, sub, rows: [{date: 'YYYY-MM-DD', value}]} 하루 1행, 1-370행(한 달 이상 권장). 날짜 꼴이 아닌 행은 뺌, 음수는 0. 분기는 4개까지(넘으면 최댓값 분기 둘레 4개). 강조는 최댓값 날과 그 주에 이어진 짙은 날(최댓값의 50% 이상). sub 없으면 '이 주 n일 합계'",
+  "useWhen": "1년 남짓의 일별 건수가 특정 시기(분기 마감, 연휴, 행사 주)에 몰린다는 것이 결론일 때",
+  "avoid": "요일 × 시간 반복(heatmap-week-hour), 칸 값이 작은 정수(unit-calendar-dots), 한 달 미만, 1년이 넘는 여러 해 비교",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ]
+}

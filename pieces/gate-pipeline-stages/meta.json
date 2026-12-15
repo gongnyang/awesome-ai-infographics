@@ -1,0 +1,33 @@
+{
+  "slug": "gate-pipeline-stages",
+  "family": "infographic",
+  "kind": "gated pipeline",
+  "ko": "관문 파이프라인",
+  "en": "Stage gates for expense settlement",
+  "oneLiner": "정산 산출물이 계단을 오르고 각 단차의 체크 표시에서 다음 단계로 넘어가는 조건을 읽음",
+  "answers": [
+    "흐름",
+    "과정·구조"
+  ],
+  "expression": [
+    "계단형 단면",
+    "통과 표식",
+    "산출물 수량 강조"
+  ],
+  "dataShape": "{kicker, title, titleAccent?, note, stages:[{label,owner,output,value}] 4–6개, gates:[기준] 단계 사이마다 하나, focus:강조 단계 인덱스(0부터)}",
+  "useWhen": "단계마다 담당과 산출물이 바뀌고 인계 전 확인 기준이 있을 때",
+  "avoid": "단계가 동시에 진행되거나 여러 공정으로 갈라질 때",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "question": "흐름/과정·구조",
+  "shape": "steps",
+  "focus_device": "강조 단계와 통과 표시",
+  "track": "deck",
+  "themes": []
+}

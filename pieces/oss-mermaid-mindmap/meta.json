@@ -1,0 +1,36 @@
+{
+  "slug": "oss-mermaid-mindmap",
+  "family": "infographic",
+  "kind": "마인드맵",
+  "ko": "Mermaid 마인드맵",
+  "en": "Mermaid mindmap",
+  "oneLiner": "가운데 주제에서 갈래 셋과 잎 여섯이 뻗는 Mermaid 기본 마인드맵",
+  "answers": [
+    "위계",
+    "과정·구조"
+  ],
+  "expression": [
+    "방사 가지",
+    "둥근 마디"
+  ],
+  "dataShape": "{kicker, title, note, code: Mermaid 원문, labels: 그린 뒤 글자를 바꿀 이름 표(선택, 생키 문법이 한글을 못 읽어 씀), codeNarrow: 좁은 판(520px 미만)용 원문(선택), maxScale: 확대 상한(기본 1.5)}",
+  "useWhen": "한 주제의 하위 갈래를 한눈에 펼칠 때",
+  "avoid": "잎이 20개를 넘거나 갈래 사이 연결이 중요할 때",
+  "motion": "없음",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": "Mermaid 기본 예제 꼴"
+  },
+  "license": "MIT",
+  "credits": [
+    {
+      "title": "Mermaid 12.4.1",
+      "url": "https://github.com/mermaid-js/mermaid",
+      "license": "MIT"
+    }
+  ],
+  "track": "base",
+  "engine": "mermaid",
+  "themes": []
+}

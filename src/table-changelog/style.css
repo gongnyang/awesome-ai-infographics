@@ -1,0 +1,5 @@
+.cg-spine { stroke: var(--ink-ramp-3); stroke-width: 1.5px; stroke-linecap: round; }
+.cg-node-f { stroke: var(--ink-ramp-1); stroke-width: 2px; }
+.cg-strong { fill: var(--ink); }
+.cg-mid { fill: var(--ink); opacity: .82; }
+.cg-dim { fill: var(--ink); opacity: .62; }

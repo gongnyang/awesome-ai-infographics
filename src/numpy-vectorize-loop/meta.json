@@ -1,0 +1,29 @@
+{
+  "slug": "numpy-vectorize-loop",
+  "family": "infographic",
+  "kind": "원소 순회와 배열 곱셈",
+  "ko": "원소 순회와 배열 곱셈",
+  "en": "Element loop and array multiplication",
+  "oneLiner": "원소마다 한 번씩 곱하는 반복과 곱셈 한 번으로 배열 전체를 바꾸는 연산을 같은 열 격자에 맞대어 비교함.",
+  "question": "과정·구조",
+  "shape": "sequence",
+  "answers": [
+    "과정·구조",
+    "비교"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "표식 안 값"
+  ],
+  "dataShape": "rows: 원소 8개, factor: 공통 승수",
+  "useWhen": "원소별 반복문을 배열식으로 바꾸는 원리를 설명할 때",
+  "avoid": "실행 시간이나 하드웨어 병렬성을 비교할 때",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": []
+}

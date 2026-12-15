@@ -1,0 +1,43 @@
+{
+  "slug": "problem-number-then-leak",
+  "ko": "문제 숫자와 새는 곳",
+  "en": "Problem number, then where it leaks",
+  "oneLiner": "왼쪽 큰 숫자 카드로 문제의 크기와 그 숫자가 불어난 흐름을 세우고, 오른쪽 파레토로 그 손실이 어느 사유 몇 개에 몰리는지 짚는 문제 제기 한 장.",
+  "says": "문제는 이만큼 크고 계속 커지며, 대부분 이 몇 곳에서 샘.",
+  "layout": "big-number-with-proof",
+  "steps": [
+    {
+      "slot": "number",
+      "piece": "kpi-card-hero",
+      "role": "주인공",
+      "note": "문제의 크기를 마지막 기간 값으로 세우고 같은 카드 안 막대 띠로 그 값이 불어난 흐름을 보임. 마지막 값이 오른쪽 파레토의 합계와 같아야 함."
+    },
+    {
+      "slot": "proof",
+      "piece": "pareto-cumulative",
+      "role": "보조",
+      "note": "같은 기간 손실을 사유별로 나눠 큰 순으로 쌓음. 합계를 왼쪽 마지막 값과 맞추고, tokens로 강조 면을 회청색으로 가라앉혀 왼쪽 카드가 먼저 읽히게 함."
+    }
+  ],
+  "useWhen": "제안·소개 덱 앞쪽에서 풀 문제를 숫자 하나로 세우고 그 숫자가 어디서 생기는지 몇 갈래로 좁혀 보일 때 고름.",
+  "avoid": "원인이 고르게 퍼져 몇 갈래에 몰리지 않거나, 문제 숫자가 기간 흐름 없이 한 번 잰 값뿐이면 쓰지 않음.",
+  "slides": [
+    "problem"
+  ],
+  "routes": [
+    "proposal",
+    "pitch"
+  ],
+  "theme": "fintech",
+  "alternates": {
+    "number": [
+      "block-cover-number",
+      "kpi-card-hero"
+    ],
+    "proof": [
+      "treemap-flat",
+      "fishbone-causes",
+      "block-bridge-steps"
+    ]
+  }
+}

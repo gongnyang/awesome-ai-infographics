@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>값 분해 단면</title>
+<style>
+:root{--bg:#faf9f6;--ink:#111111;--muted:#6B6B6B;--accent:#111111;--accent-2:#111111;--surface:color-mix(in srgb,var(--bg) 94%,var(--ink));--line:2;--font:"Pretendard","Pretendard Variable",system-ui,sans-serif;--pale:color-mix(in srgb,var(--ink) 17%,var(--bg));--mid:color-mix(in srgb,var(--ink) 35%,var(--bg));--cost-a:var(--ink);--cost-b:var(--muted);--cost-c:color-mix(in srgb,var(--muted) 62%,var(--ink));--cost-d:color-mix(in srgb,var(--muted) 88%,var(--ink));--paper:#fff}
+*{box-sizing:border-box}html,body{height:100%;margin:0;background:var(--bg);color:var(--ink);font-family:var(--font)}body{display:grid;place-items:center}.stage{position:relative}svg{width:100%;height:100%;display:block}text{letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+</style>
+<script data-tokens-override>
+/* #data= 안의 tokens 객체({"--accent":"#..."})를 :root에 덮어씀. 조합·예시가 조각 색을 한 체계로 맞출 때 씀 */
+(function(){function apply(){try{var m=location.hash.match(/(?:^#|&)data=([^&]*)/);if(!m)return;var d=JSON.parse(decodeURIComponent(m[1]));var t=d&&d.tokens;if(!t||typeof t!=="object")return;var s=document.documentElement.style;Object.keys(t).forEach(function(k){if(/^--[a-z0-9-]+$/.test(k))s.setProperty(k,String(t[k]));});}catch(e){}}apply();addEventListener("hashchange",apply);})();
+</script>
+</head>
+<body>
+<main class="stage" data-screen></main>
+<script type="application/json" id="data">
+{
+  "kicker": "상품 원가  /  독서대 한 개",
+  "title": "포장과 출고를 반영한 주문당 잔액",
+  "titleAccent": "주문당 잔액",
+  "note": "가상 독서대 판매 예시 · 각 단면의 칸 너비는 판매가에서 차지하는 금액에 비례",
+  "totalLabel": "판매가",
+  "total": 48000,
+  "unit": "원",
+  "methods": [
+    "제작비만 차감",
+    "출고비까지 차감"
+  ],
+  "parts": [
+    {
+      "label": "제작비",
+      "value": 18000
+    },
+    {
+      "label": "포장비",
+      "value": 6000
+    },
+    {
+      "label": "출고비",
+      "value": 6000
+    },
+    {
+      "label": "잔액",
+      "value": 18000
+    }
+  ],
+  "splitAt": 1,
+  "groupLabel": "장부상 잔액",
+  "focus": 3
+}
+</script>
+<script>
+(() => {
+const esc=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
+function diagram(d,W,H,bare){
+  const small=W<900, m=small?24:54, width=W-2*m;
+  const top=bare?14:(small?88:153), bottom=H-(bare?14:62), h=bottom-top;
+  const ink='var(--ink)',muted='var(--muted)',paper='var(--paper)',bg='var(--bg)',surface='var(--surface)',accent='url(#focus)';
+  let svg='<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+esc(d.title)+'" viewBox="0 0 '+W+' '+H+'" font-family="Pretendard, Pretendard Variable, Noto Sans CJK KR, sans-serif"><defs><linearGradient id="focus" x1="0" y1=".7" x2="1" y2="0"><stop stop-color="var(--accent)"/><stop offset=".58" stop-color="var(--accent)"/><stop offset="1" stop-color="var(--accent-2)"/></linearGradient></defs>';
+  function rect(x,y,w,h,fill,rx=0){svg+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+rx+'" fill="'+fill+'"/>'}
+  function path(ds,fill,stroke='none',sw=0){svg+='<path d="'+ds+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+sw+'" stroke-linejoin="round" stroke-linecap="round"/>'}
+  function label(x,y,v,size,fill=ink,weight=600,anchor='start'){svg+='<text x="'+x+'" y="'+y+'" fill="'+fill+'" font-size="'+size+'" font-weight="'+weight+'" text-anchor="'+anchor+'">'+esc(v)+'</text>'}
+  rect(0,0,W,H,bg);
+  if(!bare){
+    label(m,small?23:46,d.kicker,small?18:17,muted);
+    const suffix=d.titleAccent&&d.title.endsWith(d.titleAccent)?d.titleAccent:'';
+    svg+='<text x="'+m+'" y="'+(small?64:114)+'" font-size="'+(small?31:52)+'" font-weight="800" xml:space="preserve"><tspan fill="'+muted+'">'+esc(d.title.slice(0,d.title.length-suffix.length))+'</tspan><tspan fill="'+ink+'">'+esc(suffix)+'</tspan></text>';
+    label(m,H-16,d.note,small?18:15,muted,500);
+  }
+  const format=v=>v.toLocaleString('ko-KR');
+  const subtotal=d.parts.slice(d.splitAt).reduce((sum,p)=>sum+p.value,0);
+  const groups=[...d.parts.slice(0,d.splitAt),{label:d.groupLabel,value:subtotal}];
+  const band1=top+h*.22, ht1=h*.21, band2=top+h*.66, ht2=h*.34;
+  const colors=['var(--cost-a)','var(--cost-b)','var(--cost-c)','var(--cost-d)'];
+  function band(items,y,height,detail){
+    let x=m;
+    items.forEach((p,i)=>{
+      const w=width*p.value/d.total, selected=detail&&i===d.focus;
+      const fill=selected?accent:!detail&&i===items.length-1?'var(--cost-d)':colors[i%colors.length];
+      rect(x+1,y,w-2,height,fill);
+      const pad=Math.min(small?10:18,w*.08);
+      const fs=Math.min(selected?(small?48:72):(small?36:47),(w-pad*2)/(format(p.value).length*.64));
+      const nameSize=Math.min(small?20:24,(w-pad*2)/Math.max(1,p.label.length));
+      label(x+pad,y+height*.32,p.label,nameSize,paper,600);
+      label(x+pad,y+height*.81,format(p.value),fs,paper,selected?800:700);
+      x+=w;
+    });
+  }
+  const tabW=small?170:225, tabH=small?34:46;
+  rect(W-m-tabW,top,tabW,tabH,surface,tabH/2);
+  label(W-m-tabW/2,top+tabH*.68,d.totalLabel+' '+format(d.total)+d.unit,small?18:22,ink,670,'middle');
+  label(m,band1-12,d.methods[0],small?22:29,ink,730);
+  band(groups,band1,ht1,false);
+  const split=m+width*(d.total-subtotal)/d.total;
+  const junction=band1+ht1;
+  path('M'+split+' '+junction+' H'+(W-m)+' V'+band2+' H'+split+' Z',surface);
+  let x=split;
+  for(const p of d.parts.slice(d.splitAt,-1)){
+    x+=width*p.value/d.total;
+    path('M'+x+' '+(band2-2)+' L'+(split+(x-split)*.65)+' '+junction+' L'+(x+4)+' '+(band2-2)+' Z','var(--pale)');
+  }
+  label(m,band2-12,d.methods[1],small?22:29,ink,730);
+  band(d.parts,band2,ht2,true);
+  return svg+'</svg>';
+}
+const root=document.documentElement, stage=document.querySelector('.stage');
+const query=new URLSearchParams(location.search);
+for(const key of ['embed','bare','static'])root.toggleAttribute('data-'+key,query.get(key)==='1');
+const defaults=JSON.parse(document.querySelector('#data').textContent);
+function render(){
+  let d=defaults;
+  try{const raw=new URLSearchParams(location.hash.slice(1)).get('data');if(raw)d={...defaults,...JSON.parse(raw)}}catch{}
+  const embed=root.hasAttribute('data-embed'), bare=root.hasAttribute('data-bare');
+  const W=embed?Math.max(640,Math.min(1280,innerWidth)):1280;
+  const scale=embed?innerWidth/W:Math.min(innerWidth/W,innerHeight/720);
+  const H=embed?innerHeight/scale:720;
+  stage.style.width=W*scale+'px';stage.style.height=H*scale+'px';
+  stage.replaceChildren(new DOMParser().parseFromString(diagram(d,W,H,bare),'image/svg+xml').documentElement);
+}
+render();addEventListener('resize',render);addEventListener('hashchange',render);
+})();
+</script>
+</body></html>

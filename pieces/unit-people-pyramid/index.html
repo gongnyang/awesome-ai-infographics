@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>지점 직원이 가장 많이 몰린 연령대는 30대</title>
+<style>
+:root{--bg:#F1F2F4;--ink:#121316;--muted:#5F636C;--accent:#EE3F22;--accent-2:#2448F5;--surface:color-mix(in srgb,var(--ink) 16%,var(--bg));--line:2px;--font:"Pretendard","Pretendard Variable","Noto Sans CJK KR",system-ui,sans-serif}
+*{box-sizing:border-box}html,body{background:var(--bg)}body{margin:0;display:grid;place-items:center;height:100dvh;font-family:var(--font)}
+.stage{width:min(100vw,177.77778dvh);aspect-ratio:16/9} [data-embed] .stage{width:100vw;height:100dvh;aspect-ratio:auto}
+svg{display:block;width:100%;height:100%;font-family:var(--font);letter-spacing:-.04em}
+@media(prefers-reduced-motion:no-preference){html:not([data-static]) .arrive{animation:appear .36s ease-out both;animation-delay:var(--delay)}}
+@keyframes appear{from{opacity:0}to{opacity:1}}
+</style>
+<script data-tokens-override>
+/* #data= 안의 tokens 객체({"--accent":"#..."})를 :root에 덮어씀. 조합·예시가 조각 색을 한 체계로 맞출 때 씀 */
+(function(){function apply(){try{var m=location.hash.match(/(?:^#|&)data=([^&]*)/);if(!m)return;var d=JSON.parse(decodeURIComponent(m[1]));var t=d&&d.tokens;if(!t||typeof t!=="object")return;var s=document.documentElement.style;Object.keys(t).forEach(function(k){if(/^--[a-z0-9-]+$/.test(k))s.setProperty(k,String(t[k]));});}catch(e){}}apply();addEventListener("hashchange",apply);})();
+</script>
+</head><body><main class="stage"><svg role="img"></svg></main>
+<script type="application/json" id="data">
+{
+  "kicker": "사람   /   가상 지점 직원 연령대·성별 구성",
+  "title": "지점 직원이 가장 많이 몰린 연령대는 30대",
+  "note": "가상 지점 · 연령대 × 성별 재직 인원",
+  "rows": [
+    {"label": "60대 이상", "male": 8, "female": 8},
+    {"label": "50대", "male": 12, "female": 10},
+    {"label": "40대", "male": 18, "female": 16},
+    {"label": "30대", "male": 20, "female": 22},
+    {"label": "20대", "male": 12, "female": 14}
+  ],
+  "focus": "",
+  "maleLabel": "남성",
+  "femaleLabel": "여성",
+  "unit": "명",
+  "key": "사람 하나 = 1명"
+}
+</script>
+<script>
+(() => {
+  const root = document.documentElement;
+  const query = new URLSearchParams(location.search);
+  for (const key of ['embed','bare','static']) root.toggleAttribute('data-'+key, query.get(key)==='1');
+  const svg = document.querySelector('svg');
+  const defaults = JSON.parse(document.querySelector('#data').textContent);
+  const ink='var(--ink)', muted='var(--muted)', accent='var(--accent)', grey='var(--surface)', paper='var(--bg)';
+  function element(tag,attrs,container=svg){
+    const node=document.createElementNS('http://www.w3.org/2000/svg',tag);
+    for(const [key,value] of Object.entries(attrs)) node.setAttribute(key,value);
+    container.append(node);
+    return node;
+  }
+  function label(x,y,value,size,weight=600,color=ink,anchor='start',maxWidth=Infinity,container=svg){
+    const node=element('text',{x,y,'font-size':size,'font-weight':weight,fill:color,'text-anchor':anchor},container);
+    node.textContent=value;
+    if(node.getComputedTextLength()>maxWidth){
+      node.setAttribute('textLength',maxWidth);
+      node.setAttribute('lengthAdjust','spacingAndGlyphs');
+    }
+    return node;
+  }
+  /* 사람 아이콘. female이면 몸통이 아래로 퍼지는 꼴 */
+  function person(x,y,iw,ih,fill,female,container=svg){
+    const g=element('g',{},container);
+    const head=iw*.3, by=y+head*2+iw*.07, yb=y+ih, br=iw*.12;
+    element('circle',{cx:x+iw/2,cy:y+head,r:head,fill},g);
+    if(female){
+      const sh=iw*.2, sr=iw*.3;
+      element('path',{fill,d:`M${x+sh} ${by+sr} A${sr} ${sr} 0 0 1 ${x+sh+sr} ${by} L${x+iw-sh-sr} ${by} A${sr} ${sr} 0 0 1 ${x+iw-sh} ${by+sr} L${x+iw} ${yb-br} Q${x+iw} ${yb} ${x+iw-br} ${yb} L${x+br} ${yb} Q${x} ${yb} ${x} ${yb-br} Z`},g);
+    } else {
+      const sr=iw*.46;
+      element('path',{fill,d:`M${x} ${by+sr} A${sr} ${sr} 0 0 1 ${x+sr} ${by} L${x+iw-sr} ${by} A${sr} ${sr} 0 0 1 ${x+iw} ${by+sr} L${x+iw} ${yb-br} A${br} ${br} 0 0 1 ${x+iw-br} ${yb} L${x+br} ${yb} A${br} ${br} 0 0 1 ${x} ${yb-br} Z`},g);
+    }
+    return g;
+  }
+  function draw(){
+    let d=defaults;
+    try { const encoded=location.hash.match(/(?:^#|&)data=([^&]*)/);
+      if(encoded) d={...defaults,...JSON.parse(decodeURIComponent(encoded[1]))};
+    } catch {}
+    const embed=root.hasAttribute('data-embed'), bare=root.hasAttribute('data-bare');
+    const w=embed?Math.min(1280,Math.max(innerWidth,640)):1280;
+    const h=embed?innerHeight*w/innerWidth:720;
+    const narrow=w<900, pad=narrow?26:56;
+    const yStart=bare?pad:(narrow?94:146), bottom=h-(bare?pad:narrow?44:62);
+    const width=w-2*pad;
+    svg.replaceChildren(); svg.setAttribute('viewBox',[0,0,w,h].join(' '));
+    svg.setAttribute('aria-label',d.title);
+    document.title=d.title;
+    if(!bare){
+      label(pad,narrow?28:44,d.kicker,narrow?18:16,650,muted,'start',width);
+      label(pad,narrow?72:110,d.title,narrow?32:50,850,ink,'start',width);
+      label(pad,h-(narrow?12:21),d.note,narrow?18:14,500,muted,'start',width);
+    }
+
+    const rows=d.rows||[];
+    const sum=rows.reduce((a,r)=>a+r.male+r.female,0);
+    let focusIndex=rows.findIndex(r=>r.label===d.focus);
+    if(focusIndex<0) rows.forEach((r,i)=>{ if(focusIndex<0||r.male+r.female>rows[focusIndex].male+rows[focusIndex].female) focusIndex=i; });
+
+    const headSize=narrow?18:18;
+    const headH=narrow?30:40;
+    const figTop=yStart+headH, rowSpace=(bottom-figTop)/Math.max(1,rows.length);
+    const cw=narrow?124:156;                 // 가운데 연령대 칸
+    const countRoom=narrow?44:60;
+    const sideW=(width-cw)/2-countRoom-(narrow?6:10);
+    const maxSide=Math.max(1,...rows.map(r=>Math.max(r.male,r.female)));
+    const tierGap=narrow?3:4, bandH=rowSpace*.88;
+    let best=null;
+    for(const tiers of [1,2,3]){
+      const cols=Math.ceil(maxSide/tiers);
+      const ihH=(bandH-(tiers-1)*tierGap)/tiers;
+      const iwv=Math.min(sideW/cols*.76,ihH/1.9);
+      if(!best||iwv>best.iw) best={tiers,cols,iw:iwv};
+    }
+    const tiers=best.tiers, iw=best.iw, ih=iw*1.9;
+    const pitch=Math.min(sideW/best.cols,iw/.7);
+    const cx=w/2, leftEdge=cx-cw/2, rightEdge=cx+cw/2;
+    const gutter=narrow?6:10;
+
+    /* 위: 남·여 머리글과 범례 */
+    const hy=yStart+headSize*.9;
+    const sw=narrow?9:10;
+    person(leftEdge-gutter-sw,hy-sw*1.9+2,sw,sw*1.9,grey,false);
+    label(leftEdge-gutter-sw-8,hy,d.maleLabel,headSize,750,ink,'end');
+    person(rightEdge+gutter,hy-sw*1.9+2,sw,sw*1.9,grey,true);
+    label(rightEdge+gutter+sw+8,hy,d.femaleLabel,headSize,750,ink,'start');
+    label(w-pad,hy,narrow?d.key:d.key+'   /   '+sum+d.unit,narrow?18:17,600,muted,'end');
+
+    rows.forEach((r,ri)=>{
+      const isFocus=ri===focusIndex;
+      const blockH=tiers*ih+(tiers-1)*tierGap;
+      const by=figTop+ri*rowSpace+(rowSpace-blockH)/2;
+      const fill=isFocus?accent:grey;
+      for(const side of [-1,1]){
+        const n=side<0?r.male:r.female;
+        let outer=side<0?leftEdge-gutter:rightEdge+gutter;
+        for(let i=0;i<n;i++){
+          const col=Math.floor(i/tiers), tier=tiers-1-(i%tiers);   // 아래 칸부터 채움
+          const x=side<0?leftEdge-gutter-(col+1)*pitch+(pitch-iw)/2:rightEdge+gutter+col*pitch+(pitch-iw)/2;
+          const y=by+tier*(ih+tierGap);
+          const g=person(x,y,iw,ih,fill,side>0);
+          g.classList.add('arrive'); g.style.setProperty('--delay',(ri*.08+col*.03).toFixed(3)+'s');
+          outer=side<0?Math.min(outer,x):Math.max(outer,x+iw);
+        }
+        /* 줄 끝 아이콘 옆 수 */
+        const size=isFocus?(narrow?24:28):(narrow?18:19);
+        label(outer+side*(narrow?7:10),by+blockH/2+size*.36,n,size,isFocus?850:650,isFocus?ink:muted,side<0?'end':'start');
+      }
+      /* 가운데 칸: 연령대. 가장 긴 줄은 강조 판 안에 연령대와 합계 */
+      const mid=by+blockH/2;
+      if(isFocus){
+        const plateH=Math.max(blockH,narrow?44:0);
+        const plate=element('rect',{x:leftEdge,y:mid-plateH/2,width:cw,height:plateH,rx:Math.min(14,plateH*.22),fill:accent});
+        plate.classList.add('arrive'); plate.style.setProperty('--delay',(ri*.08).toFixed(3)+'s');
+        const total=r.male+r.female;
+        if(plateH>=70){
+          const numSize=Math.min(plateH*.46,cw*.34,52), capSize=Math.max(16,Math.min(numSize*.4,20));
+          const gap=numSize*.1, all=capSize+gap+numSize*.74, y0=mid-all/2;
+          label(cx,y0+capSize*.8,r.label,capSize,800,paper,'middle',cw-16);
+          const t=element('text',{x:cx,y:y0+capSize+gap+numSize*.74,'text-anchor':'middle','font-weight':900,fill:paper,'font-size':numSize});
+          const a=element('tspan',{},t); a.textContent=String(total);
+          const b=element('tspan',{'font-size':numSize*.45,'font-weight':800,dx:numSize*.03},t); b.textContent=d.unit;
+        } else {
+          const numSize=Math.max(18,Math.min(plateH*.56,26)), capSize=18;
+          const t=element('text',{x:cx,y:mid+numSize*.36,'text-anchor':'middle',fill:paper});
+          const c=element('tspan',{'font-size':capSize,'font-weight':750},t); c.textContent=r.label+' ';
+          const a=element('tspan',{'font-size':numSize,'font-weight':900},t); a.textContent=String(total)+d.unit;
+          if(t.getComputedTextLength()>cw-12){t.setAttribute('textLength',cw-12);t.setAttribute('lengthAdjust','spacingAndGlyphs');}
+        }
+      } else {
+        label(cx,mid+(narrow?18:19)*.36,r.label,narrow?18:19,700,muted,'middle',cw-8);
+      }
+    });
+  }
+  draw();
+  addEventListener('resize',draw); addEventListener('hashchange',draw);
+})();
+</script></body></html>

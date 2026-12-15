@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>gantt-lanes</title>
+<style>
+  :root {
+    --bg: #EDF0F4;
+    --surface: color-mix(in srgb, var(--bg) 94%, var(--ink));
+    --ink: #0E1B2C;
+    --muted: #8793A3;
+    --accent: #FF4F2E;
+    --accent-2: #FF4F2E;
+    --line: 1px;
+    --font: "Pretendard", "Pretendard Variable", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; overflow: hidden; background: var(--bg); }
+  body { font-family: var(--font); color: var(--ink); -webkit-font-smoothing: antialiased; }
+
+  .stage {
+    position: absolute; left: 50%; top: 50%;
+    width: 1280px; height: 720px;
+    transform: translate(-50%, -50%);
+    transform-origin: 50% 50%;
+    background: var(--bg);
+    display: grid; grid-template-rows: auto 1fr auto;
+    padding: 56px 72px 38px;
+  }
+  html[data-bare] .head, html[data-bare] .foot { display: none; }
+  html[data-bare] .stage { padding: 22px 28px; grid-template-rows: 1fr; }
+  .head { margin-bottom: 18px; }
+  .kicker {
+    font-size: 16px; font-weight: 600;
+    color: color-mix(in srgb, var(--ink) 55%, var(--bg));
+  }
+  .title {
+    margin-top: 8px;
+    font-size: 38px; font-weight: 700; line-height: 1.25; letter-spacing: -0.025em;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .plot { position: relative; min-height: 0; }
+  .plot svg { position: absolute; inset: 0; display: block; overflow: visible; }
+  .foot {
+    margin-top: 16px;
+    font-size: 14px; color: color-mix(in srgb, var(--ink) 50%, var(--bg));
+  }
+
+  svg text { font-family: var(--font); font-variant-numeric: tabular-nums; }
+  .col { fill: color-mix(in srgb, var(--ink) 4%, var(--bg)); }
+  .sep { stroke: color-mix(in srgb, var(--muted) 35%, var(--bg)); stroke-width: var(--line); }
+  .wk { fill: color-mix(in srgb, var(--ink) 50%, var(--bg)); font-weight: 500; }
+  .wk.past { fill: color-mix(in srgb, var(--ink) 35%, var(--bg)); }
+  .lane-name { fill: var(--ink); font-weight: 700; letter-spacing: -0.01em; }
+  .lane-sub { fill: color-mix(in srgb, var(--ink) 48%, var(--bg)); font-weight: 500; }
+  .done { fill: color-mix(in srgb, var(--ink) 86%, var(--bg)); }
+  .todo { fill: color-mix(in srgb, var(--muted) 38%, var(--bg)); }
+  .todo-edge { fill: none; stroke: color-mix(in srgb, var(--muted) 70%, var(--bg)); stroke-width: var(--line); }
+  .bl { font-weight: 600; letter-spacing: -0.01em; }
+  .bl.on-done { fill: var(--bg); }
+  .bl.on-todo { fill: color-mix(in srgb, var(--ink) 80%, var(--bg)); }
+  .bl.out { fill: color-mix(in srgb, var(--ink) 60%, var(--bg)); font-weight: 500; }
+  .axis { stroke: color-mix(in srgb, var(--ink) 70%, var(--bg)); stroke-width: var(--line); }
+  .ms-guide { stroke: color-mix(in srgb, var(--ink) 30%, var(--bg)); stroke-width: var(--line); stroke-dasharray: 2 4; }
+  .ms { stroke: var(--ink); stroke-width: calc(var(--line) * 2); }
+  .ms.past { fill: var(--ink); }
+  .ms.next { fill: var(--bg); }
+  .ms-label { fill: var(--ink); font-weight: 600; }
+  .now { stroke: var(--accent); stroke-width: calc(var(--line) * 2.5); }
+  .now-pill { fill: var(--accent); }
+  .now-text { fill: var(--bg); font-weight: 700; }
+</style>
+<script data-tokens-override>
+/* #data= 안의 tokens 객체({"--accent":"#..."})를 :root에 덮어씀. 조합·예시가 조각 색을 한 체계로 맞출 때 씀 */
+(function(){function apply(){try{var m=location.hash.match(/(?:^#|&)data=([^&]*)/);if(!m)return;var d=JSON.parse(decodeURIComponent(m[1]));var t=d&&d.tokens;if(!t||typeof t!=="object")return;var s=document.documentElement.style;Object.keys(t).forEach(function(k){if(/^--[a-z0-9-]+$/.test(k))s.setProperty(k,String(t[k]));});}catch(e){}}apply();addEventListener("hashchange",apply);})();
+</script>
+</head>
+<body>
+<main class="stage">
+  <header class="head">
+    <p class="kicker" id="kicker"></p>
+    <h1 class="title" id="title"></h1>
+  </header>
+  <div class="plot" id="plot"><svg id="chart" role="img"></svg></div>
+  <footer class="foot" id="note"></footer>
+</main>
+
+<script type="application/json" id="data">
+{
+  "kicker": "학교 축제 준비 일정, 10주",
+  "title": "6주차 지금 무대 섭외와 홍보, 부스 준비가 한꺼번에 겹침",
+  "note": "막대: 진행 기간(어두운 쪽은 지난 기간). 마름모: 마일스톤. 예시 데이터(지어낸 일정)",
+  "unit": "주차",
+  "start": 1,
+  "end": 10,
+  "now": 6.5,
+  "nowLabel": "오늘",
+  "lanes": [
+    { "name": "기획", "sub": "학생회", "bars": [ { "from": 1, "to": 3, "label": "주제·예산 정하기" } ] },
+    { "name": "무대", "sub": "공연 동아리", "bars": [ { "from": 3, "to": 7, "label": "공연팀 섭외" }, { "from": 8, "to": 9, "label": "리허설" } ] },
+    { "name": "홍보", "sub": "방송부", "bars": [ { "from": 5, "to": 9, "label": "포스터·교내 방송" } ] },
+    { "name": "부스", "sub": "반별 준비", "bars": [ { "from": 4, "to": 6, "label": "부스 신청" }, { "from": 6, "to": 9, "label": "부스 꾸미기" } ] },
+    { "name": "안전", "sub": "교무실", "bars": [ { "from": 7, "to": 10, "label": "동선·안전 점검" } ] }
+  ],
+  "milestones": [
+    { "at": 3, "label": "예산 확정" },
+    { "at": 7, "label": "포스터 공개" },
+    { "at": 10, "label": "축제 당일" }
+  ]
+}
+</script>
+
+<script>
+(() => {
+  const stage = document.querySelector('.stage');
+  const plot = document.getElementById('plot');
+  const svg = document.getElementById('chart');
+  const NS = svg.namespaceURI;
+  const root = document.documentElement;
+  const params = new URLSearchParams(location.search);
+  ['embed', 'bare', 'static'].forEach((k) => { if (params.get(k) === '1') root.setAttribute('data-' + k, '1'); });
+
+  let narrow = false;
+  function fit() {
+    const iw = window.innerWidth, ih = window.innerHeight;
+    let w = 1280, h = 720, s;
+    if (root.hasAttribute('data-embed')) {
+      w = Math.max(640, Math.min(1280, iw)); s = iw / w; h = ih / s;
+    } else {
+      s = Math.min(iw / 1280, ih / 720);
+    }
+    stage.style.width = w + 'px';
+    stage.style.height = h + 'px';
+    stage.style.transform = 'translate(-50%, -50%) scale(' + s + ')';
+    narrow = root.hasAttribute('data-embed') && w < 900;
+    if (narrow) root.setAttribute('data-narrow', '1'); else root.removeAttribute('data-narrow');
+  }
+
+  // 데이터 블록 위에 #data=<JSON> 을 얕게 덮어씀. 파싱 실패면 무시
+  function rawData() {
+    let raw;
+    try { raw = JSON.parse(document.getElementById('data').textContent); } catch (e) { raw = {}; }
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) raw = {};
+    const m = /^#data=(.*)$/.exec(location.hash);
+    if (m) {
+      try {
+        const o = JSON.parse(decodeURIComponent(m[1]));
+        if (o && typeof o === 'object' && !Array.isArray(o)) Object.assign(raw, o);
+      } catch (e) { /* 무시 */ }
+    }
+    return raw;
+  }
+
+  const fmtWeek = (v) => Number(v).toLocaleString('ko-KR', { maximumFractionDigits: 1 });
+
+  function readData() {
+    const d = rawData();
+    d.lanes = (Array.isArray(d.lanes) ? d.lanes : []).filter(Boolean).map((l) => ({
+      name: String(l.name != null ? l.name : ''),
+      sub: l.sub ? String(l.sub) : '',
+      bars: (Array.isArray(l.bars) ? l.bars : [])
+        .filter((b) => b && isFinite(Number(b.from)) && isFinite(Number(b.to)))
+        .map((b) => ({ from: Math.min(Number(b.from), Number(b.to)), to: Math.max(Number(b.from), Number(b.to)), label: b.label ? String(b.label) : '' }))
+        .sort((a, b) => a.from - b.from)
+    }));
+    const allFrom = [].concat(...d.lanes.map((l) => l.bars.map((b) => b.from)));
+    const allTo = [].concat(...d.lanes.map((l) => l.bars.map((b) => b.to)));
+    d.start = isFinite(Number(d.start)) ? Math.floor(Number(d.start)) : Math.min.apply(null, allFrom.concat([1]));
+    d.end = isFinite(Number(d.end)) ? Math.ceil(Number(d.end)) : Math.max.apply(null, allTo.concat([d.start]));
+    if (d.end < d.start) d.end = d.start;
+    d.unit = d.unit != null ? String(d.unit) : '주차';
+    d.milestones = (Array.isArray(d.milestones) ? d.milestones : [])
+      .filter((m) => m && isFinite(Number(m.at)))
+      .map((m) => ({ at: Number(m.at), label: m.label ? String(m.label) : '' }))
+      .sort((a, b) => a.at - b.at);
+    d.now = isFinite(Number(d.now)) ? Number(d.now) : null;
+    return d;
+  }
+
+  function el(name, attrs, parent) {
+    const e = document.createElementNS(NS, name);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+
+  function measure(text, cls, size) {
+    const t = el('text', { class: cls }, svg);
+    t.style.fontSize = size + 'px';
+    t.textContent = text;
+    const w = t.getComputedTextLength();
+    svg.removeChild(t);
+    return w;
+  }
+
+  function clip(text, cls, size, maxW) {
+    if (measure(text, cls, size) <= maxW) return text;
+    let s = text;
+    while (s.length > 1 && measure(s + '…', cls, size) > maxW) s = s.slice(0, -1);
+    return s.length > 1 ? s + '…' : '';
+  }
+
+  function setText(id, text) {
+    const node = document.getElementById(id);
+    node.textContent = text || '';
+    node.style.display = text ? '' : 'none';
+  }
+
+  function fitTitle(node, max, min) {
+    let size = max;
+    node.style.fontSize = size + 'px';
+    while (node.scrollWidth > node.clientWidth && size > min) {
+      size -= 1;
+      node.style.fontSize = size + 'px';
+    }
+  }
+
+  // 한 레인 안에서 기간이 겹치는 막대는 아랫줄로 내림
+  function pack(bars) {
+    const rowsEnd = [];
+    bars.forEach((b) => {
+      let r = rowsEnd.findIndex((e) => e < b.from);
+      if (r < 0) { r = rowsEnd.length; rowsEnd.push(b.to); } else rowsEnd[r] = b.to;
+      b.row = r;
+    });
+    return Math.max(1, rowsEnd.length);
+  }
+
+  function render() {
+    const d = readData();
+    setText('kicker', d.kicker);
+    setText('title', d.title);
+    setText('note', d.note);
+    fitTitle(document.getElementById('title'), 38, 22);
+
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    const W = plot.clientWidth;
+    const H = plot.clientHeight;
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    svg.setAttribute('width', W);
+    svg.setAttribute('height', H);
+    svg.setAttribute('aria-label', d.title || '');
+
+    const lanes = d.lanes;
+    if (!lanes.length) return;
+    const nW = d.end - d.start + 1;
+    const fs = narrow ? 18 : 15, fsName = narrow ? 20 : 19, fsSub = 14, fsBar = narrow ? 18 : 15;
+    const showSub = !narrow;
+
+    // 왼쪽 레인 이름 칸
+    const nameW = Math.min(W * 0.22, Math.max.apply(null, lanes.map((l) =>
+      Math.max(measure(l.name, 'lane-name', fsName), l.sub && showSub ? measure(l.sub, 'lane-sub', fsSub) : 0))));
+    const x0 = Math.ceil(nameW) + 26;
+    const x1 = W - 6;
+    const colW = (x1 - x0) / nW;
+    const xAt = (t) => x0 + (t - d.start) * colW;   // t주차는 [t, t+1) 구간
+
+    // 세로 구역: 주차 머리(오늘 표지가 같은 줄), 레인들, 마일스톤 축과 이름
+    const pillH = 28;
+    const yHead = 0;
+    const headH = Math.max(fs + 18, pillH + 8);
+    const yPill = yHead + (headH - pillH) / 2;
+    const yL0 = yHead + headH;
+    const msH = d.milestones.length ? 64 : 10;
+    const yL1 = H - msH;
+
+    lanes.forEach((l) => { l.rows = pack(l.bars); });
+    const totalRows = lanes.reduce((a, l) => a + l.rows, 0);
+    const unitH = (yL1 - yL0) / (totalRows + lanes.length * 0.5);
+    const barH = Math.max(12, Math.min(38, unitH * 0.72));
+
+    const g = el('g', {}, svg);
+    const defs = el('defs', {}, svg);
+    const nowX = d.now != null ? xAt(d.now) : null;
+    // 오늘 표지 자리를 먼저 정하고, 그 밑에 깔리는 주차 글자는 그리지 않음
+    let pill = null;
+    if (nowX != null && nowX >= x0 && nowX <= x1) {
+      const label = (d.nowLabel ? d.nowLabel + ' · ' : '') + fmtWeek(Math.floor(d.now)) + d.unit;
+      const pw = measure(label, 'now-text', fs) + 24;
+      const px = Math.max(0, Math.min(W - pw, nowX - pw / 2));
+      pill = { label: label, a: px, b: px + pw, w: pw };
+    }
+
+    // 주차 줄무늬와 머리 글자
+    const lw = measure(d.end + d.unit, 'wk', fs) + 10;
+    const every = Math.max(1, Math.ceil(lw / colW));
+    for (let k = 0; k < nW; k++) {
+      const t = d.start + k;
+      if (k % 2 === 1) el('rect', { class: 'col', x: xAt(t), y: yHead, width: colW, height: yL1 - yHead }, g);
+      const wx = xAt(t) + colW / 2, ww2 = lw / 2;
+      const showWk = narrow ? (k === 0 || k === nW - 1) : k % every === 0;
+      if (showWk && !(pill && wx + ww2 > pill.a - 4 && wx - ww2 < pill.b + 4)) {
+        const past = d.now != null && t + 1 <= d.now;
+        const tx = el('text', { class: 'wk' + (past ? ' past' : ''), x: xAt(t) + colW / 2, y: yHead + headH / 2, 'text-anchor': 'middle', 'dominant-baseline': 'central' }, g);
+        tx.style.fontSize = fs + 'px';
+        tx.textContent = t + d.unit;
+      }
+    }
+    el('line', { class: 'sep', x1: 0, x2: x1, y1: yL0, y2: yL0 }, g);
+    const gBack = el('g', {}, g);   // 마일스톤 안내선은 막대 아래에 깔림
+
+    // 오늘 기준으로 막대 글자를 둘로 잘라 칠하기 위한 자름 상자
+    if (nowX != null) {
+      const cl = el('clipPath', { id: 'cl-done' }, defs);
+      el('rect', { x: -10, y: -10, width: Math.max(0, nowX + 10), height: H + 20 }, cl);
+      const cr = el('clipPath', { id: 'cl-todo' }, defs);
+      el('rect', { x: nowX, y: -10, width: Math.max(0, W - nowX + 10), height: H + 20 }, cr);
+    }
+
+    let y = yL0;
+    lanes.forEach((l, li) => {
+      const laneH = unitH * (l.rows + 0.5);
+      const cy = y + laneH / 2;
+      // 레인 이름(원본 꼴: 굵은 이름 + 흐린 보조 줄, 오른쪽 맞춤)
+      const nm = el('text', { class: 'lane-name', x: nameW, y: l.sub && showSub ? cy - 3 : cy, 'text-anchor': 'end', 'dominant-baseline': l.sub && showSub ? 'auto' : 'central' }, g);
+      nm.style.fontSize = fsName + 'px';
+      nm.textContent = clip(l.name, 'lane-name', fsName, nameW);
+      if (l.sub && showSub) {
+        const sb = el('text', { class: 'lane-sub', x: nameW, y: cy + fsSub + 1, 'text-anchor': 'end' }, g);
+        sb.style.fontSize = fsSub + 'px';
+        sb.textContent = clip(l.sub, 'lane-sub', fsSub, nameW);
+      }
+      l.bars.forEach((b, bi) => {
+        const a = xAt(b.from) + 3, e = xAt(b.to + 1) - 3;
+        const by = y + unitH * 0.25 + unitH * b.row + (unitH - barH) / 2;
+        const doneEnd = nowX == null ? a : Math.max(a, Math.min(e, nowX));
+        if (doneEnd > a) el('rect', { class: 'done', x: a, y: by, width: doneEnd - a, height: barH, rx: 4 }, g);
+        if (e > doneEnd) {
+          el('rect', { class: 'todo', x: doneEnd, y: by, width: e - doneEnd, height: barH, rx: 4 }, g);
+          el('rect', { class: 'todo-edge', x: doneEnd + 0.5, y: by + 0.5, width: Math.max(0, e - doneEnd - 1), height: barH - 1, rx: 4 }, g);
+        }
+        if (!b.label) return;
+        const tw = measure(b.label, 'bl', fsBar);
+        const ty = by + barH / 2;
+        if (tw <= e - a - 20) {
+          // 글자가 오늘선을 가로지르면 남은 쪽(들어가면)이나 지난 쪽으로 옮김
+          let sx = a + 10;
+          if (nowX != null && sx < nowX + 6 && sx + tw > nowX - 6) {
+            if (e - nowX - 18 >= tw) sx = nowX + 9;
+            else if (nowX - a - 18 >= tw) sx = a + 10;
+          }
+          // 막대 안: 지난 쪽은 밝은 글자, 남은 쪽은 어두운 글자
+          [['on-done', 'cl-done'], ['on-todo', 'cl-todo']].forEach(([c, id]) => {
+            if (nowX == null && c === 'on-done') return;
+            const t = el('text', { class: 'bl ' + c, x: sx, y: ty, 'dominant-baseline': 'central' }, g);
+            if (nowX != null) t.setAttribute('clip-path', 'url(#' + id + ')');
+            t.style.fontSize = fsBar + 'px';
+            t.textContent = b.label;
+          });
+        } else {
+          // 막대 밖 오른쪽: 같은 줄 다음 막대 앞까지만
+          const next = l.bars.filter((o, oi) => oi !== bi && o.row === b.row && o.from > b.to).map((o) => xAt(o.from));
+          const lim = (next.length ? Math.min.apply(null, next) : x1) - e - 14;
+          const room = Math.max(lim, e - a - 16);
+          const out = lim >= Math.min(tw, 60);
+          const t = el('text', { class: 'bl ' + (out ? 'out' : (doneEnd >= e ? 'on-done' : 'on-todo')), x: out ? e + 8 : a + 8, y: ty, 'dominant-baseline': 'central' }, g);
+          t.style.fontSize = fsBar + 'px';
+          t.textContent = clip(b.label, 'bl', fsBar, out ? lim : room);
+        }
+      });
+      y += laneH;
+      el('line', { class: 'sep', x1: 0, x2: x1, y1: y, y2: y }, g);
+    });
+
+    // 마일스톤: 축 위 마름모, 이름은 아래. 이름끼리 겹치면 둘째 줄로
+    if (d.milestones.length) {
+      const yAx = yL1;
+      el('line', { class: 'axis', x1: x0, x2: x1, y1: yAx, y2: yAx }, g);
+      const placed = [];
+      d.milestones.forEach((m) => {
+        const x = xAt(m.at) + colW / 2;
+        if (x < x0 - 1 || x > x1 + 1) return;
+        el('line', { class: 'ms-guide', x1: x, x2: x, y1: yL0, y2: yAx }, gBack);
+        const past = d.now != null && m.at + 0.5 < d.now;
+        const r = 8;
+        el('path', { class: 'ms ' + (past ? 'past' : 'next'), d: 'M' + x + ' ' + (yAx - r) + 'L' + (x + r) + ' ' + yAx + 'L' + x + ' ' + (yAx + r) + 'L' + (x - r) + ' ' + yAx + 'Z' }, g);
+        const text = clip(m.label, 'ms-label', fs, Math.max(60, colW * 3));
+        const w = measure(text, 'ms-label', fs);
+        let a = Math.max(0, Math.min(W - w, x - w / 2));
+        let row = 0;
+        while (placed.some((p) => p.row === row && a < p.b + 12 && a + w > p.a - 12) && row < 2) row++;
+        placed.push({ a: a, b: a + w, row: row });
+        const t = el('text', { class: 'ms-label', x: a + w / 2, y: yAx + 26 + row * (fs + 8), 'text-anchor': 'middle', 'dominant-baseline': 'central' }, g);
+        t.style.fontSize = fs + 'px';
+        t.textContent = text;
+      });
+    }
+
+    // 오늘선: 강조색 한 곳
+    if (pill) {
+      el('line', { class: 'now', x1: nowX, x2: nowX, y1: yPill + pillH, y2: yL1 }, g);
+      el('rect', { class: 'now-pill', x: pill.a, y: yPill, width: pill.w, height: pillH, rx: pillH / 2 }, g);
+      const t = el('text', { class: 'now-text', x: pill.a + pill.w / 2, y: yPill + pillH / 2, 'text-anchor': 'middle', 'dominant-baseline': 'central' }, g);
+      t.style.fontSize = fs + 'px';
+      t.textContent = pill.label;
+    }
+  }
+
+  fit();
+  window.addEventListener('resize', () => { fit(); render(); });
+  window.addEventListener('hashchange', render);
+  const ready = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+  ready.then(render, render);
+})();
+</script>
+</body>
+</html>

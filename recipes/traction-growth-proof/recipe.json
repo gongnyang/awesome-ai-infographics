@@ -1,0 +1,55 @@
+{
+  "slug": "traction-growth-proof",
+  "ko": "성장 추이와 근거 지표",
+  "en": "Growth trend with proof metrics",
+  "oneLiner": "위 전체 폭 쌓은 면으로 매출이 어느 갈래에서 불어났는지 보이고, 아래 띠 선 3개로 그 성장이 일회성이 아님을 받치는 유지율·전환율·이탈률을 같은 기간으로 붙이는 성장 추이 한 장.",
+  "says": "매출이 이만큼 자랐고 그 성장은 이 갈래에서 나오며, 유지·전환·이탈 지표가 그 성장을 받침.",
+  "layout": "hero-top-three-below",
+  "steps": [
+    {
+      "slot": "hero",
+      "piece": "area-stacked-total",
+      "role": "주인공",
+      "note": "요금제·제품 갈래별 매출을 기간마다 쌓아 총량 선을 보이고, 가장 크게 불어난 갈래를 맨 위 강조 층으로 둠."
+    },
+    {
+      "slot": "support-1",
+      "piece": "sparkline-strip",
+      "role": "보조",
+      "note": "기존 고객 매출 유지율. 위 차트와 같은 기간, 끝 값과 1년 전 값을 deltaText로. tokens로 끝 알약을 가라앉힘."
+    },
+    {
+      "slot": "support-2",
+      "piece": "sparkline-strip",
+      "role": "보조",
+      "note": "새 고객 유입의 질을 보이는 전환율. 같은 기간과 같은 가라앉힌 tokens."
+    },
+    {
+      "slot": "support-3",
+      "piece": "sparkline-strip",
+      "role": "보조",
+      "note": "이탈률처럼 낮을수록 좋은 지표 1개를 둬 근거가 한쪽으로만 쏠리지 않게 함."
+    }
+  ],
+  "useWhen": "투자자·파트너용 소개 덱에서 성장 곡선 하나를 크게 보이고, 그 성장이 남는 성장임을 지표 3개로 받칠 때 고름.",
+  "avoid": "기간이 8개 이하면 주인공을 bar-stacked-periods로 바꾸고, 근거 지표가 기간 흐름 없이 한 번 잰 값뿐이면 쓰지 않음.",
+  "slides": [
+    "traction"
+  ],
+  "routes": [
+    "pitch",
+    "exec-report"
+  ],
+  "theme": "glow",
+  "alternates": {
+    "hero": [
+      "bar-stacked-periods",
+      "bar-columns-period",
+      "line-index-rebased"
+    ],
+    "support-1": [
+      "cohort-retention-grid",
+      "line-short-points"
+    ]
+  }
+}

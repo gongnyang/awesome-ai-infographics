@@ -1,0 +1,33 @@
+{
+  "id": "P097",
+  "slug": "unit-people-funnel",
+  "track": "unit",
+  "family": "chart",
+  "kind": "퍼널",
+  "ko": "단계마다 줄어드는 사람 줄",
+  "en": "People funnel rows",
+  "oneLiner": "단계마다 사람 줄을 하나씩 두고 바로 앞 단계에서 빠진 사람을 빈 사람으로 바꿔, 가장 크게 빠진 무리 줄 끝에 인원을 붙인다.",
+  "answers": [
+    "흐름"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "채움과 윤곽"
+  ],
+  "dataShape": "{title, kicker, note, key, per(사람 하나가 뜻하는 인원 1-4), unit, stages:[{label, value, dropLabel}] 2-5단계, 첫 단계 300명 안쪽}",
+  "useWhen": "지원·가입·구매처럼 사람이 단계마다 빠지는 흐름에서 가장 크게 빠진 단계를 짚을 때",
+  "avoid": "총 인원이 300명을 넘을 때, 단계 사이에 사람이 다시 늘어날 때",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "question": "흐름",
+  "shape": "steps",
+  "focus_device": "빈 고리로 바뀐 사람 무리",
+  "domain": "people",
+  "themes": []
+}

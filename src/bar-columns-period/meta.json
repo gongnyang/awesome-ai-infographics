@@ -1,0 +1,19 @@
+{
+  "slug": "bar-columns-period",
+  "family": "chart",
+  "kind": "막대(세로·가로)",
+  "ko": "기간별 세로 막대, 마지막 기간 강조",
+  "en": "Period columns with the last period accented",
+  "oneLiner": "기간별 합계를 세로 막대로 세우고 마지막(또는 지정) 기간 막대만 넓혀 그 위쪽 안에 값을 넣는 막대 차트. 다른 막대도 값과 기간 이름을 막대 안에 품어 바깥 축이 없음",
+  "answers": ["추이", "비교"],
+  "shape": "time-series",
+  "expression": ["한 곳 강조", "직접 라벨", "차례 등장"],
+  "dataShape": "{kicker, title, titleEm, note, source, unit, focus: 기간 이름|0부터 번호(없으면 마지막 기간), rows: [{label, value}] 2-12기간(13기간부터 잘림), deltaText: 강조 값 위 딸린 글(없으면 '앞 기간보다 +차이'. 한 줄에 안 들어가면 강조 막대 면 안 위쪽에 두 줄까지), digits: 값 소수 자리 수(기본 1)}",
+  "useWhen": "주·달·분기 합계(건수·금액)의 흐름에서 마지막 한 기간이 결론일 때",
+  "avoid": "비율·단가 같은 수준 값일 때(line-short-points), 13기간 이상일 때, 예측 기간이 섞일 때(bar-hatched-forecast)",
+  "motion": "등장",
+  "motionRef": ["bar-grow"],
+  "origin": { "type": "original", "from": "" },
+  "license": "MIT",
+  "credits": []
+}

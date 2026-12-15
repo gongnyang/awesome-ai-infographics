@@ -1,0 +1,34 @@
+{
+  "slug": "hero-left-note-right",
+  "ko": "왼쪽 주인공 오른쪽 글",
+  "en": "Hero left, note right",
+  "oneLiner": "왼쪽 큰 조각이 주인공이고 오른쪽 좁은 칸에 결론 1문장과 근거 3줄을 두는 배치.",
+  "slots": [
+    {
+      "name": "title",
+      "role": "글",
+      "ratio": "1184:56"
+    },
+    {
+      "name": "hero",
+      "role": "주인공",
+      "ratio": "800:500"
+    },
+    {
+      "name": "note",
+      "role": "글",
+      "ratio": "360:500"
+    },
+    {
+      "name": "foot",
+      "role": "글",
+      "ratio": "1184:20"
+    }
+  ],
+  "useWhen": "그림을 먼저 보이고 읽는 법을 옆 칸에서 짚어 줄 때 고름.",
+  "avoid": "옆 글이 근거 3줄을 넘거나 그림 없이도 말이 통하면 쓰지 않음.",
+  "fitsFamilies": [
+    "chart",
+    "infographic"
+  ]
+}

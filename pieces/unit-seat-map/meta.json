@@ -1,0 +1,33 @@
+{
+  "id": "P167",
+  "slug": "unit-seat-map",
+  "track": "unit",
+  "family": "chart",
+  "kind": "타일 격자 지도",
+  "ko": "강의실 좌석 배치 점",
+  "en": "Classroom seat map",
+  "oneLiner": "강의실 좌석을 실제 배치대로 의자 하나씩 그려 출석은 채우고, 빈자리가 몰린 구역을 한 면으로 칠해 그 옆 칸에 빈자리 수를 넣는다.",
+  "answers": [
+    "공간",
+    "구성"
+  ],
+  "expression": [
+    "한 곳 강조"
+  ],
+  "dataShape": "{title, kicker, note, key, unit, front, blocks:[블록별 좌석 수], rows:[줄마다 '1'(출석)·'0'(빈자리) 문자열] 4-14줄, focusRows:[시작 줄, 끝 줄](1부터, 앞줄이 1), focusLabel}",
+  "useWhen": "좌석·자리 배치 자체가 뜻이 있고 빈자리가 어느 구역에 몰렸는지 보일 때",
+  "avoid": "배치 뜻 없이 인원 몫만 셀 때(unit-dots-people-share), 좌석이 200석을 넘을 때",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "question": "공간,구성",
+  "shape": "geo",
+  "focus_device": "빈 좌석이 몰린 구역",
+  "domain": "education",
+  "themes": []
+}

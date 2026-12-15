@@ -1,0 +1,65 @@
+{
+  "slug": "statement-only",
+  "ko": "큰 문장 한 장과 근거 띠",
+  "en": "Statement only",
+  "oneLiner": "판 가운데 높이에 결론 문장 1줄을 판에서 가장 큰 굵은 글로 세우고 바로 아래 풀이 1줄을 옅게 붙인 뒤, 문장과 같은 왼쪽 끝선에 그 문장을 받치는 숫자 1개짜리 근거 띠를 두는 주장 장 배치. 숫자는 문장에 넣지 않고 근거 띠로 미룸.",
+  "slots": [
+    {
+      "name": "kicker",
+      "role": "글",
+      "ratio": "1168:24",
+      "place": "맨 위",
+      "holds": "회사·구간 이름 한 줄",
+      "pieces": []
+    },
+    {
+      "name": "statement",
+      "role": "주인공",
+      "ratio": "1168:225",
+      "place": "판 가운데 높이, 왼쪽 끝선",
+      "holds": "결론 문장 1줄(판에서 가장 큰 글) + 풀이 1줄. 숫자 없이",
+      "pieces": []
+    },
+    {
+      "name": "proof",
+      "role": "보조",
+      "ratio": "780:168",
+      "place": "statement 아래, 같은 왼쪽 끝선",
+      "holds": "문장을 받치는 숫자 1개 또는 작은 그림 1개. 흰 판 위 띠 꼴",
+      "pieces": [
+        "segmented-share-bar",
+        "number-with-proof-chips",
+        "sparkline-strip",
+        "bar-progress-to-target",
+        "kpi-strip-status"
+      ]
+    },
+    {
+      "name": "foot",
+      "role": "글",
+      "ratio": "1168:20",
+      "place": "맨 아래",
+      "holds": "정의·출처 각주",
+      "pieces": []
+    }
+  ],
+  "useWhen": "한 장에 주장 1개만 남기고 그 주장을 숫자 1개로 바로 받칠 때 고름. 그림을 크게 읽혀야 하면 statement-over-figure, 숫자가 주인공이면 big-number-with-proof.",
+  "avoid": "문장이 3줄을 넘거나 근거가 2개 이상일 때, 근거 숫자 없이 글만 두게 될 때는 쓰지 않음.",
+  "fitsFamilies": [
+    "chart"
+  ],
+  "slides": [
+    "big-statement-proof",
+    "finding",
+    "one-number"
+  ],
+  "routes": [
+    "keynote",
+    "pitch",
+    "exec-report"
+  ],
+  "example": {
+    "theme": "fintech",
+    "data": "가상 구독 서비스 3분기 해지 사유, 상위 세 사유 몫"
+  }
+}

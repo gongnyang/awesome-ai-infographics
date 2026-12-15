@@ -1,0 +1,21 @@
+{
+  "kicker": "가상 온라인 가게 하루 주문 수 30일, 7일 이동 평균",
+  "title": "7일 창을 하루씩 밀며 평균을 내면 값이 완만한 선이 됨",
+  "titleEm": "완만한 선",
+  "note": "평균은 창의 마지막 날 자리에 적음(pandas rolling 기본값). 앞 6일은 창이 덜 차서 빈 값. 예시 데이터(지어낸 수치)",
+  "unit": "건",
+  "window": 7,
+  "at": "20일",
+  "rows": [
+    { "label": "1일", "value": 38 }, { "label": "2일", "value": 41 }, { "label": "3일", "value": 35 },
+    { "label": "4일", "value": 44 }, { "label": "5일", "value": 62 }, { "label": "6일", "value": 70 },
+    { "label": "7일", "value": 39 }, { "label": "8일", "value": 42 }, { "label": "9일", "value": 37 },
+    { "label": "10일", "value": 46 }, { "label": "11일", "value": 48 }, { "label": "12일", "value": 66 },
+    { "label": "13일", "value": 74 }, { "label": "14일", "value": 41 }, { "label": "15일", "value": 45 },
+    { "label": "16일", "value": 40 }, { "label": "17일", "value": 49 }, { "label": "18일", "value": 51 },
+    { "label": "19일", "value": 71 }, { "label": "20일", "value": 78 }, { "label": "21일", "value": 44 },
+    { "label": "22일", "value": 47 }, { "label": "23일", "value": 43 }, { "label": "24일", "value": 52 },
+    { "label": "25일", "value": 55 }, { "label": "26일", "value": 75 }, { "label": "27일", "value": 82 },
+    { "label": "28일", "value": 48 }, { "label": "29일", "value": 50 }, { "label": "30일", "value": 46 }
+  ]
+}

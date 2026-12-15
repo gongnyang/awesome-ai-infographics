@@ -1,0 +1,8 @@
+.ech-ln.th { fill: var(--ink-ramp-1); }
+.ech-ln.t1 { fill: var(--ink-ramp-3); }
+.ech-ln.t2 { fill: var(--ink-ramp-4); }
+.ech-ln.t3 { fill: var(--ink-ramp-4); fill-opacity: .75; }
+.ech-ln.t4, .ech-ln.t5 { fill: var(--ink-ramp-5); }
+.ech-ln.tr { fill: var(--ink-ramp-4); }
+.ech-ring { fill: none; stroke: var(--ink-ramp-1); stroke-width: 1.5px; }
+.ech-tint { fill: color-mix(in srgb, var(--ink-ramp-5) 45%, transparent); }

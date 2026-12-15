@@ -1,0 +1,20 @@
+{
+  "slug": "sklearn-pipeline-flow",
+  "family": "infographic",
+  "kind": "전처리·모형 파이프라인(scikit-learn Pipeline)",
+  "ko": "학습 데이터로 맞춘 값을 시험 데이터에 그대로 쓰는 파이프라인 도해",
+  "en": "scikit-learn pipeline: fit on training data, reuse fitted values on test data",
+  "oneLiner": "학습 데이터와 시험 데이터 두 줄이 빈칸 채우기·크기 맞추기·분류기 세 정거장을 지나며 실제 값이 든 작은 표가 바뀌는 도해. 빈칸은 점선, 채운 칸은 짙게, 크기를 맞춘 값은 0 근처로 모이고, 정거장 가운데 칩에 학습 데이터로만 맞춘 열 평균·평균·표준편차를 계산해 넣음. 화살은 학습에서 칩으로(fit), 칩에서 시험으로(transform)만 내려가고, 시험 줄 머리를 강조 면으로 키워 fit에 들어간 시험 데이터 줄 수 0을 넣음. 표 아래에 줄×열 모양",
+  "question": "과정·구조",
+  "shape": "steps",
+  "answers": ["과정·구조", "흐름"],
+  "expression": ["한 곳 강조", "표식 안 숫자", "실제 값 표", "영어 꼬리표", "한 방향 화살"],
+  "dataShape": "{kicker, title, titleEm, note, columns: [열 이름 1-3개], trainName, trainTag(기본 fit), testName, testTag(기본 predict), testFitText(강조 면 둘째 줄, 기본 fit에 쓴 줄), steps: [{label, tag, learned}] 3개(빈칸 채우기·크기 맞추기·분류기 순서 고정, 이름만 바꿈. learned는 분류기 칩 글), train: [{values: [수|null]}] 1-6행, test: [{values: [수|null], pred: 예측 글}] 1-4행}. null은 빈칸. 열 평균, 평균·표준편차(모집단 기준), 채운 값, 맞춘 값은 그림이 학습 데이터로만 계산. 칸이 모자라면 칩 글 → 칸 값 → 모양 이름표 순으로 뺌",
+  "useWhen": "머신러닝 입문 강의에서 전처리와 모형을 한 줄로 묶으면 학습 데이터로만 fit하고 시험 데이터는 그 값으로 변환·예측만 한다는 것을 실제 값으로 보일 때",
+  "avoid": "숫자 열과 범주 열이 다른 갈래로 가는 ColumnTransformer가 결론일 때, 단계가 4개 이상이거나 순서가 다를 때, 나누기 전 전처리로 새는 누수를 견줄 때",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": { "type": "original", "from": "" },
+  "license": "MIT",
+  "credits": []
+}

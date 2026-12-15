@@ -1,0 +1,36 @@
+{
+  "slug": "oss-echarts-bar",
+  "family": "chart",
+  "kind": "막대",
+  "ko": "세로 막대",
+  "en": "Vertical bar",
+  "oneLiner": "범주마다 막대 하나를 세워 크기를 견주는 기본 세로 막대 차트",
+  "answers": [
+    "비교"
+  ],
+  "expression": [
+    "한 계열",
+    "값 축 격자선",
+    "툴팁"
+  ],
+  "dataShape": "{kicker, title, note, unit, rows: [{label, value}]} 3-12행",
+  "useWhen": "범주 수가 적고 값의 크기를 나란히 견줄 때",
+  "avoid": "범주 이름이 길거나 12개를 넘을 때, 시간 흐름이 핵심일 때",
+  "motion": "등장",
+  "origin": {
+    "type": "original",
+    "from": "Apache ECharts 기본 예제 꼴"
+  },
+  "license": "MIT",
+  "credits": [
+    {
+      "title": "Apache ECharts 6.1.0",
+      "url": "https://github.com/apache/echarts",
+      "license": "Apache-2.0"
+    }
+  ],
+  "track": "base",
+  "engine": "echarts",
+  "themes": [],
+  "motionRef": []
+}

@@ -1,0 +1,20 @@
+{
+  "slug": "join-types-four",
+  "family": "infographic",
+  "kind": "표 합치기 4종(조인)",
+  "ko": "두 표 + 조인 결과 표 4개",
+  "en": "Four join types shown as real result tables, rows aligned by key",
+  "oneLiner": "왼쪽 표와 오른쪽 표를 inner·left·right·outer 결과 표 4개와 나란히 놓고 같은 키를 같은 높이에 맞춘다. 결과에서 빠진 행은 자리가 비고, 행은 남지만 짝이 없는 값은 점선 칸에 NaN으로 표시된다. 강조한 결과 표에서는 짝이 없는 열의 해당 칸을 묶어 NaN을 크게 표시한다.",
+  "question": "개념 비교",
+  "shape": "matrix",
+  "answers": ["개념 비교", "과정·구조"],
+  "expression": ["한 곳 강조", "표식 안 숫자", "실제 값 표", "줄 맞춤"],
+  "dataShape": "{kicker, title, titleEm, note, keyName, leftName, leftCol, rightName, rightCol, missingNote, labels: {inner, left, right, outer}(선택, 결과 표 이름), focus: 'inner'|'left'|'right'|'outer'(기본 left), left: [{key, value}], right: [{key, value}]} 표마다 1-5행. 키가 겹치면 뒤 줄은 뺌. 줄 자리는 왼쪽에만 있는 키 → 양쪽 다 있는 키 → 오른쪽에만 있는 키 순. 강조 표에 짝 없는 줄이 없으면 그 표 전체를 면으로(큰 NaN 없음). 칸이 모자라면 how 꼬리표 줄을 먼저 뺌",
+  "useWhen": "데이터 분석 입문 강의에서 merge·join 방식에 따라 줄이 어떻게 남고 빠지는지, 짝 없는 칸이 왜 NaN이 되는지를 실제 값으로 보일 때",
+  "avoid": "키가 겹쳐 줄이 불어나는 경우(1:N, N:M), 표가 6줄 이상일 때, 집합 개념만 보이면 될 때(venn-sets-overlap)",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": { "type": "original", "from": "" },
+  "license": "MIT",
+  "credits": []
+}

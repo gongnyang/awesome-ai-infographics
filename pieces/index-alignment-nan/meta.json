@@ -1,0 +1,35 @@
+{
+  "slug": "index-alignment-nan",
+  "family": "infographic",
+  "kind": "인덱스 정렬 덧셈",
+  "ko": "같은 라벨끼리 더하고 짝이 없는 칸은 결측",
+  "en": "Label alignment and missing sums",
+  "oneLiner": "순서가 다른 두 재고 목록을 라벨 기준으로 더하는 과정을 설명할 때",
+  "question": "과정·구조",
+  "shape": "flow",
+  "answers": [
+    "과정·구조"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "한글 풀이 + 영어 꼬리표"
+  ],
+  "dataShape": "rows 및 right: 각 목록의 라벨과 수량",
+  "useWhen": "순서가 다른 두 재고 목록을 라벨 기준으로 더하는 과정을 설명할 때",
+  "avoid": "빈 값을 0으로 채워 더하는 계산일 때",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ]
+}

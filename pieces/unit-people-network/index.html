@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>이번 주 업무 넘김이 백엔드 담당 한 명에게 몰림</title>
+<style>
+:root{--bg:#F1F2F4;--ink:#121316;--muted:#5F636C;--accent:#EE3F22;--accent-2:#2448F5;--surface:color-mix(in srgb,var(--ink) 18%,var(--bg));--line:2px;--font:"Pretendard","Pretendard Variable","Noto Sans CJK KR",system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;display:grid;place-items:center;height:100dvh;background:var(--bg);font-family:var(--font)}
+.stage{width:min(100vw,177.77778dvh);aspect-ratio:16/9} [data-embed] .stage{width:100vw;height:100dvh;aspect-ratio:auto}
+svg{display:block;width:100%;height:100%;font-family:var(--font);letter-spacing:-.04em}
+@media(prefers-reduced-motion:no-preference){html:not([data-static]) .arrive{animation:appear .42s both;animation-delay:var(--delay)}}
+@keyframes appear{from{opacity:0}to{opacity:1}}
+</style>
+<script data-tokens-override>
+/* #data= 안의 tokens 객체({"--accent":"#..."})를 :root에 덮어씀. 조합·예시가 조각 색을 한 체계로 맞출 때 씀 */
+(function(){function apply(){try{var m=location.hash.match(/(?:^#|&)data=([^&]*)/);if(!m)return;var d=JSON.parse(decodeURIComponent(m[1]));var t=d&&d.tokens;if(!t||typeof t!=="object")return;var s=document.documentElement.style;Object.keys(t).forEach(function(k){if(/^--[a-z0-9-]+$/.test(k))s.setProperty(k,String(t[k]));});}catch(e){}}apply();addEventListener("hashchange",apply);})();
+</script>
+</head><body><main class="stage"><svg role="img"></svg></main>
+<script type="application/json" id="data">
+{
+  "kicker": "프로젝트   /   제품팀 한 주 업무 넘김",
+  "title": "이번 주 업무 넘김이 백엔드 담당 한 명에게 몰림",
+  "note": "가상 제품팀 9명 · 월요일부터 금요일까지 업무 넘김 기록 기준",
+  "key": "원 하나 = 1명   /   선 굵기 = 넘긴 건수",
+  "keyShort": "선 굵기 = 넘긴 건수",
+  "focus": "",
+  "focusCaption": "이번 주 받은 넘김",
+  "unit": "건",
+  "people": ["기획", "디자인", "프론트", "백엔드", "QA", "데이터", "운영", "마케팅", "PM"],
+  "links": [
+    {"from": "기획", "to": "백엔드", "count": 4},
+    {"from": "디자인", "to": "백엔드", "count": 2},
+    {"from": "프론트", "to": "백엔드", "count": 6},
+    {"from": "QA", "to": "백엔드", "count": 5},
+    {"from": "데이터", "to": "백엔드", "count": 3},
+    {"from": "운영", "to": "백엔드", "count": 3},
+    {"from": "마케팅", "to": "백엔드", "count": 1},
+    {"from": "PM", "to": "백엔드", "count": 4},
+    {"from": "기획", "to": "디자인", "count": 3},
+    {"from": "디자인", "to": "프론트", "count": 3},
+    {"from": "백엔드", "to": "QA", "count": 2},
+    {"from": "백엔드", "to": "프론트", "count": 1},
+    {"from": "PM", "to": "기획", "count": 2},
+    {"from": "마케팅", "to": "디자인", "count": 1},
+    {"from": "데이터", "to": "마케팅", "count": 1}
+  ]
+}
+</script>
+<script>
+(() => {
+  const root = document.documentElement;
+  const query = new URLSearchParams(location.search);
+  for (const key of ['embed','bare','static']) root.toggleAttribute('data-'+key, query.get(key)==='1');
+  const svg = document.querySelector('svg');
+  const defaults = JSON.parse(document.querySelector('#data').textContent);
+  const ink='var(--ink)', muted='var(--muted)', accent='var(--accent)', bg='var(--bg)';
+  const peerInk='color-mix(in srgb,var(--ink) 24%,var(--bg))';
+  const nodeInk='color-mix(in srgb,var(--ink) 70%,var(--bg))';
+  function element(tag,attrs,container=svg){
+    const node=document.createElementNS('http://www.w3.org/2000/svg',tag);
+    for(const [key,value] of Object.entries(attrs)) node.setAttribute(key,value);
+    container.append(node);
+    return node;
+  }
+  function label(x,y,value,size,weight=600,color=ink,anchor='start',maxWidth=Infinity,container=svg){
+    const node=element('text',{x,y,'font-size':size,'font-weight':weight,fill:color,'text-anchor':anchor},container);
+    node.textContent=value;
+    if(node.getComputedTextLength()>maxWidth){
+      node.setAttribute('textLength',maxWidth);
+      node.setAttribute('lengthAdjust','spacingAndGlyphs');
+    }
+    return node;
+  }
+  function measure(value,size,weight){
+    const node=label(0,-999,value,size,weight);
+    const width=node.getComputedTextLength();
+    node.remove();
+    return width;
+  }
+  const unitVec=(a,b)=>{const dx=b.x-a.x,dy=b.y-a.y,l=Math.hypot(dx,dy)||1;return {x:dx/l,y:dy/l}};
+  function arrow(layer,a,ra,b,rb,width,color,delay){
+    const dist=Math.hypot(b.x-a.x,b.y-a.y);
+    const u=unitVec(a,b), bend=dist*(color===accent?.07:.13);
+    const control={x:(a.x+b.x)/2-u.y*bend,y:(a.y+b.y)/2+u.x*bend};
+    const u1=unitVec(a,control), u2=unitVec(control,b);
+    const start={x:a.x+u1.x*(ra+5),y:a.y+u1.y*(ra+5)};
+    const tip={x:b.x-u2.x*(rb+5),y:b.y-u2.y*(rb+5)};
+    const headLength=width*1.25+10, headWidth=width*.75+6;
+    const base={x:tip.x-u2.x*headLength,y:tip.y-u2.y*headLength};
+    const group=element('g',{},layer);
+    element('path',{d:`M${start.x} ${start.y}Q${control.x} ${control.y} ${base.x} ${base.y}`,fill:'none',stroke:color,'stroke-width':width,'stroke-linecap':'round'},group);
+    element('path',{d:`M${tip.x} ${tip.y}L${base.x-u2.y*headWidth} ${base.y+u2.x*headWidth}L${base.x+u2.y*headWidth} ${base.y-u2.x*headWidth}Z`,fill:color,stroke:color,'stroke-width':2,'stroke-linejoin':'round'},group);
+    if(delay!=null){group.classList.add('arrive');group.style.setProperty('--delay',delay+'s')}
+  }
+  function draw(){
+    let d=defaults;
+    try { const encoded=location.hash.match(/(?:^#|&)data=([^&]*)/);
+      if(encoded) d={...defaults,...JSON.parse(decodeURIComponent(encoded[1]))};
+    } catch {}
+    const embed=root.hasAttribute('data-embed'), bare=root.hasAttribute('data-bare');
+    const w=embed?Math.min(1280,Math.max(innerWidth,640)):1280;
+    const h=embed?innerHeight*w/innerWidth:720;
+    const narrow=w<900, pad=narrow?26:56;
+    const yStart=bare?pad:(narrow?94:146), bottom=h-(bare?pad:narrow?44:68);
+    const height=bottom-yStart, width=w-2*pad;
+    svg.replaceChildren(); svg.setAttribute('viewBox',[0,0,w,h].join(' '));
+    svg.setAttribute('aria-label',d.title);
+    document.title=d.title;
+    if(!bare){
+      label(pad,narrow?28:44,d.kicker,narrow?18:16,650,muted,'start',width);
+      label(pad,narrow?72:110,d.title,narrow?32:50,850,ink,'start',width);
+      label(pad,h-(narrow?12:21),d.note,narrow?18:14,500,muted,'start',width);
+    }
+
+    const people=(d.people||[]).map(String);
+    const links=(d.links||[]).filter(link=>people.includes(link.from)&&people.includes(link.to)&&link.from!==link.to&&link.count>0);
+    const received=Object.fromEntries(people.map(person=>[person,0]));
+    for(const link of links) received[link.to]+=Number(link.count);
+    const focus=people.includes(d.focus)?d.focus:people.reduce((best,person)=>received[person]>received[best]?person:best,people[0]);
+    const others=people.filter(person=>person!==focus);
+    const maxCount=Math.max(1,...links.map(link=>link.count));
+    const strokeFor=count=>(narrow?2:2.5)+(count/maxCount)*(narrow?7:10);
+
+    // 강조 표식: 사람 원 + 오른쪽으로 붙은 받은 건수 꼬리표
+    const focusRadius=Math.max(narrow?54:62,Math.min(height*.2,width*.082,98));
+    const numberSize=focusRadius*.92, captionSize=Math.max(narrow?18:17,focusRadius*.22);
+    const numberText=received[focus]+d.unit;
+    const tagText=Math.max(measure(numberText,numberSize,900),measure(d.focusCaption,captionSize,750));
+    const textStart=focusRadius*1.24;
+    const tagLength=textStart+tagText+focusRadius*.4;
+    const fx=w-pad-tagLength, fy=yStart+height/2+(bare?0:10);
+
+    // 나머지 사람: 강조 원 왼쪽에 바깥·안쪽 두 겹 부채꼴로
+    const nodeRadius=narrow?31:35, nodeFont=narrow?18:17;
+    const spanX=fx-pad-nodeRadius-6;
+    const spanY=(height/2-nodeRadius-6)/.95;
+    // 강조 원을 중심으로 한 반타원 한 줄. 사람 사이 간격은 둘레 길이로 고르게(납작한 판에서도 원이 겹치지 않게)
+    const spots={};
+    const first=104*Math.PI/180, last=256*Math.PI/180, steps=480;
+    const trail=[{x:fx+spanX*Math.cos(first),y:fy+spanY*Math.sin(first),run:0}];
+    for(let step=1;step<=steps;step++){
+      const angle=first+(last-first)*step/steps;
+      const point={x:fx+spanX*Math.cos(angle),y:fy+spanY*Math.sin(angle)};
+      const prev=trail[trail.length-1];
+      point.run=prev.run+Math.hypot(point.x-prev.x,point.y-prev.y);
+      trail.push(point);
+    }
+    const length=trail[trail.length-1].run;
+    others.forEach((person,index)=>{
+      const goal=others.length>1?length*index/(others.length-1):length/2;
+      const point=trail.find(item=>item.run>=goal-.01)||trail[trail.length-1];
+      spots[person]={x:point.x,y:point.y};
+    });
+    spots[focus]={x:fx,y:fy};
+    const radiusOf=person=>person===focus?focusRadius:nodeRadius;
+
+    const peerLayer=element('g',{}), accentLayer=element('g',{}), nodeLayer=element('g',{});
+    const incoming=links.filter(link=>link.to===focus).sort((a,b)=>a.count-b.count);
+    links.filter(link=>link.to!==focus).forEach(link=>
+      arrow(peerLayer,spots[link.from],radiusOf(link.from),spots[link.to],radiusOf(link.to),strokeFor(link.count)*.8,peerInk,null));
+    incoming.forEach((link,index)=>
+      arrow(accentLayer,spots[link.from],nodeRadius,spots[focus],focusRadius,strokeFor(link.count),accent,.08+index*.07));
+
+    for(const person of others){
+      const spot=spots[person];
+      element('circle',{cx:spot.x,cy:spot.y,r:nodeRadius,fill:nodeInk},nodeLayer);
+      label(spot.x,spot.y+nodeFont*.36,person,nodeFont,750,bg,'middle',nodeRadius*1.7,nodeLayer);
+    }
+
+    const tagHeight=focusRadius*1.5;
+    element('rect',{x:fx,y:fy-tagHeight/2,width:tagLength,height:tagHeight,rx:tagHeight/2,fill:accent},nodeLayer);
+    element('circle',{cx:fx,cy:fy,r:focusRadius,fill:accent,stroke:bg,'stroke-width':narrow?4:6},nodeLayer);
+    const head=focusRadius*.17;
+    element('circle',{cx:fx,cy:fy-focusRadius*.36,r:head,fill:bg},nodeLayer);
+    element('path',{d:`M${fx-focusRadius*.36} ${fy+focusRadius*.08}a${focusRadius*.36} ${focusRadius*.3} 0 0 1 ${focusRadius*.72} 0Z`,fill:bg},nodeLayer);
+    label(fx,fy+focusRadius*.5,focus,Math.max(narrow?18:17,focusRadius*.25),850,bg,'middle',focusRadius*1.5,nodeLayer);
+    label(fx+textStart,fy-focusRadius*.3,d.focusCaption,captionSize,750,bg,'start',tagText,nodeLayer);
+    label(fx+textStart,fy+focusRadius*.5,numberText,numberSize,900,bg,'start',tagText,nodeLayer);
+
+    if(narrow) label(w-pad,bottom-4,d.keyShort,18,600,muted,'end');
+    else label(w-pad,yStart+16,d.key,18,600,muted,'end');
+  }
+  draw();
+  addEventListener('resize',draw); addEventListener('hashchange',draw);
+})();
+</script></body></html>

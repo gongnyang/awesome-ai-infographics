@@ -1,0 +1,37 @@
+{
+  "slug": "oss-frappe-mixed",
+  "family": "chart",
+  "kind": "막대와 선 혼합",
+  "ko": "Frappe 기본 막대와 선 혼합",
+  "en": "Frappe Charts axis mixed",
+  "oneLiner": "같은 축 위에 한 계열은 막대, 한 계열은 선으로 그린 Frappe Charts 기본 혼합 차트",
+  "answers": [
+    "비교",
+    "추이"
+  ],
+  "expression": [
+    "라이브러리 기본 꼴",
+    "흑백",
+    "범례"
+  ],
+  "dataShape": "{kicker, title, note, type, labels: [문자열], series: [{name, chartType: bar|line, values}]} 2-3계열, 같은 단위",
+  "useWhen": "같은 단위의 실적과 목표처럼 두 계열을 겹쳐 볼 때",
+  "avoid": "두 계열의 단위가 달라 축이 둘 필요할 때",
+  "motion": "등장",
+  "origin": {
+    "type": "original",
+    "from": "Frappe Charts 기본 예제 꼴"
+  },
+  "license": "MIT",
+  "credits": [
+    {
+      "title": "Frappe Charts 2.3.0",
+      "url": "https://github.com/frappe/charts",
+      "license": "MIT"
+    }
+  ],
+  "track": "base",
+  "engine": "frappe",
+  "themes": [],
+  "motionRef": []
+}

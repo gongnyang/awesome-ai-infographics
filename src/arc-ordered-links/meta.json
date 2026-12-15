@@ -1,0 +1,20 @@
+{
+  "slug": "arc-ordered-links",
+  "family": "chart",
+  "kind": "호 다이어그램",
+  "ko": "한 줄 노드 위 호",
+  "en": "Arc diagram over ordered nodes with the longest skip raised as a filled dome",
+  "oneLiner": "순서가 있는 노드를 한 줄에 놓고 의존을 반타원 호로 잇되, 가장 멀리 건너뛴 의존 하나를 속이 찬 큰 돔으로 세워 꼭대기에 값과 두 끝 이름을 넣는 호 다이어그램. 나머지 호는 건너뛴 거리만큼 높고 값만큼 굵음",
+  "question": "연결",
+  "shape": "links",
+  "answers": ["연결"],
+  "expression": ["한 곳 강조", "직접 라벨"],
+  "dataShape": "{kicker, title, titleEm, note, unit, rows: [{label}] 순서대로 2-16개, links: [{from: label, to: label, value}], focus: 'from → to'(선택)} focus가 없으면 가장 멀리 건너뛴 호(같으면 값이 큰 것). 이름이 rows에 없거나 값이 수가 아닌 연결은 뺌",
+  "useWhen": "순서에 뜻이 있는 항목(작업 단계, 장, 버전) 사이 의존 가운데 멀리 떨어진 하나가 문제라는 것이 결론일 때",
+  "avoid": "순서에 뜻이 없으면 network-clusters, 연결 세기를 칸으로 비교하려면 adjacency-matrix, 노드가 16개를 넘을 때",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": { "type": "original", "from": "" },
+  "license": "MIT",
+  "credits": []
+}

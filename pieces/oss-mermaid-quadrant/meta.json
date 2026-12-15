@@ -1,0 +1,38 @@
+{
+  "slug": "oss-mermaid-quadrant",
+  "family": "infographic",
+  "kind": "2x2 매트릭스",
+  "ko": "Mermaid 사분면 도해",
+  "en": "Mermaid quadrant chart",
+  "oneLiner": "노력과 효과 두 축으로 나눈 네 칸에 과제 점을 찍은 Mermaid 기본 사분면 도해",
+  "answers": [
+    "비교",
+    "분포",
+    "개념 비교"
+  ],
+  "expression": [
+    "네 칸",
+    "점 이름",
+    "축 양끝 이름"
+  ],
+  "dataShape": "{kicker, title, note, code: Mermaid 원문, labels: 그린 뒤 글자를 바꿀 이름 표(선택, 생키 문법이 한글을 못 읽어 씀), codeNarrow: 좁은 판(520px 미만)용 원문(선택), maxScale: 확대 상한(기본 1.5)}",
+  "useWhen": "항목을 두 기준으로 네 무리로 가를 때",
+  "avoid": "점이 15개를 넘거나 정확한 수치를 읽어야 할 때",
+  "motion": "없음",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": "Mermaid 기본 예제 꼴"
+  },
+  "license": "MIT",
+  "credits": [
+    {
+      "title": "Mermaid 12.4.1",
+      "url": "https://github.com/mermaid-js/mermaid",
+      "license": "MIT"
+    }
+  ],
+  "track": "base",
+  "engine": "mermaid",
+  "themes": []
+}

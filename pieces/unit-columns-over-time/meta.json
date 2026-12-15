@@ -1,0 +1,34 @@
+{
+  "id": "P049",
+  "slug": "unit-columns-over-time",
+  "track": "unit",
+  "family": "chart",
+  "kind": "그림 단위(아이소타입)",
+  "ko": "기간별 쌓은 아이콘 기둥",
+  "en": "Isotype parcel columns over time",
+  "oneLiner": "달마다 처리량을 택배 상자 더미로 쌓고, 값의 남는 몫만큼 꼭대기 상자를 잘라 가장 높은 달을 강조색으로 보인다.",
+  "answers": [
+    "추이"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "직접 라벨",
+    "차례 등장"
+  ],
+  "dataShape": "{title, kicker, note, rows:[{label, value(상자 수, 소수 허용)}] 3-8행, unit, perRow(한 층 상자 수, 기본 2), key}",
+  "useWhen": "기간이 3-8개이고 값이 단위 상자 수로 나뉘어 셀 수 있을 때",
+  "avoid": "기간이 촘촘한 시계열(base line-short-points), 값이 단위 수십 배를 넘어 상자가 지나치게 많아질 때",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "question": "추이",
+  "shape": "time-series",
+  "focus_device": "가장 높은 기둥과 값만큼 잘린 꼭대기 아이콘",
+  "domain": "operations",
+  "themes": []
+}

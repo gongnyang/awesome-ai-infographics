@@ -1,0 +1,36 @@
+{
+  "slug": "cohort-retention-grid",
+  "family": "chart",
+  "kind": "코호트",
+  "ko": "가입 달 × 경과 달 잔존 삼각 표",
+  "en": "Cohort retention triangle with one widened cohort row",
+  "oneLiner": "가입 달 묶음을 줄로, 경과 달을 열로 놓고 잔존률을 짙기와 칸 안 값으로 채운 삼각 표에서 한 묶음 줄을 넓혀 첫 달부터 기준 달까지 한 강조 면으로 잇고 그 끝에 잔존률을 넣는 코호트 표",
+  "question": "추이",
+  "shape": "matrix",
+  "answers": [
+    "추이"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "직접 라벨",
+    "칸 안 값"
+  ],
+  "dataShape": "{kicker, title, titleEm, note, unit, focus: 강조 묶음 label, at: 기준 경과 달(cols 값 또는 0부터 번호), cols: [경과 달 이름], rows: [{label: 가입 달, values: [경과 달 순서대로 잔존률, 안 지난 달은 빼거나 null]}]} 묶음 2-18, 경과 달 1-12. focus가 없으면 기준 달 값이 가장 큰 묶음",
+  "useWhen": "가입 시점별 묶음 가운데 한 묶음이 경과 달이 지나도 유독 많이(또는 적게) 남았다는 것이 결론일 때",
+  "avoid": "한 묶음의 줄어드는 사람 수를 보이려면 unit-retention-dots, 시점 없는 범주 × 범주면 heatmap-category-matrix, 묶음이 18개를 넘을 때",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ]
+}

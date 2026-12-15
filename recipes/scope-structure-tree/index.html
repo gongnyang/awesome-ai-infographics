@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>범위 구조와 이번에 다루는 곳 · scope-structure-tree</title>
+<style>
+  :root {
+    --bg: #F6F9FC;
+    --ink: #0A2540;
+    --muted: #5E6E84;
+    --accent: #111111;
+    --line: 1px;
+    --font: "Pretendard", "Pretendard Variable", system-ui, sans-serif;
+    --pad: 48px;
+    --gap: 24px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; overflow: hidden; background: var(--bg); }
+  body { font-family: var(--font); color: var(--ink); -webkit-font-smoothing: antialiased; }
+
+  /* stage: 1280x720 무대, 창에 비율 유지로 맞춤 */
+  .stage {
+    position: absolute; left: 50%; top: 50%;
+    width: 1280px; height: 720px;
+    transform: translate(-50%, -50%); transform-origin: 50% 50%;
+    background: var(--bg);
+  }
+
+  /* layout: layouts/kpi-row-hero-below 의 grid 정의 그대로 */
+  .stage {
+    display: grid; padding: var(--pad); gap: var(--gap);
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 56px 112px minmax(0, 1fr) 20px;
+    grid-template-areas:
+      "title"
+      "kpi-band"
+      "hero"
+      "foot";
+  }
+  [data-slot] { min-width: 0; min-height: 0; }
+  [data-slot="title"] { grid-area: title; }
+  [data-slot="kpi-band"] { grid-area: kpi-band; }
+  [data-slot="hero"] { grid-area: hero; }
+  [data-slot="foot"] { grid-area: foot; }
+
+  /* recipe: 칸 안 내용 */
+  [data-slot="title"] { display: flex; align-items: flex-end; }
+  [data-slot="title"] h1 { font-size: 32px; font-weight: 700; line-height: 1.25; letter-spacing: -0.02em; word-break: keep-all; }
+  [data-slot="foot"] { display: flex; align-items: center; }
+  [data-slot="foot"] p { font-size: 14px; line-height: 20px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .frame { display: flex; flex-direction: column; gap: 6px; }
+  .frame .cap { flex: none; font-size: 14px; line-height: 18px; font-weight: 600; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .frame iframe { display: block; flex: 1 1 auto; min-height: 0; width: 100%; height: 100%; border: 0; border-radius: 8px; background: var(--bg); }
+
+</style>
+</head>
+<body>
+<main class="stage" data-layout="kpi-row-hero-below" data-recipe="scope-structure-tree">
+  <div data-slot="title"><h1>문서 다섯 갈래 가운데 1차는 인사·총무 규정만 다룸</h1></div>
+  <div data-slot="kpi-band" class="frame"><p class="cap">사내 문서 18,400건의 갈래별 몫</p><iframe data-piece="segmented-share-bar" title="갈래별 문서 수 몫" loading="lazy"></iframe></div>
+  <div data-slot="hero" class="frame"><p class="cap">사내 문서 검색 도입 범위, 갈래별 문서 종류</p><iframe data-piece="mindmap-branches" title="문서 다섯 갈래와 1차 범위 인사·총무 규정" loading="lazy"></iframe></div>
+  <div data-slot="foot"><p>단위: 건(문서 수), 종(문서 종류). 2차 재무·고객 응대, 3차 기술·영업. 가상 회사의 사내 문서 검색 도입 프로젝트 예시(지어낸 수치).</p></div>
+</main>
+<script type="application/json" id="data">
+{
+  "theme": "fintech",
+  "tokens": {
+    "--bg": "#F6F9FC",
+    "--ink": "#0A2540",
+    "--muted": "#5E6E84",
+    "--accent": "#111111",
+    "--accent-2": "#111111"
+  },
+  "slots": {
+    "kpi-band": {
+      "piece": "segmented-share-bar",
+      "tokens": {
+        "--accent": "#425466",
+        "--accent-2": "#7F95B8",
+        "--mark-focus": "#425466",
+        "--line-focus": "#425466",
+        "--focus-style": "solid",
+        "--focus-1": "#425466",
+        "--focus-2": "#425466",
+        "--focus-3": "#425466",
+        "--focus-4": "#425466",
+        "--focus-5": "#425466",
+        "--focus-o1": "#425466",
+        "--focus-o2": "#425466",
+        "--focus-shadow": "none",
+        "--focus-soft": "#E3E8EF"
+      },
+      "data": {
+        "unit": "건",
+        "focus": "인사·총무",
+        "rows": [
+          {
+            "label": "인사·총무",
+            "value": 4100
+          },
+          {
+            "label": "기술",
+            "value": 5800
+          },
+          {
+            "label": "재무·회계",
+            "value": 3600
+          },
+          {
+            "label": "영업",
+            "value": 2900
+          },
+          {
+            "label": "고객 응대",
+            "value": 2000
+          }
+        ]
+      }
+    },
+    "hero": {
+      "piece": "mindmap-branches",
+      "data": {
+        "center": "사내 문서 검색",
+        "unit": "종",
+        "focus": "인사·총무 규정",
+        "sub": "1차 범위, 2027년 1분기",
+        "rows": [
+          {
+            "label": "인사·총무 규정",
+            "items": [
+              "취업규칙",
+              "휴가 규정",
+              "출장 여비",
+              "복리후생",
+              "경조사 지원",
+              "비품 구매",
+              "차량 운영",
+              "보안 서약",
+              "재택근무",
+              "교육 지원",
+              "평가 기준",
+              "징계 절차"
+            ]
+          },
+          {
+            "label": "기술 문서",
+            "items": [
+              "설계서",
+              "운영 매뉴얼",
+              "장애 보고",
+              "API 문서",
+              "배포 절차",
+              "코드 규칙"
+            ]
+          },
+          {
+            "label": "재무·회계",
+            "items": [
+              "전결 규정",
+              "법인카드",
+              "예산 편성",
+              "세금계산서",
+              "자금 집행",
+              "결산 일정",
+              "감사 대응"
+            ]
+          },
+          {
+            "label": "영업 자료",
+            "items": [
+              "제안서 서식",
+              "단가표",
+              "계약 조건",
+              "고객 사례",
+              "경쟁 비교"
+            ]
+          },
+          {
+            "label": "고객 응대",
+            "items": [
+              "FAQ",
+              "응대 스크립트",
+              "환불 기준",
+              "상담 이력"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}
+</script>
+<script>
+  (() => {
+    // 칸마다 조각 주소를 데이터 블록에서 만듦: embed + bare + static + theme + #data=<JSON>.
+    // 장의 tokens를 모든 조각에 넘기고, 칸에 tokens가 있으면 그 위에 덮어 보조 조각의 강조를 가라앉힘
+    let cfg = { slots: {} };
+    try { cfg = JSON.parse(document.getElementById('data').textContent); } catch (e) { /* 빈 칸으로 둠 */ }
+    document.querySelectorAll('[data-slot] > iframe[data-piece]').forEach((f) => {
+      const slot = f.parentElement.getAttribute('data-slot');
+      const s = cfg.slots[slot];
+      if (!s) return;
+      const q = 'embed=1&bare=1&static=1&theme=' + encodeURIComponent(cfg.theme || 'fintech');
+      const tokens = Object.assign({}, cfg.tokens, s.tokens || {});
+      f.src = '../../pieces/' + s.piece + '/index.html?' + q + '#data=' + encodeURIComponent(JSON.stringify(Object.assign({ tokens: tokens }, s.data)));
+    });
+    // 무대 1280x720을 창에 맞춰 비율 유지로 늘림
+    const stage = document.querySelector('.stage');
+    function fit() {
+      const k = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+      stage.style.transform = 'translate(-50%, -50%) scale(' + k + ')';
+    }
+    window.addEventListener('resize', fit);
+    fit();
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+{
+  "slug": "payoff-matrix-2x2",
+  "family": "infographic",
+  "kind": "보수 행렬(2인 2전략)",
+  "ko": "2인 보수 행렬, 균형 칸 강조",
+  "en": "Two-player 2×2 payoff matrix with split cells, best-response arrows and a highlighted equilibrium cell",
+  "oneLiner": "두 행위자의 전략을 2×2로 배치한다. 각 칸의 왼쪽 아래에는 행 쪽 보수, 오른쪽 위에는 열 쪽 보수를 적는다. 칸 사이 화살표는 상대의 전략에 대한 최선의 대응을 가리킨다. 균형 칸과 그 칸으로 향하는 화살표는 강조색으로, 비교할 칸은 점선 테두리로 표시한다.",
+  "question": "관계,개념 비교",
+  "shape": "matrix",
+  "answers": [
+    "관계",
+    "개념 비교"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "직접 라벨",
+    "칸 안 값"
+  ],
+  "dataShape": "{kicker, title, titleEm, note, unit, players: [행 쪽 이름, 열 쪽 이름], strategies: {A: [행 전략 2개], B: [열 전략 2개]}, payoffs: [[[a,b],[a,b]],[[a,b],[a,b]]] (payoffs[i][j] = 행 i·열 j에서 [행 쪽 보수, 열 쪽 보수]), equilibrium: [i, j](선택, 0·1. 없으면 순수 전략 균형을 찾음), better: [i, j](선택, 점선으로 비교할 칸), focusLabel(선택, 기본 '균형')} 균형이 없으면 빈 상태",
+  "useWhen": "두 쪽이 서로의 선택을 보고 움직이는 상황(가격 경쟁, 협상, 딜레마)에서 둘 다 빠져나오지 못하는 칸이 결론일 때. 「상대가 ~하면」을 그림으로 보일 때",
+  "avoid": "전략이 3개 이상이거나 참여자가 3명 이상일 때, 보수가 확률·분포일 때, 한쪽만 고르는 판단(decision-diamond-flow, compare-weighted-scores)",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": "GNWORKS 자체 제작"
+  },
+  "license": "MIT",
+  "credits": []
+}

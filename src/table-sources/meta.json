@@ -1,0 +1,28 @@
+{
+  "slug": "table-sources",
+  "family": "chart",
+  "kind": "각주 출처표",
+  "ko": "각주 출처표",
+  "en": "Table Sources",
+  "oneLiner": "각주 번호마다 자료명·발행처·발행일과 본문 인용 횟수를 점으로",
+  "question": "비교",
+  "shape": "matrix",
+  "answers": [
+    "비교"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "직접 라벨"
+  ],
+  "dataShape": "sources[{no,title,publisher,date,url,cited}], headers[6], focus(각주 번호). 8행 상한, cited는 본문 인용 횟수(점 개수)",
+  "useWhen": "본문 각주에 대응하는 근거 자료를 찾을 때",
+  "avoid": "자료 간 인과관계를 설명할 때",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": []
+}

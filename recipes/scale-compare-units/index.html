@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>낱개 표식 크기·몫 비교 · scale-compare-units</title>
+<style>
+  :root {
+    --bg: #F1F2F4;
+    --ink: #121316;
+    --muted: #5F636C;
+    --accent: #EE3F22;
+    --accent-2: #EE3F22;
+    --line: 1px;
+    --font: "Pretendard", "Pretendard Variable", system-ui, sans-serif;
+    --pad: 48px;
+    --gap: 24px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; overflow: hidden; background: var(--bg); }
+  body { font-family: var(--font); color: var(--ink); -webkit-font-smoothing: antialiased; }
+
+  /* stage: 1280x720 무대, 창에 비율 유지로 맞춤 */
+  .stage {
+    position: absolute; left: 50%; top: 50%;
+    width: 1280px; height: 720px;
+    transform: translate(-50%, -50%); transform-origin: 50% 50%;
+    background: var(--bg);
+  }
+
+  /* layout: layouts/hero-left-note-right 의 grid 정의 그대로 */
+  .stage {
+    display: grid; padding: var(--pad); gap: var(--gap);
+    grid-template-columns: minmax(0, 1fr) 360px;
+    grid-template-rows: 56px minmax(0, 1fr) 20px;
+    grid-template-areas:
+      "title title"
+      "hero note"
+      "foot foot";
+  }
+  [data-slot] { min-width: 0; min-height: 0; }
+  [data-slot="title"] { grid-area: title; }
+  [data-slot="hero"] { grid-area: hero; }
+  [data-slot="note"] { grid-area: note; }
+  [data-slot="foot"] { grid-area: foot; }
+
+  /* recipe: 칸 안 내용 */
+  [data-slot="title"] { display: flex; align-items: flex-end; }
+  [data-slot="title"] h1 { font-size: 32px; font-weight: 700; line-height: 1.25; letter-spacing: -0.02em; word-break: keep-all; }
+  [data-slot="foot"] { display: flex; align-items: center; }
+  [data-slot="foot"] p { font-size: 14px; line-height: 20px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .frame { display: flex; flex-direction: column; gap: 6px; }
+  .frame .cap { flex: none; font-size: 15px; line-height: 18px; font-weight: 600; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .frame iframe { display: block; flex: 1 1 auto; min-height: 0; width: 100%; height: 100%; border: 0; border-radius: 8px; background: var(--bg); }
+  .note { display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: 0 4px; }
+  .note .note-head { font-size: 14px; font-weight: 700; letter-spacing: 0.04em; color: var(--accent); }
+  .note .lead { font-size: 22px; line-height: 1.42; font-weight: 700; letter-spacing: -0.015em; word-break: keep-all; }
+  .note ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .note li { display: grid; grid-template-columns: 10px minmax(0, 1fr); gap: 12px; align-items: baseline; font-size: 17px; line-height: 1.42; word-break: keep-all; color: color-mix(in srgb, var(--ink) 88%, var(--bg)); }
+  .note li::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); transform: translateY(-2px); }
+  .note li b { font-weight: 700; color: var(--ink); }
+  .band { display: flex; align-items: center; gap: 28px; padding: 0 32px; border-radius: 12px; background: color-mix(in srgb, var(--accent) 9%, var(--bg)); }
+  .band .band-head { flex: none; font-size: 16px; font-weight: 700; color: var(--accent); letter-spacing: 0.02em; }
+  .band .q { font-size: 30px; line-height: 1.25; font-weight: 800; letter-spacing: -0.025em; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+</style>
+</head>
+<body>
+<main class="stage" data-layout="hero-left-note-right" data-recipe="scale-compare-units">
+  <div data-slot="title"><h1>완강 인원은 강의형 반이 많고 완강 몫은 실습형 반이 큼</h1></div>
+  <div data-slot="hero" class="frame"><iframe data-piece="unit-dots-two-groups" title="두 반의 수강생과 완강 인원" loading="lazy"></iframe></div>
+  <div data-slot="note" class="note"><p class="note-head">읽는 법</p><p class="lead">점 크기와 간격이 같아 반원 넓이가 곧 반의 크기</p><ul><li><span><b>강의형 반</b> 180명 중 86명이 완강</span></li><li><span><b>실습형 반</b> 48명 중 41명이 완강</span></li><li><span>실습형 반은 작지만 거의 다 끝까지 들음</span></li></ul></div>
+  <div data-slot="foot"><p>가상 사내 AI 교육 같은 기수 등록 기준(지어낸 수치). 두 반원의 점 간격은 같음.</p></div>
+</main>
+<script type="application/json" id="data">
+{
+  "theme": "plain",
+  "tokens": {
+    "--bg": "#F1F2F4",
+    "--ink": "#121316",
+    "--muted": "#5F636C",
+    "--accent": "#EE3F22",
+    "--accent-2": "#EE3F22"
+  },
+  "slots": {
+    "hero": {
+      "piece": "unit-dots-two-groups",
+      "data": {
+        "key": "점 하나 = 수강생 1명",
+        "unit": "명",
+        "focusLabel": "완강",
+        "groups": [
+          {
+            "label": "실습형 반",
+            "total": 48,
+            "value": 41
+          },
+          {
+            "label": "강의형 반",
+            "total": 180,
+            "value": 86
+          }
+        ]
+      }
+    }
+  }
+}
+</script>
+<script>
+  (() => {
+    // 칸마다 조각 주소를 데이터 블록에서 만듦: embed + bare + static + theme + #data=<JSON>.
+    // 장의 tokens를 모든 조각에 넘기고, 칸에 tokens가 있으면 그 칸만 덮어써 보조 조각의 강조를 가라앉힘
+    let cfg = { slots: {} };
+    try { cfg = JSON.parse(document.getElementById('data').textContent); } catch (e) { /* 빈 칸으로 둠 */ }
+    document.querySelectorAll('[data-slot] > iframe[data-piece]').forEach((f) => {
+      const slot = f.parentElement.getAttribute('data-slot');
+      const s = cfg.slots[slot];
+      if (!s) return;
+      const q = 'embed=1&bare=1&static=1' + (cfg.theme ? '&theme=' + encodeURIComponent(cfg.theme) : '');
+      const tokens = Object.assign({}, cfg.tokens, s.tokens || {});
+      f.src = '../../pieces/' + s.piece + '/index.html?' + q + '#data=' + encodeURIComponent(JSON.stringify(Object.assign({ tokens }, s.data)));
+    });
+    // 무대 1280x720을 창에 맞춰 비율 유지로 늘림
+    const stage = document.querySelector('.stage');
+    function fit() {
+      const k = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+      stage.style.transform = 'translate(-50%, -50%) scale(' + k + ')';
+    }
+    window.addEventListener('resize', fit);
+    fit();
+  })();
+</script>
+</body>
+</html>

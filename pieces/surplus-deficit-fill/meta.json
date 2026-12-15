@@ -1,0 +1,42 @@
+{
+  "slug": "surplus-deficit-fill",
+  "family": "chart",
+  "kind": "흑자·적자 채운 선",
+  "ko": "두 선 사이 위·아래 채움",
+  "en": "Surplus and deficit fill between two lines",
+  "oneLiner": "유입선과 유출선 사이를 교차점에서 나눠 칠하고, 유출이 넘친 구간 가운데 가장 깊은 면을 강조 면으로 키워 그 안에 최대 순유출을 넣는 선 차트",
+  "question": [
+    "편차",
+    "추이"
+  ],
+  "shape": "time-series",
+  "answers": [
+    "편차",
+    "추이"
+  ],
+  "expression": [
+    "채움과 윤곽",
+    "기준선",
+    "주석"
+  ],
+  "dataShape": "{kicker, title, titleEm, note, unit, inText, outText, gapText, surplusText, rows: [{label, in, out}]} 2-36점(37점부터 잘림). in = 유입(기준 계열), out = 유출(비교 계열). out > in 인 구간이 적자 면. 강조 면은 차이가 가장 큰 적자 구간, 숫자는 그 구간의 최대 차이(out − in, 음수로 표기). 적자 구간이 없으면 강조 면 없이 옅은 면만. surplusText: 가장 큰 흑자 면 안 이름(빈 글이면 안 씀)",
+  "useWhen": "두 계열(유입·유출, 수입·지출, 계획·실적) 가운데 어느 쪽이 위인지가 구간마다 바뀌고, 뒤집힌 구간의 깊이가 결론일 때",
+  "avoid": "누적 계획 대비 실적 격차면 line-actual-vs-plan, 허용 범위 이탈이면 line-control-band, 계열이 셋 이상일 때",
+  "motion": "등장",
+  "motionRef": [
+    "line-draw"
+  ],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ]
+}

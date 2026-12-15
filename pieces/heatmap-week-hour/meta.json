@@ -1,0 +1,31 @@
+{
+  "slug": "heatmap-week-hour",
+  "family": "chart",
+  "kind": "히트맵",
+  "ko": "요일 x 시간대 히트맵",
+  "en": "Weekday by hour heatmap",
+  "oneLiner": "요일 7행과 시간대 열의 격자를 한 색 농도로 칠하고 가장 진한 칸 하나에만 값과 짧은 주석을 다는 히트맵",
+  "answers": [
+    "분포",
+    "공간"
+  ],
+  "expression": [
+    "한 색 농도",
+    "최댓값 칸만 주석",
+    "둥근 칸 격자",
+    "범례 없음"
+  ],
+  "dataShape": "{kicker, title, note, unit?, days:[7개], hours:[12-24개], values:[[행마다 열 수만큼 숫자 또는 null]], peakNote?}",
+  "useWhen": "한 주 안에서 언제 몰리는지, 붐비는 시간과 한가한 시간의 모양이 결론일 때. 대여, 방문, 접속, 주문",
+  "avoid": "칸 값의 정확한 차이를 읽어야 할 때, 음수와 양수가 섞여 가운데가 의미 있을 때(두 색 척도가 필요함)",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "legacy",
+  "themes": []
+}

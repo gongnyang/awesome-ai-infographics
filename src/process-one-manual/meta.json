@@ -1,0 +1,18 @@
+{
+  "slug": "process-one-manual",
+  "family": "diagram",
+  "kind": "과정",
+  "ko": "한 단계 강조 과정 줄",
+  "en": "Process line with one highlighted step",
+  "oneLiner": "단계들을 한 줄 정거장으로 놓고 결론 단계 하나만 큰 강조 판으로 키워 그 안에 걸리는 시간을 넣는 과정 도해",
+  "answers": ["과정", "병목"],
+  "expression": ["강조 면", "표식 안 숫자", "정거장 이름표"],
+  "dataShape": "{kicker, title, titleEm, note, focus, rows: [{label, who, time}]} 2-7행. time은 글('평균 20시간'처럼 앞말·숫자·단위로 나뉘면 강조 판 안에서 숫자를 크게). focus는 이름|번호, 없으면 첫 단계",
+  "useWhen": "여러 단계 가운데 한 단계가 사람 손·시간·비용을 다 먹는다는 것이 결론일 때",
+  "avoid": "단계가 8개 이상이거나 갈래가 있을 때, 단계마다 수치를 비교해야 할 때",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": { "type": "original", "from": "" },
+  "license": "MIT",
+  "credits": []
+}

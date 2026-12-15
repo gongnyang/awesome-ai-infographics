@@ -1,0 +1,33 @@
+{
+  "slug": "balance-scale-equal",
+  "family": "infographic",
+  "ko": "저울 비교",
+  "kind": "balance scale",
+  "en": "Equal-arm balance scale",
+  "oneLiner": "같은 기간의 비용과 절감액을 수평 저울 양쪽 접시에 새겨 균형을 보여 줌",
+  "answers": [
+    "비교",
+    "편차"
+  ],
+  "expression": [
+    "수평 저울대",
+    "접시 일체형 금액",
+    "받침 명판"
+  ],
+  "dataShape": "{kicker,title,titleAccent,note,left:{label,value},right:{label,value},unit,baseLabel} · 같은 단위와 같은 값인 두 항목",
+  "useWhen": "동일 기간의 비용과 효과가 같은 규모에 도달했을 때",
+  "avoid": "두 값의 차이 또는 시간에 따른 변동을 정량화할 때",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "question": "비교/편차",
+  "shape": "two-points",
+  "focus_device": "저울대 양 끝 접시",
+  "track": "deck",
+  "themes": []
+}

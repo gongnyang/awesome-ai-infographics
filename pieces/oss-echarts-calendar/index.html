@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>oss-echarts-calendar</title>
+<script>(function(){var q=new URLSearchParams(location.search),h=document.documentElement;['embed','bare','static'].forEach(function(k){if(q.get(k)==='1')h.setAttribute('data-'+k,'');});var t=q.get('theme');if(t)h.setAttribute('data-theme',t);})();</script>
+<style>
+:root{--bg:#F4F4F2;--ink:#111111;--muted:#6B6B6B;--accent:#111111;--surface:#FFFFFF;--hair:#D9D9D9;--line:1px;--font:"Pretendard Variable","Pretendard","Noto Sans CJK KR",system-ui,sans-serif}
+html[data-theme="blue"]{--bg:#F6F9FC;--ink:#0A2540;--muted:#5E6E84;--accent:#1F4FE0;--hair:#D3DCE8}
+*{box-sizing:border-box;margin:0}html,body{height:100%;overflow:hidden;background:var(--bg)}
+body{font-family:var(--font);color:var(--ink)}
+.stage{position:absolute;inset:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:56px 64px 40px;background:var(--bg)}
+html[data-embed] .stage{padding:20px 22px 16px}
+html[data-bare] .head,html[data-bare] .foot{display:none}
+html[data-bare] .stage{grid-template-rows:minmax(0,1fr);padding:14px}
+.kicker{font-size:16px;color:var(--muted)}
+.title{margin-top:8px;font-size:38px;font-weight:600;letter-spacing:-.025em;line-height:1.2}
+html[data-embed] .title{font-size:20px}html[data-embed] .kicker{font-size:12px}
+.head{margin-bottom:28px}html[data-embed] .head{margin-bottom:12px}
+.plot{position:relative;min-height:0;min-width:0}
+.plot>#chart{position:absolute;inset:0}
+.foot{margin-top:18px;font-size:13px;color:var(--muted)}html[data-embed] .foot{margin-top:8px;font-size:11px}
+</style>
+
+<script data-tokens-override>(function(){try{var m=location.hash.match(/data=([^&]+)/);if(!m)return;var o=JSON.parse(decodeURIComponent(m[1]));if(o&&o.tokens)for(var k in o.tokens)document.documentElement.style.setProperty(k,o.tokens[k]);}catch(e){}})();</script>
+</head><body>
+<main class="stage"><header class="head"><p class="kicker" id="k"></p><h1 class="title" id="t"></h1></header><div class="plot"><div id="chart"></div></div><footer class="foot" id="n"></footer></main>
+<script type="application/json" id="data">{"kicker":"일별 커밋","title":"커밋은 평일에 몰리고 주말에는 드묾","note":"단위 건. 예시 데이터","range":["2025-01-01","2025-06-30"],"days":[["2025-01-01",10],["2025-01-02",10],["2025-01-03",8],["2025-01-04",2],["2025-01-05",4],["2025-01-06",13],["2025-01-07",13],["2025-01-08",10],["2025-01-09",5],["2025-01-10",4],["2025-01-11",0],["2025-01-12",0],["2025-01-13",6],["2025-01-14",3],["2025-01-15",1],["2025-01-16",2],["2025-01-17",7],["2025-01-18",4],["2025-01-19",4],["2025-01-20",8],["2025-01-21",8],["2025-01-22",10],["2025-01-23",13],["2025-01-24",13],["2025-01-25",4],["2025-01-26",0],["2025-01-27",3],["2025-01-28",4],["2025-01-29",6],["2025-01-30",6],["2025-01-31",3],["2025-02-01",0],["2025-02-02",0],["2025-02-03",6],["2025-02-04",10],["2025-02-05",11],["2025-02-06",9],["2025-02-07",8],["2025-02-08",3],["2025-02-09",6],["2025-02-10",13],["2025-02-11",10],["2025-02-12",6],["2025-02-13",3],["2025-02-14",4],["2025-02-15",0],["2025-02-16",0],["2025-02-17",3],["2025-02-18",1],["2025-02-19",2],["2025-02-20",6],["2025-02-21",10],["2025-02-22",5],["2025-02-23",3],["2025-02-24",8],["2025-02-25",9],["2025-02-26",12],["2025-02-27",13],["2025-02-28",11],["2025-03-01",0],["2025-03-02",0],["2025-03-03",4],["2025-03-04",6],["2025-03-05",6],["2025-03-06",4],["2025-03-07",1],["2025-03-08",0],["2025-03-09",0],["2025-03-10",10],["2025-03-11",11],["2025-03-12",10],["2025-03-13",8],["2025-03-14",9],["2025-03-15",5],["2025-03-16",7],["2025-03-17",11],["2025-03-18",7],["2025-03-19",3],["2025-03-20",3],["2025-03-21",5],["2025-03-22",0],["2025-03-23",0],["2025-03-24",2],["2025-03-25",1],["2025-03-26",5],["2025-03-27",9],["2025-03-28",11],["2025-03-29",4],["2025-03-30",2],["2025-03-31",8],["2025-04-01",11],["2025-04-02",13],["2025-04-03",11],["2025-04-04",7],["2025-04-05",0],["2025-04-06",0],["2025-04-07",5],["2025-04-08",6],["2025-04-09",5],["2025-04-10",2],["2025-04-11",1],["2025-04-12",0],["2025-04-13",3],["2025-04-14",12],["2025-04-15",11],["2025-04-16",8],["2025-04-17",8],["2025-04-18",10],["2025-04-19",7],["2025-04-20",6],["2025-04-21",7],["2025-04-22",3],["2025-04-23",2],["2025-04-24",4],["2025-04-25",6],["2025-04-26",0],["2025-04-27",0],["2025-04-28",1],["2025-04-29",4],["2025-04-30",9],["2025-05-01",12],["2025-05-02",11],["2025-05-03",3],["2025-05-04",2],["2025-05-05",10],["2025-05-06",12],["2025-05-07",12],["2025-05-08",8],["2025-05-09",4],["2025-05-10",0],["2025-05-11",0],["2025-05-12",6],["2025-05-13",5],["2025-05-14",3],["2025-05-15",2],["2025-05-16",4],["2025-05-17",2],["2025-05-18",6],["2025-05-19",11],["2025-05-20",9],["2025-05-21",8],["2025-05-22",10],["2025-05-23",12],["2025-05-24",6],["2025-05-25",2],["2025-05-26",4],["2025-05-27",2],["2025-05-28",3],["2025-05-29",6],["2025-05-30",6],["2025-05-31",0],["2025-06-01",0],["2025-06-02",3],["2025-06-03",8],["2025-06-04",12],["2025-06-05",12],["2025-06-06",10],["2025-06-07",2],["2025-06-08",3],["2025-06-09",12],["2025-06-10",12],["2025-06-11",9],["2025-06-12",4],["2025-06-13",2],["2025-06-14",0],["2025-06-15",0],["2025-06-16",6],["2025-06-17",4],["2025-06-18",2],["2025-06-19",3],["2025-06-20",7],["2025-06-21",5],["2025-06-22",6],["2025-06-23",10],["2025-06-24",8],["2025-06-25",9],["2025-06-26",11],["2025-06-27",12],["2025-06-28",3],["2025-06-29",0],["2025-06-30",2]]}</script>
+<script>
+window.Piece = (function () {
+  function rgb(css) { var cv = document.createElement('canvas'); cv.width = cv.height = 1; var x = cv.getContext('2d'); x.fillStyle = css; x.fillRect(0, 0, 1, 1); var p = x.getImageData(0, 0, 1, 1).data; return '#' + [p[0], p[1], p[2]].map(function (v) { return v.toString(16).padStart(2, '0'); }).join(''); }
+  function probe(v) { var i = document.createElement('i'); i.style.color = v; document.body.appendChild(i); var c = getComputedStyle(i).color; i.remove(); return rgb(c); }
+  var P = {
+    data: function () { var d = JSON.parse(document.getElementById('data').textContent); try { var m = location.hash.match(/data=([^&]+)/); if (m) { var o = JSON.parse(decodeURIComponent(m[1])); for (var k in o) if (k !== 'tokens') d[k] = o[k]; } } catch (e) {} return d; },
+    /* CSS 변수 색을 #rrggbb 로 */
+    tok: function (name) { return probe('var(' + name + ')'); },
+    /* 토큰 두 개를 섞은 색. pct 는 a 의 비율 */
+    mix: function (a, b, pct) { return probe('color-mix(in srgb, var(' + a + ') ' + pct + '%, var(' + b + '))'); },
+    /* 계열 색 n단: 첫 단은 --accent, 뒤로 갈수록 바탕 쪽으로 옅어지는 회색 */
+    ramp: function (n) { var o = [P.tok('--accent')]; for (var i = 1; i < n; i++) { var pct = Math.round(62 - (i - 1) * (44 / Math.max(1, n - 2 || 1))); o.push(P.mix('--ink', '--bg', Math.max(16, pct))); } return o; },
+    font: function () { return getComputedStyle(document.documentElement).getPropertyValue('--font').trim(); },
+    isStatic: function () { return document.documentElement.hasAttribute('data-static') || matchMedia('(prefers-reduced-motion: reduce)').matches; },
+    isEmbed: function () { return document.documentElement.hasAttribute('data-embed'); },
+    el: function () { return document.getElementById('chart'); },
+    size: function () { var r = P.el().getBoundingClientRect(); return { w: Math.round(r.width), h: Math.round(r.height), narrow: r.width < 520 }; },
+    onResize: function (fn) { var t; addEventListener('resize', function () { clearTimeout(t); t = setTimeout(fn, 120); }); }
+  };
+  return P;
+})();
+</script>
+<script src="../../vendor/echarts.min.js"></script>
+<script>
+(function () {
+  var D = Piece.data();
+  document.getElementById('k').textContent = D.kicker || ''; document.getElementById('t').textContent = D.title || ''; document.getElementById('n').textContent = D.note || '';
+
+var chart = echarts.init(Piece.el(), null, { renderer: 'svg' });
+function ctx(n) {
+  var s = Piece.size();
+  return { ink: Piece.tok('--ink'), muted: Piece.tok('--muted'), hair: Piece.tok('--hair'), bg: Piece.tok('--bg'), surface: Piece.tok('--surface'), accent: Piece.tok('--accent'),
+    ramp: Piece.ramp(Math.max(2, n)), font: Piece.font(), narrow: s.narrow, w: s.w, h: s.h };
+}
+var H = {
+  base: function (c, anim) {
+    return { animation: anim, color: c.ramp, backgroundColor: 'transparent',
+      textStyle: { fontFamily: c.font, color: c.ink, fontSize: 12 },
+      tooltip: { backgroundColor: c.surface, borderColor: c.hair, textStyle: { color: c.ink, fontFamily: c.font, fontSize: 12 } } };
+  },
+  legend: function (c, names) {
+    return { show: true, data: names, bottom: 0, left: 'center', icon: 'roundRect', itemWidth: 12, itemHeight: 8, itemGap: c.narrow ? 10 : 18,
+      textStyle: { color: c.muted, fontFamily: c.font, fontSize: 12 }, inactiveColor: c.hair };
+  },
+  grid: function (c, legend, extra) {
+    var g = { left: 6, right: c.narrow ? 12 : 22, top: 14, bottom: legend ? 30 : 4, containLabel: true };
+    for (var k in (extra || {})) g[k] = extra[k];
+    return g;
+  },
+  cat: function (c, data, extra) {
+    var a = { type: 'category', data: data, axisLine: { lineStyle: { color: c.muted } }, axisTick: { show: false },
+      axisLabel: { color: c.muted, fontSize: 12, hideOverlap: true, fontFamily: c.font }, splitLine: { show: false } };
+    for (var k in (extra || {})) a[k] = extra[k];
+    return a;
+  },
+  val: function (c, extra) {
+    var a = { type: 'value', splitNumber: c.narrow ? 3 : 5, axisLine: { show: false }, axisTick: { show: false },
+      axisLabel: { color: c.muted, fontSize: 12, fontFamily: c.font }, splitLine: { lineStyle: { color: c.hair } } };
+    for (var k in (extra || {})) a[k] = extra[k];
+    return a;
+  },
+  /* 칠한 면 위 글자색: 어두운 앞 단은 바탕색, 옅은 뒤 단은 글자색 */
+  onFill: function (c, i) { return i <= 1 ? c.bg : c.ink; },
+  every: function (arr, n) { return arr.map(function (v, i) { return i % n === 0 ? v : ''; }); }
+};
+
+var build = function (D, c, H) {
+    var mx = Math.max.apply(null, D.days.map(function (v) { return v[1]; }));
+    return { tooltip: { trigger: 'item', formatter: function (p) { return p.value[0] + ' ' + p.value[1]; } },
+      visualMap: { min: 0, max: mx, orient: 'horizontal', left: 'center', bottom: 0, itemHeight: c.narrow ? 120 : 200, itemWidth: 10,
+        inRange: { color: [c.surface, c.ink] }, textStyle: { color: c.muted, fontSize: 12 } },
+      calendar: { range: D.range, top: c.narrow ? 26 : 34, left: c.narrow ? 30 : 40, right: 8, bottom: c.narrow ? 46 : 56, cellSize: ['auto', 'auto'],
+        itemStyle: { color: c.surface, borderColor: c.bg, borderWidth: 2 }, splitLine: { lineStyle: { color: c.muted, width: 1 } },
+        yearLabel: { show: false }, dayLabel: { color: c.muted, fontSize: 12, firstDay: 1, nameMap: ['일', '월', '화', '수', '목', '금', '토'], margin: 6 },
+        monthLabel: { color: c.muted, fontSize: 12, nameMap: ['1월', '2월', '3월', '4월', '5월', '6월', '7월', '8월', '9월', '10월', '11월', '12월'] } },
+      series: [{ type: 'heatmap', coordinateSystem: 'calendar', data: D.days }] };
+  };
+var first = true;
+function render() {
+  var c = ctx(2);
+  var o = build(D, c, H);
+  var b = H.base(c, first && !Piece.isStatic());
+  for (var k in b) if (!(k in o)) o[k] = b[k];
+  if (o.tooltip && b.tooltip && o.tooltip !== b.tooltip) { for (var t in b.tooltip) if (!(t in o.tooltip)) o.tooltip[t] = b.tooltip[t]; }
+  chart.setOption(o, true);
+  first = false;
+}
+render();
+Piece.onResize(function () { chart.resize(); render(); });
+
+})();
+</script>
+</body></html>

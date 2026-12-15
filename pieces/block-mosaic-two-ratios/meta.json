@@ -1,0 +1,33 @@
+{
+  "slug": "block-mosaic-two-ratios",
+  "id": "P082",
+  "ko": "색 면 모자이크",
+  "en": "Two-ratio color block mosaic",
+  "kind": "마리메코",
+  "answers": [
+    "구성"
+  ],
+  "expression": [
+    "큰 숫자",
+    "직접 라벨"
+  ],
+  "shape": "matrix",
+  "domain": "strategy",
+  "focus_device": "노랑 칸 하나",
+  "dataShape": "{title,kicker,note,unit,series:[2개],columns:[{label,values:[2개]}] 2~3개,focus?:{column,series}} · 양수 금액",
+  "oneLiner": "열 폭으로 지역 매출 몫, 칸 높이로 지역 안 제품 몫을 함께 나누고 노랑 칸 하나에 결론 몫을 크게 넣는다.",
+  "useWhen": "2~3개 묶음 각각의 크기와 그 안의 두 갈래 몫을 한 장에서 같이 읽힐 때",
+  "avoid": "열이 4개 이상이거나 갈래가 3개 이상이면 marimekko-two-ratios 사용",
+  "track": "block",
+  "family": "chart",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "question": "구성",
+  "themes": []
+}

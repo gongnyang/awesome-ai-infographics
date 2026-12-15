@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>배달 앱 첫 주문 고객의 재주문 이탈 원인 분석</title>
+<style>
+  /* 테마 news(kit/themes/news.css) 값: 흰 지면, 진청록 글자, 진분홍 강조 1색, 명조 제목 */
+  :root {
+    --bg: #FFFFFF;
+    --ink: #0D2B33;
+    --muted: #5A6E74;
+    --kicker-ink: #3E575F;
+    --accent: #C81E5B;
+    --surface: #E8EFF0;
+    --font: "Pretendard", "Pretendard Variable", "Noto Sans CJK KR", system-ui, sans-serif;
+    --serif: "Noto Serif KR", "Noto Serif CJK KR", serif;
+    --pad-x: 56px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: var(--surface); scrollbar-width: none; }
+  html::-webkit-scrollbar { display: none; }
+  body { font-family: var(--font); color: var(--ink); -webkit-font-smoothing: antialiased; word-break: keep-all; overflow-wrap: break-word; overflow-x: hidden; }
+
+  /* 장 1280x720 여러 장이 세로로 이어짐. 창 폭에 맞춰 비율 유지로 늘이거나 줄임 */
+  .deck { width: 1280px; transform-origin: 0 0; display: flex; flex-direction: column; gap: 24px; }
+  .deck-box { overflow: hidden; }
+
+  /* 판 1벌: 모든 장이 같은 격자. 머리(막대 + 결론 제목 + 지표·단위) / 그림 784 + 글 336 / 각주·쪽 */
+  .slide {
+    position: relative; width: 1280px; height: 720px; background: var(--bg);
+    display: grid; padding: 44px var(--pad-x) 0;
+    grid-template-columns: 784px minmax(0, 1fr);
+    grid-template-rows: 112px minmax(0, 1fr) 56px;
+    grid-template-areas: "head head" "hero note" "foot foot";
+    column-gap: 48px; row-gap: 20px;
+  }
+  .head { grid-area: head; display: flex; flex-direction: column; }
+  .head::before { content: ""; display: block; width: 40px; height: 5px; background: var(--ink); margin-bottom: 16px; }
+  .head h2 {
+    font-family: var(--serif); font-size: 32px; font-weight: 700; line-height: 1.3; letter-spacing: -0.02em;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .head p { margin-top: 8px; font-size: 18px; color: var(--kicker-ink); }
+
+  .hero { grid-area: hero; min-width: 0; min-height: 0; }
+  .hero iframe { display: block; width: 100%; height: 100%; border: 0; background: var(--bg); }
+
+  .note { grid-area: note; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 22px; padding-bottom: 8px; }
+  .note .lead { font-size: 23px; font-weight: 700; line-height: 1.45; letter-spacing: -0.015em; }
+  .note ul { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+  .note li { position: relative; padding-left: 18px; font-size: 17px; line-height: 1.55; color: var(--kicker-ink); }
+  .note li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 7px; height: 7px; background: #8FB2BA; }
+  .note li b { color: var(--ink); font-weight: 700; }
+
+  .foot { grid-area: foot; display: flex; align-items: center; justify-content: space-between; gap: 32px; font-size: 14px; color: var(--muted); }
+  .foot .src { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .foot .page { flex: none; font-variant-numeric: tabular-nums; }
+  .foot .page b { color: var(--ink); font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="deck-box"><main class="deck" id="deck" data-example="deck-analysis"></main></div>
+
+<!-- 데이터는 이 블록 한 곳. 장 글과 조각별 #data= 는 아래 스크립트가 여기서 만들고, 숫자 맞춤도 여기서 검사함 -->
+<script type="application/json" id="data">
+{
+  "deck": "배달 앱 재주문 이탈 분석",
+  "baseNote": "가상 배달 앱 예시 데이터.",
+  "cohort": { "total": 48000, "late": 9600, "reorderOnTime": 17280, "reorderLate": 1920, "lateMinutes": 15 },
+  "delayBins": {
+    "from": -10, "width": 5,
+    "counts": [3200, 8400, 11200, 9600, 6000, 3600, 2400, 1500, 900, 600, 600]
+  },
+  "zones": {
+    "size": 4000,
+    "rows": [
+      { "label": "중앙 업무", "late": 14, "reorder": 45 },
+      { "label": "강변 주거", "late": 10, "reorder": 45.5 },
+      { "label": "북부 주거", "late": 17, "reorder": 43 },
+      { "label": "남부 주거", "late": 12, "reorder": 44.5 },
+      { "label": "신도시 동편", "late": 20, "reorder": 40 },
+      { "label": "신도시 서편", "late": 19, "reorder": 41 },
+      { "label": "대학가", "late": 27, "reorder": 38 },
+      { "label": "구도심", "late": 24, "reorder": 39 },
+      { "label": "역세권", "late": 16, "reorder": 42.5 },
+      { "label": "외곽 주거", "late": 30, "reorder": 36 },
+      { "label": "산업단지", "late": 22, "reorder": 29 },
+      { "label": "항만 주변", "late": 29, "reorder": 36.5 }
+    ]
+  },
+  "lateSteps": [
+    { "label": "주문 수락", "who": "가게", "value": 3 },
+    { "label": "조리", "who": "가게", "value": 16 },
+    { "label": "배차 대기", "who": "배달 대행", "value": 24 },
+    { "label": "이동", "who": "라이더", "value": 15 },
+    { "label": "전달", "who": "라이더", "value": 2 }
+  ],
+  "onTimeDispatchWait": 6,
+  "segments": [
+    { "label": "점심", "hours": "11-14시", "total": 12000, "late": 1800, "onRate": 48, "lateRate": 30 },
+    { "label": "저녁", "hours": "17-21시", "total": 21600, "late": 5400, "onRate": 44, "lateRate": 15 },
+    { "label": "심야", "hours": "21-02시", "total": 8400, "late": 1800, "onRate": 42, "lateRate": 22 },
+    { "label": "그 밖", "hours": "나머지 시간", "total": 6000, "late": 600, "onRate": 46, "lateRate": 29 }
+  ],
+  "method": {
+    "today": "12-14",
+    "rows": [
+      { "group": "데이터 모음", "label": "첫 주문 고객 모음", "start": "09-01", "end": "09-30", "status": "끝남" },
+      { "group": "데이터 모음", "label": "재주문 관찰 30일", "start": "09-02", "end": "10-30", "status": "끝남" },
+      { "group": "분석", "label": "도착·배차 기록 연결", "start": "11-02", "end": "11-13", "status": "끝남" },
+      { "group": "분석", "label": "권역·시간대 나눠 보기", "start": "11-16", "end": "11-27", "status": "끝남" },
+      { "group": "보고", "label": "결과 검토", "start": "12-01", "end": "12-11", "status": "끝남" }
+    ]
+  }
+}
+</script>
+<script>
+  (() => {
+    const D = JSON.parse(document.getElementById('data').textContent);
+    const sum = (a) => a.reduce((s, v) => s + v, 0);
+    const fmt = (n) => n.toLocaleString('ko-KR');
+    const pct = (a, b) => Math.round(a / b * 100);
+    const C = D.cohort;
+    const onTime = C.total - C.late;
+    const onRate = pct(C.reorderOnTime, onTime);
+    const lateRate = pct(C.reorderLate, C.late);
+    const allRate = pct(C.reorderOnTime + C.reorderLate, C.total);
+
+    // 숫자 맞춤: 분포 합 = 고객 수, 기준 넘은 꼬리 = 늦은 첫 주문, 권역 평균 = 전체, 시간대 합 = 전체
+    const fail = (name, a, b) => { if (a !== b) console.error('데이터 불일치: ' + name + ' ' + a + ' != ' + b); };
+    const bins = D.delayBins.counts.map((v, i) => ({ from: D.delayBins.from + i * D.delayBins.width, to: D.delayBins.from + (i + 1) * D.delayBins.width, value: v }));
+    fail('분포 합', sum(bins.map((b) => b.value)), C.total);
+    fail('꼬리 합', sum(bins.filter((b) => b.from >= C.lateMinutes).map((b) => b.value)), C.late);
+    const Z = D.zones;
+    fail('권역 고객 합', Z.size * Z.rows.length, C.total);
+    fail('권역 늦은 주문 합', Math.round(sum(Z.rows.map((r) => r.late * Z.size / 100))), C.late);
+    fail('권역 재주문 합', Math.round(sum(Z.rows.map((r) => r.reorder * Z.size / 100))), C.reorderOnTime + C.reorderLate);
+    const S = D.segments;
+    fail('시간대 고객 합', sum(S.map((s) => s.total)), C.total);
+    fail('시간대 늦은 주문 합', sum(S.map((s) => s.late)), C.late);
+    fail('시간대 정시 재주문 합', Math.round(sum(S.map((s) => (s.total - s.late) * s.onRate / 100))), C.reorderOnTime);
+    fail('시간대 지연 재주문 합', Math.round(sum(S.map((s) => s.late * s.lateRate / 100))), C.reorderLate);
+
+    const steps = D.lateSteps;
+    const stepTotal = sum(steps.map((s) => s.value));
+    const longest = steps.reduce((a, b) => (b.value > a.value ? b : a));
+    const evening = S.find((s) => s.label === '저녁');
+    const gaps = S.map((s) => s.onRate - s.lateRate);
+    const tailBins = bins.filter((b) => b.from >= C.lateMinutes);
+    const lastTail = tailBins[tailBins.length - 1];
+    const zoneHigh = Z.rows.reduce((a, b) => (b.late > a.late ? b : a));
+    const zoneLow = Z.rows.reduce((a, b) => (b.late < a.late ? b : a));
+    const zoneOdd = Z.rows.reduce((a, b) => (b.reorder < a.reorder ? b : a));
+
+    const LATE = C.lateMinutes + '분 넘게 늦음';
+    const slides = [
+      {
+        kind: 'finding',
+        title: '첫 주문이 늦은 고객의 재주문율은 정시 고객의 절반에 못 미침',
+        sub: '30일 안 재주문율, %',
+        piece: ['kpi-card-hero', {
+          unit: '%', label: '첫 주문이 ' + LATE, sub: '30일 안 재주문율', compare: '정시 도착 대비', totalText: '',
+          rows: [{ label: '정시 도착', value: onRate }, { label: LATE, value: lateRate }],
+        }],
+        lead: '첫 주문 경험 하나가 두 번째 주문을 가름',
+        items: [
+          '정시에 받은 고객은 <b>' + onRate + '%</b>가 30일 안에 다시 주문함',
+          '늦게 받은 고객 ' + fmt(C.late) + '명 가운데 다시 주문한 사람은 ' + fmt(C.reorderLate) + '명',
+          '전체 첫 주문 고객의 30일 재주문율은 ' + allRate + '%',
+        ],
+        note: '2026년 9월 첫 주문 고객 ' + fmt(C.total) + '명. 지연 = 도착 예정 시각보다 ' + C.lateMinutes + '분 넘게 늦게 도착. 재주문 = 첫 주문 뒤 30일 안 두 번째 주문.',
+      },
+      {
+        kind: 'distribution',
+        title: '첫 주문 도착 시각은 약속 앞뒤에 몰리지만 늦은 쪽 꼬리가 김',
+        sub: '도착 예정 시각 대비 실제 도착, 5분 구간별 첫 주문 수',
+        piece: ['histogram-threshold-tail', {
+          unit: '건', threshold: C.lateMinutes, thresholdText: '예정 +' + C.lateMinutes + '분', binUnit: '분',
+          tailLabel: LATE, total: C.total, totalUnit: '건', sumText: '늦은 첫 주문 합', rows: bins,
+        }],
+        lead: '늦은 첫 주문은 예정 시각을 ' + lastTail.to + '분까지 넘김',
+        items: [
+          '예정보다 일찍 오거나 ' + C.lateMinutes + '분 안에 온 주문이 ' + fmt(onTime) + '건',
+          C.lateMinutes + '분을 넘긴 ' + fmt(C.late) + '건 가운데 ' + fmt(C.late - tailBins[0].value) + '건은 20분도 넘김',
+        ],
+        note: '첫 주문 ' + fmt(C.total) + '건. 0 = 앱이 안내한 도착 예정 시각, 음수는 예정보다 일찍 도착.',
+      },
+      {
+        kind: 'relation',
+        title: '권역 재주문율은 지연 비율을 따라가고 산업단지 한 곳만 크게 벗어남',
+        sub: '권역별 첫 주문 지연 비율과 30일 안 재주문율, %',
+        piece: ['scatter-trend-outliers', {
+          unit: '', xLabel: '첫 주문 지연 비율(%)', yLabel: '재주문율(%)', trendText: '', diffText: '추세 대비, %p',
+          focus: '산업단지', rows: Z.rows.map((r) => ({ label: r.label, x: r.late, y: r.reorder })),
+        }],
+        lead: '지연이 잦은 권역일수록 재주문율이 낮음',
+        items: [
+          '지연이 가장 적은 ' + zoneLow.label + ' 권역의 재주문율은 ' + zoneLow.reorder + '%',
+          '지연이 가장 잦은 ' + zoneHigh.label + ' 권역의 재주문율은 ' + zoneHigh.reorder + '%',
+          '<b>' + zoneOdd.label + '</b> 권역은 지연 비율이 ' + zoneOdd.late + '%인데 재주문율이 ' + zoneOdd.reorder + '%로 가장 낮음',
+        ],
+        note: '점 하나가 권역 하나, 권역마다 첫 주문 고객 ' + fmt(Z.size) + '명. 선은 12개 권역의 직선 추세, 강조 면은 추세 대비 차이(%p).',
+      },
+      {
+        kind: 'cause',
+        title: '늦은 첫 주문의 시간을 가장 많이 먹는 단계는 배차 대기',
+        sub: '늦은 첫 주문 1건의 단계별 평균 걸린 시간, 분',
+        piece: ['process-steps-linear', {
+          unit: '분', focus: longest.label, rows: steps,
+        }],
+        lead: '지연은 조리보다 라이더 배정에서 생김',
+        items: [
+          '늦은 첫 주문은 주문부터 도착까지 평균 ' + stepTotal + '분',
+          '정시 도착 주문의 배차 대기는 평균 ' + D.onTimeDispatchWait + '분',
+          longest.label + ' 한 단계가 전체 걸린 시간의 ' + pct(longest.value, stepTotal) + '%',
+        ],
+        note: '늦은 첫 주문 ' + fmt(C.late) + '건 평균. 단계 폭은 걸린 시간에 비례.',
+      },
+      {
+        kind: 'segment-compare',
+        title: '저녁 첫 주문에서 지연에 따른 재주문율 차이가 가장 큼',
+        sub: '주문 시간대별 정시 도착 고객과 늦게 받은 고객의 30일 재주문율 차이, %p',
+        piece: ['bar-single-accent', {
+          unit: '%p', show: 'value', focus: '저녁', sort: 'none', source: '',
+          rows: S.map((s, i) => ({ label: s.label, value: gaps[i] })),
+        }],
+        lead: '저녁은 첫 주문이 가장 많고 지연도 가장 잦은 시간대',
+        items: [
+          '저녁 재주문율: 정시 도착 <b>' + evening.onRate + '%</b>, 늦게 받음 <b>' + evening.lateRate + '%</b>',
+          '저녁 첫 주문 ' + fmt(evening.total) + '건 가운데 ' + fmt(evening.late) + '건이 ' + LATE,
+          '다른 시간대의 차이는 ' + Math.min(...gaps.filter((g, i) => S[i] !== evening)) + '-' + Math.max(...gaps.filter((g, i) => S[i] !== evening)) + '%p',
+        ],
+        note: S.map((s) => s.label + ' ' + s.hours).join(', ') + '. 첫 주문 시각 기준.',
+      },
+      {
+        kind: 'method-note',
+        title: '분석 대상은 9월 첫 주문 고객, 관찰은 첫 주문 뒤 30일',
+        sub: '자료 모음과 분석 일정, 2026년',
+        piece: ['timeline-intervals', {
+          year: 2026, today: D.method.today, focus: '재주문 관찰 30일', rows: D.method.rows,
+        }],
+        lead: '정의와 제외 기준',
+        items: [
+          '<b>지연</b>: 앱이 안내한 도착 예정 시각보다 ' + C.lateMinutes + '분 넘게 늦게 도착',
+          '<b>재주문</b>: 첫 주문 뒤 30일 안에 같은 계정의 두 번째 주문',
+          '<b>제외</b>: 취소·환불된 첫 주문, 직원·시험 계정',
+        ],
+        note: '첫 주문 고객 ' + fmt(C.total) + '명 전원. 9월 30일 첫 주문 고객까지 30일을 채워 10월 30일에 관찰을 마침.',
+      },
+    ];
+
+    // 장 그리기. 장 글은 textContent로 넣고, 굵게 표시할 낱말만 <b> 노드로 나눔
+    const deck = document.getElementById('deck');
+    const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; };
+    const rich = (node, s) => {
+      s.split(/(<b>.*?<\/b>)/).forEach((part) => {
+        if (!part) return;
+        const m = /^<b>(.*)<\/b>$/.exec(part);
+        node.appendChild(m ? el('b', '', m[1]) : document.createTextNode(part));
+      });
+      return node;
+    };
+    slides.forEach((s, i) => {
+      const sec = el('section', 'slide');
+      sec.dataset.slide = s.kind;
+      const head = el('header', 'head');
+      head.append(el('h2', '', s.title), el('p', '', s.sub));
+      const hero = el('div', 'hero');
+      const frame = document.createElement('iframe');
+      frame.title = s.title;
+      frame.src = '../../pieces/' + s.piece[0] + '/index.html?embed=1&bare=1&static=1&theme=news#data=' + encodeURIComponent(JSON.stringify(s.piece[1]));
+      hero.appendChild(frame);
+      const note = el('aside', 'note');
+      note.appendChild(el('p', 'lead', s.lead));
+      const ul = el('ul');
+      s.items.forEach((t) => ul.appendChild(rich(el('li'), t)));
+      note.appendChild(ul);
+      const foot = el('footer', 'foot');
+      const page = el('span', 'page');
+      page.append(document.createTextNode(D.deck + '  '), el('b', '', String(i + 1)), document.createTextNode(' / ' + slides.length));
+      foot.append(el('span', 'src', s.note + ' ' + D.baseNote), page);
+      sec.append(head, hero, note, foot);
+      deck.appendChild(sec);
+    });
+
+    // 창 폭에 맞춰 비율 유지
+    const box = document.querySelector('.deck-box');
+    function fit() {
+      const k = document.documentElement.clientWidth / 1280;
+      deck.style.transform = 'scale(' + k + ')';
+      box.style.height = (deck.offsetHeight * k) + 'px';
+    }
+    window.addEventListener('resize', fit);
+    fit();
+  })();
+</script>
+</body>
+</html>

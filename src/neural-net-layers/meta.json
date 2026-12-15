@@ -1,0 +1,20 @@
+{
+  "slug": "neural-net-layers",
+  "family": "infographic",
+  "kind": "신경망 층",
+  "ko": "신경망 층과 매개변수",
+  "en": "Neural network layers with weighted connections and a parameter count beneath the highlighted layer",
+  "oneLiner": "각 층의 뉴런은 세로로 배열한 원으로, 층 사이 가중치의 크기는 연결선의 굵기와 짙기로 표시한다. 강조 층으로 들어오는 선에는 색을 더하고, 그 층의 줄기 아래에 붙은 받침에는 가중치와 편향을 합한 매개변수 수를 적는다.",
+  "question": ["과정·구조", "연결"],
+  "shape": "links",
+  "answers": ["과정·구조", "연결"],
+  "expression": ["한 곳 강조", "표식 안 숫자", "선 굵기", "직접 라벨"],
+  "dataShape": "{kicker, title, titleEm, note, focus(강조 층 이름|0부터 번호, 없으면 매개변수가 가장 많은 층. 입력층은 매개변수가 없어 다음 층으로), paramLabel(숫자 위 이름 뒤에 붙는 말, 기본 '매개변수', 빈 글이면 층 이름만), layers: [{name(층 이름), en(영어 꼬리표, 선택), n(뉴런 수), nodes(뉴런 이름 목록, 선택: 첫 층은 왼쪽·끝 층은 오른쪽에 적음), w(앞 층과 잇는 가중치 행렬, 이 층 뉴런 수 × 앞 층 뉴런 수, 선택)}] 2-6층(7층부터 잘림)}. 층마다 뉴런이 10개를 넘으면 9개만 그리고 마지막 자리에 +n. 매개변수 = 앞 층 뉴런 수 × 이 층 뉴런 수 + 이 층 뉴런 수",
+  "useWhen": "신경망이 층으로 쌓이고 층마다 앞 층과 전부 이어진다는 원리, 매개변수가 어디에 몰리는지를 처음 배우는 사람에게 보일 때(강의 개념 장)",
+  "avoid": "층이 7개 이상이거나 층마다 뉴런이 수백 개라 실제 규모 비교가 결론일 때(막대 비교), 합성곱·어텐션처럼 전부 잇지 않는 층 구조",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": { "type": "original", "from": "" },
+  "license": "MIT",
+  "credits": []
+}

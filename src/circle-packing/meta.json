@@ -1,0 +1,20 @@
+{
+  "slug": "circle-packing",
+  "family": "chart",
+  "kind": "원 묶음(circle packing)",
+  "ko": "원 안 원",
+  "en": "Two-level circle packing with the largest child circle accented",
+  "oneLiner": "묶음 원(계열사) 안에 항목 원(사업부)을 값 넓이대로 맞닿게 쌓고, 묶음 원들을 넓은 판에 가로로 맞물려 놓는 원 묶음 그림. 결론 항목 원(기본: 가장 큰 자식 원)만 강조 면으로 칠해 그 안에 이름·근거·값을, 그 원이 든 묶음 원은 옅은 강조 면으로, 묶음 이름은 원 윗변을 따라 휘어 쓰고 나머지 원은 들어갈 때만 이름과 값을 넣음",
+  "question": ["위계", "구성"],
+  "shape": "tree",
+  "answers": ["위계", "구성"],
+  "expression": ["한 곳 강조", "직접 라벨", "표식 안 숫자", "묶음 옅은 강조"],
+  "dataShape": "{kicker, title, titleEm, note, unit, focus, sub, rows: [{group, label, value}]} 1-24행(25행부터 잘림), value는 0 이상(0은 그리지 않음). 같은 group·label은 값을 더함. 묶음과 항목은 큰 순서로 놓음. focus는 항목 이름|0부터 번호(묶음·값 큰 순서로 정렬한 뒤)|max|min, 없으면 가장 큰 항목. sub: 강조 숫자 위 근거 글(없으면 「묶음 · 전체의 n%」). 원 안에 안 들어가는 이름은 생략하고 마우스를 올리면 경로와 값",
+  "useWhen": "두 단 묶음 구조에서 가장 큰 항목 하나가 어느 묶음에 들었고 얼마나 큰지가 결론이고, 정밀한 넓이 비교는 필요 없을 때",
+  "avoid": "넓이를 정밀하게 비교해야 하면 treemap-nested, 한 단이면 treemap-flat·bubble 계열, 항목이 25개 이상일 때",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": { "type": "original", "from": "" },
+  "license": "MIT",
+  "credits": []
+}

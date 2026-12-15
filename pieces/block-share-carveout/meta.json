@@ -1,0 +1,35 @@
+{
+  "slug": "block-share-carveout",
+  "id": "P073",
+  "ko": "큰 블록 안 파낸 하위 몫",
+  "en": "Sub-share carved out of a block",
+  "kind": "트리맵(2단)",
+  "answers": [
+    "구성",
+    "위계"
+  ],
+  "expression": [
+    "큰 숫자",
+    "한 곳 강조"
+  ],
+  "shape": "tree",
+  "domain": "education",
+  "focus_device": "큰 블록 안 파낸 면",
+  "number_in": "파낸 면 안에 하위 몫",
+  "dataShape": "{title,kicker,note,unit,whole:{label,value,sub},part:{label,value},restLabel} · 부모 1개와 하위 몫 1개, part ≤ whole",
+  "oneLiner": "부모 블록의 오른쪽 아래를 하위 몫의 넓이만큼 파내 노랑 면으로 두고 그 안에 비율을 새긴다.",
+  "useWhen": "한 묶음 안에서 특정 하위 집단이 차지하는 몫을 한 장에 말할 때",
+  "avoid": "부모가 여럿이거나 단이 더 깊으면 treemap-nested",
+  "track": "block",
+  "family": "chart",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "question": "구성,위계",
+  "themes": []
+}

@@ -1,0 +1,35 @@
+{
+  "id": "P112",
+  "slug": "unit-matrix-dots",
+  "track": "unit",
+  "family": "chart",
+  "kind": "히트맵(범주 × 범주)",
+  "ko": "칸 안 점 개수",
+  "en": "Incident count matrix with unit marks",
+  "oneLiner": "범주 두 개가 만나는 칸마다 건수만큼 표식을 채우고, 가장 많이 찬 칸만 칠해 그 칸 오른쪽 아래에 건수를 넣는다.",
+  "answers": [
+    "관계",
+    "분포"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "빈 칸 표식",
+    "차례 등장"
+  ],
+  "dataShape": "{title, kicker, note, key, unit, focusLabel, capacity(칸당 최대, 기본 20), rows:[행 이름] 2-6, cols:[열 이름] 2-5, values:[[정수 0-20]] 행×열}",
+  "useWhen": "두 범주가 만나는 칸의 건수가 0-20 정수이고 한 칸이 두드러질 때",
+  "avoid": "칸당 건수가 20을 넘을 때(heatmap-category-matrix), 비율만 있을 때",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "question": "관계,분포",
+  "shape": "matrix",
+  "focus_device": "점이 가장 많이 찬 칸",
+  "domain": "risk",
+  "themes": []
+}

@@ -1,0 +1,43 @@
+{
+  "slug": "finding-number-evidence",
+  "ko": "발견 한 가지와 근거, 방법 한 줄",
+  "en": "One finding, evidence, method line",
+  "oneLiner": "왼쪽에 발견 하나를 사람 그림 빈도로 세우고, 오른쪽에 같은 차이가 묶음마다 되풀이됨을 묶은 막대로 받친 뒤, 아래 한 줄에 표본과 셈법을 적는 한 장.",
+  "says": "이번에 찾은 것은 이것 하나이고, 우연이 아님은 이 반복으로 보이며, 이렇게 셌음.",
+  "layout": "big-number-with-proof",
+  "steps": [
+    {
+      "slot": "number",
+      "piece": "unit-pictograph-one-in-n",
+      "role": "주인공",
+      "note": "발견을 사람 10명 중 몇 명으로 바꿔 세움. 오른쪽 근거의 평균 유지율과 같은 값이어야 함."
+    },
+    {
+      "slot": "proof",
+      "piece": "bar-grouped-series",
+      "role": "보조",
+      "note": "같은 차이가 가입 달마다 되풀이됨을 묶은 막대로 보여 한 달의 우연이 아님을 받침. tokens로 강조를 가라앉힘."
+    }
+  ],
+  "useWhen": "분석 보고서 앞머리에 이번에 찾은 것 하나를 세우고, 그 근거 반복과 표본·셈법을 같은 장에서 밝혀야 할 때 고름.",
+  "avoid": "발견이 둘 이상이면 장을 나누고, 근거가 한 번의 비교뿐이면 one-number-proof를 씀. 방법이 한 줄을 넘으면 method-note 장을 따로 둠.",
+  "slides": [
+    "finding",
+    "method-note"
+  ],
+  "routes": [
+    "analysis"
+  ],
+  "theme": "fintech",
+  "alternates": {
+    "number": [
+      "unit-dots-two-groups",
+      "waffle-percent",
+      "kpi-card-hero"
+    ],
+    "proof": [
+      "cohort-retention-grid",
+      "bar-overlap-prior-period"
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "slug": "oss-chartist-line",
+  "family": "chart",
+  "kind": "선",
+  "ko": "Chartist 기본 선",
+  "en": "Chartist basic line",
+  "oneLiner": "두 계열을 점 있는 선으로 그린 Chartist 기본 선 차트",
+  "answers": [
+    "추이"
+  ],
+  "expression": [
+    "라이브러리 기본 꼴",
+    "흑백",
+    "SVG"
+  ],
+  "dataShape": "{kicker, title, note, type, labels: [문자열], series: [{name, values}]} 1-3계열, 4-24칸",
+  "useWhen": "두세 계열의 흐름을 가벼운 SVG로 보일 때",
+  "avoid": "계열이 넷을 넘을 때, 범례가 꼭 필요할 때",
+  "motion": "none",
+  "origin": {
+    "type": "original",
+    "from": "Chartist 기본 예제 꼴"
+  },
+  "license": "MIT",
+  "credits": [
+    {
+      "title": "Chartist 2.4.0",
+      "url": "https://github.com/chartist-js/chartist",
+      "license": "MIT OR WTFPL"
+    }
+  ],
+  "track": "base",
+  "engine": "chartist",
+  "themes": [],
+  "motionRef": []
+}

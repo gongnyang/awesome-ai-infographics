@@ -1,0 +1,20 @@
+{
+  "slug": "pairplot-matrix",
+  "family": "chart",
+  "kind": "쌍 산점도 격자(pair plot)",
+  "ko": "지표 쌍 산점도 격자",
+  "en": "Pair plot of 3-4 variables with the most correlated pair enlarged and accented",
+  "oneLiner": "지표 3~4개의 분포는 대각선의 막대로, 두 지표 사이의 관계는 왼쪽 아래의 산점도와 추세선으로 나타낸다. 오른쪽 위에는 상관계수의 절댓값이 가장 큰 쌍이 남색 점과 굵은 추세선으로 확대되어 있고, 모서리에 상관계수 r이 표시된다.",
+  "question": "관계",
+  "shape": "matrix",
+  "answers": ["관계", "분포"],
+  "expression": ["한 곳 강조", "표식 안 숫자", "직접 라벨"],
+  "dataShape": "{kicker, title, titleEm, note, focusLabel(숫자 위 이름, 기본 「앞 지표 × 뒤 지표」), sub(숫자 위 딸린 글, 기본 없음), rows: [{label: 지표 이름, unit?: 단위, values: [관측값]}] 지표 2-4개(5번째부터 잘림). 같은 자리(번호)의 값끼리 한 관측(매장·사람). 숫자가 아닌 값은 그 짝에서만 뺌. 강조는 피어슨 상관 절댓값이 가장 큰 쌍}",
+  "useWhen": "지표 3-4개를 처음 훑는 탐색 분석에서 쌍마다 관계 모양과 분포를 한 장에 보이고, 가장 강하게 함께 움직이는 쌍 하나가 결론일 때",
+  "avoid": "지표가 5개 이상이면 correlogram-matrix, 두 지표 관계만 보이면 scatter-trend-outliers, 점이 수천 개면 hexbin-density",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": { "type": "original", "from": "" },
+  "license": "MIT",
+  "credits": []
+}

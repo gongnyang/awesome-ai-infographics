@@ -1,0 +1,20 @@
+{
+  "slug": "bipartite-usage",
+  "family": "chart",
+  "kind": "이분 그래프(다대다 사용)",
+  "ko": "누가 무엇을 쓰나, 위아래 이분 사용 지도",
+  "en": "Bipartite usage map: users on top, tools below, ribbons as thick as usage, one tool everyone uses",
+  "oneLiner": "위 줄에 쓰는 쪽(사람·팀) 흰 칸, 아래 줄에 쓰이는 쪽(도구) 흰 칸을 두고 그 사이를 쓴 횟수만큼 굵은 띠로 잇는 다대다 사용 지도. 칸 폭은 합계. 가장 많은 쪽이 쓰는 도구 하나만 강조 받침으로 칠하고 그 안에 합계·쓰는 쪽 수·몫. 그리로 들어오는 띠는 옅은 강조 그라디언트로 모든 칸에서 한 곳으로 모이는 모양이 보이고, 나머지 띠는 남색을 아주 옅게 겹침",
+  "question": "연결,관계",
+  "shape": "links",
+  "answers": ["연결", "관계"],
+  "expression": ["한 곳 강조", "직접 라벨", "표식 안 숫자", "굵기 = 양", "겹침 투명도"],
+  "dataShape": "{kicker, title, titleEm, note, unit, fromName(쓰는 쪽 세는 말, 예 '팀'), toName(쓰이는 쪽 세는 말), focus, sub, links: [{from, to, value}]} 1-80행. value는 쓴 횟수(0 이하 뺌), 같은 from·to 는 합침. 위 칸은 from이 처음 나온 순서, 아래 칸은 띠가 덜 엇갈리는 순서로 자동 정렬. 위 10칸·아래 6칸을 넘으면(좁은 판 8·5칸) 합계 작은 것을 「그 밖 n○」으로 합침. focus는 도구 이름, 없으면 쓰는 쪽이 가장 많은 도구(같으면 합계 큰 것). sub: 강조 숫자 위 딸린 글(없으면 「n개 ○ 전부 · 전체의 n%」)",
+  "useWhen": "사람·팀과 도구(또는 고객과 상품, 부서와 시스템) 사이 다대다 사용에서 거의 모두가 쓰는 하나, 또는 쓰임이 한 곳에 몰리는 것이 결론일 때(도입 현황, 설문 결과)",
+  "avoid": "두 시점 사이 옮겨 간 양이면 sankey-two-column-shift, 같은 집합 안 주고받기면 chord-exchange, 쓰는지 여부만 있고 양이 없으면 표·adjacency-matrix, 위 칸이 10개를 넘게 다 보여야 할 때",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": { "type": "original", "from": "Data Viz Project 「Sociogram」·이분 그래프 분류를 참고해 새로 그림" },
+  "license": "MIT",
+  "credits": []
+}

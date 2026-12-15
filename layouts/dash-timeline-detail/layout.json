@@ -1,0 +1,44 @@
+{
+  "slug": "dash-timeline-detail",
+  "ko": "대시보드 추이와 구간 상세",
+  "en": "Dashboard timeline with detail",
+  "oneLiner": "위에 전체 폭 긴 추이, 가운데 선택 구간 라벨, 아래에 그 구간의 상세 2칸을 두는 대시보드 배치.",
+  "slots": [
+    {
+      "name": "title",
+      "role": "글",
+      "ratio": "1184:56"
+    },
+    {
+      "name": "hero",
+      "role": "주인공",
+      "ratio": "1184:236"
+    },
+    {
+      "name": "range",
+      "role": "글",
+      "ratio": "1184:28"
+    },
+    {
+      "name": "detail-1",
+      "role": "보조",
+      "ratio": "580:188"
+    },
+    {
+      "name": "detail-2",
+      "role": "보조",
+      "ratio": "580:188"
+    },
+    {
+      "name": "foot",
+      "role": "글",
+      "ratio": "1184:20"
+    }
+  ],
+  "useWhen": "시간 흐름에서 한 구간을 골라 그 구간의 원인이나 구성을 아래로 풀어 보일 때 고름.",
+  "avoid": "시간축이 없거나 아래 상세가 특정 구간에 묶이지 않으면 쓰지 않음.",
+  "fitsFamilies": [
+    "chart",
+    "motion"
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "slug": "orchestrator-three-lines",
+  "family": "infographic",
+  "kind": "orchestrator lines",
+  "ko": "지휘자와 세 라인",
+  "en": "One coordinator, three work lines",
+  "oneLiner": "등록 책임자가 배정한 라인마다 처리량과 담당 도구를 보여 줌",
+  "answers": [
+    "위계",
+    "연결"
+  ],
+  "expression": [
+    "분기 트리",
+    "라인 머리",
+    "도구 꼬리표"
+  ],
+  "dataShape": "{title,titleAccent,kicker,note,lead,brief,unit,focus,lines:[{label,owner,tools:[도구 2–3개],value}] 2–4개}",
+  "useWhen": "한 책임자가 여러 작업을 나눠 맡기는 구조를 설명할 때",
+  "avoid": "여러 책임자 사이의 공동 결재를 표현할 때",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "question": "위계/연결",
+  "shape": "tree",
+  "focus_device": "지휘자 노드",
+  "track": "deck",
+  "themes": []
+}

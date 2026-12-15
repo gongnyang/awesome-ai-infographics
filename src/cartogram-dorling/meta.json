@@ -1,0 +1,20 @@
+{
+  "slug": "cartogram-dorling",
+  "family": "chart",
+  "kind": "카토그램",
+  "ko": "지역 위치 원, 크기 = 값",
+  "en": "Dorling cartogram: one circle per region near its real position, area = value",
+  "oneLiner": "지역마다 실제 위치 근처에 넓이가 값인 원을 놓고 겹치지 않게 정해진 횟수만큼 밀어 고정 배치한 뒤, 가장 큰 원을 강조 면으로 칠해 그 안에 이름과 값을 넣는 도링 카토그램. 경계 데이터 없이 위경도 한 점씩만 씀",
+  "question": "공간,비교",
+  "shape": "geo",
+  "answers": ["공간", "비교"],
+  "expression": ["한 곳 강조", "직접 라벨"],
+  "dataShape": "{kicker, title, titleEm, note, unit, format, focus: 강조 지역 label(없으면 가장 큰 값), valueName: 크기 보기 이름, sub: 강조 원 딸린 글, rows: [{label, value(0 이상), lon, lat}]} 지역 2-40",
+  "useWhen": "지역별 양을 지도 위치와 함께 보이되 면적 지도처럼 넓은 땅이 크게 보이는 착시를 없애고 싶을 때",
+  "avoid": "값의 작은 차이를 견줘야 할 때(bar-single-accent), 지역 경계 모양이 결론에 필요할 때, 지역이 40개를 넘을 때",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": { "type": "original", "from": "" },
+  "license": "MIT",
+  "credits": []
+}

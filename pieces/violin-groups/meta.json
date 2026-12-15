@@ -1,0 +1,39 @@
+{
+  "slug": "violin-groups",
+  "family": "chart",
+  "kind": "바이올린",
+  "ko": "그룹별 밀도 모양",
+  "en": "Violin plots by group with the two-peaked violin accented",
+  "oneLiner": "세로 점수 축 위에 그룹마다 표본 밀도를 좌우 대칭 모양으로 그리고, 두 봉우리로 가장 뚜렷이 갈린 그룹의 열을 넓혀 그 바이올린을 강조 면으로 칠한 뒤 두 봉우리 자리 안에 각 봉우리 값과 그 무리 인원을 넣는 바이올린",
+  "question": [
+    "분포"
+  ],
+  "shape": "sample",
+  "answers": [
+    "분포"
+  ],
+  "expression": [
+    "한 곳 강조",
+    "직접 라벨",
+    "표식 안 숫자",
+    "범례 없음"
+  ],
+  "dataShape": "{kicker, title, titleEm, note, unit, focus: 그룹 이름|0부터 번호(없으면 두 봉우리가 가장 뚜렷한 그룹), peakLabels: [아래 봉우리 이름, 위 봉우리 이름](기본 '아래 무리' '위 무리'), min·max: 눈금을 보일 범위(예: 0·100점, 모양 꼬리는 그 밖으로 나갈 수 있음), rows: [{label, values: [표본 수]}]} 그룹 1-6(7그룹부터 잘리고 이름 줄에 「외 n개」), 그룹당 표본 50개 이상 권장. 숫자가 아닌 값은 뺌. 밀도는 가우스 커널, 폭은 실버만 규칙",
+  "useWhen": "같은 척도로 잰 그룹 2-6개의 분포 모양을 견주고, 한 그룹만 봉우리가 둘로 갈리거나 모양이 다르다는 것이 결론일 때",
+  "avoid": "사분위·중앙값만 보면 box-plot-groups, 그룹이 하나면 histogram-threshold-tail, 그룹당 표본이 30개 밑이면 모양이 우연에 좌우됨",
+  "motion": "등장",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "track": "base",
+  "themes": [
+    "glow",
+    "fintech",
+    "news",
+    "plain"
+  ]
+}

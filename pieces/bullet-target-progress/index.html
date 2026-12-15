@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bullet-target-progress</title>
+<style>
+  :root {
+    --bg: #191B17;
+    --surface: color-mix(in srgb, var(--bg) 90%, var(--ink));
+    --ink: #ECEEE4;
+    --muted: #7D8474;
+    --accent: #B9EE4C;
+    --accent-2: #B9EE4C;
+    --line: 4px;
+    --font: "Pretendard", "Pretendard Variable", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; overflow: hidden; background: var(--bg); }
+  body { font-family: var(--font); color: var(--ink); -webkit-font-smoothing: antialiased; }
+
+  .stage {
+    position: absolute; left: 50%; top: 50%;
+    width: 1280px; height: 720px;
+    transform: translate(-50%, -50%);
+    transform-origin: 50% 50%;
+    background: var(--bg);
+    display: grid; grid-template-rows: auto 1fr auto;
+    padding: 58px 84px 38px;
+    overflow: hidden;
+  }
+  html[data-embed] .stage { left: 0; top: 0; transform-origin: 0 0; padding: 26px 30px 18px; }
+  html[data-bare] .head, html[data-bare] .foot { display: none; }
+  html[data-bare] .stage { grid-template-rows: 1fr; padding: 34px 56px; }
+  html[data-bare][data-embed] .stage { padding: 14px 18px; }
+
+  .head { margin-bottom: 26px; }
+  html[data-embed] .head { margin-bottom: 14px; }
+  .kicker {
+    font-size: 17px; font-weight: 500; letter-spacing: -0.005em;
+    color: color-mix(in srgb, var(--ink) 55%, var(--bg));
+  }
+  .title {
+    margin-top: 10px;
+    font-size: 40px; font-weight: 700; line-height: 1.25; letter-spacing: -0.025em;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .plot { position: relative; min-height: 0; }
+  .plot svg { position: absolute; inset: 0; display: block; overflow: visible; }
+  .foot {
+    margin-top: 20px; padding-top: 12px;
+    border-top: 1px solid color-mix(in srgb, var(--muted) 30%, var(--bg));
+    font-size: 14px; color: color-mix(in srgb, var(--ink) 48%, var(--bg));
+  }
+
+  svg text { font-family: var(--font); font-variant-numeric: tabular-nums; }
+  .zone-0 { fill: color-mix(in srgb, var(--ink) 17%, var(--bg)); }
+  .zone-1 { fill: color-mix(in srgb, var(--ink) 11%, var(--bg)); }
+  .zone-2 { fill: color-mix(in srgb, var(--ink) 6%, var(--bg)); }
+  .zone-t { fill: color-mix(in srgb, var(--ink) 45%, var(--bg)); font-weight: 500; }
+  .actual { fill: color-mix(in srgb, var(--ink) 70%, var(--bg)); }
+  .actual.is-focus { fill: var(--accent); }
+  .target { fill: var(--ink); }
+  .target-t { fill: color-mix(in srgb, var(--ink) 70%, var(--bg)); font-weight: 600; }
+  .name { fill: color-mix(in srgb, var(--ink) 82%, var(--bg)); font-weight: 700; }
+  .name.is-focus { fill: var(--ink); }
+  .sub { fill: color-mix(in srgb, var(--ink) 50%, var(--bg)); font-weight: 500; }
+  .val { fill: color-mix(in srgb, var(--ink) 82%, var(--bg)); font-weight: 700; }
+  .val.is-focus { fill: var(--accent); font-weight: 800; letter-spacing: -0.02em; }
+  .pct { fill: color-mix(in srgb, var(--ink) 50%, var(--bg)); font-weight: 500; }
+  .pct.is-focus { fill: var(--ink); font-weight: 700; }
+  .tick { fill: color-mix(in srgb, var(--ink) 42%, var(--bg)); }
+  .tickline { stroke: color-mix(in srgb, var(--ink) 30%, var(--bg)); stroke-width: 1; }
+</style>
+<script data-tokens-override>
+/* #data= 안의 tokens 객체({"--accent":"#..."})를 :root에 덮어씀. 조합·예시가 조각 색을 한 체계로 맞출 때 씀 */
+(function(){function apply(){try{var m=location.hash.match(/(?:^#|&)data=([^&]*)/);if(!m)return;var d=JSON.parse(decodeURIComponent(m[1]));var t=d&&d.tokens;if(!t||typeof t!=="object")return;var s=document.documentElement.style;Object.keys(t).forEach(function(k){if(/^--[a-z0-9-]+$/.test(k))s.setProperty(k,String(t[k]));});}catch(e){}}apply();addEventListener("hashchange",apply);})();
+</script>
+</head>
+<body>
+<main class="stage">
+  <header class="head">
+    <p class="kicker" id="kicker"></p>
+    <h1 class="title" id="title"></h1>
+  </header>
+  <div class="plot" id="plot"><svg id="chart" role="img"></svg></div>
+  <footer class="foot" id="note"></footer>
+</main>
+
+<script type="application/json" id="data">
+{
+  "kicker": "한 학기 학급별 독서량, 목표 대비",
+  "title": "네 반 가운데 3반만 학기 독서 목표를 넘김",
+  "note": "단위: 권(학급 합계). 음영은 목표의 60%, 90%에서 끊음. 예시 데이터(지어낸 수치)",
+  "unit": "권",
+  "bands": [0.6, 0.9],
+  "rows": [
+    { "label": "1반", "value": 182, "target": 220 },
+    { "label": "2반", "value": 151, "target": 200 },
+    { "label": "3반", "value": 236, "target": 210 },
+    { "label": "4반", "value": 198, "target": 240 }
+  ]
+}
+</script>
+<!--
+  데이터 꼴
+  rows   {label, value, target, sub?, focus?} 3-5행. sub가 없으면 「목표 N단위」를 씀
+         focus가 없으면 목표를 넘긴 행 가운데 달성률이 가장 높은 행을 강조(넘긴 행이 없으면 달성률 최고 행)
+  bands  음영 구간 경계. 목표에 대한 비율 1-2개(예: [0.6, 0.9]). 행마다 ranges: [절대값…]를 주면 그 값을 씀
+  unit   값 뒤 단위(선택)
+  max    축 최댓값(선택). 없으면 가장 큰 값·목표의 1.1배를 보기 좋은 수로 올림. 퍼센트면 보통 120
+  highlight  선택. false면 강조 행 없이 모든 막대를 회색으로 그림. 기본 true
+-->
+<script>
+(() => {
+  const stage = document.querySelector('.stage');
+  const plot = document.getElementById('plot');
+  const svg = document.getElementById('chart');
+  const NS = svg.namespaceURI;
+  const params = new URLSearchParams(location.search);
+  const FLAG = { embed: params.get('embed') === '1', bare: params.get('bare') === '1', static: params.get('static') === '1' };
+  for (const k in FLAG) if (FLAG[k]) document.documentElement.setAttribute('data-' + k, '');
+
+  // embed면 그리는 폭 W = 창 폭을 640-1280으로 자른 값, 높이 H = 창 높이 x (W / 창 폭), 배율 = 창 폭 / W
+  let lastW = 0, lastH = 0, narrow = false;
+  function fit() {
+    let w = 1280, h = 720, s;
+    if (FLAG.embed) {
+      w = Math.max(640, Math.min(1280, window.innerWidth));
+      s = window.innerWidth / w;
+      h = window.innerHeight / s;
+      stage.style.transform = 'scale(' + s + ')';
+    } else {
+      s = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+      stage.style.transform = 'translate(-50%, -50%) scale(' + s + ')';
+    }
+    stage.style.width = w + 'px';
+    stage.style.height = h + 'px';
+    // 좁은 판: embed에서 그리는 폭이 900보다 작음
+    narrow = FLAG.embed && w < 900;
+    if (narrow) document.documentElement.setAttribute('data-narrow', ''); else document.documentElement.removeAttribute('data-narrow');
+    const changed = Math.abs(w - lastW) > 0.5 || Math.abs(h - lastH) > 0.5;
+    lastW = w; lastH = h;
+    return changed;
+  }
+
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  const fmt = (v) => Number(v).toLocaleString('ko-KR', { maximumFractionDigits: 2 });
+
+
+  // 주소 끝 #data=<encodeURIComponent(JSON)> 를 데이터 블록 위에 얕게 덮어씀. 파싱 실패면 무시
+  function hashData() {
+    const m = /^#data=([\s\S]*)$/.exec(location.hash);
+    if (!m) return null;
+    try {
+      const o = JSON.parse(decodeURIComponent(m[1]));
+      return o && typeof o === 'object' && !Array.isArray(o) ? o : null;
+    } catch (e) { return null; }
+  }
+
+  function readData() {
+    let raw;
+    try { raw = JSON.parse(document.getElementById('data').textContent); } catch (e) { raw = {}; }
+    const d = Object.assign({}, Array.isArray(raw) ? { rows: raw } : (raw || {}), hashData());
+    d.rows = (Array.isArray(d.rows) ? d.rows : [])
+      .filter((r) => r && r.label != null && isFinite(Number(r.value)) && isFinite(Number(r.target)) && Number(r.target) > 0)
+      .map((r) => Object.assign({}, r, { label: String(r.label), value: Math.max(0, Number(r.value)), target: Number(r.target) }));
+    d.bands = (Array.isArray(d.bands) ? d.bands : [0.6, 0.9]).map(Number).filter((b) => b > 0 && isFinite(b)).slice(0, 2).sort((a, b) => a - b);
+    d.unit = d.unit ? String(d.unit) : '';
+    return d;
+  }
+
+  // 강조 행: focus가 true인 첫 행, 없으면 목표를 넘긴 행 가운데 달성률 최고(없으면 전체 달성률 최고)
+  function focusIndex(rows) {
+    const i = rows.findIndex((r) => r.focus === true);
+    if (i >= 0) return i;
+    const ratio = (r) => r.value / r.target;
+    let best = -1;
+    rows.forEach((r, k) => { if (ratio(r) >= 1 && (best < 0 || ratio(r) > ratio(rows[best]))) best = k; });
+    if (best >= 0) return best;
+    best = 0;
+    rows.forEach((r, k) => { if (ratio(r) > ratio(rows[best])) best = k; });
+    return best;
+  }
+
+  function el(name, attrs, parent) {
+    const e = document.createElementNS(NS, name);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+
+  function measure(text, cls, size) {
+    const t = el('text', { class: cls, x: 0, y: -999 }, svg);
+    t.style.fontSize = size + 'px';
+    t.textContent = text;
+    const w = t.getComputedTextLength();
+    svg.removeChild(t);
+    return w;
+  }
+
+  function clip(text, cls, size, maxW) {
+    if (measure(text, cls, size) <= maxW) return text;
+    let s = text;
+    while (s.length > 1 && measure(s + '…', cls, size) > maxW) s = s.slice(0, -1);
+    return s + '…';
+  }
+
+  function setText(id, text) {
+    const node = document.getElementById(id);
+    node.textContent = text || '';
+    node.style.display = text ? '' : 'none';
+  }
+
+  function fitTitle(node, max, min) {
+    let size = max;
+    node.style.fontSize = size + 'px';
+    while (node.scrollWidth > node.clientWidth && size > min) {
+      size -= 1;
+      node.style.fontSize = size + 'px';
+    }
+  }
+
+  // 축: 1·2·2.5·5 꼴 간격으로 3-7칸. 끝값이 want 이상인 것 가운데 가장 작은 끝값(같으면 넓은 간격)
+  function niceAxis(want) {
+    let best = null;
+    const e0 = Math.floor(Math.log10(want / 7)) - 1;
+    for (let e = e0; e <= e0 + 3; e++) [1, 2, 2.5, 5].forEach((m) => {
+      const step = m * Math.pow(10, e);
+      const k = Math.ceil(want / step - 1e-9);
+      if (k < 3 || k > 7) return;
+      const top = k * step;
+      if (!best || top < best.top - 1e-9 || (Math.abs(top - best.top) < 1e-9 && step > best.step)) best = { top, step };
+    });
+    return best || { top: want, step: want / 4 };
+  }
+  // max를 준 경우: 끝값을 그대로 쓰고 3-7칸으로 나눠떨어지는 1·2·2.5·5 꼴 간격을 찾음(없으면 끝값만 눈금)
+  function fixedAxis(top) {
+    let best = null;
+    for (let e = Math.floor(Math.log10(top)) - 2; e <= Math.floor(Math.log10(top)); e++) [1, 2, 2.5, 5].forEach((m) => {
+      const step = m * Math.pow(10, e), k = top / step;
+      if (Math.abs(k - Math.round(k)) < 1e-9 && k >= 3 && k <= 7 && (!best || step > best.step)) best = { top, step };
+    });
+    return best || { top, step: top };
+  }
+
+  function render() {
+    const d = readData();
+    setText('kicker', d.kicker);
+    setText('title', d.title);
+    setText('note', d.note);
+    fitTitle(document.getElementById('title'), FLAG.embed ? 30 : 40, 20);
+
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    const W = plot.clientWidth;
+    const H = plot.clientHeight;
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    svg.setAttribute('width', W);
+    svg.setAttribute('height', H);
+    svg.setAttribute('aria-label', d.title || '');
+
+    const rows = d.rows;
+    const n = rows.length;
+    if (!n) return;
+    const fi = d.highlight === false ? -1 : focusIndex(rows);
+    const u = d.unit;
+
+    // 눈금 줄 높이를 빼고 행 높이를 나눔
+    // 좁은 판은 글자를 18px 아래로 내리지 않고 눈금은 양 끝만
+    const fsT = narrow ? 18 : Math.round(clamp(H * 0.026, 14, 15));
+    const axisH = fsT * 2.4;
+    // 첫 행 위 「목표」 글자가 칸 위로 나가지 않게 모자란 만큼 위를 비움(넉넉한 칸에서는 0)
+    let band = Math.min((H - axisH) / n, 132), headH = 0;
+    const needHead = (b) => fsT * 1.25 - (b - clamp(b * 0.46, 16, 58)) / 2;
+    if (needHead(band) > 0) { headH = needHead(band); band = Math.min((H - axisH - headH) / n, 132); headH = Math.max(0, needHead(band)); }
+    const top = headH + (H - axisH - headH - band * n) / 2;
+    const trackH = clamp(band * 0.46, 16, 58);
+    const barH = Math.max(6, trackH * 0.36);
+    const markH = trackH * 0.86;
+    // 좁은 판은 칸이 640보다 좁으면 통째로 줄어드니, 세로 자리가 남으면 이름·값을 키움
+    const fs = Math.round(narrow ? clamp(band * 0.3, 19, 26) : clamp(band * 0.2, 14, 26));
+    const fsSub = narrow ? 18 : Math.round(clamp(fs * 0.64, 11, 16));
+    const fsV = Math.round(fs * 1.02);
+    const fsVF = Math.round(Math.min(fs * 1.45, Math.max(fs, band * 0.9)));
+    // 좁은 판: 보조 줄(목표 값, 달성률)은 강조 행에만. 행이 낮아 두 줄이 안 들어가면 강조 행도 한 줄
+    const twoLine = !narrow || band >= fs * 1.1 + fsSub * 1.3 + 6;
+    const showSub = (i) => !narrow || (i === fi && twoLine);
+
+    const subOf = (r) => r.sub ? String(r.sub) : '목표 ' + fmt(r.target) + u;
+    const pctOf = (r) => '목표의 ' + Math.round(r.value / r.target * 100) + '%';
+
+    // 왼쪽 이름 칸, 오른쪽 값 칸의 폭을 잼
+    const labMax = W * (narrow ? 0.28 : 0.2);
+    const labW = Math.min(labMax, Math.max(...rows.map((r, i) => Math.max(measure(r.label, 'name', fs), showSub(i) ? measure(subOf(r), 'sub', fsSub) : 0))));
+    const valW = Math.max(...rows.map((r, i) => Math.max(
+      measure(fmt(r.value) + u, 'val' + (i === fi ? ' is-focus' : ''), i === fi ? fsVF : fsV),
+      showSub(i) ? measure(pctOf(r), 'pct', fsSub) : 0)));
+    const x0 = labW + 30;
+    const x1 = Math.max(x0 + 80, W - valW - 30);
+
+    const maxV = Math.max(...rows.map((r) => Math.max(r.value, r.target,
+      Array.isArray(r.ranges) && r.ranges.length ? Math.max(...r.ranges.map(Number).filter(isFinite)) : 0))) * 1.1;
+    const axis = Number(d.max) > 0 && isFinite(Number(d.max)) ? fixedAxis(Number(d.max)) : niceAxis(maxV);
+    const step = axis.step;
+    const scaleMax = axis.top;
+    const X = (v) => x0 + clamp(v / scaleMax, 0, 1) * (x1 - x0);
+
+    rows.forEach((r, i) => {
+      const isF = i === fi;
+      const cy = top + band * i + band / 2;
+      const y0 = cy - trackH / 2;
+
+      // 음영 구간 2-3단: 목표 비율 경계(또는 행의 ranges)
+      const cuts = (Array.isArray(r.ranges) && r.ranges.length
+        ? r.ranges.map(Number).filter(isFinite).slice(0, 2)
+        : d.bands.map((b) => b * r.target)).filter((c) => c > 0 && c < scaleMax).sort((a, b) => a - b);
+      const edges = [0].concat(cuts, [scaleMax]);
+      const shade = [[2], [0, 2], [0, 1, 2]][edges.length - 2];
+      for (let z = 0; z < edges.length - 1; z++) {
+        el('rect', { class: 'zone-' + shade[z], x: X(edges[z]), y: y0, width: Math.max(0, X(edges[z + 1]) - X(edges[z])), height: trackH }, svg);
+      }
+
+      // 실제 값 막대, 목표 표시선
+      el('rect', { class: 'actual' + (isF ? ' is-focus' : ''), x: x0, y: cy - barH / 2, width: Math.max(1.5, X(r.value) - x0), height: barH }, svg);
+      const mw = Math.max(3, trackH * 0.09);
+      el('rect', { class: 'target', x: X(r.target) - mw / 2, y: cy - markH / 2, width: mw, height: markH }, svg);
+      if (i === 0) {
+        const t = el('text', { class: 'target-t', x: X(r.target), y: y0 - fsT * 0.75, 'text-anchor': 'middle', 'dominant-baseline': 'central' }, svg);
+        t.style.fontSize = fsT + 'px';
+        t.textContent = '목표';
+      }
+
+      // 이름과 목표 값(보조 줄이 없으면 이름을 행 가운데에)
+      const sub = showSub(i);
+      const nm = el('text', { class: 'name' + (isF ? ' is-focus' : ''), x: 0, y: sub ? cy - fsSub * 0.6 : cy, 'dominant-baseline': 'central' }, svg);
+      nm.style.fontSize = fs + 'px';
+      nm.textContent = clip(r.label, 'name', fs, labMax);
+      if (sub) {
+        const sb = el('text', { class: 'sub', x: 0, y: cy + fs * 0.62, 'dominant-baseline': 'central' }, svg);
+        sb.style.fontSize = fsSub + 'px';
+        sb.textContent = clip(subOf(r), 'sub', fsSub, labMax);
+      }
+
+      // 오른쪽: 실제 값과 달성률
+      const v = el('text', { class: 'val' + (isF ? ' is-focus' : ''), x: W, y: sub ? cy - fsSub * 0.6 : cy, 'text-anchor': 'end', 'dominant-baseline': 'central' }, svg);
+      v.style.fontSize = (isF ? fsVF : fsV) + 'px';
+      v.textContent = fmt(r.value) + u;
+      if (sub) {
+        const pc = el('text', { class: 'pct' + (isF ? ' is-focus' : ''), x: W, y: cy + (isF ? fsVF : fsV) * 0.62, 'text-anchor': 'end', 'dominant-baseline': 'central' }, svg);
+        pc.style.fontSize = fsSub + 'px';
+        pc.textContent = pctOf(r);
+      }
+    });
+
+    // 아래 눈금
+    const yAx = top + band * n + fsT * 0.4;
+    const tickW = measure(fmt(scaleMax), 'tick', fsT) + 14;
+    const every = Math.max(1, Math.ceil(tickW / ((x1 - x0) * step / scaleMax)));
+    const lastK = Math.round(scaleMax / step);
+    for (let v = 0, k = 0; v <= scaleMax + 1e-9; v += step, k++) {
+      if (narrow ? (k > 0 && k < lastK) : k % every) continue;
+      el('line', { class: 'tickline', x1: X(v), x2: X(v), y1: yAx, y2: yAx + fsT * 0.5 }, svg);
+      const t = el('text', { class: 'tick', x: X(v), y: yAx + fsT * 1.35, 'text-anchor': 'middle', 'dominant-baseline': 'central' }, svg);
+      t.style.fontSize = fsT + 'px';
+      t.textContent = fmt(v);
+    }
+  }
+
+  fit();
+  window.addEventListener('resize', () => { if (fit()) render(); });
+  window.addEventListener('hashchange', () => render());
+  const ready = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+  ready.then(render, render);
+})();
+</script>
+</body>
+</html>

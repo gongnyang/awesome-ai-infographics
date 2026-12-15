@@ -1,0 +1,38 @@
+{
+  "slug": "oss-echarts-treemap",
+  "family": "chart",
+  "kind": "트리맵",
+  "ko": "트리맵",
+  "en": "Treemap",
+  "oneLiner": "사각형 넓이로 항목의 몫을 나눠 한 화면에 채우는 기본 트리맵",
+  "answers": [
+    "구성",
+    "위계"
+  ],
+  "expression": [
+    "넓이 비례",
+    "칸 안 라벨",
+    "회색 단계",
+    "툴팁"
+  ],
+  "dataShape": "{kicker, title, note, rows: [{label, value}]} 3-12행",
+  "useWhen": "항목이 많아 파이로는 몫이 안 보일 때",
+  "avoid": "작은 항목끼리 정확히 견줘야 할 때",
+  "motion": "등장",
+  "origin": {
+    "type": "original",
+    "from": "Apache ECharts 기본 예제 꼴"
+  },
+  "license": "MIT",
+  "credits": [
+    {
+      "title": "Apache ECharts 6.1.0",
+      "url": "https://github.com/apache/echarts",
+      "license": "Apache-2.0"
+    }
+  ],
+  "track": "base",
+  "engine": "echarts",
+  "themes": [],
+  "motionRef": []
+}

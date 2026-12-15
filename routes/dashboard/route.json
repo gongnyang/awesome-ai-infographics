@@ -1,0 +1,135 @@
+{
+  "slug": "dashboard",
+  "ko": "운영 대시보드 화면",
+  "reader": "매일 보는 담당자",
+  "themes": [
+    "a-glow",
+    "b-fintech"
+  ],
+  "slides": [
+    {
+      "slide": "kpi-row",
+      "ko": "지표 띠",
+      "recipes": [
+        "kpi-strip-main-trend",
+        "oss-bookings-proof"
+      ],
+      "layouts": [
+        "dash-kpi-rail-left",
+        "dash-kpi-three-cols-table",
+        "dash-metric-columns",
+        "dash-scorecard-rows"
+      ],
+      "pieces": [
+        "kpi-strip-status",
+        "spark-table-metrics",
+        "block-cover-number",
+        "gauge-arc-target",
+        "oss-echarts-gauge",
+        "document-pile-scale"
+      ],
+      "examples": []
+    },
+    {
+      "slide": "main-trend",
+      "ko": "주 추이",
+      "recipes": [
+        "kpi-strip-main-trend",
+        "oss-activity-calendar",
+        "oss-monthly-visits",
+        "oss-reading-week",
+        "kpi-then-trend"
+      ],
+      "layouts": [
+        "dash-kpi-rail-left",
+        "dash-kpi-three-cols-table",
+        "dash-map-focus",
+        "dash-metric-columns"
+      ],
+      "pieces": [
+        "line-short-points",
+        "loss-curve-epochs",
+        "bar-columns-period",
+        "surplus-deficit-fill",
+        "learning-curve-gap",
+        "oss-chartist-line"
+      ],
+      "examples": []
+    },
+    {
+      "slide": "breakdown",
+      "ko": "구성 분해",
+      "recipes": [
+        "breakdown-share-then-shift",
+        "oss-bookings-proof",
+        "oss-monthly-visits",
+        "flow-of-volume"
+      ],
+      "layouts": [
+        "dash-kpi-three-cols-table",
+        "dash-map-focus",
+        "dash-metric-columns",
+        "dash-small-multiples"
+      ],
+      "pieces": [
+        "donut-one-slice",
+        "block-share-carveout",
+        "composition-shift-two",
+        "block-treemap-slabs",
+        "oss-chartjs-doughnut",
+        "oss-echarts-bar-stacked"
+      ],
+      "examples": []
+    },
+    {
+      "slide": "flow",
+      "ko": "흐름",
+      "recipes": [
+        "oss-visit-conversion",
+        "flow-of-volume"
+      ],
+      "layouts": [
+        "dash-kpi-rail-left",
+        "dash-kpi-three-cols-table"
+      ],
+      "pieces": [
+        "chord-exchange",
+        "oss-d3-chord",
+        "sankey-two-column-shift",
+        "unit-tokens-routing",
+        "block-funnel-slabs",
+        "unit-people-funnel"
+      ],
+      "examples": []
+    },
+    {
+      "slide": "detail-table",
+      "ko": "상세 표",
+      "recipes": [
+        "detail-table-with-sparks"
+      ],
+      "layouts": [
+        "dash-kpi-rail-left",
+        "dash-kpi-three-cols-table",
+        "table-one-wide"
+      ],
+      "pieces": [
+        "spark-table-metrics",
+        "compare-numbers-board",
+        "heatmap-category-matrix",
+        "bar-grouped-series",
+        "compare-weighted-scores",
+        "oss-plot-cell"
+      ],
+      "examples": []
+    }
+  ],
+  "examples": [
+    "dashboard-finance-budget",
+    "dashboard-marketing-channels",
+    "dashboard-ops-scorecard",
+    "dashboard-people-hr",
+    "dashboard-sales-pipeline",
+    "dashboard-support-sla"
+  ]
+}

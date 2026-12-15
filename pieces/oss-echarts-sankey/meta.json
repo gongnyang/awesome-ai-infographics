@@ -1,0 +1,36 @@
+{
+  "slug": "oss-echarts-sankey",
+  "family": "chart",
+  "kind": "생키",
+  "ko": "생키",
+  "en": "Sankey",
+  "oneLiner": "마디 사이 흐름의 굵기로 양이 어디서 어디로 가는지 보이는 기본 생키 도표",
+  "answers": [
+    "흐름"
+  ],
+  "expression": [
+    "흐름 띠 굵기",
+    "마디 라벨",
+    "툴팁"
+  ],
+  "dataShape": "{kicker, title, note, nodes: [{name}], links: [{source, target, value}]} 마디 4-15개",
+  "useWhen": "양이 단계를 거쳐 나뉘고 모이는 경로를 보일 때",
+  "avoid": "흐름이 순환하거나 마디가 20개를 넘을 때",
+  "motion": "등장",
+  "origin": {
+    "type": "original",
+    "from": "Apache ECharts 기본 예제 꼴"
+  },
+  "license": "MIT",
+  "credits": [
+    {
+      "title": "Apache ECharts 6.1.0",
+      "url": "https://github.com/apache/echarts",
+      "license": "Apache-2.0"
+    }
+  ],
+  "track": "base",
+  "engine": "echarts",
+  "themes": [],
+  "motionRef": []
+}

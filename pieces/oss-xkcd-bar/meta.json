@@ -1,0 +1,36 @@
+{
+  "slug": "oss-xkcd-bar",
+  "family": "chart",
+  "kind": "막대",
+  "ko": "chart.xkcd 손그림 막대",
+  "en": "chart.xkcd hand-drawn bar",
+  "oneLiner": "흔들리는 손그림 선으로 그린 chart.xkcd 기본 막대 차트",
+  "answers": [
+    "비교"
+  ],
+  "expression": [
+    "라이브러리 기본 꼴",
+    "흑백",
+    "손그림"
+  ],
+  "dataShape": "{kicker, title, note, type, xLabel, yLabel, labels: [문자열], series: [{name, values}]} 1계열, 3-8칸",
+  "useWhen": "정확한 값보다 가벼운 분위기로 크기 차이를 보일 때",
+  "avoid": "정확한 값을 읽어야 할 때, 공식 보고",
+  "motion": "none",
+  "origin": {
+    "type": "original",
+    "from": "chart.xkcd 기본 예제 꼴"
+  },
+  "license": "MIT",
+  "credits": [
+    {
+      "title": "chart.xkcd 2.0.12",
+      "url": "https://github.com/timqian/chart.xkcd",
+      "license": "MIT"
+    }
+  ],
+  "track": "base",
+  "engine": "chartxkcd",
+  "themes": [],
+  "motionRef": []
+}

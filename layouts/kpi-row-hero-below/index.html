@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>kpi-row-hero-below</title>
+<style>
+  :root {
+    --bg: #F4F5F7;
+    --ink: #111318;
+    --muted: #8A9099;
+    --accent: #2448F5;
+    --accent-2: #2448F5;
+    --line: 1px;
+    --font: "Pretendard", "Pretendard Variable", system-ui, sans-serif;
+    --pad: 48px;
+    --gap: 24px;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; overflow: hidden; background: var(--bg); }
+  body { font-family: var(--font); color: var(--ink); -webkit-font-smoothing: antialiased; }
+
+  /* stage: 1280x720 무대, 창에 비율 유지로 맞춤 */
+  .stage {
+    position: absolute; left: 50%; top: 50%;
+    width: 1280px; height: 720px;
+    transform: translate(-50%, -50%); transform-origin: 50% 50%;
+    background: var(--bg);
+  }
+
+  /* layout: 조합이 그대로 가져다 쓰는 grid 정의 */
+  .stage {
+    display: grid; padding: var(--pad); gap: var(--gap);
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 56px 112px minmax(0, 1fr) 20px;
+    grid-template-areas:
+      "title"
+      "kpi-band"
+      "hero"
+      "foot";
+  }
+  [data-slot] { min-width: 0; min-height: 0; }
+  [data-slot="title"] { grid-area: title; }
+  [data-slot="kpi-band"] { grid-area: kpi-band; }
+  [data-slot="hero"] { grid-area: hero; }
+  [data-slot="foot"] { grid-area: foot; }
+
+  /* placeholder: 빈 칸 표시용 꾸밈. 조합은 이 절을 가져가지 않음 */
+  [data-slot] {
+    display: flex; flex-direction: column; justify-content: flex-start; gap: 4px;
+    padding: 12px 14px; overflow: hidden; border-radius: 6px;
+    border: var(--line) dashed color-mix(in srgb, var(--muted) 70%, var(--bg));
+    background: color-mix(in srgb, var(--ink) 3%, var(--bg));
+    color: color-mix(in srgb, var(--ink) 60%, var(--bg));
+    font-size: 12px; line-height: 1.35;
+  }
+  [data-slot][data-role="글"] { background: transparent; border-style: dotted; }
+  [data-slot][data-role="주인공"] {
+    border: calc(var(--line) * 2) solid var(--accent);
+    background: color-mix(in srgb, var(--accent) 8%, var(--bg));
+    color: var(--accent);
+  }
+  [data-slot].inline { flex-direction: row; align-items: center; gap: 10px; padding: 0 12px; }
+  .ph-name { font-weight: 700; font-size: 13px; color: var(--ink); white-space: nowrap; }
+  [data-role="주인공"] .ph-name { color: var(--accent); font-size: 16px; }
+  .ph-meta, .ph-hint { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ph-hint { color: color-mix(in srgb, var(--ink) 45%, var(--bg)); }
+  [data-slot].inline .ph-name { font-size: 12px; }
+  [data-slot].inline .ph-meta, [data-slot].inline .ph-hint { font-size: 11px; }
+</style>
+</head>
+<body>
+<main class="stage" data-layout="kpi-row-hero-below">
+  <div data-slot="title" data-role="글" class="inline">
+    <span class="ph-name">title</span>
+    <span class="ph-meta">글 · 1184:56</span>
+    <span class="ph-hint">결론 문장 1줄</span>
+  </div>
+  <div data-slot="kpi-band" data-role="보조">
+    <span class="ph-name">kpi-band</span>
+    <span class="ph-meta">보조 · 1184:112</span>
+    <span class="ph-hint">숫자 타일 3-4개 띠</span>
+  </div>
+  <div data-slot="hero" data-role="주인공">
+    <span class="ph-name">hero</span>
+    <span class="ph-meta">주인공 · 1184:364</span>
+    <span class="ph-hint">숫자를 푸는 차트 1개</span>
+  </div>
+  <div data-slot="foot" data-role="글" class="inline">
+    <span class="ph-name">foot</span>
+    <span class="ph-meta">글 · 1184:20</span>
+    <span class="ph-hint">출처 · 단위 각주</span>
+  </div>
+</main>
+<script>
+  // 무대 1280x720을 창에 맞춰 비율 유지로 늘림
+  (() => {
+    const stage = document.querySelector('.stage');
+    function fit() {
+      const s = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+      stage.style.transform = 'translate(-50%, -50%) scale(' + s + ')';
+    }
+    window.addEventListener('resize', fit);
+    fit();
+  })();
+</script>
+</body>
+</html>

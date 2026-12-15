@@ -1,0 +1,32 @@
+{
+  "slug": "day-axis-automation",
+  "family": "infographic",
+  "kind": "day axis placement",
+  "ko": "하루 축 배치",
+  "en": "Overnight work on a day axis",
+  "oneLiner": "온실의 야간 자동 작업과 출근 시각을 하나의 시간 눈금에 놓는다.",
+  "answers": [
+    "일정"
+  ],
+  "expression": [
+    "시간 눈금",
+    "장비 실루엣",
+    "첫 작업 강조"
+  ],
+  "dataShape": "{kicker,title,titleAccent,note,range:[시작,끝],now,nowLabel,jobs:[{time,label,icon:water|fan|lamp|sensor|valve}] 3–5개}. 시각은 HH:MM.",
+  "useWhen": "출근 전에 끝난 작업의 시각과 순서를 볼 때",
+  "avoid": "작업별 소요 시간을 비교할 때",
+  "motion": "none",
+  "motionRef": [],
+  "origin": {
+    "type": "original",
+    "from": ""
+  },
+  "license": "MIT",
+  "credits": [],
+  "question": "일정",
+  "shape": "intervals",
+  "focus_device": "첫 업무 시각",
+  "track": "deck",
+  "themes": []
+}

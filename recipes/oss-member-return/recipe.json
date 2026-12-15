@@ -1,0 +1,35 @@
+{
+  "slug": "oss-member-return",
+  "ko": "재방문 비율과 가입 시점",
+  "en": "Member return by cohort",
+  "oneLiner": "전체 재방문 비율을 가입자 열 명 기준으로 환산한다. 월별 가입자 백 명 중 다음 달에 돌아온 인원을 비교한다.",
+  "says": "가입자 10명 중 6명이 다음 달에 다시 방문한다",
+  "layout": "big-number-with-proof",
+  "steps": [
+    {
+      "slot": "number",
+      "piece": "unit-pictograph-one-in-n",
+      "role": "주인공",
+      "note": "전체 재방문 비율을 가입자 열 명 기준으로 환산한다."
+    },
+    {
+      "slot": "proof",
+      "piece": "oss-echarts-bar",
+      "role": "보조",
+      "note": "월별 가입자 백 명 중 다음 달에 돌아온 인원을 비교한다."
+    }
+  ],
+  "useWhen": "전체 재방문 비율을 가입 시점별로 검토할 때.",
+  "avoid": "집단 크기가 다른데 단순 평균만 알 때.",
+  "slides": [
+    "finding",
+    "summary",
+    "one-number",
+    "big-statement-proof"
+  ],
+  "routes": [
+    "chart-report",
+    "analysis",
+    "keynote"
+  ]
+}
