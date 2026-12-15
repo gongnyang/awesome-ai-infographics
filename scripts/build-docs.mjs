@@ -467,7 +467,7 @@ function readme(lang) {
     '',
   );
   const nav = [
-    `<a href="${SITE_URL}">${L('웹사이트에서 둘러보기', 'Browse the website')}</a>`,
+    `<b><a href="${SITE_URL}">${L('웹사이트', 'Website')} awesome-ai-viz.vercel.app</a></b>`,
     `<a href="${SITE_VOCAB_URL}">${L('차트 사전', 'Chart vocabulary')}</a>`,
     `<a href="SKILL.md">${L('에이전트용 안내', 'Agent guide')}</a>`,
     ko ? '<a href="README.md">English</a>' : '<a href="README.ko.md">한국어</a>',

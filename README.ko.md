@@ -9,7 +9,7 @@
 <p align="center"><b>조각 476 · 조합 48 · 배치 35 · 장표 루트 10 · 예시 15 · 차트 사전 201종</b></p>
 
 <p align="center">
-<a href="https://awesome-ai-viz.vercel.app">웹사이트에서 둘러보기</a> · <a href="https://awesome-ai-viz.vercel.app/site/vocab.html">차트 사전</a> · <a href="SKILL.md">에이전트용 안내</a> · <a href="README.md">English</a>
+<b><a href="https://awesome-ai-viz.vercel.app">웹사이트 awesome-ai-viz.vercel.app</a></b> · <a href="https://awesome-ai-viz.vercel.app/site/vocab.html">차트 사전</a> · <a href="SKILL.md">에이전트용 안내</a> · <a href="README.md">English</a>
 </p>
 
 <table>

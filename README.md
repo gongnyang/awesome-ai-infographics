@@ -9,7 +9,7 @@
 <p align="center"><b>476 pieces · 48 recipes · 35 layouts · 10 deck routes · 15 examples · 201 chart types</b></p>
 
 <p align="center">
-<a href="https://awesome-ai-viz.vercel.app">Browse the website</a> · <a href="https://awesome-ai-viz.vercel.app/site/vocab.html">Chart vocabulary</a> · <a href="SKILL.md">Agent guide</a> · <a href="README.ko.md">한국어</a>
+<b><a href="https://awesome-ai-viz.vercel.app">Website awesome-ai-viz.vercel.app</a></b> · <a href="https://awesome-ai-viz.vercel.app/site/vocab.html">Chart vocabulary</a> · <a href="SKILL.md">Agent guide</a> · <a href="README.ko.md">한국어</a>
 </p>
 
 <table>
