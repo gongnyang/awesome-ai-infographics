@@ -9,7 +9,7 @@
 <p align="center"><b>476 pieces · 48 recipes · 35 layouts · 10 deck routes · 15 examples · 201 chart types</b></p>
 
 <p align="center">
-<b><a href="https://awesome-ai-viz.vercel.app">Website awesome-ai-viz.vercel.app</a></b> · <a href="https://awesome-ai-viz.vercel.app/site/vocab.html">Chart vocabulary</a> · <a href="SKILL.md">Agent guide</a> · <a href="README.ko.md">한국어</a>
+<b><a href="https://awesome-ai-infographics.vercel.app">Website awesome-ai-infographics.vercel.app</a></b> · <a href="https://awesome-ai-infographics.vercel.app/site/vocab.html">Chart vocabulary</a> · <a href="SKILL.md">Agent guide</a> · <a href="README.ko.md">한국어</a>
 </p>
 
 <table>
@@ -126,7 +126,7 @@ The chart vocabulary names 201 chart and diagram types (177 standard, 24 added h
 
 Each type lists its Korean and English names, aliases, definition, the message it carries, data, visual encoding, when to use it, when to avoid it and what to use instead, strengths, common mistakes, styling, parts and main pieces. The 2 discouraged types (3-D column chart, 3-D surface) state why and what to use instead.
 
-Read it in [references/vocabulary.md](references/vocabulary.md) or on the [website](https://awesome-ai-viz.vercel.app/site/vocab.html).
+Read it in [references/vocabulary.md](references/vocabulary.md) or on the [website](https://awesome-ai-infographics.vercel.app/site/vocab.html).
 
 | Group | Korean | Types | Doc |
 |---|---|---|---|

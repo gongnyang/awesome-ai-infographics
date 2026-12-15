@@ -9,7 +9,7 @@
 <p align="center"><b>조각 476 · 조합 48 · 배치 35 · 장표 루트 10 · 예시 15 · 차트 사전 201종</b></p>
 
 <p align="center">
-<b><a href="https://awesome-ai-viz.vercel.app">웹사이트 awesome-ai-viz.vercel.app</a></b> · <a href="https://awesome-ai-viz.vercel.app/site/vocab.html">차트 사전</a> · <a href="SKILL.md">에이전트용 안내</a> · <a href="README.md">English</a>
+<b><a href="https://awesome-ai-infographics.vercel.app">웹사이트 awesome-ai-infographics.vercel.app</a></b> · <a href="https://awesome-ai-infographics.vercel.app/site/vocab.html">차트 사전</a> · <a href="SKILL.md">에이전트용 안내</a> · <a href="README.md">English</a>
 </p>
 
 <table>
@@ -126,7 +126,7 @@ waterfall-bridge               끝값 강조 폭포 차트 | 워터폴 차트 | 
 
 종류마다 한국어와 영어 이름, 다른 이름, 정의, 전하는 말, 데이터, 시각 부호화, 쓸 때, 피할 때와 대안, 유리한 점, 흔한 잘못, 표현법, 부위, 대표 조각이 적혀 있다. 비권장 종류 2개(3D 막대 그래프, 3차원 표면 차트)에는 이유와 대안이 있다.
 
-문서는 [references/vocabulary.md](references/vocabulary.md), 웹사이트는 [차트 사전](https://awesome-ai-viz.vercel.app/site/vocab.html)에 있다.
+문서는 [references/vocabulary.md](references/vocabulary.md), 웹사이트는 [차트 사전](https://awesome-ai-infographics.vercel.app/site/vocab.html)에 있다.
 
 | 갈래 | 영어 | 종류 수 | 문서 |
 |---|---|---|---|

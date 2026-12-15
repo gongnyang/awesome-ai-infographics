@@ -422,7 +422,7 @@ function skill() {
 // ---------- README ----------
 const REPO_URL = 'https://github.com/gongnyang/awesome-ai-infographics';
 const README_TITLE = 'AWESOME AI INFOGRAPHICS';
-const SITE_URL = 'https://awesome-ai-viz.vercel.app';
+const SITE_URL = 'https://awesome-ai-infographics.vercel.app';
 const SITE_VOCAB_URL = `${SITE_URL}/site/vocab.html`;
 // 찾기 출력 예: 별칭과 영어 이름이 같은 종류에 걸리는 것을 보임
 const README_FIND = { ko: ['--type', '폭포차트'], en: ['--type', 'waterfall'] };
@@ -467,7 +467,7 @@ function readme(lang) {
     '',
   );
   const nav = [
-    `<b><a href="${SITE_URL}">${L('웹사이트', 'Website')} awesome-ai-viz.vercel.app</a></b>`,
+    `<b><a href="${SITE_URL}">${L('웹사이트', 'Website')} awesome-ai-infographics.vercel.app</a></b>`,
     `<a href="${SITE_VOCAB_URL}">${L('차트 사전', 'Chart vocabulary')}</a>`,
     `<a href="SKILL.md">${L('에이전트용 안내', 'Agent guide')}</a>`,
     ko ? '<a href="README.md">English</a>' : '<a href="README.ko.md">한국어</a>',
